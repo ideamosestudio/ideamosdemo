@@ -46,7 +46,7 @@ test('las tres entregas recuperadas tienen fecha real, imagen propia y aparecen 
     const graphs = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].flatMap(m => { const s = JSON.parse(m[1]); return s['@graph'] ?? [s]; });
     const article = graphs.find(s => s['@type'] === 'BlogPosting');
     assert.equal(article.datePublished, '2026-11-13');
-    assert.equal(article.dateModified, '2026-11-13');
+    assert.equal(article.dateModified, slug === 'tiendas-online/como-crear-fichas-de-producto' ? '2026-12-09' : '2026-11-13');
     assert.equal((html.match(/<h2/g) ?? []).length >= 6, true);
   }
 });

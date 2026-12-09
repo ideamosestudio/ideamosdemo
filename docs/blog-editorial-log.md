@@ -1,5 +1,17 @@
 # Registro editorial del blog
 
+## 2026-12-09 · Tiendas online · Actualización sustancial
+
+- URL: https://ideamos.com.ar/blog/tiendas-online/como-crear-fichas-de-producto/
+- Preview: https://ideamosestudio.github.io/ideamosdemo/blog/tiendas-online/como-crear-fichas-de-producto/
+- Se amplía la guía existente con planilla por producto y variante, ejemplo ficticio de talles y colores, gestión de datos faltantes y mantenimiento del catálogo. Evita otra URL que compita por la misma necesidad comercial. Se mantiene el estilo de las guías publicadas y la portada conceptual WebP con variante móvil y texto alternativo.
+- Fuente primaria revisada el 09/12/2026: Google Merchant Center, títulos específicos y distinción de variantes (https://support.google.com/merchants/answer/6324415?hl=es). La planilla es una propuesta editorial, no un formato de importación universal ni una promesa de aprobación en Merchant Center.
+- Publicación original 13/11/2026; actualización únicamente de este artículo al 09/12/2026. Se conservan los enlaces a servicio, portfolio y contacto. Sin cambios a servicios, revisiones, navegación, precios o sitio internacional. No se compensan semanas omitidas con publicaciones en masa.
+- Validación editorial: compilación, 60 pruebas, lint y tipos aprobados antes del ajuste de dependencias. QA Chrome a 390 y 1366 px sin desbordes, imágenes rotas, botones sin nombre ni errores JavaScript; capturas revisadas. Carga anticipada de imágenes solo en servidor de QA para comprobar recursos lazy. Sin recursos visuales o scripts nuevos en el sitio.
+- Seguridad: el control detectó cross-spawn y minimatch vulnerables. Se actualiza cross-spawn de 7.0.6 a 7.1.2 dentro de su rango compatible y el override de minimatch de 11.0.1 a 11.0.8; sin desactivar auditoría ni usar npm audit fix --force. La auditoría posterior pasa sin avisos altos/críticos (queda un aviso bajo); build y 60 pruebas vuelven a pasar. Confirmar lint, tipos, workflow exitoso y contenido público en el chat antes de considerar completada la entrega.
+- Revisión mensual gratuita GSC: del 01/11 al 30/11, las nueve filas del blog devueltas por página suman 1.399 impresiones y 0 clics; no es un total de propiedad. La guía de fichas no aparece en esas filas: no se infiere por eso un estado de indexación. No hay datos verificados de contactos en esta revisión; no se atribuyen resultados comerciales ni se duplica el seguimiento de indexación.
+- Próxima prioridad: diseño web para empresas. Revisar main y este registro antes de elegir tema.
+
 ## 2026-11-24 · Diseño web para empresas · Actualización sustancial
 
 - URL: https://ideamos.com.ar/blog/diseno-web-profesional/diseno-web-profesional/
