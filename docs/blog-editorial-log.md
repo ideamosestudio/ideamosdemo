@@ -1,5 +1,16 @@
 # Registro editorial del blog
 
+## 2026-12-15 · Diseño web para empresas · Actualización sustancial
+
+- URL: https://ideamos.com.ar/blog/seo/renovacion-de-sitio-web-2026-seo-conversiones/
+- Preview: https://ideamosestudio.github.io/ideamosdemo/blog/seo/renovacion-de-sitio-web-2026-seo-conversiones/
+- Se amplía la guía de renovación con mapa de decisiones por página, ejemplo ilustrativo de una empresa de mantenimiento, responsables de publicación, continuidad operativa y pruebas desde enlaces antiguos. Resuelve la preparación de un rediseño sin abrir una URL competidora ni modificar el servicio definitivo.
+- Fuente primaria revisada el 15/12/2026: Google Search Central, traslados con cambios de URL (https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes?hl=es). Se distinguen redirecciones, contenido y verificación real; no se garantiza conservar posiciones o tráfico.
+- Publicación original 24/10/2026 conservada; solo este artículo recibe updatedAt 15/12/2026. Se mantiene portada temática WebP, variante móvil, texto alternativo y estilo de las guías actuales. No se agregan imágenes, scripts o dependencias. Servicios, revisiones, precios y sitio internacional intactos.
+- Validaciones locales: auditoría sin avisos altos/críticos, build y 61 pruebas aprobadas. QA Chrome 390/1366 px: una H1, sin desbordes, imágenes rotas, botones sin nombre o errores JavaScript; capturas revisadas. Verificación de imágenes lazy mediante carga anticipada solo en el servidor de QA. Metadatos, canonical, schema, sitemap, enlaces y fechas cubiertos por pruebas. Confirmar lint, tipos, Deploy to GitHub Pages y URLs públicas en el chat antes de considerar completada la entrega.
+- Lectura gratuita GSC del artículo, 14/11–11/12: seis consultas visibles suman 32 impresiones y 0 clics; «renovar sitio web» aporta 19 impresiones y posición media 8,9. Muestra pequeña, no representa posición actual ni resultados comerciales. La revisión mensual de noviembre quedó registrada el 09/12; no se duplicó el seguimiento de indexación.
+- Próxima prioridad: tiendas online. Una sola entrega semanal, sin recuperación masiva.
+
 ## 2026-12-09 · Tiendas online · Actualización sustancial
 
 - URL: https://ideamos.com.ar/blog/tiendas-online/como-crear-fichas-de-producto/
