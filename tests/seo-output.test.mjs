@@ -284,7 +284,10 @@ test("el índice industrial lleva a secciones visibles y enlaza el servicio de t
   const html = await readFile(new URL("diseno-web-industrial/index.html", out), "utf8");
   const nav = html.match(/<nav[^>]*aria-label="En esta página"[^>]*>(.*?)<\/nav>/s)?.[1];
   assert.ok(nav);
-  const sections = ["proyectos", "opciones", "catalogo", "seo-industrial", "alcance", "preguntas-industria"];
+  const hero = html.split("<main")[1].split("</section>")[0];
+  assert.match(hero, /href="#catalogo"/);
+  assert.doesNotMatch(hero, /href="#proyectos"/);
+  const sections = ["seo-industrial", "catalogo", "proyectos", "opciones", "alcance", "preguntas-industria"];
   assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(match => match[1]), sections);
   let previous = -1;
   for (const id of sections) {
