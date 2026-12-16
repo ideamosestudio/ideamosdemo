@@ -303,14 +303,21 @@ test("el índice industrial lleva a secciones visibles y enlaza el servicio de t
 });
 
 
-test("la sección industrial conserva las búsquedas y los cuatro proyectos en el HTML", async () => {
+test("la sección industrial conserva las búsquedas y los seis proyectos en el HTML", async () => {
   const html = await readFile(new URL("diseno-web-industrial/index.html", out), "utf8");
   assert.match(html, /Rodillos para cintas transportadoras/);
   const portfolio = html.split('id="proyectos"')[1].split("</section>")[0];
-  for (const name of ["KRK Latinoamericana", "ALMAT Cerramientos", "Redmix", "Mosaicos MC"]) {
+  for (const name of ["KRK Latinoamericana", "ALMAT Cerramientos", "Redmix", "Mosaicos MC", "CYL Neumáticos", "MR Ingeniería"]) {
     assert.ok(portfolio.includes(name), name);
   }
   assert.match(portfolio, /href="https:\/\/almatcerramientos\.com\.ar\/"/);
+  assert.equal(portfolio.match(/<article /g)?.length, 6);
+  for (const [slug, domain] of [["cylsa", "www.cylneumaticos.com.ar"], ["mr-ingenieria-estructural", "mringenieriaestructural.com.ar"]]) {
+    const image = "portfolio/assets/thumbLarge-" + slug + ".webp";
+    const card = portfolio.split("</article>").find(item => item.includes(image));
+    assert.ok(card?.includes(`href="https://${domain}/"`));
+    await access(new URL(image, out));
+  }
   await access(new URL("portfolio/assets/thumbLarge-almat.webp", out));
 });
 

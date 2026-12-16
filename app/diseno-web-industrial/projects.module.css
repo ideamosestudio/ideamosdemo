@@ -16,7 +16,7 @@
 .gallery[data-ready=true] .slide { grid-area:1/1; display:grid; grid-template-columns:39% 61%; align-items:center; }
 .gallery[data-ready=true] .screen a {
   /* Orbit the drum, then counter-rotate each face so the websites stay legible. */
-  --radius: calc(var(--frame) * 1.28);
+  --radius: calc(var(--frame) * 1.10);
   transform: perspective(calc(var(--frame) * 2.55))
     rotateX(-6deg) translateZ(calc(0px - var(--radius))) rotateY(var(--orbit))
     translateZ(var(--radius)) rotateY(calc(0deg - var(--orbit))) rotateX(6deg)
@@ -42,7 +42,7 @@
   box-shadow:0 -1px 0 #ddd9d5, 0 3px 0 #363435, 0 6px 0 #191719, 0 7px 1px #ff975984, 0 17px 18px -8px #000c, 0 44px 40px -16px #000e, 0 10px 64px #ff661d40;
 }
 .gallery[data-ready=true] .slide[data-position="1"] .screen a { box-shadow:-1px 0 #ddd, -8px 0 #565254, -12px 0 #181619, -22px 18px 40px #0009; }
-.gallery[data-ready=true] .slide[data-position="3"] .screen a { box-shadow:1px 0 #ddd, 8px 0 #565254, 12px 0 #181619, 22px 18px 40px #0009; }
+.gallery[data-ready=true] .slide[data-position="-1"] .screen a { box-shadow:1px 0 #ddd, 8px 0 #565254, 12px 0 #181619, 22px 18px 40px #0009; }
 .screen a::before { content:""; position:absolute; inset:0; background:linear-gradient(115deg,#ffffff22, transparent 32%,transparent 75%,#ffffff12); pointer-events:none; }
 .slide[data-position="0"] .screen a::after {
   content:""; position:absolute; inset:0; pointer-events:none;
@@ -66,16 +66,15 @@
 .gallery[data-ready=true] .screen { grid-area:1/2; width:var(--frame); justify-self:center; margin-left:9%; }
 .gallery[data-ready=true] .slide { clip-path:inset(-100px -16% -120px 0); }
 .gallery[data-ready=true] .screen { clip-path:inset(-90px -50% -100px -20%); }
-.gallery[data-ready=true] .slide .screen a { --radius:calc(var(--frame) * 1.04); }
 
 .gallery[data-ready=true] .slide { pointer-events:none; }
 .gallery[data-ready=true] .screen a { pointer-events:auto; }
 .slide img.reflection { display:none; }
 .gallery[data-ready=true] .slide:not([data-position="0"]) .screen a { opacity:.8; filter:brightness(.65) saturate(.75); }
-.slide[data-position="1"], .slide[data-position="3"] { z-index:2; }
+.slide[data-position="1"], .slide[data-position="-1"] { z-index:2; }
 .gallery[data-ready=true] .slide[data-position="1"] .screen a { --face: 46deg; }
-.gallery[data-ready=true] .slide[data-position="3"] .screen a { --face: -46deg; }
-.gallery[data-ready=true] .slide[data-position="2"] .screen a { opacity:.12; pointer-events:none; }
+.gallery[data-ready=true] .slide[data-position="-1"] .screen a { --face: -46deg; }
+.gallery[data-ready=true] .slide[data-behind=true] .screen a { opacity:0; pointer-events:none; }
 .caption { grid-area:1/1; position:relative; text-align:left; z-index:4; padding:6px 0; }
 .gallery .caption .category { display:block; color:#ff935c; font:600 11px/1.5 "Poppins",sans-serif; letter-spacing:.13em; text-transform:uppercase; }
 .gallery .caption h3 { margin:15px 0 24px; font-size:clamp(42px,4.25vw,68px); line-height:.99; letter-spacing:-.045em; }
@@ -122,7 +121,7 @@
   .screen a { border-radius:10px; }
   .gallery[data-ready=true] .slide[data-position="0"] .screen a { --lift:12px; }
   .gallery[data-ready=true] .slide[data-position="1"] .screen a { --face:32deg; }
-  .gallery[data-ready=true] .slide[data-position="3"] .screen a { --face:-32deg; }
+  .gallery[data-ready=true] .slide[data-position="-1"] .screen a { --face:-32deg; }
   .controls { gap:8px; }
 }
 @media(max-width:600px) {
@@ -135,6 +134,7 @@
   :global(#site-root) .gallery .caption :is(p,h3,strong,.category) { text-align:left !important; }
 }
 @media(max-width:360px) {
+  .links .fullLabel { display:none; }
   .heading { flex-direction:column; margin-bottom:26px; }
   .gallery .heading h2 { max-width:none; }
 }

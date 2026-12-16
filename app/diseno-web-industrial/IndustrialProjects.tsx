@@ -34,6 +34,20 @@ const projects = [
     copy: "Para elegir un piso, a veces es más fácil empezar por el ambiente. Diseñamos siete entradas, del living a la vereda, que llevan a las líneas de producto, las obras y las descargas.",
     category: "Arquitectura · Revestimientos",
   },
+  {
+    name: "CYL Neumáticos", image: "cylsa",
+    url: "https://www.cylneumaticos.com.ar/",
+    headline: "De la ruta al trabajo en obra",
+    copy: "Organizamos el catálogo de CYL S.A. por uso. Quien equipa una flota o una máquina vial puede explorar su línea de neumáticos en 3D y pedir una cotización.",
+    category: "Transporte y maquinaria",
+  },
+  {
+    name: "MR Ingeniería", image: "mr-ingenieria-estructural",
+    url: "https://mringenieriaestructural.com.ar/",
+    headline: "Qué hay detrás de cada estructura",
+    copy: "Reunimos obras de hormigón armado y estructuras metálicas en una galería. Así, quien busca un estudio de cálculo puede ver proyectos similares al suyo antes de consultar.",
+    category: "Ingeniería estructural",
+  },
 ];
 
 const total = projects.length;
@@ -157,8 +171,10 @@ export default function IndustrialProjects() {
         if (Math.abs(dx) > Math.max(40, Math.abs(dy))) move(dx < 0 ? 1 : -1);
       }}>
       {projects.map((project,i) => {
-        const position = (i-active+total)%total;
-        return <article key={project.image} className={s.slide} data-position={position}
+        const offset = (i-active+total)%total;
+        const position = offset === total - 1 ? -1 : offset;
+        const behind = Math.abs(position) > 1;
+        return <article key={project.image} className={s.slide} data-position={position} data-behind={behind || undefined}
           style={{ "--orbit": ((i-turn) * 360/total) + "deg" } as CSSProperties}
           aria-hidden={ready && position !== 0}>
           <div className={s.screen}>
@@ -171,7 +187,7 @@ export default function IndustrialProjects() {
               card.style.setProperty("--pitch", 7 - (event.clientY - bounds.top) / bounds.height * 8 + "deg");
             }}
             onFocus={() => setPaused(true)}
-            onClick={e => { if (ready && position) { e.preventDefault(); move(position === 1 ? 1 : -1); } }}
+            onClick={e => { if (ready && position) { e.preventDefault(); if (!behind) move(position); } }}
             aria-label={`Visitar ${project.name} (nueva pestaña)`}>
             <img src={base + "/portfolio/assets/thumbLarge-" + project.image + ".webp"}
               alt={`Sitio web de ${project.name}`} width="1200" height="833" loading="lazy" decoding="async" draggable={false} />
@@ -187,7 +203,7 @@ export default function IndustrialProjects() {
             <p>{project.copy}</p>
             <div className={s.links}>
               <a href={project.url} target="_blank" rel="noopener noreferrer" onFocus={() => setPaused(true)}>Ver sitio <ArrowIcon /></a>
-              <a href={base + "/portfolio/"}>Portfolio completo <ArrowIcon direction="right" /></a>
+              <a href={base + "/portfolio/"}><span>Portfolio<span className={s.fullLabel}> completo</span></span> <ArrowIcon direction="right" /></a>
             </div>
           </div>
         </article>;
