@@ -338,7 +338,10 @@ test("la página industrial incluye actividad, testimonios y contacto sin precar
   const html = await readFile(new URL("diseno-web-industrial/index.html", out), "utf8");
   const main = html.split("<main")[1].split("</main>")[0];
   assert.match(main, /Quiero más consultas comerciales/);
-  assert.match(main, /Tu competencia también/);
+  assert.match(main, /Tu empresa ya sabe fabricar/);
+  assert.match(main, /Hablemos de tu proyecto/);
+  assert.match(main, /Simulación con datos ficticios/);
+  assert.match(main, /id="proceso"/);
   for (const profile of ["Fabricante", "Distribuidor", "Empresa de ingeniería", "Servicios industriales"]) {
     assert.ok(main.includes(profile));
   }
@@ -432,7 +435,7 @@ test("cada sector publica su demostración, imagen, diagnóstico y marcas con pa
   assert.equal(paths.length,6);
   for (const [,slug] of paths){
     const html=await readFile(new URL("diseno-web-industrial/"+slug+"/index.html",out),"utf8");
-    for (const id of ["demo","caso","cotizador","diagnostico","asistente","revision","oportunidades","preguntas","criterio"]) assert.ok(html.includes('id="'+id+'"'));
+    for (const id of ["proceso","busqueda-ia","demo","caso","cotizador","diagnostico","asistente","revision","oportunidades","preguntas","criterio"]) assert.ok(html.includes('id="'+id+'"'));
     assert.match(html,/Pausar carrusel de logos/);
     assert.match(html,/Búsquedas en Google y con IA/);
     assert.ok((html.split('id="preguntas"')[1].split("</section>")[0].match(/<summary/g)||[]).length>=8);

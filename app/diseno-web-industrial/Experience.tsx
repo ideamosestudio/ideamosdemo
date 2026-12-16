@@ -33,26 +33,6 @@ export function Pitch() {
   return <p className={s.lead} aria-live="polite"><span key={company}>{pitches[company] ?? "Que te encuentren cuando buscan lo que fabricás. Que entiendan por qué elegirte. Que te pidan una cotización."}</span></p>;
 }
 
-const examples = [
-  ["¿Qué empresas argentinas fabrican componentes para cintas transportadoras?", "La ficha de Fábrica Sur describe rodillos de acero de 600 mm para cintas. Antes de cotizar, confirmaría si el eje es compatible con tu equipo."],
-  ["¿Dónde consigo una pieza mecanizada bajo plano en Rosario?", "Taller Delta indica que trabaja acero inoxidable en Rosario. Para una serie corta, consultaría el lote mínimo y cómo compartir el plano de forma segura."],
-];
-export function SearchDemo() {
-  const [index,choose]=useState(0);
-  return <details id="busqueda-ia" className={s.expand} onToggle={e=>{if(e.currentTarget.open) measure("ai_demo",{example:index})}}>
-    <summary>¿Una IA encontraría tu empresa?</summary>
-    <div className={s.chat}>
-      <small>Simulación · Empresas ficticias</small>
-      <div aria-live="polite">
-        <p>{examples[index][0]}</p>
-        <p>{examples[index][1]}</p>
-      </div>
-      <button onClick={()=>{choose(1-index);measure("ai_demo",{example:1-index})}}>Otra búsqueda</button>
-      <a href="#diagnostico" data-origin="ia">Pedir diagnóstico gratuito</a>
-    </div>
-  </details>;
-}
-
 export function Comparison() {
   const [split,setSplit]=useState(50);
   const base=process.env.NEXT_PUBLIC_BASE_PATH??"";

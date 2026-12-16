@@ -1,3 +1,6 @@
+import Approach from "../Approach";
+import Visibility from "../Visibility";
+import Drawing from "./Drawing";
 import Conversation from "./Conversation";
 import {sectorGuides} from "../../../lib/sector-guides";
 import Tools from "./Tools";
@@ -50,6 +53,12 @@ export default async function Sector(props:Props){
   const slug=item.slug as keyof typeof content;
   const copy=content[slug];
   const note=notes[slug];
+  const example={
+    metalurgicas:"un pedido de corte o plegado",constructoras:"fotos de una obra y el alcance del contrato",
+    "empresas-de-ingenieria":"un ejemplo de un entregable que puedas compartir",
+    "fabricantes-de-maquinaria":"la ficha de un equipo","proveedores-industriales":"una lista de códigos de tu catálogo",
+    logistica:"un pedido de tarifa con origen y destino"
+  }[slug];
   const art={
     metalurgicas:"metalurgicas",constructoras:"editorial/arquitectura","empresas-de-ingenieria":"editorial/obra",
     "fabricantes-de-maquinaria":"fabricantes-de-maquinaria","proveedores-industriales":"editorial/cyl2",logistica:"editorial/ruta"
@@ -81,6 +90,7 @@ export default async function Sector(props:Props){
         <div className={s.split}>
           <div><p className={s.rubric}>Búsquedas en Google y con IA</p><small>Ejemplo de búsqueda</small>
           <h2>“{copy.search}”</h2><p>{copy.signal}</p>
+          <Visibility sector={slug}/>
 
 
             <a href={asset("/blog/"+industrialPosts[2].slug+"/")}>Cómo revisar tu visibilidad <ArrowIcon/></a>
@@ -97,8 +107,10 @@ export default async function Sector(props:Props){
         <div className={s.split}>
           <Showcase id={item.project} name={name}/>
           <div><p className={s.rubric}>Un proyecto de Ideamos</p><h2>{name}</h2>
+
+            <h3>{project?.question??"¿Una mudanza o una operación de distribución?"}</h3>
             <p>{item.reference}</p>
-            <details><summary>La decisión de diseño</summary>
+            <details><summary>Cómo resolvimos el recorrido</summary>
               <p>{project?.problem??"Una familia que organiza una mudanza y una empresa que necesita distribución recurrente no tienen los mismos datos a mano."}</p>
               <p>{project?.decision??"El menú separa las tres operaciones. Para evaluar ese recorrido, probaríamos si un responsable de depósito llega al servicio de almacenamiento sin pasar por la consulta de mudanzas."}</p>
             </details><a href={link}>Ver proyecto <ArrowIcon/></a>
@@ -145,7 +157,7 @@ export default async function Sector(props:Props){
       </section>
       <section id="criterio" className={s.editorial}>
         <div className={s.split}>
-          <div><p className={s.rubric}>La mirada de Ideamos</p><h2>{note.opinion}</h2></div>
+          <div><p className={s.rubric}>La mirada de Ideamos</p><h2>{note.opinion}</h2><Drawing slug={slug}/></div>
           <div><p>{note.story}</p><p className={s.metric}>{note.measure}</p></div>
         </div>
       </section>
@@ -158,6 +170,7 @@ export default async function Sector(props:Props){
           <a href={asset("/blog/"+guide.slug+"/")}>{guide.title} <ArrowIcon/></a></div>
       </aside>
       <Tools checks={note.checks} title={item.title} slug={slug}/>
+      <Approach example={example}/>
       <section id="preguntas" className={s.questions}><div className={s.split}>
         <div><p className={s.rubric}>Preguntas frecuentes</p><h2>Antes de empezar.</h2>
           <p>¿Querés evaluar una primera etapa? <a href="#cotizador">Pedí una propuesta<ArrowIcon direction="down"/></a></p>
@@ -167,7 +180,7 @@ export default async function Sector(props:Props){
       <section id="cotizador" className={s.contact}><div className={s.split}>
         <div><p className={s.rubric}>Hablá con el equipo de Ideamos</p><h2>{copy.close}</h2><p>{copy.invite}</p>
           <details><summary>Quién trabaja en tu proyecto</summary><p>En Ideamos trabajamos con vos desde la primera consulta. Diseño arma el recorrido, desarrollo lo convierte en una demo y tu equipo valida los datos del rubro. En la primera charla podemos revisar juntos un ejemplo de tu negocio.</p></details>
-          <a href={chat}>Hablar con Ideamos <ArrowIcon/></a>
+          <a href={chat}>Hablemos de tu proyecto <ArrowIcon/></a>
         </div>
         <Brief title={item.title} slug={slug} options={copy.options}/>
       </div></section>

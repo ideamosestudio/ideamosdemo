@@ -1,6 +1,8 @@
+import Approach from "./Approach";
+import Visibility from "./Visibility";
 import {sectors,sectorPath} from "../../lib/industrial-sectors";
 import BrandCarousel from "./BrandCarousel";
-import { Personalize, Sector, Pitch, SearchDemo, Comparison } from "./Experience";
+import { Personalize, Sector, Pitch, Comparison } from "./Experience";
 import { industrialPosts } from "../../lib/blog-industrial";
 import { testimonials } from "../../lib/testimonials";
 import Surface from "./Surface";
@@ -95,7 +97,7 @@ export default function IndustrialPage() {
             {["Rodillos para cintas transportadoras", "Rodillo de acero de 600 mm", "Mecanizado CNC bajo plano"].map((query, index) =>
               <div key={query}><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>{index === 0 ? <TypedSearch query={query} /> : query}</div>
             )}
-          </div><SearchDemo />
+          </div><details className={s.expand}><summary>¿Qué encuentra una IA cuando buscan lo que fabricás?</summary><div>“¿Quién fabrica rodillos de acero de 600 mm para cintas?”<Visibility sector="industrial"/></div></details>
           </div>
         </div>
       </section>
@@ -175,15 +177,16 @@ export default function IndustrialPage() {
           </details>
         </div>
       </section>
+      <Approach example="una consulta que haya recibido ventas"/>
       <ProjectBrief />
       <section className={s.invite} id="cierre">
         <img className={s.cnc} src={asset("/media/industrial-cnc-1920.webp")}
           srcSet={asset("/media/industrial-cnc-960.webp") + " 960w, " + asset("/media/industrial-cnc-1920.webp") + " 1920w"}
           sizes="100vw" width="1920" height="800" alt="" loading="lazy" decoding="async" />
         <div className={s.wrap}>
-          <h2>Tu competencia también hace un buen trabajo.<br/><em>¿Quién recibe las consultas?</em></h2>
-          <p>Mostranos tu web. Revisamos qué encuentra un comprador, dónde duda y qué cambiaríamos primero para que te pida presupuesto.</p>
-          <a className={s.button} href="#diagnostico" data-origin="cierre">Quiero revisar mi web <ArrowIcon direction="up" /></a>
+          <h2>Tu empresa ya sabe fabricar.<br/><em>Hagamos que también sepa vender online.</em></h2>
+          <p>Contanos qué hacés, a quién le vendés y qué te gustaría conseguir con tu próxima web.</p>
+          <a className={s.button} href="#cotizador" data-origin="cierre">Hablemos de tu proyecto <ArrowIcon direction="up" /></a>
         </div>
       </section>
     </main></Personalize>

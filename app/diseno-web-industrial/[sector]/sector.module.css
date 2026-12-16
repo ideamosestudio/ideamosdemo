@@ -477,3 +477,25 @@ body:has(.sector) :global(header.nav) {background:#080808}
  .sector .demo .caption output {flex:1;min-width:0}
 }
 .sector .demo .row .unit {margin:3px 0 0;font-size:12px;color:#333;line-height:1.25}
+
+.sector .case h3 {font-size:clamp(21px,1.85vw,29px);line-height:1.14;letter-spacing:-.026em;text-wrap:pretty}
+.drawing {display:block;width:min(85%,400px);height:auto;margin-top:32px;opacity:.82}
+.discovery .split {align-items:start}
+.sector .discovery a {margin-top:8px}
+@media(min-width:1050px){
+ .discovery .split>div:last-child {position:sticky;top:100px}
+}
+@media(max-width:850px){
+ .drawing {width:min(83%,290px);margin:22px 0 0}
+ .sector .case h3 {font-size:21px}
+ .sector .case p,.sector .contact p {text-wrap:pretty}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sector:not([data-lite]) :is(button,.cta):active {scale:.97}
+ .sector:not([data-lite]) .hero:before {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 260px at var(--light-x,75%) var(--light-y,45%),#ff681d26,transparent);opacity:0;transition:opacity .35s}
+ .sector:not([data-lite]) .hero[data-lit]:before {opacity:1}
+}
+:global(#site-root) .sector[data-sector] .discovery .split>div:first-child>small {display:block;text-align:left!important;margin:0 0 12px}
+@media(min-width:851px){
+ :global(#site-root) .sector[data-sector] .discovery h2 {font-size:clamp(32px,3.2vw,54px)!important;text-wrap:balance}
+}

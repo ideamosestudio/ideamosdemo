@@ -37,6 +37,25 @@ export function Journey({message, company, goal}: {message: string; company: str
     if(conserveMotion()) main?.setAttribute("data-lite","");
     return ()=>main?.removeAttribute("data-lite");
   },[]);
+  useEffect(()=>{
+    const hero=document.querySelector<HTMLElement>("main[data-sector] > header");
+    if(!hero || conserveMotion()) return;
+    const motion=matchMedia("(prefers-reduced-motion: no-preference)");
+    const light=(event:PointerEvent)=>{
+      if(!motion.matches || event.pointerType!=="mouse") return;
+      const rect=hero.getBoundingClientRect();
+      hero.style.setProperty("--light-x",event.clientX-rect.left+"px");
+      hero.style.setProperty("--light-y",event.clientY-rect.top+"px");
+      hero.setAttribute("data-lit","");
+    };
+    const clear=()=>hero.removeAttribute("data-lit");
+    hero.addEventListener("pointermove",light);
+    hero.addEventListener("pointerleave",clear);
+    return ()=>{
+      hero.removeEventListener("pointermove",light);
+      hero.removeEventListener("pointerleave",clear);
+    };
+  },[]);
   // Keep the floating contact clear of controls without polling on scroll.
   useEffect(() => {
     const button = document.querySelector<HTMLElement>(".floating-whatsapp");
@@ -55,7 +74,7 @@ export function Journey({message, company, goal}: {message: string; company: str
         }
         button.toggleAttribute("data-obstructs", hits.size > 0);
       }, {rootMargin: `${edge-innerHeight}px 0px 0px ${edge-innerWidth}px`});
-      document.querySelectorAll("main a, main button, main summary, main fieldset, main select, main [role=radiogroup], main figcaption, main output, main input, main[data-sector] :is(h1, h2, h3, p, blockquote, li, #revision, #demo, #preguntas, #comparador, #caso, #asistente), #cotizador")
+      document.querySelectorAll("main a, main button, main summary, main fieldset, main select, main [role=radiogroup], main figcaption, main output, main input, main :is(h1, h2, h3, p, blockquote, li, #busqueda-ia), main[data-sector] :is(#revision, #demo, #preguntas, #comparador, #caso, #asistente), #cotizador")
         .forEach(el => area.observe(el));
       observer = area;
     };
