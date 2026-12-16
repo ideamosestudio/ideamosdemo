@@ -77,8 +77,8 @@ export default function IndustrialPage() {
           <a href="#seo-industrial">SEO industrial</a>
           <a href="#catalogo">Probar el catálogo</a>
           <a href="#opciones">Qué web elegir</a>
-          <a href="#alcance">Qué incluye</a>
           <a href="#proyectos">Proyectos</a>
+          <a href="#alcance">Qué incluye</a>
           <a href="#preguntas-industria">Preguntas frecuentes</a>
         </div>
       </nav>
@@ -122,19 +122,6 @@ export default function IndustrialPage() {
           </div>
         </div>
       </section>
-      <section className={s.scope} id="alcance">
-        <div className={s.wrap}>
-          <Assembly />
-          <div>
-            <p className={s.label}>Qué incluye</p>
-            <h2>Tu web industrial, <br/>pieza por pieza.</h2>
-            {scope.map(([title, copy], i) => <details key={title} name="industrial-scope">
-              <summary><span>0{i+1}</span>{title}</summary>
-              <p>{copy}</p>
-            </details>)}
-          </div>
-        </div>
-      </section>
       <section className={s.work} id="proyectos">
         <div className={s.wrap}>
           <h2>Proyectos industriales</h2>
@@ -153,6 +140,19 @@ export default function IndustrialPage() {
             </article>)}
           </div>
           <a className={s.link} href={asset("/portfolio/")}>Ver portfolio <ArrowIcon direction="right" /></a>
+        </div>
+      </section>
+      <section className={s.scope} id="alcance">
+        <div className={s.wrap}>
+          <Assembly />
+          <div>
+            <p className={s.label}>Qué incluye</p>
+            <h2>Tu web industrial, <br/>pieza por pieza.</h2>
+            {scope.map(([title, copy], i) => <details key={title} name="industrial-scope">
+              <summary><span>0{i+1}</span>{title}</summary>
+              <p>{copy}</p>
+            </details>)}
+          </div>
         </div>
       </section>
       <div className={s.faq} id="preguntas-industria"><ServiceGuide service="industrial" /></div>
