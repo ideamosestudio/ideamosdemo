@@ -288,5 +288,7 @@ test("el índice industrial lleva a secciones visibles y enlaza el servicio de t
     assert.ok(nav.includes('href="#' + id + '"'));
     assert.ok(html.includes('id="' + id + '"'));
   }
-  assert.match(html, /href="[^"]*\/tiendas-online\/">tienda online B2B/);
+  const options = html.split('id="opciones"')[1].split("</section>")[0];
+  assert.match(options, /href="[^"]*\/tiendas-online\/"[^>]*>.*?<h3>Tienda online B2B<\/h3>/s);
+  assert.equal((html.match(/name="industrial-scope"/g) ?? []).length, 3);
 });
