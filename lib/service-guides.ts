@@ -1,4 +1,16 @@
 export const serviceGuides = {
+  industrial: {
+    title: "Antes de diseñar tu sitio industrial",
+    intro: "Decisiones que conviene tomar con las áreas de ingeniería, ventas y marketing antes de armar el catálogo.",
+    questions: [
+      ["¿Podemos empezar con una sola línea de productos?", "Sí. Elegimos una familia representativa, definimos los campos de la ficha técnica y probamos el recorrido hasta la cotización. Esa primera línea sirve de modelo para incorporar las demás."],
+      ["¿Qué hacemos si hoy tenemos todo el catálogo en PDF?", "Revisamos los archivos con tu equipo. Llevamos al sitio los datos que el comprador necesita buscar y comparar, y dejamos los planos o manuales como descargas cuando corresponde."],
+      ["¿Podemos recibir pedidos de cotización sin publicar precios?", "Sí. Podemos asociar la consulta a un producto o a una selección de referencias. Tu equipo calcula el valor según volumen, especificaciones y condiciones de entrega."],
+      ["¿Cómo mantenemos actualizadas las fichas técnicas?", "Si cambian seguido, podemos incluir un panel para que tu equipo edite especificaciones y reemplace archivos. Si los datos viven en un sistema de gestión, evaluamos primero qué información permite sincronizar."],
+      ["¿Qué necesitan para presupuestar el proyecto?", "Nos ayuda conocer la cantidad de familias y productos, los idiomas, una ficha de ejemplo y cómo reciben los pedidos. Con eso definimos qué conviene incluir en la primera etapa, cuánto cuesta y qué plazo requiere."],
+    ],
+    related: ["web", "seo"],
+  },
   web: {
     title: "Antes de crear tu web",
     intro: "Resolvemos tus dudas sobre diseño web para empresas: qué incluye el proyecto, costos, plazos y cómo administrar tu sitio.",
@@ -8,7 +20,7 @@ export const serviceGuides = {
       ["¿Cuánto cuesta y cuánto tarda una página web?", "El costo y el plazo dependen de la cantidad de páginas, los textos e imágenes disponibles, las integraciones y las revisiones. Para cotizar tu web, contanos qué necesita resolver tu empresa y si ya tenés un dominio o un sitio existente."],
       ["¿La web incluye posicionamiento en Google?", "La estructura, los títulos y el contenido son la base para que Google entienda tu web. Definimos ese alcance en la propuesta. Competir por búsquedas comerciales requiere además un trabajo sostenido de SEO; publicar el sitio no garantiza una posición determinada."],
     ],
-    related: ["shop", "seo"],
+    related: ["industrial", "shop", "seo"],
   },
   shop: {
     title: "Antes de lanzar tu tienda",
@@ -47,6 +59,7 @@ export const serviceGuides = {
 
 export type ServiceGuideKey = keyof typeof serviceGuides;
 export const serviceLinks = {
+  industrial: { href: "/diseno-web-industrial/", label: "Diseño web industrial" },
   web: { href: "/diseno-web-autoadministrable/", label: "Diseño web profesional para empresas" },
   shop: { href: "/tiendas-online/", label: "Desarrollo de tiendas online" },
   seo: { href: "/posicionamiento-web/", label: "Posicionamiento SEO y Google Ads" },
