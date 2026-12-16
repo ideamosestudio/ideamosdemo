@@ -1,8 +1,9 @@
 "use client";
 
+import {Profile, Simulator} from "./Experience";
 import Planner from "./Planner";
 import { Journey, measure } from "./Journey";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import ArrowIcon from "../../components/ArrowIcon";
 import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
 import s from "./industrial.module.css";
@@ -63,7 +64,7 @@ const goals = [
 
 export default function ProjectBrief() {
   const [selected, setIndex] = useState<number | null>(null);
-  const [company, setCompany] = useState("");
+  const {company,setCompany}=useContext(Profile);
   const profile = profiles.find(item => item.name === company);
   const index = selected ?? 0;
   const goal = goals[index];
@@ -107,5 +108,6 @@ export default function ProjectBrief() {
         <small>Se abre WhatsApp con tu consulta lista para enviar.</small>
       </div>
     </div>
+    <div className={s.wrap}><Simulator /></div>
   </section><Planner profiles={profiles} goals={goals} company={company} selected={selected} /></>;
 }

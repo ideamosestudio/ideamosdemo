@@ -1,7 +1,7 @@
 "use client";
 
 import ArrowIcon from "../../components/ArrowIcon";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
 import { measure } from "./Journey";
 import s from "./industrial.module.css";
@@ -44,6 +44,25 @@ export default function Planner({profiles, goals, company, selected}: Props) {
   const [answers, setAnswers] = useState<number[]>([]);
   const [extra, setExtra] = useState<string[]>([]);
   const [error, setError] = useState(false);
+  const stage = useRef(0);
+  const source = useRef("directo");
+  useEffect(() => {
+    const track = (e:MouseEvent) => {
+      const link=e.target instanceof Element && e.target.closest("a");
+      if(link && ["#diagnostico","#cotizador"].includes(link.hash))
+        source.current=link.dataset.origin || "indice";
+    };
+    const exit=()=> {
+      if(stage.current) measure("planner_exit",{step:stage.current,placement:source.current});
+    };
+    window.addEventListener("pagehide",exit);
+    document.addEventListener("click",track);
+    return ()=>{window.removeEventListener("pagehide",exit);document.removeEventListener("click",track)};
+  },[]);
+  function start(){
+    if(!stage.current) measure("planner_start",{placement:source.current});
+    stage.current=step+1;
+  }
   const address = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const options = [profiles.map(p => p.name), goals.map(g => g.need), sizes, features];
@@ -51,6 +70,8 @@ export default function Planner({profiles, goals, company, selected}: Props) {
   const [who, why, count] = indices;
   const featuresText = extra.join(", ") || "A definir con Ideamos";
   function move(next: number) {
+    start();
+    stage.current=next+1;
     setStep(next);
     measure("planner_step", {step: next + 1});
     requestAnimationFrame(() => {
@@ -70,6 +91,7 @@ export default function Planner({profiles, goals, company, selected}: Props) {
               <input type={step === 3 ? "checkbox" : "radio"} name={"step-" + step}
                 checked={step === 3 ? extra.includes(value) : indices[step] === i}
                 onChange={event => {
+                  start();
                   if (step === 3) setExtra(event.target.checked ? [...extra,value] : extra.filter(f => f !== value));
                   else { const next = [...answers]; next[step] = i; setAnswers(next); }
                 }} />{value}
@@ -86,12 +108,12 @@ export default function Planner({profiles, goals, company, selected}: Props) {
           {step < 4 ? <button className={s.button} disabled={step < 3 && indices[step] < 0}
             onClick={() => {setAnswers(indices.map((v,i) => i <= step ? v : answers[i])); move(step + 1);}}>
             {step === 3 ? "Ver recomendación" : "Continuar"} <ArrowIcon direction="right" /></button>
-            : <button className={s.button} onClick={() => consult("cotizador",[
+            : <button className={s.button} onClick={() => {stage.current=0; measure("planner_request",{placement:source.current,company:profiles[who].name,goal:why,scope:count}); consult("cotizador",[
               "Hola, Ideamos. Quisiera un presupuesto para mi web industrial.", profiles[who].name,
               goals[why].need, "Productos o servicios: " + sizes[count], "Funciones: " + featuresText,
               "¿Qué inversión y plazos estiman?",
-            ].join("\n"))}>Pedir presupuesto <ArrowIcon /></button>}
-          {step === 4 && <button onClick={() => {setAnswers([-1,-1,-1]); setExtra([]); move(0);}}>Reiniciar</button>}
+            ].join("\n"))}}>Pedir presupuesto <ArrowIcon /></button>}
+          {step === 4 && <button onClick={() => {setAnswers([-1,-1,-1]); setExtra([]); move(0); stage.current=0;}}>Reiniciar</button>}
         </div>
       </div>
       <div id="diagnostico" className={s.review}>
@@ -102,6 +124,7 @@ export default function Planner({profiles, goals, company, selected}: Props) {
           event.preventDefault();
           const site = publicSite(address.current?.value ?? "");
           setError(!site);
+          if (site) measure("diagnosis_request",{placement:source.current});
           if (site) consult("diagnostico","Hola, Ideamos. Quiero un diagnóstico gratuito de mi web industrial. ¿Qué mejorarían primero para generar más consultas?\n" + site);
         }}>
           <label htmlFor="industrial-url">Dirección pública de tu web</label>

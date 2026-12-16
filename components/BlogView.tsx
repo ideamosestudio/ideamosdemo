@@ -1,3 +1,5 @@
+import {projects} from "../lib/industrial-cases";
+import {industrialPosts} from "../lib/blog-industrial";
 import SiteHeader from "./SiteHeader";
 import { SharedFooter } from "./SharedHomeSections";
 import { publishedDate, modifiedDate, formatBlogDate, blogCategories, blogPosts, type BlogPost } from "../lib/blog";
@@ -6,6 +8,7 @@ import { SITE_URL } from "../lib/seo";
 const href = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 const imageSet = (post: BlogPost) => `${href(post.image.replace(".webp", "-640.webp"))} 640w, ${href(post.image)} 1200w`;
 export default function BlogView({ post, category }: { post?: BlogPost; category?: typeof blogCategories[number] }) {
+  const relatedCase = post?.industrial ? projects.find(p=>industrialPosts[p.guide].slug===post.slug) : undefined;
   const topic = category ?? blogCategories.find(c => c.slug === post?.category);
   const title = post?.title ?? category?.title ?? "Ideas para tu próxima web";
   const description = post?.intro ?? category?.description ?? "Guías prácticas para tomar mejores decisiones sobre el diseño web de tu empresa y tu tienda online. Sin vueltas: qué preparar, qué preguntar y cómo empezar.";
@@ -27,7 +30,7 @@ export default function BlogView({ post, category }: { post?: BlogPost; category
         <p className="blog-eyebrow">{post ? "GUÍA PRÁCTICA" : "BLOG · IDEAMOS"}</p>
         <h1>{post || category ? title : <>Ideas para tu<br/><em>próxima web.</em></>}</h1>
         <p className="blog-intro">{description}</p>
-        {post && <p className="blog-byline">Por Ideamos · Publicado el <time dateTime={publishedDate(post)}>{formatBlogDate(publishedDate(post))}</time>{modifiedDate(post) !== publishedDate(post) && <> · Actualizado el <time dateTime={modifiedDate(post)}>{formatBlogDate(modifiedDate(post))}</time></>}</p>}
+        {post && <p className="blog-byline">Por el equipo de Ideamos · Publicado el <time dateTime={publishedDate(post)}>{formatBlogDate(publishedDate(post))}</time>{(post.industrial || modifiedDate(post) !== publishedDate(post)) && <> · {post.industrial ? "Revisado el" : "Actualizado el"} <time dateTime={modifiedDate(post)}>{formatBlogDate(modifiedDate(post))}</time></>}</p>}
         {!post && <nav className="blog-topics" aria-label="Temas del blog">{blogCategories.map(c => <a key={c.slug} href={href(`/blog/${c.slug}/`)} aria-current={category === c ? "page" : undefined}>{c.slug === "tiendas-online" ? "Tiendas online" : "Diseño web"}</a>)}</nav>}
       </header>
       {post && <div className="blog-reading">
@@ -35,8 +38,8 @@ export default function BlogView({ post, category }: { post?: BlogPost; category
         <article className="blog-article" aria-label={title}>
           <figure className="blog-cover"><img src={href(post.image)} srcSet={imageSet(post)} sizes="(max-width:800px) calc(100vw - 48px), 740px" alt={post.imageAlt} width="1200" height="686" loading="lazy" decoding="async" /></figure>
           {post.sections.map((s, i) => <section key={s.title} id={`seccion-${i + 1}`}><span className="blog-section-number" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h2>{s.title}</h2>{s.paragraphs.map(p => <p key={p}>{p}</p>)}{s.checklist && <div className="blog-checklist"><h3>Tu lista de verificación</h3><ul>{s.checklist.map(item => <li key={item}>{item}</li>)}</ul></div>}</section>)}
-          {post.source && <p className="blog-source">Para ampliar: <a href={post.source.url}>{post.source.label}</a>.</p>}
-          <aside className="blog-cta"><h2>{post.category === "tiendas-online" ? "Preparemos tu tienda online" : "Pensemos la web de tu empresa"}</h2><p>Contanos qué necesitás y qué tenés preparado. Podemos ayudarte a definir el alcance y los próximos pasos.</p>{post.industrial ? <a href={href("/diseno-web-industrial/#cotizador")}>Pedí un presupuesto para tu web industrial</a> : <a href={href(topic!.service)}>Conocé nuestro servicio de {post.category === "tiendas-online" ? "tiendas online" : "diseño web"}</a>}<a href={href("/portfolio/")}>Explorá proyectos de nuestro portfolio</a><a href={href("/contacto/")}>Hablemos de tu proyecto</a></aside>
+          {post.source && <p className="blog-source">Fuente técnica · <a href={post.source.url}>{post.source.label}</a>.</p>}
+          <aside className="blog-cta">{relatedCase && <a href={href("/casos-de-exito/"+relatedCase.image+"/")}>Caso {relatedCase.name} · {relatedCase.subject}</a>}<h2>{post.category === "tiendas-online" ? "Preparemos tu tienda online" : "Pensemos la web de tu empresa"}</h2><p>Contanos qué necesitás y qué tenés preparado. Podemos ayudarte a definir el alcance y los próximos pasos.</p>{post.industrial ? <a href={href("/diseno-web-industrial/#cotizador")}>Pedí un presupuesto para tu web industrial</a> : <a href={href(topic!.service)}>Conocé nuestro servicio de {post.category === "tiendas-online" ? "tiendas online" : "diseño web"}</a>}<a href={href("/portfolio/")}>Explorá proyectos de nuestro portfolio</a><a href={href("/contacto/")}>Hablemos de tu proyecto</a></aside>
         </article>
       </div>}
       <section className="blog-list" aria-labelledby="blog-list-title"><h2 id="blog-list-title">{post ? "Seguí leyendo" : "Guías para decidir con claridad"}</h2><div className="blog-cards">{posts.map((p, i) => <article key={p.slug}>

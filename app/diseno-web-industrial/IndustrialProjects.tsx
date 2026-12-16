@@ -1,55 +1,12 @@
 "use client";
 
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
+import {projects} from "../../lib/industrial-cases";
+import {measure} from "./Journey";
 import ArrowIcon from "../../components/ArrowIcon";
 import s from "./projects.module.css";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const projects = [
-  {
-    name: "KRK Latinoamericana", image: "krk-latinoamericana",
-    url: "https://ideamosestudio.github.io/krk-latinoamericana/",
-    headline: "Una pieza o una planta entera",
-    copy: "Quien busca un componente para una cinta transportadora y quien proyecta una terminal portuaria llegan con preguntas distintas. Separamos esos recorridos en un menú en español e inglés.",
-    category: "Ingeniería · Sitio bilingüe",
-  },
-  {
-    name: "ALMAT Cerramientos", image: "almat",
-    url: "https://almatcerramientos.com.ar/",
-    headline: "La abertura en su contexto",
-    copy: "Abrimos con una vista del ambiente terminado. Después, cinco líneas de servicio guían la elección, desde aberturas de aluminio hasta vidrios templados, cada una con su acceso a consulta.",
-    category: "Aberturas · Fabricación a medida",
-  },
-  {
-    name: "Redmix", image: "redmix",
-    url: "https://redmix.com.ar/",
-    headline: "Todo lo que hace falta en obra",
-    copy: "Un pedido de hormigón puede incluir el traslado de la bomba y el bombeo. Distinguimos los tres servicios y sumamos consultas por WhatsApp para cada tipo de hormigón, como H17 o H21.",
-    category: "Construcción · Hormigón elaborado",
-  },
-  {
-    name: "Mosaicos MC", image: "mosaicos-mc-web",
-    url: "https://estudioideamos.github.io/mosaicos-mc-web/",
-    headline: "Primero, el lugar",
-    copy: "Para elegir un piso, a veces es más fácil empezar por el ambiente. Diseñamos siete entradas, del living a la vereda, que llevan a las líneas de producto, las obras y las descargas.",
-    category: "Arquitectura · Revestimientos",
-  },
-  {
-    name: "CYL Neumáticos", image: "cylsa",
-    url: "https://www.cylneumaticos.com.ar/",
-    headline: "De la ruta al trabajo en obra",
-    copy: "Organizamos el catálogo de CYL S.A. en cuatro líneas según el uso. Quien equipa una flota o una máquina vial puede explorar su línea de neumáticos en 3D y pedir una cotización.",
-    category: "Transporte y maquinaria",
-  },
-  {
-    name: "MR Ingeniería", image: "mr-ingenieria-estructural",
-    url: "https://mringenieriaestructural.com.ar/",
-    headline: "Qué hay detrás de cada estructura",
-    copy: "Reunimos obras de hormigón armado y estructuras metálicas en una galería. Así, quien busca un estudio de cálculo puede ver proyectos similares al suyo antes de consultar.",
-    category: "Ingeniería estructural",
-  },
-];
-
 const total = projects.length;
 
 export default function IndustrialProjects() {
@@ -65,6 +22,12 @@ export default function IndustrialProjects() {
   const gallery = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const touch = useRef<{x:number; y:number} | null>(null);
+
+  const move = useCallback((step: number) => {
+    setPaused(true);
+    measure("project_select",{project:projects[(active+step+total)%total].image});
+    setTurn(i => i + step);
+  }, [active]);
 
   useEffect(() => {
     const node = stage.current;
@@ -129,12 +92,7 @@ export default function IndustrialProjects() {
     }
     node.addEventListener("wheel", wheel, { passive: false });
     return () => node.removeEventListener("wheel", wheel);
-  }, [active, ready]);
-
-  function move(step: number) {
-    setPaused(true);
-    setTurn(i => i + step);
-  }
+  }, [active, ready, move]);
 
   return <section id="proyectos" ref={gallery} className={s.gallery} aria-labelledby="industrial-projects"
     data-ready={ready} onKeyDown={event => {
@@ -209,7 +167,7 @@ export default function IndustrialProjects() {
             <p>{project.copy}</p>
             <div className={s.links}>
               <a href={project.url} target="_blank" rel="noopener noreferrer" onFocus={() => setPaused(true)}>Ver sitio <ArrowIcon /></a>
-              <a href={base + "/portfolio/"}><span>Portfolio<span className={s.fullLabel}> completo</span></span> <ArrowIcon direction="right" /></a>
+              <a href={base + "/casos-de-exito/" + project.image + "/"}>Ver caso <ArrowIcon direction="right" /></a>
             </div>
           </div>
         </article>;

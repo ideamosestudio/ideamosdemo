@@ -1,0 +1,16 @@
+.story {background:#101012;color:#fff;font:18px/1.6 Roboto,Arial,sans-serif}
+.story :is(header,article,nav) {padding:clamp(52px,7vw,120px) max(7vw,(100vw - 1280px)/2);display:grid;grid-template-columns:40% 53%;gap:7%;align-items:center}
+.story header {padding-top:clamp(120px,12vw,200px);background:radial-gradient(ellipse at 76% 90%,#59301d,transparent 55%)}
+.story img {width:100%;height:auto;border-radius:15px;box-shadow:0 22px 60px #0008}
+.story :is(h1,h2,h3) {font:800 clamp(38px,4vw,72px)/1.04 "Gilroy ExtraBold",Arial,sans-serif;letter-spacing:-.045em;margin:22px 0;overflow-wrap:anywhere}
+.story h2 {font-size:clamp(32px,3.2vw,52px);margin:0}
+.story h3 {font-size:26px}
+.story em {color:#ff6217;font-style:normal}
+.story article {background:#faf9f6;color:#181818;align-items:start}
+.story a {font:600 16px/1.5 Poppins,Arial,sans-serif;color:#ff965a;text-decoration:underline;text-underline-offset:5px;display:inline-block;padding:12px 0}
+.story article a {color:#a53800;margin-top:18px}
+.story nav a:last-child {justify-self:end;background:#ff7025;color:#111;border-radius:40px;padding:16px 22px;text-decoration:none}
+@media(max-width:850px){
+.story :is(header,article,nav){grid-template-columns:100%;gap:26px}
+.story nav a:last-child {justify-self:center}
+}

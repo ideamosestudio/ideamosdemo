@@ -44,7 +44,11 @@ export const industrialPosts: BlogPost[] = [
           "Preguntá por qué quedaron pendientes los otros tres pedidos viables. Si los tres esperaban una aclaración sobre medidas, probá sumar un esquema al lado de la tabla. Volvé a revisar el recorrido durante un período comparable y registrá si hay menos intercambios antes de cotizar."
         ]
       }
-    ]
+    ],
+    "source": {
+      "label": "Google Search Console · Informe de rendimiento",
+      "url": "https://support.google.com/webmasters/answer/7576553?hl=es"
+    }
   },
   {
     "industrial": true,
@@ -90,7 +94,11 @@ export const industrialPosts: BlogPost[] = [
           "Pedí que una persona de ventas abra una ficha desde el teléfono, elija una variante y envíe una consulta de prueba. Confirmá que reciba el código correcto. Después pedile a alguien de administración que actualice esa ficha sin ayuda. Incorporá ambas pruebas a los criterios de entrega."
         ]
       }
-    ]
+    ],
+    "source": {
+      "label": "NIC Argentina · Aranceles de dominios",
+      "url": "https://nic.ar/es/dominios/aranceles"
+    }
   },
   {
     "industrial": true,
@@ -185,7 +193,11 @@ export const industrialPosts: BlogPost[] = [
           "Empezá por la familia que produce más consultas por referencias equivocadas. Durante las semanas siguientes, anotá cuántos pedidos llegan con el código completo y cuántos necesitan una llamada para confirmar el modelo. Esa comparación te va a orientar sobre qué digitalizar después."
         ]
       }
-    ]
+    ],
+    "source": {
+      "label": "W3C · Tablas de datos accesibles",
+      "url": "https://www.w3.org/WAI/tutorials/tables/"
+    }
   },
   {
     "industrial": true,
@@ -230,6 +242,10 @@ export const industrialPosts: BlogPost[] = [
           "Compará pedidos de complejidad parecida. Una operación con veinte referencias requiere más revisión que una reposición de un solo artículo. Si el mayor retraso sigue siendo confirmar el stock, ya tenés un motivo concreto para evaluar una integración con el sistema de gestión."
         ]
       }
-    ]
+    ],
+    "source": {
+      "label": "W3C · Diseño de formularios accesibles",
+      "url": "https://www.w3.org/WAI/tutorials/forms/"
+    }
   }
 ];

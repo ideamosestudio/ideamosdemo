@@ -49,7 +49,7 @@ export function Journey({message, company, goal}: {message: string; company: str
         }
         button.toggleAttribute("data-obstructs", hits.size > 0);
       }, {rootMargin: `${edge-innerHeight}px 0px 0px ${edge-innerWidth}px`});
-      document.querySelectorAll("main a, main button, main summary, main fieldset, main select, main [role=radiogroup], main figcaption, #cotizador")
+      document.querySelectorAll("main a, main button, main summary, main fieldset, main select, main [role=radiogroup], main figcaption, main input, #cotizador")
         .forEach(el => area.observe(el));
       observer = area;
     };
@@ -72,6 +72,7 @@ export function Journey({message, company, goal}: {message: string; company: str
     function click(event: MouseEvent) {
       const link = event.target instanceof Element && event.target.closest("a");
       if (!link || event.defaultPrevented) return;
+      if (link.dataset.origin) measure("tool_cta",{placement:link.dataset.origin,destination:link.hash.slice(1)});
       if (link.hostname === "wa.me") {
         const section = link.closest("section");
         const placement = section?.id || (section ? "hero" : link.closest("footer") ? "footer" : "floating");

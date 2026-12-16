@@ -1,3 +1,4 @@
+import { Personalize, Sector, Pitch, SearchDemo, Comparison } from "./Experience";
 import { industrialPosts } from "../../lib/blog-industrial";
 import { testimonials } from "../../lib/testimonials";
 import Surface from "./Surface";
@@ -43,14 +44,14 @@ export default function IndustrialPage() {
   return <>
     <PageStructuredData name="Diseño web industrial" description={description} path={path} serviceType="Diseño web para fabricantes y proveedores industriales B2B" />
     <SiteHeader />
-    <main className={s.page} data-native-scroll>
+    <Personalize><main className={s.page} data-native-scroll>
       <div className={s.progress} aria-hidden="true" />
       <section className={s.hero} id="hero">
         <div className={s.wrap}>
           <div className={s.intro}>
-            <p className={s.label}>Ideamos · Argentina</p>
+            <Sector />
             <h1>Diseño web <br/><em>industrial.</em></h1>
-            <p className={s.lead}>Que te encuentren cuando buscan lo que fabricás. Que entiendan por qué elegirte. Que te pidan una cotización.</p>
+            <Pitch />
             <div className={s.actions}>
               <a className={s.button} href={contact} aria-label="Quiero más consultas comerciales"><span>Quiero más consultas<span className={s.qualifier}> comerciales</span></span> <ArrowIcon /></a>
               <a className={s.link} href="#catalogo">Probar el catálogo <ArrowIcon direction="down" /></a>
@@ -85,10 +86,12 @@ export default function IndustrialPage() {
             <p className={s.body}>Organizamos tu web según cómo busca un comprador industrial. Por aplicación, por medida o por proceso.</p>
             <a className={s.link} href={asset("/posicionamiento-web/")}>Cómo trabajamos el SEO <ArrowIcon /></a>
           </div>
+          <div>
           <div className={s.searches}>
             {["Rodillos para cintas transportadoras", "Rodillo de acero de 600 mm", "Mecanizado CNC bajo plano"].map((query, index) =>
               <div key={query}><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>{index === 0 ? <TypedSearch query={query} /> : query}</div>
             )}
+          </div><SearchDemo />
           </div>
         </div>
       </section>
@@ -137,6 +140,7 @@ export default function IndustrialPage() {
       <IndustrialProjects />
       <section className={s.voices} id="clientes" aria-labelledby="voces">
         <div className={s.wrap}>
+          <Comparison />
           <h2 className={s.label} id="voces">En palabras de nuestros clientes</h2>
           <div className={s.quotes}>
             {testimonials.filter(person => ["Pablo Avila", "Rodolfo Merino"].includes(person.name)).map(person =>
@@ -170,7 +174,7 @@ export default function IndustrialPage() {
           <a className={s.button} href={contact}>Hablemos por WhatsApp <ArrowIcon /></a>
         </div>
       </section>
-    </main>
+    </main></Personalize>
     <SharedFooter />
   </>;
 }

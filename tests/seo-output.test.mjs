@@ -44,7 +44,7 @@ test("sitemap profesional: solo páginas públicas y prioridades válidas", asyn
   assert.doesNotMatch(xml, /\/test2?\//i);
   assert.match(xml, /<priority>1<\/priority>/);
   assert.match(xml, /<priority>0\.95<\/priority>/);
-  assert.equal((xml.match(/<url>/g) ?? []).length, pagePaths.length + 16);
+  assert.equal((xml.match(/<url>/g) ?? []).length, pagePaths.length + 21);
 });
 
 test("las guías comerciales son HTML indexable y enlazan recursos reales", async () => {
@@ -122,7 +122,7 @@ test("el sitemap enlaza archivos publicados y usa fechas de contenido", async ()
     const path = new URL(url).pathname.replace(/^\//, "");
     await access(new URL(`${path}index.html`, out));
   }
-  assert.equal((xml.match(/<lastmod>/g) ?? []).length, 22);
+  assert.equal((xml.match(/<lastmod>/g) ?? []).length, 27);
   assert.doesNotMatch(xml, /2026-10-01|portfoliotest/);
 });
 
@@ -303,15 +303,15 @@ test("el índice industrial lleva a secciones visibles y enlaza el servicio de t
 });
 
 
-test("la sección industrial conserva las búsquedas y los seis proyectos en el HTML", async () => {
+test("la sección industrial conserva las búsquedas y los cinco proyectos en el HTML", async () => {
   const html = await readFile(new URL("diseno-web-industrial/index.html", out), "utf8");
   assert.match(html, /Rodillos para cintas transportadoras/);
   const portfolio = html.split('id="proyectos"')[1].split("</section>")[0];
-  for (const name of ["KRK Latinoamericana", "ALMAT Cerramientos", "Redmix", "Mosaicos MC", "CYL Neumáticos", "MR Ingeniería"]) {
+  for (const name of ["KRK Latinoamericana", "ALMAT Cerramientos", "Redmix", "CYL Neumáticos", "MR Ingeniería"]) {
     assert.ok(portfolio.includes(name), name);
   }
   assert.match(portfolio, /href="https:\/\/almatcerramientos\.com\.ar\/"/);
-  assert.equal(portfolio.match(/<article /g)?.length, 6);
+  assert.equal(portfolio.match(/<article /g)?.length, 5);
   for (const [slug, domain] of [["cylsa", "www.cylneumaticos.com.ar"], ["mr-ingenieria-estructural", "mringenieriaestructural.com.ar"]]) {
     const image = "portfolio/assets/thumbLarge-" + slug + ".webp";
     const card = portfolio.split("</article>").find(item => item.includes(image));
@@ -362,7 +362,7 @@ test("la página industrial ofrece imágenes livianas para celulares", async () 
   }
   const projects = main.split('id="proyectos"')[1].split("</section>")[0];
   const thumbs = new Set([...projects.matchAll(/portfolio\/assets\/thumb-[\w-]+\.webp/g)].map(match => match[0]));
-  assert.equal(thumbs.size, 6);
+  assert.equal(thumbs.size, 5);
   for (const thumb of thumbs) await access(new URL(thumb, out));
 });
 
@@ -378,4 +378,20 @@ test("las guías industriales enlazan el presupuesto y las piezas están disponi
   for (const part of ["eje", "rodamiento"]) await access(new URL("media/" + part + ".webp", out));
   assert.match(main, /id="industrial-url"/);
   assert.match(main, /Quiero un diagnóstico gratuito/);
+});
+
+test("los casos industriales tienen rutas propias y vínculos de ida y vuelta",async()=>{
+  const html=await readFile(new URL("diseno-web-industrial/index.html",out),"utf8");
+  const sitemap=await readFile(new URL("sitemap.xml",out),"utf8");
+  for (const slug of ["krk-latinoamericana","almat","redmix","cylsa","mr-ingenieria-estructural"]){
+    const path="casos-de-exito/"+slug+"/";
+    for (const source of [html,sitemap]) assert.ok(source.includes(path));
+    const page=await readFile(new URL(path+"index.html",out),"utf8");
+    assert.ok(page.includes('rel="canonical" href="https://ideamos.com.ar/'+path+'"'));
+    const guide=page.match(/href="[^"]*?(\/blog\/diseno-web-profesional\/[^/"]+\/)"/)[1];
+    const article=await readFile(new URL(guide.slice(1)+"index.html",out),"utf8");
+    assert.ok(article.includes(path));
+    assert.match(article,/Revisado el/);
+  }
+  for (const version of ["antes","despues"]) await access(new URL("media/redmix-"+version+".webp",out));
 });
