@@ -7,6 +7,7 @@ import s from "./industrial.module.css";
 
 const goals = [
   {
+    art: "consulta",
     need: "Quiero que encuentren mi empresa con IA.",
     title: "¿La IA sabe qué fabricás?",
     plan: "Si alguien le pide a ChatGPT o Gemini proveedores de tu rubro, ¿aparecés? Revisemos una búsqueda real y qué datos faltan en tu web para identificar tus productos y sus usos.",
@@ -14,6 +15,7 @@ const goals = [
     subject: "revisar cómo aparece mi empresa en las búsquedas con IA",
   },
   {
+    art: "busqueda",
     need: "Quiero atraer más clientes desde Google.",
     title: "Que te encuentren por lo que fabricás.",
     plan: "Tu cliente quizás no conoce tu marca, pero sabe qué pieza necesita. Diseñamos páginas para las búsquedas por aplicación, medida y material.",
@@ -21,6 +23,7 @@ const goals = [
     subject: "atraer compradores industriales desde Google",
   },
   {
+    art: "pedido",
     need: "Quiero recibir pedidos listos para cotizar.",
     title: "Del «¿precio?» al pedido completo.",
     plan: "En vez de pedir los datos por partes, recibí el modelo, las medidas y la cantidad en un solo mensaje. Diseñamos el catálogo a partir de lo que ventas necesita para cotizar.",
@@ -28,6 +31,7 @@ const goals = [
     subject: "armar un catálogo industrial con pedidos de cotización",
   },
   {
+    art: "rediseno",
     need: "Quiero renovar la web de mi empresa.",
     title: "Que tu web esté a la altura de tu planta.",
     plan: "Mostrá qué podés fabricar, en qué escala y para quién. Rediseñamos tu sitio con procesos y trabajos reales para que el comprador pueda evaluarte como proveedor.",
@@ -56,7 +60,7 @@ export default function ProjectBrief() {
         <div aria-live="polite" aria-atomic="true">
           <div className={s.solution} key={index}>
             <h3>{goal.title}</h3>
-            <img src={(process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/media/industrial-consulta.webp"}
+            <img src={(process.env.NEXT_PUBLIC_BASE_PATH ?? "") + `/media/industrial-${goal.art}.webp`}
               width="440" height="440" alt="" loading="lazy" decoding="async" />
           </div>
           <p>{goal.plan}</p>

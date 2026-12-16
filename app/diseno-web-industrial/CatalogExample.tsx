@@ -3,6 +3,18 @@
 import { useState } from "react";
 import s from "./industrial.module.css";
 
+function Switches<T extends string | number>({label, name, values, value, change}: {
+  label: string; name: string; values: T[]; value: T; change: (next: T) => void;
+}) {
+  return <fieldset>
+    <legend>{label}</legend>
+    <div>{values.map(item => <label key={item}>
+      <input type="radio" name={name} checked={item === value} onChange={() => change(item)} />
+      <span>{item}</span>
+    </label>)}</div>
+  </fieldset>;
+}
+
 export default function CatalogExample() {
   const [length, setLength] = useState(600);
   const [finish, setFinish] = useState("Acero galvanizado");
@@ -45,15 +57,9 @@ export default function CatalogExample() {
       </svg>
     </div>
     <div className={s.controls}>
-      <label>Largo<select value={length} onChange={e => setLength(Number(e.target.value))}>
-        {[400,600,800].map(n => <option key={n} value={n}>{n} mm</option>)}
-      </select></label>
-      <label>Cantidad<select value={units} onChange={e => setUnits(Number(e.target.value))}>
-        {[6,12,24,48].map(n => <option key={n}>{n}</option>)}
-      </select></label>
-      <label>Material<select value={finish} onChange={e => setFinish(e.target.value)}>
-        <option>Acero galvanizado</option><option>Acero inoxidable</option>
-      </select></label>
+      <Switches name="roller-length" label="Largo · mm" values={[400,600,800]} value={length} change={setLength} />
+      <Switches name="roller-units" label="Cantidad" values={[6,12,24,48]} value={units} change={setUnits} />
+      <Switches name="roller-material" label="Material" values={["Acero galvanizado","Acero inoxidable"]} value={finish} change={setFinish} />
     </div>
     <p className={s.quote} aria-live="polite" aria-atomic="true">
       <strong>Vista previa del pedido</strong>

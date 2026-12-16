@@ -21,7 +21,7 @@
     rotateX(-6deg) translateZ(calc(0px - var(--radius))) rotateY(var(--orbit))
     translateZ(var(--radius)) rotateY(calc(0deg - var(--orbit))) rotateX(6deg)
     translateZ(var(--lift, 0px)) rotateY(var(--face, 0deg)) rotateX(var(--tilt, 0deg));
-  transform-origin:center; transition: transform 1.15s cubic-bezier(.42,.04,.2,1), opacity 1s, filter 1s, box-shadow .8s;
+  transform-origin:center; transition: transform 1.05s cubic-bezier(.35,.02,.18,1), opacity 1s, filter 1s, box-shadow .8s;
 }
 .slide[data-position="0"] { z-index:3; }
 /* The light spill and contact shadow stay on the floor as the screens move. */
@@ -39,7 +39,7 @@
 .gallery[data-ready=true] .slide[data-position="0"] .screen a {
   --lift: 42px; --tilt: 5deg;
   border-color:#545152;
-  box-shadow:0 -1px 0 #ddd9d5, 0 3px 0 #363435, 0 6px 0 #191719, 0 7px 1px #ff975984, 0 26px 32px #000b, 0 16px 60px #ff661d33;
+  box-shadow:0 -1px 0 #ddd9d5, 0 3px 0 #363435, 0 6px 0 #191719, 0 7px 1px #ff975984, 0 17px 18px -8px #000c, 0 44px 40px -16px #000e, 0 10px 64px #ff661d40;
 }
 .gallery[data-ready=true] .slide[data-position="1"] .screen a { box-shadow:-1px 0 #ddd, -8px 0 #565254, -12px 0 #181619, -22px 18px 40px #0009; }
 .gallery[data-ready=true] .slide[data-position="3"] .screen a { box-shadow:1px 0 #ddd, 8px 0 #565254, 12px 0 #181619, 22px 18px 40px #0009; }
@@ -71,7 +71,7 @@
 .gallery[data-ready=true] .slide { pointer-events:none; }
 .gallery[data-ready=true] .screen a { pointer-events:auto; }
 .slide img.reflection { display:none; }
-.gallery[data-ready=true] .slide:not([data-position="0"]) .screen a { opacity:.86; filter:brightness(.74) saturate(.8); }
+.gallery[data-ready=true] .slide:not([data-position="0"]) .screen a { opacity:.8; filter:brightness(.65) saturate(.75); }
 .slide[data-position="1"], .slide[data-position="3"] { z-index:2; }
 .gallery[data-ready=true] .slide[data-position="1"] .screen a { --face: 46deg; }
 .gallery[data-ready=true] .slide[data-position="3"] .screen a { --face: -46deg; }
@@ -88,7 +88,7 @@
 .links a:first-child:hover { background:#ff9257; }
 .links a:last-child:hover { color:#ff975c; }
 .gallery[data-ready=true] .slide:not([data-position="0"]) .caption { visibility:hidden; }
-.gallery[data-ready=true] .slide[data-position="0"] .caption { animation:caption .5s .35s ease-out backwards; }
+.gallery[data-ready=true] .slide[data-position="0"] .caption { animation:caption .48s .3s var(--ease) backwards; }
 @keyframes reflection { from { opacity:0; } }
 @keyframes caption { from { opacity:0; transform:translateY(5px); } }
 .controls { display:flex; align-items:center; justify-content:center; gap:14px; }
@@ -156,4 +156,9 @@
 .gallery[data-ready=true] .slide:not([data-position="0"]) .external { visibility:hidden; }
 @media(max-width:760px) {
   .external { width:30px; height:30px; right:8px; bottom:8px; font-size:14px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .controls button, .links a { transition: transform var(--feedback), background-color var(--feedback), color var(--feedback); }
+  .controls button:hover, .links a:hover { transform: translateY(-3px); }
+  .controls button:active, .links a:active { transform: scale(.96); }
 }

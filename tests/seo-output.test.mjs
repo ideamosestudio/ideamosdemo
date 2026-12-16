@@ -313,3 +313,16 @@ test("la sección industrial conserva las búsquedas y los cuatro proyectos en e
   assert.match(portfolio, /href="https:\/\/almatcerramientos\.com\.ar\/"/);
   await access(new URL("portfolio/assets/thumbLarge-almat.webp", out));
 });
+
+test("el catálogo industrial ofrece tres grupos de opciones y las ilustraciones de cada objetivo", async () => {
+  const html = await readFile(new URL("diseno-web-industrial/index.html", out), "utf8");
+  const catalog = html.split('id="catalogo"')[1].split("</section>")[0];
+  for (const [name, count] of [["length", 3], ["units", 4], ["material", 2]]) {
+    const inputs = catalog.match(new RegExp('<input[^>]*name="roller-' + name + '"[^>]*>', 'g')) ?? [];
+    assert.equal(inputs.length, count);
+    assert.equal(inputs.filter(input => input.includes('checked')).length, 1);
+  }
+  for (const art of ["consulta", "busqueda", "pedido", "rediseno"]) {
+    await access(new URL(`media/industrial-${art}.webp`, out));
+  }
+});

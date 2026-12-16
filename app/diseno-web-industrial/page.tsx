@@ -1,3 +1,4 @@
+import Surface from "./Surface";
 import ProjectBrief from "./ProjectBrief";
 import IndustrialProjects from "./IndustrialProjects";
 import TypedSearch from "./TypedSearch";
@@ -52,9 +53,9 @@ export default function IndustrialPage() {
               <a className={s.link} href="#catalogo">Probar el catálogo <ArrowIcon direction="down" /></a>
             </div>
           </div>
-          <div className={s.art} aria-hidden="true">
+          <Surface>
             <img src={asset("/media/industrial-1254.webp")} srcSet={asset("/media/industrial-640.webp") + " 640w, " + asset("/media/industrial-1254.webp") + " 1254w"} sizes="(max-width: 760px) 95vw, 55vw" width="1254" height="1254" alt="" fetchPriority="high" />
-          </div>
+          </Surface>
         </div>
       </section>
       <nav className={s.index} aria-label="En esta página">
@@ -98,12 +99,12 @@ export default function IndustrialPage() {
           <p className={s.label}>Cómo elegir</p>
           <h2>¿Qué web va con tu negocio?</h2>
           <div className={s.choices}>
-            {options.map(option => <a key={option.kind} href={option.href}>
+            {options.map(option => <Surface key={option.kind} href={option.href}>
               <img className={s.product} src={asset(`/media/industrial-${option.kind}.webp`)} width="520" height="520" loading="lazy" decoding="async" alt="" />
               <h3>{option.title}</h3>
               <p>{option.copy}</p>
               <span>{option.action} <ArrowIcon /></span>
-            </a>)}
+            </Surface>)}
           </div>
         </div>
       </section>
