@@ -326,3 +326,20 @@ test("el catálogo industrial ofrece tres grupos de opciones y las ilustraciones
     await access(new URL(`media/industrial-${art}.webp`, out));
   }
 });
+
+test("la página industrial incluye actividad, testimonios y contacto sin precargar los videos", async () => {
+  const html = await readFile(new URL("diseno-web-industrial/index.html", out), "utf8");
+  const main = html.split("<main")[1].split("</main>")[0];
+  assert.match(main, /Quiero más consultas comerciales/);
+  assert.match(main, /Tu empresa evolucionó/);
+  for (const profile of ["Fabricante", "Distribuidor", "Empresa de ingeniería", "Servicios industriales"]) {
+    assert.ok(main.includes(profile));
+  }
+  for (const client of ["cylsa", "mr"]) {
+    const path = "media/testimonials/" + client + ".mp4";
+    assert.ok(main.includes(path));
+    await access(new URL(path, out));
+  }
+  assert.doesNotMatch(main, /<video/);
+  assert.match(main, /<img[^>]*industrial-rodamiento.webp[^>]*loading="lazy"/);
+});

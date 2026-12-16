@@ -53,7 +53,7 @@
 .page h3 { font-size: clamp(24px, 1.95vw, 32px); letter-spacing: -.03em; }
 .process p:not(.label), .invite p { font-size: 18px; line-height: 1.55; color: #414141; }
 .process .body { margin-top: 24px; max-width: 28em; }
-.invite h2 { font-size: clamp(52px, 5.8vw, 86px); }
+.invite h2 { font-size: clamp(34px, 4.18vw, 64px); }
 .invite .button { margin-top: 24px; }
 @media (min-width: 761px) and (max-height: 690px) {
   .intro .label { margin-bottom: 16px; }
@@ -83,7 +83,7 @@
   .process .wrap { grid-template-columns: 1fr; gap: 40px; }
   .process p:not(.label), .invite p { font-size: 16px; }
 
-  .invite h2 { font-size: 12vw; }
+  .invite h2 { font-size: 8.15vw; }
 }
 @media (max-width: 760px) and (max-height: 710px) {
   .hero .wrap { padding-top: 75px; gap: 8px; }
@@ -177,7 +177,9 @@
 .choices a span svg { color: #e35310; }
 .scope { background: radial-gradient(ellipse at 26% 50%, #252525, #0b0b0b 60%); }
 .scope .wrap { display: grid; align-items: center; grid-template-columns: 43% 1fr; gap: 10%; }
-.assembly { width: 100%; height: auto; mix-blend-mode: screen; }
+.assembly { position: relative; width: 100%; aspect-ratio: 400/340; mix-blend-mode: screen; }
+.assembly img { display: block; width: 85%; height: auto; }
+.assembly svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .scope h2 { margin-bottom: 42px; }
 .scope details { border-bottom: 1px solid #444; }
 .scope summary { display: flex; gap: 22px; align-items: center; padding: 25px 0; font: 800 clamp(20px,1.6vw,25px)/1.2 var(--display); cursor: pointer; text-align: left; }
@@ -209,10 +211,10 @@
 @media (prefers-reduced-motion: reduce) {
   .choices a:hover .product { transform: none; transition: none; }
 }
-.scope:has(details[open]) .assembly > g { opacity: .42; }
-.scope:has(details:nth-of-type(1)[open]) .assembly > g:nth-of-type(1),
-.scope:has(details:nth-of-type(2)[open]) .assembly > g:nth-of-type(2),
-.scope:has(details:nth-of-type(3)[open]) .assembly > g:nth-of-type(3) { opacity: 1; stroke-width: 1.6; filter: drop-shadow(0 0 5px #ff5900); }
+.scope:has(details[open]) .assembly svg > g { opacity: .42; }
+.scope:has(details:nth-of-type(1)[open]) .assembly svg > g:nth-of-type(1),
+.scope:has(details:nth-of-type(2)[open]) .assembly svg > g:nth-of-type(2),
+.scope:has(details:nth-of-type(3)[open]) .assembly svg > g:nth-of-type(3) { opacity: 1; stroke-width: 1.6; filter: drop-shadow(0 0 5px #ff5900); }
 .scope details[open] summary { color: #ff8547; }
 @media (max-width: 980px) {
   .scope summary { padding-right: 38px; }
@@ -230,7 +232,7 @@
   :global(#site-root) .invite .cnc { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; height: clamp(260px, 72vw, 390px); object-position: 100% 50%; mask-image: linear-gradient(black 65%, transparent); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .assembly > g { transition: opacity .3s ease, stroke-width .3s ease; }
+  .assembly svg > g { transition: opacity .3s ease, stroke-width .3s ease; }
   .choices a { transition: border-color .3s, box-shadow .3s; }
   .choices a:hover { box-shadow: 0 16px 40px #36211215; }
 }
@@ -387,4 +389,59 @@
   .scope details[open] summary::after { content: "+"; transform: rotate(45deg); }
   .scope details[open] p, .faq :global(.service-faq__item[open] .service-faq__answer) { animation: reveal var(--feedback); }
   @keyframes reveal { from { opacity: 0; transform: translateY(-5px); } }
+}
+
+.voices { background: #fff; color: #161616; padding-top: var(--section-space); }
+.voices .wrap { padding-bottom: var(--feature-space); border-bottom: 1px solid #d9d7d4; }
+.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; }
+.quotes figure { display: flex; flex-direction: column; gap: 26px; margin: 0; }
+.quotes blockquote { margin: 0; flex: 1; font: 800 clamp(24px,2.25vw,36px)/1.18 var(--display); letter-spacing: -.025em; text-wrap: balance; }
+.quotes blockquote::first-letter { color: var(--accent); }
+.quotes figcaption { display: flex; align-items: center; gap: 14px; }
+.quotes img { border-radius: 50%; object-fit: cover; }
+.quotes strong, .quotes span { display: block; }
+.quotes span { margin-top: 4px; font-size: 14px; color: #575757; }
+.quotes a { margin-left: auto; display: flex; align-items: center; gap: 6px; font: 600 14px "Poppins", sans-serif; min-height: 44px; }
+.quotes a svg { color: #ca4200; }
+.company { display: flex; align-items: center; gap: 16px; margin-top: 24px; font: 600 14px "Poppins",sans-serif; }
+.company select { min-width: 0; flex: 1; border: 1px solid #bab7b3; background: #faf9f7; color: #161616; font: 16px "Roboto",sans-serif; padding: 11px; border-radius: 10px; cursor: pointer; }
+.company select:focus-visible { outline: 2px solid #c34700; outline-offset: 3px; }
+.company + .goals { margin-top: 6px; }
+@media(min-width:961px) and (max-height:700px) {
+  .brief h2 { font-size: clamp(40px,3.6vw,52px); }
+  .brief .label { margin-bottom: 14px; }
+  .company { margin-top: 16px; }
+  .goals label { padding-block: 11px; }
+}
+@media(max-width:900px) {
+  .quotes { grid-template-columns: 1fr; gap: 42px; }
+  .quotes figure { gap: 18px; }
+  .quotes figcaption { gap: 10px; flex-wrap: wrap; }
+  .quotes img { width: 42px; height: 42px; }
+  .quotes a { font-size: 12px; }
+  .quotes span { font-size: 12px; }
+  .voices .label { line-height: 1.5; }
+  .company { flex-wrap: wrap; gap: 8px; }
+  .company select { flex-basis: 205px; }
+}
+@media(max-width:760px) {
+  .actions { flex-direction: column; }
+  .intro .button { padding-inline: 14px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline: view()) {
+    .page section:not(.hero) h2, .quotes figure, .sample, .assembly, .plan {
+      animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 55%;
+    }
+    .assembly::after {
+      content: ""; pointer-events: none; position: absolute; inset: 0 15% 0 0;
+      background: linear-gradient(115deg,transparent 43%,#fff5 50%,transparent 57%) 100% 0 / 300% 100%;
+      mask-image: radial-gradient(ellipse, black 26%, transparent 72%);
+      animation: polish linear both; animation-timeline: view(); animation-range: entry 0% exit 100%;
+    }
+    .invite .cnc { animation: depth linear both; animation-timeline: view(); }
+    @keyframes arrive { from { opacity: .6; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+    @keyframes polish { to { background-position: 0 0; } }
+    @keyframes depth { from { transform: scale(1.06); } to { transform: scale(1); } }
+  }
 }

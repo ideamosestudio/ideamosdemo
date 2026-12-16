@@ -1,3 +1,4 @@
+import { testimonials } from "../../lib/testimonials";
 import Surface from "./Surface";
 import ProjectBrief from "./ProjectBrief";
 import IndustrialProjects from "./IndustrialProjects";
@@ -16,7 +17,7 @@ import s from "./industrial.module.css";
 
 const asset = (path: string) => (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + path;
 const contact = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(
-  "Hola, Ideamos. Quiero conversar sobre el diseño del sitio web de nuestra empresa industrial."
+  "Hola, Ideamos. Quiero conseguir más consultas comerciales con la web de mi empresa industrial. ¿Cómo podemos empezar?"
 );
 const path = serviceLinks.industrial.href;
 const description = "Diseñamos páginas web para empresas industriales en Argentina. Elegí el tipo de sitio y probá cómo un catálogo técnico facilita la cotización B2B.";
@@ -42,14 +43,14 @@ export default function IndustrialPage() {
     <PageStructuredData name="Diseño web industrial" description={description} path={path} serviceType="Diseño web para fabricantes y proveedores industriales B2B" />
     <SiteHeader />
     <main className={s.page} data-native-scroll>
-      <section className={s.hero}>
+      <section className={s.hero} id="hero">
         <div className={s.wrap}>
           <div className={s.intro}>
             <p className={s.label}>Ideamos · Argentina</p>
             <h1>Diseño web <br/><em>industrial.</em></h1>
-            <p className={s.lead}>Diseñamos sitios para fabricantes y proveedores B2B. Tu cliente encuentra la pieza que busca y tu equipo recibe un pedido con modelo, medidas y cantidad.</p>
+            <p className={s.lead}>Que te encuentren cuando buscan lo que fabricás. Que entiendan por qué elegirte. Que te pidan una cotización.</p>
             <div className={s.actions}>
-              <a className={s.button} href={contact}>Cotizá tu sitio web <ArrowIcon /></a>
+              <a className={s.button} href={contact}>Quiero más consultas comerciales <ArrowIcon /></a>
               <a className={s.link} href="#catalogo">Probar el catálogo <ArrowIcon direction="down" /></a>
             </div>
           </div>
@@ -123,14 +124,31 @@ export default function IndustrialPage() {
       </section>
       <div className={s.faq} id="preguntas-industria"><ServiceGuide service="industrial" /></div>
       <IndustrialProjects />
+      <section className={s.voices} id="clientes" aria-labelledby="voces">
+        <div className={s.wrap}>
+          <h2 className={s.label} id="voces">En palabras de nuestros clientes</h2>
+          <div className={s.quotes}>
+            {testimonials.filter(person => ["Pablo Avila", "Rodolfo Merino"].includes(person.name)).map(person =>
+              <figure key={person.name}>
+                <blockquote>“{person.quote}”</blockquote>
+                <figcaption>
+                  <img src={asset(person.avatar)} alt="" width="52" height="52" loading="lazy" decoding="async" />
+                  <div><strong>{person.name}</strong><span>{person.role}</span></div>
+                  <a href={asset(person.video)} target="_blank" rel="noopener noreferrer" data-client={person.video.split("/").pop()?.split(".")[0]}
+                    aria-label={`Ver video de ${person.name} en otra pestaña`}>Ver video <ArrowIcon /></a>
+                </figcaption>
+              </figure>)}
+          </div>
+        </div>
+      </section>
       <ProjectBrief />
-      <section className={s.invite}>
+      <section className={s.invite} id="cierre">
         <img className={s.cnc} src={asset("/media/industrial-cnc-1920.webp")}
           srcSet={asset("/media/industrial-cnc-960.webp") + " 960w, " + asset("/media/industrial-cnc-1920.webp") + " 1920w"}
           sizes="100vw" width="1920" height="800" alt="" loading="lazy" decoding="async" />
         <div className={s.wrap}>
-          <h2>¿Nos mostrás <br/><em>qué fabricás?</em></h2>
-          <p>Mandanos una ficha o el enlace a tu web. Pensemos juntos cómo pasar de la primera búsqueda al pedido de cotización.</p>
+          <h2>Tu empresa evolucionó.<br/><em>¿Tu web también?</em></h2>
+          <p>Mostranos qué hacés. Pensemos juntos cómo convertirlo en nuevas oportunidades comerciales.</p>
           <a className={s.button} href={contact}>Hablemos por WhatsApp <ArrowIcon /></a>
         </div>
       </section>
