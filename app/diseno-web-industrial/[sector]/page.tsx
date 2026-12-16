@@ -1,3 +1,9 @@
+import {Journey} from "../Journey";
+import {content} from "./content";
+import Demo from "./Demo";
+import Brief from "./Brief";
+import BrandCarousel from "../BrandCarousel";
+import {testimonials} from "../../../lib/testimonials";
 import {notFound} from "next/navigation";
 import SiteHeader from "../../../components/SiteHeader";
 import {SharedFooter} from "../../../components/SharedHomeSections";
@@ -33,41 +39,89 @@ export default async function Sector(props:Props){
   const name=project?.name??"Calltruck";
   const link=project?asset("/casos-de-exito/"+project.image+"/"):"https://calltruck.com.ar/";
   const guide=industrialPosts[item.guide];
-  const chat="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Me interesa el diseño web para "+item.title+". ¿Podemos evaluar mi proyecto y el presupuesto?");
+  const message="Hola, Ideamos. Me interesa el diseño web para "+item.title+". ¿Podemos evaluar mi proyecto y el presupuesto?";
+  const chat="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
+  const slug=item.slug as keyof typeof content;
+  const copy=content[slug];
+  const voice=testimonials.find(t=>t.name===({"cylsa":"Pablo Avila","mr-ingenieria-estructural":"Rodolfo Merino"} as Record<string,string>)[item.project]);
+  const faq=[
+    [item.faq,item.answer],[copy.faq,copy.answer],
+    ["¿Qué necesitan para preparar un presupuesto?", "Con una consulta habitual de tus clientes y un ejemplo de lo que querés mostrar podemos definir el primer módulo. En tu caso evaluaríamos si conviene empezar por la función «"+copy.feature+"». El precio depende de los contenidos, la carga y las integraciones."]
+  ];
   return <>
     <SiteHeader/>
     <PageStructuredData name={title} description={item.lead} path={path} serviceType={title}/>
-    <main className={s.sector}>
-      <header>
-        <div>
-          <a className={s.overline} href={asset("/diseno-web-industrial/")}>Diseño web industrial</a>
-          <h1>Diseño web para <em>{item.title}.</em></h1>
-          <p>{item.lead}</p>
-          <a className={s.cta} href={chat}>Consultar por WhatsApp <ArrowIcon/></a>
+    <main className={s.sector} data-native-scroll data-sector={slug}>
+      <Journey message={message} company={item.name} goal="web_sectorial"/>
+      <header className={s.hero}>
+        <img className={s.art} src={asset("/media/sectores/"+slug+".webp")} alt="" width="510" height="510" fetchPriority="high" />
+        <div className={s.inner}>
+          <h1 className={s.kicker}>{title}</h1>
+          <p className={s.headline}>{copy.headline} <em>{copy.accent}</em></p>
+          <p className={s.lead}>{item.lead}</p>
+          <div className={s.actions}>
+            <a className={s.cta} href="#cotizador">Cotizar mi web <ArrowIcon direction="down"/></a>
+            <a href="#demo">Probar la demo <ArrowIcon direction="down"/></a>
+          </div>
         </div>
-        <a className={s.preview} href="#caso">
-          <img width="1200" height="833" fetchPriority="high" decoding="async" src={asset(image)}
-            srcSet={asset(image.replace("thumbLarge","thumb"))+" 480w, "+asset(image)+" 1200w"} sizes="(max-width:850px) 90vw, 43vw" alt={"Sitio web de "+name}/>
-          <span>Proyecto relacionado · {name} <ArrowIcon direction="down"/></span>
-        </a>
       </header>
-      <article>
-        <div><span className={s.overline}>Lo que pregunta tu cliente</span>
-          <h2>{item.question}</h2>
-          <blockquote><strong>Ejemplo de consulta</strong>“{item.example}”</blockquote>
-        </div>
-        <ol>{item.steps.map(([label,body],i)=><li key={label}><h3><small>0{i+1}</small>{label}</h3><p>{body}</p></li>)}</ol>
-      </article>
-      <section id="caso">
-        <div><span className={s.overline}>Proyecto de Ideamos</span><h2>{name}</h2>
-          <p>{item.reference}</p><a href={link}>Ver proyecto <ArrowIcon/></a>
-        </div>
-        <div><h3>{item.faq}</h3><p>{item.answer}</p>
-          <a className={s.cta} href={asset("/diseno-web-industrial/#cotizador")}>Armar mi propuesta <ArrowIcon/></a>
+      <BrandCarousel/>
+      <section id="demo" className={s.demo}>
+        <div className={s.split}>
+          <div>
+            <p className={s.kicker}>Demostración interactiva</p>
+            <h2>{copy.demo}</h2>
+            <p>{copy.prompt}</p>
+            <small>Ejemplo ilustrativo. No se envían datos.</small>
+          </div>
+          <Demo slug={slug}/>
         </div>
       </section>
-      <nav aria-label="Recursos relacionados"><a href={asset("/blog/"+guide.slug+"/")}>{guide.title} <ArrowIcon/></a>
-        <a href={asset("/diseno-web-industrial/#sectores")}>Explorar otros rubros <ArrowIcon/></a>
+      <section className={s.solutions}>
+        <div className={s.inner}>
+          <p className={s.kicker}>Cómo diseñamos el sitio</p>
+          <h2>{item.question}</h2>
+          <div className={s.steps}>{item.steps.map(([label,body],i)=><div key={label}><h3><span>0{i+1}</span>{label}</h3><p>{body}</p></div>)}</div>
+          <details><summary>Ejemplo de consulta</summary><blockquote>“{item.example}”</blockquote></details>
+        </div>
+      </section>
+      <section className={s.discovery}>
+        <div className={s.split}>
+          <div><p className={s.kicker}>Búsquedas en Google y con IA</p>
+          <h2>“{copy.search}”</h2></div>
+          <div><p>{copy.signal}</p>
+            <p>Revisamos las fuentes que citan los asistentes y comprobamos con tu equipo si describen bien el servicio.</p>
+            <a href={asset("/blog/"+industrialPosts[2].slug+"/")}>Cómo comprobarlo <ArrowIcon/></a>
+          </div>
+        </div>
+      </section>
+      <section id="caso" className={s.case}>
+        <div className={s.split}>
+          <a className={s.preview} href={link}>
+            <img width="1200" height="833" loading="lazy" decoding="async" src={asset(image)}
+              srcSet={asset(image.replace("thumbLarge","thumb"))+" 480w, "+asset(image)+" 1200w"} sizes="(max-width:850px) 90vw, 43vw" alt={"Sitio web de "+name}/>
+          </a>
+          <div><p className={s.kicker}>Un proyecto de Ideamos</p><h2>{name}</h2>
+            <p>{item.reference}</p><a href={link}>Ver proyecto <ArrowIcon/></a>
+          </div>
+        </div>
+        {voice && <figure className={s.inner}><blockquote>“{voice.quote}”</blockquote>
+          <figcaption>{voice.name} · {voice.role} <a href={asset(voice.video)}>Ver testimonio <ArrowIcon/></a></figcaption></figure>}
+      </section>
+      <section className={s.questions}><div className={s.split}>
+        <h2>Antes de empezar.</h2>
+        <div>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+      </div></section>
+      <section id="cotizador" className={s.contact}><div className={s.split}>
+        <div><p className={s.kicker}>Tu proyecto</p><h2>{copy.close}</h2><p>{copy.invite}</p>
+          <a href={chat}>Hablar con Ideamos <ArrowIcon/></a>
+        </div>
+        <Brief title={item.title} slug={slug} options={copy.options}/>
+      </div></section>
+      <nav aria-label="Recursos relacionados" className={s.inner}>
+        <a href={asset("/blog/"+guide.slug+"/")}>{guide.title} <ArrowIcon/></a>
+        <a href={asset("/diseno-web-industrial/#cotizador")}>Cotizador industrial completo <ArrowIcon/></a>
+        <a href={asset("/diseno-web-industrial/#sectores")}>Otros rubros <ArrowIcon/></a>
       </nav>
     </main>
     <SharedFooter/>

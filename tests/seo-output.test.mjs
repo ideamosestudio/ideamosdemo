@@ -425,3 +425,18 @@ test("el carrusel de marcas industriales permite pausar y enlaza los cinco casos
   assert.deepEqual(links.map(m => m[1]), ["krk-latinoamericana","almat","redmix","cylsa","mr-ingenieria-estructural"]);
   assert.equal((brands.match(/tabindex="-1"/gi) ?? []).length, 5);
 });
+
+test("cada sector publica su demostración, imagen, diagnóstico y marcas con pausa",async()=>{
+  const xml=await readFile(new URL("sitemap.xml",out),"utf8");
+  const paths=[...xml.matchAll(/<loc>https:\/\/ideamos\.com\.ar\/diseno-web-industrial\/([^/]+)\/<\/loc>/g)];
+  assert.equal(paths.length,6);
+  for (const [,slug] of paths){
+    const html=await readFile(new URL("diseno-web-industrial/"+slug+"/index.html",out),"utf8");
+    for (const id of ["demo","caso","cotizador","diagnostico"]) assert.ok(html.includes('id="'+id+'"'));
+    assert.match(html,/Pausar carrusel de logos/);
+    assert.match(html,/Búsquedas en Google y con IA/);
+    assert.match(html,/class="editorial-footer"/);
+    assert.ok(html.includes("/media/sectores/"+slug+".webp"));
+    assert.ok((await stat(new URL("media/sectores/"+slug+".webp",out))).size<110000);
+  }
+});
