@@ -1,0 +1,59 @@
+.review {--orange:#ff681d;background:#101011;color:white;font:16px/1.55 Roboto,Arial,sans-serif}
+.opportunities,.audit {display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.photo {isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:end;align-self:stretch;min-height:clamp(440px,43vw,720px);padding:10% 9% 9% max(12%,50vw - 640px)}
+.photo img,.photo:before {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.photo:before {content:"";background:linear-gradient(transparent 23%,#000b 77%,#101011);z-index:-1}
+:global(#site-root) .review :is(h2,h3,p,summary,li) {text-align:left!important}
+:global(#site-root) .review h2 {margin:0;font:800 clamp(36px,4.2vw,76px)/1.01 "Gilroy ExtraBold",Arial,sans-serif!important;letter-spacing:-.043em!important;text-wrap:balance}
+.review span {color:var(--orange)}
+.problems {padding:60px max(12%,50vw - 640px) 60px 10%}
+.review strong {display:block;color:#ff884e;font:600 12px/1.45 Poppins,Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;margin-bottom:20px}
+.review .problems details {border:0;border-bottom:1px solid #ffffff38;margin:0}
+.review .problems summary {display:flex;align-items:center;gap:16px;list-style:none;cursor:pointer;font:800 clamp(20px,1.65vw,29px)/1.18 "Gilroy ExtraBold",Arial,sans-serif;letter-spacing:-.018em;padding:20px 0}
+.problems summary span {font:600 12px Poppins,Arial}
+.review .problems summary:after {content:"+";margin-left:auto;color:var(--orange);font:24px Arial}
+.review .problems summary:before,.problems summary::-webkit-details-marker {display:none}
+.review .problems details[open] summary:after {content:"−"}
+.review p {margin:0;color:#dbdbdb}
+.review .problems details p {padding:0 0 24px 30px;max-width:52ch}
+.audit {width:min(87%,1280px);margin:auto;gap:8%;grid-template-columns: .9fr 1.1fr;padding:clamp(64px,7vw,112px) 0;scroll-margin-top:70px;border-top:1px solid #ffffff30}
+.review .audit h2+p {margin-top:20px;max-width:45ch}
+.quiz>div:first-child {scroll-margin-top:100px;outline:none}
+.quiz progress {display:block;width:100%;height:6px;accent-color:var(--orange);margin-bottom:24px}
+.review .quiz h3 {font:800 clamp(24px,2vw,36px)/1.12 "Gilroy ExtraBold",Arial,sans-serif;letter-spacing:-.025em;margin:0 0 20px;text-wrap:pretty}
+.quiz button {border:none;background:none;color:white;cursor:pointer;min-height:46px;font:600 14px Poppins,Arial,sans-serif;padding:10px 0;margin-right:18px;text-decoration:underline;text-underline-offset:4px}
+.choices {display:flex;gap:10px}
+.quiz .choices button,.quiz .send {border:1px solid #ffffff80;border-radius:28px;padding:10px 16px;flex:1;text-decoration:none;margin:0}
+.quiz .send,.quiz .choices button:hover {background:var(--orange);border-color:transparent;color:#111}
+.quiz .send {display:block;margin-top:20px}
+.quiz ul {padding:0;list-style:none;margin:18px 0}
+.quiz li {border-top:1px solid #ffffff33;padding:14px 0}
+.quiz li div {display:flex;justify-content:space-between;gap:10px;font:600 15px Poppins,Arial}
+.quiz b {color:#ff9056;font-weight:600}
+.quiz li[data-answer="Sí"] b {color:#eee}
+.quiz li[data-answer="No sé"] b {color:#ccc}
+.review .quiz li p {margin-top:8px}
+@media(max-width:850px){
+ .opportunities,.audit {display:block}
+ .photo {min-height:clamp(280px,78vw,440px);padding:8% 6.5%}
+ .photo h2 {max-width:14ch}
+ .problems {padding:28px 6.5% 52px}
+ .review .problems summary {padding:16px 0;gap:10px}
+ .quiz {margin-top:32px}
+ .review .quiz li div {font-size:14px}
+ :global(#site-root) .review h2 {font-size:clamp(31px,8vw,46px)!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .quiz button {transition:background .25s,color .25s}
+ .quiz button:active {scale:.97}
+ @supports(animation-timeline:view()){
+  :global(main:not([data-lite])) .photo img {animation:pan linear both;animation-timeline:view()}
+ }
+}
+@keyframes pan {from{transform:scale(1.1) translateY(-3%)}to{transform:scale(1.1) translateY(3%)}}
+@media(min-width:851px){
+ .review:is([data-rubro="constructoras"],[data-rubro="logistica"],[data-rubro="proveedores-industriales"]) .photo {grid-column:2;grid-row:1;padding-inline:10% max(12%,50vw - 640px)}
+ .review:is([data-rubro="constructoras"],[data-rubro="logistica"],[data-rubro="proveedores-industriales"]) .problems {padding-inline:max(12%,50vw - 640px) 10%}
+}
+.review[data-rubro="industrial"] .photo img {object-position:72% center}
+.review button,.review summary {scroll-margin-top:90px;touch-action:manipulation}

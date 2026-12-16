@@ -198,8 +198,6 @@
 .phone img {border-radius:10% / 5%}
 .phone::before {content:"";position:absolute;width:32%;height:3%;top:2%;left:34%;border-radius:20px;background:#141414}
 .zoom {position:absolute;bottom:-6%;left:0;letter-spacing:.03em;font:600 14px Poppins,Arial,sans-serif;text-decoration:underline;text-underline-offset:4px}
-.screens {width:min(95vw,1480px);display:grid;grid-template-columns:74% 23%;gap:3%;align-items:center}
-.screens img {height:auto;max-height:78svh;object-fit:contain}
 .case {background:radial-gradient(ellipse at 27% 42%,#323436,transparent 56%),#090909}
 .sector[data-sector="empresas-de-ingenieria"] .screen::after,.sector[data-sector="logistica"] .screen::after {height:18%;width:44%;left:28%;bottom:-21%;clip-path:polygon(35% 0,65% 0,69% 84%,100% 95%,100% 100%,0 100%,0 95%,31% 84%);background:linear-gradient(#454648,#adb0b4 84%,#666 85%,#ddd)}
 .sector[data-sector="empresas-de-ingenieria"] .devices,.sector[data-sector="logistica"] .devices {padding-bottom:16%}
@@ -276,8 +274,6 @@
  .sector[data-sector="logistica"] .steps h3 {margin-bottom:12px}
  .sector[data-sector="metalurgicas"] .hero .headline {font-size:clamp(33px,9vw,54px)}
  .sector[data-sector="fabricantes-de-maquinaria"] .panel {padding:0;border:0}
- .screens {display:flex;flex-direction:column;width:100%}
- .screens img {max-height:45svh}
  .devices {margin-bottom:20px}
  .row img {width:40px;height:40px}
  .row {gap:5px;font-size:14px}
@@ -305,18 +301,7 @@ body:has(.sector) :global(header.nav) {background:#080808}
 .comparison .inner>div>div:first-child>p:first-child {font:600 12px Poppins,Arial;text-transform:uppercase;letter-spacing:.09em;margin:0 0 16px}
 .sector .comparison input[type=range] {margin:0}
 .tools {background:radial-gradient(ellipse at 84% 0,var(--graphite),transparent 65%),#090909;color:#fff}
-.quiz {min-width:0}
-.quiz progress {accent-color:var(--accent);width:100%;height:7px;display:block;margin-bottom:18px}
-.quiz small {color:var(--highlight);font:600 14px Poppins,Arial,sans-serif}
-.sector .quiz h3 {margin:12px 0 20px;line-height:1.15;font-size:clamp(23px,2vw,34px)}
-.quiz .tabs button {min-width:74px}
-.quiz .tabs {margin-bottom:6px}
-.quiz button[aria-pressed=true],.quiz button:hover:not(.clear) {color:#111;background:var(--highlight)}
-.quiz ul {padding-left:18px}
-.quiz li+li {margin-top:10px}
-.sector .quiz .clear,.sector .calc output {color:#fff}
-.quiz .cta {margin:18px 0 0;display:block}
-.quiz details,.tools .calc {margin-top:30px}
+.sector .calc output {color:#fff}
 .tools .calc summary {padding-bottom:8px}
 .calc[open] summary {margin-bottom:16px}
 .numbers {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:24px 0;align-items:end}
@@ -359,7 +344,7 @@ body:has(.sector) :global(header.nav) {background:#080808}
  .sector .questions small {margin:12px 0 0;font-size:13px}
  .numbers {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
  .numbers label:last-child {grid-column:1/-1}
- .sector .brief .cta,.sector .quiz .cta {width:100%;white-space:normal;text-align:center;justify-content:center;font-size:14px;line-height:1.4}
+ .sector .brief .cta {width:100%;white-space:normal;text-align:center;justify-content:center;font-size:14px;line-height:1.4}
  .sector nav {display:grid;gap:6px}
  .sector nav a {font-size:14px;min-height:44px;justify-content:space-between}
  .sector nav svg {flex:none}
@@ -377,31 +362,21 @@ body:has(.sector) :global(header.nav) {background:#080808}
  .sector .actions .cta {padding-inline:10px}
 }
 
-.quiz .clear {margin-right:20px}
-.sector .quiz button {touch-action:manipulation}
-.sector .quiz .tabs {margin-top:14px}
-.sector .quiz .tabs button:focus-visible {outline-offset:2px}
-.sector .quiz :focus:not(:focus-visible) {outline:none}
-.sector .quiz .tabs button {flex:1}
-.sector .quiz .tabs button[aria-pressed=true] {background:var(--highlight);color:#111}
 .sector .case summary {min-height:48px}
 .sector .questions a {min-height:44px}
 .sector .discovery h2 {text-wrap:pretty}
 @media(max-width:850px){
  :global(#site-root) .sector[data-sector] :is(.rubric,h2,.headline) {max-width:100%!important}
  .sector .demo small {margin-top:12px}
- .sector .tools .quiz {scroll-margin-top:86px}
- .sector .quiz .tabs {flex-wrap:nowrap}
  .sector .hero .inner .rubric {text-wrap:balance}
  .sector .case a {margin-top:6px}
  .sector .inner .steps p {margin:0}
 }
 .sector .rubric,.sector .hero h1.rubric {font-family:Poppins,Arial,sans-serif!important}
-.sector .quiz :is(button,summary),.sector details,.sector input {scroll-margin-top:86px}
+.sector details,.sector input {scroll-margin-top:86px}
 @media(max-width:850px){
  :global(#site-root) .sector .rubric {font-size:11px!important}
  .sector .hero .inner .rubric {line-height:1.4!important}
- .sector .quiz .tabs button {min-height:48px}
  .sector .comparison .inner>div>div:first-child>p:first-child {font-size:12px!important}
 }
 .person {display:flex;align-items:center;gap:16px;margin-top:20px;font-size:16px}
@@ -499,3 +474,5 @@ body:has(.sector) :global(header.nav) {background:#080808}
 @media(min-width:851px){
  :global(#site-root) .sector[data-sector] .discovery h2 {font-size:clamp(32px,3.2vw,54px)!important;text-wrap:balance}
 }
+.sector .tools {padding-top:0}
+.sector .tools .calc {margin-top:0}

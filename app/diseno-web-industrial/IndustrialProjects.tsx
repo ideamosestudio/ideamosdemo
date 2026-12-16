@@ -1,5 +1,6 @@
 "use client";
 
+import ProjectView from "./ProjectView";
 import {conserveMotion} from "./motion";
 import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
 import {projects} from "../../lib/industrial-cases";
@@ -12,6 +13,7 @@ const total = projects.length;
 
 export default function IndustrialProjects() {
   // Keep the rotation continuous through the last-to-first transition.
+  const [detail,setDetail]=useState<string|null>(null);
   const [turn, setTurn] = useState(0);
   const active = ((turn % total) + total) % total;
   const [paused, setPaused] = useState(false);
@@ -95,7 +97,7 @@ export default function IndustrialProjects() {
     return () => node.removeEventListener("wheel", wheel);
   }, [active, ready, move]);
 
-  return <section id="proyectos" ref={gallery} className={s.gallery} aria-labelledby="industrial-projects"
+  return <><section id="proyectos" ref={gallery} className={s.gallery} aria-labelledby="industrial-projects"
     data-ready={ready} onKeyDown={event => {
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
@@ -152,8 +154,14 @@ export default function IndustrialProjects() {
               card.style.setProperty("--pitch", 7 - (event.clientY - bounds.top) / bounds.height * 8 + "deg");
             }}
             onFocus={() => setPaused(true)}
-            onClick={e => { if (ready && position) { e.preventDefault(); if (!behind) move(position); } }}
-            aria-label={`Visitar ${project.name} (nueva pestaña)`}>
+            aria-haspopup="dialog" onClick={e => {
+              if(e.ctrlKey || e.metaKey || e.shiftKey) return;
+              e.preventDefault();
+              if (ready && position) { if (!behind) move(position); return; }
+              setPaused(true);
+              setDetail(project.image);
+            }}
+            aria-label={`Explorar ${project.name} en pantalla completa`}>
             <img src={large} srcSet={sources} sizes={sizes}
               alt={`Sitio web de ${project.name}`} width="1200" height="833" loading="lazy" decoding="async" draggable={false} />
             <span className={s.external}><ArrowIcon /></span>
@@ -174,5 +182,7 @@ export default function IndustrialProjects() {
         </article>;
       })}
     </div>
-  </section>;
+  </section>
+    {detail&&<ProjectView id={detail} onClose={()=>setDetail(null)}/>}
+  </>;
 }

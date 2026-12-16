@@ -453,3 +453,16 @@ test("cada sector publica su demostración, imagen, diagnóstico y marcas con pa
     assert.ok((await stat(new URL("media/sectores/"+hero[1],out))).size<160000);
   }
 });
+
+test("cada web industrial incluye oportunidades, revisión y una referencia con nombre",async()=>{
+  const xml=await readFile(new URL("sitemap.xml",out),"utf8");
+  const pages=[...xml.matchAll(/<loc>https:\/\/ideamos\.com\.ar\/(diseno-web-industrial\/(?:[^/]+\/)?)<\/loc>/g)];
+  assert.equal(pages.length,7);
+  for(const [,path] of pages){
+    const html=await readFile(new URL(path+"index.html",out),"utf8");
+    assert.equal(html.match(/id="revision"/g)?.length,1,path);
+    assert.equal(html.match(/name="problema"/g)?.length,5,path);
+    assert.match(html,/Pablo Avila|Rodolfo Merino/);
+    assert.match(html,/Diagnóstico en cinco preguntas/);
+  }
+});

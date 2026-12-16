@@ -40,3 +40,12 @@
 :global(#site-root) main .approach :is(h2,li,strong),:global(#site-root) main .compare :is(strong,span,.answer,.note) {text-align:left!important}
 .compare a {gap:9px}
 .compare {scroll-margin-top:96px}
+.consult {display:grid;grid-template-columns:1fr .8fr;align-items:center;gap:8%;margin-bottom:clamp(46px,5vw,80px)}
+.consult img {display:block;width:100%;height:clamp(265px,25vw,430px);object-fit:cover;object-position:center 41%}
+:global(#site-root) .approach .consult h2 {margin-bottom:20px}
+:global(#site-root) .approach .consult p {font:18px/1.55 Roboto,Arial;color:#444;text-align:left!important;max-width:48ch}
+@media(max-width:850px){
+ .consult {display:block}
+ .consult img {margin-top:28px;height:clamp(215px,62vw,360px)}
+ :global(#site-root) .approach .consult p {font-size:16px}
+}

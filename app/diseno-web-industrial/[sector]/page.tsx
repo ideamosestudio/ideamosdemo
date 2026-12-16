@@ -64,7 +64,7 @@ export default async function Sector(props:Props){
     "fabricantes-de-maquinaria":"fabricantes-de-maquinaria","proveedores-industriales":"editorial/cyl2",logistica:"editorial/ruta"
   }[slug];
   const picture=asset("/media/sectores/"+art+".webp");
-  const voice=testimonials.find(t=>t.name===({"cylsa":"Pablo Avila","mr-ingenieria-estructural":"Rodolfo Merino"} as Record<string,string>)[item.project]);
+  const voice=testimonials.find(t=>t.name===(["constructoras","empresas-de-ingenieria","fabricantes-de-maquinaria"].includes(slug)?"Rodolfo Merino":"Pablo Avila"));
   const faq=[
     [item.faq,item.answer],[copy.faq,copy.answer],
     ...note.faq,
@@ -110,15 +110,12 @@ export default async function Sector(props:Props){
 
             <h3>{project?.question??"¿Una mudanza o una operación de distribución?"}</h3>
             <p>{item.reference}</p>
-            <details><summary>Cómo resolvimos el recorrido</summary>
-              <p>{project?.problem??"Una familia que organiza una mudanza y una empresa que necesita distribución recurrente no tienen los mismos datos a mano."}</p>
-              <p>{project?.decision??"El menú separa las tres operaciones. Para evaluar ese recorrido, probaríamos si un responsable de depósito llega al servicio de almacenamiento sin pasar por la consulta de mudanzas."}</p>
-            </details><a href={link}>Ver proyecto <ArrowIcon/></a>
+            <a href={link}>Ver proyecto <ArrowIcon/></a>
           </div>
         </div>
-        {voice && <figure className={s.inner}><blockquote>“{voice.quote}”</blockquote>
+        {voice && <figure className={s.inner}><p className={s.rubric}>Clientes de Ideamos · {voice.role}</p><blockquote>“{voice.quote}”</blockquote>
           <figcaption className={s.person}><img src={asset(voice.avatar)} width="54" height="54" loading="lazy" alt=""/>
-            <div>{voice.name} · {voice.role}<a data-client={item.project} href={asset(voice.video)}>Ver testimonio <ArrowIcon/></a></div></figcaption></figure>}
+            <div>{voice.name}<a data-client={voice.video.split("/").pop()?.split(".")[0]} href={asset(voice.video)}>Ver testimonio <ArrowIcon/></a></div></figcaption></figure>}
       </section>
   );
   return <>

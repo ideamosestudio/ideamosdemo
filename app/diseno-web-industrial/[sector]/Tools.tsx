@@ -1,7 +1,7 @@
 "use client";
-import {useState,useEffect,useRef} from "react";
+import {useState,useEffect} from "react";
 import {measure} from "../Journey";
-import {WHATSAPP_NUMBER} from "../../../lib/whatsapp";
+import Review from "../Review";
 import s from "./sector.module.css";
 
 type Props={checks:[string,string][];slug:string;title:string};
@@ -56,55 +56,8 @@ function Calculator(){
 
 export default function Tools({slug,title,checks}:Props){
   useActivity(slug);
-  const [answers,setAnswers]=useState<string[]>([]);
-  const [step,setStep]=useState(0);
-  const heading=useRef<HTMLDivElement>(null);
-  const done=step===checks.length;
-  const next=checks.filter((_,i)=>answers[i]!=="Sí");
-  const share=()=>{
-    const message="Hola, Ideamos. Hice el diagnóstico de diseño web para "+title+".\n"+checks.map(([q],i)=>q+" "+answers[i]).join("\n")+"\n¿Qué cambiarían primero en mi web?";
-    window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
-    if(navigator.doNotTrack!=="1")measure("contact_intent",{placement:"autoevaluacion",sector:slug});
-  };
-  function download(){
-    const text=["Ideamos · Revisión web para "+title,...checks.map(([q,a],i)=>q+" "+answers[i]+"\n"+(answers[i]==="Sí"?"Verificado":a))].join("\n\n");
-    const link=document.createElement("a");
-    link.href=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
-    link.download="revision-"+slug+".txt";
-    link.click();
-    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
-  }
-  function go(index:number){
-    setStep(index);
-    requestAnimationFrame(()=>{
-      const el=heading.current;
-      if(!el)return;
-      el.focus({preventScroll:true});
-      const bounds=el.getBoundingClientRect();
-      if(bounds.top<80 || bounds.bottom>window.innerHeight-140)
-        el.parentElement?.scrollIntoView({block:"start",behavior:"instant"});
-    });
-  }
-  return <section className={s.tools} id="revision"><div className={s.split}>
-    <div><p className={s.rubric}>Diagnóstico en cinco preguntas</p>
-      <h2>¿Tu web está a la altura de tu empresa?</h2>
-      <p>Probala como si fueras un cliente nuevo. Al final te sugerimos por dónde empezar. Las respuestas quedan en esta página hasta que elijas compartirlas.</p>
-    </div>
-    <div className={s.quiz}>
-      <progress max={checks.length} value={step} aria-label="Preguntas respondidas"/>
-      <div ref={heading} tabIndex={-1} aria-live="polite">
-        {done?<><h3>{next.length?"Empezá por acá":"Ya cubrís los cinco puntos"}</h3>
-          <p>{next[0]?.[1]??"Pedile a alguien ajeno a la empresa que haga una consulta desde su celular. Observá en qué paso duda y qué datos recibe ventas."}</p>
-          {next.length>1&&<details><summary>Otras mejoras ({next.length-1})</summary><ul>{next.slice(1).map(([q,a])=><li key={q}>{a}</li>)}</ul></details>}
-        </>:<><small>{step+1} de {checks.length}</small><h3>{checks[step][0]}</h3></>}
-      </div>
-      {done?<button className={s.cta} onClick={share}>Revisar respuestas en WhatsApp</button>:
-        <div className={s.tabs}>{["Sí","No","No sé"].map(a=><button key={a} aria-pressed={answers[step]===a} onClick={()=>{
-          setAnswers([...answers.slice(0,step),a]);go(step+1);
-          if(step===checks.length-1&&navigator.doNotTrack!=="1")measure("audit_complete",{sector:slug});
-        }}>{a}</button>)}</div>}
-      {done&&<button className={s.clear} onClick={download}>Descargar revisión</button>}
-      {step>0&&<button className={s.clear} onClick={()=>{if(done)setAnswers([]);go(done?0:step-1)}}>{done?"Volver a empezar":"Anterior"}</button>}
-    </div>
-  </div><div className={s.inner}><Calculator/></div></section>;
+  return <section className={s.tools} aria-label="Oportunidades comerciales">
+    <Review title={title} slug={slug} checks={checks}/>
+    <div className={s.inner}><Calculator/></div>
+  </section>;
 }

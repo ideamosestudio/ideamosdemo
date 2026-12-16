@@ -1,3 +1,4 @@
+import Review from "./Review";
 import Approach from "./Approach";
 import Visibility from "./Visibility";
 import {sectors,sectorPath} from "../../lib/industrial-sectors";
@@ -177,6 +178,7 @@ export default function IndustrialPage() {
           </details>
         </div>
       </section>
+      <Review/>
       <Approach example="una consulta que haya recibido ventas"/>
       <ProjectBrief />
       <section className={s.invite} id="cierre">
