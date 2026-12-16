@@ -64,7 +64,7 @@ export default function BrandCarousel() {
         {[false,true].map(copy=><div key={String(copy)} className={s.line} aria-hidden={copy || undefined}>
           {projects.map(project=>{
             const logo=logos[project.image];
-            return <a key={logo} href={base+"/casos-de-exito/"+project.image+"/"} tabIndex={copy?-1:0}
+            return <a key={logo} data-logo={logo} href={base+"/casos-de-exito/"+project.image+"/"} tabIndex={copy?-1:0}
               aria-label={"Ver caso de "+project.name} onFocus={event=>{
                 if(!event.currentTarget.matches(":focus-visible")) return;
                 setPaused(true);

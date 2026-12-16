@@ -133,7 +133,7 @@
     overflow:hidden;
     mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
   }
-  #site-root .home-page .hero-clients .logo-track{gap:34px;height:64px;animation-duration:28s}
+  #site-root .home-page .hero-clients .logo-track{--logo-gap:34px;height:64px;animation-duration:28s}
   #site-root .home-page .hero-clients img{width:90px!important;max-width:90px!important;height:30px;max-height:30px;object-fit:contain;opacity:.72}
   @media(prefers-reduced-motion:reduce){
     #site-root .home-page .hero-clients{overflow-x:auto;mask-image:none}

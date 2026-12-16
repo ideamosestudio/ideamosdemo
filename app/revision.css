@@ -13,7 +13,21 @@ body{overflow-x:hidden}
 .hero{padding-top:76px}
 .hero-overlay{background:rgba(0,0,0,.43)!important}
 .hero-clients{width:min(1000px,90vw);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.logo-track{display:flex;width:max-content;align-items:center;gap:72px;animation:logoMove 28s linear infinite}
+/* Both copies include the same trailing space so the loop advances exactly one set. */
+.logo-track{--logo-gap:72px;display:flex;flex:none;width:max-content;align-items:center;gap:var(--logo-gap);padding-inline:calc(var(--logo-gap)/2);animation:logoMove 28s linear infinite}
+.hero-clients:has(.logo-track){justify-content:flex-start}
+.hero-clients .logo-track img{max-width:120px;max-height:42px}
+/* The ten WebPs share a canvas, but have different amounts of transparent padding. */
+.logo-track img[alt="wynns"]{scale:.96}
+.logo-track img[alt="uba"]{scale:1.46}
+.logo-track img[alt="stromberg"]{scale:1.14}
+.logo-track img[alt="santillana"]{scale:1.02}
+.logo-track img[alt="remax"]{scale:1.08}
+.logo-track img[alt="oner"]{scale:1.30}
+.logo-track img[alt="macba"]{scale:1.38}
+.logo-track img[alt="ivess"]{scale:1.06}
+.logo-track img[alt="kapelusz"]{scale:1.30}
+.logo-track img[alt="bgh"]{scale:1.52}
 .hero-clients img{flex:0 0 auto;width:120px!important;max-height:42px;object-fit:contain}
 @keyframes logoMove{to{transform:translateX(-50%)}}
 .statement{min-height:760px!important;display:grid!important;grid-template-columns:minmax(0, .85fr) minmax(520px,1.15fr);gap:60px;align-items:center;padding:120px max(6vw,40px)!important}
@@ -2559,7 +2573,7 @@ h1,h2,h3,
 }
 .home-logo-marquee:before{left:0;background:linear-gradient(90deg,#050505,transparent)}
 .home-logo-marquee:after{right:0;background:linear-gradient(270deg,#050505,transparent)}
-.home-logo-marquee .logo-track{position:relative;z-index:1;gap:72px;animation-duration:32s}
+.home-logo-marquee .logo-track{position:relative;z-index:1;animation-duration:32s}
 .home-logo-marquee img{
   display:block;
   flex:0 0 auto;
@@ -2585,7 +2599,7 @@ h1,h2,h3,
 
 @media(max-width:700px){
   .home-logo-marquee{height:90px}
-  .home-logo-marquee .logo-track{gap:48px}
+  .home-logo-marquee .logo-track{--logo-gap:48px}
   .home-logo-marquee img{width:96px;height:30px}
   .home-testimonials{padding-block:86px 100px!important}
   .home-testimonials__slide{gap:42px}

@@ -5,9 +5,14 @@
 .line {display:flex;flex:none;min-width:100%}
 .line a {display:flex;align-items:center;justify-content:center;flex:1 0 auto;width:208px;min-height:62px;opacity:.84;transition:opacity .2s}
 .line a:hover,.line a:focus-visible {opacity:1}
-.line img {height:42px;width:138px;object-fit:contain;filter:grayscale(1)}
-.line a:last-child img {filter:invert(1);width:32px;margin-right:8px}
-.line span {white-space:nowrap;font:700 16px/1.2 Poppins,Arial,sans-serif;letter-spacing:-.03em}
+/* Optical widths account for the heavy KRK lettering and the thin ALMAT wordmark. */
+.line [data-logo="krk"] {--mark:94px}
+.line [data-logo="almat"] {--mark:137px}
+.line [data-logo="redmix"] {--mark:126px}
+.line [data-logo="cyl"] {--mark:113px}
+.line img {height:48px;width:var(--mark);object-fit:contain;filter:grayscale(1)}
+.line [data-logo="mr"] img {filter:invert(1);width:28px;margin-right:8px}
+.line span {white-space:nowrap;font:700 15px/1.2 Poppins,Arial,sans-serif;letter-spacing:-.03em}
 .line small {display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 .frame button {order:1;display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff65;background:#ffffff07;color:white;cursor:pointer;padding:0}
 .frame button:hover,.frame button:focus-visible {border-color:#ff7830;color:#ff7830}
@@ -15,8 +20,8 @@
 @media(max-width:760px){
  .frame {padding:14px 0}
  .line a {width:152px;min-height:54px}
- .line img {width:111px;height:35px}
- .line a:last-child img {width:23px;margin-right:6px}
- .line span {font-size:13px}
+ .line img {width:calc(var(--mark)*.8);height:38px}
+ .line [data-logo="mr"] img {width:23px;margin-right:6px}
+ .line span {font-size:12px}
  .line small {font-size:9px}
 }
