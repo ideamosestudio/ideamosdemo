@@ -38,6 +38,7 @@ export function studio(canvas: HTMLCanvasElement, initial: Model){
     body.rotation.y=Math.PI/2;
   }
   const {kind}=initial;
+  let manual=false;
   if(kind==="metal"){
     const shape=new T.Shape();
     shape.moveTo(-3,-1.8);shape.lineTo(3,-1.8);shape.lineTo(3,1.4);shape.quadraticCurveTo(3,1.8,2.6,1.8);
@@ -97,6 +98,7 @@ export function studio(canvas: HTMLCanvasElement, initial: Model){
   const observer=new ResizeObserver(fit);observer.observe(canvas);
   function update(m:Model,first=false){
     cancelAnimationFrame(raf);
+    if(!first)manual=true;
     if(kind==="metal"){
       const t=(m.thickness??3)*.075;
       parts[0].scale.z=t;parts[1].scale.y=t;parts[1].position.y=1.8*t-1.8+t/2;
@@ -137,8 +139,24 @@ export function studio(canvas: HTMLCanvasElement, initial: Model){
     e.preventDefault();turn(e.key==="ArrowRight"?.18:e.key==="ArrowLeft"?-.18:0,e.key==="ArrowDown"?.14:e.key==="ArrowUp"?-.14:0);
   };
   fit();update(initial,true);
+  // Map the approach to the viewport onto the exploded view. Never capture scroll.
+  let scrollFrame=0;
+  function follow(){
+    if(manual||scrollFrame)return;
+    scrollFrame=requestAnimationFrame(()=>{
+      scrollFrame=0;
+      const rect=canvas.getBoundingClientRect();
+      if(manual||rect.bottom<0||rect.top>innerHeight)return;
+      const t=T.MathUtils.smoothstep(1-rect.top/innerHeight,0,.62);
+      parts.forEach((g,i)=>g.position.x=T.MathUtils.lerp([-1.84,0,0][i],[-4,-.68,2.45][i],t));
+      draw();
+    });
+  }
+  if(kind==="motor"&&!canvas.closest("[data-lite]")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    follow();window.addEventListener("scroll",follow,{passive:true});
+  }
   return {update,reset(){reset();draw();},dispose(){
-    cancelAnimationFrame(raf);observer.disconnect();
+    window.removeEventListener("scroll",follow);cancelAnimationFrame(scrollFrame);cancelAnimationFrame(raf);observer.disconnect();
     canvas.onpointermove=canvas.onpointerdown=canvas.onlostpointercapture=canvas.onkeydown=null;
     group.traverse(o=>{if(o instanceof T.Mesh)o.geometry.dispose();});
     [steel,dark,bronze,blue,orange,plate].forEach(mat=>mat.dispose());env.dispose();renderer.dispose();

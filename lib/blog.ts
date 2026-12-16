@@ -1,3 +1,4 @@
+import {sectorGuides} from "./sector-guides";
 import { industrialPosts } from "./blog-industrial";
 import { novemberBlogPosts } from "./blog-november";
 export const BLOG_DATE = "2026-10-24";
@@ -6,12 +7,13 @@ export const blogCategories = [
   { slug: "tiendas-online", title: "Guías para crear una tienda online", description: "Prepará tu proyecto de ecommerce: elegí la plataforma, organizá tu catálogo y definí cómo cobrar, entregar y atender pedidos.", service: "/tiendas-online/" },
 ];
 type Section = { title: string; paragraphs: string[]; checklist?: string[] };
-export type BlogPost = { industrial?: boolean; slug: string; category: string; publishedAt?: string; updatedAt?: string; image: `/media/blog/${string}.webp`; imageAlt: string; title: string; description: string; intro: string; sections: Section[]; source?: { label: string; url: string } };
+export type BlogPost = { sector?:string; industrial?: boolean; slug: string; category: string; publishedAt?: string; updatedAt?: string; image: `/media/blog/${string}.webp`; imageAlt: string; title: string; description: string; intro: string; sections: Section[]; source?: { label: string; url: string } };
 export const publishedDate = (post: BlogPost) => post.publishedAt ?? BLOG_DATE;
 export const modifiedDate = (post: BlogPost) => post.updatedAt ?? publishedDate(post);
 export const formatBlogDate = (date: string) => new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`));
 export const blogPosts: BlogPost[] = [
   ...industrialPosts,
+  ...sectorGuides,
   ...novemberBlogPosts,
   {
     slug: "diseno-web-profesional/diseno-web-profesional", category: "diseno-web-profesional",

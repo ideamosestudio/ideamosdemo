@@ -170,7 +170,7 @@
 .viewer>div:not(.fallback),.caption {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
 .viewer button,.caption button,.clear,.gallery>button {background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;padding:8px 0;min-height:44px;font:600 14px Arial}
 .fallback {position:absolute;inset:0;display:grid;place-items:center}
-.fallback .motor {width:min(100%,265px)}
+.fallback .motor {width:min(100%,265px,24vw);max-height:100%}
 .motor i {position:absolute;width:30px;height:30px;border:3px solid coral;border-radius:50%;translate:-50% -50%}
 .caption output {margin:0}
 .caption {padding-top:16px}
@@ -290,7 +290,7 @@
  .panel .tabs button {font-size:13px;padding:7px 10px}
 }
 
-body:has(.sector:is([data-sector="constructoras"],[data-sector="proveedores-industriales"])) :global(header.nav) {background:#080808}
+body:has(.sector) :global(header.nav) {background:#080808}
 .panel:has(.fallback) .assemble {display:none}
 
 .shortcuts {background:#141416;border-block:1px solid #ffffff1c}
@@ -425,3 +425,65 @@ body:has(.sector:is([data-sector="constructoras"],[data-sector="proveedores-indu
 }
 .sector:is([data-sector="constructoras"],[data-sector="empresas-de-ingenieria"]) .flow {display:grid;grid-template-columns:100%;gap:15px}
 .sector:is([data-sector="constructoras"],[data-sector="empresas-de-ingenieria"]) .flow li+li::before {width:2px;height:15px;top:-16px;left:22px}
+
+/* The first screen settles once. The demos keep their native scroll behavior. */
+@media(prefers-reduced-motion:no-preference){
+ .sector:not([data-lite]) .hero .art {animation:approach 4.4s cubic-bezier(.18,.68,.3,1) both}
+ .sector:not([data-lite])[data-sector="fabricantes-de-maquinaria"] .hero .art {animation-name:orbit}
+ .sector:not([data-lite])[data-sector="proveedores-industriales"] .second {animation:lift 1.6s ease-out both}
+ .sector:not([data-lite]) .reply {animation:lift .25s ease-out both}
+ .sector:not([data-lite]) .trace {animation:trace 3.6s linear both}
+ @keyframes approach {from{scale:1.06}to{scale:1}}
+ @keyframes orbit {from{scale:.94;rotate:-4deg}to{scale:1;rotate:0deg}}
+ @keyframes lift {from{transform:translateY(12px);opacity:.3}to{transform:none;opacity:1}}
+ @keyframes trace {from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+}
+.sector[data-sector="metalurgicas"] .hero::after {background:radial-gradient(ellipse at 73% 60%,#ff87252b,transparent 36%),linear-gradient(0deg,#05050699,transparent 22%)}
+.sector[data-sector="empresas-de-ingenieria"] .hero::after {background:linear-gradient(110deg,#061b2c50,transparent 65%)}
+.sector[data-sector="logistica"] .hero::after {background:linear-gradient(0deg,#0007,transparent 32%)}
+.sector .cut {margin-bottom:12px}
+.sector .cut summary {padding:12px 0;font-size:18px}
+.cut svg {display:block;width:100%;background:repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 16px),#151719}
+.trace {filter:drop-shadow(0 0 4px #ff6600)}
+.phases,.replies {display:flex;flex-wrap:wrap;gap:8px}
+.phases {margin-top:10px;justify-content:space-between;gap:4px}
+.phases button,.replies button {min-height:44px;color:inherit;border:none;background:none;font:600 14px/1.35 Poppins,Arial;letter-spacing:-.02em}
+.phases button {font-size:clamp(12px,1vw,15px);padding:0 4px}
+.phases button:nth-child(2) {text-decoration:underline;text-decoration-color:#d05117;text-underline-offset:5px}
+.price {display:block;margin-top:8px}
+.chat {padding:clamp(18px,2.6vw,38px);color:#fff;background:linear-gradient(145deg,#292a2c,#1b1c1e);border-radius:18px;border:1px solid #ffffff24;font:16px/1.45 Roboto,Arial;box-shadow:0 14px 36px #0001}
+.badge {font:600 12px/1.45 Poppins,Arial;color:#ffae7f;margin-bottom:22px}
+.badge::before {content:"";display:inline-block;width:7px;height:7px;background:#ff7826;border-radius:50%;margin-right:10px}
+.chat small {font-size:13px;margin:15px 0 0;color:#c8c8cb}
+.buyer,.reply {padding:12px 16px;width:fit-content;max-width:92%}
+.buyer {background:#faf9f6;color:#151515;border-radius:16px 16px 3px 16px;margin-left:auto}
+.reply {margin-top:12px;background:#393a3c;border-radius:16px 16px 16px 3px}
+.replies {margin-top:18px;justify-content:flex-end}
+.replies button {padding:9px 14px;border:1px solid #ff8d55;border-radius:24px}
+.replies button[aria-pressed=true],.replies button:hover {background:#ff883f;color:#161616}
+.sector .chat+details {margin-top:22px}
+.sector .chat+details summary,.sector .contact summary {font-size:18px;padding:14px 0}
+.sector .contact details {margin-top:24px}
+.sector .reading {background:#fff;color:#181818;padding:clamp(38px,5vw,78px) 0;border-top:1px solid #21212122}
+.reading .inner {display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:6%}
+.reading span {font:600 12px/1.5 Poppins,Arial;text-transform:uppercase;letter-spacing:.08em}
+.reading a {display:flex;align-items:center;gap:16px;font:800 clamp(26px,2.5vw,44px)/1.1 var(--display);letter-spacing:-.035em}
+.reading svg {flex:none;width:32px;height:32px;color:#c54700}
+.reading a:hover {text-decoration:underline;text-decoration-color:#ff7320;text-underline-offset:5px}
+@media(max-width:850px){
+ .reading .inner {display:grid;grid-template-columns:100%;gap:16px}
+ .reading a {font-size:24px}
+ .reading span {font-size:11px;letter-spacing:.045em}
+ .chat {padding:16px;border-radius:12px;font-size:15px}
+ .buyer,.reply {max-width:98%;padding:10px 12px}
+ .replies button {font-size:13px;padding-inline:12px}
+ .sector .chat small {font-size:13px}
+ .sector .chat+details {margin-top:18px}
+ .phases button {padding-inline:2px}
+}
+@media(max-width:850px){
+ .fallback .motor {width:min(100%,clamp(185px,58vw,265px))}
+ .sector .demo .caption {align-items:center;justify-content:space-between}
+ .sector .demo .caption output {flex:1;min-width:0}
+}
+.sector .demo .row .unit {margin:3px 0 0;font-size:12px;color:#39423f;line-height:1.25}

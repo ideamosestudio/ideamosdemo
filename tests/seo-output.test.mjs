@@ -44,7 +44,7 @@ test("sitemap profesional: solo páginas públicas y prioridades válidas", asyn
   assert.doesNotMatch(xml, /\/test2?\//i);
   assert.match(xml, /<priority>1<\/priority>/);
   assert.match(xml, /<priority>0\.95<\/priority>/);
-  assert.equal((xml.match(/<url>/g) ?? []).length, pagePaths.length + 27);
+  assert.equal((xml.match(/<url>/g) ?? []).length, pagePaths.length + 33);
 });
 
 test("las guías comerciales son HTML indexable y enlazan recursos reales", async () => {
@@ -122,7 +122,7 @@ test("el sitemap enlaza archivos publicados y usa fechas de contenido", async ()
     const path = new URL(url).pathname.replace(/^\//, "");
     await access(new URL(`${path}index.html`, out));
   }
-  assert.equal((xml.match(/<lastmod>/g) ?? []).length, 33);
+  assert.equal((xml.match(/<lastmod>/g) ?? []).length, 39);
   assert.doesNotMatch(xml, /2026-10-01|portfoliotest/);
 });
 
@@ -432,11 +432,18 @@ test("cada sector publica su demostración, imagen, diagnóstico y marcas con pa
   assert.equal(paths.length,6);
   for (const [,slug] of paths){
     const html=await readFile(new URL("diseno-web-industrial/"+slug+"/index.html",out),"utf8");
-    for (const id of ["demo","caso","cotizador","diagnostico","comparador","revision","oportunidades","preguntas","criterio"]) assert.ok(html.includes('id="'+id+'"'));
+    for (const id of ["demo","caso","cotizador","diagnostico","asistente","revision","oportunidades","preguntas","criterio"]) assert.ok(html.includes('id="'+id+'"'));
     assert.match(html,/Pausar carrusel de logos/);
     assert.match(html,/Búsquedas en Google y con IA/);
     assert.ok((html.split('id="preguntas"')[1].split("</section>")[0].match(/<summary/g)||[]).length>=8);
     assert.match(html,/lastReviewed/);
+    assert.equal(html.includes('id="comparador"'),slug==="constructoras");
+    const guide=html.match(/Guía práctica · Incluye lista de control<\/span>\s*<a href="([^"]+)"/);
+    assert.ok(guide,slug);
+    const article=await readFile(new URL(guide[1].slice(1)+"index.html",out),"utf8");
+    assert.ok(article.includes("/diseno-web-industrial/"+slug+"/"));
+    assert.match(article,/Descargar guía y lista de control/);
+    assert.ok(xml.includes(guide[1]));
     assert.match(html,/class="editorial-footer"/);
     const hero=html.match(/<img[^>]*src="[^"]*\/media\/sectores\/([^"]+\.webp)"[^>]*fetchPriority="high"/i);
     assert.ok(hero,slug);

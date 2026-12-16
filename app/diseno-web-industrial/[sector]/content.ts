@@ -1,7 +1,7 @@
 export const content = {
   metalurgicas: {
     headline:"Hace años que perfeccionás lo que fabricás.",accent:"Que se note en tu web.",
-    demo:"Del plano al pedido.",prompt:"Elegí material, espesor y cantidad. Mirá cómo se ordena el pedido antes de llegar a ventas.",
+    demo:"Del plano al pedido.",prompt:"Simulá el corte y elegí material, espesor y cantidad. Así recibe ventas el pedido de tu cliente.",
     search:"Corte láser de acero inoxidable por lote en Buenos Aires",
     signal:"Creamos una página por proceso con materiales, espesores y zona de entrega. Esos datos ayudan a interpretar qué pedidos acepta tu taller.",
     feature:"Pedidos bajo plano", options:["Catálogo de piezas","Solicitud por lote","Canal para planos privados"],
@@ -28,7 +28,7 @@ export const content = {
   },
   "empresas-de-ingenieria":{
     headline:"El cálculo que",accent:"no se ve en la foto.",
-    demo:"La estructura, por capas.",prompt:"Del cimiento a la cubierta. Separá las capas para ver qué aporta cada una al conjunto.",
+    demo:"La estructura, por capas.",prompt:"Construí la nave por etapas. Después, ocultá la cubierta para ver cómo se sostiene.",
     search:"Estudio de cálculo de estructuras metálicas para naves industriales",
     signal:"Separamos disciplinas y entregables. Una memoria de cálculo, un modelo y la documentación ejecutiva aparecen vinculados a proyectos que muestran cada especialidad.",
     feature:"Proyectos por disciplina",options:["Galería técnica","Modelos por capas","Consulta por entregable"],
@@ -37,7 +37,7 @@ export const content = {
   },
   "proveedores-industriales":{
     headline:"Lo buscan por código.",accent:"¿Lo encuentran?",
-    demo:"Probá armar un pedido.",prompt:"Probá con AR-300. Sumá unidades y buscá otro modelo sin perder el pedido. Usamos productos del catálogo de CYL.",
+    demo:"Probá armar un pedido.",prompt:"Buscá AR-300 y sumá cuatro unidades para ver el descuento. Los productos son de CYL. Los precios y descuentos son ficticios.",
     search:"Proveedor de rodamientos 6204 con entrega en planta",
     signal:"Publicamos referencias, dimensiones y equivalencias validadas en fichas enlazadas por familia. Compras puede identificar el producto aun cuando cambia la forma de escribir el código.",
     feature:"Catálogo de referencias",options:["Buscador por código","Pedido múltiple","Precios por cliente"],
@@ -46,7 +46,7 @@ export const content = {
   },
   logistica:{
     headline:"¿Llegan a Rosario?",accent:"¿Cuánto sale el viaje?",
-    demo:"De origen a destino.",prompt:"Elegí un trayecto y la cantidad de pallets. El mapa muestra el recorrido por carretera. Los precios son ilustrativos.",
+    demo:"De origen a destino.",prompt:"Elegí un trayecto y la cantidad de pallets. Simulá la entrega y seguí el envío en el mapa. Los precios son ilustrativos.",
     search:"Operador logístico para distribución semanal entre Rosario y Buenos Aires",
     signal:"Detallamos cobertura, frecuencia, tipo de carga y condiciones por corredor. Así diferenciamos un servicio regular de un traslado a coordinar.",
     feature:"Consulta por recorrido",options:["Mapa de cobertura","Simulador de flete","Solicitud de almacenamiento"],

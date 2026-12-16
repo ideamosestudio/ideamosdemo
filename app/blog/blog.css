@@ -23,3 +23,4 @@
 .blog-checklist h3{font-size:22px;margin:0 0 20px}.blog-checklist li::marker{color:#ff9a5e}
 .blog-toc strong{font-size:18px;color:#202020}
 @media(max-width:800px){.blog-cover{margin-bottom:36px}.blog-article .blog-checklist{padding:22px}.blog-article section+section{padding-top:20px}}
+.blog-cta .sector-file {display:block;padding:12px 18px;background:#ff792e;border:0;color:#151515;border-radius:24px;cursor:pointer;min-height:44px;line-height:1.4;margin:18px 0;max-width:100%;white-space:normal}

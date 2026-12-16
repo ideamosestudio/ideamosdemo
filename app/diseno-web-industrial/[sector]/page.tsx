@@ -1,3 +1,5 @@
+import Conversation from "./Conversation";
+import {sectorGuides} from "../../../lib/sector-guides";
 import Tools from "./Tools";
 import {notes} from "./notes";
 import {Comparison} from "../Experience";
@@ -42,7 +44,7 @@ export default async function Sector(props:Props){
   const project=projects.find(p=>p.image===item.project);
   const name=project?.name??"Calltruck";
   const link=project?asset("/casos-de-exito/"+project.image+"/"):"https://calltruck.com.ar/";
-  const guide=industrialPosts[item.guide];
+  const guide=sectorGuides.find(g=>g.sector===item.slug)!;
   const message="Hola, Ideamos. Me interesa el diseño web para "+item.title+". ¿Podemos evaluar mi proyecto y el presupuesto?";
   const chat="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
   const slug=item.slug as keyof typeof content;
@@ -78,11 +80,14 @@ export default async function Sector(props:Props){
       <section id="busquedas" className={s.discovery}>
         <div className={s.split}>
           <div><p className={s.rubric}>Búsquedas en Google y con IA</p><small>Ejemplo de búsqueda</small>
-          <h2>“{copy.search}”</h2></div>
-          <div><p>{copy.signal}</p>
-            <h3>¿Dónde usaríamos IA?</h3><p>{note.ai}</p>
+          <h2>“{copy.search}”</h2><p>{copy.signal}</p>
 
-            <a href={asset("/blog/"+industrialPosts[2].slug+"/")}>Cómo comprobarlo <ArrowIcon/></a>
+
+            <a href={asset("/blog/"+industrialPosts[2].slug+"/")}>Cómo revisar tu visibilidad <ArrowIcon/></a>
+          </div>
+          <div>
+            <Conversation slug={slug}/>
+            <details><summary>Cómo lo implementaríamos</summary><p>{note.ai}</p></details>
           </div>
         </div>
       </section>
@@ -147,7 +152,11 @@ export default async function Sector(props:Props){
       {slug==="constructoras" || slug==="empresas-de-ingenieria"
         ? <>{projectView}{solutions}{discovery}</>
         : <>{solutions}{discovery}{projectView}</>}
-      <section className={s.comparison} aria-label="Antes y después del sitio de Redmix"><div className={s.inner}><Comparison/></div></section>
+      {slug==="constructoras"&&<section className={s.comparison} aria-label="Antes y después del sitio de Redmix"><div className={s.inner}><Comparison/></div></section>}
+      <aside className={s.reading} aria-label="Guía del sector">
+        <div className={s.inner}><span>Guía práctica · Incluye lista de control</span>
+          <a href={asset("/blog/"+guide.slug+"/")}>{guide.title} <ArrowIcon/></a></div>
+      </aside>
       <Tools checks={note.checks} title={item.title} slug={slug}/>
       <section id="preguntas" className={s.questions}><div className={s.split}>
         <div><p className={s.rubric}>Preguntas frecuentes</p><h2>Antes de empezar.</h2>
@@ -156,13 +165,14 @@ export default async function Sector(props:Props){
         <div>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
       </div></section>
       <section id="cotizador" className={s.contact}><div className={s.split}>
-        <div><p className={s.rubric}>Tu proyecto</p><h2>{copy.close}</h2><p>{copy.invite}</p>
+        <div><p className={s.rubric}>Hablá con el equipo de Ideamos</p><h2>{copy.close}</h2><p>{copy.invite}</p>
+          <details><summary>Quién trabaja en tu proyecto</summary><p>En Ideamos trabajamos con vos desde la primera consulta. Diseño arma el recorrido, desarrollo lo convierte en una demo y tu equipo valida los datos del rubro. En la primera charla podemos revisar juntos un ejemplo de tu negocio.</p></details>
           <a href={chat}>Hablar con Ideamos <ArrowIcon/></a>
         </div>
         <Brief title={item.title} slug={slug} options={copy.options}/>
       </div></section>
       <nav aria-label="Recursos relacionados" className={s.inner}>
-        <a href={asset("/blog/"+guide.slug+"/")}>{guide.title} <ArrowIcon/></a>
+        <a href={asset("/blog/"+industrialPosts[item.guide].slug+"/")}>{industrialPosts[item.guide].title} <ArrowIcon/></a>
         <a href={asset("/diseno-web-industrial/#cotizador")}>Cotizador industrial completo <ArrowIcon/></a>
         <a href={asset("/diseno-web-industrial/#sectores")}>Otros rubros <ArrowIcon/></a>
       </nav>

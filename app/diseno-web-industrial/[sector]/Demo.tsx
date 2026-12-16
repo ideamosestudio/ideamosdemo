@@ -1,11 +1,42 @@
 "use client";
+import {conserveMotion} from "../motion";
 import Viewer from "./Viewer";
 import {land,trips} from "./routes";
-import {useRef,useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import s from "./sector.module.css";
 
 const media=(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/sectores/";
 
+// One short demonstration at a time. A manual change cancels the sequence.
+function useSequence(){
+  const timer=useRef<number|undefined>(undefined);
+  const stop=()=>window.clearTimeout(timer.current);
+  useEffect(()=>stop,[]);
+  return {stop,run(frames:(()=>void)[],delay:number){
+    stop();
+    if(conserveMotion()||matchMedia("(prefers-reduced-motion: reduce)").matches){frames.at(-1)?.();return;}
+    function frame(i:number){
+      frames[i]();
+      if(i+1<frames.length)timer.current=window.setTimeout(()=>frame(i+1),delay);
+    }
+    frame(0);
+  }};
+}
+
+function Cut(){
+  const [playing,play]=useState(false);
+  const path="M55 42 h210 q5 0 5 5 v86 h-220 v-86 q0-5 5-5 Z M84 63 a9 9 0 1 0 -18 0 a9 9 0 1 0 18 0 M254 63 a9 9 0 1 0 -18 0 a9 9 0 1 0 18 0 M193 88 a33 33 0 1 0 -66 0 a33 33 0 1 0 66 0 M84 113 a9 9 0 1 0 -18 0 a9 9 0 1 0 18 0 M254 113 a9 9 0 1 0 -18 0 a9 9 0 1 0 18 0";
+  return <details className={s.cut} onToggle={e=>play(e.currentTarget.open)}>
+    <summary>Simular el corte láser</summary>
+    <svg viewBox="0 0 320 182" role="img" aria-label="Simulación del contorno y cinco perforaciones antes del plegado">
+      <defs><linearGradient id="steel" x2=".4" y2="1"><stop stopColor="#565b61"/><stop offset=".5" stopColor="#d5dce3"/><stop offset="1" stopColor="#757a80"/></linearGradient></defs>
+      <path d={path} fillRule="evenodd" fill="url(#steel)" stroke="#eee"/>
+      {playing&&<path className={s.trace} d={path} fill="none" pathLength="1" stroke="#ff6300" strokeWidth="3"/>}
+      <path d="M50 133h220v27H50Z" fill="#969ba0" stroke="#eee" strokeDasharray="3 3"/>
+    </svg>
+    <button className={s.clear} onClick={()=>{play(false);requestAnimationFrame(()=>requestAnimationFrame(()=>play(true)))}}>Repetir corte</button>
+  </details>;
+}
 function Metal(){
   const [material,setMaterial]=useState("Inoxidable");
   const [mm,setMm]=useState("3");
@@ -24,6 +55,7 @@ function Metal(){
       <path stroke="#ff8035" fill="none" d="M280 82l43-54h58"/>
       <text x="326" y="22" fill="white" fontSize="14">{mm} mm</text>
     </svg></Viewer>
+    <Cut/>
     <div className={s.fields}>
       <label>Material<select value={material} onChange={e=>setMaterial(e.target.value)}>{["Inoxidable","Aluminio","Acero al carbono"].map(m=><option key={m}>{m}</option>)}</select></label>
       <label>Espesor<select value={mm} onChange={e=>setMm(e.target.value)}>{[2,3,4,6].map(n=><option key={n} value={n}>{n} mm</option>)}</select></label>
@@ -39,18 +71,24 @@ const works=[
  ["Educación","Escuela Los Arrayanes","50 m²","arrayanes"],
 ];
 function Works(){
+  const sequence=useSequence();
   const [i,change]=useState(0);
   const [cut,setCut]=useState(54);
   const [,name,size,key]=works[i];
   const gallery=useRef<HTMLDialogElement>(null);
   return <>
-    <div className={s.tabs}>{works.map(([label],n)=><button key={label} aria-pressed={n===i} onClick={()=>change(n)}>{label}</button>)}</div>
+    <div className={s.tabs}>{works.map(([label],n)=><button key={label} aria-pressed={n===i} onClick={()=>{sequence.stop();change(n);setCut(54)}}>{label}</button>)}</div>
     <div className={s.compare}>
       {[1,0].map(side=><img key={side} src={media+key+side+".webp"} alt={(side?"Estructura de ":"Vista de ")+name} width="760" height="450" loading="lazy" style={side?undefined:{clipPath:"inset(0 "+(100-cut)+"% 0 0)"}}/>)}
       <i style={{left:cut+"%"}}/>
-      <input type="range" aria-label="Comparar proyecto y estructura" value={cut} onChange={e=>setCut(+e.target.value)}/>
+      <input type="range" aria-label="Comparar proyecto y estructura" value={cut} onChange={e=>{sequence.stop();setCut(+e.target.value)}}/>
     </div>
-    <div className={s.caption}><output>{name} · {size}</output><button onClick={()=>gallery.current?.showModal()}>Ampliar</button></div>
+    <div className={s.phases}>
+      <button onClick={()=>{sequence.stop();setCut(0)}}>Estructura</button>
+      <button onClick={()=>sequence.run(Array.from({length:51},(_,n)=>()=>setCut(n*2)),40)}>Ver evolución</button>
+      <button onClick={()=>{sequence.stop();setCut(100)}}>Proyecto</button>
+    </div>
+    <div className={s.caption}><output>{name} · {size}</output><button onClick={()=>{sequence.stop();gallery.current?.showModal()}}>Ampliar</button></div>
     <dialog className={s.gallery} ref={gallery} aria-label="Galería de MR Ingeniería">
       <button onClick={()=>gallery.current?.close()}>Cerrar</button>
       <img src={media+key+(cut<50?1:0)+".webp"} alt={name} width="760" height="450" loading="lazy"/>
@@ -88,6 +126,7 @@ function Motor(){
 }
 
 function Structure(){
+  const sequence=useSequence();
   const [layers,toggle]=useState([true,true,true]);
   return <>
     <Viewer model={{kind:"building",layers}}>
@@ -99,7 +138,8 @@ function Structure(){
         {layers[2] && i>0 && <path fill="#b8d9f333" stroke="#eee" d="M0-101l90-21 90 75 40-12-90-75-90 21zM90-122l40-12M45-111l40-12M135-85l40-12"/>}
       </g>)}
     </svg></Viewer>
-    <div className={s.tabs}>{["Bases","Pórticos","Cubierta"].map((name,i)=><button key={name} aria-pressed={layers[i]} onClick={()=>toggle(layers.map((v,n)=>i===n?!v:v))}>{layers[i]?"✓ ":""}{name}</button>)}</div>
+    <div className={s.tabs}>{["Bases","Pórticos","Cubierta"].map((name,i)=><button key={name} aria-pressed={layers[i]} onClick={()=>{sequence.stop();toggle(layers.map((v,n)=>i===n?!v:v))}}>{layers[i]?"✓ ":""}{name}</button>)}</div>
+    <button className={s.clear} onClick={()=>sequence.run([1,2,3].map(n=>()=>toggle([true,n>1,n>2])),900)}>Construir por etapas</button>
     <output>{layers.filter(Boolean).length} de 3 capas visibles · Modelo conceptual</output>
   </>;
 }
@@ -108,21 +148,29 @@ const catalog=["AR-300","AR-440","Range Runner MT","GD-700 R2"];
 function Cart(){
   const [term,search]=useState("");
   const [qty,setQty]=useState(catalog.map(()=>0));
+  const count=qty.reduce((a,b)=>a+b,0);
+  const prices=[148000,192000,285000,227000];
+  const subtotal=qty.reduce((a,b,i)=>a+b*prices[i],0);
+  const discount=count>=10?10:count>=4?5:0;
   const clean=(v:string)=>v.toLowerCase().replace(/[-\s]/g,"");
   const list=catalog.map((label,i)=>({label,i})).filter(x=>clean(x.label).includes(clean(term)));
   return <>
     <label>Buscar por nombre o código<input type="search" value={term} placeholder="Ej. AR-300" onChange={e=>search(e.target.value)}/></label>
     {!list.length && <p>Sin coincidencias. Probá con «AR».</p>}
-    {list.map(({label,i})=><div key={label} className={s.row}><img src={media+"editorial/cyl"+i+".webp"} width="60" height="60" alt="" loading="lazy"/><span>{label}</span>
+    {list.map(({label,i})=><div key={label} className={s.row}><img src={media+"editorial/cyl"+i+".webp"} width="60" height="60" alt="" loading="lazy"/><span>{label}<br/><small className={s.unit}>$ {prices[i].toLocaleString("es-AR")} c/u</small></span>
       <button aria-label={"Quitar "+label} disabled={!qty[i]} onClick={()=>setQty(qty.map((q,n)=>n===i?q-1:q))}>−</button>{qty[i]}
       <button aria-label={"Agregar "+label} onClick={()=>setQty(qty.map((q,n)=>n===i?q+1:q))}>+</button></div>)}
+    <small>Descuento sobre el pedido completo. Desde 4 unidades, 5&nbsp;%. Desde 10, 10&nbsp;%.</small>
     <button className={s.clear} disabled={!qty.some(Boolean)} onClick={()=>{setQty(catalog.map(()=>0));search("")}}>Vaciar pedido</button>
-    <output>{qty.some(Boolean)?"Para cotizar · "+catalog.flatMap((name,i)=>qty[i]?[qty[i]+" × "+name]:[]).join(" / "):"Sumá piezas para armar el pedido."}</output>
+    <output>{qty.some(Boolean)?"Para cotizar · "+catalog.flatMap((name,i)=>qty[i]?[qty[i]+" × "+name]:[]).join(" / "):"Sumá piezas para armar el pedido."}
+      {count>0&&<strong className={s.price}>{count} u. · {discount}&nbsp;% de descuento · $&nbsp;{(subtotal*(100-discount)/100).toLocaleString("es-AR")}</strong>}</output>
   </>;
 }
 
 const routes=["Rosario","Córdoba","Mar del Plata"];
 function Route(){
+  const sequence=useSequence();
+  const [stage,setStage]=useState(0);
   const [to,select]=useState(0);
   const [load,setLoad]=useState(4);
   const base=[90000,165000,126000][to];
@@ -136,13 +184,16 @@ function Route(){
         <circle cx={t.end[0]} cy={t.end[1]} r="5" fill={i===to?"#ff8845":"white"}/>
         <text x={t.end[0]+(i===2?-10:10)} y={t.end[1]-4} textAnchor={i===2?"end":"start"} fill="white">{routes[i]}</text>
       </g>)}
-      <path key={path} d={path} className={s.drive} stroke="white" strokeWidth="5" fill="none" pathLength="100" strokeLinecap="round"/>
+      <path key={path+stage} d={path} className={stage===1?s.drive:undefined} opacity={stage===1?1:0} stroke="white" strokeWidth="5" fill="none" pathLength="100" strokeLinecap="round"/>
       <circle cx="337" cy="160" r="6" fill="white"/>
+      <circle cx={stage===2?trips[to].end[0]:337} cy={stage===2?trips[to].end[1]:160} r="10" fill="#ff7423" stroke="white" strokeWidth="3" opacity={stage===1?0:1}/>
       <text x="346" y="157" fill="white">Buenos Aires</text>
     </svg>
     <div className={s.credits}>Natural Earth · OSRM · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></div>
-    <label>Destino desde Buenos Aires<select value={to} onChange={e=>select(+e.target.value)}>{routes.map((r,i)=><option key={r} value={i}>{r}</option>)}</select></label>
-    <label>Pallets · {load}<input type="range" min="1" max="12" value={load} onChange={e=>setLoad(+e.target.value)}/></label>
+    <label>Destino desde Buenos Aires<select value={to} onChange={e=>{sequence.stop();setStage(0);select(+e.target.value)}}>{routes.map((r,i)=><option key={r} value={i}>{r}</option>)}</select></label>
+    <label>Pallets · {load}<input type="range" min="1" max="12" value={load} onChange={e=>{sequence.stop();setStage(0);setLoad(+e.target.value)}}/></label>
+    <button className={s.clear} onClick={()=>sequence.run([()=>setStage(1),()=>setStage(2)],2600)} disabled={stage===1}>Simular entrega</button>
+    <div role="status">{["Listo para retirar","En tránsito a "+routes[to],"Entregado en "+routes[to]][stage]}</div>
     <output>{km} km aprox. · {money(base+load*12000)} ARS · Tarifa ficticia<br/>{money(base)} de base + $ 12.000 por pallet.</output>
   </>;
 }
