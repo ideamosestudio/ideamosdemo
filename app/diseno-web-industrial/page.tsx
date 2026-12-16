@@ -1,3 +1,5 @@
+import IndustrialProjects from "./IndustrialProjects";
+import TypedSearch from "./TypedSearch";
 import { Assembly } from "./Diagrams";
 import CatalogExample from "./CatalogExample";
 import SiteHeader from "../../components/SiteHeader";
@@ -20,24 +22,6 @@ export const metadata = createPageMetadata({
   title: "Diseño web industrial B2B en Argentina | Ideamos",
   description, path, image: "/media/industrial-social.jpg", imageAlt: "Ideamos · Diseño web industrial en Argentina",
 });
-
-const projects = [
-  {
-    name: "KRK Latinoamericana", sector: "Ingeniería", image: "krk-latinoamericana",
-    url: "https://ideamosestudio.github.io/krk-latinoamericana/",
-    copy: "Un menú bilingüe separa la búsqueda de componentes de los proyectos de ingeniería.",
-  },
-  {
-    name: "Redmix", sector: "Hormigón elaborado", image: "redmix",
-    url: "https://redmix.com.ar/",
-    copy: "Hormigón, traslado y bombeo. Cada servicio tiene su propia consulta por WhatsApp.",
-  },
-  {
-    name: "Mosaicos MC", sector: "Revestimientos", image: "mosaicos-mc-web",
-    url: "https://estudioideamos.github.io/mosaicos-mc-web/",
-    copy: "Un catálogo por líneas de producto, con obras terminadas y material para descargar.",
-  },
-];
 
 const options = [
   { kind: "catalog", title: "Catálogo técnico", copy: "Cotizás por volumen. Tu cliente elige piezas, medidas y cantidades.", href: "#catalogo", action: "Probá el catálogo" },
@@ -77,9 +61,9 @@ export default function IndustrialPage() {
           <a href="#seo-industrial">SEO industrial</a>
           <a href="#catalogo">Probar el catálogo</a>
           <a href="#opciones">Qué web elegir</a>
-          <a href="#proyectos">Proyectos</a>
           <a href="#alcance">Qué incluye</a>
           <a href="#preguntas-industria">Preguntas frecuentes</a>
+          <a href="#proyectos">Proyectos</a>
         </div>
       </nav>
       <section className={s.process} id="seo-industrial">
@@ -91,8 +75,8 @@ export default function IndustrialPage() {
             <a className={s.link} href={asset("/posicionamiento-web/")}>Cómo trabajamos el SEO <ArrowIcon /></a>
           </div>
           <div className={s.searches}>
-            {["Rodillos para cintas transportadoras", "Rodillo de acero de 600 mm", "Mecanizado CNC bajo plano"].map(query =>
-              <div key={query}><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>{query}</div>
+            {["Rodillos para cintas transportadoras", "Rodillo de acero de 600 mm", "Mecanizado CNC bajo plano"].map((query, index) =>
+              <div key={query}><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>{index === 0 ? <TypedSearch query={query} /> : query}</div>
             )}
           </div>
         </div>
@@ -122,26 +106,6 @@ export default function IndustrialPage() {
           </div>
         </div>
       </section>
-      <section className={s.work} id="proyectos">
-        <div className={s.wrap}>
-          <h2>Proyectos industriales</h2>
-          <div className={s.grid}>
-            {projects.map(project => <article key={project.image}>
-              <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={"Ver el sitio de " + project.name + " (nueva pestaña)"}>
-                <div className={s.shot}>
-                  <img src={asset("/portfolio/assets/thumbLarge-" + project.image + ".webp")}
-                    srcSet={asset("/portfolio/assets/thumb-" + project.image + ".webp") + " 480w, " + asset("/portfolio/assets/thumbLarge-" + project.image + ".webp") + (project.image === "krk-latinoamericana" ? " 1100w" : " 1200w")}
-                    sizes="(max-width: 980px) 100px, 25vw" alt={`Portada del sitio de ${project.name} · ${project.sector}`} width="1200" height="833" loading="lazy" decoding="async" />
-                </div>
-                <span className={s.sector}>{project.sector}</span>
-                <h3>{project.name}<ArrowIcon /></h3>
-              </a>
-              <p>{project.copy}</p>
-            </article>)}
-          </div>
-          <a className={s.link} href={asset("/portfolio/")}>Ver portfolio <ArrowIcon direction="right" /></a>
-        </div>
-      </section>
       <section className={s.scope} id="alcance">
         <div className={s.wrap}>
           <Assembly />
@@ -156,6 +120,7 @@ export default function IndustrialPage() {
         </div>
       </section>
       <div className={s.faq} id="preguntas-industria"><ServiceGuide service="industrial" /></div>
+      <IndustrialProjects />
       <section className={s.invite}>
         <img className={s.cnc} src={asset("/media/industrial-cnc-1920.webp")}
           srcSet={asset("/media/industrial-cnc-960.webp") + " 960w, " + asset("/media/industrial-cnc-1920.webp") + " 1920w"}

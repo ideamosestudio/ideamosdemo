@@ -289,7 +289,7 @@ test("el índice industrial lleva a secciones visibles y enlaza el servicio de t
   assert.doesNotMatch(hero, /href="#proyectos"/);
   assert.match(html, /href="[^"]*rodillo-industrial.webp"/);
   await access(new URL("media/rodillo-industrial.webp", out));
-  const sections = ["seo-industrial", "catalogo", "opciones", "proyectos", "alcance", "preguntas-industria"];
+  const sections = ["seo-industrial", "catalogo", "opciones", "alcance", "preguntas-industria", "proyectos"];
   assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(match => match[1]), sections);
   let previous = -1;
   for (const id of sections) {
@@ -300,4 +300,16 @@ test("el índice industrial lleva a secciones visibles y enlaza el servicio de t
   const options = html.split('id="opciones"')[1].split("</section>")[0];
   assert.match(options, /href="[^"]*\/tiendas-online\/"[^>]*>.*?<h3>Tienda online B2B<\/h3>/s);
   assert.equal((html.match(/name="industrial-scope"/g) ?? []).length, 3);
+});
+
+
+test("la sección industrial conserva las búsquedas y los cuatro proyectos en el HTML", async () => {
+  const html = await readFile(new URL("diseno-web-industrial/index.html", out), "utf8");
+  assert.match(html, /Rodillos para cintas transportadoras/);
+  const portfolio = html.split('id="proyectos"')[1].split("</section>")[0];
+  for (const name of ["KRK Latinoamericana", "ALMAT Cerramientos", "Redmix", "Mosaicos MC"]) {
+    assert.ok(portfolio.includes(name), name);
+  }
+  assert.match(portfolio, /href="https:\/\/almatcerramientos\.com\.ar\/"/);
+  await access(new URL("portfolio/assets/thumbLarge-almat.webp", out));
 });
