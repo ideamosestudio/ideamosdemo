@@ -21,7 +21,9 @@ function command(...args: [string, string, Record<string, string | number>]) {
 }
 
 export function measure(event: string, params: Record<string, string | number>) {
-  command("event", "industrial_" + event, { ...params, send_to: "G-PZH5K8NS3P" });
+  if (navigator.doNotTrack==="1") return;
+  const sector=document.querySelector<HTMLElement>("main[data-sector]")?.dataset.sector??"industrial";
+  command("event", "industrial_" + event, { sector, ...params, send_to: "G-PZH5K8NS3P" });
 }
 
 const report: Parameters<typeof useReportWebVitals>[0] = ({name, value, rating}) => {
@@ -30,8 +32,63 @@ const report: Parameters<typeof useReportWebVitals>[0] = ({name, value, rating})
   }
 };
 
+const interests:Record<string,string>={
+  metalurgicas:"recibir pedidos con material, medidas y cantidad",
+  constructoras:"presentar nuestras obras y recibir consultas para licitaciones",
+  "empresas-de-ingenieria":"mostrar nuestros proyectos y captar consultas técnicas",
+  "fabricantes-de-maquinaria":"conectar el catálogo de equipos con repuestos y posventa",
+  "proveedores-industriales":"recibir pedidos con códigos y cantidades",
+  logistica:"recibir pedidos de tarifa con origen, destino y carga",
+  industrial:"recibir consultas más completas desde la web"
+};
+
+function trackReading(){
+  if(navigator.doNotTrack==="1" || !window.IntersectionObserver)return;
+  const sections=Array.from(document.querySelectorAll<HTMLElement>(
+    "main :is(header[id],section[id],#revision,#preguntas-industria,#diagnostico,[data-rubro])"
+  ));
+  const seen=new Set<string>();
+  const active=new Set<Element>();
+  let observer:IntersectionObserver;
+  function watch(){
+    observer?.disconnect();
+    active.clear();
+    const point=Math.round(innerHeight*.45);
+    observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(entry.isIntersecting)active.add(entry.target);
+        else active.delete(entry.target);
+      }
+      const section=current();
+      if(section!=="otros" && !seen.has(section)){
+        seen.add(section);
+        measure("section_view",{section});
+      }
+    },{rootMargin:`${-point}px 0px ${point+1-innerHeight}px 0px`});
+    for(const node of sections)observer.observe(node);
+  }
+  function current(){
+    for(let i=sections.length-1;i>=0;i--){
+      if(active.has(sections[i]))return sections[i].id||"oportunidades";
+    }
+    return "otros";
+  }
+  function exit(){
+    measure("page_exit",{section:current(),transport_type:"beacon"});
+  }
+  watch();
+  window.addEventListener("resize",watch);
+  window.addEventListener("pagehide",exit);
+  return ()=>{
+    observer.disconnect();
+    window.removeEventListener("resize",watch);
+    window.removeEventListener("pagehide",exit);
+  };
+}
+
 export function Journey({message, company, goal}: {message: string; company: string; goal: string}) {
   useReportWebVitals(report);
+  useEffect(trackReading,[]);
   useEffect(() => {
     const main=document.querySelector("main[data-native-scroll]");
     if(conserveMotion()) main?.setAttribute("data-lite","");
@@ -90,9 +147,34 @@ export function Journey({message, company, goal}: {message: string; company: str
     const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(`a[href^="https://wa.me/${WHATSAPP_NUMBER}"]`))
       .filter(link => !link.closest("#propuesta"));
     const original = links.map(link => link.href);
-    if (message) links.forEach(link => {
-      link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    });
+    const main=document.querySelector<HTMLElement>("main[data-native-scroll]");
+    const sector=main?.dataset.sector??"industrial";
+    function update(){
+      const context=main?.dataset.interest;
+      const intro=sector==="industrial" ? (company?"Somos del rubro "+company+". ":"") : "Les escribo por diseño web para "+company.toLowerCase()+". ";
+      const interest=context==="ia"?"mejorar cómo se entiende nuestra oferta en búsquedas con IA":interests[sector];
+      const source=context==="revision"?"Hice el diagnóstico de la web. ":context==="demo"?"Probé la demostración. ":"";
+      // Keep explicit project goals ahead of inferred interest.
+      const text=context && (!goal||goal==="web_sectorial")
+        ?"Hola, Ideamos. "+intro+source+"Queremos "+interest+". ¿Podemos hablar del proyecto?"
+        :message;
+      links.forEach((link,i)=>{
+        link.href=text?`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`:original[i];
+      });
+    }
+    function interact(event:Event){
+      if(!main)return;
+      const target=event.target;
+      if(event.type==="industrial-review") main.dataset.interest="revision";
+      else if(!(target instanceof Element))return;
+      else if(target.closest("#busqueda-ia button,#asistente button")) main.dataset.interest="ia";
+      else if(target.closest(":is(#demo,#catalogo) :is(input,button,select,canvas)")) main.dataset.interest="demo";
+      else return;
+      update();
+    }
+    update();
+    const events=["click","change","industrial-review"];
+    events.forEach(event=>document.addEventListener(event,interact));
 
     function click(event: MouseEvent) {
       const link = event.target instanceof Element && event.target.closest("a");
@@ -100,8 +182,8 @@ export function Journey({message, company, goal}: {message: string; company: str
       if (link.dataset.origin) measure("tool_cta",{placement:link.dataset.origin,destination:link.hash.slice(1)});
       if (link.hostname === "wa.me") {
         const section = link.closest("section");
-        const placement = section?.id || (section ? "hero" : link.closest("footer") ? "footer" : "floating");
-        measure("contact_intent", { placement, company, goal: link.closest("#propuesta") && !goal ? "consulta" : goal });
+        const placement = section?.id || (link.closest("footer") ? "footer" : link.closest("header") ? "header" : "floating");
+        measure("contact_intent", { placement, company, interest:main?.dataset.interest??"general", goal: link.closest("#propuesta") && !goal ? "consulta" : goal });
       } else if (link.dataset.client) {
         measure("testimonial", { client: link.dataset.client });
       } else if (link.closest("#proyectos article")) {
@@ -110,6 +192,7 @@ export function Journey({message, company, goal}: {message: string; company: str
     }
     document.addEventListener("click", click);
     return () => {
+      events.forEach(event=>document.removeEventListener(event,interact));
       document.removeEventListener("click", click);
       links.forEach((link, i) => { link.href = original[i]; });
     };

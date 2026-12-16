@@ -16,13 +16,6 @@ function useActivity(slug:string){
       seen.add(key);
       measure("sector_activity",{sector:slug,action:key});
     }
-    const io=new IntersectionObserver(entries=>{
-      for(const entry of entries)if(entry.isIntersecting){
-        once("read_"+entry.target.id);
-        io.unobserve(entry.target);
-      }
-    },{rootMargin:"0px 0px -20%"});
-    root.querySelectorAll("section[id]").forEach(el=>io.observe(el));
     function record(e:Event){
       if(!(e.target instanceof Element))return;
       if(e.target.closest("#demo :is(button,select,input,canvas)")) once("demo");
@@ -31,7 +24,7 @@ function useActivity(slug:string){
     }
     const events=["click","input","pointerdown","keydown"];
     events.forEach(ev=>root.addEventListener(ev,record));
-    return ()=>{io.disconnect();events.forEach(ev=>root.removeEventListener(ev,record))};
+    return ()=>{events.forEach(ev=>root.removeEventListener(ev,record))};
   },[slug]);
 }
 

@@ -281,7 +281,6 @@
  .panel .tabs button {font-size:13px;padding:7px 10px}
 }
 
-body:has(.sector) :global(header.nav) {background:#080808}
 .panel:has(.fallback) .assemble {display:none}
 
 .shortcuts {background:#141416;border-block:1px solid #ffffff1c}
@@ -454,14 +453,12 @@ body:has(.sector) :global(header.nav) {background:#080808}
 .sector .demo .row .unit {margin:3px 0 0;font-size:12px;color:#333;line-height:1.25}
 
 .sector .case h3 {font-size:clamp(21px,1.85vw,29px);line-height:1.14;letter-spacing:-.026em;text-wrap:pretty}
-.drawing {display:block;width:min(85%,400px);height:auto;margin-top:32px;opacity:.82}
 .discovery .split {align-items:start}
 .sector .discovery a {margin-top:8px}
 @media(min-width:1050px){
  .discovery .split>div:last-child {position:sticky;top:100px}
 }
 @media(max-width:850px){
- .drawing {width:min(83%,290px);margin:22px 0 0}
  .sector .case h3 {font-size:21px}
  .sector .case p,.sector .contact p {text-wrap:pretty}
 }
@@ -476,3 +473,44 @@ body:has(.sector) :global(header.nav) {background:#080808}
 }
 .sector .tools {padding-top:0}
 .sector .tools .calc {margin-top:0}
+
+/* Close-ups are illustrations, separate from the client portfolio. */
+.sector .editorial .split {grid-template-columns:minmax(0,1fr) minmax(0,.94fr);align-items:center;gap:8%}
+.insight h2+p {margin-top:22px;text-wrap:pretty}
+.detailPhoto {overflow:hidden;isolation:isolate;position:relative;aspect-ratio:1.12;background:#131313}
+.detailPhoto img {width:100%;height:100%;object-fit:cover}
+.detailPhoto::after {content:"";position:absolute;inset:0;background:linear-gradient(120deg,#ff792312,transparent 48%,#0002);pointer-events:none}
+.sector[data-sector="logistica"] .detailPhoto {aspect-ratio:1.4}
+.sector[data-sector="fabricantes-de-maquinaria"] .detailPhoto {aspect-ratio:1.25}
+.sector[data-sector="metalurgicas"] .hero .art {filter:saturate(.86);object-position:50% 57%}
+.sector[data-sector="fabricantes-de-maquinaria"] .hero .art {filter:saturate(.88);object-position:50% 52%}
+.sector[data-sector="empresas-de-ingenieria"] .hero .art {filter:grayscale(.3);object-position:60% 44%}
+.sector[data-sector="logistica"] .hero .art {filter:saturate(.96)}
+.hero .inner {z-index:1}
+.hero::after {z-index:0}
+@media(min-width:851px){
+ .sector:is([data-sector="metalurgicas"],[data-sector="constructoras"],[data-sector="empresas-de-ingenieria"]) .detailPhoto {grid-area:1/1}
+ .sector[data-sector="constructoras"] .detailPhoto {aspect-ratio:1}
+ .sector[data-sector="empresas-de-ingenieria"] .detailPhoto {outline:1px solid #ffffff50;outline-offset:10px}
+ .sector[data-sector="proveedores-industriales"] .detailPhoto {aspect-ratio:1.08}
+}
+@media(max-width:850px){
+ .sector .editorial .split {grid-template-columns:100%;gap:26px}
+ .sector[data-sector] .detailPhoto {aspect-ratio:1.85}
+ .sector[data-sector="metalurgicas"] .detailPhoto img {object-position:50% 62%}
+ .sector[data-sector="logistica"] .detailPhoto img {object-position:50% 65%}
+ .sector[data-sector="constructoras"] .hero .art {object-position:48% 58%}
+ .sector[data-sector="logistica"] .hero .art {object-position:85% 55%}
+ .sector[data-sector="empresas-de-ingenieria"] .hero .art {object-position:50% 38%}
+ .sector .shortcuts .inner {width:90%}
+ .sector .hero .inner .lead {text-wrap:pretty}
+ .sector .case .person {font-size:14px}
+ .sector .case .person a {margin-left:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .sector:not([data-lite]) .detailPhoto img {animation:detail linear both;animation-timeline:view()}
+ }
+}
+@keyframes detail {from{transform:scale(1.09) translateY(-3%)}to{transform:scale(1.09) translateY(3%)}}
+:global(#site-root#site-root):has(.sector) > :global(header.nav.nav-black) {background:#080808!important}

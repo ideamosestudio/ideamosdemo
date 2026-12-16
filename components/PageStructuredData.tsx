@@ -9,6 +9,8 @@ type PageStructuredDataProps = {
   pageType?: PageType;
   serviceType?: string;
   reviewed?: string;
+  audience?: string;
+  parent?: {name:string;path:`/${string}`};
 };
 
 export default function PageStructuredData({
@@ -18,6 +20,8 @@ export default function PageStructuredData({
   pageType = "WebPage",
   serviceType,
   reviewed,
+  audience,
+  parent,
 }: PageStructuredDataProps) {
   const url = `${SITE_URL}${path}`;
   const graph: Record<string, unknown>[] = [
@@ -45,9 +49,10 @@ export default function PageStructuredData({
           name: SITE_NAME,
           item: `${SITE_URL}/`,
         },
+        ...(parent ? [{"@type":"ListItem",position:2,name:parent.name,item:SITE_URL+parent.path}] : []),
         {
           "@type": "ListItem",
-          position: 2,
+          position: parent ? 3 : 2,
           name,
           item: url,
         },
@@ -61,7 +66,7 @@ export default function PageStructuredData({
       "@id": `${url}#service`,
       name,
       serviceType,
-  reviewed,
+      ...(audience ? {audience:{"@type":"BusinessAudience",audienceType:audience}} : {}),
       description,
       url,
       provider: { "@id": `${SITE_URL}/#organization` },
@@ -69,7 +74,7 @@ export default function PageStructuredData({
       availableChannel: {
         "@type": "ServiceChannel",
         serviceUrl: `${SITE_URL}/contacto/`,
-        servicePhone: "+54 9 11 6875-8285",
+        servicePhone: {"@type":"ContactPoint", telephone:"+54 9 11 6875-8285",contactType:"sales"},
       },
     });
   }

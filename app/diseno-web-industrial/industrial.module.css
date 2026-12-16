@@ -738,3 +738,10 @@
 }
 .page[data-lite] *, .page[data-lite] ::before,.page[data-lite] ::after,.page[data-lite] .hero::before,.page[data-lite] .scope::before,.page[data-lite] .invite::before {animation:none!important;transition-duration:0s!important}
 .page[data-lite] :is(.race,.shaft,.progress){display:none}
+
+.voices .wrap>h2 {max-width:19ch;margin:0 0 clamp(30px,4vw,60px)}
+.hero .art {position:relative}
+.hero .art::before {content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 48% 55% at 62% 45%,#ff641c24,transparent 74%);pointer-events:none}
+@media(max-width:760px){
+ .page .hero .art img {mask-image:linear-gradient(transparent,#000 7%,#000 94%,transparent)}
+}

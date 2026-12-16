@@ -35,7 +35,11 @@ export default function Review({slug="industrial",title="empresas industriales",
  const done=step===areas.length;
  function go(next:string[]){
    setAnswers(next);
-   if(next.length===areas.length && navigator.doNotTrack!=="1")measure("audit_complete",{sector:slug});
+   if(next.length===1 && step===0)measure("audit_start",{sector:slug});
+   if(next.length===areas.length){
+     document.dispatchEvent(new Event("industrial-review"));
+     measure("audit_complete",{sector:slug});
+   }
    requestAnimationFrame(()=>{
      const node=heading.current;
      node?.focus({preventScroll:true});

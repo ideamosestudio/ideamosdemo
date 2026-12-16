@@ -47,7 +47,7 @@ const scope = [
 
 export default function IndustrialPage() {
   return <>
-    <PageStructuredData name="Diseño web industrial" description={description} path={path} serviceType="Diseño web para fabricantes y proveedores industriales B2B" />
+    <PageStructuredData name="Diseño web industrial" description={description} path={path} serviceType="Diseño web para fabricantes y proveedores industriales B2B" audience="Empresas industriales" />
     <SiteHeader />
     <Personalize><main className={s.page} data-native-scroll>
       <div className={s.progress} aria-hidden="true" />
@@ -156,7 +156,8 @@ export default function IndustrialPage() {
       <section className={s.voices} id="clientes" aria-labelledby="voces">
         <div className={s.wrap}>
           <Comparison />
-          <h2 className={s.label} id="voces">En palabras de nuestros clientes</h2>
+          <p className={s.label}>Más de 10 años de experiencia en diseño web</p>
+          <h2 id="voces">La experiencia de quienes nos eligieron.</h2>
           <div className={s.quotes}>
             {testimonials.filter(person => ["Pablo Avila", "Rodolfo Merino"].includes(person.name)).map(person =>
               <figure key={person.name}>

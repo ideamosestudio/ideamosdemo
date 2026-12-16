@@ -1,6 +1,6 @@
 export const content = {
   metalurgicas: {
-    headline:"Hace años que perfeccionás lo que fabricás.",accent:"Que se note en tu web.",
+    headline:"Tu taller hace piezas a medida.",accent:"Que se vea en tu web.",
     demo:"Del plano al pedido.",prompt:"Simulá el corte y elegí material, espesor y cantidad. Así recibe ventas el pedido de tu cliente.",
     search:"Corte láser de acero inoxidable por lote en Buenos Aires",
     signal:"Creamos una página por proceso con materiales, espesores y zona de entrega. Esos datos ayudan a interpretar qué pedidos acepta tu taller.",

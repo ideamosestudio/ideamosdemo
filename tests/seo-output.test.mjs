@@ -466,3 +466,19 @@ test("cada web industrial incluye oportunidades, revisión y una referencia con 
     assert.match(html,/Diagnóstico en cinco preguntas/);
   }
 });
+
+test("las especialidades enlazan su servicio padre y cargan un detalle liviano propio",async()=>{
+  const paths=["metalurgicas","constructoras","fabricantes-de-maquinaria","empresas-de-ingenieria","proveedores-industriales","logistica"];
+  for(const slug of paths){
+    const html=await readFile(new URL("diseno-web-industrial/"+slug+"/index.html",out),"utf8");
+    const nodes=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].flatMap(match=>JSON.parse(match[1])["@graph"]??[]);
+    const trail=nodes.find(n=>n["@type"]==="BreadcrumbList").itemListElement;
+    assert.deepEqual(trail.map(n=>n.item),["https://ideamos.com.ar/","https://ideamos.com.ar/diseno-web-industrial/","https://ideamos.com.ar/diseno-web-industrial/"+slug+"/"]);
+    const service=nodes.find(n=>n["@id"]?.endsWith(slug+"/#service"));
+    assert.equal(service.audience["@type"],"BusinessAudience");
+    assert.ok(service.audience.audienceType);
+    const detail="media/sectores/editorial/"+slug+".webp";
+    assert.ok(html.includes(detail));
+    assert.ok((await stat(new URL(detail,out))).size<90000);
+  }
+});

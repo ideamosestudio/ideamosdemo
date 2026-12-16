@@ -49,3 +49,10 @@
  .consult img {margin-top:28px;height:clamp(215px,62vw,360px)}
  :global(#site-root) .approach .consult p {font-size:16px}
 }
+@media(max-width:600px){
+ .approach .consult {display:grid;grid-template-columns:1fr 82px;gap:14px;margin-bottom:30px}
+ .approach .consult img {margin:0;width:82px;height:110px;object-position:36% center}
+ :global(#site-root) .approach .consult h2 {margin:0!important;font-size:clamp(25px,6.7vw,34px)!important}
+ .approach .consult p {display:none}
+ .approach li {padding-bottom:20px}
+}

@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import {projects} from "../../lib/industrial-cases";
+import {measure} from "./Journey";
 import s from "./projectView.module.css";
 
 const base=(process.env.NEXT_PUBLIC_BASE_PATH??"");
@@ -21,8 +22,9 @@ export default function ProjectView({id,onClose}:{id:string;onClose:()=>void}){
  useEffect(()=>{
    const node=dialog.current!;
    node.showModal();
+   measure("project_open",{project:id});
    return ()=>node.close();
- },[]);
+ },[id]);
  return <dialog className={s.view} ref={dialog} onClose={onClose} aria-label={"Proyecto "+project.name}>
    <div className={s.top}>
      <span>Ideamos / Portfolio</span>
@@ -32,7 +34,7 @@ export default function ProjectView({id,onClose}:{id:string;onClose:()=>void}){
      <div className={s.media}>
        <div className={s.tabs}>
          <button aria-pressed={!mobile} onClick={()=>setMobile(false)}>Escritorio</button>
-         <button aria-pressed={mobile} onClick={()=>setMobile(true)}>Celular</button>
+         <button aria-pressed={mobile} onClick={()=>{setMobile(true);measure("project_mobile",{project:id})}}>Celular</button>
        </div>
        {mobile?<img className={s.phone} src={assets+"mobile-"+phone+".webp"} alt={project.name+" en celular"}/>:
        <>
