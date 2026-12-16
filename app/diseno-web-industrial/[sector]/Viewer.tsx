@@ -22,7 +22,7 @@ export default function Viewer({model,children}:{model:Model;children:ReactNode}
         api.current=studio(el,current.current);
         setReady(true);
       } catch { /* Keep the static view and its reserved height. */ }
-    },{rootMargin:"350px"});
+    });
     observer.observe(el);
     return ()=>{cancelled=true;observer.disconnect();api.current?.dispose();api.current=null};
   },[]);

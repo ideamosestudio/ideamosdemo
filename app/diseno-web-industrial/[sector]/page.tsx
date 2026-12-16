@@ -125,7 +125,10 @@ export default async function Sector(props:Props){
     <main className={s.sector} data-native-scroll data-sector={slug}>
       <Journey message={message} company={item.name} goal="web_sectorial"/>
       <header className={s.hero} id="hero">
-        <img className={s.art} src={picture} srcSet={smallHero} sizes={smallHero?"(max-width:850px) 100vw, "+(slug==="logistica"?"100vw":"48vw"):undefined} alt="" width="510" height="510" fetchPriority="high" />
+        <picture style={{display:"contents"}}>
+          {smallHero&&<source media="(max-width: 480px)" srcSet={asset("/media/sectores/"+art+"-720.webp")}/>}
+          <img className={s.art} src={picture} srcSet={smallHero} sizes={smallHero?"(max-width:850px) 100vw, "+(slug==="logistica"?"100vw":"48vw"):undefined} alt="" width="510" height="510" fetchPriority="high" />
+        </picture>
         {slug==="proveedores-industriales" && <img className={s.second} src={asset("/media/sectores/editorial/cyl0.webp")} width="540" height="540" alt="" />}
         {slug==="constructoras" && <div className={s.imprint}>Portfolio de obra · MR Ingeniería</div>}
         {slug==="empresas-de-ingenieria"&&<svg className={s.blueprint} viewBox="0 0 480 320" fill="none" stroke="white" aria-hidden="true">
