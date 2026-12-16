@@ -1,3 +1,4 @@
+import ProjectBrief from "./ProjectBrief";
 import IndustrialProjects from "./IndustrialProjects";
 import TypedSearch from "./TypedSearch";
 import { Assembly } from "./Diagrams";
@@ -121,6 +122,7 @@ export default function IndustrialPage() {
       </section>
       <div className={s.faq} id="preguntas-industria"><ServiceGuide service="industrial" /></div>
       <IndustrialProjects />
+      <ProjectBrief />
       <section className={s.invite}>
         <img className={s.cnc} src={asset("/media/industrial-cnc-1920.webp")}
           srcSet={asset("/media/industrial-cnc-960.webp") + " 960w, " + asset("/media/industrial-cnc-1920.webp") + " 1920w"}
