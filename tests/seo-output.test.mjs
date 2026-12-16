@@ -44,7 +44,7 @@ test("sitemap profesional: solo páginas públicas y prioridades válidas", asyn
   assert.doesNotMatch(xml, /\/test2?\//i);
   assert.match(xml, /<priority>1<\/priority>/);
   assert.match(xml, /<priority>0\.95<\/priority>/);
-  assert.equal((xml.match(/<url>/g) ?? []).length, pagePaths.length + 21);
+  assert.equal((xml.match(/<url>/g) ?? []).length, pagePaths.length + 27);
 });
 
 test("las guías comerciales son HTML indexable y enlazan recursos reales", async () => {
@@ -122,7 +122,7 @@ test("el sitemap enlaza archivos publicados y usa fechas de contenido", async ()
     const path = new URL(url).pathname.replace(/^\//, "");
     await access(new URL(`${path}index.html`, out));
   }
-  assert.equal((xml.match(/<lastmod>/g) ?? []).length, 27);
+  assert.equal((xml.match(/<lastmod>/g) ?? []).length, 33);
   assert.doesNotMatch(xml, /2026-10-01|portfoliotest/);
 });
 
@@ -289,7 +289,7 @@ test("el índice industrial lleva a secciones visibles y enlaza el servicio de t
   assert.doesNotMatch(hero, /href="#proyectos"/);
   assert.match(html, /href="[^"]*rodillo-industrial.webp"/);
   await access(new URL("media/rodillo-industrial.webp", out));
-  const sections = ["seo-industrial", "catalogo", "opciones", "alcance", "preguntas-industria", "proyectos", "cotizador", "diagnostico"];
+  const sections = ["seo-industrial", "catalogo", "opciones", "sectores", "alcance", "preguntas-industria", "proyectos", "cotizador", "diagnostico"];
   assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(match => match[1]), sections);
   let previous = -1;
   for (const id of sections) {
@@ -338,7 +338,7 @@ test("la página industrial incluye actividad, testimonios y contacto sin precar
   const html = await readFile(new URL("diseno-web-industrial/index.html", out), "utf8");
   const main = html.split("<main")[1].split("</main>")[0];
   assert.match(main, /Quiero más consultas comerciales/);
-  assert.match(main, /Tu empresa evolucionó/);
+  assert.match(main, /Tu competencia también/);
   for (const profile of ["Fabricante", "Distribuidor", "Empresa de ingeniería", "Servicios industriales"]) {
     assert.ok(main.includes(profile));
   }
@@ -394,4 +394,25 @@ test("los casos industriales tienen rutas propias y vínculos de ida y vuelta",a
     assert.match(article,/Revisado el/);
   }
   for (const version of ["antes","despues"]) await access(new URL("media/redmix-"+version+".webp",out));
+});
+
+test("las seis especialidades industriales conectan consulta, proyecto y guía",async()=>{
+  const xml=await readFile(new URL("sitemap.xml",out),"utf8");
+  const landing=await readFile(new URL("diseno-web-industrial/index.html",out),"utf8");
+  const titles=new Set();
+  for(const slug of ["metalurgicas","constructoras","fabricantes-de-maquinaria","empresas-de-ingenieria","proveedores-industriales","logistica"]){
+    const path="diseno-web-industrial/"+slug+"/";
+    assert.ok(landing.includes(path) && xml.includes(path));
+    const page=await readFile(new URL(path+"index.html",out),"utf8");
+    assert.ok(page.includes('rel="canonical" href="https://ideamos.com.ar/'+path+'"'));
+    assert.equal(page.match(/<h1[ >]/g)?.length,1);
+    titles.add(page.match(/<title>(.*?)<\/title>/)[1]);
+    assert.match(page,/Ejemplo de consulta/);
+    assert.match(page,/\/diseno-web-industrial\/#cotizador/);
+    assert.match(page,/https:\/\/wa.me\/5491168758285/);
+    assert.match(page,/\/blog\/diseno-web-profesional\//);
+    assert.match(page,/Ver proyecto/);
+  }
+  assert.equal(titles.size,6);
+  for(const brand of ["almat","krk","cyl","redmix","mr"]) await access(new URL("media/industrial/"+brand+".webp",out));
 });

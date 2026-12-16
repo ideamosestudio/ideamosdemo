@@ -1,0 +1,41 @@
+.sector {background:#0d0d0e;color:white;font:18px/1.55 Roboto,Arial,sans-serif}
+.sector :is(header,article,section,nav) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7%;align-items:center;padding:clamp(64px,7vw,125px) max(7vw,(100vw - 1270px)/2);scroll-margin-top:70px}
+.sector header {padding-top:clamp(125px,10vw,180px);background:radial-gradient(ellipse at 78% 60%,#4d2819,transparent 47%),repeating-linear-gradient(120deg,transparent 0 5px,#fff1 5.1px,transparent 5.3px),#090909}
+.sector :is(h1,h2,h3){font:800 clamp(42px,5vw,82px)/1.01 "Gilroy ExtraBold",Arial,sans-serif;letter-spacing:-.045em;text-wrap:balance;margin:16px 0 22px;overflow-wrap:anywhere}
+.sector h2 {font-size:clamp(36px,4vw,68px)}
+.sector h3 {font-size:clamp(24px,2vw,34px);margin:0 0 12px}
+.sector em {color:#ff701e;font-style:normal}
+.sector p {margin:0;max-width:52ch}
+.sector a {display:inline-flex;align-items:center;gap:10px;font:600 15px/1.45 Poppins,Arial,sans-serif;min-height:44px}
+.sector svg {width:18px;flex:none;height:18px}
+.sector a:focus-visible {outline:3px solid #f86b25;outline-offset:4px}
+.sector .overline,.sector strong {font:600 12px Poppins,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.overline::before {content:"";display:inline-block;width:28px;height:2px;background:#ff6314;margin-right:10px;vertical-align:middle}
+.sector .cta {border-radius:80px;background:#ff732b;color:#111;padding:16px 22px;margin-top:26px}
+.sector .cta:hover {background:#ff995d}
+.sector .preview {display:block}
+.preview img {width:100%;height:auto;border-radius:16px;box-shadow:0 22px 50px #0007;outline:1px solid #ffffff47;display:block}
+.preview span {display:flex;align-items:center;gap:10px;margin-top:18px;color:#fbd2bf}
+.sector article,.sector nav {background:#f7f6f3;color:#151515;align-items:start}
+.sector blockquote {border-left:3px solid #ff671f;margin:36px 0 0;padding:0 20px}
+.sector strong {display:block;margin-bottom:10px;color:#a63700}
+.sector ol {list-style:none;padding:0;margin:0}
+.sector li+li {margin-top:24px;border-top:1px solid #18181833;padding-top:24px}
+.sector small {font:600 14px monospace;color:#a63700;margin-right:16px}
+.sector section a:not(.cta) {margin-top:16px;color:#ff9961}
+.sector nav {padding-block:32px}
+.sector nav a:last-child {justify-self:end}
+@media(max-width:850px){
+ .sector :is(header,article,section,nav) {grid-template-columns:100%;gap:36px;padding-inline:6vw}
+ .sector header {padding-top:98px}
+ .sector {font-size:16px}
+ .sector h1 {font-size:clamp(35px,10.4vw,60px)}
+ .sector nav {gap:12px}
+ .sector nav a:last-child {justify-self:start}
+ :global(#site-root) .sector :is(h1,h2,h3,p,blockquote,a,span) {text-align:left!important}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .preview img {transition:transform .55s cubic-bezier(.2,.7,.25,1)}
+ .preview:hover img {transform:perspective(1000px) rotateY(-5deg) translateY(-5px)}
+ .sector a:active {scale:.98}
+}

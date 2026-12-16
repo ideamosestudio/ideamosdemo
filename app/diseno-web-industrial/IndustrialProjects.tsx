@@ -1,5 +1,6 @@
 "use client";
 
+import {conserveMotion} from "./motion";
 import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
 import {projects} from "../../lib/industrial-cases";
 import {measure} from "./Journey";
@@ -35,7 +36,7 @@ export default function IndustrialProjects() {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let inView = false;
     function update() {
-      setReduced(motion.matches);
+      setReduced(motion.matches || conserveMotion());
       setVisible(inView && !document.hidden);
     }
     const observer = new IntersectionObserver(([entry]) => {
@@ -128,7 +129,7 @@ export default function IndustrialProjects() {
         const dx = e.changedTouches[0].clientX - touch.current.x;
         const dy = e.changedTouches[0].clientY - touch.current.y;
         touch.current = null;
-        if (Math.abs(dx) > Math.max(40, Math.abs(dy))) move(dx < 0 ? 1 : -1);
+        if (Math.abs(dx) > Math.max(28, Math.abs(dy)*1.35)) move(dx < 0 ? 1 : -1);
       }}>
       {projects.map((project,i) => {
         const offset = (i-active+total)%total;

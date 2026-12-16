@@ -7,6 +7,8 @@ import { measure } from "./Journey";
 import s from "./industrial.module.css";
 
 const sizes = ["Hasta 20", "De 21 a 100", "Más de 100", "A definir"];
+const priorities = ["Presencia en búsquedas con IA","Visibilidad en Google","Consultas listas para cotizar","Renovación del sitio"];
+const modulesByProfile = ["Catálogo por procesos","Buscador de referencias","Galería de obras","Servicios por especialidad"];
 const additions = ["Definamos qué datos pedir para cotizar.", "Vinculemos cada ficha con su documento vigente.", "Separemos el catálogo público del área privada.", "Acordemos qué datos sincronizar y con qué frecuencia.", "Validemos la terminología técnica en ambos idiomas."];
 const structure = [
   "Empecemos con fichas individuales y acceso directo a consulta.",
@@ -83,7 +85,7 @@ export default function Planner({profiles, goals, company, selected}: Props) {
     <div className={s.wrap}>
       <div className={s.config}>
         <p className={s.label}>Cotizá tu web · {step === 4 ? "Resumen" : "Paso 0" + (step + 1) + " / 04"}</p>
-        <h2 tabIndex={-1} ref={heading}>{questions[step] ?? "Nuestra recomendación"}</h2>
+        <h2 tabIndex={-1} ref={heading}>{questions[step] ?? "Tu propuesta preliminar"}</h2>
         {step < 4 ? <>
           {step === 3 && <p>Elegí todas las que quieras o seguí para definirlas con el equipo.</p>}
           <div className={s.picks}>
@@ -98,9 +100,16 @@ export default function Planner({profiles, goals, company, selected}: Props) {
             </label>)}
           </div>
         </> : <>
-          <p><strong>{profiles[who].name} · {sizes[count]} {count === 3 ? "" : "productos o servicios"}</strong></p>
-          <p>{profiles[who].ideas[why]} {structure[count]} {extra.length > 0 && additions[features.indexOf(extra[0])]}</p>
-          <p>Funciones · {featuresText}</p>
+          <div className={s.roadmap}>
+            <span>{profiles[who].name} · {count===3 ? "Volumen por definir" : sizes[count]+" referencias"}</span>
+            <ol>
+              <li><h3>{priorities[why]}</h3><p>{profiles[who].ideas[why]}</p></li>
+              <li><h3>{modulesByProfile[who]}</h3><p>{structure[count]}</p></li>
+              <li><h3>Prueba antes de publicar</h3>
+                {extra.length ? extra.map(item=><p key={item}><strong>{item}</strong> · {additions[features.indexOf(item)]}</p>) : <p>Probemos el recorrido desde el celular y confirmemos con ventas que el pedido llegue completo.</p>}
+              </li>
+            </ol>
+          </div>
           <small>El equipo confirma el precio y los plazos después de revisar tu pedido por WhatsApp.</small>
         </>}
         <div className={s.controls}>
@@ -110,7 +119,7 @@ export default function Planner({profiles, goals, company, selected}: Props) {
             {step === 3 ? "Ver recomendación" : "Continuar"} <ArrowIcon direction="right" /></button>
             : <button className={s.button} onClick={() => {stage.current=0; measure("planner_request",{placement:source.current,company:profiles[who].name,goal:why,scope:count}); consult("cotizador",[
               "Hola, Ideamos. Quisiera un presupuesto para mi web industrial.", profiles[who].name,
-              goals[why].need, "Productos o servicios: " + sizes[count], "Funciones: " + featuresText,
+              goals[why].need, "Módulo sugerido: "+modulesByProfile[who], "Productos o servicios: " + sizes[count], "Funciones: " + featuresText,
               "¿Qué inversión y plazos estiman?",
             ].join("\n"))}}>Pedir presupuesto <ArrowIcon /></button>}
           {step === 4 && <button onClick={() => {setAnswers([-1,-1,-1]); setExtra([]); move(0); stage.current=0;}}>Reiniciar</button>}

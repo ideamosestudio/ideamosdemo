@@ -1,5 +1,6 @@
 "use client";
 
+import {conserveMotion} from "./motion";
 import { useEffect } from "react";
 import { useReportWebVitals } from "next/web-vitals";
 import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
@@ -31,6 +32,11 @@ const report: Parameters<typeof useReportWebVitals>[0] = ({name, value, rating})
 
 export function Journey({message, company, goal}: {message: string; company: string; goal: string}) {
   useReportWebVitals(report);
+  useEffect(() => {
+    const main=document.querySelector("main[data-native-scroll]");
+    if(conserveMotion()) main?.setAttribute("data-lite","");
+    return ()=>main?.removeAttribute("data-lite");
+  },[]);
   // Keep the floating contact clear of controls without polling on scroll.
   useEffect(() => {
     const button = document.querySelector<HTMLElement>(".floating-whatsapp");

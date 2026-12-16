@@ -1,3 +1,5 @@
+import {sectors,sectorPath} from "../../lib/industrial-sectors";
+import {projects} from "../../lib/industrial-cases";
 import { Personalize, Sector, Pitch, SearchDemo, Comparison } from "./Experience";
 import { industrialPosts } from "../../lib/blog-industrial";
 import { testimonials } from "../../lib/testimonials";
@@ -66,11 +68,20 @@ export default function IndustrialPage() {
           </Surface>
         </div>
       </section>
+      <div className={s.brands} role="group" aria-label="Clientes industriales">
+        <div className={s.wrap}>
+          {projects.map((project,i)=><a key={project.image} href={asset("/casos-de-exito/"+project.image+"/")} aria-label={"Ver caso de "+project.name}>
+            <img src={asset("/media/industrial/"+["krk","almat","redmix","cyl","mr"][i]+".webp")} width="145" height="50" alt="" decoding="async" loading="lazy" />
+            {project.image==="mr-ingenieria-estructural" && <span>MR Ingeniería<small>Estructural</small></span>}
+          </a>)}
+        </div>
+      </div>
       <nav className={s.index} aria-label="En esta página">
         <div className={s.wrap}>
           <a href="#seo-industrial">SEO industrial</a>
           <a href="#catalogo">Probar el catálogo</a>
           <a href="#opciones">Qué web elegir</a>
+          <a href="#sectores">Tu industria</a>
           <a href="#alcance">Qué incluye</a>
           <a href="#preguntas-industria">Preguntas frecuentes</a>
           <a href="#proyectos">Proyectos</a>
@@ -123,6 +134,14 @@ export default function IndustrialPage() {
           </div>
         </div>
       </section>
+      <section className={s.sectors} id="sectores" aria-labelledby="rubro">
+        <div className={s.wrap}>
+          <div><p className={s.label}>Diseño web por sector</p>
+            <h2 id="rubro">¿En qué industria trabajás?</h2>
+          </div>
+          <div>{sectors.map((item,i)=><a key={item.slug} href={asset(sectorPath(item.slug))}><small>0{i+1}</small>{item.name}<ArrowIcon /></a>)}</div>
+        </div>
+      </section>
       <section className={s.scope} id="alcance">
         <div className={s.wrap}>
           <Assembly />
@@ -169,9 +188,9 @@ export default function IndustrialPage() {
           srcSet={asset("/media/industrial-cnc-960.webp") + " 960w, " + asset("/media/industrial-cnc-1920.webp") + " 1920w"}
           sizes="100vw" width="1920" height="800" alt="" loading="lazy" decoding="async" />
         <div className={s.wrap}>
-          <h2>Tu empresa evolucionó.<br/><em>¿Tu web también?</em></h2>
-          <p>Mostranos qué hacés. Pensemos juntos cómo convertirlo en nuevas oportunidades comerciales.</p>
-          <a className={s.button} href={contact}>Hablemos por WhatsApp <ArrowIcon /></a>
+          <h2>Tu competencia también hace un buen trabajo.<br/><em>¿Quién recibe las consultas?</em></h2>
+          <p>Mostranos tu web. Revisamos qué encuentra un comprador, dónde duda y qué cambiaríamos primero para que te pida presupuesto.</p>
+          <a className={s.button} href="#diagnostico" data-origin="cierre">Quiero revisar mi web <ArrowIcon direction="up" /></a>
         </div>
       </section>
     </main></Personalize>
