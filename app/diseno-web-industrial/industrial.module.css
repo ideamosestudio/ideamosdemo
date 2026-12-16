@@ -750,3 +750,12 @@
  .page .index .wrap a:nth-child(n) {min-height:44px;padding-inline:13px}
  .page .sample [id="antes-despues"] {text-align:left}
 }
+.review .team {display:flex;align-items:center;gap:18px;margin-top:24px}
+.team img {flex:none;width:68px;height:68px;border-radius:50%;object-fit:cover}
+.team strong {font:800 19px/1.2 "Gilroy ExtraBold",Arial,sans-serif}
+:global(#site-root) .review .team p {margin:5px 0 0;text-align:left!important;font-size:16px;line-height:1.44;color:#ddd}
+@media(max-width:600px){
+ .review .team {gap:13px;align-items:flex-start;margin-top:18px}
+ .team img {width:54px;height:54px}
+ :global(#site-root) .review .team p {font-size:15px}
+}

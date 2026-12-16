@@ -122,7 +122,12 @@ export default function Planner({profiles, goals, company, selected}: Props) {
       <div id="diagnostico" className={s.review}>
         <p className={s.label}>Diagnóstico gratuito</p>
         <h2>Mandanos tu web. <em>Te mostramos tres mejoras.</em></h2>
-        <p>Pasale tu web al equipo de Ideamos. Revisamos cómo te encuentran, qué entiende un comprador de tu oferta y qué le falta para pedir precio.</p>
+        <div className={s.team}>
+          <img src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/industrial/estudio.webp"} alt="" width="68" height="68" loading="lazy" decoding="async"/>
+          <div><strong>Equipo de Ideamos</strong>
+            <p>Revisamos cómo te encuentran, qué entiende tu cliente y qué le falta para pedir precio.</p>
+          </div>
+        </div>
         <form onSubmit={event => {
           event.preventDefault();
           const site = publicSite(address.current?.value ?? "");
