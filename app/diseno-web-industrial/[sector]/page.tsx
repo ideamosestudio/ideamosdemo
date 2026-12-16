@@ -1,3 +1,4 @@
+import Topics from "../Topics";
 import Approach from "../Approach";
 import Visibility from "../Visibility";
 import Conversation from "./Conversation";
@@ -65,6 +66,8 @@ export default async function Sector(props:Props){
     "fabricantes-de-maquinaria":"fabricantes-de-maquinaria","proveedores-industriales":"editorial/cyl2",logistica:"editorial/ruta"
   }[slug];
   const picture=asset("/media/sectores/"+art+".webp");
+  const smallHero=["editorial/ruta","editorial/obra","editorial/arquitectura"].includes(art)
+    ?asset("/media/sectores/"+art+"-720.webp")+" 720w, "+picture+(slug==="logistica"?" 1750w":" 1050w"):undefined;
   const voice=testimonials.find(t=>t.name===(["constructoras","empresas-de-ingenieria","fabricantes-de-maquinaria"].includes(slug)?"Rodolfo Merino":"Pablo Avila"));
   const faq=[
     [item.faq,item.answer],[copy.faq,copy.answer],
@@ -122,9 +125,15 @@ export default async function Sector(props:Props){
     <main className={s.sector} data-native-scroll data-sector={slug}>
       <Journey message={message} company={item.name} goal="web_sectorial"/>
       <header className={s.hero} id="hero">
-        <img className={s.art} src={picture} alt="" width="510" height="510" fetchPriority="high" />
+        <img className={s.art} src={picture} srcSet={smallHero} sizes={smallHero?"(max-width:850px) 100vw, "+(slug==="logistica"?"100vw":"48vw"):undefined} alt="" width="510" height="510" fetchPriority="high" />
         {slug==="proveedores-industriales" && <img className={s.second} src={asset("/media/sectores/editorial/cyl0.webp")} width="540" height="540" alt="" />}
         {slug==="constructoras" && <div className={s.imprint}>Portfolio de obra · MR Ingeniería</div>}
+        {slug==="empresas-de-ingenieria"&&<svg className={s.blueprint} viewBox="0 0 480 320" fill="none" stroke="white" aria-hidden="true">
+          <path d="M20 254H460M40 254V113L240 46 440 113V254M40 136L240 69 440 136M240 46V69"/>
+          {[0,1,2,3,4].map(i=><path key={i} d={`M${40+i*40} ${113-i*13.4}l20 16.3 20-29.7M${440-i*40} ${113-i*13.4}l-20 16.3-20-29.7`}/>)}
+          <path strokeDasharray="5 4" d="M240 12V282M40 254V297M440 254V297M18 113H460"/>
+          <path stroke="#ff681d" strokeWidth="2" d="M40 280H440M48 272L32 288M448 272L432 288"/>
+        </svg>}
         <div className={s.inner}>
           <h1 className={s.rubric}>{title}</h1>
           <p className={s.headline}>{copy.headline} <em>{copy.accent}</em></p>
@@ -136,9 +145,9 @@ export default async function Sector(props:Props){
         </div>
       </header>
       <BrandCarousel/>
-      <div className={s.shortcuts}><div className={s.inner}>
-        <a href="#caso">Proyecto</a><a href="#busquedas">SEO e IA</a><a href="#revision">Diagnóstico</a><a href="#preguntas">Costos</a>
-      </div></div>
+      <nav className={s.shortcuts} aria-label="Secciones del sector"><div className={s.inner}>
+        <a href="#demo">Demo</a><a href="#caso">Proyecto</a><a href="#revision">Diagnóstico</a><a href="#preguntas">Dudas</a><a href="#cotizador">Cotizar</a>
+      </div></nav>
       <section id="demo" className={s.demo}>
         <div className={s.split}>
           <div>
@@ -175,8 +184,9 @@ export default async function Sector(props:Props){
       <Approach example={example}/>
       <section id="preguntas" className={s.questions}><div className={s.split}>
         <div><p className={s.rubric}>Preguntas frecuentes</p><h2>Antes de empezar.</h2>
+          <Topics target="temas"/>
           <small>Por Ideamos · Revisión del <time dateTime="2026-12-16">16 de diciembre de 2026</time></small></div>
-        <div>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+        <div id="temas">{faq.map(([q,a],i)=><details key={q} name="consultas" data-topic={i<5?1:i===5||i===8?2:3}><summary>{q}</summary><p>{a}</p></details>)}</div>
       </div></section>
       <section id="cotizador" className={s.contact}><div className={s.split}>
         <div><p className={s.rubric}>Hablá con el equipo de Ideamos</p><h2>{copy.close}</h2><p>{copy.invite}</p>

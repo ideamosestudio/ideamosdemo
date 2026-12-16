@@ -3,10 +3,12 @@
 import {useState,useRef} from "react";
 import {publicSite} from "../publicSite";
 import {WHATSAPP_NUMBER} from "../../../lib/whatsapp";
+import Estimate,{reference} from "../Estimate";
 import {measure} from "../Journey";
 import s from "./sector.module.css";
 
 export default function Brief({title,slug,options}:{title:string;slug:string;options:string[]}){
+  const [plan,choose]=useState(1);
   const [review,setReview]=useState(false);
   const [selected,setSelected]=useState([options[0]]);
   const [start,setStart]=useState("Desde cero");
@@ -17,7 +19,7 @@ export default function Brief({title,slug,options}:{title:string;slug:string;opt
     const url=review?publicSite(address.current?.value??""):"";
     if(review&&!url){setError(true);return;}
     const request=review?"Quisiera un diagnóstico gratuito de "+url+". ¿Podemos comparar mi web con la competencia y decidir en qué invertir primero?":
-      "Quiero cotizar mi sitio. Punto de partida: "+start+". Me interesa: "+(selected.join(", ")||"definir el alcance con ustedes")+". ¿Qué plazos y presupuesto estiman?";
+      "Quiero cotizar mi sitio. Punto de partida: "+start+". Me interesa: "+(selected.join(", ")||"definir el alcance con ustedes")+". Base de referencia: "+reference(plan)+". ¿Qué plazos y presupuesto estiman?";
     window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Les escribo por diseño web para "+title+". "+request),"_blank","noopener,noreferrer");
     measure("contact_intent",{placement:review?"diagnostico":"cotizador",sector:slug});
   }}>
@@ -31,7 +33,7 @@ export default function Brief({title,slug,options}:{title:string;slug:string;opt
       <><label>¿De dónde partimos?<select value={start} onChange={e=>setStart(e.target.value)}><option>Desde cero</option><option>Rediseño del sitio actual</option><option>Ampliación de la web</option></select></label>
         <fieldset><legend>¿Qué necesitás?</legend>
           {options.map(o=><label key={o}><input type="checkbox" checked={selected.includes(o)} onChange={e=>setSelected(e.target.checked?[...selected,o]:selected.filter(v=>v!==o))}/>{o}</label>)}
-        </fieldset></>}
+        </fieldset><Estimate plan={plan} choose={choose} features={selected}/></>}
     <button className={s.cta}>{review?"Pedir análisis gratis":"Pedir presupuesto"} por WhatsApp</button>
     <small>El mensaje se abre para que lo revises. El equipo te responde cuando lo envíes.</small>
   </form>;

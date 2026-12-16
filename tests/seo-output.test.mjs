@@ -482,3 +482,17 @@ test("las especialidades enlazan su servicio padre y cargan un detalle liviano p
     assert.ok((await stat(new URL(detail,out))).size<90000);
   }
 });
+
+test("Las siete páginas industriales incluyen el proceso ilustrado y las preguntas por tema", async () => {
+  const steps = ["charla", "propuesta", "prueba", "lanzamiento"];
+  for (const step of steps) {
+    assert.ok((await stat(new URL("media/industrial/" + step + ".webp", out))).size < 30000);
+  }
+  for (const slug of ["", "metalurgicas/", "logistica/", "constructoras/", "empresas-de-ingenieria/", "fabricantes-de-maquinaria/", "proveedores-industriales/"]) {
+    const html = await readFile(new URL("diseno-web-industrial/" + slug + "index.html", out), "utf8");
+    for (const step of steps) assert.ok(html.includes("industrial/" + step + ".webp"), slug + step);
+    assert.match(html, /Filtrar preguntas/);
+    for (const topic of [1, 2, 3]) assert.ok(html.includes('data-topic="' + topic + '"'), slug);
+    assert.match(html, slug ? /Base para tu presupuesto/ : /Cotizá tu web/);
+  }
+});

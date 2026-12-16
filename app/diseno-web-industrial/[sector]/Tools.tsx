@@ -41,9 +41,14 @@ function Calculator(){
     <div className={s.numbers}>{values.map((v,i)=><label key={i}>{labels[i]}
       <input type="number" min={i===0?1:0} max={i>=3?100:1e12} step={i>1?"any":1} inputMode={i>1?"decimal":"numeric"} value={v} onChange={e=>setValues(values.map((x,n)=>n===i?e.target.value:x))}/>
     </label>)}</div>
-    <output>{valid?<>Hoy consulta el {(100*leads/visits).toLocaleString("es-AR",{maximumFractionDigits:2})} % de tus visitas. Con el objetivo tendrías {+(visits*target/100).toFixed(2)} consultas al mes.
+    <output>{valid?<><span className={s.compare}>
+      {[leads,visits*target/100].map((value,i)=><span key={i}>
+        {i?"Objetivo":"Hoy"} · {value.toLocaleString("es-AR",{maximumFractionDigits:2})} consultas ({(100*value/visits).toLocaleString("es-AR",{maximumFractionDigits:2})} %)
+        <i aria-hidden="true" style={{width:100*value/(Math.max(leads,visits*target/100)||1)+"%"}}/>
+      </span>)}
+    </span>
       <strong>{delta*close*ticket>0?"+":""}{money.format(delta*close*ticket/100)} ARS por mes</strong>
-      Diferencia de facturación bruta estimada. Multiplicamos la variación de consultas por tu tasa de cierre y tu venta promedio. Es un escenario hipotético.</>:"Revisá los cinco datos. Usá al menos una visita, hasta una consulta por visita y porcentajes de 0 a 100."}</output>
+      Variación estimada de facturación bruta según tu tasa de cierre y tu venta promedio. Es un escenario hipotético.</>:"Revisá los cinco datos. Usá al menos una visita, hasta una consulta por visita y porcentajes de 0 a 100."}</output>
   </details>;
 }
 

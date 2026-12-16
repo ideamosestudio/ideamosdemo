@@ -1,0 +1,10 @@
+.estimate {border-block:1px solid #8886;margin:22px 0;padding:20px 0;text-align:left;color:inherit}
+.estimate label {font:600 14px Poppins,Arial}
+.estimate select {display:block;width:100%;min-height:46px;min-width:0;margin:8px 0 16px;padding:10px;border:1px solid #8888;border-radius:7px;background:white;color:#161616;font:16px Roboto,Arial}
+.estimate .price {font:800 clamp(22px,2vw,32px)/1.16 "Gilroy ExtraBold",Arial;letter-spacing:-.02em}
+.level,.steps {display:flex;align-items:center;gap:10px;font:600 13px/1.5 Poppins,Arial;margin-top:10px}
+.level span {display:flex;gap:3px}
+.level i {background:#8886;width:16px;height:6px;border-radius:4px}
+.level i[data-on=true] {background:#ff681d}
+.note {font:15px/1.4 Roboto,Arial;margin-top:9px}
+.steps {font-size:12px}

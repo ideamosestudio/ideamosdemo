@@ -39,3 +39,21 @@
  .view[open] .layout {animation:arrive .35s ease-out}
 }
 @keyframes arrive {from{opacity:.4;transform:translateY(10px)}}
+.study {text-align:left}
+.sketch {border:1px solid #777;padding:5%;border-radius:9px;background:radial-gradient(#fff2 1px,transparent 1px) 0 0/15px 15px,#1d1e20;margin-bottom:10px}
+.mast,.wire,.tree,.spec {display:flex;align-items:center;gap:4%}
+.mast i,.wire i {display:block;background:#ccc;width:12%;height:5px;border-radius:4px}
+.mast i:first-child {margin-right:auto;height:10px;background:#ff681d}
+.wire {padding:7% 0}
+.wire div,.wire svg {width:48%}
+.wire svg {border:1px solid;color:#aaa}
+.wire i {height:clamp(7px,1vw,14px);width:80%;margin:5% 0}
+.wire i:nth-child(2) {width:62%}
+.wire i:last-child {width:35%;background:#ff681d;height:7px}
+.tree b {flex:1;font:500 clamp(10px,1vw,15px) Poppins,Arial;padding:8px 2px;border:1px solid #888;text-align:center}
+.spec {margin:22px 0 15px}
+.spec div {flex:1;font:500 12px Poppins,Arial}
+.spec i {display:block;min-height:24px;border:1px solid #fff4;border-radius:3px;margin-bottom:4px}
+.view .study p {margin-top:8px;font:16px/1.45 Roboto,Arial}
+.view .tabs {flex-wrap:wrap;gap:2px}
+@media(max-width:410px){.view .tabs button{font-size:13px;padding-inline:6px}}

@@ -1,5 +1,6 @@
 "use client";
 
+import {planPrices} from "../../lib/plan-prices";
 import { useEffect } from "react";
 import { HomeAdvisorySection, HomeClosingSections } from "../../components/SharedHomeSections";
 import LightGridFrame from "../../components/LightGridFrame";
@@ -8,10 +9,8 @@ import { WHATSAPP_URL } from "../../lib/whatsapp";
 
 const plans = [
   {
-    name: "Landing page",
-    detail: "Microweb / página única",
+    ...planPrices[0],
     priceLabel: "Desde",
-    price: "$ 250.000",
     description: "Micrositio express para mostrar lo esencial. Ideal como presencia inicial de emprendedores low cost.",
     closing: "Ideal para campañas, lanzamientos o servicios simples. Todo listo para recibir consultas y mostrar profesionalismo, sin necesidad de una web completa.",
     features: [
@@ -27,10 +26,8 @@ const plans = [
     ],
   },
   {
-    name: "Web básica",
-    detail: "Hasta 4 páginas a medida",
+    ...planPrices[1],
     priceLabel: "Desde",
-    price: "$ 400.000",
     description: "Sitio web para marcas personales o servicios profesionales. Transmití confianza desde el inicio.",
     closing: "Una solución para profesionales, freelancers y pequeños equipos que necesitan generar confianza. Te ayudamos a tener presencia digital sólida y a la altura de lo que ofrecés.",
     features: [
@@ -46,10 +43,8 @@ const plans = [
     ],
   },
   {
-    name: "Tienda base",
-    detail: "Hasta 10 categorías",
+    ...planPrices[2],
     priceLabel: "Desde",
-    price: "$ 500.000",
     description: "Ideal para ofrecer un catálogo reducido con carrito, medios de pago y todo listo para vender desde el primer día.",
     features: [
       "Hasta 10 categorías.",
@@ -68,10 +63,8 @@ const plans = [
     ],
   },
   {
-    name: "Tienda pyme",
-    detail: "Hasta 40 categorías",
+    ...planPrices[3],
     priceLabel: "Desde",
-    price: "$ 700.000",
     description: "Para empresas con más estructura que necesitan organizar un catálogo amplio. Diseño profesional y gestión avanzada.",
     features: [
       "Hasta 40 categorías.",
@@ -123,7 +116,7 @@ export default function PricesPage() {
             <b>EL PLAN INCLUYE:</b>
             <ul>{plan.features.map((feature) => <li key={feature}><i>✓</i><span>{feature}</span></li>)}</ul>
           </div>
-          {plan.closing && <p className="price-closing">{plan.closing}</p>}
+          {'closing' in plan && plan.closing && <p className="price-closing">{plan.closing}</p>}
           <a className="orange-cta price-more" href={WHATSAPP_URL}>QUIERO MÁS INFO</a>
         </article>)}
       </div>

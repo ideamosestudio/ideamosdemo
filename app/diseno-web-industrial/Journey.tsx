@@ -43,10 +43,11 @@ const interests:Record<string,string>={
 };
 
 function trackReading(){
-  if(navigator.doNotTrack==="1" || !window.IntersectionObserver)return;
+  if(!window.IntersectionObserver)return;
   const sections=Array.from(document.querySelectorAll<HTMLElement>(
     "main :is(header[id],section[id],#revision,#preguntas-industria,#diagnostico,[data-rubro])"
   ));
+  const shortcuts=document.querySelectorAll<HTMLAnchorElement>('nav[aria-label="Secciones del sector"] a');
   const seen=new Set<string>();
   const active=new Set<Element>();
   let observer:IntersectionObserver;
@@ -60,6 +61,10 @@ function trackReading(){
         else active.delete(entry.target);
       }
       const section=current();
+      shortcuts.forEach(link=>{
+        if(link.hash==="#"+section)link.setAttribute("aria-current","location");
+        else link.removeAttribute("aria-current");
+      });
       if(section!=="otros" && !seen.has(section)){
         seen.add(section);
         measure("section_view",{section});

@@ -57,3 +57,29 @@
 }
 .review[data-rubro="industrial"] .photo img {object-position:72% center}
 .review button,.review summary {scroll-margin-top:90px;touch-action:manipulation}
+
+.review .audit {grid-template-columns:1fr 1.1fr;gap:9%;align-items:center}
+:global(#site-root) .review .audit h2 {font-size:clamp(35px,3.65vw,60px)!important;max-width:14ch}
+.path {list-style:none;margin:28px 0 18px;padding:0;display:flex;justify-content:space-between;width:min(100%,450px)}
+.path li {position:relative;isolation:isolate;width:20%;display:flex;align-items:center;flex-direction:column;gap:9px;color:#bbb;font:500 12px Poppins,Arial}
+.path li:not(:last-child):after {content:"";position:absolute;top:25px;left:50%;width:100%;height:1px;background:#535353;z-index:-1}
+.path li div {display:grid;place-items:center;border-radius:50%;width:50px;height:50px;background:#202123;border:1px solid #555}
+.path li[aria-current] {color:#fff}
+.path li[aria-current] div {background:#ff681d;color:#101011;border-color:transparent;box-shadow:0 0 30px #ff661c33}
+.path li[data-complete=true] div {border-color:#ff681d;background:#201710;color:#ff854f}
+.path li[data-complete=true]::after {background:#ff681d}
+.review .path+p {font-size:14px;color:#bcbcbc}
+.review .quiz progress {height:4px;margin:0 0 18px}
+@media(max-width:850px){
+ .review .audit {padding-block:46px}
+ .path {margin:20px 0 16px}
+ .path li {font-size:clamp(10px,2.9vw,12px);gap:7px}
+ .path li div {width:42px;height:42px}
+ .path li:not(:last-child):after {top:21px}
+ .path svg {width:21px;height:21px}
+ :global(#site-root) .review .audit h2 {font-size:clamp(30px,7.6vw,40px)!important;max-width:none}
+ .review .quiz {margin-top:24px}
+}
+@media(max-width:850px){
+ .audit,.quiz>div:first-child {scroll-margin-top:128px}
+}

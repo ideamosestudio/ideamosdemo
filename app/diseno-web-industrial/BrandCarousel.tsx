@@ -65,13 +65,13 @@ export default function BrandCarousel() {
           {projects.map(project=>{
             const logo=logos[project.image];
             return <a key={logo} data-logo={logo} href={base+"/casos-de-exito/"+project.image+"/"} tabIndex={copy?-1:0}
-              aria-label={"Ver caso de "+project.name} onFocus={event=>{
+              aria-label={"Ver caso de "+project.name+(logo==="mr"?" Estructural":"")} onFocus={event=>{
                 if(!event.currentTarget.matches(":focus-visible")) return;
                 setPaused(true);
                 event.currentTarget.scrollIntoView({block:"nearest",inline:"center",behavior:"instant"});
               }}>
               <img src={base+"/media/industrial/"+logo+".webp"} width="145" height="50" alt="" decoding="async" />
-              {logo==="mr" && <span>MR Ingeniería<small>Estructural</small></span>}
+              {logo==="mr" && <span>MR Ingeniería <small>Estructural</small></span>}
             </a>;
           })}
         </div>)}

@@ -514,3 +514,41 @@
 }
 @keyframes detail {from{transform:scale(1.09) translateY(-3%)}to{transform:scale(1.09) translateY(3%)}}
 :global(#site-root#site-root):has(.sector) > :global(header.nav.nav-black) {background:#080808!important}
+
+.sector nav.shortcuts {display:block;padding:0}
+.sector .shortcuts .inner {display:flex;gap:clamp(10px,3vw,42px)}
+.sector .shortcuts a {justify-content:center;border-bottom:2px solid transparent;transition:color .2s}
+.sector .shortcuts a[aria-current] {color:#ff864b;border-color:#ff681d}
+.sector .questions details[hidden] {display:none}
+.sector .questions summary {text-wrap:pretty}
+.blueprint {position:absolute;right:5%;bottom:14%;width:43%;pointer-events:none;background:linear-gradient(transparent,#101519ba);mask-image:linear-gradient(transparent,#000 17%);opacity:.86}
+.sector[data-sector="constructoras"] .editorial .detailPhoto {box-shadow:-16px 16px 0 #dedad0}
+.sector[data-sector="metalurgicas"] .editorial .detailPhoto {clip-path:polygon(0 0,91% 0,100% 10%,100% 100%,0 100%)}
+.sector[data-sector="logistica"] .editorial .detailPhoto {border-bottom:3px solid var(--accent)}
+.sector[data-sector="proveedores-industriales"] .row {transition:background .22s;padding-inline:5px}
+.sector[data-sector="proveedores-industriales"] .row:focus-within {background:#fff2e9}
+.sector .brief {overflow-wrap:anywhere}
+@media(max-width:850px){
+ .sector nav.shortcuts {position:sticky;top:60px;z-index:8}
+ .sector .shortcuts .inner {width:94%;gap:3px;justify-content:space-between}
+ .sector .shortcuts a {font-size:clamp(11px,3vw,14px);letter-spacing:-.025em;min-height:46px}
+ .sector :is(section,[id="revision"],[id="diagnostico"],summary) {scroll-margin-top:124px}
+ .sector .questions .split {gap:20px}
+ .sector .questions summary {font-size:18px;line-height:1.2;padding-block:17px}
+ .sector .questions small {margin-top:10px}
+ .blueprint {bottom:26px;right:7%;width:86%;height:min(30svh,56vw);z-index:1}
+ .sector[data-sector="constructoras"] .editorial .detailPhoto {box-shadow:-8px 8px 0 #dedad0}
+}
+@media(max-height:520px){.sector nav.shortcuts {position:static}}
+@media(prefers-reduced-motion:no-preference){
+ .sector:not([data-lite]) .blueprint {animation:planIn 1.6s ease-out both}
+ .sector .shortcuts a:active {scale:.97}
+ .sector:not([data-lite]) .panel {transition:box-shadow .35s}
+ .sector:not([data-lite]) .panel:focus-within {box-shadow:0 20px 54px #0002,0 0 0 2px #ff681d}
+}
+@keyframes planIn{from{opacity:0;translate:0 12px}}
+.compare {display:grid;gap:16px;margin:24px 0;font-variant-numeric:tabular-nums}
+.compare span {display:grid;gap:7px;overflow-wrap:anywhere;background:linear-gradient(#333,#333) bottom / 100% 8px no-repeat}
+.compare i {height:8px;background:#eee;border-radius:0 4px 4px 0}
+.compare span+span i {background:var(--accent)}
+@media(prefers-reduced-motion:no-preference){.compare i{transition:width .3s ease}}

@@ -745,3 +745,4 @@
 @media(max-width:760px){
  .page .hero .art img {mask-image:linear-gradient(transparent,#000 7%,#000 94%,transparent)}
 }
+.page .faq :global(.service-faq__item[hidden]) {display:none!important}

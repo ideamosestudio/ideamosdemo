@@ -2,6 +2,7 @@
 
 import {publicSite} from "./publicSite";
 import ArrowIcon from "../../components/ArrowIcon";
+import Estimate, {reference} from "./Estimate";
 import { useEffect, useRef, useState } from "react";
 import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
 import { measure } from "./Journey";
@@ -33,6 +34,7 @@ type Props = {
 };
 
 export default function Planner({profiles, goals, company, selected}: Props) {
+  const [plan,choose]=useState(1);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [extra, setExtra] = useState<string[]>([]);
@@ -91,6 +93,7 @@ export default function Planner({profiles, goals, company, selected}: Props) {
             </label>)}
           </div>
         </> : <>
+          <Estimate plan={plan} choose={choose} features={extra}/>
           <div className={s.roadmap}>
             <span>{profiles[who].name} · {count===3 ? "Volumen por definir" : sizes[count]+" referencias"}</span>
             <ol>
@@ -110,10 +113,10 @@ export default function Planner({profiles, goals, company, selected}: Props) {
             {step === 3 ? "Ver recomendación" : "Continuar"} <ArrowIcon direction="right" /></button>
             : <button className={s.button} onClick={() => {stage.current=0; measure("planner_request",{placement:source.current,company:profiles[who].name,goal:why,scope:count}); consult("cotizador",[
               "Hola, Ideamos. Quisiera un presupuesto para mi web industrial.", profiles[who].name,
-              goals[why].need, "Módulo sugerido: "+modulesByProfile[who], "Productos o servicios: " + sizes[count], "Funciones: " + featuresText,
+              goals[why].need, "Módulo sugerido: "+modulesByProfile[who], "Productos o servicios: " + sizes[count], "Funciones: " + featuresText,reference(plan),
               "¿Qué inversión y plazos estiman?",
             ].join("\n"))}}>Pedir presupuesto <ArrowIcon /></button>}
-          {step === 4 && <button onClick={() => {setAnswers([-1,-1,-1]); setExtra([]); move(0); stage.current=0;}}>Reiniciar</button>}
+          {step === 4 && <button onClick={() => {setAnswers([-1,-1,-1]); setExtra([]); choose(1); move(0); stage.current=0;}}>Reiniciar</button>}
         </div>
       </div>
       <div id="diagnostico" className={s.review}>

@@ -1,6 +1,7 @@
 "use client";
 import {useRef,useState} from "react";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
+import Glyph from "./Glyph";
 import {measure} from "./Journey";
 import s from "./review.module.css";
 
@@ -11,6 +12,7 @@ const focus:Record<string,string>={
  "proveedores-industriales":"rodamientos 6204"
 };
 const areas=["Google","Búsquedas con IA","Uso en celular","Calidad de las consultas","Credibilidad"];
+const icons=["search","ai","phone","chat","trust"] as const;
 const problems=[
  ["Google muestra primero a mi competencia","Elegí una búsqueda concreta y mirá qué página de tu sitio aparece. Si solo llega a la portada, armemos una página para ese servicio con ejemplos y un acceso directo a ventas."],
  ["El catálogo queda perdido en un PDF","Pasemos las referencias a fichas web que se puedan buscar y compartir. El PDF queda disponible para quien necesita descargarlo."],
@@ -25,11 +27,11 @@ export default function Review({slug="industrial",title="empresas industriales",
  const heading=useRef<HTMLDivElement>(null);
  const subject=focus[slug];
  const questions=[
-   ["Si buscás «"+subject+"» en Google, ¿aparece una página tuya sobre ese tema?","Revisá en Search Console qué página recibe esa búsqueda. Sumá aplicaciones y ejemplos concretos si solo aparece la portada."],
-   ["Al pedirle a una IA que lea tu página, ¿describe bien qué ofrecés y para quién?","Publicá en texto qué ofrecés, dónde trabajás y qué límites tiene el servicio. Repetí la consulta y contrastá la respuesta con la ficha."],
-   ["Desde el celular, ¿podés consultar por un producto o servicio sin ampliar la pantalla ni copiar datos?","Probá el recorrido con una sola mano. Dejá el botón de consulta junto a la ficha y conservá la referencia al abrir WhatsApp."],
+   ["¿Aparecés en Google cuando buscan «"+subject+"»?","Revisá en Search Console qué página recibe esa búsqueda. Sumá aplicaciones y ejemplos concretos si solo aparece la portada."],
+   ["Si una IA lee tu página, ¿explica bien qué vendés y a quién?","Publicá en texto qué ofrecés, dónde trabajás y qué límites tiene el servicio. Repetí la consulta y contrastá la respuesta con la ficha."],
+   ["¿Podés pedir precio desde el celular sin copiar datos ni hacer zoom?","Probá el recorrido con una sola mano. Dejá el botón de consulta junto a la ficha y conservá la referencia al abrir WhatsApp."],
    checks?.[slug==="logistica"?3:slug==="proveedores-industriales"?2:4]??["¿Ventas puede cotizar con los datos que recibe en el primer mensaje?","Pedí modelo, cantidad, medidas y destino antes de abrir la conversación con ventas."],
-   ["¿Mostrás un trabajo real con fotos, alcance y una referencia que el comprador pueda comprobar?","Documentá un proyecto autorizado. Explicá qué pidió el cliente, qué resolviste y quién puede dar una referencia."]
+   ["¿Mostrás trabajos reales con fotos y referencias comprobables?","Documentá un proyecto autorizado. Explicá qué pidió el cliente, qué resolviste y quién puede dar una referencia."]
  ];
  const step=answers.length;
  const done=step===areas.length;
@@ -75,8 +77,14 @@ export default function Review({slug="industrial",title="empresas industriales",
    </div>
    <div className={s.audit} id="revision">
      <div><strong>Diagnóstico en cinco preguntas</strong>
-       <h2>Probá tu web como un comprador.</h2>
-       <p>Usá un pedido real como referencia. Al final vas a ver qué funciona y qué conviene revisar. Solo compartís tus respuestas si elegís enviarlas.</p>
+       <h2>¿Tu web ayuda a vender?</h2>
+       <ol className={s.path} aria-label="Etapas del diagnóstico">
+        {icons.map((icon,i)=><li key={icon} aria-current={step===i?"step":undefined} data-complete={i<step}>
+          <div><Glyph icon={i<step?"check":icon}/></div>
+          {["Google","IA","Celular","Pedidos","Confianza"][i]}
+        </li>)}
+       </ol>
+       <p>Obtené tu diagnóstico sin dejar datos.</p>
      </div>
      <div className={s.quiz}>
        <div ref={heading} tabIndex={-1} aria-live="polite">

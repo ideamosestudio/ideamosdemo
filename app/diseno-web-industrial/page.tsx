@@ -1,3 +1,4 @@
+import Topics from "./Topics";
 import Review from "./Review";
 import Approach from "./Approach";
 import Visibility from "./Visibility";
@@ -151,7 +152,7 @@ export default function IndustrialPage() {
           </div>
         </div>
       </section>
-      <div className={s.faq} id="preguntas-industria"><ServiceGuide service="industrial" /></div>
+      <div className={s.faq} id="preguntas-industria"><ServiceGuide service="industrial" topics={<Topics target="preguntas-frecuentes"/>}/></div>
       <IndustrialProjects />
       <section className={s.voices} id="clientes" aria-labelledby="voces">
         <div className={s.wrap}>

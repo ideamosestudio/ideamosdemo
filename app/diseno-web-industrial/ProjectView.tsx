@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import {projects} from "../../lib/industrial-cases";
+import DesignNotes from "./DesignNotes";
 import {measure} from "./Journey";
 import s from "./projectView.module.css";
 
@@ -15,7 +16,7 @@ const truck={
 export default function ProjectView({id,onClose}:{id:string;onClose:()=>void}){
  const project=projects.find(p=>p.image===id)??truck;
  const [split,setSplit]=useState(0);
- const [mobile,setMobile]=useState(false);
+ const [view,setView]=useState("desktop");
  const dialog=useRef<HTMLDialogElement>(null);
  const phone=id+(["krk-latinoamericana","mr-ingenieria-estructural"].includes(id)?"-centered":"");
  const real=id==="redmix";
@@ -33,10 +34,11 @@ export default function ProjectView({id,onClose}:{id:string;onClose:()=>void}){
    <div className={s.layout}>
      <div className={s.media}>
        <div className={s.tabs}>
-         <button aria-pressed={!mobile} onClick={()=>setMobile(false)}>Escritorio</button>
-         <button aria-pressed={mobile} onClick={()=>{setMobile(true);measure("project_mobile",{project:id})}}>Celular</button>
+         <button aria-pressed={view==="desktop"} onClick={()=>setView("desktop")}>Escritorio</button>
+         <button aria-pressed={view==="mobile"} onClick={()=>{setView("mobile");measure("project_mobile",{project:id})}}>Celular</button>
+         <button aria-pressed={view==="design"} onClick={()=>setView("design")}>Diseño</button>
        </div>
-       {mobile?<img className={s.phone} src={assets+"mobile-"+phone+".webp"} alt={project.name+" en celular"}/>:
+       {view==="design"?<DesignNotes id={id}/>:view==="mobile"?<img className={s.phone} src={assets+"mobile-"+phone+".webp"} alt={project.name+" en celular"}/>:
        <>
          <div className={s.frame} data-real={real}>
            <img src={real?base+"/media/redmix-despues.webp":assets+"thumbLarge-"+id+".webp"} alt={"Portada de "+project.name}/>

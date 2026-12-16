@@ -1,0 +1,8 @@
+.topics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:355px;margin:22px 0}
+.topics button {display:flex;align-items:center;gap:10px;background:transparent;color:#161616;border:1px solid #bdbdbb;border-radius:30px;padding:12px 17px;min-height:48px;cursor:pointer;font:600 14px Poppins,Arial}
+.topics svg {width:20px;height:20px;color:#b63b00}
+.topics button[aria-pressed=true] {background:#141414;color:white;border-color:#141414}
+.topics button[aria-pressed=true] svg {color:#ff7b3a}
+.topics button:hover {border-color:#ff681d}
+@media(max-width:460px){.topics button{padding:10px 12px;gap:7px;font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.topics button{transition:background .22s,color .22s,border-color .22s}}

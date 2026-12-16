@@ -7,52 +7,44 @@
 .answer span+span {margin-top:14px}
 .note {font-size:13px;margin-top:16px;opacity:.8}
 .compare a {display:inline-flex;align-items:center;min-height:44px;font:600 15px Poppins,Arial,sans-serif;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#ff6017}
-:global(main) section.approach {padding:clamp(56px,7vw,116px) 0;background:#fff;color:#171717}
-.approach>div {width:min(87%,1280px);margin:auto}
-:global(#site-root) .approach h2 {font:800 clamp(30px,3.7vw,62px)/1.04 "Gilroy ExtraBold",Arial,sans-serif;letter-spacing:-.045em;text-align:left;max-width:21ch;margin:0 0 clamp(32px,4vw,60px)}
-.approach h2 span {color:#ff6017}
-.approach ol {list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0}
-.approach li {position:relative;border-top:1px solid #ccc;padding:24px 12% 0 0;font:16px/1.5 Roboto,Arial,sans-serif;color:#424242;text-wrap:pretty}
-.approach li:before {content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;background:#ff6017;border-radius:50%}
-.approach li span {font:600 13px Poppins,Arial,sans-serif;color:#ad3900}
-.approach strong {display:block;color:#151515;font:800 clamp(21px,1.8vw,28px)/1.15 "Gilroy ExtraBold",Arial,sans-serif;letter-spacing:-.025em;margin:14px 0 10px}
-@media(max-width:900px){
- .approach ol {display:block}
- .approach li {border-top:0;border-left:1px solid #ccc;padding:0 0 28px 24px}
- .approach li:last-child {padding-bottom:0;border-color:transparent}
- .approach li:before {top:7px;left:-5px}
- .approach li span {float:left;margin:2px 12px 0 0}
- .approach strong {margin:0 0 7px}
- .switcher button {font-size:13px;padding-inline:11px}
-}
+
+.compare a {gap:9px}
+.compare {scroll-margin-top:96px}
+:global(#site-root) main .compare :is(strong,span,.answer,.note) {text-align:left!important}
+@media(max-width:600px){.switcher button {font-size:13px;padding-inline:11px}}
 @media(prefers-reduced-motion:no-preference){
  .answer {animation:enter .32s ease-out}
  .switcher button {transition:background .2s,color .2s}
 }
 @keyframes enter {from{opacity:.4;transform:translateY(4px)}}
-@supports (animation-timeline:view()){
- @media(prefers-reduced-motion:no-preference){
-  :global(main:not([data-lite])) .approach li {
-    animation:enter linear both;animation-timeline:view();animation-range:entry 0% entry 35%;
-  }
- }
+
+:global(main) section.approach {padding:clamp(52px,6vw,100px) 0;background:white;color:#151515}
+.approach>div {width:min(87%,1280px);margin:auto}
+:global(#site-root) .approach h2 {font:800 clamp(32px,3.9vw,64px)/1.04 "Gilroy ExtraBold",Arial,sans-serif;letter-spacing:-.045em;text-align:left!important;text-wrap:balance;margin:0 0 clamp(28px,3.5vw,58px)}
+.approach h2 span {color:#ff6017}
+.approach ol {display:grid;grid-template-columns:repeat(4,1fr);padding:0;list-style:none;margin:0;gap:4%}
+:global(#site-root) .approach li {position:relative;min-width:0;text-align:left!important;color:#404040;font:16px/1.45 Roboto,Arial,sans-serif;text-wrap:pretty}
+.approach li img {display:block;width:min(77%,186px);height:auto;margin:0 auto 22px}
+.approach li div {display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.approach li span {font:600 12px Poppins,Arial;color:#ad3900;border-top:2px solid #ff6017;padding-top:3px}
+.approach li strong {font:800 clamp(20px,1.75vw,28px)/1.1 "Gilroy ExtraBold",Arial;color:#151515;letter-spacing:-.028em}
+@media(min-width:901px){
+ .approach li:not(:last-child)::after {content:"";position:absolute;top:min(5.8vw,93px);left:93%;width:32%;height:12px;background:linear-gradient(#ff681d,#ff681d) center/100% 1px no-repeat;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+ .approach li:not(:last-child)::before {content:"";position:absolute;top:calc(min(5.8vw,93px) + 2px);left:calc(125% - 8px);width:8px;height:8px;border-right:1px solid #ff681d;border-top:1px solid #ff681d;transform:rotate(45deg)}
 }
-:global(#site-root) main .approach :is(h2,li,strong),:global(#site-root) main .compare :is(strong,span,.answer,.note) {text-align:left!important}
-.compare a {gap:9px}
-.compare {scroll-margin-top:96px}
-.consult {display:grid;grid-template-columns:1fr .8fr;align-items:center;gap:8%;margin-bottom:clamp(46px,5vw,80px)}
-.consult img {display:block;width:100%;height:clamp(265px,25vw,430px);object-fit:cover;object-position:center 41%}
-:global(#site-root) .approach .consult h2 {margin-bottom:20px}
-:global(#site-root) .approach .consult p {font:18px/1.55 Roboto,Arial;color:#444;text-align:left!important;max-width:48ch}
-@media(max-width:850px){
- .consult {display:block}
- .consult img {margin-top:28px;height:clamp(215px,62vw,360px)}
- :global(#site-root) .approach .consult p {font-size:16px}
+@media(max-width:900px){
+ .approach ol {grid-template-columns:repeat(2,1fr);gap:28px 6%}
+ .approach li img {width:min(80%,142px);margin-bottom:12px}
+ :global(#site-root) .approach li {font-size:15px}
+ .approach li div {gap:6px;align-items:baseline;flex-wrap:wrap;margin-bottom:7px}
+ .approach li strong {font-size:clamp(18px,4.7vw,22px)}
+ .approach li span {font-size:11px}
 }
-@media(max-width:600px){
- .approach .consult {display:grid;grid-template-columns:1fr 82px;gap:14px;margin-bottom:30px}
- .approach .consult img {margin:0;width:82px;height:110px;object-position:36% center}
- :global(#site-root) .approach .consult h2 {margin:0!important;font-size:clamp(25px,6.7vw,34px)!important}
- .approach .consult p {display:none}
- .approach li {padding-bottom:20px}
+@media(max-width:530px){
+ .approach li div {display:block}
+ .approach li strong {display:block;margin-top:5px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .approach li img {transition:transform .42s ease}
+ .approach li:is(:hover,:active) img {transform:translateY(-5px) rotate(-3deg)}
 }
