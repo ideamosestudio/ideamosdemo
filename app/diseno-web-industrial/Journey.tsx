@@ -49,7 +49,7 @@ export function Journey({message, company, goal}: {message: string; company: str
         }
         button.toggleAttribute("data-obstructs", hits.size > 0);
       }, {rootMargin: `${edge-innerHeight}px 0px 0px ${edge-innerWidth}px`});
-      document.querySelectorAll("main a, main button, main summary, main fieldset, main select, main [role=radiogroup], main figcaption")
+      document.querySelectorAll("main a, main button, main summary, main fieldset, main select, main [role=radiogroup], main figcaption, #cotizador")
         .forEach(el => area.observe(el));
       observer = area;
     };

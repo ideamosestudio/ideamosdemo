@@ -546,3 +546,86 @@
   .hero .actions { column-gap: 6px; }
   .hero .intro .link { padding-inline: 4px; }
 }
+
+/* Consultas industriales */
+.tools { padding:var(--section-space) 0; background:radial-gradient(ellipse at 86% 120%,#542a1a,transparent 52%),#111214; }
+.tools .wrap { display:grid;grid-template-columns:1fr 1fr;gap:clamp(44px,8vw,135px);align-items:start }
+.tools h2, .review { scroll-margin-top:105px }
+.tools h2 { font-size:clamp(34px,3.5vw,56px); outline-offset:6px }
+.tools h2 em { color:#ff742e; font-style:normal }
+.tools p:not(.label) { font-size:17px;line-height:1.5;color:#ddd;margin:18px 0 }
+.tools small {display:block; font-size:14px;color:#c6c6c6;line-height:1.55}
+.tools label,.tools button { font:600 15px/1.45 "Poppins",Arial,sans-serif }
+.tools button {cursor:pointer;min-height:46px;border:none}
+.tools button:not(.button) {color:#fff;background:transparent;text-decoration:underline;text-underline-offset:5px}
+.tools button:disabled {opacity:.58;cursor:default}
+.tools :focus-visible,.picks label:focus-within {outline:2px solid #ff944c;outline-offset:3px}
+.picks {margin:24px 0;display:grid;gap:9px}
+.picks label {display:flex;align-items:center;gap:14px;padding:12px 16px;min-height:50px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff29;cursor:pointer;transition:background var(--feedback)}
+.picks label:hover,.picks label:has(:checked) {border-color:#ff782c;background:#ff742e12}
+.picks input {accent-color:#ff742e;width:18px;height:18px;flex:none}
+.controls {display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+.review form {margin-top:24px}
+.review input {width:100%;background:#fff;color:#111;display:block;padding:15px 18px;border-radius:12px;font-size:17px;margin:10px 0;border:none}
+.review input[aria-invalid=true]+small {color:#ffa076}
+.review button {margin-top:22px}
+.guides {margin-top:46px;border-block:1px solid #17171733;color:#151515}
+.guides summary,.guides a {cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;font:600 16px/1.45 "Poppins",Arial,sans-serif}
+.guides summary::-webkit-details-marker {display:none}
+.guides summary::after {content:"+";font-size:24px;color:#c64000}
+.guides[open] summary::after {content:"−"}
+.guides a {border-top:1px solid #17171722}
+.guides a:hover {color:#b53d00}
+.guides a svg {flex:none}
+@media(max-width:1160px) {
+  .index .wrap {display:grid;grid-template-columns:repeat(4,1fr);gap:0 10px}
+  .index a {justify-content:center}
+}
+@media(max-width:850px) {
+  .tools .wrap {grid-template-columns:100%;gap:54px}
+  .review {border-top:1px solid #ffffff30;padding-top:42px;scroll-margin-top:68px}
+  .index .wrap {grid-template-columns:repeat(2,1fr)}
+  :global(#site-root) .tools :is(label,p,h2,small),:global(#site-root) .guides :is(summary,a) {text-align:left!important}
+  .tools label,.tools button {font-size:14px}
+  .tools .button {padding:15px 17px}
+  .tools p:not(.label) {font-size:16px}
+}
+@supports (animation-timeline:scroll()) {
+  .progress {position:fixed;inset:0 0 auto;height:3px;z-index:99999;pointer-events:none;background:var(--accent);transform-origin:left;animation:reading linear both;animation-timeline:scroll(root block)}
+  @keyframes reading {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+}
+@media(prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .hero {view-timeline-name:--engine}
+    .race,.shaft {display:block;position:absolute;z-index:1;left:40.8%;top:32%;width:41%;aspect-ratio:1;pointer-events:none;background:center/contain no-repeat;transform:translate(-50%,-50%) rotate(-32deg);animation:extract linear both;animation-timeline:--engine;animation-range:exit 0% exit 36%}
+    .race {--lift:-33%}
+    .shaft {--lift:-72%}
+    @keyframes extract {
+      0% {opacity:0;transform:translate(-50%,-50%) rotate(-32deg) scale(.54)}
+      22% {opacity:1}
+      100% {opacity:1;transform:translate(-50%,-50%) rotate(-32deg) translateY(var(--lift)) scale(1.12)}
+    }
+    .art img {animation:settle 1.4s var(--ease),drift linear both;animation-timeline:auto,--engine;animation-range:normal,exit 0% exit 42%}
+    @keyframes drift {from {translate:0 0} to {translate:9% 16%}}
+    .tools .wrap,.voices .wrap {animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
+  }
+}
+.quotes .caseLink {margin:0;align-self:flex-start;white-space:normal;line-height:1.4;min-height:44px}
+.caseLink svg {flex:none}
+@media(min-width:851px) and (max-height:730px) {
+  .tools {padding-block:42px}
+  .tools .label {margin-bottom:16px}
+  .tools h2 {font-size:clamp(32px,3vw,44px)}
+  .picks {margin-block:18px;gap:7px}
+  .picks label {padding-block:9px;min-height:44px}
+  .tools .button {padding-block:14px}
+}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .art {animation:follow linear both;animation-timeline:--engine;animation-range:exit 0% exit 40%}
+    @keyframes follow {from {translate:0 0} to {translate:0 34svh}}
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .race,.shaft {display:none}
+}

@@ -1,3 +1,4 @@
+import { industrialPosts } from "../../lib/blog-industrial";
 import { testimonials } from "../../lib/testimonials";
 import Surface from "./Surface";
 import ProjectBrief from "./ProjectBrief";
@@ -43,6 +44,7 @@ export default function IndustrialPage() {
     <PageStructuredData name="Diseño web industrial" description={description} path={path} serviceType="Diseño web para fabricantes y proveedores industriales B2B" />
     <SiteHeader />
     <main className={s.page} data-native-scroll>
+      <div className={s.progress} aria-hidden="true" />
       <section className={s.hero} id="hero">
         <div className={s.wrap}>
           <div className={s.intro}>
@@ -55,6 +57,7 @@ export default function IndustrialPage() {
             </div>
           </div>
           <Surface>
+            <span className={s.race} style={{backgroundImage: "url(" + asset("/media/rodamiento.webp") + ")"}} /><span className={s.shaft} style={{backgroundImage: "url(" + asset("/media/eje.webp") + ")"}} />
             <picture>
               <source media="(max-width: 480px), (orientation: landscape) and (max-width: 960px)" srcSet={asset("/media/industrial-640.webp") + " 640w, " + asset("/media/industrial-800.webp") + " 800w"} sizes="(orientation: landscape) 38vw, calc(100vw - 60px)" />
               <img src={asset("/media/industrial-1254.webp")} srcSet={asset("/media/industrial-640.webp") + " 640w, " + asset("/media/industrial-1254.webp") + " 1254w"} sizes="(max-width: 760px) 95vw, 55vw" width="1254" height="1254" alt="" fetchPriority="high" />
@@ -70,6 +73,8 @@ export default function IndustrialPage() {
           <a href="#alcance">Qué incluye</a>
           <a href="#preguntas-industria">Preguntas frecuentes</a>
           <a href="#proyectos">Proyectos</a>
+          <a href="#cotizador">Cotizar mi web</a>
+          <a href="#diagnostico">Diagnóstico gratis</a>
         </div>
       </nav>
       <section className={s.process} id="seo-industrial">
@@ -137,6 +142,9 @@ export default function IndustrialPage() {
             {testimonials.filter(person => ["Pablo Avila", "Rodolfo Merino"].includes(person.name)).map(person =>
               <figure key={person.name}>
                 <blockquote>“{person.quote}”</blockquote>
+                <a className={s.caseLink} href={person.site} target="_blank" rel="noopener noreferrer">
+                  {person.name === "Pablo Avila" ? "Explorá las 4 líneas de neumáticos de CYL" : "Mirá las obras de MR en hormigón y metal"} <ArrowIcon />
+                </a>
                 <figcaption>
                   <img src={asset(person.avatar)} alt="" width="52" height="52" loading="lazy" decoding="async" />
                   <div><strong>{person.name}</strong><span>{person.role}</span></div>
@@ -145,6 +153,10 @@ export default function IndustrialPage() {
                 </figcaption>
               </figure>)}
           </div>
+          <details className={s.guides}>
+            <summary>5 guías para vender mejor en la industria</summary>
+            {industrialPosts.map(post => <a key={post.slug} href={asset("/blog/" + post.slug + "/")}>{post.title} <ArrowIcon /></a>)}
+          </details>
         </div>
       </section>
       <ProjectBrief />

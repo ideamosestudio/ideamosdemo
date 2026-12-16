@@ -1,5 +1,6 @@
 "use client";
 
+import Planner from "./Planner";
 import { Journey, measure } from "./Journey";
 import { useState } from "react";
 import ArrowIcon from "../../components/ArrowIcon";
@@ -69,7 +70,7 @@ export default function ProjectBrief() {
   const intro = profile ? profile.intro + ". " : "";
   const message = `Hola, Ideamos. ${intro}Me interesa ${goal.subject}. ¿Qué alcance, plazos y presupuesto estiman para mi caso?`;
   const general = profile ? `Hola, Ideamos. ${intro}Queremos conseguir más consultas desde nuestra web. ¿Podemos hablar del proyecto?` : "";
-  return <section className={s.brief} id="propuesta" aria-labelledby="objetivo">
+  return <><section className={s.brief} id="propuesta" aria-labelledby="objetivo">
     <Journey message={selected === null ? general : message} goal={selected === null ? "" : goal.art} company={company} />
     <div className={s.wrap}>
       <div>
@@ -106,5 +107,5 @@ export default function ProjectBrief() {
         <small>Se abre WhatsApp con tu consulta lista para enviar.</small>
       </div>
     </div>
-  </section>;
+  </section><Planner profiles={profiles} goals={goals} company={company} selected={selected} /></>;
 }

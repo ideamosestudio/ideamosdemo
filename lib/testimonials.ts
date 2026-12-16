@@ -1,7 +1,7 @@
 export const testimonials = [
   {
-    quote: "Notamos un cambio real: Más consultas, más movimiento y sobretodo, más ventas",
-    desktopLines: ["Notamos un cambio real:", "Más consultas, más movimiento", "y sobretodo, más ventas"],
+    quote: "Notamos un cambio real. Más consultas, más movimiento y, sobre todo, más ventas",
+    desktopLines: ["Notamos un cambio real.", "Más consultas, más movimiento", "y, sobre todo, más ventas"],
     name: "Pablo Avila",
     role: "Coordinador de CYL S.A.",
     image: "/media/testimonials/cylsa-image.webp",
@@ -33,8 +33,8 @@ export const testimonials = [
     alt: "Helvio Frieiro, fundador de STROMA",
   },
   {
-    quote: "En Estudio Ideamos desde el primer momento entendieron que estaba buscando",
-    desktopLines: ["En Estudio Ideamos desde el", "primer momento entendieron", "que estaba buscando"],
+    quote: "En Estudio Ideamos desde el primer momento entendieron qué estaba buscando",
+    desktopLines: ["En Estudio Ideamos desde el", "primer momento entendieron", "qué estaba buscando"],
     name: "Rodolfo Merino",
     role: "Gerente de MR Ingeniería",
     image: "/media/testimonials/mr-image.webp",

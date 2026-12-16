@@ -1,0 +1,116 @@
+"use client";
+
+import ArrowIcon from "../../components/ArrowIcon";
+import { useRef, useState } from "react";
+import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
+import { measure } from "./Journey";
+import s from "./industrial.module.css";
+
+const sizes = ["Hasta 20", "De 21 a 100", "Más de 100", "A definir"];
+const additions = ["Definamos qué datos pedir para cotizar.", "Vinculemos cada ficha con su documento vigente.", "Separemos el catálogo público del área privada.", "Acordemos qué datos sincronizar y con qué frecuencia.", "Validemos la terminología técnica en ambos idiomas."];
+const structure = [
+  "Empecemos con fichas individuales y acceso directo a consulta.",
+  "Agrupemos las fichas por familia y sumemos filtros por aplicación.",
+  "Planifiquemos una importación por lotes y probemos los filtros con una familia piloto.",
+  "Revisemos una muestra de tu oferta para definir cuántas fichas necesitás.",
+];
+const features = ["Pedidos de cotización", "Descargas técnicas", "Acceso para distribuidores", "Integración con gestión", "Segundo idioma"];
+const questions = ["¿A qué se dedica tu empresa?", "¿Qué querés lograr?", "¿Cuántos productos o servicios querés mostrar?", "¿Qué funciones necesitás?"];
+
+function publicSite(text: string) {
+  const raw = text.trim();
+  if (!raw || /[\s\\]/.test(raw) || (/^[a-z]+:/i.test(raw) && !/^https?:\/\//i.test(raw))) return;
+  try {
+    const url = new URL(/^https?:\/\//i.test(raw) ? raw : "https://" + raw);
+    if (url.username || url.password || url.port || !/^(?:[a-z\d](?:[a-z\d-]*[a-z\d])?\.)+[a-z]{2,}$/i.test(url.hostname) || /\.(local|internal|localhost)$/.test(url.hostname)) return;
+    return url.origin + url.pathname;
+  } catch { return; }
+}
+
+function consult(kind: string, body: string) {
+  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(body), "_blank", "noopener,noreferrer");
+  measure("contact_intent", {placement: kind});
+}
+
+type Props = {
+  profiles: {name: string; ideas: string[]}[];
+  goals: {need: string}[];
+  company: string;
+  selected: number | null;
+};
+
+export default function Planner({profiles, goals, company, selected}: Props) {
+  const [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState<number[]>([]);
+  const [extra, setExtra] = useState<string[]>([]);
+  const [error, setError] = useState(false);
+  const address = useRef<HTMLInputElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const options = [profiles.map(p => p.name), goals.map(g => g.need), sizes, features];
+  const indices = [answers[0] ?? profiles.findIndex(p => p.name === company), answers[1] ?? selected ?? -1, answers[2] ?? -1];
+  const [who, why, count] = indices;
+  const featuresText = extra.join(", ") || "A definir con Ideamos";
+  function move(next: number) {
+    setStep(next);
+    measure("planner_step", {step: next + 1});
+    requestAnimationFrame(() => {
+      heading.current?.focus({preventScroll:true});
+      heading.current?.scrollIntoView({block:"start"});
+    });
+  }
+  return <section className={s.tools} id="cotizador" aria-label="Presupuesto y diagnóstico">
+    <div className={s.wrap}>
+      <div className={s.config}>
+        <p className={s.label}>Cotizá tu web · {step === 4 ? "Resumen" : "Paso 0" + (step + 1) + " / 04"}</p>
+        <h2 tabIndex={-1} ref={heading}>{questions[step] ?? "Nuestra recomendación"}</h2>
+        {step < 4 ? <>
+          {step === 3 && <p>Elegí todas las que quieras o seguí para definirlas con el equipo.</p>}
+          <div className={s.picks}>
+            {options[step].map((value,i) => <label key={value}>
+              <input type={step === 3 ? "checkbox" : "radio"} name={"step-" + step}
+                checked={step === 3 ? extra.includes(value) : indices[step] === i}
+                onChange={event => {
+                  if (step === 3) setExtra(event.target.checked ? [...extra,value] : extra.filter(f => f !== value));
+                  else { const next = [...answers]; next[step] = i; setAnswers(next); }
+                }} />{value}
+            </label>)}
+          </div>
+        </> : <>
+          <p><strong>{profiles[who].name} · {sizes[count]} {count === 3 ? "" : "productos o servicios"}</strong></p>
+          <p>{profiles[who].ideas[why]} {structure[count]} {extra.length > 0 && additions[features.indexOf(extra[0])]}</p>
+          <p>Funciones · {featuresText}</p>
+          <small>El equipo confirma el precio y los plazos después de revisar tu pedido por WhatsApp.</small>
+        </>}
+        <div className={s.controls}>
+          {step > 0 && <button onClick={() => move(step - 1)}>Atrás</button>}
+          {step < 4 ? <button className={s.button} disabled={step < 3 && indices[step] < 0}
+            onClick={() => {setAnswers(indices.map((v,i) => i <= step ? v : answers[i])); move(step + 1);}}>
+            {step === 3 ? "Ver recomendación" : "Continuar"} <ArrowIcon direction="right" /></button>
+            : <button className={s.button} onClick={() => consult("cotizador",[
+              "Hola, Ideamos. Quisiera un presupuesto para mi web industrial.", profiles[who].name,
+              goals[why].need, "Productos o servicios: " + sizes[count], "Funciones: " + featuresText,
+              "¿Qué inversión y plazos estiman?",
+            ].join("\n"))}>Pedir presupuesto <ArrowIcon /></button>}
+          {step === 4 && <button onClick={() => {setAnswers([-1,-1,-1]); setExtra([]); move(0);}}>Reiniciar</button>}
+        </div>
+      </div>
+      <div id="diagnostico" className={s.review}>
+        <p className={s.label}>Diagnóstico gratuito</p>
+        <h2>¿Dónde perdés <em>consultas?</em></h2>
+        <p>Pasale tu web al equipo de Ideamos. Revisamos cómo te encuentran, qué entiende un comprador de tu oferta y qué le falta para pedir precio.</p>
+        <form onSubmit={event => {
+          event.preventDefault();
+          const site = publicSite(address.current?.value ?? "");
+          setError(!site);
+          if (site) consult("diagnostico","Hola, Ideamos. Quiero un diagnóstico gratuito de mi web industrial. ¿Qué mejorarían primero para generar más consultas?\n" + site);
+        }}>
+          <label htmlFor="industrial-url">Dirección pública de tu web</label>
+          <input id="industrial-url" ref={address} required inputMode="url" autoComplete="url" placeholder="tuempresa.com.ar" maxLength={300}
+            aria-invalid={error} aria-describedby="site-info" onChange={() => setError(false)} />
+          <small id="site-info" role="status">{error ? "Ingresá un dominio público válido, sin usuario ni contraseña." : "Abrimos WhatsApp con el enlace. Enviá el mensaje para que nuestro equipo revise tu sitio."}</small>
+          <button className={s.button}>Quiero un diagnóstico gratuito <ArrowIcon /></button>
+        </form>
+      </div>
+    </div>
+  </section>;
+}

@@ -38,7 +38,7 @@ const projects = [
     name: "CYL Neumáticos", image: "cylsa",
     url: "https://www.cylneumaticos.com.ar/",
     headline: "De la ruta al trabajo en obra",
-    copy: "Organizamos el catálogo de CYL S.A. por uso. Quien equipa una flota o una máquina vial puede explorar su línea de neumáticos en 3D y pedir una cotización.",
+    copy: "Organizamos el catálogo de CYL S.A. en cuatro líneas según el uso. Quien equipa una flota o una máquina vial puede explorar su línea de neumáticos en 3D y pedir una cotización.",
     category: "Transporte y maquinaria",
   },
   {

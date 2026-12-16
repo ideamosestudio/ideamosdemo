@@ -44,7 +44,7 @@ test("sitemap profesional: solo páginas públicas y prioridades válidas", asyn
   assert.doesNotMatch(xml, /\/test2?\//i);
   assert.match(xml, /<priority>1<\/priority>/);
   assert.match(xml, /<priority>0\.95<\/priority>/);
-  assert.equal((xml.match(/<url>/g) ?? []).length, pagePaths.length + 11);
+  assert.equal((xml.match(/<url>/g) ?? []).length, pagePaths.length + 16);
 });
 
 test("las guías comerciales son HTML indexable y enlazan recursos reales", async () => {
@@ -122,7 +122,7 @@ test("el sitemap enlaza archivos publicados y usa fechas de contenido", async ()
     const path = new URL(url).pathname.replace(/^\//, "");
     await access(new URL(`${path}index.html`, out));
   }
-  assert.equal((xml.match(/<lastmod>/g) ?? []).length, 17);
+  assert.equal((xml.match(/<lastmod>/g) ?? []).length, 22);
   assert.doesNotMatch(xml, /2026-10-01|portfoliotest/);
 });
 
@@ -289,7 +289,7 @@ test("el índice industrial lleva a secciones visibles y enlaza el servicio de t
   assert.doesNotMatch(hero, /href="#proyectos"/);
   assert.match(html, /href="[^"]*rodillo-industrial.webp"/);
   await access(new URL("media/rodillo-industrial.webp", out));
-  const sections = ["seo-industrial", "catalogo", "opciones", "alcance", "preguntas-industria", "proyectos"];
+  const sections = ["seo-industrial", "catalogo", "opciones", "alcance", "preguntas-industria", "proyectos", "cotizador", "diagnostico"];
   assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(match => match[1]), sections);
   let previous = -1;
   for (const id of sections) {
@@ -364,4 +364,18 @@ test("la página industrial ofrece imágenes livianas para celulares", async () 
   const thumbs = new Set([...projects.matchAll(/portfolio\/assets\/thumb-[\w-]+\.webp/g)].map(match => match[0]));
   assert.equal(thumbs.size, 6);
   for (const thumb of thumbs) await access(new URL(thumb, out));
+});
+
+test("las guías industriales enlazan el presupuesto y las piezas están disponibles", async () => {
+  const html = await readFile(new URL("diseno-web-industrial/index.html", out), "utf8");
+  const main = html.split("<main")[1].split("</main>")[0];
+  const paths = [...main.matchAll(/href="[^"]*?(\/blog\/diseno-web-profesional\/[^/"]+\/)"/g)];
+  assert.equal(new Set(paths.map(m => m[1])).size, 5);
+  for (const [,path] of paths) {
+    const article = await readFile(new URL(path.slice(1) + "index.html", out), "utf8");
+    assert.match(article, /href="[^"]*\/diseno-web-industrial\/#cotizador"/);
+  }
+  for (const part of ["eje", "rodamiento"]) await access(new URL("media/" + part + ".webp", out));
+  assert.match(main, /id="industrial-url"/);
+  assert.match(main, /Quiero un diagnóstico gratuito/);
 });
