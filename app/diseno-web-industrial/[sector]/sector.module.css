@@ -91,8 +91,6 @@
 .case {background:radial-gradient(ellipse at 25% 50%,#402718,transparent 50%),#101012}
 .case .preview {display:block}
 .preview img {width:100%;height:auto;border-radius:14px;display:block;box-shadow:0 18px 42px #0006}
-.case figure {margin-top:60px;padding-top:42px;border-top:1px solid #ffffff40}
-.case figure blockquote {font:800 clamp(30px,3vw,54px)/1.16 var(--display);letter-spacing:-.03em;max-width:36ch;margin:0}
 .case figcaption a {margin-left:14px}
 .questions .split {align-items:start}
 .contact {background:radial-gradient(ellipse at left bottom,#53250d,transparent 52%),#0a0a0b}
@@ -333,8 +331,6 @@
  .sector .steps>div {padding:18px 0}
  .sector .steps h3 {margin-bottom:8px}
  .sector summary {font-size:18px;line-height:1.22;padding:17px 0;gap:14px}
- .sector .case figure {margin-top:32px;padding-top:28px}
- .sector .case figure blockquote {font-size:23px}
  .sector .questions small {margin:12px 0 0;font-size:13px}
  .numbers {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
  .numbers label:last-child {grid-column:1/-1}
@@ -373,8 +369,6 @@
  .sector .hero .inner .rubric {line-height:1.4!important}
  .sector .comparison .inner>div>div:first-child>p:first-child {font-size:12px!important}
 }
-.person {display:flex;align-items:center;gap:16px;margin-top:20px;font-size:16px}
-.person img {flex:none;border-radius:50%;object-fit:cover}
 .flow {margin:16px 0 26px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:24px;font:500 15px/1.4 Poppins,Arial,sans-serif}
 .flow li {position:relative;border:1px solid #81818191;padding:10px 14px;border-radius:4px}
 .flow li+li::before {content:"";position:absolute;top:50%;left:-25px;width:24px;height:2px;background:var(--accent)}
@@ -499,8 +493,6 @@
  .sector[data-sector="empresas-de-ingenieria"] .hero .art {object-position:50% 38%}
  .sector .shortcuts .inner {width:90%}
  .sector .hero .inner .lead {text-wrap:pretty}
- .sector .case .person {font-size:14px}
- .sector .case .person a {margin-left:0}
 }
 @media(prefers-reduced-motion:no-preference){
  @supports(animation-timeline:view()){
@@ -563,16 +555,12 @@
 .sector .steps summary {min-height:44px;padding:5px 0;font-size:clamp(19px,1.6vw,25px)}
 .sector .steps details p {margin:10px 0 0;font-size:16px;line-height:1.52}
 .sector .insight summary {font-size:17px;padding:15px 0}
-.sector .case figure {display:grid;grid-template-columns:36% 1fr;gap:6%;align-items:center}
-.sector .case figure blockquote {font-size:clamp(25px,2.25vw,38px);text-wrap:pretty}
 .sector .prompt {color:white;margin:22px 0;padding:16px 20px;border-radius:20px 20px 3px 20px;background:#28292b;font:17px/1.45 Roboto,Arial,sans-serif}
 .sector .brief h3 {font-size:clamp(22px,2vw,32px);margin-bottom:18px}
 @media(max-width:850px){
  .sector .steps {grid-template-columns:100%;gap:0;margin:22px 0}
  .sector .steps>div {padding:8px 0}
  .sector .steps details p {padding-bottom:10px}
- .sector .case figure {grid-template-columns:100%;gap:24px}
- .sector .case figure blockquote {font-size:23px}
  .sector .shortcuts a {min-height:44px}
  .sector .prompt {font-size:16px}
  .sector :is(h1,h2,h3) {text-wrap:balance}
@@ -586,3 +574,6 @@
 @media(min-width:851px){
  .sector:is([data-sector="empresas-de-ingenieria"],[data-sector="constructoras"]) .steps {margin-bottom:36px}
 }
+
+.voice {margin-top:clamp(38px,5vw,78px);padding-top:clamp(32px,4vw,60px);border-top:1px solid #ffffff36}
+.voice .rubric {margin-bottom:26px}

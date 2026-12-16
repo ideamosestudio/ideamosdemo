@@ -161,22 +161,10 @@ export default function IndustrialPage() {
         <div className={s.wrap}>
           <Comparison />
           <p className={s.label}>Más de 10 años de experiencia en diseño web</p>
-          <h2 id="voces">La experiencia de quienes nos eligieron.</h2>
+          <h2 id="voces">En palabras de nuestros clientes.</h2>
           <div className={s.quotes}>
             {testimonials.filter(person => ["Pablo Avila", "Rodolfo Merino"].includes(person.name)).map(person =>
-              <figure key={person.name}>
-                <Film video={asset(person.video)} name={person.name}/>
-                <blockquote>“{person.quote}”</blockquote>
-                <a className={s.caseLink} href={person.site} target="_blank" rel="noopener noreferrer">
-                  {person.name === "Pablo Avila" ? "Explorá las 4 líneas de neumáticos de CYL" : "Mirá las obras de MR en hormigón y metal"} <ArrowIcon />
-                </a>
-                <figcaption>
-                  <img src={asset(person.avatar)} alt="" width="52" height="52" loading="lazy" decoding="async" />
-                  <div><strong>{person.name}</strong><span>{person.role}</span></div>
-                  <a href={asset(person.video)} target="_blank" rel="noopener noreferrer" data-client={person.video.split("/").pop()?.split(".")[0]}
-                    aria-label={`Ver video de ${person.name} en otra pestaña`}>Ver video <ArrowIcon /></a>
-                </figcaption>
-              </figure>)}
+              <Film key={person.name} person={person}/>)}
           </div>
           <details className={s.guides}>
             <summary>5 guías para vender mejor en la industria</summary>

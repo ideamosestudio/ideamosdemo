@@ -1,0 +1,55 @@
+.story {--pad:clamp(24px,2.4vw,38px);display:flex;flex-direction:column;margin:0;min-width:0;background:#f7f6f3;color:#151515;border-radius:22px;overflow:hidden;box-shadow:0 14px 34px #22160a09,inset 0 0 0 1px #0001}
+:global(#site-root) main .story .cover {position:relative;display:block;isolation:isolate;width:100%;aspect-ratio:16/9;margin:0;overflow:hidden;background:#111;color:white;text-decoration:none}
+.story .cover img {display:block;width:100%;height:100%;object-fit:cover;border-radius:0;margin:0}
+.cover::after {content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 27%,#05050644 54%,#050506ed)}
+.signature,.play,.time {position:absolute;z-index:1}
+.signature {bottom:var(--pad);left:var(--pad);right:calc(var(--pad) + 65px);text-align:left;line-height:1.25}
+.signature b {display:block;font:800 clamp(22px,2.05vw,32px)/1.08 "Gilroy ExtraBold",Arial,sans-serif;letter-spacing:-.025em}
+.signature span {display:block;font:400 15px/1.3 Roboto,Arial,sans-serif;margin-top:4px}
+.time {top:16px;right:16px;padding:5px 10px;background:#080808ce;color:white;border-radius:7px;font:600 13px/1.2 Poppins,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.play {display:grid;place-items:center;bottom:var(--pad);right:var(--pad);width:56px;height:56px;border-radius:50%;background:#ff701f;color:#111;box-shadow:0 3px 18px #0003}
+.copy {display:flex;flex:1;flex-direction:column;align-items:start;padding:var(--pad) var(--pad) calc(var(--pad) - 10px)}
+:global(#site-root) .story .copy blockquote {margin:14px 0 22px;font:800 clamp(23px,2vw,33px)/1.18 "Gilroy ExtraBold",Arial,sans-serif;letter-spacing:-.025em;text-wrap:pretty;text-align:left!important;color:inherit}
+:global(#site-root) main .story .visit {display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;margin:auto 0 0;border-top:1px solid #19191926;color:inherit;padding:15px 0 4px;min-height:48px;font:600 14px/1.45 Poppins,Arial,sans-serif;text-decoration:none}
+.visit svg {color:#d54600;font-size:20px}
+.story a:focus-visible {outline:3px solid #ff7020;outline-offset:-3px}
+.story[data-compact=true] {background:#1d1e20;color:#fff}
+:global(#site-root) main .story[data-compact=true] .visit {border-color:#ffffff36}
+.story[data-compact=true] .visit svg {color:#ff792e}
+.player {margin:auto;padding:0;border:none;border-radius:16px;width:min(94vw,920px);max-height:94dvh;background:#101010;color:white}
+.player::backdrop {background:#050505e6}
+.player video {display:block;width:100%;max-height:calc(92dvh - 62px);background:black}
+.player div {display:flex;align-items:center;justify-content:space-between;padding:8px 18px}
+.player button {border:none;color:#fff;background:transparent;font:600 15px Poppins,Arial,sans-serif;min-height:44px;cursor:pointer}
+:global(body):has(.player[open]) {overflow:hidden}
+@media(min-width:851px){
+ .story[data-compact=true] {display:grid;grid-template-columns:50% 50%}
+ :global(#site-root) main .story[data-compact=true] .cover {height:100%;aspect-ratio:auto}
+ .story[data-compact=true] .cover img {position:absolute;inset:0;object-position:38% center}
+ .story[data-compact=true] .copy {justify-content:center;min-height:clamp(290px,26vw,390px)}
+ :global(#site-root) main .story[data-compact=true] .visit {margin-top:0}
+}
+@media(max-width:980px){
+ .story {--pad:20px;border-radius:16px}
+ .signature span {font-size:14px}
+ .play {width:46px;height:46px}
+ .signature {right:75px}
+ .time {top:12px;right:12px}
+ .copy>svg {width:25px;height:19px}
+}
+@media(max-width:420px){
+ .story {--pad:16px}
+ .signature b {font-size:20px}
+ .signature span {font-size:13px}
+ :global(#site-root) .story .copy blockquote {font-size:21px;margin:10px 0 16px}
+ .cover::after {background:linear-gradient(transparent 22%,#0002 40%,#000f)}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .cover img,.play,.visit svg {transition:transform .45s ease}
+ .cover:hover img {transform:scale(1.035)}
+ .cover:hover .play {transform:scale(1.08)}
+ .visit:hover svg {transform:translate(2px,-2px)}
+}
+:global(#site-root) main .story .signature,
+:global(#site-root) main .story .signature :is(b,span) {text-align:left!important}
+.story .cover::after {background:linear-gradient(180deg,transparent 42%,#07070729 54%,#050506ef 100%),radial-gradient(ellipse 78% 49% at bottom left,#0009,transparent)}

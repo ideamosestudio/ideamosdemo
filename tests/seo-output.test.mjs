@@ -512,3 +512,18 @@ test("Cada rubro muestra un ejemplo comercial propio y un testimonio verificable
   }
   assert.equal(messages.size, 7);
 });
+
+test("Cada testimonio industrial tiene una portada y un único acceso al video", async () => {
+  const xml = await readFile(new URL("sitemap.xml",out),"utf8");
+  for (const [,path] of xml.matchAll(/<loc>https:\/\/ideamos\.com\.ar\/(diseno-web-industrial\/(?:[^/]+\/)?)<\/loc>/g)) {
+    const html = await readFile(new URL(path+"index.html",out),"utf8");
+    const clients = [...html.matchAll(/<a[^>]*data-client="(mr|cylsa)"/g)].map(m=>m[1]);
+    assert.equal(clients.length, path==="diseno-web-industrial/"?2:1);
+    assert.equal(new Set(clients).size,clients.length);
+    for (const client of clients) {
+      assert.ok(html.includes("/industrial/"+client+"-video.webp"));
+      assert.equal(html.split("<main")[1].split("</main>")[0].includes("/testimonials/"+client+"-avatar.webp"),false);
+    }
+    assert.doesNotMatch(html,/<video[^>]+testimonials\//);
+  }
+});

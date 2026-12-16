@@ -15,7 +15,3 @@
 @media(max-width:600px){.order{gap:16px}.message svg{display:none}.header div{display:flex;width:100%}.header button{flex:1;padding:0 8px}.tags span{font-size:13px;padding:5px 9px}}
 @media(prefers-reduced-motion:no-preference){.message{animation:arrive .32s ease-out}.header button{transition:background .25s,color .25s}}
 @keyframes arrive{from{transform:translateY(7px);opacity:.55}}
-:global(#site-root) main a.film {display:block;position:relative;overflow:hidden;border-radius:15px;width:100%;margin:0;aspect-ratio:16/9}
-.film img {display:block;width:100%;height:100%;object-fit:cover}
-.film span {position:absolute;bottom:14px;left:14px;width:46px;height:46px;color:#111;background:#ff711f;border-radius:50%;display:grid;place-items:center;font:18px Arial}
-@media(prefers-reduced-motion:no-preference){.film img{transition:transform .6s}.film:hover img{transform:scale(1.04)}}

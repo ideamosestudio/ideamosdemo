@@ -388,16 +388,6 @@
 
 .voices { background: #fff; color: #161616; padding-top: var(--section-space); }
 .voices .wrap { padding-bottom: var(--feature-space); border-bottom: 1px solid #d9d7d4; }
-.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; }
-.quotes figure { display: flex; flex-direction: column; gap: 26px; margin: 0; }
-.quotes blockquote { margin: 0; flex: 1; font: 800 clamp(24px,2.25vw,36px)/1.18 var(--display); letter-spacing: -.025em; text-wrap: balance; }
-.quotes blockquote::first-letter { color: var(--accent); }
-.quotes figcaption { display: flex; align-items: center; gap: 14px; }
-.quotes img { border-radius: 50%; object-fit: cover; }
-.quotes strong, .quotes span { display: block; }
-.quotes span { margin-top: 4px; font-size: 14px; color: #575757; }
-.quotes a { margin-left: auto; display: flex; align-items: center; gap: 6px; font: 600 14px "Poppins", sans-serif; min-height: 44px; }
-.quotes a svg { color: #ca4200; }
 .company { display: flex; align-items: center; gap: 16px; margin-top: 24px; font: 600 14px "Poppins",sans-serif; }
 .company select { min-width: 0; flex: 1; border: 1px solid #bab7b3; background: #faf9f7; color: #161616; font: 16px "Roboto",sans-serif; padding: 11px; border-radius: 10px; cursor: pointer; }
 .company select:focus-visible { outline: 2px solid #c34700; outline-offset: 3px; }
@@ -409,12 +399,6 @@
   .goals label { padding-block: 11px; }
 }
 @media(max-width:900px) {
-  .quotes { grid-template-columns: 1fr; gap: 42px; }
-  .quotes figure { gap: 18px; }
-  .quotes figcaption { gap: 10px; flex-wrap: wrap; }
-  .quotes img { width: 42px; height: 42px; }
-  .quotes a { font-size: 12px; }
-  .quotes span { font-size: 12px; }
   .voices .label { line-height: 1.5; }
   .company { flex-wrap: wrap; gap: 8px; }
   .company select { flex-basis: 205px; }
@@ -425,7 +409,7 @@
 }
 @media(prefers-reduced-motion:no-preference) {
   @supports (animation-timeline: view()) {
-    .page section:not(.hero) h2, .quotes figure, .sample, .assembly, .plan {
+    .page section:not(.hero) h2, .sample, .assembly, .plan {
       animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 55%;
     }
     .assembly::after {
@@ -454,11 +438,6 @@
   :global(#site-root) .page :is(.process,.example,.options,.scope,.brief,.voices) :is(h2, h3, .label, .body, .note, .lead, blockquote, figcaption, figcaption span, summary, details p, .choices p) {
     margin-inline: 0 !important; text-align: left !important;
   }
-  :global(#site-root) .page .quotes img { margin: 0 !important; flex: none; }
-  .quotes figcaption { display: grid; grid-template-columns: auto 1fr auto; }
-  .quotes figcaption div { min-width: 0; }
-  .quotes figure { gap: 20px; }
-  .quotes blockquote { text-wrap: pretty; }
   .company select { min-height: 46px; }
   .company { margin-top: 20px; }
   .page .goals label { line-height: 1.35; }
@@ -507,9 +486,6 @@
   .brief .button { padding-inline: 14px; gap: 8px; }
   .plan small { text-wrap: balance; }
   .voices .label { justify-content: flex-start; }
-  .quotes { gap: 26px; }
-  .quotes figure + figure { border-top: 1px solid #deddd9; padding-top: 26px; }
-  .quotes figcaption { gap: 8px; }
   .invite .wrap p { margin-top: 16px; }
 }
 @media(max-width: 359px) {
@@ -519,8 +495,6 @@
   .page .label { font-size: 10px; }
   .drawing p { font-size: 14px; }
   .page .brief .button { padding: 14px 10px; font-size: 12px; }
-  .quotes figcaption { grid-template-columns: auto 1fr; }
-  .quotes a { grid-column: 2; margin-left: 0; }
 }
 @media(max-width: 960px) and (max-height: 510px) and (orientation: landscape) {
   .hero .wrap { flex-direction: row; min-height: 100svh; height: auto; padding: 76px 0 14px; }
@@ -605,7 +579,6 @@
     .tools .wrap,.voices .wrap {animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
   }
 }
-.quotes .caseLink {margin:0;align-self:flex-start;white-space:normal;line-height:1.4;min-height:44px}
 .caseLink svg {flex:none}
 @media(min-width:851px) and (max-height:730px) {
   .tools {padding-block:42px}
@@ -741,8 +714,6 @@
  .page .hero .art img {mask-image:linear-gradient(transparent,#000 7%,#000 94%,transparent)}
 }
 .page .faq :global(.service-faq__item[hidden]) {display:none!important}
-.page .voices .quotes figure {justify-content:flex-start}
-.page .voices .quotes figure figcaption {margin-top:auto}
 
 .sample [id="antes-despues"] {border-radius:0;border:none;padding:clamp(16px,5cqw,26px);gap:16px}
 @media(max-width:720px){
@@ -759,3 +730,6 @@
  .team img {width:54px;height:54px}
  :global(#site-root) .review .team p {font-size:15px}
 }
+
+.quotes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+@media(max-width:720px){.quotes{grid-template-columns:100%;gap:26px}}

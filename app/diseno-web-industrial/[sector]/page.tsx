@@ -122,9 +122,10 @@ export default async function Sector(props:Props){
             <a href={link}>Ver proyecto <ArrowIcon/></a>
           </div>
         </div>
-        {voice && <figure className={s.inner}><Film video={asset(voice.video)} name={voice.name}/><div><p className={s.rubric}>Más de 10 años de experiencia en diseño web</p><blockquote>“{voice.quote}”</blockquote>
-          <figcaption className={s.person}><img src={asset(voice.avatar)} width="54" height="54" loading="lazy" alt=""/>
-            <div>{voice.name} · {voice.role}<a data-client={voice.video.split("/").pop()?.split(".")[0]} href={asset(voice.video)}>Ver testimonio <ArrowIcon/></a></div></figcaption></div></figure>}
+        {voice && <div className={s.inner+" "+s.voice}>
+          <p className={s.rubric}>Más de 10 años de experiencia en diseño web</p>
+          <Film person={voice} compact/>
+        </div>}
       </section>
   );
   return <>
