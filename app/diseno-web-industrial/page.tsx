@@ -24,7 +24,7 @@ const projects = [
   {
     name: "KRK Latinoamericana", sector: "Ingeniería", image: "krk-latinoamericana",
     url: "https://ideamosestudio.github.io/krk-latinoamericana/",
-    copy: "Organizamos los equipos y servicios para el manejo de materiales a granel en español e inglés. Así, un comprador puede ubicar la solución que busca y compartirla con su equipo técnico.",
+    copy: "Quien busca un componente para un transportador tiene una necesidad distinta de quien proyecta una terminal portuaria. Separamos ambos recorridos en el menú y los presentamos en español e inglés.",
   },
   {
     name: "Redmix", sector: "Hormigón elaborado", image: "redmix",
@@ -34,7 +34,7 @@ const projects = [
   {
     name: "Mosaicos MC", sector: "Revestimientos", image: "mosaicos-mc-web",
     url: "https://estudioideamos.github.io/mosaicos-mc-web/",
-    copy: "Diseñamos un catálogo donde los profesionales pueden explorar materiales, verlos en obras terminadas y reunir sus favoritos para consultar por toda la selección de una sola vez.",
+    copy: "Un arquitecto puede empezar por el uso, como un borde de pileta, o por la terminación que busca. Organizamos el catálogo por líneas y lo acompañamos con obras y material descargable.",
   },
 ];
 
@@ -65,6 +65,15 @@ export default function IndustrialPage() {
           </div>
         </div>
       </section>
+      <nav className={s.index} aria-label="En esta página">
+        <div className={s.wrap}>
+          <a href="#catalogo">Probar el catálogo</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#opciones">Qué web elegir</a>
+          <a href="#alcance">Qué incluye</a>
+          <a href="#guide-industrial">Preguntas frecuentes</a>
+        </div>
+      </nav>
       <section className={s.process}>
         <div className={s.wrap}>
           <div>
@@ -110,12 +119,26 @@ export default function IndustrialPage() {
           <a className={s.link} href={asset("/portfolio/")}>Explorá el portfolio completo <ArrowIcon direction="right" /></a>
         </div>
       </section>
-      <section className={s.process}>
+      <section className={s.process} id="opciones">
+        <div className={s.wrap}>
+          <div>
+            <p className={s.label}>Cómo elegir</p>
+            <h2>¿Catálogo técnico, tienda B2B o web de servicios?</h2>
+            <p className={s.body}>Tomá los últimos cinco pedidos que cerraste. ¿Qué tuvo que resolver tu equipo antes de confirmar el precio? Ahí está la pista para elegir qué desarrollar primero.</p>
+          </div>
+          <ol>
+            <li><span>01</span><div><h3>Si el precio depende del pedido</h3><p>Un <a href="#catalogo">catálogo con solicitud de cotización</a> permite armar una lista de piezas sin publicar precios. Si el flete cambia el valor, pedí el destino junto con las cantidades.</p></div></li>
+            <li><span>02</span><div><h3>Si tus distribuidores reponen stock</h3><p>Una <a href={asset("/tiendas-online/")}>tienda online B2B</a> tiene sentido cuando cada cliente puede ver su lista de precios, consultar disponibilidad y repetir un pedido sin esperar la respuesta de un vendedor.</p></div></li>
+            <li><span>03</span><div><h3>Si fabricás bajo plano</h3><p>Una web de servicios puede resolverlo mejor. Mostrá qué materiales trabajás, qué dimensiones admite tu planta y qué controles hacés. Si los planos son confidenciales, ofrecé una vía de contacto antes de pedir archivos.</p></div></li>
+          </ol>
+        </div>
+      </section>
+      <section className={s.process} id="alcance">
         <div className={s.wrap}>
           <div>
             <p className={s.label}>Del proyecto a los resultados</p>
             <h2>¿Qué incluye el diseño de tu web industrial?</h2>
-            <p className={s.body}>Definimos el alcance con tu equipo. Para un fabricante con cientos de referencias, el desafío suele ser ordenar el catálogo. Para un taller que produce bajo plano, puede alcanzar con mostrar capacidad instalada y trabajos terminados.</p>
+            <p className={s.body}>El punto de partida es una consulta real. La seguimos desde la búsqueda en Google hasta el mensaje que recibe ventas. Así definimos con tu equipo qué páginas, contenidos e integraciones presupuestar.</p>
           </div>
           <ol>
             <li><span>01</span><div><h3>Contenido técnico</h3><p>Revisamos catálogos, fotos y consultas con ingeniería y ventas. Redactamos una primera ficha y la validamos con quienes conocen el producto.</p></div></li>

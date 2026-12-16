@@ -116,3 +116,15 @@
   .example .sample p.quote { text-align: left; margin: 0 16px 18px; font-size: 16px; }
   .example .sample p.quote { padding-right: 35px; }
 }
+.index { background: #141414; color: #fff; border-top: 1px solid #303030; }
+.index .wrap { display: flex; flex-wrap: wrap; gap: 0 28px; justify-content: space-between; padding: 14px 0; }
+.index a { display: inline-flex; align-items: center; min-height: 44px; font: 600 14px "Poppins", sans-serif; }
+.index a:hover { color: #ff9459; }
+.page :global(#guide-industrial), .process { scroll-margin-top: 96px; }
+.process + .process { padding-top: 0; }
+.process + .process .wrap { border-top: 1px solid #cac9c6; padding-top: clamp(54px, 7vw, 106px); }
+.process li a { color: #953500; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .index .wrap { justify-content: center; gap: 0 18px; }
+  .index a { font-size: 13px; }
+}

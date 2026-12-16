@@ -279,3 +279,14 @@ test("la página industrial presenta el ejemplo y metadatos propios en HTML", as
   assert.match(html, /property="og:image" content="https:\/\/ideamos\.com\.ar\/media\/industrial-social\.jpg"/);
   await access(new URL("media/industrial-social.jpg", out));
 });
+
+test("el índice industrial lleva a secciones visibles y enlaza el servicio de tiendas", async () => {
+  const html = await readFile(new URL("diseno-web-industrial/index.html", out), "utf8");
+  const nav = html.match(/<nav[^>]*aria-label="En esta página"[^>]*>(.*?)<\/nav>/s)?.[1];
+  assert.ok(nav);
+  for (const id of ["catalogo", "proyectos", "opciones", "alcance", "guide-industrial"]) {
+    assert.ok(nav.includes('href="#' + id + '"'));
+    assert.ok(html.includes('id="' + id + '"'));
+  }
+  assert.match(html, /href="[^"]*\/tiendas-online\/">tienda online B2B/);
+});
