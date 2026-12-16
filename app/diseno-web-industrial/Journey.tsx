@@ -47,7 +47,7 @@ export function Journey({message, company, goal}: {message: string; company: str
       button.removeAttribute("data-obstructs");
       if (innerWidth > 960) return;
       const hits = new Set<Element>();
-      const edge = innerWidth <= 720 ? 72 : 92;
+      const edge = document.querySelector("main[data-sector]") ? 104 : innerWidth <= 720 ? 72 : 92;
       const area = new IntersectionObserver(entries => {
         for (const entry of entries) {
           if (entry.isIntersecting) hits.add(entry.target);
@@ -55,7 +55,7 @@ export function Journey({message, company, goal}: {message: string; company: str
         }
         button.toggleAttribute("data-obstructs", hits.size > 0);
       }, {rootMargin: `${edge-innerHeight}px 0px 0px ${edge-innerWidth}px`});
-      document.querySelectorAll("main a, main button, main summary, main fieldset, main select, main [role=radiogroup], main figcaption, main output, main input, #cotizador")
+      document.querySelectorAll("main a, main button, main summary, main fieldset, main select, main [role=radiogroup], main figcaption, main output, main input, main[data-sector] :is(#revision, #demo, #preguntas, #comparador, #caso), #cotizador")
         .forEach(el => area.observe(el));
       observer = area;
     };

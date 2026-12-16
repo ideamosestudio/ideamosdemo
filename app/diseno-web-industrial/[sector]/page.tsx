@@ -1,3 +1,6 @@
+import Tools from "./Tools";
+import {notes} from "./notes";
+import {Comparison} from "../Experience";
 import Showcase from "./Showcase";
 import {Journey} from "../Journey";
 import {content} from "./content";
@@ -44,6 +47,7 @@ export default async function Sector(props:Props){
   const chat="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
   const slug=item.slug as keyof typeof content;
   const copy=content[slug];
+  const note=notes[slug];
   const art={
     metalurgicas:"metalurgicas",constructoras:"editorial/arquitectura","empresas-de-ingenieria":"editorial/obra",
     "fabricantes-de-maquinaria":"fabricantes-de-maquinaria","proveedores-industriales":"editorial/cyl2",logistica:"editorial/ruta"
@@ -52,24 +56,31 @@ export default async function Sector(props:Props){
   const voice=testimonials.find(t=>t.name===({"cylsa":"Pablo Avila","mr-ingenieria-estructural":"Rodolfo Merino"} as Record<string,string>)[item.project]);
   const faq=[
     [item.faq,item.answer],[copy.faq,copy.answer],
+    ...note.faq,
+    ["¿Cuánto cuesta y cuánto tarda la web?",note.scope+" Antes de fijar un precio y una fecha, acordamos quién entrega el material y quién lo aprueba. Pedinos una propuesta por etapas con los costos de mantenimiento y las licencias separados del desarrollo."],
+    ["¿Quién administra el sitio después de publicarlo?","Definimos qué puede editar tu equipo, quién se ocupa de las actualizaciones y cómo se recupera una copia de seguridad. Para mantener al día la sección «"+copy.feature+"» conviene asignar un responsable desde el primer día."],
+    ["¿Podemos cambiar de proveedor después?","Antes de contratar, pedí que queden por escrito la titularidad del dominio, los derechos de uso del diseño y el código, las licencias externas y cómo se entregan los accesos y los contenidos al migrar."],
     ["¿Qué necesitan para preparar un presupuesto?", "Con una consulta habitual de tus clientes y un ejemplo de lo que querés mostrar podemos definir el primer módulo. En tu caso evaluaríamos si conviene empezar por la función «"+copy.feature+"». El precio depende de los contenidos, la carga y las integraciones."]
   ];
   const solutions=(
-      <section className={s.solutions}>
+      <section id="consulta" className={s.solutions}>
         <div className={s.inner}>
-          <p className={s.kicker}>La primera pregunta del cliente</p>
+          <p className={s.rubric}>La primera pregunta del cliente</p>
           <h2>{item.question}</h2>
           <div className={s.steps}>{item.steps.map(([label,body])=><div key={label}><h3>{label}</h3><p>{body}</p></div>)}</div>
-          <details><summary>Ejemplo de consulta</summary><blockquote>“{item.example}”</blockquote></details>
+          <details><summary>Ejemplo de consulta</summary>
+            <small>Boceto del recorrido</small>
+            <ol className={s.flow}>{note.flow.map(step=><li key={step}>{step}</li>)}</ol><blockquote>“{item.example}”</blockquote></details>
         </div>
       </section>
   );
   const discovery=(
-      <section className={s.discovery}>
+      <section id="busquedas" className={s.discovery}>
         <div className={s.split}>
-          <div><p className={s.kicker}>Búsquedas en Google y con IA</p>
+          <div><p className={s.rubric}>Búsquedas en Google y con IA</p><small>Ejemplo de búsqueda</small>
           <h2>“{copy.search}”</h2></div>
           <div><p>{copy.signal}</p>
+            <h3>¿Dónde usaríamos IA?</h3><p>{note.ai}</p>
 
             <a href={asset("/blog/"+industrialPosts[2].slug+"/")}>Cómo comprobarlo <ArrowIcon/></a>
           </div>
@@ -80,17 +91,22 @@ export default async function Sector(props:Props){
       <section id="caso" className={s.case}>
         <div className={s.split}>
           <Showcase id={item.project} name={name}/>
-          <div><p className={s.kicker}>Un proyecto de Ideamos</p><h2>{name}</h2>
-            <p>{item.reference}</p><a href={link}>Ver proyecto <ArrowIcon/></a>
+          <div><p className={s.rubric}>Un proyecto de Ideamos</p><h2>{name}</h2>
+            <p>{item.reference}</p>
+            <details><summary>La decisión de diseño</summary>
+              <p>{project?.problem??"Una familia que organiza una mudanza y una empresa que necesita distribución recurrente no tienen los mismos datos a mano."}</p>
+              <p>{project?.decision??"El menú separa las tres operaciones. Para evaluar ese recorrido, probaríamos si un responsable de depósito llega al servicio de almacenamiento sin pasar por la consulta de mudanzas."}</p>
+            </details><a href={link}>Ver proyecto <ArrowIcon/></a>
           </div>
         </div>
         {voice && <figure className={s.inner}><blockquote>“{voice.quote}”</blockquote>
-          <figcaption>{voice.name} · {voice.role} <a href={asset(voice.video)}>Ver testimonio <ArrowIcon/></a></figcaption></figure>}
+          <figcaption className={s.person}><img src={asset(voice.avatar)} width="54" height="54" loading="lazy" alt=""/>
+            <div>{voice.name} · {voice.role}<a data-client={item.project} href={asset(voice.video)}>Ver testimonio <ArrowIcon/></a></div></figcaption></figure>}
       </section>
   );
   return <>
     <SiteHeader/>
-    <PageStructuredData name={title} description={item.lead} path={path} serviceType={title}/>
+    <PageStructuredData name={title} description={item.lead} path={path} serviceType={title} reviewed="2026-12-16"/>
     <main className={s.sector} data-native-scroll data-sector={slug}>
       <Journey message={message} company={item.name} goal="web_sectorial"/>
       <header className={s.hero}>
@@ -98,7 +114,7 @@ export default async function Sector(props:Props){
         {slug==="proveedores-industriales" && <img className={s.second} src={asset("/media/sectores/editorial/cyl0.webp")} width="540" height="540" alt="" />}
         {slug==="constructoras" && <div className={s.imprint}>Portfolio de obra · MR Ingeniería</div>}
         <div className={s.inner}>
-          <h1 className={s.kicker}>{title}</h1>
+          <h1 className={s.rubric}>{title}</h1>
           <p className={s.headline}>{copy.headline} <em>{copy.accent}</em></p>
           <p className={s.lead}>{item.lead}</p>
           <div className={s.actions}>
@@ -108,10 +124,13 @@ export default async function Sector(props:Props){
         </div>
       </header>
       <BrandCarousel/>
+      <div className={s.shortcuts}><div className={s.inner}>
+        <a href="#caso">Proyecto</a><a href="#revision">Evaluá tu web</a><a href="#preguntas">Costos y dudas</a>
+      </div></div>
       <section id="demo" className={s.demo}>
         <div className={s.split}>
           <div>
-            <p className={s.kicker}>Demostración interactiva</p>
+            <p className={s.rubric}>Demostración interactiva</p>
             <h2>{copy.demo}</h2>
             <p>{copy.prompt}</p>
             <small>Ejemplo ilustrativo. No se envían datos.</small>
@@ -119,15 +138,25 @@ export default async function Sector(props:Props){
           <Demo slug={slug}/>
         </div>
       </section>
+      <section id="criterio" className={s.editorial}>
+        <div className={s.split}>
+          <div><p className={s.rubric}>La mirada de Ideamos</p><h2>{note.opinion}</h2></div>
+          <div><p>{note.story}</p><p className={s.metric}>{note.measure}</p></div>
+        </div>
+      </section>
       {slug==="constructoras" || slug==="empresas-de-ingenieria"
         ? <>{projectView}{solutions}{discovery}</>
         : <>{solutions}{discovery}{projectView}</>}
-      <section className={s.questions}><div className={s.split}>
-        <h2>Antes de empezar.</h2>
+      <section className={s.comparison} aria-label="Antes y después del sitio de Redmix"><div className={s.inner}><Comparison/></div></section>
+      <Tools checks={note.checks} title={item.title} slug={slug}/>
+      <section id="preguntas" className={s.questions}><div className={s.split}>
+        <div><p className={s.rubric}>Preguntas frecuentes</p><h2>Antes de empezar.</h2>
+          <p>¿Querés evaluar una primera etapa? <a href="#cotizador">Pedí una propuesta<ArrowIcon direction="down"/></a></p>
+          <small>Por Ideamos · Revisión del <time dateTime="2026-12-16">16 de diciembre de 2026</time></small></div>
         <div>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
       </div></section>
       <section id="cotizador" className={s.contact}><div className={s.split}>
-        <div><p className={s.kicker}>Tu proyecto</p><h2>{copy.close}</h2><p>{copy.invite}</p>
+        <div><p className={s.rubric}>Tu proyecto</p><h2>{copy.close}</h2><p>{copy.invite}</p>
           <a href={chat}>Hablar con Ideamos <ArrowIcon/></a>
         </div>
         <Brief title={item.title} slug={slug} options={copy.options}/>

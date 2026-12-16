@@ -432,9 +432,11 @@ test("cada sector publica su demostración, imagen, diagnóstico y marcas con pa
   assert.equal(paths.length,6);
   for (const [,slug] of paths){
     const html=await readFile(new URL("diseno-web-industrial/"+slug+"/index.html",out),"utf8");
-    for (const id of ["demo","caso","cotizador","diagnostico"]) assert.ok(html.includes('id="'+id+'"'));
+    for (const id of ["demo","caso","cotizador","diagnostico","comparador","revision","oportunidades","preguntas","criterio"]) assert.ok(html.includes('id="'+id+'"'));
     assert.match(html,/Pausar carrusel de logos/);
     assert.match(html,/Búsquedas en Google y con IA/);
+    assert.ok((html.split('id="preguntas"')[1].split("</section>")[0].match(/<summary/g)||[]).length>=8);
+    assert.match(html,/lastReviewed/);
     assert.match(html,/class="editorial-footer"/);
     const hero=html.match(/<img[^>]*src="[^"]*\/media\/sectores\/([^"]+\.webp)"[^>]*fetchPriority="high"/i);
     assert.ok(hero,slug);

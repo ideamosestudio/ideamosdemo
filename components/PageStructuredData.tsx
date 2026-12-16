@@ -8,6 +8,7 @@ type PageStructuredDataProps = {
   path: `/${string}`;
   pageType?: PageType;
   serviceType?: string;
+  reviewed?: string;
 };
 
 export default function PageStructuredData({
@@ -16,6 +17,7 @@ export default function PageStructuredData({
   path,
   pageType = "WebPage",
   serviceType,
+  reviewed,
 }: PageStructuredDataProps) {
   const url = `${SITE_URL}${path}`;
   const graph: Record<string, unknown>[] = [
@@ -25,6 +27,7 @@ export default function PageStructuredData({
       url,
       name,
       description,
+      ...(reviewed ? {lastReviewed:reviewed, author:{"@id":SITE_URL+"/#organization"}} : {}),
       inLanguage: "es-AR",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: serviceType
@@ -58,6 +61,7 @@ export default function PageStructuredData({
       "@id": `${url}#service`,
       name,
       serviceType,
+  reviewed,
       description,
       url,
       provider: { "@id": `${SITE_URL}/#organization` },
