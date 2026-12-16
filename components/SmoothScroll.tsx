@@ -8,6 +8,7 @@ export default function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (document.querySelector("main[data-native-scroll]")) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const pointer = window.matchMedia("(any-pointer: fine)");
     let lenis: Lenis | undefined;

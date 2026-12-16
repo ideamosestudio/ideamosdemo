@@ -55,7 +55,7 @@ export default function IndustrialPage() {
   return <>
     <PageStructuredData name="Diseño web industrial" description={description} path={path} serviceType="Diseño web para fabricantes y proveedores industriales B2B" />
     <SiteHeader />
-    <main className={s.page}>
+    <main className={s.page} data-native-scroll>
       <section className={s.hero}>
         <div className={s.wrap}>
           <div className={s.intro}>
@@ -74,39 +74,14 @@ export default function IndustrialPage() {
       </section>
       <nav className={s.index} aria-label="En esta página">
         <div className={s.wrap}>
-          <a href="#catalogo">Probar el catálogo</a>
           <a href="#proyectos">Proyectos</a>
           <a href="#opciones">Qué web elegir</a>
+          <a href="#catalogo">Probar el catálogo</a>
+          <a href="#seo-industrial">SEO industrial</a>
           <a href="#alcance">Qué incluye</a>
-          <a href="#guide-industrial">Preguntas frecuentes</a>
+          <a href="#preguntas-industria">Preguntas frecuentes</a>
         </div>
       </nav>
-      <section className={s.process}>
-        <div className={s.wrap}>
-          <div>
-            <p className={s.label}>SEO para empresas industriales</p>
-            <h2>Tu cliente conoce la pieza. ¿Ya te conoce a vos?</h2>
-            <p className={s.body}>Organizamos tu web según cómo busca un comprador industrial. Por aplicación, por medida o por proceso.</p>
-            <a className={s.link} href={asset("/posicionamiento-web/")}>Cómo trabajamos el SEO <ArrowIcon /></a>
-          </div>
-          <div className={s.searches}>
-            {["Rodillos para cintas transportadoras", "Rodillo de acero de 600 mm", "Mecanizado CNC bajo plano"].map(query =>
-              <div key={query}><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>{query}</div>
-            )}
-          </div>
-        </div>
-      </section>
-      <section className={s.example} id="catalogo">
-        <div className={s.wrap}>
-          <div>
-            <p className={s.label}>Catálogo técnico interactivo</p>
-            <h2>La diferencia entre “¿precio?” y un pedido que podés cotizar.</h2>
-            <p className={s.body}>Probá cambiar el largo, el material o la cantidad. Mirá cómo se arma la consulta que recibiría tu equipo comercial.</p>
-            <p className={s.note}>Es una demostración con un producto ficticio. No se envían datos.</p>
-          </div>
-          <CatalogExample />
-        </div>
-      </section>
       <section className={s.work} id="proyectos">
         <div className={s.wrap}>
           <p className={s.label}>Proyectos de Ideamos</p>
@@ -142,6 +117,32 @@ export default function IndustrialPage() {
           </div>
         </div>
       </section>
+      <section className={s.example} id="catalogo">
+        <div className={s.wrap}>
+          <div>
+            <p className={s.label}>Catálogo técnico interactivo</p>
+            <h2>La diferencia entre “¿precio?” y un pedido que podés cotizar.</h2>
+            <p className={s.body}>Probá cambiar el largo, el material o la cantidad. Mirá cómo se arma la consulta que recibiría tu equipo comercial.</p>
+            <p className={s.note}>Es una demostración con un producto ficticio. No se envían datos.</p>
+          </div>
+          <CatalogExample />
+        </div>
+      </section>
+      <section className={s.process} id="seo-industrial">
+        <div className={s.wrap}>
+          <div>
+            <p className={s.label}>SEO para empresas industriales</p>
+            <h2>Tu cliente conoce la pieza. ¿Ya te conoce a vos?</h2>
+            <p className={s.body}>Organizamos tu web según cómo busca un comprador industrial. Por aplicación, por medida o por proceso.</p>
+            <a className={s.link} href={asset("/posicionamiento-web/")}>Cómo trabajamos el SEO <ArrowIcon /></a>
+          </div>
+          <div className={s.searches}>
+            {["Rodillos para cintas transportadoras", "Rodillo de acero de 600 mm", "Mecanizado CNC bajo plano"].map(query =>
+              <div key={query}><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>{query}</div>
+            )}
+          </div>
+        </div>
+      </section>
       <section className={s.scope} id="alcance">
         <div className={s.wrap}>
           <Assembly />
@@ -155,7 +156,7 @@ export default function IndustrialPage() {
           </div>
         </div>
       </section>
-      <ServiceGuide service="industrial" />
+      <div className={s.faq} id="preguntas-industria"><ServiceGuide service="industrial" /></div>
       <section className={s.invite}>
         <img className={s.cnc} src={asset("/media/industrial-cnc-1920.webp")}
           srcSet={asset("/media/industrial-cnc-960.webp") + " 960w, " + asset("/media/industrial-cnc-1920.webp") + " 1920w"}
