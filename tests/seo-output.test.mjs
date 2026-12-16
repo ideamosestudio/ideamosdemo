@@ -11,6 +11,7 @@ const pagePaths = [
   ["tiendas-online/index.html", "https://ideamos.com.ar/tiendas-online/"],
   ["marketing-digital/index.html", "https://ideamos.com.ar/marketing-digital/"],
   ["posicionamiento-web/index.html", "https://ideamos.com.ar/posicionamiento-web/"],
+  ["diseno-web-industrial/index.html", "https://ideamos.com.ar/diseno-web-industrial/"],
   ["casos-de-exito/index.html", "https://ideamos.com.ar/casos-de-exito/"],
   ["testimonios/index.html", "https://ideamos.com.ar/testimonios/"],
   ["portfolio/index.html", "https://ideamos.com.ar/portfolio/"],
@@ -48,7 +49,7 @@ test("sitemap profesional: solo páginas públicas y prioridades válidas", asyn
 
 test("las guías comerciales son HTML indexable y enlazan recursos reales", async () => {
   const titles = new Set();
-  for (const [file] of pagePaths.slice(0, 5)) {
+  for (const [file] of pagePaths.slice(0, 6)) {
     const html = await readFile(new URL(file, out), "utf8");
     const title = html.match(/<title>(.*?)<\/title>/)?.[1];
     assert.ok(title && !titles.has(title), `Título único: ${file}`);
@@ -56,13 +57,14 @@ test("las guías comerciales son HTML indexable y enlazan recursos reales", asyn
     assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, file);
     assert.match(html, /aria-label="(?:Servicios y recursos relacionados|Explorar servicios de Ideamos)"/, file);
     if (file !== "index.html") {
-      assert.equal((html.match(/<details class="service-faq__item"/g) ?? []).length, 4, file);
+      const count = file === "diseno-web-industrial/index.html" ? 5 : 4;
+      assert.equal((html.match(/<details class="service-faq__item"/g) ?? []).length, count, file);
       assert.equal((html.match(/<details class="service-faq__resource-toggle"/g) ?? []).length, 1, file);
       assert.equal((html.match(/<details\b[^>]*\bopen=""/g) ?? []).length, 1, file);
-      assert.equal((html.match(/name="faq-(?:web|shop|seo|marketing)"/g) ?? []).length, 4, file);
+      assert.equal((html.match(/name="faq-(?:web|shop|seo|marketing|industrial)"/g) ?? []).length, count, file);
       const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
       const faq = schemas.find((schema) => schema["@type"] === "FAQPage");
-      assert.equal(faq?.mainEntity.length, 4, file);
+      assert.equal(faq?.mainEntity.length, count, file);
       for (const question of faq.mainEntity) {
         assert.ok(html.includes(`<span class="service-faq__question">${question.name}</span>`), file);
         assert.ok(html.includes(`<p>${question.acceptedAnswer.text}</p>`), file);
@@ -212,7 +214,7 @@ test("el presupuesto de rendimiento evita regresiones pesadas", async () => {
 });
 
 test("las páginas internas publican schema específico y breadcrumbs", async () => {
-  const servicePages = pagePaths.slice(1, 5);
+  const servicePages = pagePaths.slice(1, 6);
   for (const [file] of pagePaths.slice(1)) {
     const html = await readFile(new URL(file, out), "utf8");
     assert.match(html, /"@type":"BreadcrumbList"/, file);

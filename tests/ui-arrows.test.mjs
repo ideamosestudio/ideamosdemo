@@ -34,11 +34,11 @@ test("las flechas compartidas son SVG decorativos con trazos escalables", async 
     assert.match(icon, /<path d="[^"]+"/);
     assert.doesNotMatch(icon, /<text/);
   }
-  for (const slug of ["diseno-web-autoadministrable", "tiendas-online", "posicionamiento-web", "marketing-digital"]) {
+  for (const slug of ["diseno-web-autoadministrable", "tiendas-online", "posicionamiento-web", "marketing-digital", "diseno-web-industrial"]) {
     const page = await readFile(new URL(`${slug}/index.html`, out), "utf8");
     const faq = page.match(/<section class="service-guide service-faq"[\s\S]*?<\/section>/)?.[0];
     assert.ok(faq, slug);
-    assert.equal((faq.match(/class="site-arrow"/g) ?? []).length, slug === "marketing-digital" ? 7 : 6, slug);
+    assert.equal((faq.match(/class="site-arrow"/g) ?? []).length, ["marketing-digital", "diseno-web-autoadministrable"].includes(slug) ? 7 : 6, slug);
   }
 });
 

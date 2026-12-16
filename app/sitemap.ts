@@ -16,6 +16,7 @@ const lastModified: Record<string, string> = {
 const pages: Array<{ path: string; priority: number; changeFrequency: NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]> }> = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/diseno-web-autoadministrable/", priority: 0.95, changeFrequency: "monthly" },
+  { path: "/diseno-web-industrial/", priority: 0.9, changeFrequency: "monthly" },
   { path: "/tiendas-online/", priority: 0.9, changeFrequency: "monthly" },
   { path: "/marketing-digital/", priority: 0.9, changeFrequency: "monthly" },
   { path: "/posicionamiento-web/", priority: 0.9, changeFrequency: "monthly" },
