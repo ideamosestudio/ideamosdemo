@@ -1,5 +1,6 @@
 "use client";
 import {useRef, useState} from "react";
+import {measure} from "./Journey";
 import ArrowIcon from "../../components/ArrowIcon";
 import s from "./film.module.css";
 
@@ -9,18 +10,21 @@ export default function Film({person,compact=false}:{person:Person;compact?:bool
  const video=(process.env.NEXT_PUBLIC_BASE_PATH??"")+person.video;
  const poster=video.replace("/testimonials/","/industrial/").replace(".mp4","-video.webp");
  const client=video.split("/").pop()?.split(".")[0];
+ const duration=client==="mr"?"0:27":"0:38";
+ const started=useRef(false);
  const player=useRef<HTMLDialogElement>(null);
  const [playing,setPlaying]=useState(false);
  return <figure className={s.story} data-compact={compact}>
-   <a className={s.cover} href={video} data-client={client} aria-label={"Ver testimonio de "+name} aria-haspopup="dialog"
+   <a className={s.cover} href={video} data-client={client} aria-label={duration+" "+name+" "+role+" · Ver testimonio"} aria-haspopup="dialog"
     onClick={event=>{
      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!player.current?.showModal)return;
      event.preventDefault();
+     started.current=false;
      player.current.showModal();
      setPlaying(true);
     }}>
-    <img src={poster} width="840" height="472" alt="" loading="lazy" decoding="async"/>
-    <span className={s.time}>{client==="mr"?"0:27":"0:38"}</span>
+    <img src={poster} width="840" height="472" alt="" loading="lazy" fetchPriority="low" decoding="async"/>
+    <span className={s.time}>{duration}</span>
     <span className={s.signature}><b>{name}</b><span>{role}</span></span>
     <span className={s.play} aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.4Q6 2.8 7.6 3.7L21 11.2Q22.4 12 21 12.8L7.6 20.3Q6 21.2 6 19.6Z"/></svg></span>
    </a>
@@ -31,7 +35,13 @@ export default function Film({person,compact=false}:{person:Person;compact?:bool
    </div>
    <dialog ref={player} className={s.player} aria-label={"Testimonio de "+name} onClose={()=>setPlaying(false)} onClick={e=>{if(e.target===e.currentTarget)player.current?.close()}}>
     <div><strong>{name}</strong><button type="button" onClick={()=>player.current?.close()}>Cerrar ×</button></div>
-    {playing&&<video src={video} autoPlay controls playsInline aria-label={"Testimonio de "+name}/>}
+    {playing&&<video onPlay={()=>{
+      if(started.current)return;
+      started.current=true;
+      const main=document.querySelector<HTMLElement>("main[data-native-scroll]");
+      if(main)main.dataset.touch="testimonial_"+client;
+      measure("testimonial",{client:client??"video"});
+    }} onEnded={()=>measure("testimonial_complete",{client:client??"video"})} src={video} autoPlay controls playsInline aria-label={"Testimonio de "+name}/>}
    </dialog>
  </figure>
 }

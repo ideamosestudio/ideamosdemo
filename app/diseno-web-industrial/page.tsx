@@ -1,3 +1,4 @@
+import Checklist from "./Checklist";
 import Topics from "./Topics";
 import Review from "./Review";
 import Approach from "./Approach";
@@ -49,7 +50,7 @@ const scope = [
 
 export default function IndustrialPage() {
   return <>
-    <PageStructuredData name="Diseño web industrial" description={description} path={path} serviceType="Diseño web para fabricantes y proveedores industriales B2B" audience="Empresas industriales" />
+    <PageStructuredData reviewed="2026-12-16" name="Diseño web industrial" description={description} path={path} serviceType="Diseño web para fabricantes y proveedores industriales B2B" audience="Empresas industriales" />
     <link rel="preload" as="image" type="image/avif" fetchPriority="high" media="(max-width: 480px)" href={asset("/media/industrial-800-mobile.avif")}/>
     <SiteHeader />
     <Personalize><main className={s.page} data-native-scroll>
@@ -94,7 +95,7 @@ export default function IndustrialPage() {
           <div>
             <p className={s.label}>SEO para empresas industriales</p>
             <h2>Tu cliente conoce la pieza. ¿Ya te conoce a vos?</h2>
-            <p className={s.body}>Organizamos tu web según cómo busca un comprador industrial. Por aplicación, por medida o por proceso.</p>
+            <p className={s.body}>Un comprador busca por medida, por material o por uso. Diseñamos cada ficha para que llegue a la pieza correcta.</p>
             <a className={s.link} href={asset("/posicionamiento-web/")}>Cómo trabajamos el SEO <ArrowIcon /></a>
           </div>
           <div>
@@ -111,8 +112,8 @@ export default function IndustrialPage() {
           <div>
             <p className={s.label}>Catálogo técnico interactivo</p>
             <h2>La diferencia entre “¿precio?” y un pedido que podés cotizar.</h2>
-            <p className={s.body}>Probá cambiar el largo, el material o la cantidad. Mirá cómo se arma la consulta que recibiría tu equipo comercial.</p>
-            <p className={s.note}>Es una demostración con un producto ficticio. No se envían datos.</p>
+            <p className={s.body}>Cambiá el largo, el material o la cantidad y leé el pedido que recibiría ventas.</p>
+            <p className={s.note}>Producto ficticio. La consulta no se envía.</p>
           </div>
           <CatalogExample />
         </div>
@@ -155,7 +156,7 @@ export default function IndustrialPage() {
           </div>
         </div>
       </section>
-      <div className={s.faq} id="preguntas-industria"><ServiceGuide service="industrial" topics={<Topics target="preguntas-frecuentes"/>}/></div>
+      <div className={s.faq} id="preguntas-industria"><ServiceGuide service="industrial" topics={<Topics target="preguntas-frecuentes"/>}/><Checklist/></div>
       <IndustrialProjects />
       <section className={s.voices} id="clientes" aria-labelledby="voces">
         <div className={s.wrap}>

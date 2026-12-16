@@ -57,3 +57,19 @@
 .view .study p {margin-top:8px;font:16px/1.45 Roboto,Arial}
 .view .tabs {flex-wrap:wrap;gap:2px}
 @media(max-width:410px){.view .tabs button{font-size:13px;padding-inline:6px}}
+.monitor {position:relative;background:linear-gradient(135deg,#777,#1e1f20 32%,#464749);border-radius:14px;padding:2px;box-shadow:0 20px 34px #0007;margin:0 auto 30px;width:94%}
+.monitor>div {overflow:hidden;border:6px solid #101010;border-radius:12px}
+.monitor img {display:block;width:100%;height:auto}
+.monitor:after {content:"";position:absolute;top:100%;height:16px;left:-4%;width:108%;border-radius:2px 2px 22px 22px;background:linear-gradient(#aaa,#454545 48%,#333)}
+.stops {display:flex;gap:6px;justify-content:center;margin-bottom:12px}
+.view .stops button {border-radius:25px;background:#262626;min-height:44px;padding-inline:15px;font-size:14px}
+.view .stops button[aria-pressed=true] {background:#ff701e;color:#121212}
+.media .phone {border:6px solid #080808;outline:2px solid #717171;border-radius:28px;box-shadow:0 22px 40px #0007}
+@media(max-width:470px){
+ .view .tabs {display:grid;grid-template-columns:1fr 1fr}
+ .view .tabs button {min-height:44px;font-size:14px}
+ .view .stops button {padding-inline:9px;font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .monitor img {transition:transform .65s cubic-bezier(.22,.78,.26,1),transform-origin .65s ease}
+}

@@ -1,6 +1,7 @@
 "use client";
 
-import ProjectView from "./ProjectView";
+import dynamic from "next/dynamic";
+const ProjectView=dynamic(()=>import("./ProjectView"),{ssr:false});
 import {conserveMotion} from "./motion";
 import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
 import {projects} from "../../lib/industrial-cases";

@@ -490,6 +490,10 @@ test("Las siete páginas industriales incluyen el proceso ilustrado y las pregun
   }
   for (const slug of ["", "metalurgicas/", "logistica/", "constructoras/", "empresas-de-ingenieria/", "fabricantes-de-maquinaria/", "proveedores-industriales/"]) {
     const html = await readFile(new URL("diseno-web-industrial/" + slug + "index.html", out), "utf8");
+    const list = html.split('id="antes-de-contratar"')[1]?.split("</details>")[0];
+    assert.ok(list, slug);
+    assert.equal(list.match(/type="checkbox"/g)?.length, 6, slug);
+    assert.match(list, /download="preguntas-ideamos.txt"/);
     for (const step of steps) assert.ok(html.includes("industrial/" + step + ".webp"), slug + step);
     assert.match(html, /Filtrar preguntas/);
     for (const topic of [1, 2, 3]) assert.ok(html.includes('data-topic="' + topic + '"'), slug);

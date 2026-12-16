@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import {projects} from "../../lib/industrial-cases";
+import Tour from "./Tour";
 import DesignNotes from "./DesignNotes";
 import {measure} from "./Journey";
 import s from "./projectView.module.css";
@@ -36,9 +37,10 @@ export default function ProjectView({id,onClose}:{id:string;onClose:()=>void}){
        <div className={s.tabs}>
          <button aria-pressed={view==="desktop"} onClick={()=>setView("desktop")}>Escritorio</button>
          <button aria-pressed={view==="mobile"} onClick={()=>{setView("mobile");measure("project_mobile",{project:id})}}>Celular</button>
+         <button aria-pressed={view==="tour"} onClick={()=>setView("tour")}>Recorrido</button>
          <button aria-pressed={view==="design"} onClick={()=>setView("design")}>Diseño</button>
        </div>
-       {view==="design"?<DesignNotes id={id}/>:view==="mobile"?<img className={s.phone} src={assets+"mobile-"+phone+".webp"} alt={project.name+" en celular"}/>:
+       {view==="tour"?<Tour id={id} image={assets+"thumbLarge-"+id+".webp"}/>:view==="design"?<DesignNotes id={id}/>:view==="mobile"?<img className={s.phone} src={assets+"mobile-"+phone+".webp"} alt={project.name+" en celular"}/>:
        <>
          <div className={s.frame} data-real={real}>
            <img src={real?base+"/media/redmix-despues.webp":assets+"thumbLarge-"+id+".webp"} alt={"Portada de "+project.name}/>

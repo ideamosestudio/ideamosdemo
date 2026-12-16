@@ -577,3 +577,33 @@
 
 .voice {margin-top:clamp(38px,5vw,78px);padding-top:clamp(32px,4vw,60px);border-top:1px solid #ffffff36}
 .voice .rubric {margin-bottom:26px}
+.sector[data-sector="proveedores-industriales"] .hero {background:#161617;color:white}
+.sector[data-sector="proveedores-industriales"] .hero .lead {color:#eee}
+.sector[data-sector="proveedores-industriales"] .hero .art {object-fit:cover;width:50%;height:100%;right:0;top:0;translate:none;mask-image:linear-gradient(90deg,transparent,#000 25%);filter:none}
+.sector[data-sector="constructoras"] .hero .art {clip-path:polygon(12% 0,100% 0,100% 100%,0 100%,0 12%)}
+.sector[data-sector="constructoras"] .hero .headline em {color:#c34400}
+.sector[data-sector="logistica"] .hero .art {mask-image:linear-gradient(90deg,transparent 0%,#0002 36%,#000 74%)}
+.sector[data-sector="metalurgicas"] .hero .art {filter:saturate(1.12)}
+@media(min-width:851px){
+ .sector[data-sector] .hero .inner .headline {font-size:clamp(43px,min(4.9vw,8.1svh),84px);max-width:49%;text-wrap:balance}
+ .sector[data-sector] .hero .inner .lead {max-width:45%}
+ .sector .editorial .detailPhoto {margin-block:-32px}
+ .sector[data-sector="constructoras"] .editorial .detailPhoto {margin-left:-5vw}
+ .sector[data-sector="logistica"] .editorial .detailPhoto {margin-right:-5vw}
+}
+@media(max-width:850px){
+ .sector[data-sector="proveedores-industriales"] .hero .art {width:100%;height:clamp(180px,min(33svh,68vw),345px);margin:0;mask-image:linear-gradient(transparent,#000 15%);object-position:center}
+ .sector[data-sector="logistica"] .hero .art {mask-image:linear-gradient(transparent,#000 20%);object-position:center}
+ .sector[data-sector="constructoras"] .hero .art {clip-path:none;margin-top:10px}
+ .sector .shortcuts[data-away]:not(:focus-within) {pointer-events:none;transform:translateY(-100%)}
+ .sector .shortcuts {transition:transform .2s}
+ .sector[data-sector] .hero .inner .actions a {min-height:46px;font-size:14px}
+ .sector[data-sector] .hero .inner .lead {margin-block:16px 20px}
+}
+@media(prefers-reduced-motion:reduce){.sector .shortcuts {transition:none}}
+@media(prefers-reduced-motion:no-preference){
+ .sector:not([data-lite]) .blueprint {animation:drawPlan 4s ease both}
+ .sector:not([data-lite]) .blueprint path {stroke-dasharray:1200;animation:ink 2s ease-out both}
+}
+@keyframes ink{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
+@keyframes drawPlan{0%{opacity:0}35%,70%{opacity:1}100%{opacity:.32}}

@@ -23,7 +23,8 @@ function command(...args: [string, string, Record<string, string | number>]) {
 export function measure(event: string, params: Record<string, string | number>) {
   if (navigator.doNotTrack==="1") return;
   const sector=document.querySelector<HTMLElement>("main[data-sector]")?.dataset.sector??"industrial";
-  command("event", "industrial_" + event, { sector, ...params, send_to: "G-PZH5K8NS3P" });
+  const touch=document.querySelector<HTMLElement>("main[data-native-scroll]")?.dataset.touch??"direct";
+  command("event", "industrial_" + event, { sector, ...(event==="contact_intent"?{last_interaction:touch}:{}), ...params, send_to: "G-PZH5K8NS3P" });
 }
 
 const report: Parameters<typeof useReportWebVitals>[0] = ({name, value, rating}) => {
@@ -94,6 +95,19 @@ function trackReading(){
 export function Journey({message, company, goal}: {message: string; company: string; goal: string}) {
   useReportWebVitals(report);
   useEffect(trackReading,[]);
+  useEffect(()=>{
+    const nav=document.querySelector<HTMLElement>('nav[aria-label="Secciones del sector"]');
+    if(!nav)return;
+    let previous=scrollY;
+    function scroll(){
+      const y=scrollY;
+      if(Math.abs(y-previous)<18)return;
+      nav?.toggleAttribute("data-away",y>previous && y>innerHeight && nav.getBoundingClientRect().top<=62);
+      previous=y;
+    }
+    window.addEventListener("scroll",scroll,{passive:true});
+    return ()=>window.removeEventListener("scroll",scroll);
+  },[]);
   useEffect(() => {
     const main=document.querySelector("main[data-native-scroll]");
     if(conserveMotion()) main?.setAttribute("data-lite","");
@@ -136,7 +150,7 @@ export function Journey({message, company, goal}: {message: string; company: str
         }
         button.toggleAttribute("data-obstructs", hits.size > 0);
       }, {rootMargin: `${edge-innerHeight}px 0px 0px ${edge-innerWidth}px`});
-      document.querySelectorAll("main a, main button, main summary, main fieldset, main select, main [role=radiogroup], main figcaption, main output, main input, main :is(h1, h2, h3, p, blockquote, li, #busqueda-ia, #antes-despues, #revision, figure:has(a[data-client]), #consulta, #criterio), main[data-sector] :is(#demo, #preguntas, #comparador, #caso, #asistente), #cotizador")
+      document.querySelectorAll("main a, main button, main summary, main fieldset, main select, main [role=radiogroup], main figcaption, main output, main input, main :is(h1, h2, h3, p, blockquote, li, #busqueda-ia, #antes-despues, #antes-de-contratar, #revision, figure:has(a[data-client]), #consulta, #criterio), main[data-sector] :is(#demo, #preguntas, #comparador, #caso, #asistente), #cotizador")
         .forEach(el => area.observe(el));
       observer = area;
     };
@@ -170,6 +184,10 @@ export function Journey({message, company, goal}: {message: string; company: str
     function interact(event:Event){
       if(!main)return;
       const target=event.target;
+      if(target instanceof Element){
+        const tool=target.closest("#antes-de-contratar,#demo,#catalogo,#busqueda-ia,#asistente,#revision,#caso,#proyectos");
+        if(tool && target.closest("input,select,button,summary,canvas"))main.dataset.touch=tool.id;
+      }
       if(event.type==="industrial-review") main.dataset.interest="revision";
       else if(!(target instanceof Element))return;
       else if(target.closest("#busqueda-ia button,#asistente button")) main.dataset.interest="ia";
@@ -184,6 +202,7 @@ export function Journey({message, company, goal}: {message: string; company: str
     function click(event: MouseEvent) {
       const link = event.target instanceof Element && event.target.closest("a");
       if (!link || event.defaultPrevented) return;
+      if(["#cotizador","#diagnostico"].includes(link.hash))measure("cta_click",{placement:link.closest("section,header,nav")?.id||"navigation",target:link.hash.slice(1)});
       if (link.dataset.origin) measure("tool_cta",{placement:link.dataset.origin,destination:link.hash.slice(1)});
       if (link.hostname === "wa.me") {
         const section = link.closest("section");

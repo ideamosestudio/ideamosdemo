@@ -733,3 +733,5 @@
 
 .quotes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
 @media(max-width:720px){.quotes{grid-template-columns:100%;gap:26px}}
+.page .faq {background:#f6f5f2;padding-bottom:clamp(42px,5vw,86px)}
+:global(#site-root) .page .faq :global(.service-faq) {padding-bottom:10px}
