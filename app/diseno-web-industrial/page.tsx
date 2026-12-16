@@ -50,12 +50,15 @@ export default function IndustrialPage() {
             <h1>Diseño web <br/><em>industrial.</em></h1>
             <p className={s.lead}>Que te encuentren cuando buscan lo que fabricás. Que entiendan por qué elegirte. Que te pidan una cotización.</p>
             <div className={s.actions}>
-              <a className={s.button} href={contact}>Quiero más consultas comerciales <ArrowIcon /></a>
+              <a className={s.button} href={contact} aria-label="Quiero más consultas comerciales"><span>Quiero más consultas<span className={s.qualifier}> comerciales</span></span> <ArrowIcon /></a>
               <a className={s.link} href="#catalogo">Probar el catálogo <ArrowIcon direction="down" /></a>
             </div>
           </div>
           <Surface>
-            <img src={asset("/media/industrial-1254.webp")} srcSet={asset("/media/industrial-640.webp") + " 640w, " + asset("/media/industrial-1254.webp") + " 1254w"} sizes="(max-width: 760px) 95vw, 55vw" width="1254" height="1254" alt="" fetchPriority="high" />
+            <picture>
+              <source media="(max-width: 480px), (orientation: landscape) and (max-width: 960px)" srcSet={asset("/media/industrial-640.webp") + " 640w, " + asset("/media/industrial-800.webp") + " 800w"} sizes="(orientation: landscape) 38vw, calc(100vw - 60px)" />
+              <img src={asset("/media/industrial-1254.webp")} srcSet={asset("/media/industrial-640.webp") + " 640w, " + asset("/media/industrial-1254.webp") + " 1254w"} sizes="(max-width: 760px) 95vw, 55vw" width="1254" height="1254" alt="" fetchPriority="high" />
+            </picture>
           </Surface>
         </div>
       </section>
@@ -101,7 +104,10 @@ export default function IndustrialPage() {
           <h2>¿Qué web va con tu negocio?</h2>
           <div className={s.choices}>
             {options.map(option => <Surface key={option.kind} href={option.href}>
-              <img className={s.product} src={asset(`/media/industrial-${option.kind}.webp`)} width="520" height="520" loading="lazy" decoding="async" alt="" />
+              <picture>
+                <source media="(max-width: 760px)" srcSet={asset(`/media/industrial-${option.kind}-280.webp`)} />
+                <img className={s.product} src={asset(`/media/industrial-${option.kind}.webp`)} width="520" height="520" loading="lazy" decoding="async" alt="" />
+              </picture>
               <h3>{option.title}</h3>
               <p>{option.copy}</p>
               <span>{option.action} <ArrowIcon /></span>

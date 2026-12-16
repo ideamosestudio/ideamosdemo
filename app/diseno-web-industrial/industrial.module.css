@@ -126,7 +126,7 @@
 .controls label:hover span { background: #ffffffab; }
 .controls label input:checked + span { color: white; background: linear-gradient(#303134,#121214); box-shadow: inset 0 -3px var(--accent), 0 2px 5px #0003; }
 .controls input:focus-visible + span { outline: 2px solid #ae4108; outline-offset: 2px; }
-@container (max-width: 430px) {
+@container (max-width: 389px) {
   .controls { grid-template-columns: 1fr; gap: 12px; }
 }
 @media (forced-colors:active) {
@@ -444,4 +444,105 @@
     @keyframes polish { to { background-position: 0 0; } }
     @keyframes depth { from { transform: scale(1.06); } to { transform: scale(1); } }
   }
+}
+
+.art picture, .assembly picture, .choices picture { display: contents; }
+@media (max-width: 960px) {
+  :global(body):has(.page) :global(.floating-whatsapp[data-obstructs]:not(:focus)) { visibility: hidden; }
+  .page :is(a, button, input, select, summary) { scroll-margin-block: 84px; }
+  .page .link, .page .button { min-height: 44px; }
+  .page .button { text-align: center; justify-content: center; }
+  .page .label { letter-spacing: .12em; }
+  .page :is(.company, .goals label) { min-height: 48px; }
+  .page .plan, .page .sample { animation: none; }
+  .page .plan p { line-height: 1.5; }
+  :global(#site-root) .page :is(.process,.example,.options,.scope,.brief,.voices) :is(h2, h3, .label, .body, .note, .lead, blockquote, figcaption, figcaption span, summary, details p, .choices p) {
+    margin-inline: 0 !important; text-align: left !important;
+  }
+  :global(#site-root) .page .quotes img { margin: 0 !important; flex: none; }
+  .quotes figcaption { display: grid; grid-template-columns: auto 1fr auto; }
+  .quotes figcaption div { min-width: 0; }
+  .quotes figure { gap: 20px; }
+  .quotes blockquote { text-wrap: pretty; }
+  .company select { min-height: 46px; }
+  .company { margin-top: 20px; }
+  .page .goals label { line-height: 1.35; }
+}
+@media (max-width: 760px) {
+  .page { --gutter: clamp(16px, 5.5vw, 32px); --section-space: clamp(52px, 15vw, 76px); }
+  .wrap, .faq :global(.service-faq__inner) { width: calc(100% - 2 * var(--gutter)); }
+  .page .label { font-size: 11px; }
+  :global(#site-root) .page .assembly img { margin-inline: 0 !important; }
+  :global(#site-root) .page .drawing p { margin-inline: 0 !important; max-width: 100% !important; }
+  .page .label::before { width: 26px; flex-shrink: 0; }
+  .page .intro .label { margin-bottom: 14px; }
+  .page .lead, .invite p { text-wrap: pretty; }
+  .intro .actions { gap: 6px; }
+  .page .intro .button { max-width: 100%; }
+  .page .intro .button { padding-inline: 15px; }
+  .page .intro .link { border: none; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: #ffffff60; }
+  .page :is(.process,.example,.options,.scope) .label { justify-content: flex-start; }
+  .process .wrap, .example .wrap { gap: 30px; }
+  .process .body, .example .body { margin-top: 18px; }
+  .example .note { margin-top: 12px; }
+  .page .example .body { font-size: 16px; }
+  .page .example h2 { font-size: clamp(29px,8vw,41px); }
+  .page .searches div { text-align: left !important; gap: 10px; font-size: clamp(14px,3.8vw,16px); }
+  .searches div:nth-child(2) { margin-left: 4%; }
+  .choices { margin-top: 28px; gap: 16px; }
+  .choices a {
+    display: grid; grid-template-columns: minmax(0,1fr) 30%; align-items: center;
+    text-align: left; padding: 20px; column-gap: 8px; border-radius: 16px;
+  }
+  .choices a .product { grid-area: 1/2/3/3; height: auto; margin: 0 !important; }
+  .choices a h3 { font-size: clamp(21px,5.8vw,26px); line-height: 1.12; }
+  .page .choices a p { margin: 10px 0 0; line-height: 1.45; max-width: none; }
+  .choices a span { grid-column: 1/-1; margin-top: 18px; border-top: 1px solid #ebe9e6; padding-top: 14px; justify-content: space-between; }
+  .choices a span svg { width: 18px; height: 18px; }
+  .scope .wrap { gap: 32px; }
+  .scope summary, .scope details p { padding-right: 0; margin-right: 0; }
+  .scope summary { font-size: clamp(18px,5vw,22px); }
+  .scope details p { font-size: 16px; }
+  .scope h2 { margin-bottom: 16px; }
+  :global(#site-root) .faq :global(.service-faq__item > summary) { padding-block: 19px; gap: 10px; }
+  .faq :global(.service-faq__answer) { padding: 0 0 22px 27px; }
+  .brief h2 { font-size: clamp(32px,10vw,52px); }
+  .brief .wrap { gap: 26px; }
+  .brief .plan { padding: 24px 20px; border-radius: 20px; }
+  .brief .button { padding-inline: 14px; gap: 8px; }
+  .plan small { text-wrap: balance; }
+  .voices .label { justify-content: flex-start; }
+  .quotes { gap: 26px; }
+  .quotes figure + figure { border-top: 1px solid #deddd9; padding-top: 26px; }
+  .quotes figcaption { gap: 8px; }
+  .invite .wrap p { margin-top: 16px; }
+}
+@media(max-width: 359px) {
+  .choices a { padding: 16px; }
+  .page .choices a p { grid-column: 1/-1; }
+  .choices a .product { grid-row: 1; }
+  .page .label { font-size: 10px; }
+  .drawing p { font-size: 14px; }
+  .page .brief .button { padding: 14px 10px; font-size: 12px; }
+  .quotes figcaption { grid-template-columns: auto 1fr; }
+  .quotes a { grid-column: 2; margin-left: 0; }
+}
+@media(max-width: 960px) and (max-height: 510px) and (orientation: landscape) {
+  .hero .wrap { flex-direction: row; min-height: 100svh; height: auto; padding: 76px 0 14px; }
+  .intro { width: 62%; }
+  .page .intro .label { display: none; }
+  .page h1 { font-size: min(7.4vw,12svh); }
+  :global(#site-root) .page .intro :is(h1,p) { margin-inline: 0 !important; text-align: left !important; }
+  .intro .lead { margin: 10px 0 14px; font-size: 15px; line-height: 1.35; }
+  .intro .actions { flex-direction: row; justify-content: flex-start; gap: 4px 12px; }
+  .page .intro .button, .page .intro .link { font-size: 12px; padding: 10px; }
+  .art { width: 38%; flex: none; max-height: 74svh; }
+  .art img { max-height: 74svh; object-fit: contain; }
+}
+@media (orientation: landscape) and (max-height: 360px) and (max-width: 740px) {
+  .intro .qualifier { display: none; }
+  .hero .intro { width: 66%; }
+  .hero .art { width: 32%; }
+  .hero .actions { column-gap: 6px; }
+  .hero .intro .link { padding-inline: 4px; }
 }

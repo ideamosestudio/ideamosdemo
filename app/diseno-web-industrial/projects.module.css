@@ -162,3 +162,17 @@
   .controls button:hover, .links a:hover { transform: translateY(-3px); }
   .controls button:active, .links a:active { transform: scale(.96); }
 }
+@media (max-width: 760px) {
+  .heading, .gallery[data-ready=true] .stage { width: calc(100% - 2 * var(--gutter)); }
+  .controls button { width: 44px; height: 44px; }
+  .heading { gap: 8px; }
+  .controls { gap: 4px; }
+  .gallery .heading h2 { text-align: left !important; }
+  .gallery .caption p { text-wrap: pretty; }
+  .links a { min-height: 44px; }
+}
+@media (max-width: 365px) {
+  .heading { flex-direction: column; gap: 12px; margin-bottom: 22px; }
+  .gallery .heading h2 { max-width: none; }
+  .controls { gap: 12px; }
+}

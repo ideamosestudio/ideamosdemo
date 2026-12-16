@@ -160,9 +160,11 @@ export default function IndustrialProjects() {
     <div className={s.stage} ref={stage}
       onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
       onTouchStart={e => {
+        if (e.touches.length !== 1) { touch.current = null; return; }
         const point = e.touches[0];
         touch.current = {x:point.clientX, y:point.clientY};
       }}
+      onTouchCancel={() => { touch.current = null; }}
       onTouchEnd={e => {
         if (!touch.current) return;
         const dx = e.changedTouches[0].clientX - touch.current.x;
@@ -174,6 +176,10 @@ export default function IndustrialProjects() {
         const offset = (i-active+total)%total;
         const position = offset === total - 1 ? -1 : offset;
         const behind = Math.abs(position) > 1;
+        const small = base + "/portfolio/assets/thumb-" + project.image + ".webp";
+        const large = base + "/portfolio/assets/thumbLarge-" + project.image + ".webp";
+        const sources = `${small} 480w, ${large} 1200w`;
+        const sizes = "(max-width: 960px) min(73vw, 460px), min(38vw, 590px)";
         return <article key={project.image} className={s.slide} data-position={position} data-behind={behind || undefined}
           style={{ "--orbit": ((i-turn) * 360/total) + "deg" } as CSSProperties}
           aria-hidden={ready && position !== 0}>
@@ -189,11 +195,11 @@ export default function IndustrialProjects() {
             onFocus={() => setPaused(true)}
             onClick={e => { if (ready && position) { e.preventDefault(); if (!behind) move(position); } }}
             aria-label={`Visitar ${project.name} (nueva pestaña)`}>
-            <img src={base + "/portfolio/assets/thumbLarge-" + project.image + ".webp"}
+            <img src={large} srcSet={sources} sizes={sizes}
               alt={`Sitio web de ${project.name}`} width="1200" height="833" loading="lazy" decoding="async" draggable={false} />
             <span className={s.external}><ArrowIcon /></span>
           </a>
-          <img className={s.reflection} src={base + "/portfolio/assets/thumbLarge-" + project.image + ".webp"}
+          <img className={s.reflection} src={large} srcSet={sources} sizes={sizes}
             alt="" width="1200" height="833" loading="lazy" decoding="async" />
           </div>
           <div className={s.caption} inert={ready && position !== 0}>

@@ -350,3 +350,18 @@ test("la página industrial incluye actividad, testimonios y contacto sin precar
   assert.doesNotMatch(main, /<video/);
   assert.match(main, /<img[^>]*industrial-rodamiento.webp[^>]*loading="lazy"/);
 });
+
+test("la página industrial ofrece imágenes livianas para celulares", async () => {
+  const html = await readFile(new URL("diseno-web-industrial/index.html", out), "utf8");
+  const main = html.split("<main")[1].split("</main>")[0];
+  for (const variant of ["800", "rodamiento-720", "catalog-280", "store-280", "service-280"]) {
+    const path = "media/industrial-" + variant + ".webp";
+    assert.ok(main.includes(path), path);
+    const bytes = await readFile(new URL(path, out));
+    assert.ok(bytes.length < 85000, path);
+  }
+  const projects = main.split('id="proyectos"')[1].split("</section>")[0];
+  const thumbs = new Set([...projects.matchAll(/portfolio\/assets\/thumb-[\w-]+\.webp/g)].map(match => match[0]));
+  assert.equal(thumbs.size, 6);
+  for (const thumb of thumbs) await access(new URL(thumb, out));
+});
