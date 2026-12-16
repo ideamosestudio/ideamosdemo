@@ -15,7 +15,7 @@ export default function Film({person,compact=false}:{person:Person;compact?:bool
  const player=useRef<HTMLDialogElement>(null);
  const [playing,setPlaying]=useState(false);
  return <figure className={s.story} data-compact={compact}>
-   <a className={s.cover} href={video} data-client={client} aria-label={duration+" "+name+" "+role+" · Ver testimonio"} aria-haspopup="dialog"
+   <a className={s.cover} href={video} data-client={client} aria-haspopup="dialog"
     onClick={event=>{
      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!player.current?.showModal)return;
      event.preventDefault();
@@ -24,6 +24,7 @@ export default function Film({person,compact=false}:{person:Person;compact?:bool
      setPlaying(true);
     }}>
     <img src={poster} width="840" height="472" alt="" loading="lazy" fetchPriority="low" decoding="async"/>
+    <span className={s.action}>Ver testimonio</span>
     <span className={s.time}>{duration}</span>
     <span className={s.signature}><b>{name}</b><span>{role}</span></span>
     <span className={s.play} aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.4Q6 2.8 7.6 3.7L21 11.2Q22.4 12 21 12.8L7.6 20.3Q6 21.2 6 19.6Z"/></svg></span>

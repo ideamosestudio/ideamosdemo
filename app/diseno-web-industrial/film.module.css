@@ -53,3 +53,4 @@
 :global(#site-root) main .story .signature,
 :global(#site-root) main .story .signature :is(b,span) {text-align:left!important}
 .story .cover::after {background:linear-gradient(180deg,transparent 42%,#07070729 54%,#050506ef 100%),radial-gradient(ellipse 78% 49% at bottom left,#0009,transparent)}
+.action {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

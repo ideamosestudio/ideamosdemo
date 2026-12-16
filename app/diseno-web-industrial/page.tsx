@@ -67,7 +67,7 @@ export default function IndustrialPage() {
             </div>
           </div>
           <Surface>
-            <span className={s.race} style={{backgroundImage: "url(" + asset("/media/rodamiento.webp") + ")"}} /><span className={s.shaft} style={{backgroundImage: "url(" + asset("/media/eje.webp") + ")"}} />
+            <span className={s.race} style={{backgroundImage: `image-set(url("${asset("/media/rodamiento.avif")}") type("image/avif"), url("${asset("/media/rodamiento.webp")}") type("image/webp"))`}} /><span className={s.shaft} style={{backgroundImage: `image-set(url("${asset("/media/eje.avif")}") type("image/avif"), url("${asset("/media/eje.webp")}") type("image/webp"))`}} />
             <picture>
               <source type="image/avif" media="(max-width: 480px)" srcSet={asset("/media/industrial-800-mobile.avif")}/>
             <source media="(max-width: 480px), (orientation: landscape) and (max-width: 960px)" srcSet={asset("/media/industrial-640.webp") + " 640w, " + asset("/media/industrial-800.webp") + " 800w"} sizes="(orientation: landscape) 38vw, calc(100vw - 60px)" />

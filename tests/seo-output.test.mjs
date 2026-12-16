@@ -531,3 +531,23 @@ test("Cada testimonio industrial tiene una portada y un único acceso al video",
     assert.doesNotMatch(html,/<video[^>]+testimonials\//);
   }
 });
+
+test("Las portadas industriales mantienen los enlaces accesibles y cargan los módulos locales una vez", async () => {
+  const sitemap = await readFile(new URL("sitemap.xml", out), "utf8");
+  const paths = [...sitemap.matchAll(/<loc>https:\/\/ideamos\.com\.ar\/(diseno-web-industrial\/(?:[^/]+\/)?)<\/loc>/g)];
+  assert.equal(paths.length, 7);
+  for (const [, path] of paths) {
+    const html = await readFile(new URL(path + "index.html", out), "utf8");
+    assert.match(html, /<a[^>]+data-client="[^"]+"[^>]*>[\s\S]*?Ver testimonio<\/span>/);
+    assert.doesNotMatch(html, /<a[^>]*aria-label=[^>]*data-client=|<a[^>]*data-client=[^>]*aria-label=/);
+    const script = html.match(/<script data-industrial-start>([\s\S]*?)<\/script>/)?.[1];
+    assert.ok(script, path);
+    const urls = [...script.matchAll(/"([^"]*\/_next\/static\/chunks\/[^"]+\.js)"/g)].map(m => m[1]);
+    assert.ok(urls.some(url => url.includes("/turbopack-")), path);
+    assert.equal(new Set(urls).size, urls.length);
+    for (const url of urls) {
+      await access(new URL(url.slice(url.indexOf("_next/")), out));
+      assert.ok(!html.includes('<script src="' + url + '"'));
+    }
+  }
+});

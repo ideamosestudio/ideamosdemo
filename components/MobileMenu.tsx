@@ -1,6 +1,6 @@
 "use client";
 
-import { MouseEvent, useCallback, useEffect, useId, useRef, useState } from "react";
+import { MouseEvent, useCallback, useEffect, useLayoutEffect, useId, useRef, useState } from "react";
 
 type MobileMenuItem = {
   href: string;
@@ -25,6 +25,9 @@ export default function MobileMenu({ items, logoSrc }: MobileMenuProps) {
   const menuId = `mobile-menu-${generatedId.replace(/:/g, "")}`;
   const isVisible = phase !== "closed";
   const isOpen = phase === "open";
+  useLayoutEffect(() => {
+    buttonRef.current?.dispatchEvent(new Event("ideamos-menu-ready", { bubbles: true }));
+  }, []);
 
   const animationDuration = useCallback(() => (
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : ANIMATION_MS
