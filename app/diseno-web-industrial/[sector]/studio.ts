@@ -17,10 +17,10 @@ export function studio(canvas: HTMLCanvasElement, initial: Model){
   scene.environment=env.texture;
   const light=new T.DirectionalLight(0xfff7ee,2.3);
   light.position.set(3,7,5);scene.add(light);
-  const rim=new T.DirectionalLight(0xff7b30,4);
+  const rim=new T.DirectionalLight(0xff7830,4);
   rim.position.set(-4,1,-4);scene.add(rim);
   const alloy=(color:number,m=.78,r=.28)=>new T.MeshStandardMaterial({color,metalness:m,roughness:r});
-  const steel=alloy(0xe4e8ee), dark=alloy(0x323942),orange=alloy(0xff6822,.45), bronze=alloy(0xc7652d),blue=alloy(0x74a2c1,.48);
+  const steel=alloy(0xe4e8ee), dark=alloy(0x323942),orange=alloy(0xff6017,.45), bronze=alloy(0xc7652d),roof=alloy(0xbcbcbc,.48);
   const plate=alloy(0xe5e5e5);
   const parts=[new T.Group(),new T.Group(),new T.Group()];
   group.add(...parts);
@@ -74,10 +74,10 @@ export function studio(canvas: HTMLCanvasElement, initial: Model){
         box(parts[0],steel,.74,.36,.76,side*2,-1.73,z);
         box(parts[1],orange,.14,2.74,.16,side*2,-.21,z);
         box(parts[1],orange,2.27,.16,.14,side,1.6,z).rotation.z=-side*.43;
-        if(i===0) for(let n=0;n<4;n++)box(parts[2],blue,.08,.08,6.35,side*(.24+n*.56),2.12-(.24+n*.56)*.46,0);
+        if(i===0) for(let n=0;n<4;n++)box(parts[2],roof,.08,.08,6.35,side*(.24+n*.56),2.12-(.24+n*.56)*.46,0);
       }
     }
-    for(const side of [-1,1])box(parts[2],blue,2.42,.068,6.3,side*1.09,1.64,0).rotation.z=-side*.43;
+    for(const side of [-1,1])box(parts[2],roof,2.42,.068,6.3,side*1.09,1.64,0).rotation.z=-side*.43;
   }
   group.rotation.order="YXZ";
   const start=kind==="metal"?[-.78,-.46]:kind==="motor"?[.36,.7]:[.38,-.58];
@@ -159,6 +159,6 @@ export function studio(canvas: HTMLCanvasElement, initial: Model){
     window.removeEventListener("scroll",follow);cancelAnimationFrame(scrollFrame);cancelAnimationFrame(raf);observer.disconnect();
     canvas.onpointermove=canvas.onpointerdown=canvas.onlostpointercapture=canvas.onkeydown=null;
     group.traverse(o=>{if(o instanceof T.Mesh)o.geometry.dispose();});
-    [steel,dark,bronze,blue,orange,plate].forEach(mat=>mat.dispose());env.dispose();renderer.dispose();
+    [steel,dark,bronze,roof,orange,plate].forEach(mat=>mat.dispose());env.dispose();renderer.dispose();
   }};
 }

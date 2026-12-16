@@ -31,7 +31,7 @@ function Cut(){
     <svg viewBox="0 0 320 182" role="img" aria-label="Simulación del contorno y cinco perforaciones antes del plegado">
       <defs><linearGradient id="steel" x2=".4" y2="1"><stop stopColor="#565b61"/><stop offset=".5" stopColor="#d5dce3"/><stop offset="1" stopColor="#757a80"/></linearGradient></defs>
       <path d={path} fillRule="evenodd" fill="url(#steel)" stroke="#eee"/>
-      {playing&&<path className={s.trace} d={path} fill="none" pathLength="1" stroke="#ff6300" strokeWidth="3"/>}
+      {playing&&<path className={s.trace} d={path} fill="none" pathLength="1" stroke="var(--highlight)" strokeWidth="3"/>}
       <path d="M50 133h220v27H50Z" fill="#969ba0" stroke="#eee" strokeDasharray="3 3"/>
     </svg>
     <button className={s.clear} onClick={()=>{play(false);requestAnimationFrame(()=>requestAnimationFrame(()=>play(true)))}}>Repetir corte</button>
@@ -47,12 +47,12 @@ function Metal(){
       <g stroke="#eee" fill="#292b30" strokeLinejoin="round" strokeWidth="1.4">
         <path d="M67 66l152-46 110 46-152 51z"/>
         <path d="M67 66l110 51v32L67 97zM177 117l152-51v32l-152 51z"/>
-        <g stroke="#ff8035" strokeWidth={Number(mm)} fill="#17181a">
+        <g stroke="var(--highlight)" strokeWidth={Number(mm)} fill="#17181a">
           {[112,208].map(x=><ellipse key={x} cx={x} cy={x===112?69:40} rx="12" ry="5"/>)}
           <path d="M67 66l110 51 152-51" fill="none"/>
         </g>
       </g>
-      <path stroke="#ff8035" fill="none" d="M280 82l43-54h58"/>
+      <path stroke="var(--highlight)" fill="none" d="M280 82l43-54h58"/>
       <text x="326" y="22" fill="white" fontSize="14">{mm} mm</text>
     </svg></Viewer>
     <Cut/>
@@ -134,8 +134,8 @@ function Structure(){
       <g stroke="#ffffff38" fill="none">{Array.from({length:13},(_,i)=><path key={i} d={`M${12+i*17} ${201+i*5}l220 -66 M${12+i*18} ${201-i*5.4}l204 60`}/>)}</g>
       {Array.from({length:6},(_,i)=><g key={i} transform={`translate(${230-i*40} ${140+i*12})`} strokeLinejoin="round">
         {layers[0] && <path fill="#777" stroke="#ddd" d="M-13 0l13-5 13 5v7L0 12l-13-5z M167 54l13-5 13 5v7l-13 5-13-5z"/>}
-        {layers[1] && <path stroke="#ff7429" strokeWidth="5" fill="none" d="M0 0v-101l90 -21 90 75v101"/>}
-        {layers[2] && i>0 && <path fill="#b8d9f333" stroke="#eee" d="M0-101l90-21 90 75 40-12-90-75-90 21zM90-122l40-12M45-111l40-12M135-85l40-12"/>}
+        {layers[1] && <path stroke="var(--highlight)" strokeWidth="5" fill="none" d="M0 0v-101l90 -21 90 75v101"/>}
+        {layers[2] && i>0 && <path fill="#ffffff33" stroke="#eee" d="M0-101l90-21 90 75 40-12-90-75-90 21zM90-122l40-12M45-111l40-12M135-85l40-12"/>}
       </g>)}
     </svg></Viewer>
     <div className={s.tabs}>{["Bases","Pórticos","Cubierta"].map((name,i)=><button key={name} aria-pressed={layers[i]} onClick={()=>{sequence.stop();toggle(layers.map((v,n)=>i===n?!v:v))}}>{layers[i]?"✓ ":""}{name}</button>)}</div>
@@ -178,15 +178,15 @@ function Route(){
   const {path,km}=trips[to];
   return <>
     <svg viewBox="0 0 500 328" className={s.map} role="img" aria-label={"Recorrido de Buenos Aires a "+routes[to]}>
-      <path d={land} fill="#273f50" stroke="#7594a4" strokeWidth=".8"/>
+      <path d={land} fill="#454545" stroke="#8c8c8c" strokeWidth=".8"/>
       {trips.map((t,i)=><g key={routes[i]}>
-        <path d={t.path} stroke={i===to?"#ff8845":"#afc4ce"} strokeWidth={i===to?4:1} fill="none"/>
-        <circle cx={t.end[0]} cy={t.end[1]} r="5" fill={i===to?"#ff8845":"white"}/>
+        <path d={t.path} stroke={i===to?"var(--highlight)":"#c4c4c4"} strokeWidth={i===to?4:1} fill="none"/>
+        <circle cx={t.end[0]} cy={t.end[1]} r="5" fill={i===to?"var(--highlight)":"white"}/>
         <text x={t.end[0]+(i===2?-10:10)} y={t.end[1]-4} textAnchor={i===2?"end":"start"} fill="white">{routes[i]}</text>
       </g>)}
       <path key={path+stage} d={path} className={stage===1?s.drive:undefined} opacity={stage===1?1:0} stroke="white" strokeWidth="5" fill="none" pathLength="100" strokeLinecap="round"/>
       <circle cx="337" cy="160" r="6" fill="white"/>
-      <circle cx={stage===2?trips[to].end[0]:337} cy={stage===2?trips[to].end[1]:160} r="10" fill="#ff7423" stroke="white" strokeWidth="3" opacity={stage===1?0:1}/>
+      <circle cx={stage===2?trips[to].end[0]:337} cy={stage===2?trips[to].end[1]:160} r="10" fill="var(--highlight)" stroke="white" strokeWidth="3" opacity={stage===1?0:1}/>
       <text x="346" y="157" fill="white">Buenos Aires</text>
     </svg>
     <div className={s.credits}>Natural Earth · OSRM · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></div>

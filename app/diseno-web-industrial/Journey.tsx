@@ -55,7 +55,7 @@ export function Journey({message, company, goal}: {message: string; company: str
         }
         button.toggleAttribute("data-obstructs", hits.size > 0);
       }, {rootMargin: `${edge-innerHeight}px 0px 0px ${edge-innerWidth}px`});
-      document.querySelectorAll("main a, main button, main summary, main fieldset, main select, main [role=radiogroup], main figcaption, main output, main input, main[data-sector] :is(#revision, #demo, #preguntas, #comparador, #caso, #asistente), #cotizador")
+      document.querySelectorAll("main a, main button, main summary, main fieldset, main select, main [role=radiogroup], main figcaption, main output, main input, main[data-sector] :is(h1, h2, h3, p, blockquote, li, #revision, #demo, #preguntas, #comparador, #caso, #asistente), #cotizador")
         .forEach(el => area.observe(el));
       observer = area;
     };

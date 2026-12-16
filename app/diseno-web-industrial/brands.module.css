@@ -7,11 +7,11 @@
 .line a:hover,.line a:focus-visible {opacity:1}
 .line img {height:42px;width:138px;object-fit:contain;filter:grayscale(1)}
 .line a:last-child img {filter:invert(1);width:32px;margin-right:8px}
-.line span {white-space:nowrap;font:700 16px/1.2 Arial,sans-serif;letter-spacing:-.03em}
+.line span {white-space:nowrap;font:700 16px/1.2 Poppins,Arial,sans-serif;letter-spacing:-.03em}
 .line small {display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 .frame button {order:1;display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff65;background:#ffffff07;color:white;cursor:pointer;padding:0}
-.frame button:hover,.frame button:focus-visible {border-color:#ff792b;color:#ff914f}
-.frame :is(a,button):focus-visible {outline:2px solid #ff914f;outline-offset:-3px}
+.frame button:hover,.frame button:focus-visible {border-color:#ff7830;color:#ff7830}
+.frame :is(a,button):focus-visible {outline:2px solid #ff7830;outline-offset:-3px}
 @media(max-width:760px){
  .frame {padding:14px 0}
  .line a {width:152px;min-height:54px}
