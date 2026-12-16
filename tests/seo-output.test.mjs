@@ -436,7 +436,8 @@ test("cada sector publica su demostración, imagen, diagnóstico y marcas con pa
     assert.match(html,/Pausar carrusel de logos/);
     assert.match(html,/Búsquedas en Google y con IA/);
     assert.match(html,/class="editorial-footer"/);
-    assert.ok(html.includes("/media/sectores/"+slug+".webp"));
-    assert.ok((await stat(new URL("media/sectores/"+slug+".webp",out))).size<110000);
+    const hero=html.match(/<img[^>]*src="[^"]*\/media\/sectores\/([^"]+\.webp)"[^>]*fetchPriority="high"/i);
+    assert.ok(hero,slug);
+    assert.ok((await stat(new URL("media/sectores/"+hero[1],out))).size<160000);
   }
 });

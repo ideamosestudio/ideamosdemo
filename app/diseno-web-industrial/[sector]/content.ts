@@ -1,6 +1,6 @@
 export const content = {
   metalurgicas: {
-    headline:"Te piden precio.",accent:"¿Y el plano?",
+    headline:"Hace años que perfeccionás lo que fabricás.",accent:"Que se note en tu web.",
     demo:"Del plano al pedido.",prompt:"Elegí material, espesor y cantidad. Mirá cómo se ordena el pedido antes de llegar a ventas.",
     search:"Corte láser de acero inoxidable por lote en Buenos Aires",
     signal:"Creamos una página por proceso con materiales, espesores y zona de entrega. Esos datos ayudan a interpretar qué pedidos acepta tu taller.",
@@ -9,7 +9,7 @@ export const content = {
     close:"¿Qué pieza te piden más seguido?",invite:"Contanos qué datos te faltan cuando llega un pedido. Con eso diseñamos la primera consulta de tu web."
   },
   constructoras:{
-    headline:"La próxima obra",accent:"empieza mirando la anterior.",
+    headline:"Tu próxima obra",accent:"empieza acá.",
     demo:"Una obra, dos miradas.",prompt:"Filtrá por tipo de obra y deslizá para ver la estructura detrás del proyecto. Ejemplos del portfolio de MR Ingeniería.",
     search:"Constructoras de naves industriales con experiencia en plantas activas",
     signal:"Una ficha por obra explica ubicación, superficie, alcance y condiciones de ejecución. Así se puede distinguir una ampliación de una obra desde cero.",
@@ -18,8 +18,8 @@ export const content = {
     close:"¿Qué obra mostrarías primero?",invite:"Con unas fotos y el alcance de tu trabajo podemos pensar cómo presentarla a quien está por licitar."
   },
   "fabricantes-de-maquinaria":{
-    headline:"Una máquina.",accent:"Cada pieza a la vista.",
-    demo:"Explorá el despiece.",prompt:"Tocá los puntos del motor. Fijate cómo cambia la información para quien evalúa un equipo o necesita un repuesto.",
+    headline:"Tu máquina,",accent:"pieza por pieza.",
+    demo:"Explorá el despiece.",prompt:"Elegí una pieza del motor y probá el despiece. Así puede identificar un repuesto quien te llama desde la planta.",
     search:"Fabricantes de cintas transportadoras para cereal con servicio de repuestos",
     signal:"Vinculamos cada equipo con sus aplicaciones, su documentación y el servicio de posventa. Los códigos de repuestos también se pueden buscar como texto.",
     feature:"Selector de equipos",options:["Fichas por modelo","Despiece interactivo","Portal de posventa"],
@@ -28,7 +28,7 @@ export const content = {
   },
   "empresas-de-ingenieria":{
     headline:"El cálculo que",accent:"no se ve en la foto.",
-    demo:"La estructura, por capas.",prompt:"Activá y desactivá las capas del modelo para contar cómo se organiza una nave industrial.",
+    demo:"La estructura, por capas.",prompt:"Del cimiento a la cubierta. Separá las capas para ver qué aporta cada una al conjunto.",
     search:"Estudio de cálculo de estructuras metálicas para naves industriales",
     signal:"Separamos disciplinas y entregables. Una memoria de cálculo, un modelo y la documentación ejecutiva aparecen vinculados a proyectos que muestran cada especialidad.",
     feature:"Proyectos por disciplina",options:["Galería técnica","Modelos por capas","Consulta por entregable"],
@@ -36,8 +36,8 @@ export const content = {
     close:"¿Qué resolvieron en su última obra?",invite:"Contanos una decisión que haya cambiado el proyecto. Ahí suele estar la mejor historia para explicar el trabajo del estudio."
   },
   "proveedores-industriales":{
-    headline:"Del código de pieza",accent:"al pedido completo.",
-    demo:"Probá armar un pedido.",prompt:"Buscá por código o nombre y sumá referencias. El comprador puede consultar por varias piezas en un solo mensaje.",
+    headline:"Lo buscan por código.",accent:"¿Lo encuentran?",
+    demo:"Probá armar un pedido.",prompt:"Probá con AR-300. Sumá unidades y buscá otro modelo sin perder el pedido. Usamos productos del catálogo de CYL.",
     search:"Proveedor de rodamientos 6204 con entrega en planta",
     signal:"Publicamos referencias, dimensiones y equivalencias validadas en fichas enlazadas por familia. Compras puede identificar el producto aun cuando cambia la forma de escribir el código.",
     feature:"Catálogo de referencias",options:["Buscador por código","Pedido múltiple","Precios por cliente"],
@@ -46,7 +46,7 @@ export const content = {
   },
   logistica:{
     headline:"¿Llegan a Rosario?",accent:"¿Cuánto sale el viaje?",
-    demo:"De origen a destino.",prompt:"Elegí un trayecto y la cantidad de pallets. Mirá cómo cambia el valor de ejemplo para cada recorrido.",
+    demo:"De origen a destino.",prompt:"Elegí un trayecto y la cantidad de pallets. El mapa muestra el recorrido por carretera. Los precios son ilustrativos.",
     search:"Operador logístico para distribución semanal entre Rosario y Buenos Aires",
     signal:"Detallamos cobertura, frecuencia, tipo de carga y condiciones por corredor. Así diferenciamos un servicio regular de un traslado a coordinar.",
     feature:"Consulta por recorrido",options:["Mapa de cobertura","Simulador de flete","Solicitud de almacenamiento"],

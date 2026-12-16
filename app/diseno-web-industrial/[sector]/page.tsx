@@ -1,3 +1,4 @@
+import Showcase from "./Showcase";
 import {Journey} from "../Journey";
 import {content} from "./content";
 import Demo from "./Demo";
@@ -34,7 +35,7 @@ export async function generateMetadata(props:Props){
 }
 
 export default async function Sector(props:Props){
-  const {item,path,title,image}=await info(props);
+  const {item,path,title}=await info(props);
   const project=projects.find(p=>p.image===item.project);
   const name=project?.name??"Calltruck";
   const link=project?asset("/casos-de-exito/"+project.image+"/"):"https://calltruck.com.ar/";
@@ -43,18 +44,59 @@ export default async function Sector(props:Props){
   const chat="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
   const slug=item.slug as keyof typeof content;
   const copy=content[slug];
+  const art={
+    metalurgicas:"metalurgicas",constructoras:"editorial/arquitectura","empresas-de-ingenieria":"editorial/obra",
+    "fabricantes-de-maquinaria":"fabricantes-de-maquinaria","proveedores-industriales":"editorial/cyl2",logistica:"editorial/ruta"
+  }[slug];
+  const picture=asset("/media/sectores/"+art+".webp");
   const voice=testimonials.find(t=>t.name===({"cylsa":"Pablo Avila","mr-ingenieria-estructural":"Rodolfo Merino"} as Record<string,string>)[item.project]);
   const faq=[
     [item.faq,item.answer],[copy.faq,copy.answer],
     ["¿Qué necesitan para preparar un presupuesto?", "Con una consulta habitual de tus clientes y un ejemplo de lo que querés mostrar podemos definir el primer módulo. En tu caso evaluaríamos si conviene empezar por la función «"+copy.feature+"». El precio depende de los contenidos, la carga y las integraciones."]
   ];
+  const solutions=(
+      <section className={s.solutions}>
+        <div className={s.inner}>
+          <p className={s.kicker}>La primera pregunta del cliente</p>
+          <h2>{item.question}</h2>
+          <div className={s.steps}>{item.steps.map(([label,body])=><div key={label}><h3>{label}</h3><p>{body}</p></div>)}</div>
+          <details><summary>Ejemplo de consulta</summary><blockquote>“{item.example}”</blockquote></details>
+        </div>
+      </section>
+  );
+  const discovery=(
+      <section className={s.discovery}>
+        <div className={s.split}>
+          <div><p className={s.kicker}>Búsquedas en Google y con IA</p>
+          <h2>“{copy.search}”</h2></div>
+          <div><p>{copy.signal}</p>
+
+            <a href={asset("/blog/"+industrialPosts[2].slug+"/")}>Cómo comprobarlo <ArrowIcon/></a>
+          </div>
+        </div>
+      </section>
+  );
+  const projectView=(
+      <section id="caso" className={s.case}>
+        <div className={s.split}>
+          <Showcase id={item.project} name={name}/>
+          <div><p className={s.kicker}>Un proyecto de Ideamos</p><h2>{name}</h2>
+            <p>{item.reference}</p><a href={link}>Ver proyecto <ArrowIcon/></a>
+          </div>
+        </div>
+        {voice && <figure className={s.inner}><blockquote>“{voice.quote}”</blockquote>
+          <figcaption>{voice.name} · {voice.role} <a href={asset(voice.video)}>Ver testimonio <ArrowIcon/></a></figcaption></figure>}
+      </section>
+  );
   return <>
     <SiteHeader/>
     <PageStructuredData name={title} description={item.lead} path={path} serviceType={title}/>
     <main className={s.sector} data-native-scroll data-sector={slug}>
       <Journey message={message} company={item.name} goal="web_sectorial"/>
       <header className={s.hero}>
-        <img className={s.art} src={asset("/media/sectores/"+slug+".webp")} alt="" width="510" height="510" fetchPriority="high" />
+        <img className={s.art} src={picture} alt="" width="510" height="510" fetchPriority="high" />
+        {slug==="proveedores-industriales" && <img className={s.second} src={asset("/media/sectores/editorial/cyl0.webp")} width="540" height="540" alt="" />}
+        {slug==="constructoras" && <div className={s.imprint}>Portfolio de obra · MR Ingeniería</div>}
         <div className={s.inner}>
           <h1 className={s.kicker}>{title}</h1>
           <p className={s.headline}>{copy.headline} <em>{copy.accent}</em></p>
@@ -77,37 +119,9 @@ export default async function Sector(props:Props){
           <Demo slug={slug}/>
         </div>
       </section>
-      <section className={s.solutions}>
-        <div className={s.inner}>
-          <p className={s.kicker}>Cómo diseñamos el sitio</p>
-          <h2>{item.question}</h2>
-          <div className={s.steps}>{item.steps.map(([label,body],i)=><div key={label}><h3><span>0{i+1}</span>{label}</h3><p>{body}</p></div>)}</div>
-          <details><summary>Ejemplo de consulta</summary><blockquote>“{item.example}”</blockquote></details>
-        </div>
-      </section>
-      <section className={s.discovery}>
-        <div className={s.split}>
-          <div><p className={s.kicker}>Búsquedas en Google y con IA</p>
-          <h2>“{copy.search}”</h2></div>
-          <div><p>{copy.signal}</p>
-            <p>Revisamos las fuentes que citan los asistentes y comprobamos con tu equipo si describen bien el servicio.</p>
-            <a href={asset("/blog/"+industrialPosts[2].slug+"/")}>Cómo comprobarlo <ArrowIcon/></a>
-          </div>
-        </div>
-      </section>
-      <section id="caso" className={s.case}>
-        <div className={s.split}>
-          <a className={s.preview} href={link}>
-            <img width="1200" height="833" loading="lazy" decoding="async" src={asset(image)}
-              srcSet={asset(image.replace("thumbLarge","thumb"))+" 480w, "+asset(image)+" 1200w"} sizes="(max-width:850px) 90vw, 43vw" alt={"Sitio web de "+name}/>
-          </a>
-          <div><p className={s.kicker}>Un proyecto de Ideamos</p><h2>{name}</h2>
-            <p>{item.reference}</p><a href={link}>Ver proyecto <ArrowIcon/></a>
-          </div>
-        </div>
-        {voice && <figure className={s.inner}><blockquote>“{voice.quote}”</blockquote>
-          <figcaption>{voice.name} · {voice.role} <a href={asset(voice.video)}>Ver testimonio <ArrowIcon/></a></figcaption></figure>}
-      </section>
+      {slug==="constructoras" || slug==="empresas-de-ingenieria"
+        ? <>{projectView}{solutions}{discovery}</>
+        : <>{solutions}{discovery}{projectView}</>}
       <section className={s.questions}><div className={s.split}>
         <h2>Antes de empezar.</h2>
         <div>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>

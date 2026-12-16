@@ -3,7 +3,7 @@ export const sectorPath = (slug: string) => `/diseno-web-industrial/${slug}/` as
 export const sectors = [
   {
     slug:"metalurgicas", name:"Metalúrgicas", title:"metalúrgicas", project:"almat", guide:3,
-    lead:"Mostrá qué piezas podés fabricar y recibí pedidos con material, cantidad y tolerancias antes de abrir el primer plano.",
+    lead:"Diseñamos sitios para talleres y plantas metalúrgicas. Mostrá cómo trabajás y recibí pedidos con el material, las medidas y la cantidad que necesitás para cotizar.",
     question:"¿Pueden hacer esta pieza?",
     steps:[
       ["Proceso", "Separamos corte, plegado y mecanizado según lo que hace tu planta. Para cada proceso mostramos una pieza terminada, los materiales y los límites de trabajo que valide tu equipo."],
@@ -16,7 +16,7 @@ export const sectors = [
   },
   {
     slug:"constructoras", name:"Constructoras", title:"constructoras", project:"redmix", guide:1,
-    lead:"Convertí tu carpeta de obras en un recorrido que ayude al próximo comitente a evaluar experiencia, alcance y zona de trabajo.",
+    lead:"Antes de pedirte una reunión, el cliente quiere ver qué construiste. Diseñamos tu portfolio para que encuentre una obra parecida a la que tiene en mente.",
     question:"¿Ya hicieron una obra como la nuestra?",
     steps:[
       ["Tipo de obra","Organizamos naves, ampliaciones y obras civiles por uso y escala. Quien busca ampliar una planta en marcha puede encontrar antecedentes con esa restricción."],
@@ -29,7 +29,7 @@ export const sectors = [
   },
   {
     slug:"fabricantes-de-maquinaria", name:"Maquinaria", title:"fabricantes de maquinaria", project:"krk-latinoamericana", guide:3,
-    lead:"Ayudá a producción a comparar equipos y a mantenimiento a pedir el repuesto correcto desde el celular, con recorridos separados.",
+    lead:"Quien va a comprar un equipo necesita comparar modelos. Quien lo tiene parado en planta necesita un repuesto. Diseñamos tu web pensando en los dos.",
     question:"¿Equipo nuevo o repuesto?",
     steps:[
       ["Selección","Partimos del trabajo que hay que resolver. Para una cinta, por ejemplo, importa qué material transporta, cuánto mueve por hora y qué espacio tiene disponible la planta."],
@@ -55,7 +55,7 @@ export const sectors = [
   },
   {
     slug:"proveedores-industriales", name:"Proveedores industriales", title:"proveedores industriales", project:"cylsa", guide:4,
-    lead:"Hacé que compras encuentre una referencia, compare variantes y te mande una lista de materiales lista para cotizar.",
+    lead:"Pasamos tu lista de productos a un catálogo web donde el comprador puede buscar una referencia, comparar variantes y pedir precio por todo el pedido.",
     question:"¿Tienen esta referencia o una equivalente?",
     steps:[
       ["Búsqueda","Reunimos códigos propios, nombres comerciales y medidas en una misma ficha. Probamos búsquedas con y sin guiones para que un código copiado de una orden de compra funcione."],
@@ -68,7 +68,7 @@ export const sectors = [
   },
   {
     slug:"logistica", name:"Logística", title:"empresas de logística", project:"calltruck-web", guide:0,
-    lead:"Ordená las consultas por recorrido, tipo de carga y frecuencia para distinguir un viaje puntual de una operación de distribución.",
+    lead:"Diseñamos tu web para que las consultas lleguen con origen, destino y tipo de carga. Tu equipo ya puede empezar a cotizar.",
     question:"¿Qué carga hay que mover y cuándo?",
     steps:[
       ["Servicio","Separamos transporte, distribución y almacenamiento. Un viaje tiene origen y destino. Para reservar espacio en depósito, importan las posiciones, la rotación y el tiempo de permanencia."],
