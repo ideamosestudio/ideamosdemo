@@ -76,9 +76,9 @@ export default function IndustrialPage() {
         <div className={s.wrap}>
           <a href="#seo-industrial">SEO industrial</a>
           <a href="#catalogo">Probar el catálogo</a>
-          <a href="#proyectos">Proyectos</a>
           <a href="#opciones">Qué web elegir</a>
           <a href="#alcance">Qué incluye</a>
+          <a href="#proyectos">Proyectos</a>
           <a href="#preguntas-industria">Preguntas frecuentes</a>
         </div>
       </nav>
@@ -108,26 +108,6 @@ export default function IndustrialPage() {
           <CatalogExample />
         </div>
       </section>
-      <section className={s.work} id="proyectos">
-        <div className={s.wrap}>
-          <h2>Proyectos industriales</h2>
-          <div className={s.grid}>
-            {projects.map(project => <article key={project.image}>
-              <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={"Ver el sitio de " + project.name + " (nueva pestaña)"}>
-                <div className={s.shot}>
-                  <img src={asset("/portfolio/assets/thumbLarge-" + project.image + ".webp")}
-                    srcSet={asset("/portfolio/assets/thumb-" + project.image + ".webp") + " 480w, " + asset("/portfolio/assets/thumbLarge-" + project.image + ".webp") + (project.image === "krk-latinoamericana" ? " 1100w" : " 1200w")}
-                    sizes="(max-width: 980px) 100px, 25vw" alt={`Portada del sitio de ${project.name} · ${project.sector}`} width="1200" height="833" loading="lazy" decoding="async" />
-                </div>
-                <span className={s.sector}>{project.sector}</span>
-                <h3>{project.name}<ArrowIcon /></h3>
-              </a>
-              <p>{project.copy}</p>
-            </article>)}
-          </div>
-          <a className={s.link} href={asset("/portfolio/")}>Ver portfolio <ArrowIcon direction="right" /></a>
-        </div>
-      </section>
       <section className={s.options} id="opciones">
         <div className={s.wrap}>
           <p className={s.label}>Cómo elegir</p>
@@ -153,6 +133,26 @@ export default function IndustrialPage() {
               <p>{copy}</p>
             </details>)}
           </div>
+        </div>
+      </section>
+      <section className={s.work} id="proyectos">
+        <div className={s.wrap}>
+          <h2>Proyectos industriales</h2>
+          <div className={s.grid}>
+            {projects.map(project => <article key={project.image}>
+              <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={"Ver el sitio de " + project.name + " (nueva pestaña)"}>
+                <div className={s.shot}>
+                  <img src={asset("/portfolio/assets/thumbLarge-" + project.image + ".webp")}
+                    srcSet={asset("/portfolio/assets/thumb-" + project.image + ".webp") + " 480w, " + asset("/portfolio/assets/thumbLarge-" + project.image + ".webp") + (project.image === "krk-latinoamericana" ? " 1100w" : " 1200w")}
+                    sizes="(max-width: 980px) 100px, 25vw" alt={`Portada del sitio de ${project.name} · ${project.sector}`} width="1200" height="833" loading="lazy" decoding="async" />
+                </div>
+                <span className={s.sector}>{project.sector}</span>
+                <h3>{project.name}<ArrowIcon /></h3>
+              </a>
+              <p>{project.copy}</p>
+            </article>)}
+          </div>
+          <a className={s.link} href={asset("/portfolio/")}>Ver portfolio <ArrowIcon direction="right" /></a>
         </div>
       </section>
       <div className={s.faq} id="preguntas-industria"><ServiceGuide service="industrial" /></div>

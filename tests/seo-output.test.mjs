@@ -287,7 +287,9 @@ test("el índice industrial lleva a secciones visibles y enlaza el servicio de t
   const hero = html.split("<main")[1].split("</section>")[0];
   assert.match(hero, /href="#catalogo"/);
   assert.doesNotMatch(hero, /href="#proyectos"/);
-  const sections = ["seo-industrial", "catalogo", "proyectos", "opciones", "alcance", "preguntas-industria"];
+  assert.match(html, /href="[^"]*rodillo-industrial.webp"/);
+  await access(new URL("media/rodillo-industrial.webp", out));
+  const sections = ["seo-industrial", "catalogo", "opciones", "alcance", "proyectos", "preguntas-industria"];
   assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(match => match[1]), sections);
   let previous = -1;
   for (const id of sections) {
