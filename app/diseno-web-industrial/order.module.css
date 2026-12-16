@@ -1,0 +1,21 @@
+.order {color:#fff;background:radial-gradient(ellipse at top right,#422619,transparent 57%),#111214;border:1px solid #ffffff26;border-radius:22px;padding:clamp(22px,3vw,44px);scroll-margin-top:125px;display:grid;gap:22px;text-align:left;font:16px/1.5 Roboto,Arial,sans-serif}
+.header,.tags,.tags span,.message {display:flex;align-items:center;gap:12px}
+.header {justify-content:space-between;flex-wrap:wrap}
+.header strong {font:800 clamp(23px,2vw,32px)/1.08 "Gilroy ExtraBold",Arial,sans-serif;letter-spacing:-.025em}
+.header div {background:#090909;border-radius:40px;padding:4px;border:1px solid #ffffff45}
+.header button {min-height:44px;background:none;border:0;border-radius:40px;padding:0 18px;cursor:pointer;color:white;font:600 14px Poppins,Arial,sans-serif}
+.header button[aria-pressed=true] {background:#ff711f;color:#111}
+.message {border-top:1px solid #ffffff35;align-items:start;padding:22px 0;font-size:clamp(18px,1.6vw,24px);line-height:1.38;max-width:70ch;text-wrap:pretty}
+.message svg,.tags svg {flex:none;color:#ff803f}
+.tags {flex-wrap:wrap;gap:8px}
+.tags span {gap:6px;padding:6px 12px;border-radius:24px;background:#ffffff0f;border:1px solid #ffffff30;font-size:14px}
+.tags svg {width:16px;height:16px}
+.tags span[data-ready=false] {color:#ccc}
+.order small {color:#c4c4c4;font:14px/1.4 Roboto,Arial,sans-serif}
+@media(max-width:600px){.order{gap:16px}.message svg{display:none}.header div{display:flex;width:100%}.header button{flex:1;padding:0 8px}.tags span{font-size:13px;padding:5px 9px}}
+@media(prefers-reduced-motion:no-preference){.message{animation:arrive .32s ease-out}.header button{transition:background .25s,color .25s}}
+@keyframes arrive{from{transform:translateY(7px);opacity:.55}}
+:global(#site-root) main a.film {display:block;position:relative;overflow:hidden;border-radius:15px;width:100%;margin:0;aspect-ratio:16/9}
+.film img {display:block;width:100%;height:100%;object-fit:cover}
+.film span {position:absolute;bottom:14px;left:14px;width:46px;height:46px;color:#111;background:#ff711f;border-radius:50%;display:grid;place-items:center;font:18px Arial}
+@media(prefers-reduced-motion:no-preference){.film img{transition:transform .6s}.film:hover img{transform:scale(1.04)}}

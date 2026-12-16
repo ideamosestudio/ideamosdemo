@@ -132,9 +132,6 @@
 @media (forced-colors:active) {
   .controls label input:checked + span { border: 3px solid Highlight; }
 }
-.quote strong { font: 600 13px/1.5 "Poppins",sans-serif; }
-.example .sample p.quote { text-align: left; margin: 0 24px 24px; padding-left: 16px; border-left: 3px solid var(--accent); font-size: 17px; line-height: 1.45; }
-.quote strong { display: block; margin-bottom: 5px; }
 @media (max-width: 980px) {
   .example .wrap { grid-template-columns: 1fr; gap: 40px; }
   .sample { width: min(100%, 600px); margin: auto; }
@@ -142,8 +139,6 @@
 @media (max-width: 760px) {
   .example .body { font-size: 17px; }
   .controls, .drawing { padding: 16px; }
-  .example .sample p.quote { text-align: left; margin: 0 16px 18px; font-size: 16px; }
-  :global(#site-root) .example .sample p.quote { padding-right: 35px; text-align: left !important; }
 }
 .index { background: #292a2c; color: white; }
 .index .wrap { display: flex; flex-wrap: wrap; gap: 0 28px; justify-content: space-between; padding: 14px 0; }
@@ -746,3 +741,12 @@
  .page .hero .art img {mask-image:linear-gradient(transparent,#000 7%,#000 94%,transparent)}
 }
 .page .faq :global(.service-faq__item[hidden]) {display:none!important}
+.page .voices .quotes figure {justify-content:flex-start}
+.page .voices .quotes figure figcaption {margin-top:auto}
+
+.sample [id="antes-despues"] {border-radius:0;border:none;padding:clamp(16px,5cqw,26px);gap:16px}
+@media(max-width:720px){
+ .page .index .wrap {padding-block:7px}
+ .page .index .wrap a:nth-child(n) {min-height:44px;padding-inline:13px}
+ .page .sample [id="antes-despues"] {text-align:left}
+}

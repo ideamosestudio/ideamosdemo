@@ -1,6 +1,7 @@
 import Topics from "./Topics";
 import Review from "./Review";
 import Approach from "./Approach";
+import Film from "./Film";
 import Visibility from "./Visibility";
 import {sectors,sectorPath} from "../../lib/industrial-sectors";
 import BrandCarousel from "./BrandCarousel";
@@ -29,10 +30,10 @@ const contact = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURICompone
 );
 const path = serviceLinks.industrial.href;
 const description = "Diseñamos páginas web para empresas industriales en Argentina. Elegí el tipo de sitio y probá cómo un catálogo técnico facilita la cotización B2B.";
-export const metadata = createPageMetadata({
+export const metadata = {...createPageMetadata({
   title: "Diseño web industrial B2B en Argentina | Ideamos",
   description, path, image: "/media/industrial-social.jpg", imageAlt: "Ideamos · Diseño web industrial en Argentina",
-});
+}),icons:{icon:asset("/media/industrial/icon.jpg"),apple:asset("/favicon.jpg")}};
 
 const options = [
   { kind: "catalog", title: "Catálogo técnico", copy: "Cotizás por volumen. Tu cliente elige piezas, medidas y cantidades.", href: "#catalogo", action: "Probá el catálogo" },
@@ -49,6 +50,7 @@ const scope = [
 export default function IndustrialPage() {
   return <>
     <PageStructuredData name="Diseño web industrial" description={description} path={path} serviceType="Diseño web para fabricantes y proveedores industriales B2B" audience="Empresas industriales" />
+    <link rel="preload" as="image" type="image/avif" fetchPriority="high" media="(max-width: 480px)" href={asset("/media/industrial-800-mobile.avif")}/>
     <SiteHeader />
     <Personalize><main className={s.page} data-native-scroll>
       <div className={s.progress} aria-hidden="true" />
@@ -59,14 +61,15 @@ export default function IndustrialPage() {
             <h1>Diseño web <br/><em>industrial.</em></h1>
             <Pitch />
             <div className={s.actions}>
-              <a className={s.button} href={contact} aria-label="Quiero más consultas comerciales"><span>Quiero más consultas<span className={s.qualifier}> comerciales</span></span> <ArrowIcon /></a>
+              <a className={s.button} href={contact} title="Quiero más consultas comerciales"><span>Quiero más consultas<span className={s.qualifier}> comerciales</span></span> <ArrowIcon /></a>
               <a className={s.link} href="#catalogo">Probar el catálogo <ArrowIcon direction="down" /></a>
             </div>
           </div>
           <Surface>
             <span className={s.race} style={{backgroundImage: "url(" + asset("/media/rodamiento.webp") + ")"}} /><span className={s.shaft} style={{backgroundImage: "url(" + asset("/media/eje.webp") + ")"}} />
             <picture>
-              <source media="(max-width: 480px), (orientation: landscape) and (max-width: 960px)" srcSet={asset("/media/industrial-640.webp") + " 640w, " + asset("/media/industrial-800.webp") + " 800w"} sizes="(orientation: landscape) 38vw, calc(100vw - 60px)" />
+              <source type="image/avif" media="(max-width: 480px)" srcSet={asset("/media/industrial-800-mobile.avif")}/>
+            <source media="(max-width: 480px), (orientation: landscape) and (max-width: 960px)" srcSet={asset("/media/industrial-640.webp") + " 640w, " + asset("/media/industrial-800.webp") + " 800w"} sizes="(orientation: landscape) 38vw, calc(100vw - 60px)" />
               <img src={asset("/media/industrial-1254.webp")} srcSet={asset("/media/industrial-640.webp") + " 640w, " + asset("/media/industrial-1254.webp") + " 1254w"} sizes="(max-width: 760px) 95vw, 55vw" width="1254" height="1254" alt="" fetchPriority="high" />
             </picture>
           </Surface>
@@ -99,7 +102,7 @@ export default function IndustrialPage() {
             {["Rodillos para cintas transportadoras", "Rodillo de acero de 600 mm", "Mecanizado CNC bajo plano"].map((query, index) =>
               <div key={query}><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>{index === 0 ? <TypedSearch query={query} /> : query}</div>
             )}
-          </div><details className={s.expand}><summary>¿Qué encuentra una IA cuando buscan lo que fabricás?</summary><div>“¿Quién fabrica rodillos de acero de 600 mm para cintas?”<Visibility sector="industrial"/></div></details>
+          </div><details className={s.expand}><summary>Si le preguntan a una IA a quién comprarle, ¿aparece tu empresa?</summary><div>“¿Quién fabrica rodillos de acero de 600 mm para cintas?”<Visibility sector="industrial"/></div></details>
           </div>
         </div>
       </section>
@@ -162,6 +165,7 @@ export default function IndustrialPage() {
           <div className={s.quotes}>
             {testimonials.filter(person => ["Pablo Avila", "Rodolfo Merino"].includes(person.name)).map(person =>
               <figure key={person.name}>
+                <Film video={asset(person.video)} name={person.name}/>
                 <blockquote>“{person.quote}”</blockquote>
                 <a className={s.caseLink} href={person.site} target="_blank" rel="noopener noreferrer">
                   {person.name === "Pablo Avila" ? "Explorá las 4 líneas de neumáticos de CYL" : "Mirá las obras de MR en hormigón y metal"} <ArrowIcon />

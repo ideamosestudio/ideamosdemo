@@ -121,14 +121,14 @@ export default function Planner({profiles, goals, company, selected}: Props) {
       </div>
       <div id="diagnostico" className={s.review}>
         <p className={s.label}>Diagnóstico gratuito</p>
-        <h2>¿Dónde perdés <em>consultas?</em></h2>
+        <h2>Mandanos tu web. <em>Te mostramos tres mejoras.</em></h2>
         <p>Pasale tu web al equipo de Ideamos. Revisamos cómo te encuentran, qué entiende un comprador de tu oferta y qué le falta para pedir precio.</p>
         <form onSubmit={event => {
           event.preventDefault();
           const site = publicSite(address.current?.value ?? "");
           setError(!site);
           if (site) measure("diagnosis_request",{placement:source.current});
-          if (site) consult("diagnostico","Hola, Ideamos. Quiero un diagnóstico gratuito de mi web industrial. ¿Qué mejorarían primero para generar más consultas?\n" + site);
+          if (site) consult("diagnostico","Hola, Ideamos. Quiero un diagnóstico gratuito de mi web industrial. ¿Qué tres cambios harían para generar más consultas?\n" + site);
         }}>
           <label htmlFor="industrial-url">Dirección pública de tu web</label>
           <input id="industrial-url" ref={address} required inputMode="url" autoComplete="url" placeholder="tuempresa.com.ar" maxLength={300}

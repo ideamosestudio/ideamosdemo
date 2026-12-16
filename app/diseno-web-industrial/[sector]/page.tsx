@@ -1,3 +1,7 @@
+import Drawing from "./Drawing";
+import Order from "../Order";
+import Film from "../Film";
+import Glyph from "../Glyph";
 import Topics from "../Topics";
 import Approach from "../Approach";
 import Visibility from "../Visibility";
@@ -36,7 +40,7 @@ async function info({params}:Props){
 }
 export async function generateMetadata(props:Props){
   const {item,path,title,image}=await info(props);
-  return createPageMetadata({title:title+" | Ideamos",description:item.lead,path,image,imageAlt:"Diseño de Ideamos para "+(projects.find(p=>p.image===item.project)?.name??"Calltruck")});
+  return {...createPageMetadata({title:title+" | Ideamos",description:item.lead,path,image,imageAlt:"Diseño de Ideamos para "+(projects.find(p=>p.image===item.project)?.name??"Calltruck")}),icons:{icon:asset("/media/industrial/icon.jpg"),apple:asset("/favicon.jpg")}};
 }
 export default async function Sector(props:Props){
   const {item,path,title}=await info(props);
@@ -82,24 +86,28 @@ export default async function Sector(props:Props){
         <div className={s.inner}>
           <p className={s.rubric}>La primera pregunta del cliente</p>
           <h2>{item.question}</h2>
-          <div className={s.steps}>{item.steps.map(([label,body])=><div key={label}><h3>{label}</h3><p>{body}</p></div>)}</div>
-          <details><summary>Ejemplo de consulta</summary>
+          <div className={s.steps}>{item.steps.map(([label,body],i)=><div key={label}>
+              <Glyph icon={i===0?"search":i===1?"settings":"chat"}/>
+              <details><summary>{label}</summary><p>{body}</p></details>
+            </div>)}</div>
+          <Order slug={slug} example={item.example}/>
+          <details><summary>Cómo armamos el recorrido</summary>
             <small>Boceto del recorrido</small>
-            <ol className={s.flow}>{note.flow.map(step=><li key={step}>{step}</li>)}</ol><blockquote>“{item.example}”</blockquote></details>
+            <ol className={s.flow}>{note.flow.map(step=><li key={step}>{step}</li>)}</ol></details>
         </div>
       </section>
   );
   const discovery=(
       <section id="busquedas" className={s.discovery}>
         <div className={s.split}>
-          <div><p className={s.rubric}>Búsquedas en Google y con IA</p><small>Ejemplo de búsqueda</small>
-          <h2>“{copy.search}”</h2><p>{copy.signal}</p>
+          <div><p className={s.rubric}>Búsquedas en Google y con IA</p><h2>Si le preguntan a una IA a quién contratar, ¿aparece tu empresa?</h2>
+          <div className={s.prompt}>“{copy.search}”</div>
           <Visibility sector={slug}/>
             <a href={asset("/blog/"+industrialPosts[2].slug+"/")}>Cómo revisar tu visibilidad <ArrowIcon/></a>
           </div>
           <div>
             <Conversation slug={slug}/>
-            <details><summary>Cómo lo implementaríamos</summary><p>{note.ai}</p></details>
+            <details><summary>Cómo lo implementaríamos</summary><p>{copy.signal}</p><p>{note.ai}</p></details>
           </div>
         </div>
       </section>
@@ -114,19 +122,21 @@ export default async function Sector(props:Props){
             <a href={link}>Ver proyecto <ArrowIcon/></a>
           </div>
         </div>
-        {voice && <figure className={s.inner}><p className={s.rubric}>Más de 10 años de experiencia en diseño web</p><blockquote>“{voice.quote}”</blockquote>
+        {voice && <figure className={s.inner}><Film video={asset(voice.video)} name={voice.name}/><div><p className={s.rubric}>Más de 10 años de experiencia en diseño web</p><blockquote>“{voice.quote}”</blockquote>
           <figcaption className={s.person}><img src={asset(voice.avatar)} width="54" height="54" loading="lazy" alt=""/>
-            <div>{voice.name} · {voice.role}<a data-client={voice.video.split("/").pop()?.split(".")[0]} href={asset(voice.video)}>Ver testimonio <ArrowIcon/></a></div></figcaption></figure>}
+            <div>{voice.name} · {voice.role}<a data-client={voice.video.split("/").pop()?.split(".")[0]} href={asset(voice.video)}>Ver testimonio <ArrowIcon/></a></div></figcaption></div></figure>}
       </section>
   );
   return <>
+    <link rel="preload" as="image" type="image/avif" fetchPriority="high" media="(max-width: 480px)" href={asset("/media/sectores/"+art+"-mobile.avif")}/>
     <SiteHeader solid/>
     <PageStructuredData name={title} description={item.lead} path={path} serviceType={title} audience={item.title} parent={{name:"Diseño web industrial",path:"/diseno-web-industrial/"}} reviewed="2026-12-16"/>
     <main className={s.sector} data-native-scroll data-sector={slug}>
       <Journey message={message} company={item.name} goal="web_sectorial"/>
       <header className={s.hero} id="hero">
         <picture style={{display:"contents"}}>
-          {smallHero&&<source media="(max-width: 480px)" srcSet={asset("/media/sectores/"+art+"-720.webp")}/>}
+          <source type="image/avif" media="(max-width: 480px)" srcSet={asset("/media/sectores/"+art+"-mobile.avif")}/>
+            {smallHero&&<source media="(max-width: 480px)" srcSet={asset("/media/sectores/"+art+"-720.webp")}/>}
           <img className={s.art} src={picture} srcSet={smallHero} sizes={smallHero?"(max-width:850px) 100vw, "+(slug==="logistica"?"100vw":"48vw"):undefined} alt="" width="510" height="510" fetchPriority="high" />
         </picture>
         {slug==="proveedores-industriales" && <img className={s.second} src={asset("/media/sectores/editorial/cyl0.webp")} width="540" height="540" alt="" />}
@@ -167,10 +177,10 @@ export default async function Sector(props:Props){
           <div className={s.insight}>
             <p className={s.rubric}>La mirada de Ideamos</p>
             <h2>{note.opinion}</h2>
-            <p>{note.story}</p>
+            <details><summary>Cómo lo pensamos en Ideamos</summary><p>{note.story}</p></details>
             <p className={s.metric}>{note.measure}</p>
           </div>
-          <div className={s.detailPhoto}>
+          <div className={s.detailPhoto}><Drawing slug={slug}/>
             <img src={asset("/media/sectores/editorial/"+slug+".webp")} width="504" height="504" alt="" loading="lazy" decoding="async"/>
           </div>
         </div>

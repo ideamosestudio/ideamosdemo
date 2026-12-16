@@ -48,3 +48,10 @@
  .approach li img {transition:transform .42s ease}
  .approach li:is(:hover,:active) img {transform:translateY(-5px) rotate(-3deg)}
 }
+.answer {display:grid;grid-template-columns:28px 1fr;gap:4px 8px}
+.answer svg {grid-row:span 2;color:#ff721e}
+.answer span {margin:0}
+.answer svg:nth-of-type(2),.answer span:nth-of-type(2) {margin-top:14px}
+.compare .switcher button {flex:1;padding-inline:6px}
+.compare .switcher {border-radius:34px;background:#8882;padding:4px;gap:2px}
+.compare .switcher button:not([aria-pressed=true]) {border-color:transparent}

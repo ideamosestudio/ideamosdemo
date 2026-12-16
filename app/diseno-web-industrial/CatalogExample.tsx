@@ -1,5 +1,6 @@
 "use client";
 
+import Order from "./Order";
 import { useState } from "react";
 import s from "./industrial.module.css";
 
@@ -61,9 +62,7 @@ export default function CatalogExample() {
       <Switches name="roller-units" label="Cantidad" values={[6,12,24,48]} value={units} change={setUnits} />
       <Switches name="roller-material" label="Material" values={["Acero galvanizado","Acero inoxidable"]} value={finish} change={setFinish} />
     </div>
-    <p className={s.quote} aria-live="polite" aria-atomic="true">
-      <strong>Vista previa del pedido</strong>
-      Quisiera cotizar {units} rodillos RT–{length} de {length} mm en {finish.toLowerCase()}. ¿Qué plazo de entrega tienen?
-    </p>
+    <Order slug="industrial" values={[finish,length+" mm",units+" unidades"]}
+      example={`Quisiera cotizar ${units} rodillos RT–${length} de ${length} mm en ${finish.toLowerCase()}. ¿Qué plazo de entrega tienen?`}/>
   </div>;
 }

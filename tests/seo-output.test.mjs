@@ -496,3 +496,19 @@ test("Las siete páginas industriales incluyen el proceso ilustrado y las pregun
     assert.match(html, slug ? /Base para tu presupuesto/ : /Cotizá tu web/);
   }
 });
+
+test("Cada rubro muestra un ejemplo comercial propio y un testimonio verificable", async () => {
+  const sitemap = await readFile(new URL("sitemap.xml", out), "utf8");
+  const pages = [...sitemap.matchAll(/<loc>https:\/\/ideamos\.com\.ar\/(diseno-web-industrial\/(?:[^/]+\/)?)<\/loc>/g)];
+  const messages = new Set();
+  for (const [,path] of pages) {
+    const html = await readFile(new URL(path + "index.html", out), "utf8");
+    const example = html.split('id="antes-despues"')[1].split("</small>")[0];
+    assert.match(example, /Comparar consultas/);
+    messages.add(example.match(/“([^”]+)”/)[1]);
+    assert.match(html, /media\/industrial\/(mr|cylsa)-video.webp/);
+    const mobile = html.match(/\/media\/[^" ]+-mobile\.avif/)[0];
+    assert.ok((await stat(new URL(mobile.slice(1),out))).size < 55000);
+  }
+  assert.equal(messages.size, 7);
+});

@@ -1,4 +1,5 @@
 "use client";
+import ArrowIcon from "../../../components/ArrowIcon";
 
 import {useState,useRef} from "react";
 import {publicSite} from "../publicSite";
@@ -18,18 +19,19 @@ export default function Brief({title,slug,options}:{title:string;slug:string;opt
     e.preventDefault();
     const url=review?publicSite(address.current?.value??""):"";
     if(review&&!url){setError(true);return;}
-    const request=review?"Quisiera un diagnóstico gratuito de "+url+". ¿Podemos comparar mi web con la competencia y decidir en qué invertir primero?":
+    const request=review?"Quisiera un diagnóstico gratuito de "+url+". ¿Qué tres cambios harían para conseguir mejores consultas?":
       "Quiero cotizar mi sitio. Punto de partida: "+start+". Me interesa: "+(selected.join(", ")||"definir el alcance con ustedes")+". Base de referencia: "+reference(plan)+". ¿Qué plazos y presupuesto estiman?";
     window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Les escribo por diseño web para "+title+". "+request),"_blank","noopener,noreferrer");
     measure("contact_intent",{placement:review?"diagnostico":"cotizador",sector:slug});
   }}>
+    <button className={s.offer} type="button" onClick={()=>{setReview(true);requestAnimationFrame(()=>address.current?.focus())}}>Mandanos tu web. Te mostramos tres mejoras. <span aria-hidden="true"><ArrowIcon direction="down"/></span></button>
     <div className={s.tabs}>
       <button type="button" aria-pressed={!review} onClick={()=>setReview(false)}>Presupuesto</button>
       <button id="diagnostico" type="button" aria-pressed={review} onClick={()=>setReview(true)}>Diagnóstico gratis</button>
     </div>
     {review?<><label>Dirección pública de tu sitio<input ref={address} required inputMode="url" autoComplete="url" maxLength={300} aria-invalid={error} placeholder="tuempresa.com.ar" onChange={()=>setError(false)}/></label>
       {error&&<p role="alert">Ingresá un dominio válido sin usuario ni contraseña.</p>}
-      <p>Comparamos tu web con otras de tu rubro. Te contamos qué puede estar frenando las consultas, qué cambiaríamos primero y qué inversión podés evitar.</p></>:
+      <p>Te mostramos tres mejoras para que te encuentren, entiendan qué ofrecés y puedan pedirte precio.</p></>:
       <><label>¿De dónde partimos?<select value={start} onChange={e=>setStart(e.target.value)}><option>Desde cero</option><option>Rediseño del sitio actual</option><option>Ampliación de la web</option></select></label>
         <fieldset><legend>¿Qué necesitás?</legend>
           {options.map(o=><label key={o}><input type="checkbox" checked={selected.includes(o)} onChange={e=>setSelected(e.target.checked?[...selected,o]:selected.filter(v=>v!==o))}/>{o}</label>)}

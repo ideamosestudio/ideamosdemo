@@ -70,7 +70,7 @@ export default function BrandCarousel() {
                 setPaused(true);
                 event.currentTarget.scrollIntoView({block:"nearest",inline:"center",behavior:"instant"});
               }}>
-              <img src={base+"/media/industrial/"+logo+".webp"} width="145" height="50" alt="" decoding="async" />
+              <img src={base+"/media/industrial/"+logo+".webp"} width="145" height="50" alt="" loading="lazy" fetchPriority="low" decoding="async" />
               {logo==="mr" && <span>MR Ingeniería <small>Estructural</small></span>}
             </a>;
           })}

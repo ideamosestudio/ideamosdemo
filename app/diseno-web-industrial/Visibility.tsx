@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "./Glyph";
 import ArrowIcon from "../../components/ArrowIcon";
 import {useState} from "react";
 import {measure} from "./Journey";
@@ -20,7 +21,7 @@ export default function Visibility({sector}:{sector:keyof typeof examples}) {
   const sample=examples[sector];
   const offset=detail ? 2 : 0;
   return <div className={s.compare} id="busqueda-ia">
-    <strong>Probá qué cambia al darle datos a la IA</strong>
+    <strong>Cambiá lo que publicás y compará la respuesta</strong>
     <div className={s.switcher} role="group" aria-label="Información publicada en la web">
       {["Texto genérico","Ficha técnica"].map((label,i)=>
         <button type="button" key={label} aria-pressed={offset===2*i} onClick={()=>{
@@ -30,8 +31,8 @@ export default function Visibility({sector}:{sector:keyof typeof examples}) {
     </div>
     <div aria-live="polite" aria-atomic="true">
       <div key={offset} className={s.answer}>
-        <span>En tu web</span>“{sample[offset]}”
-        <span>Posible respuesta de la IA</span>{sample[offset+1]}
+        <Glyph icon="search"/><span>En tu web</span><div>“{sample[offset]}”</div>
+        <Glyph icon="ai"/><span>Posible respuesta de la IA</span><div>{sample[offset+1]}</div>
       </div>
     </div>
     <div className={s.note}>Simulación con datos ficticios. No consulta buscadores ni garantiza menciones.</div>
