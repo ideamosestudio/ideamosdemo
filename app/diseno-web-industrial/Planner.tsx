@@ -123,7 +123,7 @@ export default function Planner({profiles, goals, company, selected}: Props) {
         <p className={s.label}>Diagnóstico gratuito</p>
         <h2>Mandanos tu web. <em>Te mostramos tres mejoras.</em></h2>
         <div className={s.team}>
-          <img src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/industrial/retrato-ideamos.webp"} alt="" width="68" height="68" loading="lazy" decoding="async"/>
+          <img src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/industrial/equipo-ideamos.webp"} alt="" width="68" height="68" loading="lazy" decoding="async"/>
           <div><strong>Equipo de Ideamos</strong>
             <p>Revisamos cómo te encuentran, qué entiende tu cliente y qué le falta para pedir precio.</p>
           </div>
