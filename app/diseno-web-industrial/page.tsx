@@ -1,5 +1,5 @@
 import {sectors,sectorPath} from "../../lib/industrial-sectors";
-import {projects} from "../../lib/industrial-cases";
+import BrandCarousel from "./BrandCarousel";
 import { Personalize, Sector, Pitch, SearchDemo, Comparison } from "./Experience";
 import { industrialPosts } from "../../lib/blog-industrial";
 import { testimonials } from "../../lib/testimonials";
@@ -68,14 +68,7 @@ export default function IndustrialPage() {
           </Surface>
         </div>
       </section>
-      <div className={s.brands} role="group" aria-label="Clientes industriales">
-        <div className={s.wrap}>
-          {projects.map((project,i)=><a key={project.image} href={asset("/casos-de-exito/"+project.image+"/")} aria-label={"Ver caso de "+project.name}>
-            <img src={asset("/media/industrial/"+["krk","almat","redmix","cyl","mr"][i]+".webp")} width="145" height="50" alt="" decoding="async" loading="lazy" />
-            {project.image==="mr-ingenieria-estructural" && <span>MR Ingeniería<small>Estructural</small></span>}
-          </a>)}
-        </div>
-      </div>
+      <BrandCarousel />
       <nav className={s.index} aria-label="En esta página">
         <div className={s.wrap}>
           <a href="#seo-industrial">SEO industrial</a>

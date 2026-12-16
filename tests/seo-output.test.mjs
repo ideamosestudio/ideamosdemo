@@ -416,3 +416,12 @@ test("las seis especialidades industriales conectan consulta, proyecto y guía",
   assert.equal(titles.size,6);
   for(const brand of ["almat","krk","cyl","redmix","mr"]) await access(new URL("media/industrial/"+brand+".webp",out));
 });
+
+test("el carrusel de marcas industriales permite pausar y enlaza los cinco casos", async () => {
+  const html = await readFile(new URL("diseno-web-industrial/index.html", out), "utf8");
+  const brands = html.split('aria-label="Clientes industriales"')[1].split("<nav")[0];
+  assert.match(brands, /<button[^>]*aria-label="Pausar carrusel de logos"/);
+  const links = [...brands.matchAll(/<a [^>]*href="[^"]*\/casos-de-exito\/([^/]+)\/"[^>]*tabindex="0"/gi)];
+  assert.deepEqual(links.map(m => m[1]), ["krk-latinoamericana","almat","redmix","cylsa","mr-ingenieria-estructural"]);
+  assert.equal((brands.match(/tabindex="-1"/gi) ?? []).length, 5);
+});

@@ -1,0 +1,22 @@
+.brands {background:linear-gradient(#101011,#181819);border-top:1px solid #ffffff17}
+.frame {width:min(92%,1380px);margin:auto;display:flex;align-items:center;gap:clamp(12px,2vw,32px);padding:24px 0}
+.strip {display:flex;min-width:0;flex:1;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-behavior:auto;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.strip::-webkit-scrollbar {display:none}
+.line {display:flex;flex:none;min-width:100%}
+.line a {display:flex;align-items:center;justify-content:center;flex:1 0 auto;width:208px;min-height:62px;opacity:.84;transition:opacity .2s}
+.line a:hover,.line a:focus-visible {opacity:1}
+.line img {height:42px;width:138px;object-fit:contain;filter:grayscale(1)}
+.line a:last-child img {filter:invert(1);width:32px;margin-right:8px}
+.line span {white-space:nowrap;font:700 16px/1.2 Arial,sans-serif;letter-spacing:-.03em}
+.line small {display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.frame button {order:1;display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff65;background:#ffffff07;color:white;cursor:pointer;padding:0}
+.frame button:hover,.frame button:focus-visible {border-color:#ff792b;color:#ff914f}
+.frame :is(a,button):focus-visible {outline:2px solid #ff914f;outline-offset:-3px}
+@media(max-width:760px){
+ .frame {padding:14px 0}
+ .line a {width:152px;min-height:54px}
+ .line img {width:111px;height:35px}
+ .line a:last-child img {width:23px;margin-right:6px}
+ .line span {font-size:13px}
+ .line small {font-size:9px}
+}
