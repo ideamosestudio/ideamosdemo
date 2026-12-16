@@ -1,7 +1,7 @@
 .gallery {
   --frame: min(38vw, 590px);
   background: radial-gradient(ellipse at 69% 50%, #502c1e, transparent 47%), linear-gradient(120deg, #0a0b0c 32%, #201d1c 73%, #111214);
-  padding: clamp(64px, 6vw, 104px) 0;
+  padding-block: var(--feature-space);
   color: #fff;
   overflow: hidden;
 }
@@ -100,14 +100,14 @@
 .counter b { color:#ff8545; }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 @media(min-width:961px) and (max-height:700px) {
-  .gallery { padding:clamp(44px,8svh,56px) 0 56px; --frame:min(38vw, 510px); }
+  .gallery { --frame:min(38vw, 510px); }
   .heading { margin-bottom:clamp(40px,7.5svh,54px); }
   .gallery .caption h3 { font-size:clamp(32px,3.05vw,46px); margin:17px 0 24px; line-height:1.07; }
   .gallery .caption p { margin-top:14px; line-height:1.6; }
   .links { margin-top:28px; gap:30px; }
 }
 @media(max-width:960px) {
-  .gallery { --frame:min(73vw,460px); padding:38px 0 52px; }
+  .gallery { --frame:min(73vw,460px); }
   .heading { gap:12px; margin-bottom:38px; }
   .gallery .heading h2 { font-size:11px; }
   .gallery[data-ready=true] .slide { grid-template-columns:100%; grid-template-rows:auto 1fr; clip-path:none; align-items:start; }
@@ -139,7 +139,7 @@
   .gallery .heading h2 { max-width:none; }
 }
 @media(max-width:600px) and (max-height:700px) {
-  .gallery { padding:18px 0 28px; --frame:min(58vw,32svh); }
+  .gallery { padding-block:clamp(36px, 7svh, 48px); --frame:min(58vw,32svh); }
   .heading { flex-direction:row; margin-bottom:18px; }
   .gallery .heading h2 { max-width:12ch; font-size:10px; }
   .gallery[data-ready=true] .caption { margin-top:24px; }
