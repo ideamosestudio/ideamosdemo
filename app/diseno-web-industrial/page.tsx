@@ -1,3 +1,4 @@
+import CatalogExample from "./CatalogExample";
 import SiteHeader from "../../components/SiteHeader";
 import { SharedFooter } from "../../components/SharedHomeSections";
 import ArrowIcon from "../../components/ArrowIcon";
@@ -13,10 +14,10 @@ const contact = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURICompone
   "Hola, Ideamos. Quiero conversar sobre el diseño del sitio web de nuestra empresa industrial."
 );
 const path = serviceLinks.industrial.href;
-const description = "Diseño web industrial para fabricantes y proveedores B2B. Catálogos técnicos, obras y pedidos de cotización. Conocé proyectos de Ideamos en Argentina.";
+const description = "Diseñamos páginas web para empresas industriales en Argentina. Explorá proyectos reales y probá cómo un catálogo técnico genera pedidos de cotización B2B.";
 export const metadata = createPageMetadata({
-  title: "Diseño web industrial para fabricantes B2B | Ideamos",
-  description, path,
+  title: "Diseño web industrial B2B en Argentina | Ideamos",
+  description, path, image: "/media/industrial-social.jpg", imageAlt: "Ideamos · Diseño web industrial en Argentina",
 });
 
 const projects = [
@@ -38,9 +39,9 @@ const projects = [
 ];
 
 const steps = [
-  ["Encontrar el producto", "Organizamos el catálogo por aplicación, material o línea de producto. Si el cliente conoce el uso pero todavía no sabe el código de la pieza, también puede encontrarla."],
-  ["Validar la elección", "Reunimos medidas, tolerancias, planos y ejemplos de uso en una ficha que se puede compartir con ingeniería y compras. Tu equipo decide qué información es pública."],
-  ["Pedir una cotización", "La referencia del producto viaja con la consulta. Según tu proceso, sumamos cantidad, destino y fecha de entrega para que ventas pueda responder desde el primer contacto."],
+  ["Por aplicación", "Partimos de las preguntas que recibe ventas. Si un mismo equipo sirve para alimentos y minería, explicamos en qué condiciones funciona y mostramos una instalación de cada rubro."],
+  ["Por modelo o medida", "Creamos páginas para las familias de productos y fichas con texto, medidas y planos. El comprador puede comparar variantes desde el celular y compartir un enlace preciso con ingeniería."],
+  ["Por capacidad de fabricación", "Si trabajás a medida, mostramos procesos, materiales, tolerancias y ejemplos de piezas. Así, quien busca un proveedor puede evaluar si vale la pena enviarte un plano."],
 ];
 
 export default function IndustrialPage() {
@@ -51,11 +52,11 @@ export default function IndustrialPage() {
       <section className={s.hero}>
         <div className={s.wrap}>
           <div className={s.intro}>
-            <p className={s.label}>Diseño web industrial</p>
-            <h1>Tu web, a la<br/>altura de <br/><em>tu industria.</em></h1>
-            <p className={s.lead}>Diseñamos sitios para que tus clientes entiendan qué fabricás, encuentren la especificación que buscan y te pidan una cotización con los datos que necesitás.</p>
+            <p className={s.label}>Ideamos · Argentina</p>
+            <h1>Diseño web <br/><em>industrial.</em></h1>
+            <p className={s.lead}>Diseñamos sitios para fabricantes y proveedores B2B. Tu cliente encuentra la pieza que busca y tu equipo recibe un pedido con modelo, medidas y cantidad.</p>
             <div className={s.actions}>
-              <a className={s.button} href={contact}>Hablemos de tu proyecto <ArrowIcon /></a>
+              <a className={s.button} href={contact}>Cotizá tu sitio web <ArrowIcon /></a>
               <a className={s.link} href="#proyectos">Ver trabajos <ArrowIcon direction="down" /></a>
             </div>
           </div>
@@ -67,26 +68,38 @@ export default function IndustrialPage() {
       <section className={s.process}>
         <div className={s.wrap}>
           <div>
-            <p className={s.label}>La compra industrial</p>
-            <h2>Antes de hablar con ventas, tu cliente ya está comparando.</h2>
-            <p className={s.body}>Imaginá que un jefe de mantenimiento necesita reemplazar una pieza. Tiene las medidas, una foto y una línea de producción parada. ¿Qué tendría que encontrar en tu web para llamarte?</p>
+            <p className={s.label}>SEO para empresas industriales</p>
+            <h2>¿Cómo te busca alguien que todavía no conoce tu marca?</h2>
+            <p className={s.body}>Un responsable de mantenimiento escribe “rodillos de acero para cinta transportadora”. Si tu web solo dice “soluciones integrales para la industria”, le cuesta saber si llegó al lugar indicado.</p>
+            <a className={s.link} href={asset("/posicionamiento-web/")}>Cómo trabajamos el posicionamiento SEO <ArrowIcon /></a>
           </div>
           <ol>{steps.map(([title, copy], i) => <li key={title}>
             <span>0{i + 1}</span><div><h3>{title}</h3><p>{copy}</p></div>
           </li>)}</ol>
         </div>
       </section>
+      <section className={s.example} id="catalogo">
+        <div className={s.wrap}>
+          <div>
+            <p className={s.label}>Catálogo técnico interactivo</p>
+            <h2>La diferencia entre “¿precio?” y un pedido que podés cotizar.</h2>
+            <p className={s.body}>Probá cambiar el largo, el material o la cantidad. Mirá cómo se arma la consulta que recibiría tu equipo comercial.</p>
+            <p className={s.note}>Es una demostración con un producto ficticio. No se envían datos.</p>
+          </div>
+          <CatalogExample />
+        </div>
+      </section>
       <section className={s.work} id="proyectos">
         <div className={s.wrap}>
           <p className={s.label}>Proyectos de Ideamos</p>
-          <h2>Tres industrias.<br/>Tres formas de elegir.</h2>
+          <h2>Sitios web industriales <br/>que diseñamos.</h2>
           <div className={s.grid}>
             {projects.map(project => <article key={project.image}>
               <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={"Ver el sitio de " + project.name + " (nueva pestaña)"}>
                 <div className={s.shot}>
                   <img src={asset("/portfolio/assets/thumbLarge-" + project.image + ".webp")}
                     srcSet={asset("/portfolio/assets/thumb-" + project.image + ".webp") + " 480w, " + asset("/portfolio/assets/thumbLarge-" + project.image + ".webp") + (project.image === "krk-latinoamericana" ? " 1100w" : " 1200w")}
-                    sizes="(max-width: 760px) 90vw, 30vw" alt="" width="1200" height="833" loading="lazy" decoding="async" />
+                    sizes="(max-width: 760px) 90vw, 30vw" alt={`Portada del sitio de ${project.name} · ${project.sector}`} width="1200" height="833" loading="lazy" decoding="async" />
                 </div>
                 <span className={s.sector}>{project.sector}</span>
                 <h3>{project.name}<ArrowIcon /></h3>
@@ -97,16 +110,30 @@ export default function IndustrialPage() {
           <a className={s.link} href={asset("/portfolio/")}>Explorá el portfolio completo <ArrowIcon direction="right" /></a>
         </div>
       </section>
+      <section className={s.process}>
+        <div className={s.wrap}>
+          <div>
+            <p className={s.label}>Del proyecto a los resultados</p>
+            <h2>¿Qué incluye el diseño de tu web industrial?</h2>
+            <p className={s.body}>Definimos el alcance con tu equipo. Para un fabricante con cientos de referencias, el desafío suele ser ordenar el catálogo. Para un taller que produce bajo plano, puede alcanzar con mostrar capacidad instalada y trabajos terminados.</p>
+          </div>
+          <ol>
+            <li><span>01</span><div><h3>Contenido técnico</h3><p>Revisamos catálogos, fotos y consultas con ingeniería y ventas. Redactamos una primera ficha y la validamos con quienes conocen el producto.</p></div></li>
+            <li><span>02</span><div><h3>Diseño y desarrollo</h3><p>Diseñamos el recorrido en celular y escritorio. Según el proyecto, sumamos filtros, descargas, un panel de edición o un pedido con varios productos.</p></div></li>
+            <li><span>03</span><div><h3>Medición de consultas</h3><p>Podemos medir qué búsquedas traen visitas desde Google y qué fichas generan contactos. Después, ventas confirma cuáles llegaron a presupuesto para decidir qué líneas conviene ampliar.</p></div></li>
+          </ol>
+        </div>
+      </section>
+      <ServiceGuide service="industrial" />
       <section className={s.invite}>
         <div className={s.wrap}>
           <h2>¿Nos mostrás<br/>qué fabricás?</h2>
           <div>
-            <p>Traé a la primera charla una ficha técnica y una consulta habitual. Con eso podemos pensar juntos cómo presentar tu producto y qué pedirle al cliente para cotizar.</p>
+            <p>Mandanos por WhatsApp el enlace a tu web o una ficha de producto. En la primera charla vemos cómo lo buscaría un cliente y qué información necesita para pedirte presupuesto.</p>
             <a className={s.button} href={contact}>Coordinar una asesoría sin cargo <ArrowIcon /></a>
           </div>
         </div>
       </section>
-      <ServiceGuide service="industrial" />
     </main>
     <SharedFooter />
   </>;

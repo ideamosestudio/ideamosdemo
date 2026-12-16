@@ -3,6 +3,8 @@ export const serviceGuides = {
     title: "Antes de diseñar tu sitio industrial",
     intro: "Decisiones que conviene tomar con las áreas de ingeniería, ventas y marketing antes de armar el catálogo.",
     questions: [
+      ["¿Cuánto cuesta una página web industrial?", "El presupuesto depende de cuántos tipos de ficha hay que diseñar, cómo están organizados los datos y qué sistemas hay que conectar. Cargar cien referencias desde una planilla ordenada puede llevar menos trabajo que reconstruir veinte fichas desde planos y fotos."],
+      ["¿Podemos rediseñar el sitio sin perder posiciones en Google?", "Antes de migrar, revisamos qué páginas y archivos reciben visitas y enlaces. Conservamos las direcciones útiles, redirigimos las que cambian a su equivalente y controlamos la indexación en Search Console. Las posiciones pueden variar durante la migración."],
       ["¿Podemos empezar con una sola línea de productos?", "Sí. Elegimos una familia representativa, definimos los campos de la ficha técnica y probamos el recorrido hasta la cotización. Esa primera línea sirve de modelo para incorporar las demás."],
       ["¿Qué hacemos si hoy tenemos todo el catálogo en PDF?", "Revisamos los archivos con tu equipo. Llevamos al sitio los datos que el comprador necesita buscar y comparar, y dejamos los planos o manuales como descargas cuando corresponde."],
       ["¿Podemos recibir pedidos de cotización sin publicar precios?", "Sí. Podemos asociar la consulta a un producto o a una selección de referencias. Tu equipo calcula el valor según volumen, especificaciones y condiciones de entrega."],

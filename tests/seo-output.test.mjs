@@ -57,7 +57,7 @@ test("las guías comerciales son HTML indexable y enlazan recursos reales", asyn
     assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, file);
     assert.match(html, /aria-label="(?:Servicios y recursos relacionados|Explorar servicios de Ideamos)"/, file);
     if (file !== "index.html") {
-      const count = file === "diseno-web-industrial/index.html" ? 5 : 4;
+      const count = file === "diseno-web-industrial/index.html" ? 7 : 4;
       assert.equal((html.match(/<details class="service-faq__item"/g) ?? []).length, count, file);
       assert.equal((html.match(/<details class="service-faq__resource-toggle"/g) ?? []).length, 1, file);
       assert.equal((html.match(/<details\b[^>]*\bopen=""/g) ?? []).length, 1, file);
@@ -122,7 +122,7 @@ test("el sitemap enlaza archivos publicados y usa fechas de contenido", async ()
     const path = new URL(url).pathname.replace(/^\//, "");
     await access(new URL(`${path}index.html`, out));
   }
-  assert.equal((xml.match(/<lastmod>/g) ?? []).length, 16);
+  assert.equal((xml.match(/<lastmod>/g) ?? []).length, 17);
   assert.doesNotMatch(xml, /2026-10-01|portfoliotest/);
 });
 
@@ -267,4 +267,15 @@ test("reCAPTCHA no superpone el badge y conserva su aviso visible y protección"
     assert.match(html, /href="https:\/\/policies.google.com\/privacy"/, file);
     assert.match(html, /href="https:\/\/policies.google.com\/terms"/, file);
   }
+});
+
+test("la página industrial presenta el ejemplo y metadatos propios en HTML", async () => {
+  const html = await readFile(new URL("diseno-web-industrial/index.html", out), "utf8");
+  const main = html.split("<main")[1].split("</main>")[0];
+  assert.match(main, /<h1>Diseño web .*industrial\./);
+  assert.match(main, /id="catalogo"/);
+  assert.match(main, /Vista previa del pedido/);
+  assert.match(main, /href="[^"]*\/posicionamiento-web\/"/);
+  assert.match(html, /property="og:image" content="https:\/\/ideamos\.com\.ar\/media\/industrial-social\.jpg"/);
+  await access(new URL("media/industrial-social.jpg", out));
 });

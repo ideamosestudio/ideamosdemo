@@ -9,6 +9,7 @@ export const dynamic = "force-static";
 const lastModified: Record<string, string> = {
   "/": "2026-10-22",
   "/diseno-web-autoadministrable/": "2026-10-22",
+  "/diseno-web-industrial/": "2026-12-16",
   "/tiendas-online/": "2026-10-22",
   "/marketing-digital/": "2026-10-22",
   "/posicionamiento-web/": "2026-10-22",
