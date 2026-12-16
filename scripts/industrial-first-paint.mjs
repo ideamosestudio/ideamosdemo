@@ -37,7 +37,7 @@ function startIndustrialPage(chunks) {
 
 const root = new URL("../out/diseno-web-industrial/", import.meta.url);
 const directories = (await readdir(root, {withFileTypes:true})).filter(e => e.isDirectory());
-for (const file of ["index.html", ...directories.map(e => e.name + "/index.html")]) {
+for (const file of ["index.html", "../rediseno-web/index.html", ...directories.map(e => e.name + "/index.html")]) {
   const path = new URL(file, root);
   const html = await readFile(path, "utf8");
   // Restrict this to the exact, unadorned local async tags produced by Next.

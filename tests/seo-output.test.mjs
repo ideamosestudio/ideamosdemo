@@ -16,6 +16,7 @@ const pagePaths = [
   ["testimonios/index.html", "https://ideamos.com.ar/testimonios/"],
   ["portfolio/index.html", "https://ideamos.com.ar/portfolio/"],
   ["contacto/index.html", "https://ideamos.com.ar/contacto/"],
+  ["rediseno-web/index.html", "https://ideamos.com.ar/rediseno-web/"],
 ];
 
 test("cada página pública tiene título, descripción y canonical", async () => {
@@ -122,7 +123,7 @@ test("el sitemap enlaza archivos publicados y usa fechas de contenido", async ()
     const path = new URL(url).pathname.replace(/^\//, "");
     await access(new URL(`${path}index.html`, out));
   }
-  assert.equal((xml.match(/<lastmod>/g) ?? []).length, 39);
+  assert.equal((xml.match(/<lastmod>/g) ?? []).length, 40);
   assert.doesNotMatch(xml, /2026-10-01|portfoliotest/);
 });
 
@@ -550,4 +551,19 @@ test("Las portadas industriales mantienen los enlaces accesibles y cargan los m�
       assert.ok(!html.includes('<script src="' + url + '"'));
     }
   }
+});
+
+test("Rediseño web vincula el comparador, las preguntas y los casos publicados", async () => {
+  const html = await readFile(new URL("rediseno-web/index.html", out), "utf8");
+  const main = html.split("<main")[1].split("</main>")[0];
+  assert.equal((main.match(/<h1\b/g) ?? []).length, 1);
+  assert.match(html, /"@type":"Service"/);
+  assert.match(html, /data-industrial-start/);
+  assert.match(main, /type="range"/);
+  assert.match(main, /https:\/\/wa.me\//);
+  for (const id of ["almat","krk-latinoamericana","redmix"]) assert.ok(main.includes("/casos-de-exito/"+id+"/"));
+  const faq = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m=>JSON.parse(m[1])).find(v=>v["@type"]==="FAQPage");
+  assert.equal(faq.mainEntity.length,6);
+  for(const item of faq.mainEntity) assert.ok(main.includes(item.name) && main.includes(item.acceptedAnswer.text));
+  assert.ok((await readFile(new URL("diseno-web-autoadministrable/index.html",out),"utf8")).includes('/rediseno-web/'));
 });

@@ -1,0 +1,100 @@
+.page {--accent:#ff671d;--display:"Gilroy ExtraBold",Arial,sans-serif;color:#161616;background:#f8f7f4;font:400 18px/1.54 Arial,sans-serif}
+.page :is(section,header){padding:clamp(72px,8vw,135px) 0;scroll-margin-top:64px}
+.grid,.wrap{width:min(86%,1280px);margin:auto}
+.grid{display:grid;grid-template-columns: .87fr 1.13fr;gap:7%;align-items:center}
+.page :is(h2,h3,.headline){font:800 clamp(42px,4.4vw,72px)/1.03 var(--display);letter-spacing:-.045em;text-wrap:balance;margin:0}
+.page h3{font-size:clamp(25px,2vw,34px)}
+.page p{margin:18px 0 0;max-width:52ch;text-wrap:pretty}
+.page .label{display:flex;align-items:center;gap:13px;margin:0 0 25px;text-transform:uppercase;font:700 12px/1.4 Poppins,Arial,sans-serif;letter-spacing:.13em}
+.label:before{content:"";width:32px;height:3px;background:var(--accent)}
+.page a{color:inherit;text-decoration:none}
+.page :is(a,button,summary){transition:color .22s,background .22s,transform .22s;cursor:pointer}
+.page :focus-visible{outline:3px solid #2983ea;outline-offset:5px}
+.page .hero,.page .cases,.page .guide{color:white;background:#080808}
+.page .hero{padding:100px 0 36px;background:#030303}
+.hero .grid{min-height:min(820px,100svh - 136px);grid-template-columns:1fr 1fr;gap:1%}
+.hero .headline{font-size:clamp(60px,min(7.4vw,12.6svh),124px);line-height:.97}
+.hero em{color:var(--accent);font-style:normal}
+.hero .headline+p{color:#dedede;max-width:42ch;font-size:clamp(18px,1.45vw,23px)}
+.hero img{width:100%;max-height:78svh;object-fit:contain;mix-blend-mode:screen}
+.links{display:flex;align-items:center;gap:18px 28px;flex-wrap:wrap;margin-top:30px}
+.page :is(.links a,.textLink,.cta),.figure button{font:800 16px/1.25 var(--display);display:inline-flex;align-items:center;min-height:44px}
+.page .cta{padding:17px 25px;border-radius:50px;background:var(--accent);color:#080808;gap:16px}
+.page .textLink{margin-top:20px;border-bottom:1px solid #aaa}
+.figure{min-width:0;margin:0}
+.slider{position:relative;aspect-ratio:1366/768;box-shadow:0 18px 45px #100a051a}
+.slider img,.slider input{position:absolute;width:100%;height:100%;inset:0;border-radius:13px;margin:0}
+.slider input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+.slider:focus-within{outline:3px solid #2674c7;outline-offset:6px}
+.slider span{position:absolute;height:100%;width:2px;background:var(--accent);display:grid;place-items:center}
+.slider b{font:bold 23px Arial;position:absolute;display:grid;place-items:center;width:46px;aspect-ratio:1;background:var(--accent);color:black;border-radius:50%}
+.figure figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-size:14px}
+.figure button,.guide button{border:0;background:none;color:inherit;padding:0}
+.page .guide{background:radial-gradient(ellipse at 82% 10%,#41210f,transparent 46%),#161616}
+.guide button{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;border-bottom:1px solid #555;padding:18px 0;gap:16px;font:800 20px/1.2 var(--display);color:#d1cfce}
+.guide h2{margin-bottom:22px}
+.guide button[aria-pressed=true],.pair b{color:#ff8545}
+.guide button[aria-pressed=true] span{transform:rotate(45deg)}
+.answer{background:#fffaf4;color:#141414;border-radius:20px;padding:clamp(30px,4vw,62px)}
+.answer h3{font-size:clamp(32px,3vw,52px)}
+.answer .cta,.close .cta{margin-top:25px}
+.steps,.pair{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:50px}
+.steps>div{border-top:1px solid #bbb;padding:20px 0}
+.steps b,.pair b{display:block;font:700 13px Poppins,Arial,sans-serif;letter-spacing:.12em;margin-bottom:20px;text-transform:uppercase}
+.steps b{color:#a43b00}
+.steps p,.pair p{margin-top:12px;font-size:17px}
+.pair{grid-template-columns:1fr 1fr}
+.pair img{border-radius:14px;width:100%;aspect-ratio:1.95;object-position:top;object-fit:cover;margin-bottom:26px;transition:transform .4s}
+.pair p{color:#ccc}
+.page details{border-top:1px solid #c5c5c5}
+.page summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;font:800 clamp(20px,1.7vw,27px)/1.2 var(--display);padding:23px 0;letter-spacing:-.025em}
+.page summary::-webkit-details-marker{display:none}
+.page summary:after{content:"+";color:#b94100;font-size:26px}
+.page details[open] summary:after{content:"−"}
+.page details p{margin:0 0 24px}
+.page .close{background:var(--accent);color:#090909}
+.close .cta{background:#101010;color:white}
+@media(hover:hover){
+ .page .cta:hover{transform:translateY(-3px);background:white;color:black;box-shadow:0 3px 20px #0002}
+ .pair a:hover img{transform:translateY(-6px)}
+ .page .textLink:hover,.figure button:hover{color:#ac3800}
+ .guide button:hover,.links a+a:hover{color:#ff8643}
+}
+@media(max-width:850px){
+ .page{font-size:17px}
+ .grid,.wrap{width:88%}
+ .page :is(section,header){padding:64px 0}
+ .grid,.hero .grid,.steps,.pair{grid-template-columns:1fr;gap:34px}
+ .page .hero{padding:100px 0 20px}
+ .hero .grid{min-height:0;gap:18px}
+ .hero .headline{font-size:clamp(46px,14.4vw,85px)}
+ .hero img{height:clamp(200px,36svh,420px)}
+ .page :is(h2){font-size:clamp(35px,9.2vw,52px)}
+ .page .label{font-size:11px;margin-bottom:18px}
+ .links{gap:8px 17px;margin-top:20px}
+ .hero .headline+p{font-size:17px;line-height:1.45}
+ .page .cta{padding:15px 18px;gap:9px}
+ .page :is(.links a,.cta){font-size:14px}
+ .steps,.pair{margin-top:34px}
+ .steps{gap:12px}
+ .steps b{margin-bottom:10px}
+ .answer{padding:26px 21px}
+ .guide button{font-size:18px}
+ .slider b{width:35px;font-size:19px}
+ .figure figcaption{font-size:12px}
+ .page .close{padding-bottom:100px}
+}
+@media(max-width:370px){.links{flex-direction:column;align-items:flex-start}.page .hero{padding-top:86px}}
+@media(prefers-reduced-motion:reduce){.page *{transition:none!important}}
+:global(#site-root) .page section :is(h2,h3,p,.pair b){text-align:left!important}
+:global(#site-root) .page :is(.steps,.pair) h3{font-size:clamp(25px,2vw,34px)!important;line-height:1.12!important}
+:global(#site-root) .page .answer h3{font-size:clamp(31px,3vw,48px)!important}
+.page a svg{display:inline-block;vertical-align:middle}
+.links a+a,.page .textLink{gap:7px}
+.guide button span{flex:none}
+@media(max-width:430px){
+ .links{gap:4px 12px}
+ .links .cta{padding:14px 15px}
+ .page .links a{font-size:13px}
+ .hero img{height:clamp(182px,calc(100svh - 490px),328px)}
+}

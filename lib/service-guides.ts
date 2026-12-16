@@ -22,7 +22,7 @@ export const serviceGuides = {
       ["¿Cuánto cuesta y cuánto tarda una página web?", "El costo y el plazo dependen de la cantidad de páginas, los textos e imágenes disponibles, las integraciones y las revisiones. Para cotizar tu web, contanos qué necesita resolver tu empresa y si ya tenés un dominio o un sitio existente."],
       ["¿La web incluye posicionamiento en Google?", "La estructura, los títulos y el contenido son la base para que Google entienda tu web. Definimos ese alcance en la propuesta. Competir por búsquedas comerciales requiere además un trabajo sostenido de SEO; publicar el sitio no garantiza una posición determinada."],
     ],
-    related: ["industrial", "shop", "seo"],
+    related: ["rediseno", "industrial", "shop", "seo"],
   },
   shop: {
     title: "Antes de lanzar tu tienda",
@@ -61,6 +61,7 @@ export const serviceGuides = {
 
 export type ServiceGuideKey = keyof typeof serviceGuides;
 export const serviceLinks = {
+  rediseno: { href: "/rediseno-web/", label: "Rediseño de páginas web" },
   industrial: { href: "/diseno-web-industrial/", label: "Diseño web industrial" },
   web: { href: "/diseno-web-autoadministrable/", label: "Diseño web profesional para empresas" },
   shop: { href: "/tiendas-online/", label: "Desarrollo de tiendas online" },

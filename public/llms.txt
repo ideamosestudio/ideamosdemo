@@ -10,6 +10,7 @@ Información oficial del estudio. Idioma principal: español de Argentina. Sitio
 - [Inicio](https://ideamos.com.ar/): Presentación del estudio, experiencia, servicios y proyectos.
 - [Portfolio](https://ideamos.com.ar/portfolio/): Proyectos de diseño web y tiendas online realizados por Ideamos.
 - [Diseño web](https://ideamos.com.ar/diseno-web-autoadministrable/): Sitios web profesionales orientados a confianza, consultas y ventas.
+- [Rediseño de páginas web](https://ideamos.com.ar/rediseno-web/): Evaluación del sitio actual, rediseño, migración SEO y comparación de portadas de Redmix.
 - [Diseño web industrial](https://ideamos.com.ar/diseno-web-industrial/): Catálogos técnicos y solicitudes de cotización para fabricantes y proveedores B2B.
 - [Tiendas online](https://ideamos.com.ar/tiendas-online/): Ecommerce profesional, administrable y sin comisiones de Ideamos por venta.
 - [Marketing digital](https://ideamos.com.ar/marketing-digital/): Estrategias digitales para generar leads y ventas.
