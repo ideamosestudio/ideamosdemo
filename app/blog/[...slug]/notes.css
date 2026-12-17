@@ -1,0 +1,20 @@
+.blog-article .work-note{background:#fff;border-top:3px solid #ff681d;padding:clamp(18px,3vw,36px);margin:34px 0}
+.work-note small{font:700 12px Poppins,Arial;color:#a33b04;letter-spacing:.1em;text-transform:uppercase}
+.blog-article .work-note h3{font:800 clamp(26px,3vw,39px)/1.08 "Gilroy ExtraBold",Arial;letter-spacing:-.035em;margin:14px 0}
+.blog-article .work-note ol{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0}
+.blog-article .work-note li{font:600 16px/1.4 Arial;border-top:1px solid #ccc;padding:14px 0}
+.work-note li span{display:block;color:#af3e00;font:800 23px "Gilroy ExtraBold",Arial;margin-bottom:6px}
+.work-note summary,.work-note output{display:block;background:#151515;color:#fff;padding:15px;font:600 16px Poppins,Arial}
+.work-note summary{cursor:pointer;display:list-item}
+.work-note label,.work-note input{display:block;font:16px/1.4 Arial;color:#161616;margin:14px 0;width:100%}
+.work-note input{padding:12px;background:#fafafa;border:1px solid #aaa;box-sizing:border-box}
+@media(max-width:600px){.blog-article .work-note ol{grid-template-columns:1fr;gap:0}.blog-article .work-note li{display:flex;gap:12px;align-items:baseline;padding:10px 0}.blog-reading .blog-toc{position:static}}
+.blog-heading[data-feature=true]{padding-inline:max(6vw,(100vw - 1240px)/2);background:#101010}
+.blog-heading[data-feature=true] h1{font:800 clamp(32px,3.8vw,62px)/1.04 "Gilroy ExtraBold",Arial;letter-spacing:-.04em;text-wrap:balance}
+.blog-heading[data-feature=true] .blog-cover{margin:20px 0 0;border-radius:0}
+.platform-table{table-layout:fixed;width:100%;border-collapse:collapse;overflow-wrap:anywhere;font:15px/1.5 Arial;text-align:left}
+.platform-table caption{font:800 24px "Gilroy ExtraBold",Arial;text-align:left;margin-bottom:18px}
+.platform-table :is(th,td){border-bottom:1px solid #ccc;padding:12px 6px;vertical-align:top}
+.platform-table thead{color:#fff;background:#161616}
+@media(min-width:960px){.blog-heading[data-feature=true]{display:grid;grid-template-columns:48% 47%;column-gap:5%}.blog-heading[data-feature=true]>*{margin-inline:0;max-width:none}.blog-heading[data-feature=true] .blog-crumbs{grid-column:1/-1}.blog-heading[data-feature=true] .blog-cover{grid-area:2/2/6/3;align-self:center;margin:0}}
+@media(max-width:600px){.blog-heading[data-feature=true] .blog-crumbs span:last-child{display:none}.blog-heading[data-feature=true] .blog-crumbs{margin-bottom:20px}.blog-heading[data-feature=true] .blog-intro{font-size:16px;line-height:1.48}.platform-table{font-size:13px}}

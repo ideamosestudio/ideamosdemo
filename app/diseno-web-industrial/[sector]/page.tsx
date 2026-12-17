@@ -53,6 +53,7 @@ export default async function Sector(props:Props){
   const chat="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
   const slug=item.slug as keyof typeof content;
   const copy=content[slug];
+  const call={metalurgicas:"Cotizar mi web de taller",constructoras:"Mostrar mis obras","empresas-de-ingenieria":"Presentar mi estudio","fabricantes-de-maquinaria":"Planear mi catálogo","proveedores-industriales":"Organizar mis productos",logistica:"Recibir pedidos de tarifa"}[slug];
   const related={
     metalurgicas:"fabricantes-de-maquinaria",constructoras:"empresas-de-ingenieria",
     "fabricantes-de-maquinaria":"metalurgicas","empresas-de-ingenieria":"constructoras",
@@ -131,7 +132,7 @@ export default async function Sector(props:Props){
     <link rel="preload" as="image" type="image/avif" fetchPriority="high" media="(max-width: 480px)" href={asset("/media/sectores/"+art+"-mobile.avif")}/>
     <SiteHeader solid/>
     <PageStructuredData name={title} description={item.lead} path={path} serviceType={title} audience={item.title} parent={{name:"Diseño web industrial",path:"/diseno-web-industrial/"}} reviewed="2026-12-16"/>
-    <main className={s.sector} data-native-scroll data-sector={slug}>
+    <main id="inicio" className={s.sector} data-native-scroll data-sector={slug}>
       <Journey message={message} company={item.name} goal="web_sectorial"/>
       <header className={s.hero} id="hero">
         <picture style={{display:"contents"}}>
@@ -144,12 +145,15 @@ export default async function Sector(props:Props){
           <path strokeDasharray="5 4" d="M240 12V282M40 254V297M440 254V297M18 113H460"/>
           <path stroke="#ff681d" strokeWidth="2" d="M40 280H440M48 272L32 288M448 272L432 288"/>
         </svg>}
+        <svg className={s.annotation} aria-hidden="true" viewBox="0 0 480 94" fill="none" stroke="#ff792a" strokeWidth="1.6">
+          {slug==="logistica"?<><path d="M6 70H94L150 22H258L310 66H470" strokeDasharray="6 5"/>{[[6,70],[150,22],[310,66],[470,66]].map(([x,y])=><circle key={x} cx={x} cy={y} r="5" fill="#ff792a"/>)}</>:slug==="constructoras"?<path d="M5 86H475M85 86V42L223 9L359 46V86M85 42L216 64L359 46M216 64V86M135 52V86M293 56V86"/>:slug==="proveedores-industriales"?Array.from({length:49},(_,i)=><path key={i} strokeWidth={i%4+1} d={`M${217+i*5} 28V${i%6?73:84}`}/>):slug==="fabricantes-de-maquinaria"?<>{[0,1,2,3,4].map(i=><ellipse key={i} cx={164+54*i} cy="47" rx={12+2*i} ry={22+i*5}/>)}<path d="M60 47H460" strokeDasharray="9 4"/></>:<path d="M22 16v65m0-19h436M458 16v65M12 72l20-20m416 20 20-20M90 52v10m75-10v10m75-10v10m75-10v10m75-10v10"/>}
+        </svg>
         <div className={s.inner}>
           <h1 className={s.rubric}>{title}</h1>
           <p className={s.headline}>{copy.headline} <em>{copy.accent}</em></p>
           <p className={s.lead}>{item.lead}</p>
           <div className={s.actions}>
-            <a className={s.cta} href="#cotizador">Cotizar mi web <ArrowIcon direction="down"/></a>
+            <a className={s.cta} href="#cotizador">{call} <ArrowIcon direction="down"/></a>
             <a href="#demo">Probar la demo <ArrowIcon direction="down"/></a>
           </div>
         </div>

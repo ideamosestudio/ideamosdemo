@@ -735,3 +735,12 @@
 @media(max-width:720px){.quotes{grid-template-columns:100%;gap:26px}}
 .page .faq {background:#f6f5f2;padding-bottom:clamp(42px,5vw,86px)}
 :global(#site-root) .page .faq :global(.service-faq) {padding-bottom:10px}
+.assembly picture:nth-child(2) img,.assembly picture:nth-child(3) img{display:none}
+@supports (animation-timeline:view()){
+@media(prefers-reduced-motion:no-preference){
+.assembly picture:nth-child(n) img{display:block;position:absolute;left:0;top:0;animation:openBearing linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+.assembly picture:first-child img{clip-path:polygon(0 0,100% 0,100% 40%,80% 40%,75% 36%,25% 36%,20% 40%,0 40%);--offset:5%}
+.assembly picture:nth-child(2) img{clip-path:polygon(0 40%,20% 40%,25% 36%,75% 36%,80% 40%,100% 40%,100% 60%,82% 60%,74% 64%,26% 64%,18% 60%,0 60%);--offset:0%}
+.assembly picture:nth-child(3) img{clip-path:polygon(0 60%,18% 60%,26% 64%,74% 64%,82% 60%,100% 60%,100% 100%,0 100%);--offset:-5%}
+@keyframes openBearing{from{translate:0 var(--offset)}to{translate:0 0}}
+}}

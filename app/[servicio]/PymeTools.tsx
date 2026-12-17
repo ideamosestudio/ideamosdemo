@@ -51,11 +51,12 @@ export function Advisor(){
  const ready=answers.every(Boolean);
  const checkout=sale===questions[1][3];
  const catalog=offer===questions[0][3]&&!checkout;
- const index=checkout?2:offer===questions[0][1]?0:1;
+ const [extended,extend]=useState(false);
+ const index=checkout?(extended?3:2):offer===questions[0][1]?0:1;
  const plan=planPrices[index];
  const label=catalog?"Catálogo con solicitud de presupuesto":plan.name;
  const explanation=catalog?"Organizamos las fichas por categoría y pedimos cantidades antes de cotizar. El valor depende de la cantidad de productos y de cómo los cargás.":
- checkout?"Tu cliente puede elegir, pagar y dejar los datos de entrega. La tienda base contempla hasta diez categorías.":
+ checkout&&extended?"La tienda pyme contempla hasta 40 categorías. Si necesitás más, revisamos el catálogo antes de cotizar.":checkout?"Tu cliente puede elegir, pagar y dejar los datos de entrega. La tienda base contempla hasta diez categorías.":
  index===0?"Concentrá el servicio, un trabajo y el contacto en una sola página para compartir.":"Dale a cada especialidad su propio enlace para que el cliente llegue al servicio que busca. Este plan contempla hasta cuatro páginas.";
  const note=current===questions[2][2]?" Primero revisemos qué páginas de tu sitio conviene conservar.":current===questions[2][1]?" Podés empezar con fotos y consultas de tus redes.":" Empecemos con un pedido típico de tu negocio.";
  const message=["Hola, Ideamos. Quiero una propuesta para mi pyme.",...answers.map((a,i)=>questions[i][0]+" "+a+"."),"Me interesa la opción «"+label+"»."].join("\n");
@@ -77,6 +78,7 @@ export function Advisor(){
     }}><option value="">Elegí una opción</option>{options.map(option=><option key={option}>{option}</option>)}</select>
    </label>)}
     <div aria-live="polite">{ready&&<div className={s.recommend}>
+     {checkout&&<label>Familias de productos<select value={extended?"1":"0"} onChange={e=>{extend(e.target.value==="1");choose(null)}}><option value="0">Hasta 10 categorías</option><option value="1">Entre 11 y 40 categorías</option></select></label>}
      <h3>{label}</h3><p>{explanation}{note}</p>
      <strong>{catalog?"Cotización a medida":"Desde "+plan.price}</strong>
      <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Pedir esta propuesta <ArrowIcon/></a>

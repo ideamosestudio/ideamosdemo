@@ -1,211 +1,838 @@
 "use client";
-import {useEffect,useState} from "react";
+import { useEffect, useState } from "react";
 import ArrowIcon from "../../components/ArrowIcon";
-import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
+import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
 import ContactLeadForm from "../../components/ContactLeadForm";
-import {Calendar,SeoCheck} from "./Scenes";
-import {editorial} from "./editorial";
+import { Calendar, SeoCheck } from "./Scenes";
+import { editorial } from "./editorial";
 import s from "./lab.module.css";
 import p from "./page.module.css";
 
-const money=(n:number)=>"$ "+n.toLocaleString("es-AR",{maximumFractionDigits:2});
-const num=(n:number)=>n.toLocaleString("es-AR",{maximumFractionDigits:1});
-function Options({label,items,value,set}:{label:string;items:string[];value:number;set:(v:number)=>void}){
- return <label>{label}<select value={value} onChange={e=>set(+e.target.value)}>{items.map((t,i)=><option value={i} key={t}>{t}</option>)}</select></label>
+const money = (n: number) => "$ " + n.toLocaleString("es-AR", { maximumFractionDigits: 2 });
+const num = (n: number) => n.toLocaleString("es-AR", { maximumFractionDigits: 1 });
+function Options({
+  label,
+  items,
+  value,
+  set,
+}: {
+  label: string;
+  items: string[];
+  value: number;
+  set: (v: number) => void;
+}) {
+  return (
+    <label>
+      {label}
+      <select value={value} onChange={(e) => set(+e.target.value)}>
+        {value < 0 && (
+          <option disabled value="-1">
+            Elegí una opción
+          </option>
+        )}
+        {items.map((t, i) => (
+          <option value={i} key={t}>
+            {t}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
 }
 
-const scenarios={
- woocommerce:{title:"¿Cuánto te queda de cada carrito?",tag:"Margen por pedido",body:"Simulá una venta en pesos. Si absorbés el envío o cambiás la comisión del medio de pago, el resultado también cambia.",fields:["Precio cobrado ($)","Costo del producto ($)","Comisión (%)","Envío a tu cargo ($)"],initial:[85000,48000,6,5000],note:"Margen estimado. Incluí impuestos, devoluciones y gastos proporcionales en otros costos. La comisión se calcula sobre el precio cobrado."},
- ads:{title:"¿Qué compra tu presupuesto?",tag:"Simulador de Google Ads",body:"Probá qué pasa si la página consigue más consultas con la misma inversión. Usá el costo por clic de tu cuenta y la proporción de contactos que ventas puede atender.",fields:["Pauta mensual ($)","Costo por clic ($)","Clics que consultan (%)","Consultas útiles (%)"],initial:[400000,2000,5,60],note:"Escenario ilustrativo en pesos, sin impuestos ni honorarios. Los resultados son promedios estimados. Una consulta útil todavía no es una venta."},
- ia:{title:"¿Cuánto tiempo vuelve a tu equipo?",tag:"Prueba de viabilidad",body:"Elegí una tarea repetitiva. Contá los minutos que lleva hoy y los que seguirías dedicando a revisar cada resultado, incluidas las correcciones.",fields:["Tareas por semana","Minutos por tarea hoy","Minutos con revisión","Horas de ajuste semanal"],initial:[100,12,4,2],note:"Estimación semanal. Incluí el tiempo de espera en el que el equipo queda ocupado. Para decidir la inversión también hay que sumar implementación, licencias y consumo."}
+const scenarios = {
+  woocommerce: {
+    title: "¿Cuánto te queda de cada carrito?",
+    tag: "Margen por pedido",
+    body: "Simulá una venta en pesos. Si absorbés el envío o cambiás la comisión del medio de pago, el resultado también cambia.",
+    fields: ["Precio cobrado ($)", "Costo del producto ($)", "Comisión (%)", "Envío a tu cargo ($)"],
+    initial: [85000, 48000, 6, 5000],
+    note: "Margen estimado. Incluí impuestos, devoluciones y gastos proporcionales en otros costos. La comisión se calcula sobre el precio cobrado.",
+  },
+  ads: {
+    title: "¿Qué compra tu presupuesto?",
+    tag: "Simulador de Google Ads",
+    body: "Probá qué pasa si la página consigue más consultas con la misma inversión. Usá el costo por clic de tu cuenta y la proporción de contactos que ventas puede atender.",
+    fields: ["Pauta mensual ($)", "Costo por clic ($)", "Clics que consultan (%)", "Consultas útiles (%)"],
+    initial: [400000, 2000, 5, 60],
+    note: "Escenario ilustrativo en pesos, sin impuestos ni honorarios. Los resultados son promedios estimados. Una consulta útil todavía no es una venta.",
+  },
+  ia: {
+    title: "¿Cuánto tiempo vuelve a tu equipo?",
+    tag: "Prueba de viabilidad",
+    body: "Elegí una tarea repetitiva. Contá los minutos que lleva hoy y los que seguirías dedicando a revisar cada resultado, incluidas las correcciones.",
+    fields: ["Tareas por semana", "Minutos por tarea hoy", "Minutos con revisión", "Horas de ajuste semanal"],
+    initial: [100, 12, 4, 2],
+    note: "Estimación semanal. Incluí el tiempo de espera en el que el equipo queda ocupado. Para decidir la inversión también hay que sumar implementación, licencias y consumo.",
+  },
 };
-function Calculator({kind}:{kind:keyof typeof scenarios}){
- const config=scenarios[kind];
- const [values,set]=useState(()=>config.initial.map(String));
- const [a,b,c,d]=values.map(Number);
- const [extra,change]=useState(kind==="ads"?["80000","25"]:["0","0"]);
- const [x,y]=extra.map(Number);
- const extraOk=extra.every(v=>v.trim()!==""&&Number.isFinite(+v)&&+v>=0&&+v<=999999999)&&(kind!=="ads"||(x>=0.01&&y<=100));
- const more=kind==="ads"?["Margen por venta ($)","Consultas útiles que compran (%)"]:["Publicidad por venta ($)","Otros costos por venta ($)"];
- const valid=values.every((v,i)=>v.trim()!==""&&Number.isFinite(+v)&&+v>=0&&+v<=((kind==="ads"&&i>=2)||(kind==="woocommerce"&&i===2)?100:999999999)&&(!(kind==="ia"&&i===0)||Number.isInteger(+v)))&&(kind!=="ads"||b>=0.01);
- const clicks=b?a/b:0,contacts=clicks*c/100,qualified=contacts*d/100;
- const profit=a-b-a*c/100-d-x-y;
- const saved=a*(b-c)/60-d;
- return <div className={s.card}>
-  <small>Ejemplo editable</small>
-  <div className={s.fields}>{config.fields.map((label,i)=><label key={label}>{label}
-   <input type="number" step="any" min={kind==="ads"&&i===1?"0.01":"0"} value={values[i]} inputMode="decimal" onChange={e=>{const next=values.slice();next[i]=e.target.value;set(next)}}/>
-  </label>)}</div>
-  {kind!=="ia"&&<div className={s.fields}>{more.map((label,i)=><label key={label}>{label}
-  <input type="number" min="0" inputMode="decimal" step="any" value={extra[i]} onChange={e=>change(extra.map((v,j)=>i===j?e.target.value:v))}/></label>)}</div>}
-  <output aria-live="polite">{!extraOk?(kind==="ads"?"Usá un margen positivo y un porcentaje entre 0 y 100.":"Ingresá importes iguales o mayores a cero."):!valid?(kind==="ia"?"Usá cantidades enteras de tareas y tiempos de cero o más.":kind==="ads"?"Revisá la pauta, los porcentajes de 0 a 100 y el costo por clic mayor a cero.":"Ingresá importes de cero o más y una comisión entre 0 y 100%."):kind==="woocommerce"?<>
-   <div className={s.bar} aria-hidden="true">{[b,a*c/100,d+x+y,Math.max(0,profit)].map((n,i)=><i key={i} style={{flex:n}}/>)}</div>
-   <span>Producto {money(b)} · Comisión {money(a*c/100)} · Envío {money(d)} · Extras {money(x+y)}</span>
-   <strong>{money(profit)}</strong>{profit<0?"Pérdida por pedido":a?num(profit/a*100)+"% de margen por pedido":"Sin ingresos"}</>:kind==="ads"?<>
-   {[[clicks,"Clics"],[contacts,"Consultas"],[qualified,"Consultas útiles"]].map(([n,label])=><div className={s.funnel} key={label} style={{backgroundSize:(clicks?Number(n)/clicks*100:0)+"% 100%"}}>{label}<b>{num(Number(n))}</b></div>)}
-   <span>Ventas estimadas · {num(qualified*y/100)}</span>
-   <strong>{money(qualified*y/100*x-a)}</strong>margen estimado después de la pauta
-   <p>Para cubrir {money(a)} de pauta necesitás {Math.ceil(a/x)} ventas con ese margen.</p>
-   {qualified>0?<><strong>{money(a/qualified)}</strong>por consulta útil</>:"Sin consultas útiles estimadas"}</>:<>
-   <span>Hoy {num(a*b/60)} h · Con asistencia {num(a*c/60+d)} h</span>
-   <strong>{num(Math.abs(saved))} h</strong>{saved<0?"extra por semana. Conviene revisar el proceso.":saved===0?"Sin ahorro de tiempo":"de ahorro semanal estimado"}<p>{saved<0?"Tiempo adicional":"Ahorro estimado"} · {num(Math.abs(saved)*52/12)} h por mes · {num(Math.abs(saved)*52)} h por año, con 52 semanas de actividad.</p></>}</output>
-  <p>{config.note}</p>
- </div>
+function Calculator({ kind }: { kind: keyof typeof scenarios }) {
+  const config = scenarios[kind];
+  const [values, set] = useState(() => config.initial.map(String));
+  const [a, b, c, d] = values.map(Number);
+  const [extra, change] = useState(kind === "ads" ? ["80000", "25"] : ["0", "0"]);
+  const [x, y] = extra.map(Number);
+  const extraOk =
+    extra.every((v) => v.trim() !== "" && Number.isFinite(+v) && +v >= 0 && +v <= 999999999) &&
+    (kind !== "ads" || (x >= 0.01 && y <= 100));
+  const more =
+    kind === "ads"
+      ? ["Margen por venta ($)", "Consultas útiles que compran (%)"]
+      : ["Publicidad por venta ($)", "Otros costos por venta ($)"];
+  const valid =
+    values.every(
+      (v, i) =>
+        v.trim() !== "" &&
+        Number.isFinite(+v) &&
+        +v >= 0 &&
+        +v <= ((kind === "ads" && i >= 2) || (kind === "woocommerce" && i === 2) ? 100 : 999999999) &&
+        (!(kind === "ia" && i === 0) || Number.isInteger(+v)),
+    ) &&
+    (kind !== "ads" || b >= 0.01);
+  const clicks = b ? a / b : 0,
+    contacts = (clicks * c) / 100,
+    qualified = (contacts * d) / 100;
+  const profit = a - b - (a * c) / 100 - d - x - y;
+  const saved = (a * (b - c)) / 60 - d;
+  return (
+    <div className={s.card}>
+      <small>Ejemplo editable</small>
+      <div className={s.fields}>
+        {config.fields.map((label, i) => (
+          <label key={label}>
+            {label}
+            <input
+              type="number"
+              step="any"
+              min={kind === "ads" && i === 1 ? "0.01" : "0"}
+              value={values[i]}
+              inputMode="decimal"
+              onChange={(e) => {
+                const next = values.slice();
+                next[i] = e.target.value;
+                set(next);
+              }}
+            />
+          </label>
+        ))}
+      </div>
+      {kind !== "ia" && (
+        <div className={s.fields}>
+          {more.map((label, i) => (
+            <label key={label}>
+              {label}
+              <input
+                type="number"
+                min="0"
+                inputMode="decimal"
+                step="any"
+                value={extra[i]}
+                onChange={(e) => change(extra.map((v, j) => (i === j ? e.target.value : v)))}
+              />
+            </label>
+          ))}
+        </div>
+      )}
+      <output aria-live="polite">
+        {!extraOk ? (
+          kind === "ads" ? (
+            "Usá un margen positivo y un porcentaje entre 0 y 100."
+          ) : (
+            "Ingresá importes iguales o mayores a cero."
+          )
+        ) : !valid ? (
+          kind === "ia" ? (
+            "Usá cantidades enteras de tareas y tiempos de cero o más."
+          ) : kind === "ads" ? (
+            "Revisá la pauta, los porcentajes de 0 a 100 y el costo por clic mayor a cero."
+          ) : (
+            "Ingresá importes de cero o más y una comisión entre 0 y 100%."
+          )
+        ) : kind === "woocommerce" ? (
+          <>
+            <div className={s.bar} aria-hidden="true">
+              {[b, (a * c) / 100, d + x + y, Math.max(0, profit)].map((n, i) => (
+                <i key={i} style={{ flex: n }} />
+              ))}
+            </div>
+            <span>
+              Producto {money(b)} · Comisión {money((a * c) / 100)} · Envío {money(d)} · Extras {money(x + y)}
+            </span>
+            <strong>{money(profit)}</strong>
+            {profit < 0
+              ? "Pérdida por pedido"
+              : a
+                ? num((profit / a) * 100) + "% de margen por pedido"
+                : "Sin ingresos"}
+          </>
+        ) : kind === "ads" ? (
+          <>
+            {[
+              [clicks, "Clics"],
+              [contacts, "Consultas"],
+              [qualified, "Consultas útiles"],
+            ].map(([n, label]) => (
+              <div
+                className={s.funnel}
+                key={label}
+                style={{ backgroundSize: (clicks ? (Number(n) / clicks) * 100 : 0) + "% 100%" }}
+              >
+                {label}
+                <b>{num(Number(n))}</b>
+              </div>
+            ))}
+            <span>
+              {qualified * y > 0
+                ? "Costo de pauta por venta · " + money(a / ((qualified * y) / 100))
+                : "Sin ventas estimadas para calcular el costo por venta"}
+            </span>
+            <span>Ventas estimadas · {num((qualified * y) / 100)}</span>
+            <strong>{money(((qualified * y) / 100) * x - a)}</strong>margen estimado después de la pauta
+            <p>
+              Para cubrir {money(a)} de pauta necesitás {Math.ceil(a / x)} ventas con ese margen.
+            </p>
+            {qualified > 0 ? (
+              <>
+                <strong>{money(a / qualified)}</strong>por consulta útil
+              </>
+            ) : (
+              "Sin consultas útiles estimadas"
+            )}
+          </>
+        ) : (
+          <>
+            <span>
+              Hoy {num((a * b) / 60)} h · Con asistencia {num((a * c) / 60 + d)} h
+            </span>
+            <strong>{num(Math.abs(saved))} h</strong>
+            {saved < 0
+              ? "extra por semana. Conviene revisar el proceso."
+              : saved === 0
+                ? "Sin ahorro de tiempo"
+                : "de ahorro semanal estimado"}
+            <p>
+              {saved < 0 ? "Tiempo adicional" : "Ahorro estimado"} · {num((Math.abs(saved) * 52) / 12)} h por
+              mes · {num(Math.abs(saved) * 52)} h por año, con 52 semanas de actividad.
+            </p>
+          </>
+        )}
+      </output>
+      <p>{config.note}</p>
+    </div>
+  );
 }
 
-const listings=[
- ["Venta","Palermo","3 ambientes","USD 158.000","P–304"],
- ["Venta","Caballito","2 ambientes","USD 105.000","C–205"],
- ["Alquiler","Caballito","3 ambientes","$ 890.000 por mes","C–316"],
- ["Alquiler","Palermo","2 ambientes","$ 790.000 por mes","P–203"]
+const listings = [
+  ["Venta", "Palermo", "3 ambientes", "USD 158.000", "P–304"],
+  ["Venta", "Caballito", "2 ambientes", "USD 105.000", "C–205"],
+  ["Alquiler", "Caballito", "3 ambientes", "$ 890.000 por mes", "C–316"],
+  ["Alquiler", "Palermo", "2 ambientes", "$ 790.000 por mes", "P–203"],
 ];
-function Search(){
- const [op,setOp]=useState(0),[zone,setZone]=useState(0),[rooms,setRooms]=useState(0);
- const matches=listings.filter(row=>[op,zone,rooms].every((v,i)=>!v||row[i]===[["Venta","Alquiler"],["Palermo","Caballito"],["2 ambientes","3 ambientes"]][i][v-1]));
- return <div className={s.card}><small>Cartera ficticia · Buenos Aires</small>
- <div className={s.fields}><Options label="Operación" items={["Todas","Venta","Alquiler"]} value={op} set={setOp}/><Options label="Barrio" items={["Todos","Palermo","Caballito"]} value={zone} set={setZone}/></div>
- <Options label="Ambientes" items={["Todos","2 ambientes","3 ambientes"]} value={rooms} set={setRooms}/>
- <output>{matches.length?matches.map((r)=><div className={s.row} key={r[4]}><b>{r[1]} · {r[2]}</b><span>{r[0]} · {r[3]}</span><small>Ref. {r[4]}</small></div>):"Sin coincidencias. Probá con otro barrio o cambiá los ambientes."}</output>
- <button onClick={()=>{setOp(0);setZone(0);setRooms(0)}}>Limpiar filtros</button></div>
+function Search() {
+  const [op, setOp] = useState(0),
+    [zone, setZone] = useState(0),
+    [rooms, setRooms] = useState(0);
+  const [off, hide] = useState(false),
+    [ref, select] = useState("");
+  const matches = listings.filter(
+    (row) =>
+      (!off || row[4] !== "P–304") &&
+      [op, zone, rooms].every(
+        (v, i) =>
+          !v ||
+          row[i] ===
+            [
+              ["Venta", "Alquiler"],
+              ["Palermo", "Caballito"],
+              ["2 ambientes", "3 ambientes"],
+            ][i][v - 1],
+      ),
+  );
+  return (
+    <div className={s.card}>
+      <small>Cartera ficticia · Buenos Aires</small>
+      <div className={s.fields}>
+        <Options label="Operación" items={["Todas", "Venta", "Alquiler"]} value={op} set={setOp} />
+        <Options label="Barrio" items={["Todos", "Palermo", "Caballito"]} value={zone} set={setZone} />
+      </div>
+      <Options
+        label="Ambientes"
+        items={["Todos", "2 ambientes", "3 ambientes"]}
+        value={rooms}
+        set={setRooms}
+      />
+      <div className={s.map}>
+        <svg viewBox="0 0 350 135" width="100%" aria-hidden="true">
+          <defs>
+            <pattern
+              id="barrio"
+              width="30"
+              height="24"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(-25)"
+            >
+              <rect width="30" height="24" fill="#ebe8e1" stroke="#fff" strokeWidth="3" />
+            </pattern>
+          </defs>
+          <rect width="350" height="135" fill="url(#barrio)" />
+          <path d="M90 140L280 -10M-20 60L360 105" stroke="#fff" strokeWidth="8" />
+          <path d="M310 0L350 45V0" fill="#c1d6d5" />
+        </svg>
+        {matches.map((row) => {
+          const i = listings.indexOf(row);
+          return (
+            <button
+              key={i}
+              style={{ left: [47, 4, 32, 73][i] + "%", top: [8, 43, 60, 32][i] + "%" }}
+              aria-pressed={row[4] === ref}
+              onClick={() => select(row[4])}
+            >
+              {row[4]}
+            </button>
+          );
+        })}
+      </div>
+      <p>Mapa esquemático · Elegí una referencia para destacarla.</p>
+      <button
+        aria-pressed={off}
+        onClick={() => {
+          hide(!off);
+          select("");
+        }}
+      >
+        {off ? "Republicar P–304" : "Simular baja de P–304"}
+      </button>
+      <p aria-live="polite">
+        Tokko · Simulación local. {off ? "P–304 ya no aparece en la web." : "P–304 publicada."}
+      </p>
+      <output>
+        {matches.length
+          ? matches.map((r) => (
+              <div className={s.row} data-current={ref === r[4]} key={r[4]}>
+                <b>
+                  {r[1]} · {r[2]}
+                </b>
+                <span>
+                  {r[0]} · {r[3]}
+                </span>
+                <small>Ref. {r[4]}</small>
+              </div>
+            ))
+          : "Sin coincidencias. Probá con otro barrio o cambiá los ambientes."}
+      </output>
+      <button
+        onClick={() => {
+          setOp(0);
+          setZone(0);
+          setRooms(0);
+          select("");
+          hide(false);
+        }}
+      >
+        Limpiar filtros
+      </button>
+    </div>
+  );
 }
-const checks=[
- ["¿Google muestra la URL correcta al inspeccionarla en Search Console?","Revisá la indexación y qué dirección eligió Google como canónica."],
- ["¿El título menciona el servicio que vendés y la zona que atendés?","Reescribí el título con el servicio concreto y la zona, si corresponde."],
- ["¿Se puede leer la respuesta clave sin descargar un PDF?","Publicá las condiciones en el cuerpo de la página, cerca del servicio."],
- ["¿Podés identificar qué consultas terminan en un presupuesto?","Vinculá cada consulta con su página de origen y su resultado comercial."]
+const checks = [
+  [
+    "¿Google muestra la URL correcta al inspeccionarla en Search Console?",
+    "Revisá la indexación y qué dirección eligió Google como canónica.",
+  ],
+  [
+    "¿El título menciona el servicio que vendés y la zona que atendés?",
+    "Reescribí el título con el servicio concreto y la zona, si corresponde.",
+  ],
+  [
+    "¿Se puede leer la respuesta clave sin descargar un PDF?",
+    "Publicá las condiciones en el cuerpo de la página, cerca del servicio.",
+  ],
+  [
+    "¿Podés identificar qué consultas terminan en un presupuesto?",
+    "Vinculá cada consulta con su página de origen y su resultado comercial.",
+  ],
 ];
-function Audit(){
- const [marked,set]=useState<boolean[]>(checks.map(()=>false));
- const count=marked.filter(Boolean).length;
- return <div className={s.card}><small>Autoevaluación · {count} de 4</small>
- {checks.map(([q],i)=><label key={q} className={s.check}><input type="checkbox" checked={marked[i]} onChange={()=>set(marked.map((v,n)=>n===i?!v:v))}/>{q}</label>)}
- <SeoCheck/><output><b>Próximo paso</b><br/>{checks.find((_,i)=>!marked[i])?.[1]??"Compará búsquedas, clics y presupuestos del último mes con el período anterior."}</output>
- </div>
+function Audit() {
+  const [marked, set] = useState<boolean[]>(checks.map(() => false));
+  const count = marked.filter(Boolean).length;
+  return (
+    <div className={s.card}>
+      <small>Autoevaluación · {count} de 4</small>
+      {checks.map(([q], i) => (
+        <label key={q} className={s.check}>
+          <input
+            type="checkbox"
+            checked={marked[i]}
+            onChange={() => set(marked.map((v, n) => (n === i ? !v : v)))}
+          />
+          {q}
+        </label>
+      ))}
+      <SeoCheck />
+      <output>
+        <b>Próximo paso</b>
+        <br />
+        {checks.find((_, i) => !marked[i])?.[1] ??
+          "Compará búsquedas, clics y presupuestos del último mes con el período anterior."}
+      </output>
+    </div>
+  );
 }
-const states=[
- ["Ventas","Presupuesto pendiente","Revisá la versión enviada al cliente.","Aprobar presupuesto"],
- ["Taller","En producción","La orden ya tiene precio aprobado. Falta validar la impresión.","Confirmar impresión"],
- ["Despacho","Lista para retirar","El taller terminó el trabajo. Registrá la entrega.","Registrar entrega"],
- ["Administración","Entregada","El pedido está listo para conciliar con la factura.","Reiniciar demo"]
+const states = [
+  ["Ventas", "Presupuesto pendiente", "Revisá la versión enviada al cliente.", "Aprobar presupuesto"],
+  [
+    "Taller",
+    "En producción",
+    "La orden ya tiene precio aprobado. Falta validar la impresión.",
+    "Confirmar impresión",
+  ],
+  [
+    "Depósito",
+    "Lista para retirar",
+    "El taller terminó el trabajo. Registrá la entrega.",
+    "Registrar entrega",
+  ],
+  ["Administración", "Entregada", "El pedido está listo para conciliar con la factura.", "Reiniciar demo"],
 ];
-function Manual(){
- const [data,set]=useState(["150","8","7000"]);
- const [orders,minutes,cost]=data.map(Number);
- const hours=orders*minutes/60;
- return <div className={s.manual}><h3>¿Cuánto cuesta la doble carga?</h3>
- {["Pedidos por mes","Minutos extra por pedido","Costo por hora ($)"].map((t,i)=><label key={t}>{t}<input type="number" min="0" value={data[i]} onChange={e=>set(data.map((v,j)=>i===j?e.target.value:v))}/></label>)}
- <output>{data.every(v=>v.trim()&&+v>=0&&+v<=9999999)&&Number.isInteger(orders)?num(hours)+" h · "+money(hours*cost)+" por mes de trabajo duplicado.":"Ingresá pedidos enteros y valores positivos o cero."}</output></div>
+function Manual() {
+  const [data, set] = useState(["150", "8", "7000"]);
+  const [orders, minutes, cost] = data.map(Number);
+  const hours = (orders * minutes) / 60;
+  return (
+    <div className={s.manual}>
+      <h3>¿Cuánto cuesta la doble carga?</h3>
+      {["Pedidos por mes", "Minutos extra por pedido", "Costo por hora ($)"].map((t, i) => (
+        <label key={t}>
+          {t}
+          <input
+            type="number"
+            min="0"
+            value={data[i]}
+            onChange={(e) => set(data.map((v, j) => (i === j ? e.target.value : v)))}
+          />
+        </label>
+      ))}
+      <output>
+        {data.every((v) => v.trim() && +v >= 0 && +v <= 9999999) && Number.isInteger(orders)
+          ? num(hours) + " h · " + money(hours * cost) + " por mes de trabajo duplicado."
+          : "Ingresá pedidos enteros y valores positivos o cero."}
+      </output>
+    </div>
+  );
 }
-function Board(){
- const [step,set]=useState(0);
- const [area,status,note,action]=states[step];
- return <div className={s.card}><small>Panel de prueba · Orden 184</small><h3>500 etiquetas adhesivas</h3>
- <div className={s.steps}>{states.map(([name],i)=><span key={name} data-active={i<=step}>{name}</span>)}</div>
- <output><b>{area} · {status}</b><br/>{note}</output>
- <button onClick={()=>set((step+1)%states.length)}>{action} <ArrowIcon/></button></div>
+function Board() {
+  const [step, set] = useState(0);
+  const [area, status, note, action] = states[step];
+  return (
+    <div className={s.card}>
+      <small>Panel de prueba · Orden 184</small>
+      <h3>500 etiquetas adhesivas</h3>
+      <div className={s.steps}>
+        {states.map(([name], i) => (
+          <span key={name} data-active={i <= step}>
+            {name}
+          </span>
+        ))}
+      </div>
+      <output>
+        <b>
+          {area} · {status}
+        </b>
+        <br />
+        {note}
+      </output>
+      <p aria-live="polite">
+        Inventario ·{" "}
+        {step === 0
+          ? "500 etiquetas sin reservar"
+          : step === 1
+            ? "500 reservadas para imprimir"
+            : step === 2
+              ? "500 en depósito"
+              : "500 entregadas · 0 pendientes"}
+      </p>
+      <button onClick={() => set((step + 1) % states.length)}>
+        {action} <ArrowIcon />
+      </button>
+    </div>
+  );
 }
 
-const tools={
- ...scenarios,
- inmobiliarias:{tag:"Buscador de propiedades",title:"Un barrio, dos ambientes y una visita.",body:"Filtrá la cartera de muestra. En un sitio conectado a Tokko Broker, primero comprobamos que operación, moneda, disponibilidad y referencia coincidan con el CRM."},
- salud:{tag:"Reserva desde el celular",title:"De elegir profesional a pedir turno.",body:"Una agenda útil muestra dónde atiende cada especialista y distingue un horario solicitado de uno confirmado. Probá el recorrido que haría un paciente."},
- seo:{tag:"Diagnóstico SEO",title:"Poné a prueba una página de tu web.",body:"Abrí la página que debería traerte más consultas y marcá solo lo que puedas comprobar. Vas a ver por dónde empezar. Es una guía manual, sin rastreo automático."},
- sistemas:{tag:"Demo de gestión",title:"Un pedido cambia de manos. Los datos viajan con él.",body:"Seguí una orden de impresión desde la aprobación hasta la entrega. Cada paso habilita la siguiente tarea sin copiar otra vez los datos del cliente."}
+const tools = {
+  ...scenarios,
+  inmobiliarias: {
+    tag: "Buscador de propiedades",
+    title: "Un barrio, dos ambientes y una visita.",
+    body: "Filtrá la cartera de muestra. En un sitio conectado a Tokko Broker, primero comprobamos que operación, moneda, disponibilidad y referencia coincidan con el CRM.",
+  },
+  salud: {
+    tag: "Reserva desde el celular",
+    title: "De elegir profesional a pedir turno.",
+    body: "Una agenda útil muestra dónde atiende cada especialista y distingue un horario solicitado de uno confirmado. Probá el recorrido que haría un paciente.",
+  },
+  seo: {
+    tag: "Diagnóstico SEO",
+    title: "Poné a prueba una página de tu web.",
+    body: "Abrí la página que debería traerte más consultas y marcá solo lo que puedas comprobar. Vas a ver por dónde empezar. Es una guía manual, sin rastreo automático.",
+  },
+  sistemas: {
+    tag: "Demo de gestión",
+    title: "Un pedido cambia de manos. Los datos viajan con él.",
+    body: "Seguí una orden de impresión desde la aprobación hasta la entrega. Cada paso habilita la siguiente tarea sin copiar otra vez los datos del cliente.",
+  },
 };
-const briefs={
- woocommerce:["¿Dónde se frena la compra?","Elegí qué querés probar antes de abrir tu tienda.","Combinar talles y colores","Cobrar con Mercado Pago","Calcular envíos y retiros","Migrar mi catálogo"],
- inmobiliarias:["¿Cómo llega una propiedad a tu web?","Con esa respuesta definimos si conviene sincronizar el inventario o preparar un panel de carga.","Uso Tokko Broker","Trabajo con otro CRM","Publico a mano","Quiero captar propietarios"],
- salud:["¿Quién confirma los turnos?","Para armar la propuesta alcanza con conocer el circuito de recepción. Evitá compartir datos clínicos.","Recepción por WhatsApp","Una agenda externa","Cada consultorio","Necesito definirlo"],
- ia:["¿Qué le delegarías a un asistente?","Empezamos con ejemplos anonimizados y una persona que valida cada salida antes de usarla.","Clasificar mensajes","Extraer datos de archivos","Preparar respuestas","Detectar pedidos incompletos"],
- seo:["¿Dónde perdés oportunidades?","Según el síntoma, revisamos el rastreo, el contenido o el camino hasta el contacto.","Google no muestra mi web","Aparezco pero no recibo clics","Tengo visitas sin consultas","Quiero mejorar mi presencia en IA"],
- ads:["¿Qué tendría que pasar después del clic?","Definimos con ventas qué acción tiene valor y cuál conviene medir como un paso intermedio.","Recibir pedidos de precio","Conseguir reservas","Vender en mi tienda","Revisar conversiones duplicadas"],
- sistemas:["¿Qué necesitás conectar primero?","Elegimos un circuito acotado y acordamos quién puede consultar, cambiar y aprobar cada registro.","Ventas y producción","Depósito y administración","Mi sistema y una API","Los pedidos de mis clientes"]
+const briefs = {
+  woocommerce: [
+    "¿Dónde se frena la compra?",
+    "Elegí qué querés probar antes de abrir tu tienda.",
+    "Combinar talles y colores",
+    "Cobrar con Mercado Pago",
+    "Calcular envíos y retiros",
+    "Migrar mi catálogo",
+  ],
+  inmobiliarias: [
+    "¿Cómo llega una propiedad a tu web?",
+    "Con esa respuesta definimos si conviene sincronizar el inventario o preparar un panel de carga.",
+    "Uso Tokko Broker",
+    "Trabajo con otro CRM",
+    "Publico a mano",
+    "Quiero captar propietarios",
+  ],
+  salud: [
+    "¿Quién confirma los turnos?",
+    "Para armar la propuesta alcanza con conocer el circuito de recepción. Evitá compartir datos clínicos.",
+    "Recepción por WhatsApp",
+    "Una agenda externa",
+    "Cada consultorio",
+    "Necesito definirlo",
+  ],
+  ia: [
+    "¿Qué le delegarías a un asistente?",
+    "Empezamos con ejemplos anonimizados y una persona que valida cada salida antes de usarla.",
+    "Clasificar mensajes",
+    "Extraer datos de archivos",
+    "Preparar respuestas",
+    "Detectar pedidos incompletos",
+  ],
+  seo: [
+    "¿Dónde perdés oportunidades?",
+    "Según el síntoma, revisamos el rastreo, el contenido o el camino hasta el contacto.",
+    "Google no muestra mi web",
+    "Aparezco pero no recibo clics",
+    "Tengo visitas sin consultas",
+    "Quiero mejorar mi presencia en IA",
+  ],
+  ads: [
+    "¿Qué tendría que pasar después del clic?",
+    "Definimos con ventas qué acción tiene valor y cuál conviene medir como un paso intermedio.",
+    "Recibir pedidos de precio",
+    "Conseguir reservas",
+    "Vender en mi tienda",
+    "Revisar conversiones duplicadas",
+  ],
+  sistemas: [
+    "¿Qué necesitás conectar primero?",
+    "Elegimos un circuito acotado y acordamos quién puede consultar, cambiar y aprobar cada registro.",
+    "Ventas y producción",
+    "Depósito y administración",
+    "Mi sistema y una API",
+    "Los pedidos de mis clientes",
+  ],
 };
-type Kind=keyof typeof tools;
-export function Lab({art}:{art:string}){
- const kind=art as Kind;
- const tool=tools[kind];
- const story=editorial[kind];
- if(!tool)return null;
- return <section id="prueba" className={s.lab} data-kind={kind}>
-  <div className={p.wrap}>
-   <div><p className={p.label}>{tool.tag}</p><h2>{story.hook}</h2><p>{story.copy}</p><details className={s.help}><summary>{tool.title}</summary><p>{tool.body}</p></details>
-    {kind==="sistemas"&&<Manual/>}
-    <a href="#propuesta">Preparar mi consulta <ArrowIcon direction="down"/></a></div>
-   {kind==="inmobiliarias"?<Search/>:kind==="salud"?<div className={s.card}><Calendar/></div>:kind==="sistemas"?<Board/>:kind==="seo"?<Audit/>:<Calculator kind={kind}/>}
-  </div>
- </section>
+type Kind = keyof typeof tools;
+export function Lab({ art }: { art: string }) {
+  const kind = art as Kind;
+  const tool = tools[kind];
+  const story = editorial[kind];
+  if (!tool) return null;
+  return (
+    <section id="prueba" className={s.lab} data-kind={kind}>
+      <div className={p.wrap}>
+        <div>
+          <p className={p.label}>{tool.tag}</p>
+          <h2>{story.hook}</h2>
+          <p>{story.copy}</p>
+          <details className={s.help}>
+            <summary>{tool.title}</summary>
+            <p>{tool.body}</p>
+          </details>
+          {kind === "sistemas" && <Manual />}
+          <a href="#propuesta">
+            Preparar mi consulta <ArrowIcon direction="down" />
+          </a>
+        </div>
+        {kind === "inmobiliarias" ? (
+          <Search />
+        ) : kind === "salud" ? (
+          <div className={s.card}>
+            <Calendar />
+          </div>
+        ) : kind === "sistemas" ? (
+          <Board />
+        ) : kind === "seo" ? (
+          <Audit />
+        ) : (
+          <Calculator kind={kind} />
+        )}
+      </div>
+    </section>
+  );
 }
-export function Brief({art,name}:{art:string;name:string}){
- const [choice,pick]=useState(0),[today,current]=useState(0),[goal,target]=useState(0),[time,when]=useState(0);
- const [title,body,...items]=briefs[art as Kind];
- const story=editorial[art as Kind];
- const dates=["Estoy explorando opciones","En el próximo mes","Este trimestre","Tengo una fecha definida"];
- const advice=story.advice[goal];
- const message=["Hola, Ideamos. Me interesa una propuesta de "+name+".",story.today[today]+".",items[choice]+".","Mi objetivo es "+story.goals[goal].toLowerCase()+".","Plazo previsto · "+dates[time]+".","¿Podemos ver cómo empezar?"].join("\n");
- return <section id="propuesta" className={s.brief}><div className={p.wrap}>
-  <div><p className={p.label}>Armá tu consulta</p><h2>{title}</h2><p>{body}</p></div>
-  <div>
-   <Options label="Punto de partida" items={story.today} value={today} set={current}/>
-   <Options label="Mi prioridad" items={items} value={choice} set={pick}/>
-   <Options label="Objetivo" items={story.goals} value={goal} set={target}/>
-   <Options label="¿Para cuándo?" items={dates} value={time} set={when}/>
-   <div className={s.advice} aria-live="polite"><b>Por dónde empezar</b><br/>{advice} {time===1?"Para arrancar en el próximo mes, definamos una primera entrega acotada.":time===3?"Contanos la fecha para revisar la viabilidad antes de comprometernos.":""}</div>
-   <details className={s.message}><summary>Ver mensaje antes de abrir WhatsApp</summary>{message}</details>
-   <p className={s.preview}>Podés editar el mensaje antes de enviarlo.</p>
-   <a className={p.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar por WhatsApp <ArrowIcon/></a>
-   <details className={s.email}><summary>Prefiero consultar por email</summary>
-   <p>Incluimos las opciones que elegiste. Podés sumar los detalles de tu proyecto abajo.</p>
-   <ContactLeadForm service={art} context={message}/>
-   </details>
-  </div>
- </div></section>
-}
-export function ServiceEvents({art}:{art:string}){
- useEffect(()=>{
-  if(navigator.doNotTrack==="1")return;
-  const main=document.querySelector("main[data-service]");
-  if(!main)return;
-  const used=new Set<string>();
-  const answered=new Set<Element>();
-  let editing=false;
-  function track(event:string){window.dataLayer?.push({event,servicio:art,ubicacion:"propuesta"})}
-  function abandon(){if(editing)track("servicio_formulario_abandono");editing=false}
-  function submitted(){editing=false}
-  function report(e:Event){
-   if(!(e.target instanceof Element))return;
-   const source=e.target.closest(".floating-whatsapp")?"flotante":e.target.closest("section,header")?.id||"portada";
-   const link=e.target.closest("a");
-   if(source==="propuesta"){
-    if(e.type==="input"&&e.target.closest("form")&&!editing){
-      editing=true;
-      track("servicio_formulario_inicio");
-    }
-    if(e.type==="change"&&e.target.matches("select")&&!answered.has(e.target)){
-      answered.add(e.target);
-      if(answered.size===1)track("servicio_asesor_inicio");
-      if(answered.size===4)track("servicio_asesor_completo");
-    }
-   }
-   if(e.type==="click"&&link?.hostname==="wa.me"){
-    window.dataLayer?.push({event:"servicio_whatsapp_click",servicio:art,ubicacion:source});
-   }else if(!used.has(source)&&["prueba","portada"].includes(source)&&(e.type==="change"||e.target.closest("button"))){
-    used.add(source);
-    window.dataLayer?.push({event:source==="prueba"?"servicio_prueba":"servicio_demo_portada",servicio:art});
-   }
+export function Brief({ art, name }: { art: string; name: string }) {
+  const [choice, pick] = useState(0),
+    [today, current] = useState(0),
+    [goal, target] = useState(0),
+    [time, when] = useState(0);
+  const [title, body, ...items] = briefs[art as Kind];
+  const story = editorial[art as Kind];
+  const dates = [
+    "Estoy explorando opciones",
+    "En el próximo mes",
+    "Este trimestre",
+    "Tengo una fecha definida",
+  ];
+  const [business, setBusiness] = useState(""),
+    [budget, setBudget] = useState("");
+  const [done, mark] = useState<number[]>([]);
+  function answer(i: number, set: (v: number) => void) {
+    return (value: number) => {
+      set(value);
+      mark((prev) => (prev.includes(i) ? prev : [...prev, i]));
+    };
   }
-  const floating=document.querySelector(".floating-whatsapp");
-  floating?.addEventListener("click",report);
-  main.addEventListener("click",report);
-  main.addEventListener("change",report);
-  main.addEventListener("input",report);
-  main.addEventListener("lead-finished",submitted);
-  window.addEventListener("pagehide",abandon);
-  return ()=>{
-    window.removeEventListener("pagehide",abandon);
-    main.removeEventListener("input",report);
-    main.removeEventListener("lead-finished",submitted);
-    floating?.removeEventListener("click",report);main.removeEventListener("click",report);main.removeEventListener("change",report)};
- },[art]);
- return null;
+  const advice = story.advice[goal];
+  const proof: Record<Kind, [string, string]> = {
+    woocommerce: ["raisa-joyas", "Raisa Joyas"],
+    salud: ["vanesa-klimaszewski", "Dra. Vanesa Klimaszewski"],
+    sistemas: ["exelsia", "Exelsia"],
+    ads: ["", "Páginas de destino"],
+    seo: ["krk-latinoamericana", "KRK · Navegación"],
+    ia: ["", "Formularios para automatizar"],
+    inmobiliarias: ["", "Demos inmobiliarias"],
+  };
+  const focus: Record<Kind, string[]> = {
+    woocommerce: [
+      "Probemos el stock por variante.",
+      "Validemos pago aprobado, rechazado y pendiente.",
+      "El total tiene que incluir el costo de entrega.",
+      "Importemos una categoría y revisemos sus URLs.",
+    ],
+    salud: [
+      "Definamos un mensaje sin información clínica.",
+      "Verifiquemos qué datos acepta tu agenda.",
+      "Separemos disponibilidad por sede.",
+      "Acordemos quién confirma y cómo reprogramar.",
+    ],
+    sistemas: [
+      "Empecemos por la orden aprobada.",
+      "Revisemos reservas y entregas parciales.",
+      "Probemos permisos y reintentos.",
+      "Definamos qué estados puede ver cada cliente.",
+    ],
+    ia: [
+      "Probemos con mensajes de distintas áreas.",
+      "Validemos los campos contra el original.",
+      "Definamos quién aprueba el texto.",
+      "Identifiquemos los datos que frenan la cotización.",
+    ],
+    seo: [
+      "Comprobemos si Google puede leer la página.",
+      "Comparemos el título con las búsquedas reales.",
+      "Recorramos el contacto en celular.",
+      "Verifiquemos que la información se pueda citar.",
+    ],
+    ads: [
+      "Midamos pedidos que ventas pueda cotizar.",
+      "Distingamos intención de turno y reserva confirmada.",
+      "Midamos pedidos pagados por ID.",
+      "Revisemos si dos etiquetas registran lo mismo.",
+    ],
+    inmobiliarias: [
+      "Probemos altas y bajas desde Tokko.",
+      "Revisemos el acceso al CRM.",
+      "Definamos los campos para publicar.",
+      "Diseñemos el pedido de tasación.",
+    ],
+  };
+  const [caseSlug, caseName] = proof[art as Kind];
+  const message = [
+    "Hola, Ideamos. Me interesa una propuesta de " + name + ".",
+    business.trim() && "Rubro · " + business.trim(),
+    done.includes(0) && story.today[today] + ".",
+    done.includes(1) && items[choice] + ".",
+    done.includes(2) && "Mi objetivo es " + story.goals[goal].toLowerCase() + ".",
+    done.includes(3) && "Plazo previsto · " + dates[time] + ".",
+    budget.trim() && "Inversión estimada · " + budget.trim(),
+    "¿Podemos ver cómo empezar?",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  return (
+    <section id="propuesta" className={s.brief}>
+      <div className={p.wrap}>
+        <div>
+          <p className={p.label}>Armá tu consulta</p>
+          <h2>{title}</h2>
+          <p>{body}</p>
+        </div>
+        <div>
+          <div className={s.progress}>
+            Tu consulta · {done.length} de 4 respuestas{" "}
+            <progress value={done.length} max="4" aria-label="Respuestas elegidas" />
+          </div>
+          <Options
+            label="Punto de partida"
+            items={story.today}
+            value={done.includes(0) ? today : -1}
+            set={answer(0, current)}
+          />
+          <Options
+            label="Mi prioridad"
+            items={items}
+            value={done.includes(1) ? choice : -1}
+            set={answer(1, pick)}
+          />
+          <Options
+            label="Objetivo"
+            items={story.goals}
+            value={done.includes(2) ? goal : -1}
+            set={answer(2, target)}
+          />
+          <Options
+            label="¿Para cuándo?"
+            items={dates}
+            value={done.includes(3) ? time : -1}
+            set={answer(3, when)}
+          />
+          <div className={s.fields}>
+            <label>
+              Rubro (opcional)
+              <input
+                maxLength={60}
+                placeholder="Ej. Calzado"
+                value={business}
+                onChange={(e) => setBusiness(e.target.value)}
+              />
+            </label>
+            <label>
+              Inversión (opcional)
+              <input
+                maxLength={45}
+                placeholder="Monto y moneda"
+                value={budget}
+                onChange={(e) => setBudget(e.target.value)}
+              />
+            </label>
+          </div>
+          <div className={s.advice} aria-live="polite">
+            <b>Por dónde empezar</b>
+            <br />
+            {done.includes(2) ? advice : "Elegí un objetivo para recibir una recomendación."}{" "}
+            {done.includes(1) && focus[art as Kind][choice]}{" "}
+            {budget.trim() && "Separemos lo imprescindible de lo que puede esperar a una segunda etapa."}{" "}
+            {time === 1
+              ? "Para arrancar en el próximo mes, definamos una primera entrega acotada."
+              : time === 3
+                ? "Contanos la fecha para revisar la viabilidad antes de comprometernos."
+                : ""}
+          </div>
+          <details className={s.message}>
+            <summary>Ver mensaje antes de abrir WhatsApp</summary>
+            {message}
+          </details>
+          <p className={s.preview}>Podés editar el mensaje antes de enviarlo.</p>
+          <a
+            className={p.cta}
+            href={"https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message)}
+          >
+            Consultar por WhatsApp <ArrowIcon />
+          </a>
+          <details className={s.email}>
+            <summary>Prefiero consultar por email</summary>
+            <p>Incluimos las opciones que elegiste. Podés sumar los detalles de tu proyecto abajo.</p>
+            <ContactLeadForm service={art} context={message} />
+          </details>
+          {done.length === 4 && (
+            <a
+              className={s.reference}
+              href={
+                caseSlug
+                  ? (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/casos-de-exito/" + caseSlug + "/"
+                  : "#proyectos"
+              }
+            >
+              Referencia de diseño · {caseName} <ArrowIcon />
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+export function ServiceEvents({ art }: { art: string }) {
+  useEffect(() => {
+    if (navigator.doNotTrack === "1") return;
+    const main = document.querySelector("main[data-service]");
+    if (!main) return;
+    const used = new Set<string>();
+    const answered = new Set<Element>();
+    let editing = false;
+    function track(event: string) {
+      window.dataLayer?.push({ event, servicio: art, ubicacion: "propuesta" });
+    }
+    function abandon() {
+      if (editing) track("servicio_formulario_abandono");
+      editing = false;
+    }
+    function submitted() {
+      editing = false;
+    }
+    function report(e: Event) {
+      if (!(e.target instanceof Element)) return;
+      const source = e.target.closest(".floating-whatsapp")
+        ? "flotante"
+        : e.target.closest("section,header")?.id || "portada";
+      const link = e.target.closest("a");
+      if (source === "propuesta") {
+        if (e.type === "input" && e.target.closest("form") && !editing) {
+          editing = true;
+          track("servicio_formulario_inicio");
+        }
+        if (e.type === "change" && e.target.matches("select") && !answered.has(e.target)) {
+          answered.add(e.target);
+          if (answered.size === 1) track("servicio_asesor_inicio");
+          if (answered.size === 4) track("servicio_asesor_completo");
+        }
+      }
+      if (e.type === "click" && link?.hostname === "wa.me") {
+        window.dataLayer?.push({ event: "servicio_whatsapp_click", servicio: art, ubicacion: source });
+      } else if (
+        !used.has(source) &&
+        ["prueba", "portada"].includes(source) &&
+        (e.type === "change" || e.target.closest("button"))
+      ) {
+        used.add(source);
+        window.dataLayer?.push({
+          event: source === "prueba" ? "servicio_prueba" : "servicio_demo_portada",
+          servicio: art,
+        });
+      }
+    }
+    const floating = document.querySelector(".floating-whatsapp");
+    floating?.addEventListener("click", report);
+    main.addEventListener("click", report);
+    main.addEventListener("change", report);
+    main.addEventListener("input", report);
+    main.addEventListener("lead-finished", submitted);
+    window.addEventListener("pagehide", abandon);
+    return () => {
+      window.removeEventListener("pagehide", abandon);
+      main.removeEventListener("input", report);
+      main.removeEventListener("lead-finished", submitted);
+      floating?.removeEventListener("click", report);
+      main.removeEventListener("click", report);
+      main.removeEventListener("change", report);
+    };
+  }, [art]);
+  return null;
 }

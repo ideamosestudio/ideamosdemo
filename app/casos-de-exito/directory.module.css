@@ -1,0 +1,6 @@
+.index{background:#faf8f5;color:#161616;padding:clamp(56px,7vw,120px) 7vw}
+.index h2{font:800 clamp(34px,5vw,76px)/1 "Gilroy ExtraBold",sans-serif;letter-spacing:-.04em;margin:0 0 36px}
+.index a{display:grid;grid-template-columns:44px 1fr 38%;gap:12px;align-items:center;padding:20px 0;border-top:1px solid #18181830;font:800 clamp(21px,2.2vw,36px)/1.1 "Gilroy ExtraBold",sans-serif;color:#151515;text-decoration:none}
+.index span,.index a:hover{color:#bb4105}
+.index a span,.index small{font:15px/1.4 Arial}
+@media(max-width:650px){.index a{grid-template-columns:24px 1fr}.index small{grid-column:2}}

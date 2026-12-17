@@ -26,7 +26,8 @@ export function Tabs({
   );
 }
 export function Store() {
-  const [variant, v] = useState(0),
+  const [qty, quantity] = useState(1),
+    [variant, v] = useState(0),
     [size, z] = useState(1),
     [step, go] = useState(0),
     [ship, h] = useState(0),
@@ -50,24 +51,33 @@ export function Store() {
         </>
       ) : step === 1 ? (
         <>
+          <Tabs
+            items={["1 par", "2 pares", "3 pares"]}
+            index={qty - 1}
+            onPick={(i) => quantity(i + 1)}
+            label="Cantidad"
+          />
           <Tabs items={["Retiro", "Envío + $5.000"]} index={ship} onPick={h} label="Entrega" />
           <Tabs items={["Tarjeta", "Transferencia"]} index={pay} onPick={p} label="Pago" />
         </>
       ) : (
         <span>
-          Pedido simulado · {ship ? "Envío" : "Retiro"} · {pay ? "Transferencia" : "Tarjeta"} · Sin cobro
+          Pedido simulado · {qty} × {variant ? "Coral" : "Arena"} · Talle {38 + size} ·{" "}
+          {ship ? "Envío" : "Retiro"} · {pay ? "Transferencia" : "Tarjeta"} · Sin cobro
         </span>
       )}
       <button
         onClick={() => {
           go((step + 1) % 3);
           if (step === 2) {
+            quantity(1);
             h(0);
             p(0);
           }
         }}
       >
-        {["Agregar al carrito", "Finalizar demo", "Volver a probar"][step]} · {ship ? "$90.000" : "$85.000"}
+        {["Agregar al carrito", "Finalizar demo", "Volver a probar"][step]} · $
+        {(qty * 85000 + ship * 5000).toLocaleString("es-AR")}
       </button>
     </div>
   );
@@ -153,11 +163,11 @@ export function Property() {
 const workflows = [
   [
     "Ventas",
-    "Necesito 12 cajas en Rosario para el lunes.",
+    "Necesito 12 cajas de embalaje en Rosario para el lunes.",
     "WhatsApp",
-    "12 cajas · Rosario",
-    "Faltan el producto y la dirección.",
-    "Pedir los datos antes de cotizar.",
+    "12 cajas de embalaje · Rosario · Lunes. Tarifa de prueba por unidad $3.500.",
+    "Borrador · Las 12 cajas suman $42.000. ¿Me pasás la dirección para cotizar el envío?",
+    "Ventas · Validar stock y sumar el flete al presupuesto de $42.000. Sin enviar.",
   ],
   [
     "Administración",
@@ -203,6 +213,7 @@ export function Intelligence() {
   const [, message, input, ...results] = workflows[area];
   return (
     <div className={s.ai}>
+      <progress className={s.flowProgress} max={4} value={step + 1} aria-label="Etapa de la simulación" />
       <Tabs
         label="Área"
         items={workflows.map((a) => a[0])}
@@ -281,13 +292,16 @@ export function Curve({ values, label }: { values: number[]; label: string }) {
 export function Calendar() {
   const [type, pick] = useState(0),
     [day, date] = useState(0),
-    [slot, set] = useState("");
+    [slot, set] = useState(""),
+    [confirmed, confirm] = useState(false),
+    [doctor, assign] = useState(0);
   const rows = [
     ["Medicina familiar", "Belgrano", "09:30", "11:00"],
     ["Cardiología", "Caballito", "14:00", "16:30"],
     ["Dermatología", "Belgrano", "10:15", "12:30"],
   ];
-  const [name, zone, ...slots] = rows[type];
+  const [name, zone, ...first] = rows[type];
+  const slots = doctor ? ["15:15", "17:45"] : first;
   return (
     <div className={s.agenda}>
       <label>
@@ -295,6 +309,8 @@ export function Calendar() {
         <select
           value={type}
           onChange={(e) => {
+            assign(0);
+            confirm(false);
             pick(+e.target.value);
             set("");
           }}
@@ -306,17 +322,47 @@ export function Calendar() {
           ))}
         </select>
       </label>
+      <label>
+        Profesional · Directorio ficticio
+        <select
+          value={doctor}
+          onChange={(e) => {
+            assign(+e.target.value);
+            set("");
+            confirm(false);
+          }}
+        >
+          {[
+            ["Dra. Acosta", "Dr. Varela"],
+            ["Dr. Luna", "Dra. Lagos"],
+            ["Dra. Sáenz", "Dr. Palacio"],
+          ][type].map((v, i) => (
+            <option value={i} key={v}>
+              {v}
+            </option>
+          ))}
+        </select>
+      </label>
       <b>{zone} · Abril 2027 · Demo</b>
       <Tabs
         label="Día disponible"
         items={["Lun 05", "Mar 06", "Mié 07", "Jue 08", "Vie 09"]}
         index={day}
         onPick={(i) => {
+          confirm(false);
           date(i);
           set("");
         }}
       />
-      <Tabs label="Horario" items={slots} index={slots.indexOf(slot)} onPick={(i) => set(slots[i])} />
+      <Tabs
+        label="Horario"
+        items={slots}
+        index={slots.indexOf(slot)}
+        onPick={(i) => {
+          confirm(false);
+          set(slots[i]);
+        }}
+      />
       <output>
         {slot
           ? name +
@@ -326,9 +372,19 @@ export function Calendar() {
             (day + 5) +
             " de abril a las " +
             slot +
-            ". Pendiente de confirmación por recepción."
+            (confirmed ? ". Turno confirmado en la demo." : ". Pendiente de confirmación por recepción.")
           : "Elegí un día y un horario para ver el próximo paso."}
       </output>
+      {slot && (
+        <button
+          onClick={() => {
+            if (confirmed) set("");
+            confirm(!confirmed);
+          }}
+        >
+          {confirmed ? "Elegir otro turno" : "Confirmar turno de prueba"}
+        </button>
+      )}
       <p>Simulación sin reserva real ni datos personales.</p>
     </div>
   );

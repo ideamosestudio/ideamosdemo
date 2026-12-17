@@ -289,3 +289,22 @@
 .page[data-service=inmobiliarias] .hero{background:linear-gradient(#090909 0%,#080808e6 35%,#06060644 70%,#090909),var(--villa) 69% bottom / auto 70% no-repeat,#090909}
 .page[data-service=salud] .hero{background:linear-gradient(#080808 0 68px,#fbfaf7 68px 50%,transparent 78%),var(--clinic) 70% bottom / auto 52% no-repeat,#fbfaf7}
 }
+.page .toc{display:flex;align-items:center;justify-content:center;background:#111;color:white;gap:clamp(12px,4vw,64px);border-block:1px solid #fff2;position:relative;z-index:3}
+.page .toc a{font:800 clamp(13px,1.3vw,16px)/1.2 var(--face);min-height:50px}
+.page .toc a:last-child{color:#ff8f4c}
+.page .toc svg{width:15px}
+.page .studyLink{margin:0 0 26px;border-bottom:1px solid #ff681d}
+.page [id]{scroll-margin-top:84px}
+@media(max-width:800px){.page:not([data-service=pymes]) .process ol{gap:18px}.page .toc a{gap:4px}.page .toc{padding:0 6px}.page .toc svg{display:none}}
+@media(max-width:800px) and (min-height:560px){
+ .page .toc{position:sticky;top:60px;box-shadow:0 6px 14px #14141410}
+ .page [id]{scroll-margin-top:124px}
+ .page .toc a{min-height:46px}
+ .page :is(button,summary,input,select){scroll-margin-top:125px}
+}
+@media(min-width:1000px){
+ .page[data-service=salud] .work .pair,.page[data-service=inmobiliarias] .work .pair{grid-template-columns:1.22fr 1fr;align-items:start}
+ .page:is([data-service=salud],[data-service=inmobiliarias]) .work .pair a:nth-child(2){margin-top:60px}
+ .page[data-service=woocommerce] .work .pair{gap:54px 3%}
+ .page[data-service=woocommerce] .work .pair a:nth-child(even){transform:translateY(30px)}
+}

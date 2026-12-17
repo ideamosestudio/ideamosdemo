@@ -358,3 +358,4 @@
 .rank path{stroke-dasharray:1;animation:up 1.8s ease-out}
 @keyframes up{from{stroke-dashoffset:1}}
 }
+.aiAnswer{font:15px/1.45 Arial;border-left:2px solid #ff681d;padding-left:14px;margin-bottom:14px}

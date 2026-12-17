@@ -32,7 +32,7 @@ export default function Redesign(){
     <SiteHeader solid/>
     <PageStructuredData name="Rediseño de páginas web" path={path} description={description} serviceType="Rediseño y migración de sitios web"/>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:faq.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))})}}/>
-    <main className={s.page} data-native-scroll data-sector="rediseno">
+    <main id="inicio" className={s.page} data-native-scroll data-sector="rediseno">
       <header id="hero" className={s.hero}><div className={s.grid}>
         <div><h1 className={s.label}>Rediseño de páginas web</h1>
           <p className={s.headline}>Tu negocio<br/>creció.<br/><em>¿Y tu web?</em></p>

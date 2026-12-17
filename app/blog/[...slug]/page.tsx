@@ -1,3 +1,4 @@
+import "./notes.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogView from "../../../components/BlogView";

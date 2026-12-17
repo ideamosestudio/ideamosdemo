@@ -1,53 +1,357 @@
+import FieldNote from "./FieldNote";
+import { notes } from "../lib/field-notes";
 import GuideFile from "./GuideFile";
-import {projects} from "../lib/industrial-cases";
-import {industrialPosts} from "../lib/blog-industrial";
+import { projects } from "../lib/industrial-cases";
+import { industrialPosts } from "../lib/blog-industrial";
 import SiteHeader from "./SiteHeader";
 import { SharedFooter } from "./SharedHomeSections";
-import { publishedDate, modifiedDate, formatBlogDate, blogCategories, blogPosts, type BlogPost } from "../lib/blog";
+import {
+  publishedDate,
+  modifiedDate,
+  formatBlogDate,
+  blogCategories,
+  blogPosts,
+  type BlogPost,
+} from "../lib/blog";
 import { SITE_URL } from "../lib/seo";
 
 const href = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
-const imageSet = (post: BlogPost) => `${href(post.image.replace(".webp", "-640.webp"))} 640w, ${href(post.image)} 1200w`;
-export default function BlogView({ post, category }: { post?: BlogPost; category?: typeof blogCategories[number] }) {
-  const relatedCase = post?.industrial && !post.sector ? projects.find(p=>industrialPosts[p.guide].slug===post.slug) : undefined;
-  const topic = category ?? blogCategories.find(c => c.slug === post?.category);
+const imageSet = (post: BlogPost) =>
+  `${href(post.image.replace(".webp", "-640.webp"))} 640w, ${href(post.image)} 1200w`;
+export default function BlogView({
+  post,
+  category,
+}: {
+  post?: BlogPost;
+  category?: (typeof blogCategories)[number];
+}) {
+  const id = post?.slug.split("/").pop() ?? "";
+  const note = notes[id];
+  const cover = post && (
+    <figure className="blog-cover">
+      <img
+        src={href(post.image)}
+        srcSet={imageSet(post)}
+        sizes="(max-width:800px) calc(100vw - 48px), 740px"
+        alt={post.imageAlt}
+        width="1200"
+        height="686"
+        loading="eager"
+        decoding="async"
+      />
+    </figure>
+  );
+  const relatedCase =
+    post?.industrial && !post.sector
+      ? projects.find((p) => industrialPosts[p.guide].slug === post.slug)
+      : undefined;
+  const topic = category ?? blogCategories.find((c) => c.slug === post?.category);
   const title = post?.title ?? category?.title ?? "Ideas para tu próxima web";
-  const description = post?.intro ?? category?.description ?? "Guías prácticas para tomar mejores decisiones sobre el diseño web de tu empresa y tu tienda online. Sin vueltas: qué preparar, qué preguntar y cómo empezar.";
+  const description =
+    post?.intro ??
+    category?.description ??
+    "Guías prácticas para tomar mejores decisiones sobre el diseño web de tu empresa y tu tienda online. Sin vueltas: qué preparar, qué preguntar y cómo empezar.";
   const path = post ? `/blog/${post.slug}/` : category ? `/blog/${category.slug}/` : "/blog/";
-  const candidates = blogPosts.filter(p => p !== post && (!topic || p.category === topic.slug));
-  const posts = post ? [...candidates.filter(p=>p.service?.slug===post.service?.slug),...candidates.filter(p=>p.service?.slug!==post.service?.slug)].slice(0,3) : candidates;
-  const crumbs = [{ name: "Inicio", path: "/" }, { name: "Blog", path: "/blog/" }];
+  const candidates = blogPosts.filter((p) => p !== post && (!topic || p.category === topic.slug));
+  const rank = (p: BlogPost) =>
+    Number(Boolean(p.service && p.service.slug === post?.service?.slug)) * 10 +
+    Number(!!post?.industrial && !!p.industrial) * 4 +
+    Number(!!post?.sector && p.sector === post.sector) * 4 +
+    p.title
+      .toLowerCase()
+      .split(/\W+/)
+      .filter((w) => w.length > 4 && post?.title.toLowerCase().includes(w)).length;
+  const posts =
+    post && note
+      ? candidates.sort((a, b) => rank(b) - rank(a)).slice(0, 3)
+      : post
+        ? [
+            ...candidates.filter((p) => p.service?.slug === post.service?.slug),
+            ...candidates.filter((p) => p.service?.slug !== post.service?.slug),
+          ].slice(0, 3)
+        : candidates;
+  const crumbs = [
+    { name: "Inicio", path: "/" },
+    { name: "Blog", path: "/blog/" },
+  ];
   if (topic) crumbs.push({ name: topic.title, path: `/blog/${topic.slug}/` });
   if (post) crumbs.push({ name: post.title, path });
-  const schema = { "@context": "https://schema.org", "@graph": [
-    { "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: SITE_URL + c.path })) },
-    post ? { "@type": "BlogPosting", "@id": SITE_URL + path + "#article", headline: title, description: post.description, mainEntityOfPage: SITE_URL + path, url: SITE_URL + path, inLanguage: "es-AR", datePublished: publishedDate(post), dateModified: modifiedDate(post), author: { "@type": "Organization", name: "Ideamos", url: SITE_URL, "@id": SITE_URL + "/#organization" }, publisher: { "@id": SITE_URL + "/#organization" }, image: SITE_URL + post.image, articleSection: topic?.title } : { "@type": "CollectionPage", name: title, description, url: SITE_URL + path, inLanguage: "es-AR", mainEntity: { "@type": "ItemList", itemListElement: posts.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.title, url: SITE_URL + `/blog/${p.slug}/` })) } },
-  ] };
-  return <div className="blog-shell">
-    <SiteHeader solid />
-    <main id="inicio" className="blog-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <header className="blog-heading">
-        <nav aria-label="Ruta de navegación" className="blog-crumbs">{crumbs.map((c, i) => <span key={c.path}>{i > 0 && <span aria-hidden="true"> / </span>}{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={href(c.path)}>{c.name}</a>}</span>)}</nav>
-        <p className="blog-eyebrow">{post ? "GUÍA PRÁCTICA" : "BLOG · IDEAMOS"}</p>
-        <h1>{post || category ? title : <>Ideas para tu<br/><em>próxima web.</em></>}</h1>
-        <p className="blog-intro">{description}</p>
-        {post && <p className="blog-byline">Por el equipo de Ideamos · Publicado el <time dateTime={publishedDate(post)}>{formatBlogDate(publishedDate(post))}</time>{(post.industrial || modifiedDate(post) !== publishedDate(post)) && <> · {post.industrial ? "Revisado el" : "Actualizado el"} <time dateTime={modifiedDate(post)}>{formatBlogDate(modifiedDate(post))}</time></>}</p>}
-        {!post && <nav className="blog-topics" aria-label="Temas del blog">{blogCategories.map(c => <a key={c.slug} href={href(`/blog/${c.slug}/`)} aria-current={category === c ? "page" : undefined}>{c.slug === "tiendas-online" ? "Tiendas online" : "Diseño web"}</a>)}</nav>}
-      </header>
-      {post && <div className="blog-reading">
-        <aside className="blog-toc"><nav aria-label="Contenido del artículo"><strong>En esta guía</strong>{post.sections.map((s, i) => <a key={s.title} href={`#seccion-${i + 1}`}>{s.title}</a>)}</nav></aside>
-        <article className="blog-article" aria-label={title}>
-          <figure className="blog-cover"><img src={href(post.image)} srcSet={imageSet(post)} sizes="(max-width:800px) calc(100vw - 48px), 740px" alt={post.imageAlt} width="1200" height="686" loading="lazy" decoding="async" /></figure>
-          {post.sections.map((s, i) => <section key={s.title} id={`seccion-${i + 1}`}><span className="blog-section-number" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h2>{s.title}</h2>{s.paragraphs.map(p => <p key={p}>{p}</p>)}{s.checklist && <div className="blog-checklist"><h3>Tu lista de verificación</h3><ul>{s.checklist.map(item => <li key={item}>{item}</li>)}</ul></div>}</section>)}
-          {post.source && <p className="blog-source">Fuente técnica · <a href={post.source.url}>{post.source.label}</a>.</p>}
-          <aside className="blog-cta">{post.sector&&<GuideFile post={post}/>}{relatedCase && <a href={href("/casos-de-exito/"+relatedCase.image+"/")}>Caso {relatedCase.name} · {relatedCase.subject}</a>}<h2>{post.service?.label ?? (post.category === "tiendas-online" ? "Preparemos tu tienda online" : "Pensemos la web de tu empresa")}</h2><p>Contanos qué necesitás y qué tenés preparado. Podemos ayudarte a definir el alcance y los próximos pasos.</p>{post.service ? <a href={href("/"+post.service.slug+"/")}>Explorá el servicio y probá la demo</a> : post.sector ? <a href={href("/diseno-web-industrial/"+post.sector+"/")}>Probá la demo de tu sector</a> : post.industrial ? <a href={href("/diseno-web-industrial/#cotizador")}>Pedí un presupuesto para tu web industrial</a> : <a href={href(topic!.service)}>Conocé nuestro servicio de {post.category === "tiendas-online" ? "tiendas online" : "diseño web"}</a>}<a href={href("/portfolio/")}>Explorá proyectos de nuestro portfolio</a><a href={href("/contacto/")}>Hablemos de tu proyecto</a></aside>
-        </article>
-      </div>}
-      <section className="blog-list" aria-labelledby="blog-list-title"><h2 id="blog-list-title">{post ? "Seguí leyendo" : "Guías para decidir con claridad"}</h2><div className="blog-cards">{posts.map((p, i) => <article key={p.slug}>
-        <img className="blog-card-image" src={href(p.image)} srcSet={imageSet(p)} sizes="(max-width:800px) calc(100vw - 96px), 500px" alt={p.imageAlt} width="1200" height="686" loading={!post && i === 0 ? "eager" : "lazy"} decoding="async" />
-        <p className="blog-eyebrow">{p.service?.label ?? (p.category === "tiendas-online" ? "TIENDAS ONLINE" : "DISEÑO WEB")}</p><h3><a href={href(`/blog/${p.slug}/`)}>{p.title}</a></h3><p>{p.description}</p></article>)}</div></section>
-    </main>
-    <SharedFooter />
-  </div>;
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: crumbs.map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: c.name,
+          item: SITE_URL + c.path,
+        })),
+      },
+      post
+        ? {
+            "@type": "BlogPosting",
+            "@id": SITE_URL + path + "#article",
+            headline: title,
+            description: post.description,
+            mainEntityOfPage: SITE_URL + path,
+            url: SITE_URL + path,
+            inLanguage: "es-AR",
+            datePublished: publishedDate(post),
+            dateModified: modifiedDate(post),
+            author: {
+              "@type": "Organization",
+              name: "Ideamos",
+              url: SITE_URL,
+              "@id": SITE_URL + "/#organization",
+            },
+            publisher: { "@id": SITE_URL + "/#organization" },
+            image: SITE_URL + post.image,
+            articleSection: topic?.title,
+          }
+        : {
+            "@type": "CollectionPage",
+            name: title,
+            description,
+            url: SITE_URL + path,
+            inLanguage: "es-AR",
+            mainEntity: {
+              "@type": "ItemList",
+              itemListElement: posts.map((p, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: p.title,
+                url: SITE_URL + `/blog/${p.slug}/`,
+              })),
+            },
+          },
+    ],
+  };
+  return (
+    <div className="blog-shell">
+      <SiteHeader solid />
+      <main id="inicio" className="blog-page">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+        />
+        <header className="blog-heading" data-feature={!!note}>
+          <nav aria-label="Ruta de navegación" className="blog-crumbs">
+            {crumbs.map((c, i) => (
+              <span key={c.path}>
+                {i > 0 && <span aria-hidden="true"> / </span>}
+                {i === crumbs.length - 1 ? (
+                  <span aria-current="page">{c.name}</span>
+                ) : (
+                  <a href={href(c.path)}>{c.name}</a>
+                )}
+              </span>
+            ))}
+          </nav>
+          <p className="blog-eyebrow">{post ? "GUÍA PRÁCTICA" : "BLOG · IDEAMOS"}</p>
+          <h1>
+            {post || category ? (
+              title
+            ) : (
+              <>
+                Ideas para tu
+                <br />
+                <em>próxima web.</em>
+              </>
+            )}
+          </h1>
+          <p className="blog-intro">{description}</p>
+          {post && (
+            <p className="blog-byline">
+              Por el equipo de Ideamos · Publicado el{" "}
+              <time dateTime={publishedDate(post)}>{formatBlogDate(publishedDate(post))}</time>
+              {(post.industrial || modifiedDate(post) !== publishedDate(post)) && (
+                <>
+                  {" "}
+                  · {post.industrial ? "Revisado el" : "Actualizado el"}{" "}
+                  <time dateTime={modifiedDate(post)}>{formatBlogDate(modifiedDate(post))}</time>
+                </>
+              )}
+            </p>
+          )}
+          {!post && (
+            <nav className="blog-topics" aria-label="Temas del blog">
+              {blogCategories.map((c) => (
+                <a
+                  key={c.slug}
+                  href={href(`/blog/${c.slug}/`)}
+                  aria-current={category === c ? "page" : undefined}
+                >
+                  {c.slug === "tiendas-online" ? "Tiendas online" : "Diseño web"}
+                </a>
+              ))}
+            </nav>
+          )}
+          {note && cover}
+        </header>
+        {post && (
+          <div className="blog-reading">
+            <aside className="blog-toc">
+              <nav aria-label="Contenido del artículo">
+                <strong>En esta guía</strong>
+                {post.sections.map((s, i) => (
+                  <a key={s.title} href={`#seccion-${i + 1}`}>
+                    {s.title}
+                  </a>
+                ))}
+              </nav>
+            </aside>
+            <article className="blog-article" aria-label={title}>
+              {!note && cover}
+              {post.sections.map((s, i) => (
+                <section key={s.title} id={`seccion-${i + 1}`}>
+                  <span className="blog-section-number" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h2>{s.title}</h2>
+                  {s.paragraphs.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                  {s.checklist && (
+                    <div className="blog-checklist">
+                      <h3>Tu lista de verificación</h3>
+                      <ul>
+                        {s.checklist.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {i === 0 && note && <FieldNote id={id} note={note} />}
+                </section>
+              ))}
+              {id === "woocommerce-vs-tiendanube" && (
+                <table className="platform-table">
+                  <caption>Decisiones antes de migrar</caption>
+                  <thead>
+                    <tr>
+                      <th>Tarea</th>
+                      <th>WooCommerce</th>
+                      <th>Tiendanube</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th>Alojamiento</th>
+                      <td>Elegís el servidor</td>
+                      <td>Incluido en el servicio</td>
+                    </tr>
+                    <tr>
+                      <th>Actualizaciones</th>
+                      <td>Las gestiona tu equipo o proveedor</td>
+                      <td>La plataforma mantiene el núcleo</td>
+                    </tr>
+                    <tr>
+                      <th>Funciones</th>
+                      <td>Plugins y desarrollo propio</td>
+                      <td>Plan, aplicaciones y API disponibles</td>
+                    </tr>
+                  </tbody>
+                </table>
+              )}
+              {post.service?.slug === "desarrollo-tiendas-woocommerce" && (
+                <p className="blog-source">
+                  Documentación · <a href="https://woocommerce.com/documentation/">WooCommerce</a>
+                  {id === "woocommerce-vs-tiendanube" && (
+                    <>
+                      {" "}
+                      · <a href="https://ayuda.tiendanube.com/">Tiendanube</a>
+                    </>
+                  )}
+                </p>
+              )}
+              {post.service?.slug === "diseno-web-para-inmobiliarias" && (
+                <p className="blog-source">
+                  Referencia · <a href="https://developers.tokkobroker.com/">Documentación de Tokko Broker</a>
+                </p>
+              )}
+              {post.source && (
+                <p className="blog-source">
+                  Fuente técnica · <a href={post.source.url}>{post.source.label}</a>.
+                </p>
+              )}
+              <aside className="blog-cta">
+                {note && <GuideFile post={post} steps={note.slice(2)} />}
+                {id === "como-aparecer-en-chatgpt" && (
+                  <a href={href("/diseno-web-para-medicos-y-clinicas/")}>
+                    Ejemplo de directorio médico y turnos
+                  </a>
+                )}
+                {id === "woocommerce-vs-tiendanube" && (
+                  <a href={href("/casos-de-exito/raisa-joyas/")}>Ver la tienda de Raisa Joyas</a>
+                )}
+                {id === "cuando-desarrollar-sistema-a-medida" && (
+                  <a href={href("/casos-de-exito/exelsia/")}>Caso Exelsia · Acceso por cliente</a>
+                )}
+                {relatedCase && (
+                  <a href={href("/casos-de-exito/" + relatedCase.image + "/")}>
+                    Caso {relatedCase.name} · {relatedCase.subject}
+                  </a>
+                )}
+                <h2>
+                  {post.service?.label ??
+                    (post.category === "tiendas-online"
+                      ? "Preparemos tu tienda online"
+                      : "Pensemos la web de tu empresa")}
+                </h2>
+                <p>
+                  Contanos qué necesitás y qué tenés preparado. Podemos ayudarte a definir el alcance y los
+                  próximos pasos.
+                </p>
+                {post.service ? (
+                  <a href={href("/" + post.service.slug + "/")}>Explorá el servicio y probá la demo</a>
+                ) : post.sector ? (
+                  <a href={href("/diseno-web-industrial/" + post.sector + "/")}>Probá la demo de tu sector</a>
+                ) : post.industrial ? (
+                  <a href={href("/diseno-web-industrial/#cotizador")}>
+                    Pedí un presupuesto para tu web industrial
+                  </a>
+                ) : (
+                  <a href={href(topic!.service)}>
+                    Conocé nuestro servicio de{" "}
+                    {post.category === "tiendas-online" ? "tiendas online" : "diseño web"}
+                  </a>
+                )}
+                <a href={href("/portfolio/")}>Explorá proyectos de nuestro portfolio</a>
+                <a href={href("/contacto/")}>Hablemos de tu proyecto</a>
+              </aside>
+            </article>
+          </div>
+        )}
+        <section className="blog-list" aria-labelledby="blog-list-title">
+          <h2 id="blog-list-title">{post ? "Seguí leyendo" : "Guías para decidir con claridad"}</h2>
+          <div className="blog-cards">
+            {posts.map((p, i) => (
+              <article key={p.slug}>
+                <img
+                  className="blog-card-image"
+                  src={href(p.image)}
+                  srcSet={imageSet(p)}
+                  sizes="(max-width:800px) calc(100vw - 96px), 500px"
+                  alt={p.imageAlt}
+                  width="1200"
+                  height="686"
+                  loading={!post && i === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                />
+                <p className="blog-eyebrow">
+                  {p.service?.label ?? (p.category === "tiendas-online" ? "TIENDAS ONLINE" : "DISEÑO WEB")}
+                </p>
+                <h3>
+                  <a href={href(`/blog/${p.slug}/`)}>{p.title}</a>
+                </h3>
+                <p>{p.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      </main>
+      <SharedFooter />
+    </div>
+  );
 }

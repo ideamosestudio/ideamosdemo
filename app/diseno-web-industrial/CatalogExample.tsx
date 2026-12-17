@@ -28,6 +28,7 @@ export default function CatalogExample() {
   return <div className={s.sample}>
     <div className={s.drawing}>
       <p>Rodillo transportador <span>RT–{length}</span></p>
+      <svg aria-hidden="true" viewBox="0 0 320 12" style={{width:"100%",display:"block"}}>{Array.from({length:65},(_,i)=><path key={i} stroke={i%8?"#777":"#ff853f"} d={`M${i*5} 0v${i%8?4:10}`}/>)}</svg>
       <svg className={s.roller} viewBox="0 0 320 116" role="img" aria-label={`Rodillo de ${finish.toLowerCase()}, ${length} mm`}>
         <defs>
           <image id="roller-photo" href={image} width="1200" height="400" />

@@ -14,7 +14,7 @@
 <p>Elegí el mes del primer contacto y actualizá los totales de ese grupo a medida que avanza. Contá una vez a cada cliente potencial. Un clic en WhatsApp por sí solo no cuenta como consulta.</p>
 <section>
 <label>Mes<input id="period" type="month" required></label>
-<label>Servicio<select id="service"><option>Inmobiliarias</option><option>Salud</option><option>WooCommerce</option><option>Google Ads</option><option>SEO</option><option>Sistemas</option><option>IA</option></select></label>
+<label>Servicio<select id="service"><option>Inmobiliarias</option><option>Salud</option><option>WooCommerce</option><option>Google Ads</option><option>SEO</option><option>Sistemas</option><option>IA</option><option>Pymes</option><option>Rediseño</option><option>Industrial</option><option>Metalúrgicas</option><option>Constructoras</option><option>Maquinaria</option><option>Ingeniería</option><option>Proveedores industriales</option><option>Logística</option></select></label>
 <label>Canal<select id="channel"><option>WhatsApp</option><option>Formulario</option><option>Otro</option></select></label>
 </section>
 <section id="values"></section>
@@ -46,7 +46,7 @@ try{data=JSON.parse(localStorage.getItem(nameKey)||'{}')}catch{available=false}
 function render(save){
  const row=fields.map(e=>e.valueAsNumber)
  const ok=filters[0].validity.valid&&fields.every((e,i)=>e.validity.valid&&(!i||row[i]<=row[i-1]))
- get('ratio').textContent=ok&&row[2]?'Aceptación de presupuestos · '+(row[3]/row[2]).toLocaleString('es-AR',{style:'percent',maximumFractionDigits:1}):''
+ get('ratio').textContent=ok&&row[0]?'Consultas que cerraron · '+(row[3]/row[0]).toLocaleString('es-AR',{style:'percent',maximumFractionDigits:1})+(row[2]?' / '+'Aceptación de presupuestos · '+(row[3]/row[2]).toLocaleString('es-AR',{style:'percent',maximumFractionDigits:1}):''):''
  if(!ok){get('status').textContent='Sin guardar. Revisá el mes y los totales. Cada etapa debe ser igual o menor que la anterior.';return}
  if(save){
  data[key()]=row

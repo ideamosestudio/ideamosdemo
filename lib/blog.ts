@@ -14,8 +14,8 @@ export const modifiedDate = (post: BlogPost) => post.updatedAt ?? publishedDate(
 export const formatBlogDate = (date: string) => new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`));
 export const blogPosts: BlogPost[] = [
   ...serviceArticles,
-  ...industrialPosts,
-  ...sectorGuides,
+  ...industrialPosts.map(p=>({...p,updatedAt:"2026-12-17"})),
+  ...sectorGuides.map(p=>({...p,updatedAt:"2026-12-17"})),
   ...novemberBlogPosts,
   {
     slug: "diseno-web-profesional/diseno-web-profesional", category: "diseno-web-profesional",

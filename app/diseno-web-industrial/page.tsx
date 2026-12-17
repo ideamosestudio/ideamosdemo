@@ -53,7 +53,7 @@ export default function IndustrialPage() {
     <PageStructuredData reviewed="2026-12-16" name="Diseño web industrial" description={description} path={path} serviceType="Diseño web para fabricantes y proveedores industriales B2B" audience="Empresas industriales" />
     <link rel="preload" as="image" type="image/avif" fetchPriority="high" media="(max-width: 480px)" href={asset("/media/industrial-800-mobile.avif")}/>
     <SiteHeader />
-    <Personalize><main className={s.page} data-native-scroll>
+    <Personalize><main id="inicio" className={s.page} data-native-scroll>
       <div className={s.progress} aria-hidden="true" />
       <section className={s.hero} id="hero">
         <div className={s.wrap}>

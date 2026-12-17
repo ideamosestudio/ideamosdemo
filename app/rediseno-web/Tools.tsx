@@ -55,6 +55,12 @@ const almatNotes=[
 ] as const;
 export function Compare(){
   const [almat,choose]=useState(false);
+  useEffect(()=>{
+   function syncCase(){ choose(new URLSearchParams(location.search).get("caso")==="almat"); }
+   const frame=requestAnimationFrame(syncCase);
+   window.addEventListener("popstate",syncCase);
+   return ()=>{cancelAnimationFrame(frame);window.removeEventListener("popstate",syncCase)};
+  },[]);
   const project=almat?"ALMAT":"Redmix";
   const notes=almat?almatNotes:redmixNotes;
   const moved=useRef(false);

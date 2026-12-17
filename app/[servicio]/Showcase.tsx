@@ -121,6 +121,12 @@ function Walk({ kind }: { kind: keyof typeof flow }) {
           </div>
         )}
         <strong>{title}</strong>
+        {kind === "seo" && i === 2 && (
+          <div className={s.aiAnswer}>
+            Ejemplo de respuesta de IA · Para dimensionar la bomba, calculá el caudal de los goteros que
+            operan a la vez y la altura de elevación.
+          </div>
+        )}
         <span>{copy}</span>
       </div>
       <button onClick={() => set((i + 1) % rows.length)}>

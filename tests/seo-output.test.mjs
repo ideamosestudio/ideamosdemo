@@ -53,7 +53,7 @@ test("sitemap profesional: solo páginas públicas y prioridades válidas", asyn
   assert.doesNotMatch(xml, /\/test2?\//i);
   assert.match(xml, /<priority>1<\/priority>/);
   assert.match(xml, /<priority>0\.95<\/priority>/);
-  assert.equal((xml.match(/<url>/g) ?? []).length, pagePaths.length + 40);
+  assert.equal((xml.match(/<url>/g) ?? []).length, pagePaths.length + 44);
 });
 
 test("las guías comerciales son HTML indexable y enlazan recursos reales", async () => {
@@ -131,7 +131,7 @@ test("el sitemap enlaza archivos publicados y usa fechas de contenido", async ()
     const path = new URL(url).pathname.replace(/^\//, "");
     await access(new URL(`${path}index.html`, out));
   }
-  assert.equal((xml.match(/<lastmod>/g) ?? []).length, 47);
+  assert.equal((xml.match(/<lastmod>/g) ?? []).length, 59);
   assert.doesNotMatch(xml, /2026-10-01|portfoliotest/);
 });
 
@@ -661,4 +661,48 @@ test("las siete demos ofrecen una propuesta, una comparación y evidencia accesi
     hooks.add(main.split('id="prueba"')[1].split("<h2>")[1].split("</h2>")[0]);
   }
   assert.equal(hooks.size,7);
+});
+
+test("nueve casos con diseño en escritorio, celular y recorrido local", async () => {
+  const sitemap = await readFile(new URL("sitemap.xml",out),"utf8");
+  const directory = await readFile(new URL("casos-de-exito/index.html",out),"utf8");
+  const cases = [...sitemap.matchAll(/<loc>https:\/\/ideamos\.com\.ar\/(casos-de-exito\/[^/]+\/)<\/loc>/g)];
+  assert.equal(cases.length,9);
+  for (const [,path] of cases) {
+    assert.ok(directory.includes("/"+path));
+    const html=await readFile(new URL(path+"index.html",out),"utf8");
+    assert.match(html,/Siguiente proyecto/);
+    const assets=[...html.matchAll(/src="\/(portfolio\/assets\/mobile-[^"]+\.webp|media\/recorridos\/[^"]+\.mp4)"/g)];
+    assert.equal(assets.length,2,path);
+    for(const [,file] of assets) await access(new URL(file,out));
+  }
+});
+
+test("las 18 guías prácticas permiten descargar la ficha y cuatro incluyen simuladores",async()=>{
+  const sitemap=await readFile(new URL("sitemap.xml",out),"utf8");
+  let guides=0, tools=0;
+  for(const [,path] of sitemap.matchAll(/<loc>https:\/\/ideamos\.com\.ar\/(blog\/[^/]+\/[^/]+\/)<\/loc>/g)){
+    const html=await readFile(new URL(path+"index.html",out),"utf8");
+    if(!html.includes('class="work-note"'))continue;
+    guides++;
+    assert.ok(html.includes('Descargar guía y lista de control'));
+    if(html.includes("Probá con tus números"))tools++;
+  }
+  assert.equal(guides,18);
+  assert.equal(tools,4);
+});
+
+test("los servicios, casos y guías tienen títulos únicos y destinos de navegación válidos",async()=>{
+ const sitemap=await readFile(new URL("sitemap.xml",out),"utf8");
+ const names=new Set(),descriptions=new Set();
+ for(const [,path] of sitemap.matchAll(/<loc>https:\/\/ideamos\.com\.ar\/([^<]+)<\/loc>/g)){
+   if(!/^(?:diseno-web-para-|diseno-web-industrial|rediseno-web|agencia-|automatizacion-|desarrollo-|casos-de-exito\/.|blog\/.+\/.+)/.test(path))continue;
+   const html=await readFile(new URL(path+"index.html",out),"utf8");
+   const name=html.match(/<title>(.*?)<\/title>/)?.[1];
+   const description=html.match(/<meta name="description" content="(.*?)"/)?.[1];
+   assert.ok(name&&!names.has(name),path);
+   assert.ok(description&&!descriptions.has(description),path);
+   names.add(name);descriptions.add(description);
+   for(const [,id] of html.matchAll(/<a [^>]*href="#([^"]+)"/g))assert.ok(html.includes('id="'+id+'"'),path+"#"+id);
+ }
 });
