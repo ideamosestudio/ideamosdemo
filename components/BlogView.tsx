@@ -219,6 +219,11 @@ export default function BlogView({
           )}
           {note && cover}
         </header>
+        {category?.slug === "diseno-web-profesional" && <nav className="service-paths" aria-label="Diseño web para empresas">
+          <a href={href("/diseno-web-autoadministrable/")}>Diseño web para empresas</a>
+          <a href={href("/diseno-web-para-pymes/")}>Planes para pymes</a>
+          <a href={href("/casos-de-exito/")}>Casos de éxito</a>
+        </nav>}
         {post && (
           <>
           {note && <GuideLead id={id} url={href(post.service ? "/"+post.service.slug+"/#propuesta" : "/diseno-web-industrial/"+(post.sector ? post.sector+"/" : "")+"#cotizador")}/>}
@@ -348,7 +353,7 @@ export default function BlogView({
                     {post.category === "tiendas-online" ? "tiendas online" : "diseño web"}
                   </a>
                 )}
-                {!note&&<a href={href("/portfolio/")}>Explorá proyectos de nuestro portfolio</a>}
+                {id === "diseno-web-profesional" ? <a href={href("/casos-de-exito/")}>Ver casos de diseño web para empresas</a> : !note&&<a href={href("/portfolio/")}>Explorá proyectos de nuestro portfolio</a>}
                 {!note&&<a href={href("/contacto/")}>Hablemos de tu proyecto</a>}
               </aside>
             </article>

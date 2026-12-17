@@ -2,8 +2,8 @@ import { createPageMetadata } from "../../lib/seo";
 import "./shops.css";
 
 export const metadata = createPageMetadata({
-  title: "Diseño y desarrollo de tiendas online | Ideamos",
-  description: "Creamos tiendas online con catálogo, pagos y envíos según tu negocio. Sin comisiones de Ideamos por venta. Consultá por tu proyecto de ecommerce.",
+  title: "Diseño de tiendas online en Argentina | Ideamos",
+  description: "Diseñamos tu tienda online con catálogo, pagos y envíos. Mirá las tiendas de Raisa Joyas y El Pampa Hogar, consultá el precio inicial y pedí un presupuesto.",
   path: "/tiendas-online/",
 });
 

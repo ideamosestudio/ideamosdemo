@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import ServiceExamples from "./ServiceExamples";
 import ServiceGuide from "./ServiceGuide";
 import ManagedBackgroundVideo from "../app/components/ManagedBackgroundVideo";
 import { DarkGridBackground, HeroChrome, HomeAdvisorySection, HomeClosingSections } from "./SharedHomeSections";
@@ -14,8 +15,8 @@ const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${pat
 
 const ecommerceBenefits = [
   ["Cobrás online sin vueltas", "Aceptá tarjetas, transferencias y billeteras en un checkout rápido y seguro."],
-  ["Envíos más fácil", "Mostrá tarifas y tiempos en vivo. Seguimiento para el cliente, sin complicaciones."],
-  ["No nos pagás comisiones", "Tu tienda es 100% tuya: dominio, hosting y acceso administrador desde el día uno."],
+  ["Opciones de envío", "Mostrá tarifas y tiempos en vivo. Seguimiento para el cliente, sin complicaciones."],
+  ["No nos pagás comisiones", "Ideamos no cobra por venta. Las plataformas y los medios de pago pueden cobrar sus propias tarifas."],
   ["Transmití confianza", "Pagos seguros y envíos integrados le dan a tu marca el respaldo que necesita."],
   ["Gestión de catálogo y stock", "Cargá productos, variantes y precios en minutos. Sincronizá inventario y alertas."],
   ["Diseño estratégico a medida", "Cada elemento guía al usuario, simplifica la compra y aumenta la conversión."],
@@ -24,16 +25,16 @@ const ecommerceBenefits = [
 ];
 
 const problems = [
-  ["“Quiero vender online sin depender de un marketplace”", "En Ideamos creamos tu propia tienda, sin comisiones por venta y con dominio a tu nombre. Así construís un canal directo con tus clientes y tu marca es la que se lleva el protagonismo."],
-  ["“No sé cómo arrancar con e-commerce”", "Te guiamos paso a paso: elegimos la plataforma, armamos el diseño y dejamos todo listo para que empieces a vender. No necesitás experiencia previa, solo tus productos y tus ganas."],
-  ["“Necesito una tienda que funcione sola”", "Desarrollamos e-commerce que automatizan pagos, facturación, envíos y stock. Vos te dedicás a vender, mientras la tienda hace el trabajo pesado en segundo plano."],
-  ["“Ya tengo una tienda, pero no convierte”", "Optimizamos tu tienda actual para que venda más: rediseñamos la experiencia de compra, mejoramos usabilidad y aplicamos estrategias de marketing digital que convierten visitas en clientes."],
+  ["“Quiero vender online sin depender de un marketplace”", "Con tu propio dominio podés llevar a tus clientes directamente al catálogo. Revisamos qué productos conviene publicar primero y cómo vas a mantener el stock si también vendés por otros canales."],
+  ["“No sé cómo arrancar con e-commerce”", "Elegí un producto, su precio y las opciones de entrega. Con ese ejemplo podemos definir qué plataforma te conviene y qué información necesitamos para cargar el resto."],
+  ["“Cargo cada pedido dos veces”", "Revisamos qué permite tu sistema de gestión. Si admite la conexión, definimos qué datos puede recibir de la tienda y cómo detectar un pedido que quedó sin registrar."],
+  ["“Ya tengo una tienda, pero no convierte”", "Revisamos dónde se interrumpe la compra. Puede faltar una medida en la ficha, aparecer el costo de envío demasiado tarde o fallar un medio de pago."],
 ];
 
 function Actions() {
   return <div className="hero-actions internal-actions">
     <a className="cta-glow primary" href={WHATSAPP_URL}><span>Quiero una asesoría sin cargo</span></a>
-    <a className="cta-glow secondary" href={WHATSAPP_URL}><span>Quiero contactar un experto</span></a>
+    <a className="cta-glow secondary" href="#ejemplos"><span>Ver tiendas y precios</span></a>
   </div>;
 }
 
@@ -53,9 +54,9 @@ export default function ShopPage() {
       <div className="hero-overlay" /><div className="hero-aurora" />
       <HeroChrome />
       <div className="hero-center">
-        <p className="availability"><i/> ECOMMERCE PROFESIONAL</p>
-        <h1><span>Vendé con tu tienda online.</span><span>Fácil, profesional y sin comisiones</span></h1>
-        <p className="hero-copy shop-hero-copy">Creamos tiendas online pensadas para vender más:<br/>fáciles de usar, rápidas y listas para crecer con tu negocio.</p>
+        <p className="availability"><i/> DISEÑO DE TIENDAS ONLINE EN ARGENTINA</p>
+        <h1><span>Vendé con tu tienda online.</span><span>Gestioná cada pedido.</span></h1>
+        <p className="hero-copy shop-hero-copy">Diseñamos el catálogo y configuramos pagos y envíos.<br/>Podés actualizar precios y stock desde tu panel.</p>
         <Actions />
       </div>
     </section>
@@ -64,8 +65,8 @@ export default function ShopPage() {
     <section className="shops-intro shops-grid-bg">
       <header className="shops-heading">
         <p>ECOMMERCE PROFESIONAL</p>
-        <h2>Tiendas con todo lo que necesitas para <br/>escalar tu negocio</h2>
-        <span>Nuestras tiendas online están llenas de funcionalidades que te ayudarán mucho en tu día a día.<br/>Hacemos uso de las últimas tecnologías disponibles para facilitarte el trabajo.</span>
+        <h2>¿Cómo compra un cliente<br/> en tu tienda online?</h2>
+        <span>Probamos la compra desde el celular, desde que alguien elige un producto hasta que recibe la confirmación.</span>
       </header>
       <div className="shops-intro-layout">
         <div className="shops-intro-copy">
@@ -75,9 +76,9 @@ export default function ShopPage() {
             </span>
             <span className="shops-happy-label">MÁS DE 2000 CLIENTES FELICES</span>
           </div>
-          <h3><span>Vendé las 24 horas del día,</span><span>los 7 días de la semana</span></h3>
-          <h4><b>Diseño Web y Marketing Digital</b> de alto impacto</h4>
-          <p>Tener una tienda online ofrece numerosas ventajas que pueden transformar su negocio. Permite llegar a una audiencia global, superando las limitaciones geográficas de un local físico, y le permite vender sus productos o servicios las 24 horas del día, los 7 días de la semana.</p>
+          <h3><span>Del catálogo</span><span>al primer pedido</span></h3>
+          <h4><b>El costo de envío</b> también cuenta</h4>
+          <p>Si vendés calzado, tu cliente necesita elegir talle, confirmar stock y saber cuánto cuesta el envío antes de pagar. Definimos esas opciones con vos y probamos qué pasa cuando se agota una variante o el domicilio queda fuera de tu zona de reparto.</p>
           <a className="orange-cta shops-red-cta" href={WHATSAPP_URL}>QUIERO AGENDAR UNA ASESORÍA</a>
           <PortfolioLink>Ver proyectos de tiendas online</PortfolioLink>
         </div>
@@ -91,7 +92,7 @@ export default function ShopPage() {
       <header className="shops-heading shops-ecommerce-heading">
         <p>ECOMMERCE ESTRATÉGICO</p>
         <h2>¿Necesitás una tienda online para<br/>automatizar tus ventas?</h2>
-        <span><b>Automatizá tus ventas</b> con una tienda diseñada para convertir:<br/>estrategia, procesos simples y tecnología que trabaja por vos.</span>
+        <span>Desde el cobro hasta el despacho, definimos qué tareas se pueden automatizar<br/> según tu plataforma y los sistemas que ya usás.</span>
       </header>
       <div className="shops-ecommerce-layout">
         <div>{ecommerceBenefits.slice(0, 4).map(([title, copy]) => <article key={title}><i/><h3>{title}</h3><p>{copy}</p></article>)}</div>
@@ -100,7 +101,7 @@ export default function ShopPage() {
       </div>
       <div className="shops-ecommerce-actions">
         <a className="orange-cta" href={WHATSAPP_URL}>QUIERO UNA TIENDA ONLINE</a>
-        <a className="orange-cta" href={WHATSAPP_URL}>QUIERO HABLAR CON UN EXPERTO</a>
+        <a className="orange-cta" href={asset("/desarrollo-tiendas-woocommerce/")}>CONOCER WOOCOMMERCE</a>
       </div>
     </section>
 
@@ -125,6 +126,7 @@ export default function ShopPage() {
 
     <HomeAdvisorySection />
     </LightGridFrame>
+    <ServiceExamples kind="shop" />
 
     <ServiceGuide service="shop" />
     <HomeClosingSections showAdvisory={false} darkGrid />

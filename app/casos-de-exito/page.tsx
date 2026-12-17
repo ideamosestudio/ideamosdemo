@@ -12,8 +12,8 @@ import { createPageMetadata } from "../../lib/seo";
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
 export const metadata = createPageMetadata({
-  title: "Casos de éxito en diseño web | Ideamos",
-  description: "Conocé proyectos reales de diseño web, ecommerce y marketing digital creados por Ideamos para marcas y empresas de distintos rubros.",
+  title: "Casos de éxito en diseño web y tiendas online | Ideamos",
+  description: "Explorá proyectos de Ideamos en Argentina. Mirá cómo resolvimos la venta online de joyas, la consulta de productos industriales y los pedidos de hormigón.",
   path: "/casos-de-exito/",
 });
 
@@ -21,9 +21,10 @@ export default function Page() {
   return <>
   <PageStructuredData
     name="Casos de éxito en diseño web"
-    description="Conocé proyectos reales de diseño web, ecommerce y marketing digital creados por Ideamos para marcas y empresas de distintos rubros."
+    description="Explorá proyectos de Ideamos en Argentina. Mirá cómo resolvimos la venta online de joyas, la consulta de productos industriales y los pedidos de hormigón."
     path="/casos-de-exito/"
     pageType="CollectionPage"
+    collection={studies.map(p=>({name:p.name,path:"/casos-de-exito/"+p.slug+"/"}))}
   />
   <main className="internal-page cases-page">
     <SiteHeader />
@@ -40,14 +41,14 @@ export default function Page() {
       <HeroChrome />
 
       <div className="hero-center">
-        <p className="availability"><i/> CASOS DE ÉXITO</p>
+        <p className="availability"><i/> SITIOS WEB Y TIENDAS ONLINE</p>
         <h1>
-          <span className="hero-title-line">Historias reales.</span>
-          <span className="hero-title-line">Resultados que hablan.</span>
+          <span className="hero-title-line">Casos de éxito</span>
+          <span className="hero-title-line">en diseño web.</span>
         </h1>
-        <p className="hero-copy">Conocé cómo transformamos desafíos de negocio en experiencias digitales que generan confianza, crecimiento y resultados.</p>
+        <p className="hero-copy">Mirá qué necesitaba cada empresa, qué cambiamos en su sitio y cómo se usa desde el celular.</p>
         <div className="hero-actions internal-actions">
-          <a className="cta-glow primary" href="#contacto"><span>Quiero lograr resultados</span></a>
+          <a className="cta-glow primary" href="#proyectos"><span>Explorar los proyectos</span></a>
           <a className="cta-glow secondary" href="#contacto"><span>Contanos tu proyecto</span></a>
         </div>
       </div>
@@ -56,11 +57,11 @@ export default function Page() {
     <LightGridFrame className="cases-light-grid">
     <section className="cases-intro" aria-labelledby="cases-intro-title">
       <div className="cases-intro-copy">
-        <p className="cases-kicker"><i/> MÁS DE 2000 CLIENTES FELICES</p>
-        <h2 id="cases-intro-title">Diseñamos experiencias que generan confianza y resultados.</h2>
-        <h3><b>Potenciamos tu marca</b> con una comunicación digital efectiva.</h3>
-        <p>Creamos sitios web pensados para transmitir autoridad, diferenciarte y generar contactos reales. Cada proyecto combina estrategia, diseño y tecnología para convertir una idea en una experiencia que impulsa tu negocio.</p>
-        <a className="cases-action" href="#contacto">Charlemos de tu proyecto</a>
+        <p className="cases-kicker"><i/> TIENDA ONLINE · TRÉBOL CAFÉ</p>
+        <h2 id="cases-intro-title">¿Cómo elegís un café sin probarlo?</h2>
+        <h3>La decisión empieza <b>en la ficha del producto.</b></h3>
+        <p>Para quien compra café por internet, saber si sirve para su cafetera puede ser tan importante como el precio. Al diseñar una tienda, revisamos qué necesita comparar el cliente antes de sumar un producto al carrito.</p>
+        <a className="cases-action" href={asset("/tiendas-online/")}>Cómo diseñamos tiendas online</a>
       </div>
       <div className="cases-featured-work" aria-label="Proyecto destacado Trébol Café">
         <i className="cases-featured-shape" aria-hidden="true" />
@@ -72,7 +73,7 @@ export default function Page() {
     </section>
     </LightGridFrame>
 
-    <section className={s.index}><h2>Decisiones de diseño<span>.</span></h2><div>{studies.map((p)=><a key={p.slug} href={asset("/casos-de-exito/"+p.slug+"/")}><b>{p.name}</b><small>{p.category}</small></a>)}</div></section>
+    <section id="proyectos" className={s.index}><h2>Proyectos por rubro<span>.</span></h2><div>{studies.map((p)=><a key={p.slug} href={asset("/casos-de-exito/"+p.slug+"/")}><b>{p.name}</b><small>{p.category}<span>{p.question}</span></small></a>)}</div></section>
     <PortfolioSection />
 
     <LightGridFrame className="cases-light-grid">

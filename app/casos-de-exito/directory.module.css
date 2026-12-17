@@ -4,3 +4,9 @@
 .index span,.index a:hover{color:#bb4105}
 .index a span,.index small{font:15px/1.4 Arial}
 @media(max-width:650px){.index a{grid-template-columns:1fr}.index small{grid-column:1}}
+
+.index{scroll-margin-top:74px}
+.index a{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:6%;padding-block:24px}
+.index a small{color:#9b3600;font:600 12px/1.4 Poppins,Arial;letter-spacing:.07em;text-transform:uppercase}
+.index a small span{display:block;color:#292929;font:17px/1.45 Roboto,Arial;letter-spacing:0;text-transform:none;margin-top:6px;text-wrap:pretty}
+@media(max-width:720px){.index a{grid-template-columns:100%;gap:9px}.index a small span{font-size:16px}}

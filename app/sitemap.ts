@@ -13,10 +13,10 @@ const lastModified: Record<string, string> = {
   "/": "2026-10-22",
   "/herramientas/": "2026-12-17",
   "/casos-de-exito/": "2026-12-17",
-  "/diseno-web-autoadministrable/": "2026-10-22",
+  "/diseno-web-autoadministrable/": "2026-12-17",
   "/diseno-web-industrial/": "2026-12-17",
   "/rediseno-web/": "2026-12-17",
-  "/tiendas-online/": "2026-10-22",
+  "/tiendas-online/": "2026-12-17",
   "/marketing-digital/": "2026-10-22",
   "/posicionamiento-web/": "2026-10-22",
 };

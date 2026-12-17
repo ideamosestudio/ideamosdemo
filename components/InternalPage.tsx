@@ -7,6 +7,7 @@ import SiteHeader from "./SiteHeader";
 import LightGridFrame from "./LightGridFrame";
 import HomeTestimonials from "./HomeTestimonials";
 import { WHATSAPP_URL } from "../lib/whatsapp";
+import ServiceExamples from "./ServiceExamples";
 import ServiceGuide from "./ServiceGuide";
 import PortfolioLink from "./PortfolioLink";
 import type { ServiceGuideKey } from "../lib/service-guides";
@@ -50,10 +51,10 @@ const wildeFrames = [
   "/media/wilde-cell-001.png",
 ];
 
-function Actions() {
+function Actions({examples=false}:{examples?:boolean}) {
   return <div className="hero-actions internal-actions">
     <a className="cta-glow primary" href={WHATSAPP_URL}><span>Quiero una asesoría sin cargo</span></a>
-    <a className="cta-glow secondary" href={WHATSAPP_URL}><span>Quiero contactar un experto</span></a>
+    <a className="cta-glow secondary" href={examples?"#ejemplos":WHATSAPP_URL}><span>{examples?"Ver proyectos y precios":"Quiero contactar un experto"}</span></a>
   </div>;
 }
 
@@ -105,7 +106,7 @@ export default function InternalPage({ page }: { page: ServicePage }) {
         <p className="availability"><i/> {page.eyebrow}</p>
         <h1>{page.title.split("\n").map((line, index) => <span className="hero-title-line" key={`${line}-${index}`}>{line}</span>)}</h1>
         <p className="hero-copy">{page.intro}</p>
-        <Actions />
+        <Actions examples={page.guide==="web"} />
       </div>
     </section>
 
@@ -192,6 +193,7 @@ export default function InternalPage({ page }: { page: ServicePage }) {
     })}
     {page.homeTestimonials && <HomeTestimonials />}
     </LightGridFrame>
+    {page.guide==="web" && <ServiceExamples kind="web" />}
     {page.guide && <ServiceGuide service={page.guide} />}
     <HomeClosingSections darkGrid />
   </main>;
