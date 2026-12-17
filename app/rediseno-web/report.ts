@@ -1,11 +1,13 @@
 import { PDFDocument, PDFName, PDFString, StandardFonts, rgb } from "pdf-lib";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 
-type Item=readonly [string,string,string];
-export async function download(items:readonly Item[],answers:number[]){
+import type {profiles} from "./profiles";
+export async function download(profile:typeof profiles[number],answers:number[]){
+ const {items}=profile;
  const pdf=await PDFDocument.create();
  pdf.setTitle("Tu plan de revisión web | Ideamos");
  pdf.setAuthor("Ideamos");
+ const cover=pdf.addPage([595,842]);
  const page=pdf.addPage([595,842]);
  const regular=await pdf.embedFont(StandardFonts.Helvetica);
  const bold=await pdf.embedFont(StandardFonts.HelveticaBold);
@@ -13,21 +15,37 @@ export async function download(items:readonly Item[],answers:number[]){
  function label(text:string,x:number,y:number,size:number,heading=false,color=dark){
    page.drawText(text,{x,y,size,font:heading?bold:regular,maxWidth:490,lineHeight:14,color});
  }
- const keep=[
- "Usá la misma propuesta en los anuncios y en la página a la que llegan tus clientes.",
- "Repetí una consulta de prueba cada vez que cambies el formulario o el teléfono.",
- "Sumá un caso reciente que represente el tipo de pedido que querés recibir.",
- "Volvé a probar el recorrido en otro tamaño de pantalla antes de publicar cambios.",
- "Revisá en Search Console qué preguntas acercan clientes a la página de cada servicio."
- ];
- const rows=items.map(([name,,tip],i)=>({name,tip:answers[i]?tip:keep[i],answer:answers[i]}))
+ const rows=items.map(([name,,tip,keep],i)=>({name,tip:answers[i]?tip:keep,answer:answers[i]}))
   .sort((a,b)=>(a.answer||3)-(b.answer||3));
+ cover.drawRectangle({x:0,y:0,width:595,height:842,color:dark});
+ function line(text:string,y:number,size:number,color=paper,font=bold){
+  cover.drawText(text,{x:42,y,size,font,color,maxWidth:510,lineHeight:size*1.28});
+ }
+ try{
+   const logo=await pdf.embedPng(await (await fetch((process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/rediseno/firma.png")).arrayBuffer());
+   cover.drawImage(logo,{x:42,y:764,width:130,height:32});
+ }catch{line("Ideamos",770,24)}
+ line("AUTOEVALUACIÓN COMERCIAL     /     "+new Date().toLocaleDateString("es-AR"),704,11,orange);
+ line("Tu plan de revisión",627,49);
+ line(profile.name,571,36,orange);
+ line(profile.goal,515,17,paper,regular);
+ const bands=[1,2,0].map((answer,i)=>({text:["Mejorar","Comprobar","Conservar"][i],count:answers.filter(n=>n===answer).length,color:[orange,rgb(.98,.76,.51),paper][i]}));
+ bands.forEach(({text,count,color},i)=>{
+   const y=398-i*51;
+   line(text,y,14);
+   for(let k=0;k<5;k++)cover.drawRectangle({x:184+k*60,y:y-1,width:54,height:13,color:k<count?color:rgb(.24,.24,.26)});
+   cover.drawText(count+" / 5",{x:506,y,size:14,font:bold,color});
+ });
+ line("PRIMER PASO",218,11,orange);
+ line(rows[0].answer?rows[0].name:"Validá el recorrido con un cliente",183,23);
+ line(rows[0].answer?rows[0].tip:"Pedile a una persona que haga una consulta o una compra de prueba. Observá dónde duda antes de cambiar lo que ya funciona.",151,14,paper,regular);
+ line("Basado en tus respuestas. En la página siguiente tenés las cinco acciones.",47,11,paper,regular);
  page.drawRectangle({x:0,y:0,width:595,height:842,color:paper});
  page.drawRectangle({x:0,y:687,width:595,height:155,color:dark});
  label("Ideamos",36,799,21,true,paper);
  label(new Date().toLocaleDateString("es-AR"),485,800,10,false,paper);
- label("Tu plan de revisión web",36,746,36,true,orange);
- label("Autoevaluación comercial   /   5 puntos según tus respuestas",37,714,12,false,paper);
+ label("Tus cinco acciones",36,746,36,true,orange);
+ label(profile.name+"   /   En orden de prioridad",37,714,12,false,paper);
  rows.forEach(({name,tip,answer},i)=>{
    const y=647-i*100;
    label("0"+(i+1),36,y,12,true,rgb(.66,.22,.02));
@@ -42,7 +60,7 @@ export async function download(items:readonly Item[],answers:number[]){
  label("Pedir presupuesto por WhatsApp",53,60,12,true);
  label("ideamos.com.ar/rediseno-web/",374,60,12,true);
  const areas=rows.filter(r=>r.answer).map(r=>r.name).join(", ");
- const link="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Completé la autoevaluación y quiero pedir un presupuesto."+(areas?" Me interesa revisar "+areas+".":""));
+ const link="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Completé la autoevaluación de "+profile.name+" y quiero pedir un presupuesto."+(areas?" Me interesa revisar "+areas+".":""));
  const links=[{rect:[36,42,293,88],url:link},{rect:[365,42,560,88],url:"https://ideamos.com.ar/rediseno-web/"}];
  page.node.set(PDFName.of("Annots"),pdf.context.obj(links.map(({rect,url})=>pdf.context.register(pdf.context.obj({
   Type:"Annot",Subtype:"Link",Rect:rect,Border:[0,0,0],A:{S:"URI",URI:PDFString.of(url)}

@@ -30,6 +30,23 @@ export function Follow(){
   const revision=main.querySelector("#revision")!;
   const hero=main.querySelector("#hero")!;
   const controls=Array.from(main.querySelectorAll("button,input,summary,a"));
+  const occupied=new Set<Element>();
+  let observer:IntersectionObserver|undefined;
+  function watchControls(){
+   observer?.disconnect();
+   occupied.clear();
+   if(innerWidth<=700&&window.IntersectionObserver){
+    observer=new IntersectionObserver(entries=>{
+     for(const entry of entries){
+      if(entry.isIntersecting)occupied.add(entry.target);
+      else occupied.delete(entry.target);
+     }
+     schedule();
+    },{rootMargin:"-"+Math.max(0,innerHeight-96)+"px 0px 0px 0px"});
+    controls.forEach(el=>observer?.observe(el));
+   }
+   schedule();
+  }
   function update(){
    frame=0;
    const y=innerHeight*.48;
@@ -37,10 +54,7 @@ export function Follow(){
    const mobile=innerWidth<=700;
    if(Math.abs(scrollY-last)>6){upward=scrollY<last;last=scrollY}
    const atForm=revision.getBoundingClientRect().top<=innerHeight;
-   const blocked=mobile&&controls.some(control=>{
-    const r=control.getBoundingClientRect();
-    return r.height&&r.top<innerHeight&&r.bottom>innerHeight-90;
-   });
+   const blocked=mobile&&occupied.size>0;
    const visible=mobile&&upward&&!blocked&&!atForm&&hero.getBoundingClientRect().bottom<70&&
     !main.querySelector("input:focus,dialog[open]");
    set(visible?current:"");
@@ -64,12 +78,13 @@ export function Follow(){
    }
    schedule();
   }
-  update();
-  const events=["scroll","resize","focusin","focusout"];
+  watchControls();
+  window.addEventListener("resize",watchControls);
+  const events=["scroll","focusin","focusout"];
   events.forEach(type=>window.addEventListener(type,schedule,{passive:true}));
   document.addEventListener("click",click,true);
   document.addEventListener("close",schedule,true);
-  return ()=>{cancelAnimationFrame(frame);events.forEach(type=>window.removeEventListener(type,schedule));document.removeEventListener("click",click,true);document.removeEventListener("close",schedule,true);if(floating&&original){floating.href=original;floating.removeAttribute("data-covered")}};
+  return ()=>{observer?.disconnect();window.removeEventListener("resize",watchControls);cancelAnimationFrame(frame);events.forEach(type=>window.removeEventListener(type,schedule));document.removeEventListener("click",click,true);document.removeEventListener("close",schedule,true);if(floating&&original){floating.href=original;floating.removeAttribute("data-covered")}};
  },[]);
  return section?<a href="#revision" className={s.follow} onClick={()=>measure("review_jump",{area:section})}>Analizar mi web <ArrowIcon/></a>:null;
 }
@@ -108,12 +123,21 @@ export function Contact(){
    document.querySelector<HTMLElement>("main[data-sector]")!.dataset.touch="diagnostico";
  }
  return <section className={s.close} id="revision"><div className={s.grid}>
- <div><p className={s.label}>Diagnóstico comercial</p><h2>Probá tu web como si fueras cliente.</h2><p>Elegí un producto o servicio. Respondé cinco preguntas y llevate una primera recomendación. Podés hacerlo sin dejar tus datos.</p>
- <a className={s.textLink} href="#consulta-web">Ir a la prueba técnica o a WhatsApp <ArrowIcon direction="down"/></a></div>
+ <div><p className={s.label}>Diagnóstico comercial</p><h2>Probá tu web como si fueras cliente.</h2><p>Elegí tu tipo de web y respondé cinco preguntas. Te llevás un PDF con tus prioridades y el primer cambio que haríamos. Sin dejar tus datos.</p>
+ <a className={s.textLink} href="#consulta-web">Prefiero hablar con Ideamos <ArrowIcon direction="down"/></a></div>
  <Check onResult={setSummary}/></div>
- <div id="consulta-web" className={s.grid}><div><p className={s.label}>Diagnóstico móvil</p><h2>¿Qué frena tu web?</h2><p>Para medir la carga, la accesibilidad y el SEO técnico, probá tu página en Google o usá un informe de Lighthouse.</p><LocalReview/></div>
- <form onSubmit={e=>{
-   e.preventDefault();
+ <div id="consulta-web" className={s.finale}><div className={s.wrap}>
+ <div><h2>Tu próxima web debería ser <em>tu mejor argumento de venta.</em></h2><p>Mostranos tu web y contanos qué pedido te gustaría recibir más seguido. Te decimos por dónde empezaríamos.</p></div>
+ <form onSubmit={e=>e.preventDefault()}>
+ <label htmlFor="web">Dirección de tu web</label>
+ <input id="web" placeholder="tuempresa.com.ar" type="text" autoComplete="url" inputMode="url" maxLength={400} value={url} aria-invalid={state==="invalid"} onChange={e=>{request.current++;set(e.target.value);status("idle");result(undefined)}} required/>
+ {state==="invalid"&&<p role="alert">Revisá la dirección. Por ejemplo, ideamos.com.ar</p>}
+ <button className={s.cta} type="button" onClick={()=>{if(url&&!site){status("invalid");return}measure("contact_intent",{area:"revision",method:"whatsapp",report:report?1:0});window.location.assign(wa(message))}}>Quiero que revisen mi web <ArrowIcon/></button>
+ <small>Se abre WhatsApp{summary?" con tu autoevaluación":""}. Vos decidís si enviás el mensaje.</small>
+ <details className={s.advanced}><summary>Opciones avanzadas</summary>
+ <p className={s.label}>Diagnóstico móvil</p>
+ <small>Google recibe la dirección sin parámetros y abre la prueba móvil en otra pestaña. Usá solo páginas públicas.</small>
+ <button type="button" onClick={()=>{
    if(!site){status("invalid");return}
    set(site);
    measure("review_start",{device:"mobile"});
@@ -121,12 +145,7 @@ export function Contact(){
    test.searchParams.set("url",site);
    test.searchParams.set("form_factor","mobile");
    window.open(test.href,"_blank","noopener,noreferrer");
- }}>
- <label htmlFor="web">Dirección pública de tu web</label>
- <input id="web" placeholder="tuempresa.com.ar" type="text" autoComplete="url" inputMode="url" maxLength={400} value={url} aria-invalid={state==="invalid"} onChange={e=>{request.current++;set(e.target.value);status("idle");result(undefined)}} required/>
- {state==="invalid"&&<p role="alert">Revisá la dirección. Por ejemplo, ideamos.com.ar</p>}
- <small>Google recibe la dirección sin parámetros y abre la prueba móvil en otra pestaña. Usá solo páginas públicas.</small>
- <button type="submit" className={s.cta}>Abrir Google PageSpeed <ArrowIcon/></button>
+ }} className={s.direct}>Abrir Google PageSpeed <ArrowIcon/></button>
  <div className={s.import}><details><summary>Usar un informe de Lighthouse</summary><p>Ingresá arriba la dirección evaluada y elegí el JSON móvil de esa URL. Se procesa en tu navegador.</p>
  <input aria-label="Informe móvil JSON" type="file" accept=".json" onChange={async e=>{
   const input=e.currentTarget;const file=input.files?.[0];if(!file)return;
@@ -141,10 +160,6 @@ export function Contact(){
  <p>Contenido principal visible en {(report.lcp/1000).toLocaleString("es-AR",{maximumFractionDigits:2})} s en esta simulación.</p>
  <p>{Math.min(...report.scores)>=.9?"Probá ahora si un cliente puede pedir precio desde el celular sin tener que buscar el contacto.":metrics[report.scores.indexOf(Math.min(...report.scores))][2]}</p></div>}
  </div>
- <button className={s.direct} type="button" onClick={()=>{if(url&&!site){status("invalid");return}measure("contact_intent",{area:"revision",method:"whatsapp",report:report?1:0});window.location.assign(wa(message))}}>Quiero que revisen mi web <ArrowIcon/></button>
- <small>Se abre WhatsApp{summary?" con tu autoevaluación":""}. Vos decidís si enviás el mensaje.</small>
- </form></div>
- <div className={s.finale}><div className={s.wrap}><h2>Tu próxima web debería ser <em>tu mejor argumento de venta.</em></h2>
- <div><p>Mostranos la que tenés hoy. Te contamos por dónde empezaríamos.</p>
- <a className={s.cta} href={wa(message)}>Hablemos por WhatsApp <ArrowIcon/></a></div></div></div></section>
+ <LocalReview/></details>
+ </form></div></div></section>
 }

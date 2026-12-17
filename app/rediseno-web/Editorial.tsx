@@ -1,4 +1,4 @@
-import BrandCarousel from "../diseno-web-industrial/BrandCarousel";
+
 import ArrowIcon from "../../components/ArrowIcon";
 import Film from "../diseno-web-industrial/Film";
 import {testimonials} from "../../lib/testimonials";
@@ -14,13 +14,13 @@ const signs=[
 ];
 
 export function Signs(){
- return <><BrandCarousel/><section><div className={s.wrap}><p className={s.label}>Cinco señales</p>
+ return <section className={s.intro}><div className={s.wrap}><p className={s.label}>Cinco señales</p>
  <h2>¿Hace cuánto que tu web dejó de representar a tu empresa?</h2>
- <div className={s.signs}>{signs.map(([id,title,text])=><article key={id}><img loading="lazy" src={base+"/media/rediseno/"+id+".webp"} width="320" height="320" alt=""/><div><h3>{title}</h3><p>{text}</p></div></article>)}</div></div></section></>
+ <div className={s.signs}>{signs.map(([id,title,text])=><article key={id}><img loading="lazy" src={base+"/media/rediseno/"+id+".webp"} width="320" height="320" alt=""/><div><h3>{title}</h3><p>{text}</p></div></article>)}</div></div></section>
 }
 const safeguards=[
- ["Continuidad del sitio","Tu web sigue publicada mientras trabajamos en una copia. Antes del cambio guardamos un respaldo y acordamos cuándo volver atrás si falla una función clave."],
  ["Posicionamiento","Identificamos qué búsquedas traen visitas y a qué páginas llegan. Si cambia una URL, indicamos su destino equivalente con una redirección permanente."],
+ ["Continuidad del sitio","Tu web sigue publicada mientras trabajamos en una copia. Antes del cambio guardamos un respaldo y acordamos cuándo volver atrás si falla una función clave."],
  ["Dominio y correos","Verificamos titularidad y accesos. Antes de cambiar el servidor guardamos los registros DNS y después probamos el envío y la recepción."],
  ["Contenido útil","Revisamos páginas, fotos, documentos y enlaces que tu equipo ya comparte. Decidimos con vos qué conservar y qué actualizar."],
  ["Historial de medición","Comprobamos el acceso a Analytics y Search Console. Conservamos las propiedades disponibles y probamos los eventos de contacto."],
@@ -29,7 +29,7 @@ const safeguards=[
 ];
 export function Migration(){
  return <section id="migracion" className={s.migration}><div className={s.grid}>
- <div><p className={s.label}>Migración web</p><h2>Cambiar tu web sin empezar de cero.</h2>
+ <div><p className={s.label}>Migración web</p><h2>¿Qué pasa con tu SEO cuando cambiás de web?</h2>
  <div className={s.vault}><img loading="lazy" width="460" height="460" src={base+"/media/rediseno/caja.webp"} alt=""/><div>Inventario<i/>Respaldo<i/>Prueba</div></div></div>
  <div>{safeguards.map(([title,text],i)=><details name="proteccion" key={title} open={i===0}><summary><b>0{i+1}</b>{title}</summary><p>{text}</p></details>)}</div>
  </div></section>

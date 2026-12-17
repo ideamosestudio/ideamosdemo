@@ -562,6 +562,12 @@ test("Rediseño web vincula el comparador, las preguntas y los casos publicados"
   assert.match(main, /type="range"/);
   for(const id of ["calculadora","revision","web","precios","migracion","consulta-web"]) assert.ok(main.includes('id="'+id+'"'));
   for(const label of ["¿Qué querés renovar?","Revisar un archivo HTML sin Google","Abrir Google PageSpeed","Tu próxima web debería ser"]) assert.ok(main.includes(label));
+  for(const label of ["Institucional","Tienda online","Catálogo de productos","Web de servicios"]) assert.ok(main.includes(label));
+  assert.match(main,/Opciones avanzadas[\s\S]*Usar un informe de Lighthouse[\s\S]*Revisar un archivo HTML/);
+  const order=["orientacion","redmix","casos","precios","migracion","revision"].map(id=>main.indexOf('id="'+id+'"'));
+  assert.ok(order.every((position,i)=>position>=0&&(!i||position>order[i-1])));
+  assert.ok(main.includes("/diseno-web-autoadministrable/"));
+  assert.ok((await readFile(new URL("media/rediseno/firma.png",out))).length);
   for(const project of ["almat","krk"]) for(const i of [0,1,2]) assert.ok((await readFile(new URL("media/rediseno/"+project+i+".webp",out))).length);
   assert.equal((main.match(/data-client="/g) ?? []).length,2);
   for(const version of ["antes","despues","almat-antes","almat-despues","almat-antes-movil","almat-despues-movil"]) assert.ok((await readFile(new URL("media/rediseno/"+version+".webp",out))).length);

@@ -90,8 +90,8 @@ export function Compare(){
     <div className={s.notes}>{["Redmix","ALMAT"].map((name,i)=><button key={name} aria-pressed={almat===!!i} onClick={()=>{choose(!!i);setNote(0);setBefore(44);moved.current=false}}>{name}</button>)}</div>
     <div key={project} className={s.story} aria-live="polite">{almat?<><h2>¿Cómo pido una abertura a medida?</h2>
     <p>En el primer boceto de ALMAT, el presupuesto quedaba al pie de la foto. En la versión final, aparece justo después de explicar qué fabrican.</p>
-    <p>Elegí Celular y compará dónde te queda el botón al sostener el teléfono con una mano.</p></>:<><h2>¿Dónde pido el hormigón?</h2>
-        <p>La primera portada le daba el centro de la escena al logo. En la nueva, el camión en obra muestra qué vende Redmix y el botón para pedir presupuesto se ve apenas entrás.</p>
+    <p>Priorizamos la tarea de quien ya eligió una abertura. En el celular, el acceso a WhatsApp queda a mano aunque sigas leyendo.</p></>:<><h2>¿Dónde pido el hormigón?</h2>
+        <p>Para revisar la portada hicimos una prueba. ¿Podés reconocer el servicio y pedir precio sin bajar por la página? Reemplazamos el logo en 3D por el camión en obra y llevamos el presupuesto al frente.</p>
         <p>Cuando alguien consulta desde la ficha del H21, el mensaje de WhatsApp ya identifica el hormigón que necesita.</p>
 </>}
     <a className={s.textLink} href={base+"/casos-de-exito/"+project.toLowerCase()+"/"}>Ver el proyecto de {project} <ArrowIcon/></a></div></div>
@@ -149,7 +149,7 @@ export function Estimate(){
  const valid=data.every((v,i)=>v.trim()!=="" && Number.isSafeInteger(+v)&& +v>=0&& +v<=fields[i][1]) && visits>0 && leads+extra<=visits;
  const sales=rate*extra/100;
  return <section id="calculadora"><div className={s.grid}>
-  <div><p className={s.label}>Simulador comercial</p><h2>¿Cuánto te cuesta seguir con tu web actual?</h2><p>Tomá un mes típico. Con las mismas visitas, ¿qué pasaría si más personas te escribieran? Cambiá los valores de ejemplo para probar tu escenario.</p>
+  <div><h3>¿Qué pasaría con diez consultas más?</h3><p>Tomá un mes típico. Con las mismas visitas, ¿qué pasaría si más personas te escribieran? Cambiá los valores de ejemplo para probar tu escenario.</p>
   <div className={s.inputs}>{fields.map(([label,max],i)=><label key={label}>{label}<input type="number" inputMode="numeric" min={i?0:1} max={max} value={data[i]} onChange={e=>{update(data.map((v,k)=>k===i?e.target.value:v));if(!used.current){used.current=true;measure("calculator_use",{});e.target.closest("main")!.dataset.touch="calculadora"}}}/></label>)}</div></div>
   <div className={s.total} aria-live="polite">{valid?<><p className={s.label}>Facturación adicional estimada</p><strong>{pesos.format(sales*order)}</strong><p>Por mes, si cerrás {sales.toLocaleString("es-AR")} ventas adicionales en promedio.</p>
   {["Hoy","Escenario"].map((label,i)=>{const count=leads+(i?extra:0);return <div key={label}>{label} · {count} consultas ({(count/visits).toLocaleString("es-AR",{style:"percent",maximumFractionDigits:2})} de las visitas)<div><span style={{width:100*count/Math.max(1,leads+extra)+"%"}}/></div></div>})}
