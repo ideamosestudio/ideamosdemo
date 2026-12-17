@@ -60,14 +60,15 @@ export default function Redesign(){
           <div>
             <p className={s.label}>Inversión y plazos</p>
             <h2>¿Cuánto cuesta renovar tu web?</h2>
-            <p>Tomamos como referencia el precio de una web nueva. La migración, la redacción y las integraciones se cotizan aparte.</p>
-            <div className={s.rates}>
+            <p>Para darte un precio revisamos qué conviene conservar, qué hay que rehacer y qué conexiones tenemos que probar.</p>
+            <dl className={s.renovate}>{[["Diseño","Pantallas distintas, navegación en celular y formularios."],["Migración","Cantidad de páginas, productos, imágenes y enlaces que cambian."],["Servicios conectados","Pruebas de cobros, envíos, correo y sistemas de gestión."]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            <details><summary>Ver precios de sitios nuevos como referencia</summary><p>El rediseño se cotiza por separado según tu sitio actual.</p><div className={s.rates}>
               <div><span>Plan de referencia</span><span>Desde · ARS</span></div>
               {planPrices.map(({name,detail,price})=><div key={name}>
                 <div><strong>{name}</strong><small>{detail}</small></div><b>{price}</b>
               </div>)}
             </div>
-            <a className={s.textLink} href={base+"/precios/"}>Comparar los planes completos</a>
+            <a className={s.textLink} href={base+"/precios/"}>Comparar los planes completos</a></details>
           </div>
           <Scope/>
         </div>

@@ -27,11 +27,11 @@ const insights: Record<string, string[]> = {
   ],
   "raisa-joyas": [
     "¿Cómo queda puesto?",
-    "Una vista de detalle muestra la terminación del metal. El retrato responde otra pregunta antes de comprar, cuánto ocupa la pieza sobre la piel.",
+    "El detalle muestra la terminación del metal. La foto con la joya puesta permite apreciar su tamaño.",
     "Quiero una tienda para mi marca",
   ],
   "vanesa-klimaszewski": [
-    "Antes de pedir turno.",
+    "La confianza empieza en el perfil.",
     "Especialidad, trayectoria y contacto se leen en el orden en que un paciente necesita decidir. La primera consulta puede comenzar sin compartir una historia clínica.",
     "Quiero mi web profesional",
   ],
@@ -55,7 +55,21 @@ export function CaseAngle({ slug }: { slug: string }) {
   const [title, body] = insights[slug];
   return (
     <>
-      <small>La decisión comercial</small>
+      <small>
+        {(
+          {
+            "krk-latinoamericana": "Navegación bilingüe",
+            almat: "Asesoramiento",
+            cylsa: "Selección por uso",
+            "mr-ingenieria-estructural": "Documentación técnica",
+            "raisa-joyas": "Fotografía de producto",
+            "vanesa-klimaszewski": "Experiencia del paciente",
+            bogan: "Materiales",
+            exelsia: "Accesos",
+            "el-pampa-hogar": "Compra online",
+          } as Record<string, string>
+        )[slug] ?? "La decisión comercial"}
+      </small>
       <h2>{title}</h2>
       <p>{body}</p>
     </>

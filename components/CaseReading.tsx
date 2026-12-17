@@ -180,6 +180,14 @@ const stories: Record<string, Story> = {
   ],
 };
 export default function CaseReading({ slug }: { slug: string }) {
+  const [variant, choose] = useState(0),
+    [basket, add] = useState(false);
+  const options =
+    slug === "raisa-joyas"
+      ? ["Cadena de 40 cm", "Cadena de 45 cm"]
+      : slug === "el-pampa-hogar"
+        ? ["140 × 190 cm", "160 × 200 cm"]
+        : null;
   const [n, set] = useState(0);
   const [title, ...items] = stories[slug];
   return (
@@ -209,6 +217,52 @@ export default function CaseReading({ slug }: { slug: string }) {
         <div key={n}>
           <strong>{items[n][1]}</strong>
           <p>{items[n][2]}</p>
+          {slug === "exelsia" && (
+            <div className={s.sample}>
+              <small>Área privada · Simulación</small>
+              {n === 2 ? (
+                "No hay documentos para esta cuenta."
+              ) : (
+                <>
+                  <b>EX-408 / Comprobante.pdf</b>
+                  <br />
+                  {n === 0 ? "Solo lectura · Presentado" : "Administración · Requiere revisión"}
+                </>
+              )}
+            </div>
+          )}
+          {options && (
+            <div className={s.sample}>
+              <small>Prueba de compra · Variantes ilustrativas</small>
+              <label>
+                Medida
+                <select
+                  value={variant}
+                  onChange={(e) => {
+                    choose(+e.target.value);
+                    add(false);
+                  }}
+                >
+                  {options.map((value, i) => (
+                    <option key={value} value={i}>
+                      {value}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button type="button" onClick={() => add(!basket)}>
+                {basket ? "Quitar del carrito" : "Agregar al carrito de prueba"}
+              </button>
+              {basket && (
+                <p>
+                  {options[variant]} ·{" "}
+                  {slug === "raisa-joyas"
+                    ? "Falta elegir envío o retiro."
+                    : "Confirmá la entrega con tu código postal."}
+                </p>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>

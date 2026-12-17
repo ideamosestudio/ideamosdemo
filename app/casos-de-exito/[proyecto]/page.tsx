@@ -15,6 +15,18 @@ import s from "./case.module.css";
 export const dynamicParams = false;
 export const generateStaticParams = () => studies.map((p) => ({ proyecto: p.slug }));
 type Props = { params: Promise<{ proyecto: string }> };
+const dossier: Record<string,string[]>={
+ "krk-latinoamericana":["Dos entradas al catálogo","Industria y transporte de materiales","Clasificar la oferta en dos idiomas","Componentes, ingeniería y menú bilingüe"],
+ almat:["Qué cambia al partir del ambiente","Aberturas a medida","Ayudar a elegir sin conocer los perfiles","Galería por ambiente y consulta de presupuesto"],
+ redmix:["De la portada al pedido de obra","Hormigón elaborado","Distinguir suministro, traslado y bombeo","Rediseño y consultas por servicio"],
+ cylsa:["Una búsqueda para cada vehículo","Neumáticos","Orientar la compra por uso y medida","Catálogo por aplicación y contacto comercial"],
+ "mr-ingenieria-estructural":["Cómo documentar el trabajo del estudio","Ingeniería estructural","Explicar la intervención en cada obra","Portfolio técnico y fichas de proyectos"],
+ "raisa-joyas":["Dos fotos para elegir una pieza","Joyería","Mostrar el tamaño real antes de comprar","Tienda WooCommerce, productos y carrito"],
+ "vanesa-klimaszewski":["De la especialidad al contacto","Medicina familiar y diabetología","Ayudar al paciente a elegir profesional","Perfil, especialidades y solicitud de turno"],
+ bogan:["Del espacio completo al acabado","Cocinas a medida","Convertir una referencia visual en un pedido","Galería de ambientes y detalles de fabricación"],
+ exelsia:["El límite entre el sitio y la cuenta","Comercio exterior","Separar consultas públicas y operaciones privadas","Portal de clientes y acceso a documentación"],
+ "el-pampa-hogar":["Cómo se elige una medida","Descanso y hogar","Ayudar a elegir el colchón según la cama","Tienda WooCommerce, categorías y compra online"]
+};
 const prompts:Record<string,string>={
  "krk-latinoamericana":"¿Vendés en más de un idioma?",
  almat:"¿Tus clientes eligen mejor cuando ven el producto instalado?",
@@ -51,6 +63,7 @@ export async function generateMetadata(props: Props) {
 }
 export default async function Page(props: Props) {
   const { project: p, path, image, description } = await details(props);
+  const [focus,sector,goal,work]=dossier[p.slug];
   const guide = industrialPosts[p.guide];
   const number = studies.indexOf(p),
     next = studies[(number + 1) % studies.length];
@@ -109,11 +122,12 @@ export default async function Page(props: Props) {
             <CaseGallery name={p.name} desktop={asset(image)} mobile={asset("/portfolio/assets/mobile-"+mobile+".webp")} before={before?asset(before):""}/>
           </div>
         </header>
+        <dl className={s.dossier}>{[["Sector",sector],["Objetivo",goal],["Trabajo de Ideamos",work]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <article>
           <h2>{p.question}</h2>
           <div>
             <p>{p.problem}</p>
-            <h3>Cómo diseñamos el recorrido</h3>
+            <h3>{focus}</h3>
             <p>{p.decision}</p>
             <a href={p.url} target="_blank" rel="noopener noreferrer">
               Explorá el sitio de {p.name}

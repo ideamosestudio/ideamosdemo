@@ -37,7 +37,7 @@ export function Migration(){
    <img src={base+"/media/redmix-antes-640.webp"} alt="Web anterior de Redmix" loading="lazy" width="640" height="360"/>
    <img src={base+"/media/redmix-despues-640.webp"} alt="Rediseño de Redmix" loading="lazy" width="640" height="360"/>
  </a>
- <p className={s.caption}>Redmix · <a href="#redmix">Compará las dos versiones</a></p></div>
+ <dl className={s.paths}><div><dt>Se conserva</dt><dd>/servicios/</dd></div><div><dt>Se actualiza</dt><dd>/hormigon/ · Nueva ficha</dd></div><div><dt>Se redirige</dt><dd>/bomba/ · 301 a /bombeo/</dd></div></dl><small>Ejemplo de migración</small><p className={s.caption}>Redmix · <a href="#redmix">Compará las dos versiones</a></p></div>
  <div>{safeguards.map(([title,text],i)=><details name="proteccion" key={title} open={i===0}><summary>{title}</summary><p>{text}</p></details>)}</div>
  </div></section>
 }

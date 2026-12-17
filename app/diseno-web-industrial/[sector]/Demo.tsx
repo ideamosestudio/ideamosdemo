@@ -65,6 +65,7 @@ function Metal(){
     <label>Unidades · {qty}<input type="range" min="10" max="500" step="10" value={qty} onChange={e=>setQty(+e.target.value)}/></label>
     <button aria-pressed={drawing} onClick={()=>attach(!drawing)}>{drawing?"Quitar plano de ejemplo":"Simular envío de un plano"}</button>
     {drawing&&<p>Soporte · Revisión B · {mm} mm · Archivo de ejemplo. El taller debe confirmar tolerancias y radio de plegado.</p>}
+    <small role="status">{drawing?"Antes de cotizar, confirmar tolerancias y fecha de entrega.":"Falta el plano con medidas y revisión para poder cotizar."}</small>
     <output>Necesito {qty} soportes de {material.toLowerCase()} de {mm} mm, cortados y plegados. Terminación · {finish}. {drawing?"Adjunto la revisión B para evaluar.":"¿A quién le envío el plano?"}</output>
   </>;
 }
@@ -78,7 +79,7 @@ function Works(){
   const sequence=useSequence();
   const [i,change]=useState(0);
   const [cut,setCut]=useState(54);
-  const [,name,size,key]=works[i];
+  const [,name,size,key]=works[i]; const [bid,mode]=useState(false);
   const gallery=useRef<HTMLDialogElement>(null);
   return <>
     <div className={s.tabs}>{works.map(([label],n)=><button key={label} aria-pressed={n===i} onClick={()=>{sequence.stop();change(n);setCut(54)}}>{label}</button>)}</div>
@@ -92,6 +93,8 @@ function Works(){
       <button onClick={()=>sequence.run(Array.from({length:51},(_,n)=>()=>setCut(n*2)),40)}>Ver evolución</button>
       <button onClick={()=>{sequence.stop();setCut(100)}}>Proyecto</button>
     </div>
+    <div className={s.tabs}><button aria-pressed={!bid} onClick={()=>mode(false)}>Cliente particular</button><button aria-pressed={bid} onClick={()=>mode(true)}>Licitación</button></div>
+    <p aria-live="polite">{bid?"Antecedente de cálculo · Confirmar comitente, matrícula, alcance y certificado de recepción.":"¿Buscás una obra similar? Para consultar, indicá ubicación, superficie estimada y uso del espacio."}</p>
     <div className={s.caption}><output>{name} · {size}</output><button onClick={()=>{sequence.stop();gallery.current?.showModal()}}>Ampliar</button></div>
     <button className={s.clear} onClick={async()=>{const {saveSheet}=await import("../../../components/worksheet");await saveSheet("Antecedente de obra", [name,works[i][0]+" · "+size,"Ejemplo para preparar una licitación","• Material adjunto","Vista del proyecto y esquema estructural. Confirmar los derechos de uso.","• Alcance de ejemplo","Antecedente de cálculo estructural. Identificar por separado a quien ejecutó la obra.","• Datos que debe confirmar el responsable","• Ubicación, fecha y comitente","• Alcance contratado y tareas ejecutadas","• Responsable técnico y matrícula","• Certificado de recepción y permisos para publicar"].join("\n"))}}>Preparar ficha de obra</button>
     <dialog className={s.gallery} ref={gallery} aria-label="Galería de MR Ingeniería">
@@ -117,7 +120,7 @@ function Motor(){
   const [index,show]=useState(0);
   const [open,setOpen]=useState(true);
   return <>
-    <Viewer model={{kind:"motor",part:index,open}}>
+    <Viewer onPart={show} model={{kind:"motor",part:index,open}}>
       <div className={s.motor} data-open={open}>
         <img src={media+"fabricantes-de-maquinaria.webp"} alt="Motor en despiece" width="510" height="510" loading="lazy"/>
         {parts.map(([label,,x,y],i)=><i key={label} style={{left:x+"%",top:y+"%",opacity:index===i?1:0}}/>)}
@@ -164,7 +167,9 @@ function Cart(){
   const [term,search]=useState("");
   const [qty,setQty]=useState(catalog.map(()=>0));
   const count=qty.reduce((a,b)=>a+b,0);
-  const prices=[148000,192000,285000,227000];
+  const [wholesale,priceList]=useState(false);
+  const prices=[148000,192000,285000,227000].map(x=>wholesale?x*.9:x);
+  const [saved,save]=useState<number[]>([]);
   const subtotal=qty.reduce((a,b,i)=>a+b*prices[i],0);
   const discount=count>=10?10:count>=4?5:0;
   const clean=(v:string)=>v.toLowerCase().replace(/[-.\s]/g,"");
@@ -181,6 +186,7 @@ function Cart(){
   const aliases=["REF-A30","REF-A44","REF-MT","REF-G70"];
   const list=catalog.map((label,i)=>({label,i})).filter(x=>clean(x.label).includes(clean(term))||clean(aliases[x.i]).includes(clean(term)));
   return <>
+    <label>Lista de precios de ejemplo<select value={wholesale?"flota":"general"} onChange={e=>priceList(e.target.value==="flota")}><option value="general">General</option><option value="flota">Flotas · 10 % menos</option></select></label>
     <label>Buscar por nombre o código<input type="search" list="referencias-demo" value={term} placeholder="Ej. AR-300" onChange={e=>search(e.target.value)}/></label>
     <small>Probá con AR300 o con su referencia interna REF-A30. Los códigos internos son ilustrativos.</small>
     <datalist id="referencias-demo">{catalog.map(item=><option value={item} key={item}/>)}</datalist>
@@ -193,6 +199,7 @@ function Cart(){
       <button aria-label={"Quitar "+label} disabled={!qty[i]} onClick={()=>setQty(qty.map((q,n)=>n===i?q-1:q))}>−</button>{qty[i]}
       <button aria-label={"Agregar "+label} onClick={()=>setQty(qty.map((q,n)=>n===i?q+1:q))}>+</button></div>)}
     <small>Descuento sobre el pedido completo. Desde 4 unidades, 5&nbsp;%. Desde 10, 10&nbsp;%.</small>
+    <div className={s.tabs}><button disabled={!count} onClick={()=>save(qty)}>{saved.length?"Actualizar pedido guardado":"Guardar este pedido"}</button>{!!saved.length&&<button onClick={()=>{setQty(saved);search("");warn("")}}>Repetir pedido · {saved.reduce((a,b)=>a+b,0)} u.</button>}</div>
     <button className={s.clear} disabled={!qty.some(Boolean)} onClick={()=>{setQty(catalog.map(()=>0));search("");warn("");fill("")}}>Vaciar pedido</button>
     <output>{qty.some(Boolean)?"Para cotizar · "+catalog.flatMap((name,i)=>qty[i]?[qty[i]+" × "+name]:[]).join(" / "):"Sumá piezas para armar el pedido."}
       {count>0&&<strong className={s.price}>{count} u. · {discount}&nbsp;% de descuento · $&nbsp;{(subtotal*(100-discount)/100).toLocaleString("es-AR")}</strong>}</output>
@@ -233,6 +240,7 @@ function Route(){
     <p>Pallet de 120 × 100 cm. En este ejemplo se usa un divisor de 5.000 cm³/kg.</p>
     <div className={s.fields}><label>Alto (cm)<input type="number" min="1" max="250" value={height} onChange={e=>{sequence.stop();setStage(0);measure(e.target.value)}}/></label><label>Peso (kg)<input type="number" min="1" max="3000" value={mass} onChange={e=>{sequence.stop();setStage(0);weigh(e.target.value)}}/></label></div>
     {valid&&<p>Volumétrico por pallet · {+volume.toFixed(2)} kg. Se factura el mayor entre peso real y volumétrico. Exceso sobre 300 kg por pallet a $40/kg.</p>}</details>
+    {valid&&<div className={s.weights}>{[+mass,volume].map((v,i)=><div key={i}>{i?"Volumétrico":"Real"} · {+v.toFixed(1)} kg por pallet<meter min="0" max={Math.max(volume,+mass)} value={v} aria-label={i?"Peso volumétrico":"Peso real"}/></div>)}</div>}
     <button className={s.clear} onClick={()=>sequence.run([()=>setStage(1),()=>setStage(2)],2600)} disabled={stage===1||!valid}>Simular entrega</button>
     <div role="status">{["Listo para retirar","En tránsito a "+routes[to],"Entregado en "+routes[to]][stage]}</div>
     <output>{valid?<>{km} km aprox. · {money(base+load*12000+extra)} ARS · Tarifa ficticia<br/>{money(base)} de base + $ 12.000 por pallet. Peso facturable total · {+billable.toFixed(2)} kg. Exceso · {money(extra)}.</>:"Revisá el alto (1 a 250 cm) y el peso (1 a 3000 kg)."}</output>

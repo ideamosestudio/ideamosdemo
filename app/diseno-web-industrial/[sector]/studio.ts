@@ -3,7 +3,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 
 export type Model = {kind:"metal"|"motor"|"building";material?:string; thickness?:number; layers?:boolean[]; part?:number; open?:boolean};
 
-export function studio(canvas: HTMLCanvasElement, initial: Model){
+export function studio(canvas: HTMLCanvasElement, initial: Model, pick?:(index:number)=>void){
   const renderer = new T.WebGLRenderer({canvas,alpha:true,antialias:true});
   renderer.setPixelRatio(Math.min(1.6,window.devicePixelRatio));
   const scene=new T.Scene(), group=new T.Group();
@@ -124,7 +124,15 @@ export function studio(canvas: HTMLCanvasElement, initial: Model){
     draw();
   }
   let prev:[number,number]|undefined;
-  canvas.onpointerdown=e=>{prev=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);};
+  let startPoint:[number,number]|undefined;
+  canvas.onpointerup=e=>{
+    if(!pick||kind!=="motor"||!startPoint||Math.hypot(e.clientX-startPoint[0],e.clientY-startPoint[1])>6)return;
+    const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster();
+    ray.setFromCamera(new T.Vector2(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height),camera);
+    const hit=ray.intersectObjects(parts,true)[0];
+    if(hit){const i=parts.findIndex(p=>p.getObjectById(hit.object.id));if(i>=0)pick(i)}
+  };
+  canvas.onpointerdown=e=>{startPoint=[e.clientX,e.clientY];prev=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);};
   canvas.onlostpointercapture=()=>{prev=undefined;};
   function turn(x:number,y:number){
     group.rotation.y+=x;group.rotation.x=Math.max(-1.55,Math.min(1.55,group.rotation.x+y));draw();
@@ -157,7 +165,7 @@ export function studio(canvas: HTMLCanvasElement, initial: Model){
   }
   return {update,reset(){reset();draw();},dispose(){
     window.removeEventListener("scroll",follow);cancelAnimationFrame(scrollFrame);cancelAnimationFrame(raf);observer.disconnect();
-    canvas.onpointermove=canvas.onpointerdown=canvas.onlostpointercapture=canvas.onkeydown=null;
+    canvas.onpointerup=canvas.onpointermove=canvas.onpointerdown=canvas.onlostpointercapture=canvas.onkeydown=null;
     group.traverse(o=>{if(o instanceof T.Mesh)o.geometry.dispose();});
     [steel,dark,bronze,roof,orange,plate].forEach(mat=>mat.dispose());env.dispose();renderer.dispose();
   }};

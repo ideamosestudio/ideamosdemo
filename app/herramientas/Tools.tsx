@@ -10,8 +10,8 @@ import s from "./tools.module.css";
 import lab from "../[servicio]/lab.module.css";
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const items = [
-  ["brief", "Brief para tu web", "¿Qué tendría que lograr tu web?", "diseno-web-para-pymes", "Planificar mi web"],
-  ["auditoria", "Auditor de HTML", "¿Qué falta en el código de tu web?", "rediseno-web", "Evaluar un rediseño"],
+  ["brief", "Planificar mi web", "¿Qué tendría que lograr tu web?", "diseno-web-para-pymes", "Planificar mi web"],
+  ["auditoria", "Revisar mi sitio", "¿Qué puede mejorar en tu página?", "rediseno-web", "Evaluar un rediseño"],
   ["ads", "Inversión en Ads", "¿Cuánto podés pagar por una venta?", "agencia-google-ads", "Revisar mi campaña"],
   [
     "tiendas",
@@ -22,7 +22,7 @@ const items = [
   ],
   [
     "tiempo",
-    "Tareas manuales",
+    "Calcular horas de trabajo",
     "¿Cuánto cuesta cargar el mismo dato dos veces?",
     "automatizacion-de-procesos-con-ia",
     "Evaluar una automatización",
@@ -130,7 +130,7 @@ function Brief({ send }: Channel) {
         disabled={!values.some((v) => v.trim())}
         onClick={async () => {
           const { saveSheet } = await import("../../components/worksheet");
-          await saveSheet("Brief para tu web", text);
+          await saveSheet("Planificar mi web", text);
         }}
       >
         Guardar como PDF

@@ -1,12 +1,6 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
-import {
-  getProfile,
-  timing,
-  profileKey,
-  serviceGroups,
-  prompts,
-} from "./profiles";
+import { getProfile, timing, profileKey, serviceGroups, prompts } from "./profiles";
 import { advice } from "./advice";
 import projects from "./projects.json";
 import { selection, guides, offers } from "./catalog";
@@ -21,15 +15,8 @@ const path = (id: string, large = true) =>
   id +
   ".webp";
 const isDemo = (id: string) =>
-  id.includes("demo") ||
-  ["aurea-propiedades", "ideamos-inmobiliarias-app"].includes(id);
-export default function Studio({
-  topic,
-  context = topic,
-}: {
-  topic: string;
-  context?: string;
-}) {
+  id.includes("demo") || ["aurea-propiedades", "ideamos-inmobiliarias-app"].includes(id);
+export default function Studio({ topic, context = topic }: { topic: string; context?: string }) {
   const [second, pick] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const [, a, b] = selection(context);
@@ -38,19 +25,41 @@ export default function Studio({
   const demo = isDemo(key);
   const [service, choose] = useState(profileKey(guides[context] ?? context));
   const [kind] = selection(service);
-  const [scope, setScope] = useState(0);
+  const [scope, setScope] = useState(-1);
+  const [step, move] = useState(0);
+  const [note, write] = useState("");
+  const unsure = "Todavía no lo sé";
   const profile = getProfile(service)!;
   const bespoke = !!profile?.scope;
   const fields = [...(profile?.fields ?? []), timing];
   const [answers, answer] = useState<Record<string, string>>({});
-  const values = Object.fromEntries(
-    fields.map(([name, first]) => [name, answers[name] ?? first]),
-  );
+  const values = Object.fromEntries(fields.map(([name, first]) => [name, answers[name] ?? first]));
   const deadline = values[timing[0]];
   const [connect, integration] = useState(false),
     [ready, result] = useState(false);
   const [title, question, options, details] = offers[kind];
+  const questions = [
+    ...(!bespoke ? [{ label: "scope", text: question, list: [...options, unsure] }] : []),
+    ...fields.map(([label, ...items]) => ({
+      label,
+      text: prompts[label] ?? label,
+      list: items.includes("A definir") || items.includes("No lo sé") ? items : [...items, unsure],
+    })),
+  ];
+  const current = questions[step];
+  const picked = current.label === "scope" ? [...options, unsure][scope] : answers[current.label];
+  const uncertain = (!bespoke && scope === options.length) || fields.some(([k]) => values[k] === unsure);
+  const last = step === questions.length - 1;
+
+  const preview = projects[profile?.example ?? selection(service)[1]];
+  function go(i: number) {
+    move(i);
+    dialog.current?.scrollTo(0, 0);
+    requestAnimationFrame(() => dialog.current?.querySelector<HTMLElement>("h2")?.focus());
+  }
   const plan =
+    scope >= 0 &&
+    !uncertain &&
     !bespoke &&
     !connect &&
     !(kind === "store" && values.Inicio === "Migración de tienda") &&
@@ -58,8 +67,9 @@ export default function Studio({
     (kind === "web" || kind === "store")
       ? planPrices[scope + (kind === "store" ? 2 : 0)]
       : null;
-  const solution =
-    values.Inicio === "Migración de tienda"
+  const solution = uncertain
+    ? profile.title
+    : values.Inicio === "Migración de tienda"
       ? "Migración a WooCommerce"
       : service === "seo" && values.Necesidad === "Migración"
         ? "Migración con revisión SEO"
@@ -77,27 +87,23 @@ export default function Studio({
             : profile?.scope
               ? profile.title
               : (plan?.name ?? (kind === "web" ? "Web a medida" : title));
-  const [detail, questionToQuote] = advice(
-    kind,
-    scope,
-    values,
-    details[scope] ?? details[0],
-  );
+  const [detail, questionToQuote] = uncertain
+    ? [
+        profile.scope || details[scope] || details[0],
+        "¿Qué querés que pueda hacer tu cliente o tu equipo? Con un ejemplo podemos definir el alcance.",
+      ]
+    : advice(kind, scope, values, details[scope] ?? details[0]);
   const price = plan ? "Desde " + plan.price + " ARS" : "Presupuesto a medida";
   const next =
-    values.Posventa && connect
+    !uncertain && values.Posventa && connect
       ? "Para darte un precio necesitamos saber cuántos modelos tenés y qué sistema querés conectar."
-      : questionToQuote +
-        (connect ? " ¿Con qué sistema lo querés conectar?" : "");
+      : questionToQuote + (connect ? " ¿Con qué sistema lo querés conectar?" : "");
   const choices = [
-    ...(!bespoke ? [options[scope]] : []),
-    ...fields
-      .filter(([label]) => label !== timing[0])
-      .map(([label]) => label + ": " + values[label]),
+    ...(!bespoke ? [options[scope] ?? "Alcance a definir"] : []),
+    ...fields.filter(([label]) => label !== timing[0]).map(([label]) => label + ": " + values[label]),
+    ...(note.trim() ? ["Datos adicionales: " + note.trim()] : []),
     ...(connect ? ["Necesito conectarlo con mi sistema actual."] : []),
-    ...(deadline !== "A definir"
-      ? ["Plazo deseado: " + deadline.toLowerCase() + " (a confirmar)"]
-      : []),
+    ...(deadline !== "A definir" ? ["Plazo deseado: " + deadline.toLowerCase() + " (a confirmar)"] : []),
   ];
   const message = [
     "Hola, Ideamos. Quisiera pedir un presupuesto para este proyecto.",
@@ -108,17 +114,9 @@ export default function Studio({
   ]
     .filter(Boolean)
     .join("\n");
-  const report = [
-    "• " + solution,
-    detail,
-    "• " + price,
-    next,
-    "• Mis respuestas",
-    ...choices,
-  ].join("\n");
+  const report = ["• " + solution, detail, "• " + price, next, "• Mis respuestas", ...choices].join("\n");
   const track = (event: string) => {
-    if (navigator.doNotTrack !== "1")
-      window.dataLayer?.push({ event, servicio: kind, origen: topic });
+    if (navigator.doNotTrack !== "1") window.dataLayer?.push({ event, servicio: kind, origen: topic });
   };
 
   useEffect(() => {
@@ -126,8 +124,7 @@ export default function Studio({
     if (!target) return;
     let tried = false;
     let origin = "directo";
-    const emit = (event: string) =>
-      window.dataLayer?.push({ event, pagina: topic, origen: origin });
+    const emit = (event: string) => window.dataLayer?.push({ event, pagina: topic, origen: origin });
     const mark = (event: Event) => {
       const el = event.target;
       if (!(el instanceof Element) || navigator.doNotTrack === "1") return;
@@ -138,9 +135,7 @@ export default function Studio({
       );
       if (source && control && !tried) {
         tried = true;
-        origin =
-          source.id ||
-          (source.hasAttribute("data-compare") ? "comparador" : "simulador");
+        origin = source.id || (source.hasAttribute("data-compare") ? "comparador" : "simulador");
         emit("ideamos_prueba");
       }
       if (
@@ -155,18 +150,9 @@ export default function Studio({
           (el.closest("button")?.textContent ?? "proyecto").slice(0, 50);
         emit("ideamos_proyecto");
       }
-      if (
-        click &&
-        el.closest(
-          'a[href*="wa.me/"],a[href^="mailto:"],#hero form button[type=submit]',
-        )
-      ) {
+      if (click && el.closest('a[href*="wa.me/"],a[href^="mailto:"],#hero form button[type=submit]')) {
         if (el.closest("form:invalid")) return;
-        emit(
-          el.closest('a[href^="mailto:"]')
-            ? "ideamos_intencion_email"
-            : "ideamos_intencion_whatsapp",
-        );
+        emit(el.closest('a[href^="mailto:"]') ? "ideamos_intencion_email" : "ideamos_intencion_whatsapp");
         if (tried && el.closest('a[href*="wa.me/"]')) {
           window.dataLayer?.push({
             event: "simulacion_a_whatsapp",
@@ -186,6 +172,7 @@ export default function Studio({
   const [failed, error] = useState(false);
   function switchView(next: boolean) {
     result(next);
+    if (!next) move(0);
     error(false);
     if (next) track("propuesta_inicial");
     requestAnimationFrame(() => {
@@ -198,15 +185,31 @@ export default function Studio({
       <div className={s.spread}>
         <div className={s.copy}>
           <span className={s.label}>
-            {demo
-              ? "Demo del estudio"
-              : topic === "ia"
-                ? "Procesos para automatizar"
-                : topic === "inmobiliarias"
-                  ? "Cómo mostrar un espacio"
-                  : topic === "ads"
-                    ? "Páginas de destino"
-                    : "Decisiones de diseño"}
+            {typeof topic === "string" &&
+            [
+              "krk-latinoamericana",
+              "almat",
+              "redmix",
+              "cylsa",
+              "mr-ingenieria-estructural",
+              "raisa-joyas",
+              "vanesa-klimaszewski",
+              "bogan",
+              "exelsia",
+              "el-pampa-hogar",
+            ].includes(topic)
+              ? demo
+                ? "Otra referencia · Demo del estudio"
+                : "Otro proyecto de Ideamos"
+              : demo
+                ? "Demo del estudio"
+                : topic === "ia"
+                  ? "Procesos para automatizar"
+                  : topic === "inmobiliarias"
+                    ? "Cómo mostrar un espacio"
+                    : topic === "ads"
+                      ? "Páginas de destino"
+                      : "Decisiones de diseño"}
           </span>
           <div aria-live="polite">
             <h2>{name}</h2>
@@ -214,12 +217,7 @@ export default function Studio({
           </div>
           <div className={s.tabs} role="group" aria-label="Ver otro ejemplo">
             {[a, b].map((x, i) => (
-              <button
-                type="button"
-                key={x}
-                aria-pressed={key === x}
-                onClick={() => pick(i === 1)}
-              >
+              <button type="button" key={x} aria-pressed={key === x} onClick={() => pick(i === 1)}>
                 {projects[x][0]}
               </button>
             ))}
@@ -252,33 +250,38 @@ export default function Studio({
         ref={dialog}
         className={s.box}
         aria-labelledby="propuesta-titulo"
+        onClose={() => {
+          if (!ready && navigator.doNotTrack !== "1")
+            window.dataLayer?.push({
+              event: "pausa_propuesta",
+              servicio: service,
+              origen: topic,
+              pregunta: current.label,
+            });
+        }}
       >
         <div className={s.bar}>
-          <span className={s.label}>
-            {ready ? "Te recomendamos" : "Ideamos"}
-          </span>
+          <span className={s.label}>{ready ? "Te recomendamos" : "Ideamos"}</span>
           <button type="button" onClick={() => dialog.current?.close()}>
             Cerrar
           </button>
         </div>
         <div className={s.body} data-result={ready}>
           <h2 id="propuesta-titulo" tabIndex={-1}>
-            {ready ? solution : "¿Qué necesitás?"}
+            {ready ? solution : current.text}
           </h2>
           {!ready ? (
             <>
-              <p>
-                {bespoke
-                  ? "Contanos cómo trabajás para recomendarte qué incluir en tu web."
-                  : "Elegí las opciones que más se acercan a tu proyecto. Podés cambiarlas después."}
-              </p>
-              <label>
+              <progress aria-label="Avance de tu consulta" value={step + 1} max={questions.length} />
+              <label className={s.service}>
                 Servicio
                 <select
                   value={service}
                   onChange={(e) => {
                     choose(e.target.value);
-                    setScope(0);
+                    setScope(-1);
+                    go(0);
+                    write("");
                     answer({});
                     integration(false);
                   }}
@@ -294,55 +297,77 @@ export default function Studio({
                   ))}
                 </select>
               </label>
-              <div className={s.fields}>
-                {!bespoke && (
-                  <label>
-                    {question}
-                    <select
-                      value={scope}
-                      onChange={(e) => setScope(+e.target.value)}
+              <div className={s.picks} role="group" aria-labelledby="propuesta-titulo" key={service + step}>
+                {current.list.map((option, i) => (
+                  <button
+                    key={option}
+                    type="button"
+                    aria-pressed={picked === option}
+                    onClick={() => {
+                      if (current.label === "scope") setScope(i);
+                      else answer({ ...answers, [current.label]: option });
+                    }}
+                  >
+                    <svg
+                      width="32"
+                      height="26"
+                      viewBox="0 0 36 28"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      aria-hidden="true"
                     >
-                      {options.map((x, i) => (
-                        <option key={x} value={i}>
-                          {x}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                )}
-                {fields.map(([label, ...choices]) => (
-                  <label key={label}>
-                    {prompts[label] ?? label}
-                    <select
-                      value={answers[label] ?? choices[0]}
-                      onChange={(e) =>
-                        answer({ ...answers, [label]: e.target.value })
-                      }
-                    >
-                      {choices.map((x) => (
-                        <option key={x}>{x}</option>
-                      ))}
-                    </select>
-                  </label>
+                      {option === unsure || option === "A definir" || option === "No lo sé" ? (
+                        <path d="M12 9a6 6 0 1 1 9 5q-3 1-3 5m0 3v2" />
+                      ) : current.label === timing[0] ? (
+                        <>
+                          <rect x="4" y="5" width="28" height="20" rx="3" />
+                          <path d="M4 11h28M11 2v6m14-6v6" />
+                          <path stroke="#ef6212" d={"M9 18h" + i * 5} />
+                        </>
+                      ) : (
+                        <>
+                          <rect x="2" y="3" width="32" height="22" rx="3" />
+                          <path d="M2 9h32" />
+                          {Array.from({ length: i + 1 }, (_, j) => (
+                            <rect
+                              key={j}
+                              fill={j === i ? "#ff701d" : "currentColor"}
+                              stroke="none"
+                              x={6 + (25 * j) / (i + 1)}
+                              y="13"
+                              width={24 / (i + 1) - 1}
+                              height="8"
+                            />
+                          ))}
+                        </>
+                      )}
+                    </svg>
+                    {option}
+                  </button>
                 ))}
               </div>
-              {!["inmobiliarias", "ads", "seo"].includes(service) && (
+              {last && !["inmobiliarias", "ads", "seo"].includes(service) && (
                 <label className={s.check}>
-                  <input
-                    type="checkbox"
-                    checked={connect}
-                    onChange={(e) => integration(e.target.checked)}
-                  />
+                  <input type="checkbox" checked={connect} onChange={(e) => integration(e.target.checked)} />
                   Quiero conectar un sistema que ya uso.
                 </label>
               )}
-              <button
-                type="button"
-                className={s.action}
-                onClick={() => switchView(true)}
-              >
-                Ver recomendación
-              </button>
+              <div className={s.nav}>
+                {step > 0 && (
+                  <button type="button" onClick={() => go(step - 1)}>
+                    Volver
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className={s.action}
+                  disabled={!picked}
+                  onClick={() => (last ? switchView(true) : go(step + 1))}
+                >
+                  {last ? "Ver recomendación" : "Continuar"}
+                </button>
+              </div>
             </>
           ) : (
             <>
@@ -350,23 +375,34 @@ export default function Studio({
               <div className={s.quote}>
                 <strong>{price}</strong>
                 <p>{next}</p>
+                <details>
+                  <summary>{note.trim() ? "Editar mi comentario" : "Responder ahora (opcional)"}</summary>
+                  <label>
+                    Sumá un dato para cotizar. Evitá información privada.
+                    <textarea maxLength={280} value={note} onChange={(e) => write(e.target.value)} rows={3} />
+                  </label>
+                  <small>Se incluye en el PDF y en tu mensaje. Vos decidís si lo enviás.</small>
+                </details>
               </div>
               <details className={s.answers}>
-                <summary>Ver mis respuestas</summary>
+                <summary>Mis respuestas y ejemplo visual</summary>
                 <ul>
                   {choices.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
+                <figure>
+                  <img loading="lazy" src={path(preview[1], false)} alt={preview[0]} />
+                  <figcaption>
+                    Referencia visual · {preview[0]}
+                    <br />
+                    {preview[2]}
+                  </figcaption>
+                </figure>
               </details>
               <a
                 className={s.action}
-                href={
-                  "https://wa.me/" +
-                  WHATSAPP_NUMBER +
-                  "?text=" +
-                  encodeURIComponent(message)
-                }
+                href={"https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message)}
                 onClick={() => track("clic_whatsapp_propuesta")}
                 target="_blank"
                 rel="noreferrer"
@@ -392,9 +428,7 @@ export default function Studio({
                   Guardar PDF
                 </button>
               </div>
-              {failed && (
-                <p role="alert">No pudimos guardar el PDF. Probá de nuevo.</p>
-              )}
+              {failed && <p role="alert">No pudimos guardar el PDF. Probá de nuevo.</p>}
             </>
           )}
         </div>

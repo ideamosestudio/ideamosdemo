@@ -76,3 +76,5 @@
     }
   }
 }
+.reading .sample{margin-top:18px;padding:18px;background:white;border-left:3px solid #ff711c;font:16px/1.5 Arial;color:#161616;overflow-wrap:anywhere}
+.reading .sample select{display:block;width:100%;padding:10px;background:white;color:#111;border:1px solid #aaa;border-radius:5px;font:16px Arial}

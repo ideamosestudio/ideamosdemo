@@ -114,6 +114,12 @@ export function Contact(){
  const [state,status]=useState("idle");
  const [report,result]=useState<ReturnType<typeof readReport>>();
  const request=useRef(0);
+ useEffect(()=>{const node=document.getElementById("site") as HTMLInputElement|null;
+ const sync=()=>{if(node?.value.trim()){try{set(clean(node.value));result(undefined);status("idle");request.current++}catch{}}};
+ const jump=document.querySelector('a[href="#revision"]');
+ node?.addEventListener("change",sync);jump?.addEventListener("click",sync);
+ return ()=>{node?.removeEventListener("change",sync);jump?.removeEventListener("click",sync)}},[]);
+
  let site="";
  try{site=clean(url)}catch{}
  const message="Hola, Ideamos. Quiero que revisen mi web"+(site?" en "+site:"")+"."+summary+(report?" Mi prueba móvil dio "+metrics.map(([,name],i)=>name+" "+Math.round(report.scores[i]*100)).join(", ")+".":"");

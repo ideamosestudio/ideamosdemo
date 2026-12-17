@@ -1,8 +1,10 @@
 "use client";
+
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import s from "./practice.module.css";
 import { planPrices } from "../lib/plan-prices";
+const GuideKit = dynamic(() => import("./GuideKit"), { ssr: false });
 const Demo = dynamic(() => import("../app/diseno-web-industrial/[sector]/Demo"), {
   loading: () => <p role="status">Cargando ejemplo…</p>,
 });
@@ -65,7 +67,10 @@ const examples: Record<string, string[][]> = {
     ],
   ],
   "catalogo-tecnico-web-o-pdf": [
-    ["En la web", "R600 · 600 mm · Acero. Filtrá por largo y consultá disponibilidad con la referencia incluida."],
+    [
+      "En la web",
+      "R600 · 600 mm · Acero. Filtrá por largo y consultá disponibilidad con la referencia incluida.",
+    ],
     [
       "En el PDF",
       "R600 · Revisión B. El plano acotado viaja al taller con fecha, tolerancias y enlace a la ficha vigente.",
@@ -92,7 +97,7 @@ function Estimate({ id }: { id: string }) {
   const base = Number(planPrices[2].price.replace(/\D/g, ""));
   const presets = ai
     ? [
-        [300, 150, 100, 900],
+        [300, 240, 45, 700],
         [600, 300, 100, 900],
         [1200, 600, 160, 1350],
       ]
@@ -110,6 +115,7 @@ function Estimate({ id }: { id: string }) {
         ["Valor recuperable por tarea ($)", (benefit * 1000) / units],
         ["Operación mensual ($)", fixed * 1000],
         ["Implementación ($)", setup * 1000],
+        ["Supervisión al mes ($)", 48000],
       ]
     : ads
       ? [
@@ -118,19 +124,21 @@ function Estimate({ id }: { id: string }) {
           ["Visitas que consultan (%)", fixed],
           ["Honorarios mensuales ($)", 0],
           ["Ventas objetivo por mes", 5],
+          ["Ganancia mensual deseada ($)", 0],
         ]
       : industrial
         ? [
             ["Productos", 100],
             ["Minutos por ficha", 30],
             ["Costo por hora ($)", 15000],
+            ["Desarrollo según tu propuesta ($)", 0],
           ]
         : compare
           ? [
-              ["WooCommerce · Inicio ($)", 0],
-              ["Gastos mensuales ($)", 0],
-              ["Tiendanube · Inicio ($)", 0],
-              ["Gastos mensuales ($)", 0],
+              ["WooCommerce · Inicio ($)", base],
+              ["Gastos mensuales ($)", 30000],
+              ["Tiendanube · Inicio ($)", 250000],
+              ["Gastos mensuales ($)", 55000],
             ]
           : [
               ["Desarrollo ($)", base],
@@ -138,32 +146,41 @@ function Estimate({ id }: { id: string }) {
               ["Comisiones mensuales ($)", 0],
             ];
   const values = fields.map(([, def], i) => inputs[i] ?? String(def));
-  const [a, b, c, d, e] = values.map(Number),
+  const [a, b, c, d, e, goal = 0] = values.map(Number),
     ok = values.every(
       (v, i) => v !== "" && Number.isFinite(+v) && +v >= 0 && +v <= (ads && (i === 1 || i === 2) ? 100 : 1e10),
     );
-  const net = a * b - c,
-    limit = Math.max(0, ((a * e - d) * b) / 100);
+  const net = a * b - c - (ai ? e : 0),
+    limit = Math.max(0, ((a * e - d - goal) * b) / 100);
   const result = ai
     ? net > 0
       ? money(net) + " por mes · Recupero en " + Math.ceil(d / net) + " meses"
       : "El ahorro no cubre la operación"
     : ads
       ? e > 0
-        ? "Pauta máxima para " +
-          e +
-          " ventas · " +
-          money(Math.max(0, a * e - d)) +
-          " · Tope por clic " +
-          money((limit * c) / 100 / e)
+        ? a * e <= d + goal
+          ? "El margen no alcanza para cubrir honorarios, ganancia deseada y anuncios. Probá con más ventas o un margen mayor."
+          : "Pauta máxima para " +
+            e +
+            " ventas · " +
+            money(Math.max(0, a * e - d - goal)) +
+            " · Tope por clic " +
+            money((limit * c) / 100 / e)
         : "Ingresá al menos una venta"
       : industrial
         ? money((a * b * c) / 60) +
           " de carga interna · " +
           ((a * b) / 60).toLocaleString("es-AR", { maximumFractionDigits: 1 }) +
-          " h"
+          " h" +
+          (d > 0 ? " · Total con desarrollo " + money(d + (a * b * c) / 60) : " · Falta sumar el desarrollo")
         : compare
-          ? "WooCommerce " + money(a + 12 * b) + " · Tiendanube " + money(c + 12 * d)
+          ? "WooCommerce " +
+            money(a + 12 * b) +
+            " · Tiendanube " +
+            money(c + 12 * d) +
+            (a + 12 * b === c + 12 * d
+              ? " · Mismo costo anual"
+              : " · Diferencia anual " + money(Math.abs(a + 12 * b - c - 12 * d)))
           : money(a + 12 * (b + c)) + " el primer año";
   return (
     <>
@@ -189,8 +206,8 @@ function Estimate({ id }: { id: string }) {
       ) : null}
       {compare && (
         <p>
-          Ingresá los importes de ambas propuestas, incluidas comisiones, extensiones y soporte. Compará el total
-          anual en la misma moneda.
+          Ejemplo ficticio en pesos, no son tarifas de las plataformas. Reemplazá los valores con tus
+          propuestas, incluyendo comisiones y soporte.
         </p>
       )}
       <div className={s.fields}>
@@ -218,6 +235,12 @@ function Estimate({ id }: { id: string }) {
             ? "Con una tasa de cero no hay ventas."
             : result}
       </output>
+      {compare && ok && (
+        <small>
+          Si necesitás reglas de venta propias, probá primero esos casos en WooCommerce. Si priorizás delegar el
+          mantenimiento, comprobá si Tiendanube cubre tus integraciones.
+        </small>
+      )}
       {industrial && (
         <label>
           Extra por contratar la carga ($)
@@ -235,7 +258,10 @@ function Estimate({ id }: { id: string }) {
         </label>
       )}
       {ads && (
-        <small>Topes de equilibrio antes de impuestos y otros gastos. Para tener ganancia, invertí menos.</small>
+        <small>
+          El tope reserva la ganancia que indicaste antes de impuestos y otros gastos. Si elegís cero, muestra
+          el punto de equilibrio.
+        </small>
       )}
     </>
   );
@@ -269,6 +295,7 @@ export default function GuidePractice({ id }: { id: string }) {
       ) : (
         <Estimate id={id} />
       )}
+      {open && <GuideKit id={id} />}
     </details>
   );
 }

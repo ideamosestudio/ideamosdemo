@@ -42,7 +42,7 @@ export default function PymePlans(){
     </article>;
    })}
   </div>
-  <div className={s.terms}><p>Precios iniciales en pesos argentinos. Para calcular el primer año, sumá la renovación del dominio, el alojamiento y el soporte que elijas. En una tienda también cuentan las comisiones por cobro.</p>
+  <div className={s.terms}><p>Precios iniciales en pesos argentinos. Para calcular el primer año, sumá la renovación del dominio, el alojamiento y el soporte que elijas. En una tienda también cuentan las comisiones por cobro. Antes de publicar, acordamos qué podés editar desde el panel y para qué cambios necesitás soporte.</p>
    <a href={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/precios/"}>Comparar todos los planes</a></div>
  </div></section>
 }

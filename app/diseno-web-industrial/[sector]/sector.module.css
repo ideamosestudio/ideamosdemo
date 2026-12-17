@@ -658,3 +658,8 @@
  @keyframes drawing{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 }
 .panel .tabs button:focus-visible,.panel summary:focus-visible{outline:3px solid #ff8434;outline-offset:3px}
+.weights{margin-block:16px;font:15px/1.5 Arial;display:grid;gap:10px}
+.weights meter{width:100%;height:10px;display:block}
+.weights meter::-webkit-meter-optimum-value{background:#ff7223}
+@media(min-width:920px){.sector[data-sector="constructoras"] .demo .split,.sector[data-sector="empresas-de-ingenieria"] .demo .split{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.sector[data-sector="constructoras"] .demo .split>div:first-child,.sector[data-sector="empresas-de-ingenieria"] .demo .split>div:first-child{order:2}}

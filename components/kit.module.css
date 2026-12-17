@@ -1,0 +1,57 @@
+.kit {
+  border-top: 1px solid #aaa5;
+  margin-top: 18px;
+  padding: 16px 0 0;
+  overflow-wrap: anywhere;
+}
+.kit a {
+  display: inline-block;
+  font:
+    16px/1.4 "Gilroy ExtraBold",
+    Arial;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: #ff6a11;
+}
+.kit figure {
+  max-width: 420px;
+  margin: 12px auto;
+}
+.kit svg {
+  display: block;
+  width: 100%;
+}
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.flow span {
+  border-top: 2px solid #ff721e;
+  flex: auto;
+  font: 15px/1.4 Arial;
+  padding: 10px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow span {
+    animation: ink 0.45s both;
+  }
+  .flow span:nth-child(2) {
+    animation-delay: 0.25s;
+  }
+  .flow span:nth-child(3) {
+    animation-delay: 0.5s;
+  }
+}
+@keyframes ink {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

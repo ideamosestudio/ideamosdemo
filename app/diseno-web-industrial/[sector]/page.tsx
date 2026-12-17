@@ -122,7 +122,7 @@ export default async function Sector(props:Props){
           <Showcase id={item.project} name={name}/>
           <div><p className={s.rubric}>Decisiones de diseño · Ideamos</p><h2>{name}</h2>
             <h3>{project?.question??"¿Una mudanza o una operación de distribución?"}</h3>
-            <p>{item.reference}</p>
+            <p>{item.reference}</p>{slug==="constructoras"&&<p>Redmix provee hormigón. Para una constructora aplicaríamos la misma claridad a las obras terminadas, con alcance y superficie de cada proyecto.</p>}{slug==="metalurgicas"&&<p>ALMAT fabrica aberturas. En un taller metalúrgico, el equivalente a elegir un cerramiento sería elegir el proceso y enviar el plano para cotizar.</p>}
             <a href={link}>Ver proyecto</a>
           </div>
         </div>
@@ -203,7 +203,7 @@ export default async function Sector(props:Props){
       <More label="Qué pasa después de escribirnos"><Approach example={example}/></More>
       <Agreement kind={slug}/>
       <section id="preguntas" className={s.questions}><div className={s.split}>
-        <div><p className={s.rubric}>Preguntas frecuentes</p><h2>Antes de empezar.</h2>
+        <div><p className={s.rubric}>Preguntas frecuentes</p><h2>{{metalurgicas:"Antes de enviar un plano",constructoras:"Obras y antecedentes",logistica:"Cobertura y tarifas","fabricantes-de-maquinaria":"Equipos y posventa","empresas-de-ingenieria":"Planos y autoría","proveedores-industriales":"Precios, códigos y stock"}[slug]}</h2>
           <Topics target="temas"/>
           <small>Por Ideamos · Revisión del <time dateTime="2026-12-16">16 de diciembre de 2026</time></small></div>
         <div id="temas">{faq.map(([q,a],i)=><details key={q} name="consultas" data-topic={i<5?1:i===5||i===8?2:3}><summary>{q}</summary><p>{a}</p></details>)}</div>

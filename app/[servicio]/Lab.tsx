@@ -1,4 +1,5 @@
 "use client";
+import Decision from "./Decision";
 import type {Channel} from "../herramientas/Instrument";
 import { useEffect, useState } from "react";
 import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
@@ -55,7 +56,7 @@ const scenarios = {
     body: "Probá qué pasa si la página consigue más consultas con la misma inversión. Usá el costo por clic de tu cuenta y la proporción de contactos que ventas puede atender.",
     fields: ["Pauta mensual ($)", "Costo por clic ($)", "Clics que consultan (%)", "Consultas útiles (%)"],
     initial: [400000, 2000, 5, 60],
-    note: "Escenario ilustrativo en pesos, sin impuestos ni honorarios. Los resultados son promedios estimados. Una consulta útil todavía no es una venta.",
+    note: "Escenario ilustrativo en pesos, sin impuestos. Ingresá los honorarios si corresponden. Los resultados son promedios estimados. Una consulta útil todavía no es una venta.",
   },
   ia: {
     title: "¿Cuánto tiempo vuelve a tu equipo?",
@@ -198,10 +199,11 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
                 ? "Costo de pauta por venta · " + money(a / ((qualified * y) / 100))
                 : "Sin ventas estimadas para calcular el costo por venta"}
             </span>
-            <span>Ventas estimadas · {num((qualified * y) / 100)}</span>
+            <span>Promedio mensual estimado · {num((qualified * y) / 100)} ventas</span>
+            {qualified*y>0&&!Number.isInteger(qualified*y/100)&&<small>Es un promedio. En dos meses equivaldría a unas {Math.round(qualified*y/50)} ventas si se mantienen las mismas condiciones.</small>}
             <strong>{money(((qualified * y) / 100) * x - a - management)}</strong>margen estimado después de pauta y honorarios
             <p>
-              Para cubrir {money(a)} de pauta y {money(management)} de honorarios necesitás {Math.ceil((a+management) / x)} ventas con ese margen.
+              {x>0?<>Para cubrir {money(a)} de pauta y {money(management)} de honorarios necesitás {Math.ceil((a+management) / x)} ventas con ese margen. {qualified*y*x/100<a+management?"Antes de ampliar la campaña, revisá qué búsquedas traen consultas que podés atender.":""}</>:"Ingresá un margen positivo para calcular el punto de equilibrio."}
             </p>
             <details className={s.forecast}>
               <summary>Comparar escenarios de cierre</summary>
@@ -307,6 +309,7 @@ function Search() {
             ][i][v - 1],
       ),
   );
+  const chosen = matches.find(row => row[4] === ref);
   return (
     <div className={s.card}>
       <small>Cartera ficticia · Buenos Aires</small>
@@ -360,7 +363,7 @@ function Search() {
           );
         })}
       </div>
-      <p>Elegí una referencia en el mapa o guardá dos propiedades para compararlas.</p>
+      <p role="status">{chosen ? `Ejemplo de consulta para el asesor · “Hola, me interesa el departamento de ${chosen[2]} en ${chosen[1]} (ref. ${chosen[4]}). ¿Podemos coordinar una visita?”` : "Elegí una propiedad en el mapa para ver cómo llega la consulta al asesor."} Guardá dos propiedades para compararlas.</p>
       <button
         aria-pressed={off}
         onClick={() => {
@@ -516,7 +519,7 @@ export function Manual({send,initial}:Channel={}) {
             <p>
               {num((hours * 12) / 52)} h semanales · {num(hours * 12)} h anuales.
             </p>
-            <b>{money(net * 12 - setup)} de saldo el primer año</b>
+            <b>{money(net * 12 - setup)} de saldo estimado el primer año</b><small>El tiempo liberado tiene valor, pero solo se convierte en ahorro de dinero si reducís gastos o aprovechás esas horas en trabajo facturable.</small>
             <p>
               {net > 0
                 ? "Recupero estimado en " + Math.ceil(setup / net) + " meses."
@@ -694,6 +697,7 @@ export function Lab({ art }: { art: string }) {
             <summary>{tool.title}</summary>
             <p>{tool.body}</p>
           </details>
+          <Decision kind={kind}/>
           {kind === "sistemas" && <Manual />}
           <a href="#propuesta">
             Preparar mi consulta

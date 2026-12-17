@@ -75,10 +75,11 @@ export default async function Landing(props:Props){
      {relatedStudies.map(study=><a key={study.slug} className={s.studyLink} href={base+"/casos-de-exito/"+study.slug+"/"}>Ver el caso de {study.name}</a>)}
      {pyme&&<Comparison/>}
      <div className={s.pair} data-portfolio="" aria-label="Proyectos del sector" role="region" tabIndex={0}>
-      {d.cases.map(([key,project,text,url])=><a key={key} href={url.startsWith("/")?base+url:url} target="_blank" rel="noopener noreferrer">
+      {d.cases.map(([key,project,text,url],n)=><a key={key} href={url.startsWith("/")?base+url:url} target="_blank" rel="noopener noreferrer">
        <div><img width="1100" height="620" src={base+"/portfolio/assets/thumbLarge-"+key+".webp"}
         srcSet={base+"/portfolio/assets/thumb-"+key+".webp 480w, "+base+"/portfolio/assets/thumbLarge-"+key+".webp 1100w"}
         sizes="(max-width:800px) 86vw, (min-width:1400px) 600px, 42vw" loading="lazy" decoding="async" alt={"Portada de "+project}/></div>
+       {pyme&&<small className={s.caseLabel}>{["Uniformes por rubro","Proyectos a medida","Pedidos recurrentes","Comparar planes","Compra mayorista","Servicios visuales"][n]}</small>}
        {story&&<small className={s.caseLabel}>{key.includes("brief")||key.includes("app-form")?"Herramienta de Ideamos":d.art==="inmobiliarias"?"Propuesta de Ideamos":d.art==="ia"?"Proceso para evaluar":d.art==="ads"?"Página de destino":d.art==="seo"?"Arquitectura de contenidos":"Proyecto web"}</small>}
        <h3>{key==="dra-vanesa-klimaszewski"&&<img className={s.doctor} loading="lazy" src={base+"/media/servicios/vanesa.webp"} width="60" height="60" alt=""/>}{project}</h3><p>{text}</p>
        {key==="exelsia-sistema"&&<p className={s.caseNote}><b>Qué mirar</b> · Cómo se relaciona la documentación de cada operación con su cliente y qué información debe quedar detrás del acceso privado.</p>}
@@ -153,13 +154,13 @@ export default async function Landing(props:Props){
    {!pyme&&<Brief art={d.art} name={name}/>}
    <Agreement kind={d.art}/>
       <section className={s.questions} id="preguntas"><div className={s.wrap}>
-    <div><p className={s.label}>Preguntas frecuentes</p><h2>Antes de empezar.</h2>
+    <div><p className={s.label}>Preguntas frecuentes</p><h2>{{pymes:"Tu primera web",ads:"Inversión y resultados",seo:"Plazos y seguimiento",inmobiliarias:"Portales y sincronización",salud:"Turnos y privacidad",woocommerce:"Pagos, envíos y mantenimiento",sistemas:"Implementación y soporte",ia:"Costos y supervisión"}[d.art]}</h2>
      {story?<Reads slug={d.slug} fallback={reading[d.art]}/>:<a href={base+parent.href}>{parent.label}</a>}
     </div>
     <div>{d.faq.map(([q,a])=><details key={q} name="dudas"><summary>{q}</summary><p>{a}</p></details>)}</div>
    </div></section>
    <section id="contacto-servicio" className={s.end}><div className={s.wrap}>
-    <div className={s.heading}><div><h2>{d.close}{pyme&&<em> Que se note.</em>}</h2>{pyme&&<p>Contanos qué hacés, qué querés vender y dónde querés llegar. Te ayudamos a decidir qué web necesitás.</p>}</div><a className={s.cta} href={contact}>{pyme?"Quiero recibir una propuesta":"Hablar con Ideamos"}</a></div>
+    <div className={s.heading}><div><h2>{d.close}{pyme&&<em> Contanos.</em>}</h2>{pyme&&<p>Con un ejemplo de lo que vendés y la zona donde trabajás, podemos recomendarte qué publicar y cuánto invertir.</p>}</div><a className={s.cta} href={contact}>{pyme?"Quiero recibir una propuesta":"Hablar con Ideamos"}</a></div>
     <nav aria-label="Servicios relacionados">{related.map(item=><a key={item.slug} href={base+"/"+item.slug+"/"}>{item.title} {item.accent}</a>)}</nav>
    </div></section>
   </main>

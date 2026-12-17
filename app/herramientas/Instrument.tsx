@@ -129,6 +129,7 @@ export function Save({
   restore: (values: string[]) => void;
 }) {
   const [status, tell] = useState("");
+  const [baseline, pin] = useState<Feed>();
   const key = "ideamos:lab:v1:" + id;
   return (
     <div className={s.save}>
@@ -138,7 +139,32 @@ export function Save({
         onClick={async () => {
           try {
             const { saveSheet } = await import("../../components/worksheet");
-            await saveSheet(title, [feed?.label,feed?.value,feed?.detail,"","• Datos de la evaluación",feed?.report,"","• Próximo paso", "Revisá los supuestos con tu equipo antes de tomar decisiones. Los cálculos son orientativos."].filter(v=>v!==undefined).join("\n"));
+            await saveSheet(
+              title,
+              [
+                feed?.label,
+                feed?.value,
+                feed?.detail,
+                "",
+                "• Datos de la evaluación",
+                feed?.report,
+                ...(baseline
+                  ? [
+                      "",
+                      "• Escenario inicial para comparar",
+                      baseline.label,
+                      baseline.value,
+                      baseline.detail,
+                      baseline.report,
+                    ]
+                  : []),
+                "",
+                "• Próximo paso",
+                "Revisá los supuestos con tu equipo antes de tomar decisiones. Los cálculos son orientativos.",
+              ]
+                .filter((v) => v !== undefined)
+                .join("\n"),
+            );
           } catch {
             tell("No se pudo generar el informe.");
           }
@@ -146,6 +172,31 @@ export function Save({
       >
         Descargar informe PDF
       </button>
+      {feed?.report && ["ads", "tiempo", "tiendas"].includes(id) && (
+        <div className={s.compare}>
+          <button type="button" onClick={() => pin(baseline ? undefined : feed)}>
+            {baseline ? "Quitar comparación" : "Fijar resultado para comparar"}
+          </button>
+          {baseline && (
+            <>
+              <p>Cambiá los valores para probar otra opción.</p>
+              <div>
+                {[baseline, feed].map((f, i) => (
+                  <div key={i}>
+                    <small>{i ? "Actual" : "Inicial"}</small>
+                    <strong>{f.value}</strong>
+                    {f.label}
+                    <p>{f.detail}</p>
+                  </div>
+                ))}
+              </div>
+              <button type="button" onClick={() => restore(baseline.values)}>
+                Volver al escenario inicial
+              </button>
+            </>
+          )}
+        </div>
+      )}
       {feed?.values.length !== 0 && (
         <details>
           <summary>Guardar o recuperar en este equipo</summary>

@@ -574,3 +574,10 @@
  .page .films .project img{max-width:68px;height:auto}
  .page .hero .print span{padding-right:0}
 }
+.renovate,.paths{margin:22px 0;text-align:left}
+.renovate>div,.paths>div{border-top:1px solid #8886;display:grid;grid-template-columns:34% 1fr;gap:12px;padding:13px 0;font:16px/1.35 Arial}
+.renovate dt,.paths dt{font:17px/1.2 "Gilroy ExtraBold",Arial,sans-serif}
+.renovate dd,.paths dd{margin:0;overflow-wrap:anywhere}
+.paths>div{padding:9px 0;font-size:14px}
+.investment details summary{cursor:pointer;font:16px/1.4 "Gilroy ExtraBold",Arial,sans-serif;padding:14px 0}
+@media(max-width:500px){.renovate>div{display:block}.renovate dd{margin-top:5px}}

@@ -784,6 +784,7 @@ test("el estudio aparece solo en las páginas nuevas y sus imágenes están disp
     const html=await readFile(new URL(path+"index.html",out),"utf8");
     const topic=html.match(/ data-studio="([^"]+)"/)?.[1];
     if(!topic)continue;
+    assert.match(html, /<progress aria-label="Avance de tu consulta" value="1"/,path);
     assert.ok(path && !topics.has(topic),path);
     topics.add(topic);
     if(path.startsWith("blog/")) assert.equal((html.match(/data-practice=""/g)??[]).length,1,path);
