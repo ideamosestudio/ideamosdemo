@@ -744,3 +744,5 @@
 .assembly picture:nth-child(3) img{clip-path:polygon(0 60%,18% 60%,26% 64%,74% 64%,82% 60%,100% 60%,100% 100%,0 100%);--offset:-5%}
 @keyframes openBearing{from{translate:0 var(--offset)}to{translate:0 0}}
 }}
+.hero .art:has([data-open=true]){mix-blend-mode:normal}
+.hero .art:has([data-open=true]) :is(.race,.shaft,img){visibility:hidden}

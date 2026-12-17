@@ -66,7 +66,7 @@ const scenarios = {
     note: "Estimación semanal. Incluí el tiempo de espera en el que el equipo queda ocupado. Para decidir la inversión también hay que sumar implementación, licencias y consumo.",
   },
 };
-function Calculator({ kind }: { kind: keyof typeof scenarios }) {
+export function Calculator({ kind }: { kind: keyof typeof scenarios }) {
   const config = scenarios[kind];
   const [values, set] = useState(() => config.initial.map(String));
   const [a, b, c, d] = values.map(Number);
@@ -352,7 +352,7 @@ const checks = [
     "Vinculá cada consulta con su página de origen y su resultado comercial.",
   ],
 ];
-function Audit() {
+export function Audit() {
   const [marked, set] = useState<boolean[]>(checks.map(() => false));
   const count = marked.filter(Boolean).length;
   return (
@@ -394,7 +394,7 @@ const states = [
   ],
   ["Administración", "Entregada", "El pedido está listo para conciliar con la factura.", "Reiniciar demo"],
 ];
-function Manual() {
+export function Manual() {
   const [data, set] = useState(["150", "8", "7000"]);
   const [orders, minutes, cost] = data.map(Number);
   const hours = (orders * minutes) / 60;

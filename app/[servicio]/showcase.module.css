@@ -359,3 +359,4 @@
 @keyframes up{from{stroke-dashoffset:1}}
 }
 .aiAnswer{font:15px/1.45 Arial;border-left:2px solid #ff681d;padding-left:14px;margin-bottom:14px}
+.steps{display:flex;flex-wrap:wrap;gap:6px 11px;margin-block:12px}.steps.steps.steps span{font:700 12px Arial;opacity:.69}.steps.steps.steps span[data-active=true]{color:#ff914a;opacity:1;text-decoration:underline;text-underline-offset:4px}

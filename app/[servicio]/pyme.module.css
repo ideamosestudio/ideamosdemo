@@ -84,3 +84,4 @@
 .logos>div>div{animation:travel 32s linear infinite!important}
 @keyframes travel{to{transform:translateX(-50%)}}
 .logos[data-paused=true]>div>div{animation-play-state:paused!important}
+.chat .stages{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.stages button{padding:7px 12px;min-height:44px;font:800 14px "Gilroy ExtraBold",Arial;background:white;color:#121212;border:1px solid #ccc;border-radius:25px;cursor:pointer}.stages button[aria-pressed=true]{background:#ff742e;border-color:#ff742e}

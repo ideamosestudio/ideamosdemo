@@ -1,3 +1,4 @@
+import Agreement from "../../components/Agreement";
 import Checklist from "./Checklist";
 import Topics from "./Topics";
 import Review from "./Review";
@@ -156,6 +157,7 @@ export default function IndustrialPage() {
           </div>
         </div>
       </section>
+      <Agreement kind={"industrial"}/>
       <div className={s.faq} id="preguntas-industria"><ServiceGuide service="industrial" topics={<Topics target="preguntas-frecuentes"/>}/><Checklist/></div>
       <IndustrialProjects />
       <section className={s.voices} id="clientes" aria-labelledby="voces">

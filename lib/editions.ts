@@ -33,6 +33,14 @@ const extra = [
     "Cada operación de comercio exterior involucra documentos que pertenecen a un cliente. El punto de partida es saber quién está consultando.",
     "Separamos el acceso público del espacio de trabajo. El ingreso por cuenta da paso a la consulta de clientes, operaciones y documentación. Las capturas muestran solo el acceso público.",
   ],
+  [
+    "el-pampa-hogar-20261001",
+    "el-pampa-hogar",
+    "Muebles · Tienda online",
+    "¿Por dónde empezás a elegir un colchón?",
+    "Quien está armando un dormitorio puede tener claro el espacio disponible antes de conocer marcas o modelos. Un listado de códigos le exige saber de antemano qué pedir.",
+    "La portada muestra la cama dentro de un dormitorio y ofrece un acceso directo a la categoría. La foto aporta contexto y el botón nombra lo que se va a encontrar al entrar.",
+  ],
 ];
 export const studies = [
   ...projects.map((p) => ({ ...p, slug: p.image, service: "diseno-web-industrial" })),
@@ -118,6 +126,14 @@ export const styling: Record<string, string[]> = {
     "Ambiente",
     "Proyecto",
     "Consulta",
+  ],
+  "el-pampa-hogar": [
+    "#181613",
+    "#ffdf53",
+    "La sombra a la izquierda del dormitorio permite leer el título blanco. El botón lleva directamente a colchones y camas.",
+    "Dormitorio",
+    "Categoría",
+    "Producto",
   ],
   exelsia: [
     "#10172a",

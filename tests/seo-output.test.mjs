@@ -53,7 +53,7 @@ test("sitemap profesional: solo páginas públicas y prioridades válidas", asyn
   assert.doesNotMatch(xml, /\/test2?\//i);
   assert.match(xml, /<priority>1<\/priority>/);
   assert.match(xml, /<priority>0\.95<\/priority>/);
-  assert.equal((xml.match(/<url>/g) ?? []).length, pagePaths.length + 44);
+  assert.equal((xml.match(/<url>/g) ?? []).length, pagePaths.length + 46);
 });
 
 test("las guías comerciales son HTML indexable y enlazan recursos reales", async () => {
@@ -131,7 +131,7 @@ test("el sitemap enlaza archivos publicados y usa fechas de contenido", async ()
     const path = new URL(url).pathname.replace(/^\//, "");
     await access(new URL(`${path}index.html`, out));
   }
-  assert.equal((xml.match(/<lastmod>/g) ?? []).length, 59);
+  assert.equal((xml.match(/<lastmod>/g) ?? []).length, 62);
   assert.doesNotMatch(xml, /2026-10-01|portfoliotest/);
 });
 
@@ -663,11 +663,11 @@ test("las siete demos ofrecen una propuesta, una comparación y evidencia accesi
   assert.equal(hooks.size,7);
 });
 
-test("nueve casos con diseño en escritorio, celular y recorrido local", async () => {
+test("diez casos con diseño en escritorio, celular y recorrido local", async () => {
   const sitemap = await readFile(new URL("sitemap.xml",out),"utf8");
   const directory = await readFile(new URL("casos-de-exito/index.html",out),"utf8");
   const cases = [...sitemap.matchAll(/<loc>https:\/\/ideamos\.com\.ar\/(casos-de-exito\/[^/]+\/)<\/loc>/g)];
-  assert.equal(cases.length,9);
+  assert.equal(cases.length,10);
   for (const [,path] of cases) {
     assert.ok(directory.includes("/"+path));
     const html=await readFile(new URL(path+"index.html",out),"utf8");
@@ -705,4 +705,16 @@ test("los servicios, casos y guías tienen títulos únicos y destinos de navega
    names.add(name);descriptions.add(description);
    for(const [,id] of html.matchAll(/<a [^>]*href="#([^"]+)"/g))assert.ok(html.includes('id="'+id+'"'),path+"#"+id);
  }
+});
+
+test("seis herramientas enlazables y guía comercial en las páginas de servicio",async()=>{
+  const tools=await readFile(new URL("herramientas/index.html",out),"utf8");
+  for(const fragment of ["brief","auditoria","ads","tiendas","tiempo","visibilidad"])
+    assert.ok(tools.includes('href="#'+fragment+'"'),fragment);
+  for(const path of ["diseno-web-industrial","diseno-web-para-pymes","agencia-google-ads","rediseno-web","desarrollo-tiendas-woocommerce"]){
+    const html=await readFile(new URL(path+"/index.html",out),"utf8");
+    assert.match(html,/Guía de contratación/);
+    assert.match(html,/href="\/herramientas\/#/);
+    if(path==="diseno-web-industrial"||path==="desarrollo-tiendas-woocommerce")assert.match(html,/Despiece 3D|Girar 360°/);
+  }
 });

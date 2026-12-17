@@ -100,6 +100,7 @@ function Walk({ kind }: { kind: keyof typeof flow }) {
       </div>
       <div key={i} className={s.slide}>
         <small>{stage}</small>
+        {kind==="ads"&&<div className={s.steps} aria-hidden="true">{["Búsqueda","Anuncio","Web","Consulta"].map((name,n)=><span key={name} data-active={n===i}>{name}</span>)}</div>}
         {i < 2 && (
           <div className={s.serp}>
             <i aria-hidden="true" />
@@ -108,10 +109,10 @@ function Walk({ kind }: { kind: keyof typeof flow }) {
         )}
         {kind === "seo" && (
           <div className={s.rank}>
-            Simulación de posición <b>12 a 6</b>
+            Posición simulada <b>{[12,8,6][i]??6}</b>
             <svg width="74" height="26" viewBox="0 0 74 26" aria-hidden="true">
               <path
-                d="M1 24L17 16L27 19L45 8L59 11L72 2"
+                d={["M1 24L17 16","M1 24L17 16L27 19L45 8"][i]??"M1 24L17 16L27 19L45 8L59 11L72 2"}
                 stroke="#ff772d"
                 strokeWidth="2"
                 fill="none"

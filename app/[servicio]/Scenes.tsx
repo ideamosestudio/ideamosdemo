@@ -1,4 +1,5 @@
 "use client";
+import ModelView from "../../components/ModelView";
 import { useState, useEffect } from "react";
 import s from "./scenes.module.css";
 import ArrowIcon from "../../components/ArrowIcon";
@@ -33,7 +34,7 @@ export function Store() {
     [ship, h] = useState(0),
     [pay, p] = useState(0);
   return (
-    <div className={s.store}>
+    <div className={s.store}><ModelView color={variant}/>
       <img
         key={variant}
         className={s.shoe}
@@ -210,7 +211,10 @@ function TypeLine({ text }: { text: string }) {
 export function Intelligence() {
   const [area, pick] = useState(0),
     [step, go] = useState(0);
-  const [, message, input, ...results] = workflows[area];
+  const [quantity,adjust]=useState(12);
+  const [, original, input, ...raw] = workflows[area];
+  const format=(v:string)=>area?v:v.replace("12 cajas",quantity+" cajas").replace("42.000",(quantity*3500).toLocaleString("es-AR"));
+  const message=format(original),results=raw.map(format);
   return (
     <div className={s.ai}>
       <progress className={s.flowProgress} max={4} value={step + 1} aria-label="Etapa de la simulación" />
@@ -224,9 +228,10 @@ export function Intelligence() {
         }}
       />
       <div aria-hidden="true">
-        <TypeLine key={area} text={message} />
+        <TypeLine key={message} text={message} />
       </div>
       <span className={s.readable}>{message}</span>
+      {area===0&&step===0&&<label className={s.units}>Cantidad de cajas <select value={quantity} onChange={e=>adjust(+e.target.value)}>{[6,12,24,48].map(n=><option key={n}>{n}</option>)}</select></label>}
       <div className={s.network}>
         {[input, "IA", "Revisión", "Sistema"].map((node, i) => (
           <div key={node} data-lit={i <= step}>

@@ -1,3 +1,4 @@
+import CaseGallery from "../../../components/CaseGallery";
 import { notFound } from "next/navigation";
 import { studies, styling } from "../../../lib/editions";
 import { industrialPosts } from "../../../lib/blog-industrial";
@@ -49,7 +50,7 @@ export default async function Page(props: Props) {
   return (
     <>
       <SiteHeader solid />
-      <PageStructuredData name={p.name} path={path} description={description} />
+      <PageStructuredData name={p.name} path={path} description={description} parent={{name:"Casos de éxito",path:"/casos-de-exito/"}} workImage={image} />
       <main id="inicio"
         className={s.story}
         data-native-scroll
@@ -59,7 +60,7 @@ export default async function Page(props: Props) {
           <div>
             <a href={asset("/casos-de-exito/")}>Proyectos de Ideamos</a>
             <small>
-              0{number + 1} / 0{studies.length}
+              {String(number + 1).padStart(2,"0")} / {studies.length}
             </small>
             <h1>
               {p.name}
@@ -84,6 +85,7 @@ export default async function Page(props: Props) {
               height="844"
               alt="Versión para celular"
             />
+            <CaseGallery name={p.name} desktop={asset(image)} mobile={asset("/portfolio/assets/mobile-"+mobile+".webp")} before={before?asset(before):""}/>
           </div>
         </header>
         <article>

@@ -1,0 +1,13 @@
+.viewer{position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:12px}
+.viewer[data-open=true]{background:radial-gradient(#363331,#111 76%);pointer-events:auto}
+.viewer.viewer.viewer button{position:absolute;right:4%;top:3%;pointer-events:auto;min-height:44px;background:#121212ed;color:#fff!important;padding:9px 16px;font:800 14px "Gilroy ExtraBold",Arial;border:1px solid #fff7;border-radius:28px;margin:0;cursor:pointer}
+.viewer.viewer button:hover{border-color:#ff681d}
+.viewer canvas{width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.controls{position:absolute;bottom:5%;width:100%;text-align:center;display:grid;justify-items:center}
+.controls small{font:14px Arial;color:white}
+.controls input{accent-color:#ff681d;width:60%;height:28px}
+.viewer[data-engine=false]{inset:0 0 auto;height:clamp(180px,min(30svh,47vw),250px)}
+.viewer[data-engine=false][data-open=true]{height:clamp(215px,min(36svh,53vw),300px)}
+.viewer[data-engine=false] .controls{bottom:0}
+.viewer[data-engine=false] .controls small{font:12px Arial;letter-spacing:0;color:#fff;text-transform:none}
+@media(max-width:600px){.viewer[data-engine=true] .controls small{font-size:12px}.viewer.viewer.viewer button{font-size:13px;padding:8px 12px}}

@@ -1,3 +1,4 @@
+import Agreement from "../../components/Agreement";
 import {Fragment} from "react";
 import {notFound} from "next/navigation";
 import {solutions} from "../../lib/solutions";
@@ -55,7 +56,7 @@ export default async function Landing(props:Props){
  const contact="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Quiero consultar por el servicio de "+name+". ¿Qué necesitan para preparar una propuesta?");
  const faq={"@context":"https://schema.org","@type":"FAQPage","@id":SITE_URL+path+"#preguntas",inLanguage:"es-AR",mainEntity:d.faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))};
  const related=solutions.filter(item=>d.related.includes(item.art));
- const study=studies.find(st=>d.cases.some(([key])=>key===st.image));
+ const relatedStudies=studies.filter(st=>d.cases.some(([key])=>key===st.image));
  const actions:Record<Service,string>={seo:"Revisar mi visibilidad",ads:"Revisar mi inversión",woocommerce:"Planear mi tienda",ia:"Evaluar una tarea",sistemas:"Simplificar mi proceso",inmobiliarias:"Cotizar mi sitio inmobiliario",salud:"Cotizar mi sitio médico"};
  const example=<section id="ejemplo" className={s.demo}>
     <div className={s.wrap}>
@@ -66,7 +67,7 @@ export default async function Landing(props:Props){
  const work=<section className={s.work} id="proyectos">
     <div className={s.wrap}>
      <div className={s.heading}><div><p className={s.label}>Proyectos relacionados</p><h2>{d.context}</h2></div><a href={base+"/portfolio/"}>Ver portfolio <ArrowIcon/></a></div>
-     {study&&<a className={s.studyLink} href={base+"/casos-de-exito/"+study.slug+"/"}>Ver el caso de {study.name} <ArrowIcon/></a>}
+     {relatedStudies.map(study=><a key={study.slug} className={s.studyLink} href={base+"/casos-de-exito/"+study.slug+"/"}>Ver el caso de {study.name} <ArrowIcon/></a>)}
      {pyme&&<Comparison/>}
      <div className={s.pair}>
       {d.cases.map(([key,project,text,url])=><a key={key} href={url.startsWith("/")?base+url:url} target="_blank" rel="noopener noreferrer">
@@ -127,7 +128,8 @@ export default async function Landing(props:Props){
    {story&&<Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>}
    {pyme?<>{example}{work}<Discovery/>{method}<PymePlans/><Advisor/><Voices/></>:order[d.art as Service].map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
    {!pyme&&<Brief art={d.art} name={name}/>}
-   <section className={s.questions} id="preguntas"><div className={s.wrap}>
+   <Agreement kind={d.art}/>
+      <section className={s.questions} id="preguntas"><div className={s.wrap}>
     <div><p className={s.label}>Preguntas frecuentes</p><h2>Antes de empezar.</h2>
      {story?<Reads slug={d.slug} fallback={reading[d.art]}/>:<a href={base+parent.href}>{parent.label} <ArrowIcon/></a>}
     </div>

@@ -1,4 +1,5 @@
 "use client";
+import ModelView from "../../components/ModelView";
 
 import type { PointerEvent, ReactNode } from "react";
 import s from "./industrial.module.css";
@@ -17,5 +18,5 @@ function aim({currentTarget: node, clientX, clientY, pointerType}: PointerEvent<
 export default function Surface({children, href}: {children: ReactNode; href?: string}) {
   return href
     ? <a href={href} onPointerMove={aim}>{children}</a>
-    : <div className={s.art} aria-hidden="true" onPointerMove={aim}>{children}</div>;
+    : <div className={s.art} onPointerMove={aim}><ModelView/>{children}</div>;
 }

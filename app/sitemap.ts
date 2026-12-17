@@ -11,6 +11,8 @@ export const dynamic = "force-static";
 // Unknown dates are omitted rather than assigning every URL the same date.
 const lastModified: Record<string, string> = {
   "/": "2026-10-22",
+  "/herramientas/": "2026-12-17",
+  "/casos-de-exito/": "2026-12-17",
   "/diseno-web-autoadministrable/": "2026-10-22",
   "/diseno-web-industrial/": "2026-12-17",
   "/rediseno-web/": "2026-12-17",
@@ -26,6 +28,7 @@ const pages: Array<{ path: string; priority: number; changeFrequency: NonNullabl
   { path: "/tiendas-online/", priority: 0.9, changeFrequency: "monthly" },
   { path: "/marketing-digital/", priority: 0.9, changeFrequency: "monthly" },
   { path: "/posicionamiento-web/", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/herramientas/", priority: 0.7, changeFrequency: "monthly" },
   { path: "/portfolio/", priority: 0.9, changeFrequency: "weekly" },
   { path: "/casos-de-exito/", priority: 0.8, changeFrequency: "monthly" },
   { path: "/testimonios/", priority: 0.8, changeFrequency: "monthly" },

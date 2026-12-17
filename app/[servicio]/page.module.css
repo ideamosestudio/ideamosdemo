@@ -308,3 +308,4 @@
  .page[data-service=woocommerce] .work .pair{gap:54px 3%}
  .page[data-service=woocommerce] .work .pair a:nth-child(even){transform:translateY(30px)}
 }
+.studyLink+.studyLink{margin-left:16px}@media(max-width:650px){.studyLink+.studyLink{margin-left:0;display:flex;width:fit-content}}

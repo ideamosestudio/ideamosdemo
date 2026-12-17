@@ -1,0 +1,10 @@
+.open,.light button{background:#121212;color:white;border:1px solid #fff6;min-height:44px;border-radius:40px;padding:0 16px;font:800 15px "Gilroy ExtraBold",sans-serif;cursor:pointer}
+.open{position:absolute;left:4%;bottom:4%}
+.light{background:#111;margin:auto;border:0;padding:0;border-radius:15px;max-width:97vw;max-height:96dvh}
+.light::backdrop{background:#080808ed}
+.light>div>div{display:flex;gap:6px;padding:12px}
+.light button:last-child{margin-left:auto;font-size:23px}
+.light button[aria-pressed=true],.light button:hover,.open:hover{color:black;background:#ff681d}
+.light.light div img:only-child,.light.light>div>img{width:94vw;height:78dvh;object-fit:contain;transform:none;border:0}
+@media(max-width:500px){.light button{font-size:13px;padding:0 9px}.light>div>div{padding:6px;gap:3px}.open{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.light img{animation:reveal .35s ease-out}@keyframes reveal{from{opacity:0;scale:.96}}}

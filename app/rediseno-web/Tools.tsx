@@ -64,7 +64,21 @@ export function Compare(){
   const project=almat?"ALMAT":"Redmix";
   const notes=almat?almatNotes:redmixNotes;
   const moved=useRef(false);
-  const [before,setBefore]=useState(44);
+  const [before,position]=useState(44);
+  const frameId=useRef(0);
+  useEffect(()=>()=>cancelAnimationFrame(frameId.current),[]);
+  function setBefore(n:number){cancelAnimationFrame(frameId.current);position(n)}
+  function play(){
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches){setBefore(0);return}
+    setBefore(100);
+    const start=performance.now();
+    function tick(now:number){
+      const t=Math.min(1,Math.max(0,(now-start)/1800));
+      position(Math.round(50+50*Math.cos(Math.PI*t)));
+      if(t<1)frameId.current=requestAnimationFrame(tick)
+    }
+    frameId.current=requestAnimationFrame(tick);
+  }
   const [phone,setPhone]=useState(false);
   const [note,setNote]=useState(0);
   const [expanded,expand]=useState(false);
@@ -86,7 +100,7 @@ export function Compare(){
         <span style={{left:before+"%"}} aria-hidden="true"><b><svg width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 4 4 9m0 0 5 5m6-10 5 5-5 5"/></svg></b></span>
         <input type="range" aria-label={"Comparar las portadas de "+project} aria-valuetext={before+"% de la primera portada"} value={before} onChange={e=>{setBefore(+e.target.value);if(!moved.current){measure("compare",{project,device:phone?"mobile":"desktop"});moved.current=true}}}/>
       </div>
-      <figcaption><button onClick={()=>setBefore(100)}>Antes</button><span>Deslizá para comparar</span><button onClick={()=>setBefore(0)}>Después</button></figcaption>
+      <figcaption><button onClick={()=>setBefore(100)}>Antes</button><button onClick={play}>Ver cambio</button><button onClick={()=>setBefore(0)}>Después</button></figcaption>
     </figure>
     <div className={s.notes}>{notes.map(([name],i)=><button key={name} aria-pressed={i===note} onClick={()=>{setNote(i);setBefore(0)}}>{name}</button>)}</div>
     <p aria-live="polite">{notes[note][1]}</p>

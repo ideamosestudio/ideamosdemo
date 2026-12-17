@@ -1,3 +1,4 @@
+import Agreement from "../../components/Agreement";
 import SiteHeader from "../../components/SiteHeader";
 import {SharedFooter} from "../../components/SharedHomeSections";
 import PageStructuredData from "../../components/PageStructuredData";
@@ -62,6 +63,7 @@ export default function Redesign(){
       </div></section>
       <Migration/>
       <SearchDemo/>
+      <Agreement kind={"rediseno"}/>
       <section><div className={s.grid}><div><p className={s.label}>Preguntas frecuentes</p><h2>Antes de tocar tu sitio.</h2>
       <p>Si todavía no tenés una web, conocé nuestro servicio de <a className={s.inline} href={base+"/diseno-web-autoadministrable/"}>diseño web para empresas</a>.</p>
       <a className={s.textLink} href={base+"/posicionamiento-web/"}>Cómo trabajamos el SEO <ArrowIcon/></a></div>

@@ -1,3 +1,4 @@
+import Aprons from "./Aprons";
 import {testimonials} from "../../lib/testimonials";
 import ArrowIcon from "../../components/ArrowIcon";
 import s from "./pyme.module.css";
@@ -36,10 +37,6 @@ export function Discovery(){
    <p>En Google, ChatGPT o Gemini, tu cliente puede describir un problema entero. Publicamos respuestas concretas sobre lo que hacés, dónde trabajás y qué necesitás para cotizar.</p>
    <p>Eso facilita que personas y buscadores entiendan tu oferta. Ningún sitio tiene garantizada una recomendación.</p>
    <a href={base+"/agencia-posicionamiento-seo/"}>Cómo trabajamos el SEO <ArrowIcon/></a></div>
-  <div className={s.chat}><small>Ejemplo de búsqueda</small>
-   <h3>¿Quién hace 30 delantales bordados para un café en Rosario?</h3>
-   <span>Lo que debería aclarar la ficha</span>
-   <dl>{[["Producto","Delantales con logo bordado"],["Pedido mínimo","20 unidades"],["Entrega","Rosario y alrededores"],["Para cotizar","Adjuntá el logo e indicá la fecha"]].map(([term,value])=><div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
-  </div>
+  <Aprons/>
  </div></section>
 }

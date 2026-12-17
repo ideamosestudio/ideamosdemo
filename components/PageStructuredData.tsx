@@ -8,6 +8,7 @@ type PageStructuredDataProps = {
   path: `/${string}`;
   pageType?: PageType;
   serviceType?: string;
+  workImage?:string;
   reviewed?: string;
   audience?: string;
   parent?: {name:string;path:`/${string}`};
@@ -19,6 +20,7 @@ export default function PageStructuredData({
   path,
   pageType = "WebPage",
   serviceType,
+  workImage,
   reviewed,
   audience,
   parent,
@@ -31,7 +33,9 @@ export default function PageStructuredData({
       url,
       name,
       description,
-      ...(reviewed ? {lastReviewed:reviewed, author:{"@id":SITE_URL+"/#organization"}} : {}),
+      ...(reviewed ? {lastReviewed:reviewed} : {}),
+      author:{"@id":SITE_URL+"/#organization"},
+      ...(workImage?{mainEntity:{"@type":"CreativeWork",name,description,image:SITE_URL+workImage,creator:{"@id":SITE_URL+"/#organization"}}}:{}),
       inLanguage: "es-AR",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: serviceType

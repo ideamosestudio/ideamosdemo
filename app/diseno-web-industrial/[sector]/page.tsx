@@ -1,3 +1,4 @@
+import Agreement from "../../../components/Agreement";
 import Checklist from "../Checklist";
 import Drawing from "./Drawing";
 import Order from "../Order";
@@ -196,6 +197,7 @@ export default async function Sector(props:Props){
       </aside>
       <Tools checks={note.checks} title={item.title} slug={slug}/>
       <Approach example={example}/>
+      <Agreement kind={slug}/>
       <section id="preguntas" className={s.questions}><div className={s.split}>
         <div><p className={s.rubric}>Preguntas frecuentes</p><h2>Antes de empezar.</h2>
           <Topics target="temas"/>
