@@ -148,6 +148,7 @@ export default function Tools() {
   return (
     <main id="inicio" data-native-scroll className={s.page}>
       <header>
+        <img className={s.desk} alt="" src={base+"/media/blog/materiales.webp"} fetchPriority="high"/>
         <small>Ideamos / Recursos gratuitos</small>
         <h1>
           Antes de invertir<em>.</em>

@@ -1,0 +1,9 @@
+.open.open,.close.close{display:flex;justify-content:center;align-items:center;gap:15px;min-height:46px;color:white;background:#111d;border:1px solid #ffffff70;border-radius:36px;padding:8px 18px;cursor:pointer;transition:background .25s}
+.open.open{position:absolute;bottom:8%;right:8%;z-index:3;font-size:15px}
+.open span{font-size:21px;color:#ff792e}
+.open.open:hover,.close.close:hover{background:#000;border-color:#ff681d}
+.dialog{margin:auto;padding:0;border:none;border-radius:18px;width:min(94vw,570px);max-width:none;max-height:90dvh;color:white;background:#151516;overscroll-behavior:contain}
+.dialog::backdrop{background:#000c}
+.dialog>div{padding:16px}
+.close.close{margin:0 0 10px auto;font-size:14px}
+@media(max-width:800px){.open.open{bottom:24px;right:auto;left:7%;font-size:14px}.dialog>div{padding:10px}}

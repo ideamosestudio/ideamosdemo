@@ -141,7 +141,7 @@ export default function Showcase({ art }: { art: string }) {
   if (art === "inmobiliarias") return <Property />;
   if (art === "salud")
     return (
-      <div className={s.photo} data-photo="1">
+      <div className={s.photo} data-photo="1" style={{background:"url("+base+"/media/servicios/consulta.webp) center / cover"}}>
         <div>
           <small>Consultorio · Ejemplo</small>
           <strong>Medicina familiar</strong>
@@ -160,7 +160,7 @@ export default function Showcase({ art }: { art: string }) {
           alt=""
           width="440"
           height="440"
-          fetchPriority="high"
+          loading="lazy"
         />
       )}
       <div className={s.screen}>

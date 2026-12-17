@@ -15,7 +15,7 @@ import {studies} from "../../lib/editions";
 import {Lab,Brief,ServiceEvents} from "./Lab";
 import {Compare} from "./Scenes";
 import {Edition,Reads} from "./Edition";
-import Showcase from "./Showcase";
+import CoverDemo from "./CoverDemo";
 import {editorial,type Service} from "./editorial";
 import {testimonials} from "../../lib/testimonials";
 import Example from "./Example";
@@ -124,16 +124,20 @@ export default async function Landing(props:Props){
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faq).replace(/</g,"\\u003c")}}/>
   <main id="inicio" data-native-scroll data-service={d.art} className={s.page}>
    <ServiceEvents art={d.art}/>
-   <header className={s.hero} style={{"--villa":"url("+base+"/media/servicios/villa.webp)","--clinic":"url("+base+"/media/servicios/consultorio.webp)"} as React.CSSProperties}>
+   <header className={s.hero}>
+    <picture className={s.plate}>
+     <source media="(max-width:800px)" srcSet={base+"/media/portadas/"+d.art+"-720.webp"}/>
+     <img src={base+"/media/portadas/"+d.art+"-1440.webp"} width="1440" height="960" fetchPriority="high" alt=""/>
+    </picture>
     <div className={s.wrap}>
      <div>
       <p className={s.label}>{story?({ia:"Operaciones · IA",salud:"Salud digital",woocommerce:"Comercio electrónico",inmobiliarias:"Sector inmobiliario",sistemas:"Software de gestión",ads:"Publicidad en buscadores",seo:"Búsqueda orgánica"})[d.art as Service]:"Ideamos · Argentina"}</p>
       <h1>{d.title} <em>{d.accent}</em></h1>
-      <p>{pyme&&<strong>Que tu empresa se vea tan bien como trabaja. </strong>}{d.intro}</p>
+      <p>{d.intro}</p>
       <div className={s.actions}><a className={s.cta} href={pyme?"#orientador":"#propuesta"}>{pyme?"Elegir mi web":actions[d.art as Service]} <ArrowIcon/></a><a href={d.art==="pymes"?"#presupuesto":"#prueba"}>{d.art==="pymes"?"Ver precios":story?.label} <ArrowIcon direction="down"/></a></div>
      </div>
-     {story?<Showcase art={d.art}/>:<img src={base+"/media/servicios/"+d.art+".webp"} width="440" height="440" alt="" fetchPriority="high"/>}
     </div>
+    {story&&<CoverDemo art={d.art}/>}
    </header>
    <nav className={s.toc} aria-label="Accesos de la página"><a href="#proyectos">Proyectos</a><a href={pyme?"#presupuesto":"#inversion"}>Inversión</a><a href={pyme?"#orientador":"#propuesta"}>Mi propuesta <ArrowIcon direction="down"/></a></nav>
    {pyme&&<><Logos><HeroLogoTrack/></Logos><Needs/></>}

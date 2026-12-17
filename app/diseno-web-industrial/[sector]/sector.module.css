@@ -614,3 +614,13 @@
 .sector[data-sector=logistica] .art{mask-image:linear-gradient(110deg,transparent 9%,black 32%)}
 @media(max-width:800px){.annotation{width:58%;bottom:8px;z-index:1}.sector[data-sector] .hero .art{mask-image:linear-gradient(transparent,black 20%,black 78%,transparent)}}
 @media(prefers-reduced-motion:no-preference){.annotation path{animation:engrave 1.4s ease-out both}@keyframes engrave{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}}
+
+
+.sector[data-sector] .hero :is(.annotation,.blueprint){display:none}
+.sector[data-sector] .hero .art{object-fit:cover;clip-path:none}
+@media(min-width:801px){
+.sector[data-sector] .hero .art{width:63%;height:100%;inset:0 0 auto auto;translate:none;mask-image:linear-gradient(90deg,transparent,#0004 15%,#000 53%)}
+.sector[data-sector=constructoras] .hero .art{width:52%;mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.sector[data-sector=empresas-de-ingenieria] .hero .art{object-position:center;width:55%}
+.sector[data-sector] .hero .inner{padding-block:clamp(110px,10vw,166px) clamp(64px,6vw,110px)}
+}

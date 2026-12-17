@@ -8,7 +8,7 @@ import {createPageMetadata} from "../../lib/seo";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import BrandCarousel from "../diseno-web-industrial/BrandCarousel";
 import {Signs,Migration,Voices} from "./Editorial";
-import {Boot,Compare,Guide,Estimate,SearchDemo} from "./Tools";
+import {Compare,Guide,Estimate,SearchDemo} from "./Tools";
 import {Contact,Follow} from "./Review";
 import {Projects,Scope} from "./Projects";
 import {planPrices} from "../../lib/plan-prices";
@@ -31,7 +31,7 @@ const faq=[
 ];
 export default function Redesign(){
   return <>
-    <link rel="preload" as="image" href={base+"/media/rediseno/monitor-520.avif"} type="image/avif" media="(max-width:640px)" fetchPriority="high"/>
+
     <SiteHeader solid/>
     <PageStructuredData name="Rediseño de páginas web" path={path} description={description} serviceType="Rediseño y migración de sitios web"/>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:faq.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))})}}/>
@@ -42,9 +42,10 @@ export default function Redesign(){
           <p>Rediseñamos tu sitio para que se entienda qué ofrecés y cómo pedir presupuesto. Antes de cambiarlo, revisamos qué páginas ya te traen clientes.</p>
           <div className={s.links}><a className={s.cta} href={contact}>Cotizar rediseño <span aria-hidden="true"><ArrowIcon/></span></a><a href="#revision">Analizar mi web <ArrowIcon direction="down"/></a></div>
         </div>
-        <div className={s.monitor}><picture><source media="(max-width:640px)" type="image/avif" srcSet={base+"/media/rediseno/monitor-520.avif"}/><source media="(max-width:640px)" srcSet={base+"/media/rediseno/monitor-640.webp"}/><img src={base+"/media/rediseno/monitor-1200.webp"} width="1200" height="1200" alt="" fetchPriority="high"/></picture>
-          <Boot/>
-        </div>
+        <a className={s.print} href="#redmix">
+          <img src={base+"/media/redmix-despues.webp"} srcSet={base+"/media/redmix-despues-640.webp 640w, "+base+"/media/redmix-despues.webp 1280w"} sizes="(max-width:800px) 90vw,52vw" alt="Portada rediseñada de Redmix" fetchPriority="high"/>
+          <span>Redmix · Compará el antes y el después <ArrowIcon direction="down"/></span>
+        </a>
       </div></header>
       <BrandCarousel/>
       <nav className={s.jump} aria-label="En esta página"><div className={s.wrap}>

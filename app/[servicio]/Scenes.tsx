@@ -40,7 +40,7 @@ export function Store() {
         className={s.shoe}
         src={src(variant ? "running-coral" : "running-arena")}
         alt={variant ? "Zapatilla coral con suela negra" : "Zapatilla arena con detalles en naranja"}
-        fetchPriority="high"
+        loading="lazy"
       />
       <strong>
         Running · {variant ? "Coral" : "Arena"} · {38 + size}
@@ -129,14 +129,14 @@ export function Property() {
   return (
     <div className={s.property} data-gallery={pic}>
       <div className={s.frame}>
-        {pic === 0 ? null : pic === 3 ? (
+        {pic === 3 ? (
           <Plan />
         ) : (
           <img
             key={pic}
             src={src(["casa", "living", "comedor"][pic])}
             alt={names[pic] + " de referencia"}
-            fetchPriority="high"
+            loading="lazy"
           />
         )}
       </div>

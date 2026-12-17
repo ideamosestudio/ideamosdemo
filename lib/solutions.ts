@@ -178,7 +178,7 @@ export const solutions:Solution[]=[
 {
  slug:"desarrollo-de-sistemas-a-medida",art:"sistemas",parent:"web",title:"Desarrollo de",accent:"sistemas a medida",
  description:"Desarrollo de sistemas web a medida para empresas. Cotizadores, gestión de pedidos, permisos e integraciones con herramientas que tu equipo ya usa.",
- opening:"¿En cuántas planillas vive el mismo pedido?",intro:"Diseñamos sistemas para que ventas, depósito y administración trabajen con el mismo pedido, desde la cotización hasta la entrega.",action:"Evaluar mi proceso",
+ opening:"¿En cuántas planillas vive el mismo pedido?",intro:"Desarrollamos software a medida para que ventas, depósito y administración trabajen con el mismo pedido, desde la cotización hasta la entrega.",action:"Evaluar mi proceso",
  demo:"Un pedido cambia de manos.",prompt:"Recorré una orden de impresión de ejemplo. Cada área ve la información que necesita para avanzar.",
  options:[
  ["Ventas","Orden 184 · Pendiente de aprobación","El vendedor carga cantidad, papel y plazo. El sistema conserva la versión del presupuesto que recibió el cliente."],

@@ -30,3 +30,14 @@
 .story nav div a{display:block}
 @media(max-width:850px){.story .director{grid-template-columns:100%;gap:20px}.story{font-size:16px}.story header{padding-top:96px}.devices img+img{border-width:2px}.story h1{font-size:clamp(31px,8.7vw,52px)}}
 @media(prefers-reduced-motion:no-preference){.devices img+img{animation:lift .9s ease-out}@keyframes lift{from{transform:translateY(12%);opacity:.4}}}
+
+
+.story header{background:radial-gradient(ellipse at 82% 46%,color-mix(in srgb,var(--accent),#080808 77%),transparent 59%),#0b0b0c;overflow:hidden}
+.story header h1{line-height:.99;text-wrap:balance;margin:28px 0 18px}
+.story header p{color:#e0deda;margin:0 0 18px}
+.story header a:first-child{display:inline-flex;align-items:center;gap:13px;color:white;text-decoration:none;text-transform:uppercase;font:700 12px Poppins;letter-spacing:.12em}
+.story header a:first-child:before{content:"";width:30px;height:3px;background:#ff681d}
+.story header a:last-child{color:white;text-decoration-color:#ff681d}
+.story .devices img:first-child{transform:none;box-shadow:0 22px 50px #0007;border-radius:7px}
+@media(min-width:851px){.story header{grid-template-columns:36% 59%;gap:5%;padding-block:clamp(138px,11vw,190px) clamp(82px,8vw,133px)}.story header h1{font-size:clamp(36px,4.2vw,77px)}}
+@media(max-width:850px){.story header{padding-bottom:62px;gap:34px}.story header h1{margin:12px 0}.story header p{margin-bottom:6px}}

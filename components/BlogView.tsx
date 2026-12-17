@@ -28,19 +28,30 @@ export default function BlogView({
 }) {
   const id = post?.slug.split("/").pop() ?? "";
   const note = notes[id];
+  const photos:Record<string,string>={
+    "costo-woo":"portadas/woocommerce-720","pauta":"portadas/ads-720","comparar-tiendas":"blog/fichas-de-producto",
+    "busqueda-ia":"portadas/seo-720","sistema":"portadas/sistemas-720","automatizar":"portadas/ia-720",
+    "tokko":"sectores/editorial/arquitectura-720","precio-web-industrial":"portadas/taller-720",
+    "proveedores-ia":"portadas/deposito-720","catalogo-pdf":"blog/materiales","ventas-b2b":"sectores/editorial/puerto",
+    "guia-metalurgicas":"sectores/metalurgicas","guia-constructoras":"sectores/editorial/obra-civil",
+    "guia-fabricantes-de-maquinaria":"sectores/fabricantes-de-maquinaria","guia-empresas-de-ingenieria":"sectores/editorial/cercha",
+    "guia-proveedores-industriales":"sectores/editorial/piezas","guia-logistica":"sectores/editorial/ruta-720"
+  };
+  const photo=post&&photos[post.image.split("/").pop()?.replace(".webp","")??""];
   const cover = post && (
-    <figure className="blog-cover">
+    <figure className="blog-cover"><picture>
+      {photo&&<source type="image/webp" srcSet={href("/media/"+photo+".webp")}/>}
       <img
         src={href(post.image)}
         srcSet={imageSet(post)}
         sizes="(max-width:800px) calc(100vw - 48px), 740px"
-        alt={post.imageAlt}
+        alt={photo?"":post.imageAlt}
         width="1200"
         height="686"
         loading="eager"
         decoding="async"
       />
-    </figure>
+    </picture></figure>
   );
   const relatedCase =
     post?.industrial && !post.sector

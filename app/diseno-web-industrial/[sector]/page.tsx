@@ -74,7 +74,8 @@ export default async function Sector(props:Props){
     metalurgicas:"metalurgicas",constructoras:"editorial/obra-civil","empresas-de-ingenieria":"editorial/cercha",
     "fabricantes-de-maquinaria":"fabricantes-de-maquinaria","proveedores-industriales":"editorial/piezas",logistica:"editorial/puerto"
   }[slug];
-  const picture=asset("/media/sectores/"+art+".webp");
+  const scene=slug==="fabricantes-de-maquinaria"?"taller":slug==="proveedores-industriales"?"deposito":"";
+  const picture=asset(scene?"/media/sectores/"+scene+"-1440.webp":"/media/sectores/"+art+".webp");
   const voice=testimonials.find(t=>t.name===(["constructoras","empresas-de-ingenieria","fabricantes-de-maquinaria"].includes(slug)?"Rodolfo Merino":"Pablo Avila"));
   const faq=[
     [item.faq,item.answer],[copy.faq,copy.answer],
@@ -132,14 +133,14 @@ export default async function Sector(props:Props){
       </section>
   );
   return <>
-    <link rel="preload" as="image" type="image/avif" fetchPriority="high" media="(max-width: 480px)" href={asset("/media/sectores/"+art+"-mobile.avif")}/>
+    <link rel="preload" as="image" type="image/avif" fetchPriority="high" media="(max-width: 480px)" href={asset("/media/sectores/"+(scene||art)+"-mobile.avif")}/>
     <SiteHeader solid/>
     <PageStructuredData name={title} description={item.lead} path={path} serviceType={title} audience={item.title} parent={{name:"Diseño web industrial",path:"/diseno-web-industrial/"}} reviewed="2026-12-16"/>
     <main id="inicio" className={s.sector} data-native-scroll data-sector={slug}>
       <Journey message={message} company={item.name} goal="web_sectorial"/>
       <header className={s.hero} id="hero">
         <picture style={{display:"contents"}}>
-          <source type="image/avif" media="(max-width: 480px)" srcSet={asset("/media/sectores/"+art+"-mobile.avif")}/>
+          <source type="image/avif" media="(max-width: 480px)" srcSet={asset("/media/sectores/"+(scene||art)+"-mobile.avif")}/>
           <img className={s.art} src={picture} alt="" width="623" height="623" fetchPriority="high" />
         </picture>
         {slug==="empresas-de-ingenieria"&&<svg className={s.blueprint} viewBox="0 0 480 320" fill="none" stroke="white" aria-hidden="true">

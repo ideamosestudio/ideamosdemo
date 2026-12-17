@@ -746,3 +746,11 @@
 }}
 .hero .art:has([data-open=true]){mix-blend-mode:normal}
 .hero .art:has([data-open=true]) :is(.race,.shaft,img){visibility:hidden}
+
+
+.page .hero{background:radial-gradient(ellipse at 85% 68%,#503120 0,#191512 24%,#070707 61%)}
+@media(min-width:961px){
+.page .hero .wrap{width:min(87%,1460px)}
+.page .hero .intro h1{font-size:clamp(67px,min(7.6vw,14svh),129px);line-height:.96;letter-spacing:-.055em}
+.page .hero .art:not(:has([data-open=true])){scale:1.06;transform-origin:center}
+}
