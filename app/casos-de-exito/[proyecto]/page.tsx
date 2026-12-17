@@ -67,6 +67,19 @@ export default async function Page(props: Props) {
   const guide = industrialPosts[p.guide];
   const number = studies.indexOf(p),
     next = studies[(number + 1) % studies.length];
+  const tour: Record<string,[string,string]> = {
+    "krk-latinoamericana":["Ver el catálogo bilingüe","El menú separa componentes y proyectos de planta en los dos idiomas."],
+    almat:["Explorar los ambientes","Las aberturas se ven instaladas. Compará la portada anterior con la actual."],
+    redmix:["Ver cómo se pide hormigón","Compará el protagonismo del camión y del pedido de presupuesto en las dos portadas."],
+    cylsa:["Explorar las líneas de neumáticos","La aplicación del neumático orienta la elección antes de consultar por medidas."],
+    "mr-ingenieria-estructural":["Ver los proyectos de cálculo","Fijate cómo se presenta el trabajo del estudio dentro de la obra completa."],
+    "raisa-joyas":["Recorrer la tienda","La joya sobre la piel permite entender su escala. En celular, mirá cuánto espacio ocupa la foto."],
+    "vanesa-klimaszewski":["Ver el recorrido del paciente","La especialidad y el acceso a turnos comparten la primera pantalla."],
+    bogan:["Recorrer las cocinas","La vista panorámica muestra la distribución y la relación entre materiales."],
+    exelsia:["Ver el acceso de clientes","La entrada al sistema distingue el acceso privado de la navegación pública."],
+    "el-pampa-hogar":["Ver cómo se elige un colchón","El dormitorio muestra el producto en uso antes de comparar medidas y modelos."],
+  };
+  const [tourLabel, cue] = tour[p.slug];
   const [ink, accent, caption, ...steps] = styling[p.slug];
   const mobile =
     p.image +
@@ -102,7 +115,7 @@ export default async function Page(props: Props) {
             </h1>
             <p>{p.category}</p>
             <a href="#recorrido">
-              Ver recorrido
+              {tourLabel}
             </a>
           </div>
           <div className={s.devices}>
@@ -119,7 +132,7 @@ export default async function Page(props: Props) {
               height="844"
               alt="Versión para celular"
             />
-            <CaseGallery name={p.name} desktop={asset(image)} mobile={asset("/portfolio/assets/mobile-"+mobile+".webp")} before={before?asset(before):""}/>
+            <CaseGallery cue={cue} name={p.name} desktop={asset(image)} mobile={asset("/portfolio/assets/mobile-"+mobile+".webp")} before={before?asset(before):""}/>
           </div>
         </header>
         <dl className={s.dossier}>{[["Sector",sector],["Objetivo",goal],["Trabajo de Ideamos",work]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
@@ -184,7 +197,7 @@ export default async function Page(props: Props) {
               preload="none"
               poster={asset("/media/testimonials/" + person + "-image.webp")}
               src={asset("/media/testimonials/" + person + ".mp4")}
-            />
+            ><track kind="captions" src={asset("/media/testimonials/"+person+".vtt")} srcLang="es" label="Español" default/></video>
           </article>
         )}
         <CaseReading slug={p.slug}/>

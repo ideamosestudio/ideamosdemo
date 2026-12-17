@@ -22,7 +22,7 @@ import CoverDemo from "./CoverDemo";
 import {editorial,type Service} from "./editorial";
 import {testimonials} from "../../lib/testimonials";
 import Example from "./Example";
-import {Logos,Comparison,Advisor} from "./PymeTools";
+import {Logos,Comparison,Advisor,PreviewEditor} from "./PymeTools";
 import {Needs,Voices,Discovery} from "./PymeStory";
 import PymePlans from "./PymePlans";
 import s from "./page.module.css";
@@ -62,7 +62,7 @@ export default async function Landing(props:Props){
  const faq={"@context":"https://schema.org","@type":"FAQPage","@id":SITE_URL+path+"#preguntas",inLanguage:"es-AR",mainEntity:d.faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))};
  const related=solutions.filter(item=>d.related.includes(item.art));
  const relatedStudies=studies.filter(st=>d.cases.some(([key])=>key===st.image));
- const actions:Record<Service,string>={seo:"Pedir una auditoría SEO",ads:"Consultar por mi campaña",woocommerce:"Cotizar mi tienda",ia:"Evaluar mi automatización",sistemas:"Cotizar mi sistema",inmobiliarias:"Cotizar mi sitio inmobiliario",salud:"Cotizar mi sitio médico"};
+ const actions:Record<Service,string>={seo:"Pedir una auditoría SEO",ads:"Evaluar mi campaña",woocommerce:"Cotizar mi tienda",ia:"Automatizar una tarea",sistemas:"Evaluar mi proceso",inmobiliarias:"Cotizar mi sitio inmobiliario",salud:"Organizar mis turnos"};
  const example=<section id="ejemplo" className={s.demo}>
     <div className={s.wrap}>
      <div><p className={s.label}>En la práctica</p><h2>{d.opening}</h2><p>{d.prompt}</p></div>
@@ -147,7 +147,7 @@ export default async function Landing(props:Props){
    <nav className={s.toc} aria-label="Accesos de la página"><a href="#proyectos">Proyectos</a><a href={pyme?"#presupuesto":"#inversion"}>Inversión</a><a href={pyme?"#orientador":"#propuesta"}>Mi propuesta</a></nav>
    {pyme&&<><Logos><HeroLogoTrack/></Logos><More label="Cuándo conviene invertir en una web"><Needs/></More></>}
    {story&&<Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>}
-   {pyme?<>{example}{work}<More label="Cómo te buscan tus próximos clientes"><Discovery/></More><More label="Cómo armamos tu web">{method}</More><PymePlans/><Advisor/><Voices/></>:order[d.art as Service].map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
+   {pyme?<>{example}{work}<More label="Cómo te buscan tus próximos clientes"><Discovery/></More><More label="Cómo armamos tu web">{method}</More><PymePlans/><More label="Probá cómo actualizarías tu web"><PreviewEditor/></More><Advisor/><Voices/></>:order[d.art as Service].map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
    {d.art==="ads"&&<CampaignReview/>}
    {(d.art==="seo"||d.art==="ads")&&<Report service={d.art}/>}
    <More label={{pymes:"Qué preparar para tu primera web",salud:"Cómo se confirma cada turno",woocommerce:"Cómo gestionar un pedido",ads:"Qué pasa después del clic",ia:"Cuándo interviene una persona",seo:"Qué página necesita cada búsqueda",inmobiliarias:"Cómo recibir pedidos de tasación",sistemas:"Probá una reserva de stock"}[d.art] || "Ver una situación real"}><Workshop layout={workshopStyle.sheet} id={d.art}/></More>

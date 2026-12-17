@@ -37,8 +37,8 @@ export default function Redesign(){
     <main id="inicio" className={s.page} data-native-scroll data-sector="rediseno">
       <header id="hero" className={s.hero}><div className={s.grid}>
         <div><h1 className={s.label}>Rediseño de páginas web</h1>
-          <p className={s.headline}>Tu empresa cambió.<br/><em>¿Y tu web?</em></p>
-          <p>Rediseñamos tu web para que sea fácil pedir presupuesto. Cuidamos las páginas que ya te traen clientes.</p>
+          <p className={s.headline}>Tu empresa creció.<br/><em>¿Y tu web?</em></p>
+          <p>Pasanos tu web. Revisamos qué cambiar para facilitar las consultas y qué páginas conviene conservar.</p>
           <QuickReview/>
         </div>
         <div className={s.print}>
@@ -53,7 +53,7 @@ export default function Redesign(){
       <Compare/>
       <Guide/>
       <More label="Señales de que tu web necesita cambios"><Signs/></More>
-      <More label="Ver otros proyectos de rediseño"><Projects/></More>
+      <More label="Cómo renovamos los sitios de ALMAT y KRK"><Projects/></More>
       <Voices/>
       <section id="precios" className={s.investment}><div className={s.wrap}>
         <div className={s.quote}>

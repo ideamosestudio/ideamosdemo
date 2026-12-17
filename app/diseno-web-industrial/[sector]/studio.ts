@@ -50,6 +50,23 @@ export function studio(canvas: HTMLCanvasElement, initial: Model, pick?:(index:n
     box(parts[1],plate,6,1,1,0,-1.8,-.5);
   }else if(kind==="motor"){
     const [bearing,rotor,stator]=parts;
+    renderer.toneMapping=T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=.95;
+    scene.environmentIntensity=.72;
+    steel.roughness=.29;
+    bronze.metalness=.9;
+    const strip=new T.DirectionalLight(0xc3dcff,2.6);
+    strip.position.set(-7,3,1);scene.add(strip);
+    for(let n=0;n<8;n++){
+      const a=n*Math.PI/4;
+      const bolt=mesh(stator,new T.CylinderGeometry(.071,.071,.072,6),steel,-1.52,1.86*Math.cos(a),1.86*Math.sin(a));
+      bolt.rotation.z=Math.PI/2;
+    }
+    for(const z of [-.42,.42])for(const x of [-.45,.57]){
+      mesh(stator,new T.CylinderGeometry(.064,.064,.065,6),steel,x,2.4,z);
+    }
+    ring(bearing,bronze,-.125,.735,.658,.038);
+    ring(rotor,steel,-1.66,.4,.34,.08);
     ring(bearing,steel,0,1,.84,.42);ring(bearing,steel,0,.52,.365,.42);
     ring(bearing,dark,.16,.83,.53,.05);
     for(let i=0;i<14;i++)mesh(bearing,new T.SphereGeometry(.142,16,12),steel,0,.678*Math.cos(i*Math.PI/7),.678*Math.sin(i*Math.PI/7));
@@ -79,6 +96,16 @@ export function studio(canvas: HTMLCanvasElement, initial: Model, pick?:(index:n
     }
     for(const side of [-1,1])box(parts[2],roof,2.42,.068,6.3,side*1.09,1.64,0).rotation.z=-side*.43;
   }
+  const finishes = kind==="motor"?parts.map(g=>{
+    const variants=new Map<T.MeshStandardMaterial,T.MeshStandardMaterial>();
+    g.traverse(o=>{
+      if(!(o instanceof T.Mesh))return;
+      const source=o.material as T.MeshStandardMaterial;
+      if(!variants.has(source))variants.set(source,source.clone());
+      o.material=variants.get(source);
+    });
+    return [...variants.entries()];
+  }):[];
   group.rotation.order="YXZ";
   const start=kind==="metal"?[-.78,-.46]:kind==="motor"?[.36,.7]:[.38,-.58];
   function reset(){
@@ -107,13 +134,20 @@ export function studio(canvas: HTMLCanvasElement, initial: Model, pick?:(index:n
     }else if(kind==="building"){
       parts.forEach((g,i)=>g.visible=m.layers?.[i]??true);
     }else{
+      finishes.forEach((list,i)=>list.forEach(([source,surface])=>{
+        const selected=m.part===i;
+        surface.color.copy(source.color).multiplyScalar(selected?1:.64);
+        surface.emissive.setHex(selected?0xff681b:0);
+        surface.emissiveIntensity=selected?.095:0;
+      }));
       const target=m.open?[-4,-.68,2.45]:[-1.84,0,0];
       const from=parts.map(g=>g.position.x);
       const now=performance.now();
       const animate=()=>{
         const k=first||matchMedia("(prefers-reduced-motion: reduce)").matches?1:Math.min(1,(performance.now()-now)/800);
         parts.forEach((g,i)=>{
-          g.position.x=from[i]+(target[i]-from[i])*(1-Math.pow(1-k,3));
+          const phase=T.MathUtils.smoothstep(k,(m.open?i:2-i)*.09,.82+(m.open?i:2-i)*.09);
+          g.position.x=from[i]+(target[i]-from[i])*phase;
           g.scale.setScalar(m.part===i?1.045:1);
         });
         draw();
@@ -163,10 +197,11 @@ export function studio(canvas: HTMLCanvasElement, initial: Model, pick?:(index:n
   if(kind==="motor"&&!canvas.closest("[data-lite]")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
     follow();window.addEventListener("scroll",follow,{passive:true});
   }
-  return {update,reset(){reset();draw();},dispose(){
+  return {update,zoom(value:number){camera.zoom=value;camera.updateProjectionMatrix();draw()},reset(){camera.zoom=1;camera.updateProjectionMatrix();reset();draw();},dispose(){
     window.removeEventListener("scroll",follow);cancelAnimationFrame(scrollFrame);cancelAnimationFrame(raf);observer.disconnect();
     canvas.onpointerup=canvas.onpointermove=canvas.onpointerdown=canvas.onlostpointercapture=canvas.onkeydown=null;
     group.traverse(o=>{if(o instanceof T.Mesh)o.geometry.dispose();});
+    finishes.flat().forEach(([,m])=>m.dispose());
     [steel,dark,bronze,roof,orange,plate].forEach(mat=>mat.dispose());env.dispose();renderer.dispose();
   }};
 }

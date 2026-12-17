@@ -814,3 +814,29 @@ test("Ideamos Lab usa datos en lugar de objetos decorativos y cada recurso tiene
  assert.match(casePage,/La decisión comercial/)
  assert.doesNotMatch(casePage,/>#e4432d</)
 })
+
+test("Los casos con testimonios tienen subtítulos en castellano y tiempos consecutivos",async()=>{
+  for(const [path,client] of [["cylsa","cylsa"],["mr-ingenieria-estructural","mr"]]){
+    const html=await readFile(new URL("casos-de-exito/"+path+"/index.html",out),"utf8");
+    assert.ok(html.includes("/media/testimonials/"+client+".vtt"));
+    const vtt=await readFile(new URL("media/testimonials/"+client+".vtt",out),"utf8");
+    assert.match(vtt,/^WEBVTT/);
+    let end="00:00:00.000";
+    const cues=[...vtt.matchAll(/^(\d\d:\d\d:\d\d\.\d{3}) --> (\d\d:\d\d:\d\d\.\d{3})/gm)];
+    assert.ok(cues.length>=10);
+    for(const [,a,b] of cues){assert.ok(a>=end && b>a);end=b;}
+  }
+});
+
+test("Las guías de presupuesto abren con fotografías y Tokko enlaza la demo inmobiliaria", async()=>{
+  const map=await readFile(new URL("sitemap.xml",out),"utf8");
+  let n=0;
+  for(const [,path] of map.matchAll(/<loc>https:\/\/ideamos\.com\.ar\/(blog\/[^/]+\/[^/]+\/)<\/loc>/g)){
+    const html=await readFile(new URL(path+"index.html",out),"utf8");
+    if(!html.includes('data-practice=""'))continue;
+    n++;
+    assert.doesNotMatch(html, /class="blog-cover art-print"/);
+    if(path.includes("tokko"))assert.ok(html.includes("/diseno-web-para-inmobiliarias/#prueba"));
+  }
+  assert.equal(n,18);
+});

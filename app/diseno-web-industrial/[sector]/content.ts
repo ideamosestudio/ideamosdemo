@@ -19,7 +19,7 @@ export const content = {
   },
   "fabricantes-de-maquinaria":{
     headline:"Vendiste la máquina.",accent:"Empieza la posventa.",
-    demo:"Explorá el despiece.",prompt:"Elegí una pieza y la serie del motor para ver qué referencia recibiría tu equipo de posventa.",
+    demo:"Explorá el despiece.",prompt:"Elegí la pieza y la serie para armar el pedido.",
     search:"Fabricantes de cintas transportadoras para cereal con servicio de repuestos",
     signal:"Vinculamos cada equipo con sus aplicaciones, su documentación y el servicio de posventa. Los códigos de repuestos también se pueden buscar como texto.",
     feature:"Selector de equipos",options:["Fichas por modelo","Despiece interactivo","Portal de posventa"],

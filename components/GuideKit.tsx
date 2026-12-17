@@ -18,7 +18,10 @@ const sheets: Record<string, [string, string[]]> = {
   ],
   "cuanto-invertir-google-ads": [
     "Presupuesto y cierre de ventas",
-    ["Mes;Pauta;Honorarios;Consultas;Ventas cobradas;Margen antes de publicidad;Ganancia objetivo"],
+    [
+      "Mes;Pauta;Honorarios;Consultas;Ventas cobradas;Margen antes de publicidad;Ganancia objetivo",
+      "Ejemplo;90000;0;18;6;240000;100000",
+    ],
   ],
   "woocommerce-vs-tiendanube": [
     "Prueba de compra",
@@ -33,7 +36,10 @@ const sheets: Record<string, [string, string[]]> = {
   ],
   "como-aparecer-en-chatgpt": [
     "Registro de búsquedas",
-    ["Fecha;Pregunta sin marca;Página citada;Mención sin enlace;Dato correcto;Consulta comercial comprobada"],
+    [
+      "Fecha;Pregunta sin marca;Página citada;Mención sin enlace;Dato correcto;Consulta comercial comprobada",
+      "Ejemplo;¿Quién repara bombas en Pilar?;Sin fuente;Sí;Pendiente de validar;No",
+    ],
   ],
   "cuando-desarrollar-sistema-a-medida": [
     "Evaluación de alternativas",
@@ -46,14 +52,17 @@ const sheets: Record<string, [string, string[]]> = {
   ],
   "cuanto-cuesta-automatizar-con-ia": [
     "Costo de operación",
-    ["Mes;Tareas;Minutos por tarea;Minutos de revisión;Costo por hora;Consumo;Soporte;Errores corregidos"],
+    [
+      "Mes;Tareas;Minutos por tarea;Minutos de revisión;Costo por hora;Consumo;Soporte;Errores corregidos",
+      "Ejemplo;300;6;1,2;8000;45000;0;Revisar",
+    ],
   ],
   "integrar-tokko-broker-con-tu-web": [
     "Verificación de sincronización",
     [
       "Referencia;Estado en Tokko;Estado en la web;Moneda;Precio;Última revisión;Asesor;Consulta recibida",
-      "P-304;Ejemplo en venta",
-      "P-305;Ejemplo retirado",
+      "P-304;Ejemplo en venta;Publicada;USD;158000;;Sucursal Palermo;Verificar referencia",
+      "P-305;Ejemplo retirado;Comprobar baja en ficha y buscador",
     ],
   ],
   "como-conseguir-clientes-industriales": [
@@ -65,26 +74,34 @@ const sheets: Record<string, [string, string[]]> = {
   ],
   "cuanto-cuesta-una-web-industrial-en-argentina": [
     "Comparación de propuestas",
-    ["Proveedor;Diseño;Productos;Fotos;Carga;Filtros;Integraciones;Mantenimiento;Total primer año"],
+    [
+      "Proveedor;Diseño;Productos;Fotos;Carga;Filtros;Integraciones;Mantenimiento;Total primer año",
+      "Catálogo inicial;;20;Propias;Interna;Por familia;Sin conexión",
+      "Catálogo filtrable;;250;Propias;Importación;Por medida;Consultar stock",
+      "Portal B2B;;2000;Propias;Sincronizada;Por código;Precios por cliente",
+    ],
   ],
   "como-aparecer-en-chatgpt-proveedores-industriales": [
     "Validación técnica",
     [
       "Fecha;Pregunta;Modelo;Afirmación;Fuente citada;Ficha vigente;Revisión técnica",
-      ";¿Qué diámetro tiene el R600?;R600",
+      "Ejemplo;¿Qué diámetro tiene el R600?;R600;76 mm;Registrar URL;Verificar plano B;Pendiente",
     ],
   ],
   "catalogo-tecnico-web-o-pdf": [
     "Control de versiones",
-    ["Código;Ficha web;Revisión PDF;Fecha;Responsable;Próximo control", "R600;;B"],
+    [
+      "Código;Ficha web;Revisión PDF;Fecha;Responsable;Próximo control",
+      "R600;Comprobar el largo y diámetro;B;;Responsable de producto",
+    ],
   ],
   "digitalizar-ventas-industriales-b2b": [
     "Prueba de pedidos",
     [
       "Caso;Cliente;Lista;Referencia;Cantidad;Stock;Autorización;Resolución",
-      "Primera compra",
+      "Primera compra;Ejemplo;General;AR-300;4;Disponible;Revisar datos fiscales",
       "Reposición",
-      "Faltante parcial",
+      "Faltante parcial;Ejemplo;Flota;GD-700 R2;12;11;Confirmar envío parcial",
       "Descuento excepcional",
     ],
   ],
@@ -104,7 +121,7 @@ const sheets: Record<string, [string, string[]]> = {
       "Ubicación",
       "Fechas",
       "Superficie",
-      "Alcance exacto",
+      "Alcance exacto;;Contrato y acta de recepción",
       "Responsable y matrícula",
       "Foto general (enlace)",
       "Detalle técnico (enlace)",
@@ -126,7 +143,7 @@ const sheets: Record<string, [string, string[]]> = {
     [
       "Campo;Versión pública;Versión técnica;Autorización",
       "Proyecto",
-      "Intervención",
+      "Intervención;Ejemplo de cálculo de nave;Memoria y planos de estructura;Revisar con el comitente",
       "Autoría",
       "Criterio de cálculo",
       "Entregables",

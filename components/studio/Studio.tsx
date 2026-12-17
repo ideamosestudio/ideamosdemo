@@ -114,7 +114,37 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
   ]
     .filter(Boolean)
     .join("\n");
-  const report = ["• " + solution, detail, "• " + price, next, "• Mis respuestas", ...choices].join("\n");
+  const reason = !uncertain
+    ? (
+        {
+          salud: "Así cada paciente sabe quién lo atiende y cómo confirmar su turno.",
+          inmobiliarias: "El asesor recibe la referencia de la propiedad junto con el mensaje.",
+          industrial: "Ventas recibe el producto y los datos que necesita para cotizar.",
+          metalurgicas: "El taller puede revisar material, medidas y cantidad antes de responder.",
+          constructoras: "Una obra comparable ayuda a entender qué puede asumir tu empresa.",
+          "fabricantes-de-maquinaria": "Quien busca un repuesto llega a posventa sin pasar por equipos nuevos.",
+          "empresas-de-ingenieria": "Tu cliente puede distinguir el aporte del estudio en cada proyecto.",
+          "proveedores-industriales": "Compras puede pedir varias referencias en una misma consulta.",
+          logistica: "El pedido de tarifa incluye recorrido, dimensiones y peso.",
+          ads: "Podés comparar el gasto en anuncios con las ventas que generaron.",
+          seo: "Cada búsqueda se asocia con la página que mejor la responde.",
+          ia: "Tu equipo puede revisar las excepciones antes de confirmar un pedido.",
+          sistemas: "El equipo trabaja sobre el mismo registro sin volver a cargarlo.",
+          woocommerce: "El comprador puede elegir el producto, calcular la entrega y pagar.",
+          rediseno: "El plan parte de las páginas que ya te traen consultas.",
+          pymes: "Quien llega desde Google puede ver tu trabajo y pedirte un precio.",
+        } as Record<string, string>
+      )[service]
+    : "";
+  const report = [
+    "• " + solution,
+    detail,
+    reason || "",
+    "• " + price,
+    next,
+    "• Mis respuestas",
+    ...choices,
+  ].join("\n");
   const track = (event: string) => {
     if (navigator.doNotTrack !== "1") window.dataLayer?.push({ event, servicio: kind, origen: topic });
   };
@@ -386,6 +416,7 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
               </div>
               <details className={s.answers}>
                 <summary>Mis respuestas y ejemplo visual</summary>
+                {reason && <p>{reason}</p>}
                 <ul>
                   {choices.map((item) => (
                     <li key={item}>{item}</li>
@@ -407,7 +438,9 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
                 target="_blank"
                 rel="noreferrer"
               >
-                Pedir precio por WhatsApp
+                {service === "ads" || service === "seo"
+                  ? "Consultar por WhatsApp"
+                  : "Pedir precio por WhatsApp"}
               </a>
               <div className={s.bar}>
                 <button type="button" onClick={() => switchView(false)}>

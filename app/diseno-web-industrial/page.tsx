@@ -99,7 +99,7 @@ export default function IndustrialPage() {
             <p className={s.label}>SEO para empresas industriales</p>
             <h2>Tu cliente conoce la pieza. ¿Ya te conoce a vos?</h2>
             <p className={s.body}>Un comprador busca por medida, por material o por uso. Diseñamos cada ficha para que llegue a la pieza correcta.</p>
-            <a className={s.link} href={asset("/posicionamiento-web/")}>Cómo trabajamos el SEO</a>
+            <a className={s.link} href={asset("/agencia-posicionamiento-seo/")}>Cómo trabajamos el SEO</a>
           </div>
           <div>
           <div className={s.searches}>

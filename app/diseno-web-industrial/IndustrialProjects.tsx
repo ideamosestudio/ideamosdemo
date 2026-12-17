@@ -99,7 +99,7 @@ export default function IndustrialProjects() {
   }, [active, ready, move]);
 
   return <><section id="proyectos" ref={gallery} className={s.gallery} aria-labelledby="industrial-projects"
-    data-ready={ready} onKeyDown={event => {
+    data-tone={projects[active].image} data-ready={ready} onKeyDown={event => {
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
         move(event.key === "ArrowRight" ? 1 : -1);

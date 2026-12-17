@@ -30,7 +30,7 @@ export default function Film({person,compact=false}:{person:Person;compact?:bool
    </a>
    <div className={s.copy}>
     <svg aria-hidden="true" width="32" height="24" viewBox="0 0 32 24" fill="#ff681d"><path d="M0 24V14Q0 3 13 0v5Q6 7 6 13h7v11ZM18 24V14Q18 3 31 0v5q-7 2-7 8h7v11Z"/></svg>
-    <blockquote>{quote}</blockquote>
+    <blockquote>{client==="mr"?"Desde el primer momento ellos entendieron la idea, lo que estaba buscando":quote}</blockquote>
     <a className={s.visit} href={site} target="_blank" rel="noopener noreferrer">Conocé {client==="mr"?"MR Ingeniería":"CYL Neumáticos"}</a>
    </div>
    <dialog ref={player} className={s.player} aria-label={"Testimonio de "+name} onClose={()=>setPlaying(false)} onClick={e=>{if(e.target===e.currentTarget)player.current?.close()}}>
@@ -41,7 +41,7 @@ export default function Film({person,compact=false}:{person:Person;compact?:bool
       const main=document.querySelector<HTMLElement>("main[data-native-scroll]");
       if(main)main.dataset.touch="testimonial_"+client;
       measure("testimonial",{client:client??"video"});
-    }} onEnded={()=>measure("testimonial_complete",{client:client??"video"})} src={video} autoPlay controls playsInline aria-label={"Testimonio de "+name}/>}
+    }} onEnded={()=>measure("testimonial_complete",{client:client??"video"})} src={video} autoPlay controls playsInline aria-label={"Testimonio de "+name}><track kind="captions" src={video.replace(".mp4",".vtt")} srcLang="es" label="Español" default/></video>}
    </dialog>
  </figure>
 }

@@ -28,7 +28,10 @@ const flow = {
       "Consulta preparada",
       "¿Tienen turno esta semana?",
       "Mi caldera mural pierde presión. Estoy en Belgrano. ¿Cuánto cuesta la visita?",
-      "Repetir recorrido",
+      "Ver cierre de la venta",
+    ],
+    [
+      "Venta simulada", "Visita contratada", "El técnico confirma la visita. Ventas registra el importe cobrado y el anuncio que originó la consulta.", "Repetir recorrido",
     ],
   ],
   seo: [
@@ -93,7 +96,8 @@ function Walk({ kind }: { kind: keyof typeof flow }) {
    ["Búsqueda","Rodillos industriales en Rosario","Compras necesita un repuesto para la línea de producción.","Ver anuncio"],
    ["Patrocinado · Ejemplo","Rodillos para cintas transportadoras","Fabricación según plano. Cotizá por largo y cantidad.","Abrir anuncio"],
    ["Página de destino","¿Qué medida y cantidad necesitás?","Acero · 600 mm · 12 unidades","Preparar consulta"],
-   ["Consulta preparada","¿Entregan en Rosario?","Necesito 12 rodillos de acero de 600 mm. ¿Qué plazo de fabricación tienen?","Repetir recorrido"]
+   ["Consulta preparada","¿Entregan en Rosario?","Necesito 12 rodillos de acero de 600 mm. ¿Qué plazo de fabricación tienen?","Ver cierre de la venta"],
+   ["Venta simulada","Orden de compra por 12 unidades","Ventas vincula la orden con la consulta inicial. Así puede medir qué búsquedas trajeron pedidos cobrados.","Repetir recorrido"]
   ]:flow[kind],
     [stage, title, copy, action] = rows[i];
   return (
@@ -106,7 +110,7 @@ function Walk({ kind }: { kind: keyof typeof flow }) {
       </div>
       <div key={i} className={s.slide}>
         <small>{stage}</small>
-        {kind==="ads"&&<div className={s.steps} aria-hidden="true">{["Búsqueda","Anuncio","Web","Consulta"].map((name,n)=><span key={name} data-active={n===i}>{name}</span>)}</div>}
+        {kind==="ads"&&<div className={s.steps} aria-hidden="true">{["Búsqueda","Anuncio","Web","Consulta","Venta"].map((name,n)=><span key={name} data-active={n===i}>{name}</span>)}</div>}
         {i < 2 && (
           <div className={s.serp}>
             <i aria-hidden="true" />

@@ -41,12 +41,10 @@ export default function BlogView({
     "guia-fabricantes-de-maquinaria":"sectores/fabricantes-de-maquinaria","guia-empresas-de-ingenieria":"sectores/editorial/empresas-de-ingenieria",
     "guia-proveedores-industriales":"sectores/editorial/piezas","guia-logistica":"sectores/editorial/ruta-720"
   };
-  const photo=post&&photos[post.image.split("/").pop()?.replace(".webp","")??""];
-  const print=post?.image.split("/").pop()?.replace(".webp","")??""
-  const engraved=note && ["costo-woo","pauta","busqueda-ia","sistema","automatizar","precio-web-industrial"].includes(print)
+  const photoFor=(article:BlogPost)=>photos[article.image.split("/").pop()?.replace(".webp","")??""];
+  const photo=post&&photoFor(post);
   const cover=post&&(
-    <figure className={engraved?"blog-cover art-print":"blog-cover"}><picture>
-      {engraved&&<source type="image/svg+xml" srcSet={href("/media/blog/"+print+".svg")}/>}
+    <figure className="blog-cover"><picture>
       {photo&&<source type="image/webp" srcSet={href("/media/"+photo+".webp")}/>}
       <img
         src={href(post.image)}
@@ -55,6 +53,7 @@ export default function BlogView({
         alt={photo?"":post.imageAlt}
         width="1200"
         height="686"
+        fetchPriority={note?"high":"auto"}
         loading="eager"
         decoding="async"
       />
@@ -74,7 +73,15 @@ export default function BlogView({
   const candidates = blogPosts.filter((p) => p !== post && (note&&post?.sector&&p.industrial || !topic || p.category === topic.slug));
   const related:Record<string,string[]> = {
  "logistica":["digitalizar-ventas","clientes-industriales"],"metalurgicas":["catalogo-tecnico","web-industrial"],"constructoras":["portfolio-de-calculo","clientes-industriales"],"empresas-de-ingenieria":["ficha-de-obra","clientes-industriales"],"fabricantes-de-maquinaria":["buscador-por-codigo","catalogo-tecnico"],"proveedores-industriales":["repuestos-por-serie","digitalizar-ventas"]}
+  const companions:Record<string,string[]> = {
+    "integrar-tokko-broker-con-tu-web":["formulario-contacto-consultas-comerciales","preparar-contenido-web-empresa","mejorar-velocidad-sitio-web"],
+    "cuanto-invertir-google-ads":["formulario-contacto-consultas-comerciales","como-conseguir-clientes-industriales","mejorar-velocidad-sitio-web"],
+    "como-aparecer-en-chatgpt":["como-aparecer-en-chatgpt-proveedores-industriales","preparar-contenido-web-empresa","mejorar-velocidad-sitio-web"],
+    "cuando-desarrollar-sistema-a-medida":["cuanto-cuesta-automatizar-con-ia","digitalizar-ventas-industriales-b2b","buscador-por-codigo-industrial"],
+    "cuanto-cuesta-automatizar-con-ia":["cuando-desarrollar-sistema-a-medida","digitalizar-ventas-industriales-b2b","formulario-contacto-consultas-comerciales"]
+  };
   const rank = (p: BlogPost) =>
+    60*Number(companions[id]?.includes(p.slug.split("/").pop()!)) +
     35*Number(!!post?.sector&&related[post.sector]?.some(fragment=>p.slug.includes(fragment))) +
     Number(Boolean(p.service && p.service.slug === post?.service?.slug)) * 10 +
     Number(!!post?.industrial && !!p.industrial) * 4 +
@@ -277,7 +284,8 @@ export default function BlogView({
               {post.service?.slug === "desarrollo-tiendas-woocommerce" && (
                 <p className="blog-source">
                   Documentación · <a href="https://woocommerce.com/documentation/">WooCommerce</a>
-                  {id === "woocommerce-vs-tiendanube" && (
+                  {id === "integrar-tokko-broker-con-tu-web" && <a href={href("/diseno-web-para-inmobiliarias/#prueba")}>Simulá una baja de propiedad y probá el buscador</a>}
+                {id === "woocommerce-vs-tiendanube" && (
                     <>
                       {" "}
                       · <a href="https://ayuda.tiendanube.com/">Tiendanube</a>
@@ -302,6 +310,7 @@ export default function BlogView({
                     Ejemplo de directorio médico y turnos
                   </a>
                 )}
+                {id === "integrar-tokko-broker-con-tu-web" && <a href={href("/diseno-web-para-inmobiliarias/#prueba")}>Simulá una baja de propiedad y probá el buscador</a>}
                 {id === "woocommerce-vs-tiendanube" && (
                   <a href={href("/casos-de-exito/raisa-joyas/")}>Ver la tienda de Raisa Joyas</a>
                 )}
@@ -350,10 +359,11 @@ export default function BlogView({
               <article key={p.slug}>
                 <img
                   className="blog-card-image"
-                  src={href(p.image)}
-                  srcSet={imageSet(p)}
+                  src={note && photoFor(p) ? href("/media/"+photoFor(p)+".webp") : href(p.image)}
+                  srcSet={note && photoFor(p)?undefined:imageSet(p)}
+                  style={note && photoFor(p)?{objectFit:"cover"}:undefined}
                   sizes="(max-width:800px) calc(100vw - 96px), 500px"
-                  alt={p.imageAlt}
+                  alt={note&&photoFor(p)?"":p.imageAlt}
                   width="1200"
                   height="686"
                   loading={!post && i === 0 ? "eager" : "lazy"}

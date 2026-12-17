@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import s from "./reveal.module.css";
 
 export default function Reveal({
@@ -16,6 +16,20 @@ export default function Reveal({
   sketch?: boolean;
 }) {
   const [cut, setCut] = useState(35);
+  const touched = useRef(false);
+  useEffect(() => {
+    if (!priority || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const start = performance.now();
+    function tick(now: number) {
+      if (touched.current) return;
+      const phase = Math.max(0, Math.min(1, (now - start - 450) / 1500));
+      setCut(Math.round(35 + 30 * Math.sin(Math.PI * phase) ** 2));
+      if (phase < 1) frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [priority]);
   const left = sketch ? "Boceto" : "Antes";
   return (
     <div className={s.compare} data-compare="">
@@ -41,7 +55,16 @@ export default function Reveal({
         min="0"
         max="100"
         value={cut}
-        onChange={(e) => setCut(+e.target.value)}
+        onPointerDown={() => {
+          touched.current = true;
+        }}
+        onFocus={() => {
+          touched.current = true;
+        }}
+        onChange={(e) => {
+          touched.current = true;
+          setCut(+e.target.value);
+        }}
       />
     </div>
   );

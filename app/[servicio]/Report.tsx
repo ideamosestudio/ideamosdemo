@@ -32,6 +32,10 @@ export default function Report({ service }: { service: "seo" | "ads" }) {
           ))}
         </dl>
         <div className={s.analysis}>
+          <div style={{gridColumn:"1 / -1"}}>
+            <strong>{ads?"Cómo verificamos las ventas":"Qué revisamos primero"}</strong>
+            <p>{ads?"Cruzamos el origen de la consulta con el pedido cobrado. Un clic en WhatsApp por sí solo no confirma una venta.":"Antes de crear otra página, comprobamos si Google ya muestra una para esa consulta. Si dos se alternan, revisamos su contenido y sus enlaces."}</p>
+          </div>
           <div>
             <strong>{ads ? "$100.000 de pauta por venta" : "El 3 % hizo clic"}</strong>
             <p>

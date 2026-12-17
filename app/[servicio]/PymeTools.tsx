@@ -114,3 +114,19 @@ export function Logos({children}:{children:ReactNode}){
   </button>
  </div>
 }
+
+export function PreviewEditor(){
+ const [title,setTitle]=useState("Mesas de madera a medida");
+ const [time,setTime]=useState("Entregas en 20 días");
+ return <div className={s.editor}>
+  <div>
+    <h3>Actualizá un servicio</h3>
+    <p>Probá cambiar el título o el plazo de entrega. Es una vista previa local. Los campos editables se definen al armar tu sitio.</p>
+    <label>Servicio<input value={title} maxLength={65} onChange={e=>setTitle(e.target.value)}/></label>
+    <label>Disponibilidad<input value={time} maxLength={56} onChange={e=>setTime(e.target.value)}/></label>
+  </div>
+  <div style={{backgroundImage:"linear-gradient(0deg,#000e,transparent),url("+base+"/media/portadas/pymes-720.webp)"}}>
+    <small>Vista previa</small><strong>{title.trim()||"Tu servicio"}</strong><span>{time.trim()||"Consultar disponibilidad"}</span>
+  </div>
+ </div>
+}

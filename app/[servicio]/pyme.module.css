@@ -94,3 +94,9 @@
  .voices .voicesGrid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:12px;scrollbar-color:#ff681d transparent}
  .voices .voicesGrid figure{flex:0 0 90%;scroll-snap-align:start;min-width:0}
 }
+.editor{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;margin:30px 0}
+.editor>div:last-child{padding:30px;min-height:300px;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;color:white;overflow-wrap:anywhere}
+.editor strong{display:block;font:800 clamp(28px,3vw,46px)/1.08 "Gilroy ExtraBold",Arial;margin:14px 0}
+.editor label{font:600 15px Poppins,Arial;display:block;margin-top:16px}
+.editor input{display:block;margin-top:6px;background:white;color:#171717;border:1px solid #aaa;min-height:46px;padding:10px;width:100%;font:16px Roboto,Arial;box-sizing:border-box}
+@media(max-width:720px){.editor{grid-template-columns:100%}}

@@ -120,3 +120,36 @@
 .dossier dt{font:700 11px/1.3 Poppins,Arial;letter-spacing:.12em;text-transform:uppercase;color:#ff883c;margin-bottom:6px}
 .dossier dd{font:16px/1.4 Arial;margin:0}
 @media(max-width:660px){.story .dossier{grid-template-columns:1fr;gap:14px}.dossier dd{font-size:15px}.dossier dt{margin-bottom:3px}}
+.story[data-project] header a:last-child{max-width:100%;line-height:1.3}
+.story[data-project] .director{scroll-margin-top:68px}
+.story[data-project] header .devices img:first-child{box-shadow:0 24px 60px #0004}
+.story:is([data-project=krk-latinoamericana],[data-project=redmix],[data-project=bogan]) .devices img:first-child{transform:none;border-radius:3px}
+.story[data-project=raisa-joyas] header{background:radial-gradient(ellipse at 70% 40%,#613f32,#160e0d 65%)}
+.story[data-project=cylsa] header{background:linear-gradient(128deg,#110b0c 32%,#61151a 70%,#121212)}
+.story[data-project=bogan] header{background:linear-gradient(120deg,#13110e,#4f3b2b)}
+.story[data-project=exelsia] header{background:radial-gradient(ellipse at right,#193542,#09131a 68%)}
+@media(max-width:850px){
+ .story:is([data-project=krk-latinoamericana],[data-project=redmix],[data-project=bogan]) .devices{margin:0 -7vw 0;aspect-ratio:16/9}
+ .story:is([data-project=krk-latinoamericana],[data-project=redmix],[data-project=bogan]) .devices img:first-child{height:100%;object-fit:cover;object-position:top;border:0}
+ .story:is([data-project=krk-latinoamericana],[data-project=redmix],[data-project=bogan]) .devices img+img{display:none}
+ .story:is([data-project=raisa-joyas],[data-project=el-pampa-hogar],[data-project=vanesa-klimaszewski]) .devices{margin:0 0 0 13%}
+ .story:is([data-project=raisa-joyas],[data-project=el-pampa-hogar],[data-project=vanesa-klimaszewski]) .devices img+img{left:-15%;right:auto;width:32%;bottom:-5%}
+ .story:is([data-project=raisa-joyas],[data-project=el-pampa-hogar],[data-project=vanesa-klimaszewski]) .devices button{left:auto;right:3%}
+ .story:is([data-project=mr-ingenieria-estructural],[data-project=exelsia]) .devices img:first-child{transform:rotateY(-9deg) rotateX(4deg)}
+}
+/* Keep lettering in the live title and device, outside the ambient backdrop. */
+.story[data-project] header .backdrop{filter:blur(12px);mask-image:linear-gradient(100deg,transparent 42%,#000 106%);opacity:.5}
+.story[data-project=krk-latinoamericana] header .backdrop{filter:none;background-position:right 65%;mask-image:linear-gradient(90deg,transparent 54%,black 94%)}
+.story[data-project=raisa-joyas] header .backdrop{filter:none;mask-image:linear-gradient(95deg,transparent 48%,#0005 68%,#000 99%)}
+.story[data-project=almat] header .backdrop{mask-image:linear-gradient(95deg,#0008,transparent 61%)}
+.story[data-project=bogan] header .backdrop{opacity:.33}
+.story:is([data-project=krk-latinoamericana],[data-project=redmix],[data-project=bogan]) header p{justify-self:start}
+@media(max-width:900px){
+ .story[data-project] header .backdrop{mask-image:linear-gradient(transparent 35%,#0006 100%);filter:blur(9px)}
+ .story[data-project] header{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:901px){
+ .story[data-project=redmix] header{grid-template-columns:minmax(0,37fr) minmax(0,57fr);gap:6%;padding-bottom:clamp(60px,10svh,115px)}
+ .story[data-project=redmix] .devices{aspect-ratio:1.8;margin-right:6%}
+ .story[data-project=redmix] .devices img+img{width:24%;right:-6%;bottom:-8%}
+}

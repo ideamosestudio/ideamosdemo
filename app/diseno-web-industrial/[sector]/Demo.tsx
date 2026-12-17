@@ -38,6 +38,7 @@ function Cut(){
   </details>;
 }
 function Metal(){
+  const [tolerance,tolerate]=useState("");
   const [finish,finishAs]=useState("Sin tratamiento")
   const [material,setMaterial]=useState("Inoxidable");
   const [mm,setMm]=useState("3");
@@ -57,6 +58,7 @@ function Metal(){
       <text x="326" y="22" fill="white" fontSize="14">{mm} mm</text>
     </svg></Viewer>
     <Cut/>
+    <label>Tolerancia de ejemplo<select value={tolerance} onChange={ev=>tolerate(ev.target.value)}><option value="">A confirmar</option><option>± 0,2 mm</option><option>± 0,5 mm</option><option>Según plano</option></select></label>
     <div className={s.fields}>
       <label>Material<select value={material} onChange={e=>setMaterial(e.target.value)}>{["Inoxidable","Aluminio","Acero al carbono"].map(m=><option key={m}>{m}</option>)}</select></label>
       <label>Espesor<select value={mm} onChange={e=>setMm(e.target.value)}>{[2,3,4,6].map(n=><option key={n} value={n}>{n} mm</option>)}</select></label>
@@ -65,8 +67,8 @@ function Metal(){
     <label>Unidades · {qty}<input type="range" min="10" max="500" step="10" value={qty} onChange={e=>setQty(+e.target.value)}/></label>
     <button aria-pressed={drawing} onClick={()=>attach(!drawing)}>{drawing?"Quitar plano de ejemplo":"Simular envío de un plano"}</button>
     {drawing&&<p>Soporte · Revisión B · {mm} mm · Archivo de ejemplo. El taller debe confirmar tolerancias y radio de plegado.</p>}
-    <small role="status">{drawing?"Antes de cotizar, confirmar tolerancias y fecha de entrega.":"Falta el plano con medidas y revisión para poder cotizar."}</small>
-    <output>Necesito {qty} soportes de {material.toLowerCase()} de {mm} mm, cortados y plegados. Terminación · {finish}. {drawing?"Adjunto la revisión B para evaluar.":"¿A quién le envío el plano?"}</output>
+    <small role="status">{drawing?tolerance?"Tolerancia informada. El taller debe validar si es viable.":"Antes de cotizar, confirmar tolerancias y fecha de entrega.":"Falta el plano con medidas y revisión para poder cotizar."}</small>
+    <output>Necesito {qty} soportes de {material.toLowerCase()} de {mm} mm, cortados y plegados. Terminación · {finish}. Tolerancia · {tolerance||"a confirmar"}. {drawing?"Adjunto la revisión B para evaluar.":"¿A quién le envío el plano?"}</output>
   </>;
 }
 
@@ -94,9 +96,9 @@ function Works(){
       <button onClick={()=>{sequence.stop();setCut(100)}}>Proyecto</button>
     </div>
     <div className={s.tabs}><button aria-pressed={!bid} onClick={()=>mode(false)}>Cliente particular</button><button aria-pressed={bid} onClick={()=>mode(true)}>Licitación</button></div>
-    <p aria-live="polite">{bid?"Antecedente de cálculo · Confirmar comitente, matrícula, alcance y certificado de recepción.":"¿Buscás una obra similar? Para consultar, indicá ubicación, superficie estimada y uso del espacio."}</p>
-    <div className={s.caption}><output>{name} · {size}</output><button onClick={()=>{sequence.stop();gallery.current?.showModal()}}>Ampliar</button></div>
-    <button className={s.clear} onClick={async()=>{const {saveSheet}=await import("../../../components/worksheet");await saveSheet("Antecedente de obra", [name,works[i][0]+" · "+size,"Ejemplo para preparar una licitación","• Material adjunto","Vista del proyecto y esquema estructural. Confirmar los derechos de uso.","• Alcance de ejemplo","Antecedente de cálculo estructural. Identificar por separado a quien ejecutó la obra.","• Datos que debe confirmar el responsable","• Ubicación, fecha y comitente","• Alcance contratado y tareas ejecutadas","• Responsable técnico y matrícula","• Certificado de recepción y permisos para publicar"].join("\n"))}}>Preparar ficha de obra</button>
+    <p aria-live="polite">{bid?`Para presentar ${name} como antecedente de cálculo, acreditá el alcance sobre los ${size} con el contrato y el certificado de recepción.`:"¿Buscás una obra similar? Para consultar, indicá ubicación, superficie estimada y uso del espacio."}</p>
+    <div className={s.caption}><output>{name} · {size} · {works[i][0]}</output><button onClick={()=>{sequence.stop();gallery.current?.showModal()}}>Ampliar</button></div>
+    <button className={s.clear} onClick={async()=>{const {saveSheet}=await import("../../../components/worksheet");await saveSheet("Antecedente de obra", [name,works[i][0]+" · "+size,"Ejemplo para preparar una licitación","• Material adjunto","Vista del proyecto y esquema estructural. Confirmar los derechos de uso.","• Alcance de ejemplo","Antecedente de cálculo estructural. Identificar por separado a quien ejecutó la obra.","• Datos que debe confirmar el responsable","Ubicación, fecha y comitente","Alcance contratado y tareas ejecutadas","Responsable técnico y matrícula","Certificado de recepción y permisos para publicar","• Registro para completar","Ubicación  __________________________________________","Comitente  __________________________________________","Responsable técnico  __________________________________","Referencia del certificado  ______________________________"].join("\n"))}}>Preparar ficha de obra</button>
     <dialog className={s.gallery} ref={gallery} aria-label="Galería de MR Ingeniería">
       <button onClick={()=>gallery.current?.close()}>Cerrar</button>
       <img src={media+key+(cut<50?1:0)+".webp"} alt={name} width="760" height="450" loading="lazy"/>
@@ -119,6 +121,7 @@ function Motor(){
   const [serial,setSerial]=useState("R-210");
   const [index,show]=useState(0);
   const [open,setOpen]=useState(true);
+  const [units,quantity]=useState(1);
   const [name,code]=parts[index];
   const missing=serial==="Sin placa";
   return <>
@@ -146,8 +149,13 @@ function Motor(){
       </fieldset>
       <output aria-live="polite" aria-atomic="true">
         <strong>{name} <span>{missing?"Sin identificar":serial+" / "+code}</span></strong>
-        {missing?"Para identificar la pieza sin la placa, enviá una foto y las medidas a posventa.":index===1?"El mismo rotor sirve para las series R-210 y R-211.":"La pieza cambia según la serie. Verificá la placa del motor antes de pedirla."}
+        {missing?"Para identificar la pieza sin la placa, enviá una foto y las medidas a posventa.":index===1?"El mismo rotor sirve para las series R-210 y R-211.":"Verificá la serie en la placa antes de pedir esta pieza."}
       </output>
+      <details className={s.request}>
+        <summary>Ver pedido de ejemplo</summary>
+        <label>Cantidad<select value={units} onChange={e=>quantity(Number(e.target.value))}>{[1,2,3,4,5,10].map(n=><option key={n}>{n}</option>)}</select></label>
+        <p role="status">{missing?`Necesito identificar esta pieza. ¿Les puedo enviar fotos y medidas? Pieza solicitada · ${name}. Cantidad · ${units}.`:`Hola, ¿me pasan precio y plazo de entrega? Motor ${serial}. Repuesto · ${name} (${code}). Cantidad · ${units}.`}</p>
+      </details>
       <small>Ejemplo ficticio. No se envían datos.</small>
     </div>
   </>;
@@ -168,7 +176,9 @@ function Structure(){
     </svg></Viewer>
     <div className={s.tabs}>{["Bases","Pórticos","Cubierta"].map((name,i)=><button key={name} aria-pressed={layers[i]} onClick={()=>{sequence.stop();toggle(layers.map((v,n)=>i===n?!v:v))}}>{layers[i]?"✓ ":""}{name}</button>)}</div>
     <button className={s.clear} onClick={()=>sequence.run([1,2,3].map(n=>()=>toggle([true,n>1,n>2])),900)}>Construir por etapas</button>
-    <output>{layers.filter(Boolean).length} de 3 capas visibles · Modelo conceptual</output>
+    <output>{layers.filter(Boolean).length} de 3 capas visibles · Modelo conceptual
+      {layers.some(Boolean)&&<span className={s.fare}>{layers[2]?"Cubierta · Cerramiento superior y correas":layers[1]?"Pórticos · Columnas y vigas principales":"Bases · Apoyo de las columnas sobre el terreno"}</span>}
+    </output>
     <details><summary>Ver ejemplo de memoria técnica</summary>
       <p>Nave industrial · Documentación del estudio</p>
       {["Fundaciones · Plano de replanteo y reacciones en apoyos.","Pórticos · Esquema de uniones y memoria de cálculo.","Cubierta · Disposición de correas y detalles de fijación."].map((line,i)=>layers[i]&&<p key={line}>{line}</p>)}
@@ -215,6 +225,7 @@ function Cart(){
     {list.map(({label,i})=><div key={label} className={s.row}><img src={media+"editorial/cyl"+i+".webp"} width="60" height="60" alt="" loading="lazy"/><span>{label}<br/><small className={s.unit}>{aliases[i]} · </small><small className={s.unit}>$ {prices[i].toLocaleString("es-AR")} c/u</small></span>
       <button aria-label={"Quitar "+label} disabled={!qty[i]} onClick={()=>setQty(qty.map((q,n)=>n===i?q-1:q))}>−</button>{qty[i]}
       <button aria-label={"Agregar "+label} onClick={()=>setQty(qty.map((q,n)=>n===i?q+1:q))}>+</button></div>)}
+    {count>0&&count<10&&<p role="status">{count<4?`Con ${4-count} más accedés al 5 % de descuento.`:`Con ${10-count} más accedés al 10 % de descuento.`}</p>}
     <small>Descuento sobre el pedido completo. Desde 4 unidades, 5&nbsp;%. Desde 10, 10&nbsp;%.</small>
     <div className={s.tabs}><button disabled={!count} onClick={()=>save(qty)}>{saved.length?"Actualizar pedido guardado":"Guardar este pedido"}</button>{!!saved.length&&<button onClick={()=>{setQty(saved);search("");warn("")}}>Repetir pedido · {saved.reduce((a,b)=>a+b,0)} u.</button>}</div>
     <button className={s.clear} disabled={!qty.some(Boolean)} onClick={()=>{setQty(catalog.map(()=>0));search("");warn("");fill("")}}>Vaciar pedido</button>
@@ -252,6 +263,7 @@ function Route(){
     </svg>
     <div className={s.credits}>Natural Earth · OSRM · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></div>
     <label>Destino desde Buenos Aires<select value={to} onChange={e=>{sequence.stop();setStage(0);select(+e.target.value)}}>{routes.map((r,i)=><option key={r} value={i}>{r}</option>)}</select></label>
+    <div className={s.loads} aria-hidden="true">{Array.from({length:12},(_,i)=><i key={i} data-loaded={i<load}/>)}</div>
     <label>Pallets · {load}<input type="range" min="1" max="12" value={load} onChange={e=>{sequence.stop();setStage(0);setLoad(+e.target.value)}}/></label>
     <details><summary>Calcular por peso y volumen</summary>
     <p>Pallet de 120 × 100 cm. En este ejemplo se usa un divisor de 5.000 cm³/kg.</p>
@@ -260,7 +272,10 @@ function Route(){
     {valid&&<div className={s.weights}>{[+mass,volume].map((v,i)=><div key={i}>{i?"Volumétrico":"Real"} · {+v.toFixed(1)} kg por pallet<meter min="0" max={Math.max(volume,+mass)} value={v} aria-label={i?"Peso volumétrico":"Peso real"}/></div>)}</div>}
     <button className={s.clear} onClick={()=>sequence.run([()=>setStage(1),()=>setStage(2)],2600)} disabled={stage===1||!valid}>Simular entrega</button>
     <div role="status">{["Listo para retirar","En tránsito a "+routes[to],"Entregado en "+routes[to]][stage]}</div>
-    <output>{valid?<>{km} km aprox. · {money(base+load*12000+extra)} ARS · Tarifa ficticia<br/>{money(base)} de base + $ 12.000 por pallet. Peso facturable total · {+billable.toFixed(2)} kg. Exceso · {money(extra)}.</>:"Revisá el alto (1 a 250 cm) y el peso (1 a 3000 kg)."}</output>
+    <output>{valid?<><strong>{money(base+load*12000+extra)} ARS</strong> · Tarifa ficticia<br/>{km} km aprox. · {+billable.toFixed(2)} kg facturables
+      <span className={s.fare}>Base <b>{money(base)}</b></span>
+      <span className={s.fare}>{load} pallets a $ 12.000 <b>{money(load*12000)}</b></span>
+      <span className={s.fare}>Exceso de peso <b>{money(extra)}</b></span></>:"Revisá el alto (1 a 250 cm) y el peso (1 a 3000 kg)."}</output>
   </>;
 }
 

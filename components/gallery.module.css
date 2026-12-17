@@ -8,3 +8,6 @@
 .light.light div img:only-child,.light.light>div>img{width:94vw;height:78dvh;object-fit:contain;transform:none;border:0}
 @media(max-width:500px){.light button{font-size:13px;padding:0 9px}.light>div>div{padding:6px;gap:3px}.open{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.light img{animation:reveal .35s ease-out}@keyframes reveal{from{opacity:0;scale:.96}}}
+.light .cue{margin:0 auto;padding:6px 20px 16px;max-width:68ch;text-align:center;font:16px/1.45 Roboto,Arial;color:#eee}
+.light.light>div>img{height:calc(90dvh - 150px)}
+@media(max-width:440px){.light .cue{font-size:14px;padding-inline:12px}}

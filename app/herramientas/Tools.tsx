@@ -1,5 +1,6 @@
 "use client";
 import Instrument, { Save, type Feed, type Channel } from "./Instrument";
+import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
 import Studio from "../../components/studio/Studio";
 import Workshop from "../../components/Workshop";
 
@@ -249,6 +250,7 @@ export default function Tools() {
         <h1>
           Ideamos <em>Lab</em>
         </h1>
+        <p className={s.prompt}>¿Qué querés resolver hoy?</p>
         <a
           href="#propuesta-inicial"
           style={{ display: "inline-block", color: "#ff853e", paddingBlock: 12, fontWeight: 700 }}
@@ -258,6 +260,16 @@ export default function Tools() {
         <nav aria-label="Elegir herramienta">
           {items.map(([key, name], n) => (
             <a key={key} id={key} href={"#" + key} aria-current={n === i ? "page" : undefined}>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d={[
+                  "M5 2h10l4 4v16H5z M14 2v6h5 M8 12h8m-8 5h5",
+                  "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6 M7 10l2 2 4-4",
+                  "M3 20V9h4v11z M10 20V4h4v16z M17 20v-7h4v7z",
+                  "M3 6h7v14H3z M14 3h7v17h-7z M5 10h3m8-3h3",
+                  "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v6l4 2",
+                  "M2 12Q12-3 22 12 12 27 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
+                ][n]}/>
+              </svg>
               {name}
             </a>
           ))}
@@ -282,6 +294,11 @@ export default function Tools() {
               }{" "}
             </p>
             <a href={base + "/" + path + "/"}>{i===5&&feed?.fraction===1?"Evaluar el seguimiento mensual":i===4&&feed?.value==="0 h"?"Revisar el proceso con Ideamos":i===2&&feed?.value==="0"?"Revisar las búsquedas de mi campaña":cta}</a>
+            {feed?.report && [2,3,4].includes(i) && <details className={s.share}>
+              <summary>Consultar por este resultado</summary>
+              <p>{feed.label} · {feed.value}. {feed.detail}</p>
+              <a target="_blank" rel="noreferrer" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Usé la herramienta «"+label+"». ¿Podemos revisar este resultado? "+feed.label+" · "+feed.value+". "+feed.detail)}>Abrir WhatsApp con este resumen</a>
+            </details>}
             <button
               onClick={async () => {
                 try {

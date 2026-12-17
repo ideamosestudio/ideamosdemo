@@ -152,6 +152,37 @@ function Estimate({ id }: { id: string }) {
     );
   const net = a * b - c - (ai ? e : 0),
     limit = Math.max(0, ((a * e - d - goal) * b) / 100);
+  const breakdown: [string, number][] = compare
+    ? [
+        ["WooCommerce · 12 meses", a + 12 * b],
+        ["Tiendanube · 12 meses", c + 12 * d],
+        ["WooCommerce · 24 meses", a + 24 * b],
+        ["Tiendanube · 24 meses", c + 24 * d],
+      ]
+    : ads
+      ? [
+          ["Margen mensual", a * e],
+          ["Honorarios", d],
+          ["Ganancia objetivo", goal],
+          ["Disponible para anuncios", Math.max(0, a * e - d - goal)],
+        ]
+      : ai
+        ? [
+            ["Tiempo recuperado en pesos", a * b],
+            ["Operación y supervisión", c + e],
+            ["Ahorro neto mensual", net],
+          ]
+        : industrial
+          ? [
+              ["Carga interna", (a * b * c) / 60],
+              ["Desarrollo", d],
+            ]
+          : [
+              ["Puesta en marcha", a],
+              ["Gastos fijos por año", 12 * b],
+              ["Comisiones por año", 12 * c],
+            ];
+  const largest = Math.max(1, ...breakdown.map(([, v]) => Math.abs(v)));
   const result = ai
     ? net > 0
       ? money(net) + " por mes · Recupero en " + Math.ceil(d / net) + " meses"
@@ -235,6 +266,24 @@ function Estimate({ id }: { id: string }) {
             ? "Con una tasa de cero no hay ventas."
             : result}
       </output>
+      {ok && (!ads || (b > 0 && c > 0)) && (
+        <figure style={{ margin: "24px 0" }} aria-label="Comparación en pesos">
+          {breakdown.map(([name, v]) => (
+            <div key={name} style={{ marginTop: 14, fontSize: 15 }}>
+              {name} · <b>{money(v)}</b>
+              <div style={{ marginTop: 5, height: 6, background: "#8884" }}>
+                <div
+                  style={{
+                    height: 6,
+                    width: (Math.abs(v) / largest) * 100 + "%",
+                    background: v < 0 ? "#d33918" : "#f76a20",
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+        </figure>
+      )}
       {compare && ok && (
         <small>
           Si necesitás reglas de venta propias, probá primero esos casos en WooCommerce. Si priorizás delegar el

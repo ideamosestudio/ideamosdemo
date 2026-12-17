@@ -73,3 +73,10 @@
 .compare>div>div+div{border-color:#ff711e}
 .compare strong{display:block;font:26px/1.3 "Gilroy ExtraBold",Arial}
 .compare small{font-weight:bold}
+.page header .prompt{font:800 clamp(22px,2.2vw,32px)/1.2 var(--face);margin:20px 0 0}
+.page header nav a{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:13px;padding:18px 6px 12px 0;line-height:1.28}
+.page header nav a svg{color:#ff823d}
+.page .share{border-block:1px solid #17171730;margin-block:18px}
+.page .share summary{padding-block:14px;cursor:pointer;font:600 15px Poppins,Arial}
+.page .share a{margin-block:12px}
+@media(max-width:560px){.page header nav a{flex-direction:row;align-items:center;gap:8px;padding:10px 0}.page header nav a svg{flex:none;width:19px}}

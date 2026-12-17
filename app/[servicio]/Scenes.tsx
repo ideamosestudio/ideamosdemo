@@ -69,6 +69,7 @@ export function Store() {
         </span>
       )}
       {step===2&&<div className={s.inventory}>
+      <span>{paid?(ship?"Preparar envío a domicilio":"Preparar para retirar en tienda"):"Esperar el pago antes de entregar"}</span>
       <b>Vista de administración · Demo</b>
       <output>{paid?"Pago acreditado · "+(8-qty)+" pares en depósito":"Pago pendiente · 8 pares en depósito"} · {paid?0:qty} reservados · {8-qty} disponibles</output>
       <button onClick={()=>credit(!paid)}>{paid?"Volver a pendiente":"Simular pago acreditado"}</button></div>}
@@ -154,6 +155,7 @@ export function Property() {
         <small>Propiedad ficticia · Imágenes ilustrativas</small>
         <strong>Casa con jardín</strong>
         <span>Palermo · 4 ambientes · 186 m²</span>
+        <span>Venta · USD 295.000 · Ref. P–106</span>
         {visit && (
           <>
             <Tabs label="Horario de visita" items={["Mañana", "Tarde"]} index={slot} onPick={time} />
@@ -334,6 +336,7 @@ export function Calendar() {
     ["Cardiología", "Caballito", "14:00", "16:30"],
     ["Dermatología", "Belgrano", "10:15", "12:30"],
   ];
+  const names=[["Dra. Acosta","Dr. Varela"],["Dr. Luna","Dra. Lagos"],["Dra. Sáenz","Dr. Palacio"]];
   const [coverage,filter]=useState(0);
   const [branch,chooseBranch]=useState(0)
   const [name, main, ...first] = rows[type];
@@ -373,11 +376,7 @@ export function Calendar() {
             confirm(false);
           }}
         >
-          {[
-            ["Dra. Acosta", "Dr. Varela"],
-            ["Dr. Luna", "Dra. Lagos"],
-            ["Dra. Sáenz", "Dr. Palacio"],
-          ][type].map((v, i) => coverage&&i!==coverage-1?null:(
+          {names[type].map((v, i) => coverage&&i!==coverage-1?null:(
             <option value={i} key={v}>
               {v}
             </option>
@@ -385,7 +384,8 @@ export function Calendar() {
         </select>
       </label>
       <label>Sede<select value={branch} onChange={e=>{chooseBranch(+e.target.value);set("");confirm(false)}}><option value="0">{main}</option><option value="1">Recoleta</option></select></label>
-      <b>{zone} · Abril 2027 · Demo</b>
+      <b>{names[type][doctor]} · {name}</b>
+      <span>{zone} · Abril 2027 · Agenda de ejemplo</span>
       <Tabs
         label="Día disponible"
         items={["Lun 05", "Mar 06", "Mié 07", "Jue 08", "Vie 09"]}
@@ -407,7 +407,7 @@ export function Calendar() {
       />
       <output>
         {slot
-          ? name +
+          ? names[type][doctor] + " · " + name +
             " en " +
             zone +
             " · " +

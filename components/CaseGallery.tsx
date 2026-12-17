@@ -2,11 +2,13 @@
 import { useState, useRef } from "react";
 import s from "./gallery.module.css";
 export default function CaseGallery({
+  cue,
   name,
   desktop,
   mobile,
   before,
 }: {
+  cue: string;
   name: string;
   desktop: string;
   mobile: string;
@@ -28,6 +30,9 @@ export default function CaseGallery({
         className={s.light}
         ref={dialog}
         aria-label={"Vistas de " + name}
+        onClick={(e) => {
+          if (e.target === dialog.current) dialog.current.close();
+        }}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") move(-1);
           if (e.key === "ArrowRight") move(1);
@@ -44,6 +49,7 @@ export default function CaseGallery({
               ×
             </button>
           </div>
+          <p className={s.cue}>{cue}</p>
           <img
             key={i}
             alt={name + " · " + slides[i][0]}

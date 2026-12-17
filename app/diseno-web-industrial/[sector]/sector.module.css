@@ -730,3 +730,22 @@
  .engineControls fieldset{margin-bottom:18px}
  .demo .engineControls output{padding-top:18px}
 }
+.request{border-top:1px solid #fff3;margin-top:16px}
+.engineControls .request summary{color:#ff945d;font:600 14px/1.4 Poppins,Arial;cursor:pointer;padding-block:14px}
+.engineControls .request label{display:flex;align-items:center;gap:18px}
+.engineControls .request select{width:88px}
+.engineControls .request p{margin-top:15px;padding:18px;background:#ffffff0d;border-left:2px solid #ff7526;font-size:16px}
+.loads{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:24px 0 12px}
+.loads i{height:23px;border-bottom:4px double #fff6;background:#fff1}
+.loads i[data-loaded=true]{background:linear-gradient(90deg,#ff7428 45%,#ff974c 45% 55%,#ff7428 55%);border-color:#ff974c}
+.fare{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #fff3;padding-top:7px;margin-top:7px;font-size:15px}
+.viewer>div:not(.fallback) button[aria-pressed]{background:none;color:inherit}
+@media(max-width:600px){.viewer>div:not(.fallback)>span{width:100%;text-align:center;margin-top:10px}.engineStage .viewer>div:not(.fallback){column-gap:24px}}
+@media(min-width:920px) and (max-height:700px){
+ .sector[data-sector="fabricantes-de-maquinaria"] .demo .engineControls small{display:none}
+ .engineControls .request{margin-top:10px}
+}
+@media(min-width:920px) and (max-height:700px){
+ .sector[data-sector="fabricantes-de-maquinaria"] .demo .split{align-content:center}
+ .sector[data-sector="fabricantes-de-maquinaria"] .demo .request summary{padding:10px 0}
+}
