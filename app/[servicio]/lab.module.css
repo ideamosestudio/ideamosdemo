@@ -58,3 +58,12 @@
  .lab .card{padding:18px}
  .brief>div>div a{font-size:14px;padding-inline:16px}
 }
+.help,.message{font-size:16px;line-height:1.45;margin-top:22px}
+.help summary,.message summary{font:800 17px/1.35 var(--face);padding:13px 0}
+.help{border-block:1px solid #18181836}
+.help[open]{padding-bottom:20px}
+.message{white-space:pre-line;margin:8px 0 12px}
+.advice{border-left:3px solid var(--orange);padding-left:18px;margin-top:26px;font-size:17px}
+.advice b{color:#ff945d}
+.lab .card output{overflow-wrap:anywhere}
+@media(min-width:851px){.brief>div{align-items:start}.brief>div>div:first-child{position:sticky;top:110px}}

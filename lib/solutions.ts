@@ -42,7 +42,7 @@ export const solutions:Solution[]=[
 {
  slug:"diseno-web-para-inmobiliarias",art:"inmobiliarias",parent:"web",title:"Diseño web",accent:"para inmobiliarias",
  description:"Sitios web para inmobiliarias en Argentina con buscador, fichas de propiedades, consultas por WhatsApp y evaluación de integración con Tokko Broker.",
- opening:"¿Cuál de los tres departamentos te gustó?",intro:"Cuando te escriben por una propiedad, el asesor necesita saber cuál vieron. Diseñamos el recorrido desde el filtro del buscador hasta la consulta por esa unidad.",action:"Consultar por mi inmobiliaria",
+ opening:"¿Cuál de los tres departamentos te gustó?",intro:"Que cada consulta llegue con la propiedad, el precio y la referencia. Tu asesor puede empezar por coordinar la visita.",action:"Cotizar mi web",
  demo:"Una visita empieza en la ficha.",prompt:"Probá cómo cambia la consulta según la intención de quien entra. Ejemplos ficticios.",
  options:[
  ["Comprar","Palermo · 3 ambientes · Ref. P32","Vi el departamento con balcón de la calle Costa, referencia P32. ¿Sigue disponible? Quisiera visitarlo el sábado."],
@@ -67,7 +67,7 @@ export const solutions:Solution[]=[
 {
  slug:"diseno-web-para-medicos-y-clinicas",art:"salud",parent:"web",title:"Diseño web para",accent:"médicos y clínicas",
  description:"Diseño de sitios para médicos, consultorios y clínicas. Presentá profesionales, especialidades, sedes y formas de pedir turno desde el celular.",
- opening:"Antes de pedir turno, hay tres dudas.",intro:"¿Me atienden por mi cobertura? ¿En qué sede? ¿Cómo reservo? Organizamos la información para que el paciente encuentre esas respuestas desde el celular.",action:"Consultar por mi centro",
+ opening:"Antes de pedir turno, hay tres dudas.",intro:"Ayudá a tus pacientes a elegir profesional, consultar coberturas y pedir turno desde el celular.",action:"Consultar por mi centro",
  demo:"Un acceso distinto para cada consulta.",prompt:"Elegí un recorrido de ejemplo. Esta demostración no reserva turnos ni pide información personal.",
  options:[
  ["Primera visita","Especialidad y profesional","La persona puede leer la presentación profesional, consultar las modalidades y acceder a la agenda correspondiente."],
@@ -92,7 +92,7 @@ export const solutions:Solution[]=[
 {
  slug:"desarrollo-tiendas-woocommerce",art:"woocommerce",parent:"shop",title:"Tiendas online con",accent:"WooCommerce",
  description:"Desarrollo de tiendas WooCommerce en Argentina. Configuración de WordPress, catálogo, pagos, envíos y migración de productos con pruebas de compra.",
- opening:"El carrito también tiene que cerrar para vos.",intro:"Cada variante, descuento y forma de entrega cambia el total. Desarrollamos tu tienda en WordPress y probamos los pedidos que más trabajo le dan a tu equipo.",action:"Cotizar WooCommerce",
+ opening:"El carrito también tiene que cerrar para vos.",intro:"Elegí un color, sumá el envío y revisá el total. Así de simple debería ser comprar en tu tienda. La desarrollamos en WordPress.",action:"Cotizar WooCommerce",
  demo:"Probá el pedido difícil.",prompt:"Elegí una condición de venta para ver qué revisaríamos antes de publicar.",
  options:[
  ["Talles y colores","Remera negra · M · Última unidad","Probamos que vender la última unidad descuente solo esa combinación. Si el pago se cancela, verificamos cuándo vuelve a estar disponible."],
@@ -122,7 +122,7 @@ export const solutions:Solution[]=[
 {
  slug:"agencia-google-ads",art:"ads",parent:"marketing",title:"Agencia de",accent:"Google Ads",
  description:"Gestión de campañas de Google Ads en Argentina. Revisamos búsquedas, anuncios, páginas de destino y costo por consulta calificada junto con ventas.",
- opening:"¿Cuánto te cuesta un pedido que podés atender?",intro:"Dos anuncios pueden traer la misma cantidad de mensajes y dejarte presupuestos muy distintos. Seguimos la consulta desde la búsqueda hasta la respuesta de ventas.",action:"Revisar mis campañas",
+ opening:"¿Cuánto te cuesta un pedido que podés atender?",intro:"¿Cuántos clics terminan en presupuestos? Gestionamos tus campañas y revisamos con ventas qué búsquedas traen clientes potenciales.",action:"Revisar mis campañas",
  demo:"¿Pagarías por este clic?",prompt:"Imaginá que instalás aberturas a medida en Rosario. Probá tres búsquedas antes de definir una campaña.",
  options:[
  ["Pedir precio","“cotizar ventanas de aluminio Rosario”","La búsqueda coincide con la oferta y la zona. Llevaríamos el anuncio a una página que explique instalación, medidas y cómo pedir presupuesto."],
@@ -149,8 +149,8 @@ export const solutions:Solution[]=[
 },
 {
  slug:"agencia-posicionamiento-seo",art:"seo",parent:"seo",title:"Agencia de",accent:"posicionamiento SEO",
- description:"Posicionamiento SEO para empresas en Argentina. Auditoría técnica, investigación de búsquedas, contenido y seguimiento de consultas desde Google.",
- opening:"¿Qué escribe tu cliente antes de saber tu nombre?",intro:"Trabajamos las búsquedas que describen lo que vendés. Revisamos qué página aparece en Google, qué le falta al comprador y cuándo termina consultando.",action:"Pedir una revisión SEO",
+ description:"Agencia SEO en Argentina. Pedí una auditoría técnica o gestión mensual con implementación, contenidos y seguimiento de consultas orgánicas.",
+ opening:"¿Qué escribe tu cliente antes de saber tu nombre?",intro:"¿Ya tenés una web y querés que te traiga consultas? Auditamos el sitio y trabajamos mes a mes sobre las búsquedas que acercan compradores.",action:"Pedir una revisión SEO",
  demo:"Tres búsquedas, tres destinos.",prompt:"Elegí qué está buscando el comprador de una fábrica. Mirá qué página conviene mostrarle.",
  options:[
  ["Un proveedor","“fabricante de rodillos transportadores”","Una página de categoría puede explicar qué líneas fabrica la empresa, qué aplicaciones cubre y cómo elegir entre ellas."],
@@ -178,7 +178,7 @@ export const solutions:Solution[]=[
 {
  slug:"desarrollo-de-sistemas-a-medida",art:"sistemas",parent:"web",title:"Desarrollo de",accent:"sistemas a medida",
  description:"Desarrollo de sistemas web a medida para empresas. Cotizadores, gestión de pedidos, permisos e integraciones con herramientas que tu equipo ya usa.",
- opening:"¿En cuántas planillas vive el mismo pedido?",intro:"Seguimos una operación de punta a punta. Diseñamos un sistema web para que ventas, administración y producción trabajen sobre el mismo registro.",action:"Evaluar mi proceso",
+ opening:"¿En cuántas planillas vive el mismo pedido?",intro:"Cuando ventas reserva mercadería, depósito necesita saberlo en el momento. Diseñamos sistemas que conectan a las dos áreas.",action:"Evaluar mi proceso",
  demo:"Un pedido cambia de manos.",prompt:"Recorré una orden de impresión de ejemplo. Cada área ve la información que necesita para avanzar.",
  options:[
  ["Ventas","Orden 184 · Pendiente de aprobación","El vendedor carga cantidad, papel y plazo. El sistema conserva la versión del presupuesto que recibió el cliente."],
@@ -203,7 +203,7 @@ export const solutions:Solution[]=[
 {
  slug:"automatizacion-de-procesos-con-ia",art:"ia",parent:"marketing",title:"Automatización de",accent:"procesos con IA",
  description:"Automatización de procesos con inteligencia artificial para empresas. Evaluamos consultas, extracción de datos y borradores con revisión humana y pruebas piloto.",
- opening:"De un mensaje suelto a un pedido que se puede revisar.",intro:"Identificamos tareas repetitivas donde la inteligencia artificial puede ordenar información. Definimos qué valida el sistema, qué revisa una persona y qué pasa cuando faltan datos.",action:"Proponer una tarea",
+ opening:"De un mensaje suelto a un pedido que se puede revisar.",intro:"Convertí mensajes y documentos en pedidos que tu equipo pueda revisar. Probá qué pasa cuando un cliente se olvida de un dato.",action:"Proponer una tarea",
  demo:"Leé el pedido como lo haría ventas.",prompt:"“Necesito 80 cajas para el viernes. ¿Llegan a Tigre?” Recorré un ejemplo preparado, sin conexión a un modelo de IA.",
  options:[
  ["Extraer","80 cajas · Tigre · Entrega el viernes","El borrador separa cantidad, producto y destino. La fecha exacta queda pendiente porque el mensaje solo dice viernes."],

@@ -2,6 +2,7 @@
 import {useEffect,useState} from "react";
 import ArrowIcon from "../../components/ArrowIcon";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
+import {editorial} from "./editorial";
 import s from "./lab.module.css";
 import p from "./page.module.css";
 
@@ -121,24 +122,35 @@ type Kind=keyof typeof tools;
 export function Lab({art}:{art:string}){
  const kind=art as Kind;
  const tool=tools[kind];
+ const story=editorial[kind];
  if(!tool)return null;
  return <section id="prueba" className={s.lab} data-kind={kind}>
   <div className={p.wrap}>
-   <div><p className={p.label}>{tool.tag}</p><h2>{tool.title}</h2><p>{tool.body}</p>
+   <div><p className={p.label}>{tool.tag}</p><h2>{story.hook}</h2><p>{story.copy}</p><details className={s.help}><summary>{tool.title}</summary><p>{tool.body}</p></details>
     <a href="#propuesta">Preparar mi consulta <ArrowIcon direction="down"/></a></div>
    {kind==="inmobiliarias"?<Search/>:kind==="salud"?<Agenda/>:kind==="sistemas"?<Board/>:kind==="seo"?<Audit/>:<Calculator kind={kind}/>}
   </div>
  </section>
 }
 export function Brief({art,name}:{art:string;name:string}){
- const [choice,pick]=useState(0);
+ const [choice,pick]=useState(0),[today,current]=useState(0),[goal,target]=useState(0),[time,when]=useState(0);
  const [title,body,...items]=briefs[art as Kind];
- const message=["Hola, Ideamos. Me interesa una propuesta de "+name+".",title,items[choice]+".","¿Cómo arrancamos?"].join("\n");
+ const story=editorial[art as Kind];
+ const dates=["Estoy explorando opciones","En el próximo mes","Este trimestre","Tengo una fecha definida"];
+ const advice=story.advice[goal];
+ const message=["Hola, Ideamos. Me interesa una propuesta de "+name+".",story.today[today]+".",items[choice]+".","Mi objetivo es "+story.goals[goal].toLowerCase()+".","Plazo previsto · "+dates[time]+".","¿Podemos ver cómo empezar?"].join("\n");
  return <section id="propuesta" className={s.brief}><div className={p.wrap}>
-  <div><p className={p.label}>Tu propuesta</p><h2>{title}</h2><p>{body}</p></div>
-  <div><Options label="Mi prioridad" items={items} value={choice} set={pick}/>
-  <p className={s.preview}>Podés editar el mensaje antes de enviarlo.</p>
-  <a className={p.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar por WhatsApp <ArrowIcon/></a></div>
+  <div><p className={p.label}>Armá tu consulta</p><h2>{title}</h2><p>{body}</p></div>
+  <div>
+   <Options label="Punto de partida" items={story.today} value={today} set={current}/>
+   <Options label="Mi prioridad" items={items} value={choice} set={pick}/>
+   <Options label="Objetivo" items={story.goals} value={goal} set={target}/>
+   <Options label="¿Para cuándo?" items={dates} value={time} set={when}/>
+   <div className={s.advice} aria-live="polite"><b>Por dónde empezar</b><br/>{advice} {time===1?"Para arrancar en el próximo mes, definamos una primera entrega acotada.":time===3?"Contanos la fecha para revisar la viabilidad antes de comprometernos.":""}</div>
+   <details className={s.message}><summary>Ver mensaje antes de abrir WhatsApp</summary>{message}</details>
+   <p className={s.preview}>Podés editar el mensaje antes de enviarlo.</p>
+   <a className={p.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar por WhatsApp <ArrowIcon/></a>
+  </div>
  </div></section>
 }
 export function ServiceEvents({art}:{art:string}){
@@ -146,16 +158,16 @@ export function ServiceEvents({art}:{art:string}){
   if(navigator.doNotTrack==="1")return;
   const main=document.querySelector("main[data-service]");
   if(!main)return;
-  let used=false;
+  const used=new Set<string>();
   function report(e:Event){
    if(!(e.target instanceof Element))return;
    const source=e.target.closest(".floating-whatsapp")?"flotante":e.target.closest("section,header")?.id||"portada";
    const link=e.target.closest("a");
    if(e.type==="click"&&link?.hostname==="wa.me"){
     window.dataLayer?.push({event:"servicio_whatsapp_click",servicio:art,ubicacion:source});
-   }else if(!used&&source==="prueba"&&(e.type==="change"||e.target.closest("button"))){
-    used=true;
-    window.dataLayer?.push({event:"servicio_prueba",servicio:art});
+   }else if(!used.has(source)&&["prueba","portada"].includes(source)&&(e.type==="change"||e.target.closest("button"))){
+    used.add(source);
+    window.dataLayer?.push({event:source==="prueba"?"servicio_prueba":"servicio_demo_portada",servicio:art});
    }
   }
   const floating=document.querySelector(".floating-whatsapp");

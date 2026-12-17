@@ -642,3 +642,20 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
   }
   assert.equal(unique.size,48);
 });
+
+test("las siete demos ofrecen una propuesta, una comparación y evidencia accesible",async()=>{
+  const hooks=new Set();
+  for (const [file] of pagePaths.slice(11,18)){
+    const html=await readFile(new URL(file,out),"utf8");
+    const main=html.split("<main")[1].split("</main>")[0];
+    const brief=main.split('id="propuesta"')[1].split("</section>")[0];
+    assert.equal((brief.match(/<select/g)??[]).length,4,file);
+    assert.match(brief,/Ver mensaje antes de abrir WhatsApp/);
+    assert.match(main,/Inversión y plazos/);
+    assert.match(main,/carrusel de logos/);
+    assert.match(main,/Testimonio de /);
+    for(const [,asset] of main.matchAll(/<video[^>]*?(?:poster|src)="([^"]+)"/g))await access(new URL(asset.slice(1),out));
+    hooks.add(main.split('id="prueba"')[1].split("<h2>")[1].split("</h2>")[0]);
+  }
+  assert.equal(hooks.size,7);
+});

@@ -8,6 +8,9 @@ import {SharedFooter,HeroLogoTrack} from "../../components/SharedHomeSections";
 import PageStructuredData from "../../components/PageStructuredData";
 import ArrowIcon from "../../components/ArrowIcon";
 import {Lab,Brief,ServiceEvents} from "./Lab";
+import Showcase from "./Showcase";
+import {editorial,type Service} from "./editorial";
+import {testimonials} from "../../lib/testimonials";
 import Example from "./Example";
 import {Logos,Comparison,Advisor} from "./PymeTools";
 import {Needs,Voices,Discovery} from "./PymeStory";
@@ -33,6 +36,8 @@ export async function generateMetadata(props:Props){
 export default async function Landing(props:Props){
  const {data:d,name,path}=await getService(props);
  const pyme=d.art==="pymes";
+ const story=pyme?null:editorial[d.art as Service];
+ const voice=story?testimonials[story.voice]:null;
  const parent=serviceLinks[d.parent];
  const contact="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Quiero consultar por el servicio de "+name+". ¿Qué necesitan para preparar una propuesta?");
  const faq={"@context":"https://schema.org","@type":"FAQPage","@id":SITE_URL+path+"#preguntas",inLanguage:"es-AR",mainEntity:d.faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))};
@@ -55,13 +60,16 @@ export default async function Landing(props:Props){
       <p className={s.label}>Ideamos · Argentina</p>
       <h1>{d.title} <em>{d.accent}</em></h1>
       <p>{pyme&&<strong>Que tu empresa se vea tan bien como trabaja. </strong>}{d.intro}</p>
-      <div className={s.actions}><a className={s.cta} href={pyme?"#orientador":contact}>{pyme?"Elegir mi web":d.action} <ArrowIcon/></a><a href={d.art==="pymes"?"#presupuesto":"#prueba"}>{d.art==="pymes"?"Ver precios":"Probar ahora"} <ArrowIcon direction="down"/></a></div>
+      <div className={s.actions}><a className={s.cta} href={pyme?"#orientador":"#propuesta"}>{pyme?"Elegir mi web":d.action} <ArrowIcon/></a><a href={d.art==="pymes"?"#presupuesto":"#prueba"}>{d.art==="pymes"?"Ver precios":story?.label} <ArrowIcon direction="down"/></a></div>
      </div>
-     <img src={base+"/media/servicios/"+d.art+".webp"} width="440" height="440" alt="" fetchPriority="high"/>
+     {story?<Showcase art={d.art}/>:<img src={base+"/media/servicios/"+d.art+".webp"} width="440" height="440" alt="" fetchPriority="high"/>}
     </div>
    </header>
    {pyme&&<><Logos><HeroLogoTrack/></Logos><Needs/></>}
-   {!pyme&&<Lab art={d.art}/>}
+   {story&&<>
+    <Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>
+    <Lab art={d.art}/>
+   </>}
    {pyme&&example}
    <section className={s.work} id="proyectos">
     <div className={s.wrap}>
@@ -72,11 +80,20 @@ export default async function Landing(props:Props){
        <div><img width="1100" height="620" src={base+"/portfolio/assets/thumbLarge-"+key+".webp"}
         srcSet={base+"/portfolio/assets/thumb-"+key+".webp 480w, "+base+"/portfolio/assets/thumbLarge-"+key+".webp 1100w"}
         sizes="(max-width:800px) 86vw, (min-width:1400px) 600px, 42vw" loading="lazy" decoding="async" alt={"Portada de "+project}/></div>
+       {story&&<small className={s.caseLabel}>{key.includes("brief")||key.includes("app-form")?"Herramienta de Ideamos":d.art==="inmobiliarias"?"Propuesta de Ideamos":d.art==="ia"?"Proceso para evaluar":d.art==="ads"?"Página de destino":d.art==="seo"?"Arquitectura de contenidos":"Proyecto web"}</small>}
        <h3>{project} <ArrowIcon/></h3><p>{text}</p>
       </a>)}
      </div>
     </div>
    </section>
+   {story&&voice&&<section className={s.voice}>
+    <div className={s.wrap}>
+     <div><p className={s.label}>Trabajar con Ideamos</p>
+     <blockquote>“{voice.quote}”</blockquote>
+     <p><b>{voice.name}</b><br/>{voice.role}</p></div>
+     <video preload="none" playsInline controls poster={base+voice.image} aria-label={"Testimonio de "+voice.name} src={base+voice.video}/>
+    </div>
+   </section>}
    {!pyme&&example}
    {pyme&&<Discovery/>}
    <section className={s.process}><div className={s.wrap}>
@@ -84,6 +101,10 @@ export default async function Landing(props:Props){
     <ol>{d.steps.map(([title,body],i)=><li key={title}><span>0{i+1}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
    </div></section>
    {pyme&&<><PymePlans/><Advisor/><Voices/></>}
+   {story&&<aside className={s.decision}><div className={s.wrap}>
+    <div><p className={s.label}>Antes de invertir</p><h2>{story.scope}</h2></div>
+    <div><p>{story.compare}</p><h3>Inversión y plazos</h3><p>{story.cost}</p><a href={base+parent.href}>{d.art==="seo"?"Guía de posicionamiento web":parent.label} <ArrowIcon/></a></div>
+   </div></aside>}
    {!pyme&&<Brief art={d.art} name={name}/>}
    <section className={s.questions} id="preguntas"><div className={s.wrap}>
     <div><p className={s.label}>Preguntas frecuentes</p><h2>Antes de empezar.</h2>

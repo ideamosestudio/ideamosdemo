@@ -1,0 +1,325 @@
+.stage,
+.photo {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 540px;
+  margin: auto;
+}
+.stage {
+  display: grid;
+  align-items: end;
+  min-height: 490px;
+}
+.stage.stage img {
+  position: absolute;
+  right: -5%;
+  top: -8%;
+  width: 65% !important;
+  z-index: -1;
+}
+.screen,
+.photo > div {
+  width: min(88%, 368px);
+  padding: clamp(20px, 2vw, 32px);
+  border: 1px solid #ffffff38;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #242426f5, #101012fa);
+  box-shadow:
+    0 24px 45px #0005,
+    inset 0 1px #ffffff28;
+  backdrop-filter: blur(16px);
+  color: white;
+}
+.stage small,
+.photo small {
+  display: block;
+  font: 700 10px/1.5 Arial;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ff985e;
+}
+.stage strong,
+.photo strong {
+  display: block;
+  font: 800 clamp(22px, 2vw, 29px)/1.08 var(--face);
+  letter-spacing: -0.025em;
+  margin: 12px 0;
+}
+.stage span,
+.photo span {
+  display: block;
+  font: 16px/1.42 Arial;
+}
+.stage.stage button,
+.photo.photo :is(button, a) {
+  background: #ff681d;
+  color: #111 !important;
+  border: 0;
+  border-radius: 28px;
+  margin-top: 19px;
+  justify-content: center;
+  padding: 10px 18px;
+  font-size: 15px;
+}
+.track {
+  display: flex;
+  gap: 4px;
+  margin: 16px 0;
+}
+.track i {
+  flex: 1;
+  height: 3px;
+  background: #8886;
+}
+.track i[data-on="true"] {
+  background: #ff681d;
+}
+.slide {
+  min-height: 154px;
+}
+.stage[data-scene="ads"] .screen,
+.stage[data-scene="woocommerce"] .screen {
+  background: #fff;
+  color: #181818;
+  transform: rotate(-2deg);
+}
+.stage:is([data-scene="ads"], [data-scene="woocommerce"]) small {
+  color: #963500;
+}
+.stage[data-scene="woocommerce"] {
+  min-height: 0;
+  justify-items: center;
+}
+.stage[data-scene="woocommerce"] .screen {
+  transform: rotate(3deg);
+  width: min(100%, 360px);
+}
+.product {
+  display: grid;
+  place-items: center;
+  margin-top: 10px;
+  background: radial-gradient(#fff, #ebe9e4);
+  border-radius: 14px;
+  transition: color 0.32s;
+}
+.product svg {
+  filter: drop-shadow(4px 8px 5px #1113);
+}
+.stage .buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.stage .buttons button {
+  font-size: 14px;
+  background: #fff;
+  border: 1px solid #aaa;
+  margin: 0;
+  padding: 9px 13px;
+}
+.stage .buttons button[aria-pressed="true"] {
+  background: #171717;
+  color: white !important;
+}
+.stage[data-scene="seo"] .slide strong {
+  color: #adccff;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.stage[data-scene="sistemas"] .screen {
+  width: 100%;
+  border-radius: 10px;
+  border-left: 4px solid var(--orange);
+}
+.stage[data-scene="ia"] .slide strong {
+  font-size: 22px;
+}
+.photo {
+  height: clamp(440px, 67vh, 660px);
+  display: flex;
+  align-items: end;
+}
+.photo.photo.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100%;
+  object-fit: cover;
+  mask-image: none;
+  mix-blend-mode: normal;
+  border-radius: 22px;
+  z-index: -1;
+  transform: none;
+}
+.photo > div {
+  margin: 0 0 5% -5%;
+  background: #131313dc;
+}
+.photo[data-photo="1"] img {
+  border-radius: 280px 280px 16px 16px;
+}
+.photo[data-photo="1"] > div {
+  color: #161616;
+  background: #fffffff5;
+  box-shadow: 0 15px 44px #36240622;
+}
+.photo[data-photo="1"] small {
+  color: #963500;
+}
+.map {
+  background:
+    repeating-linear-gradient(28deg, transparent 0 26px, #fff 27px 31px),
+    repeating-linear-gradient(118deg, #e5e3da 0 52px, #fff 53px 58px);
+  border-radius: 10px;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+.map b,
+.map small {
+  background: #111;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 15px;
+}
+@media (max-width: 800px) {
+  .stage,
+  .photo {
+    max-width: 420px;
+  }
+  .stage {
+    min-height: 0;
+    padding-top: 70px;
+  }
+  .stage.stage img {
+    width: 46% !important;
+    right: 0;
+    top: 0;
+  }
+  .stage[data-scene="woocommerce"] {
+    padding-top: 0;
+  }
+  .stage.stage .screen {
+    transform: none;
+    width: 100%;
+  }
+  .slide {
+    min-height: 0;
+  }
+  .product svg {
+    width: 110px;
+  }
+  .photo {
+    height: 350px;
+  }
+  .photo > div {
+    margin: 0 auto 12px;
+    width: 94%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slide {
+    animation: reveal 0.45s ease-out;
+  }
+  .stage img {
+    animation: float 4s ease-in-out;
+  }
+  .stage button:hover,
+  .photo button:hover {
+    transform: translateY(-3px);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0.45;
+    transform: translateY(8px);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-14px) rotate(3deg);
+    filter: brightness(1.25);
+  }
+}
+.stage.stage img {
+  right: 0;
+  mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
+}
+.photo[data-photo="0"] img {
+  object-position: 72% center;
+}
+@media (max-width: 800px) {
+  .photo {
+    height: auto;
+    display: block;
+  }
+  .photo.photo.photo img {
+    position: relative;
+    display: block;
+    height: clamp(210px, 60vw, 310px);
+    object-position: center 70%;
+  }
+  .photo > div {
+    position: relative;
+    margin: -44px auto 0;
+    box-shadow: 0 8px 20px #0002;
+  }
+  .photo[data-photo="1"] img {
+    object-position: 50% 64%;
+  }
+  .stage[data-scene] img {
+    width: 130px !important;
+    top: -10px;
+    right: 6px;
+  }
+  .stage:not([data-scene="woocommerce"]) {
+    padding-top: 90px;
+  }
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  .stage[data-scene="woocommerce"] .screen {
+    transform: none;
+  }
+}
+@media (min-width: 801px) and (max-height: 700px) {
+  .stage {
+    min-height: 440px;
+  }
+  .stage.stage img {
+    width: 53% !important;
+    top: 0;
+  }
+  .slide {
+    min-height: 120px;
+  }
+  .screen {
+    padding: 22px;
+  }
+  .product svg {
+    width: 130px;
+  }
+  .stage[data-scene="woocommerce"] .screen {
+    width: 350px;
+    max-width: 93%;
+  }
+}
+.stock {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 3px;
+  margin: 20px 0;
+}
+.stock i {
+  height: 28px;
+  border-radius: 2px;
+  background: #494949;
+}
+.stock i[data-on="true"] {
+  background: linear-gradient(#ff994b, #ff681d);
+}
+.stage[data-scene="sistemas"] .slide {
+  margin-top: 14px;
+}

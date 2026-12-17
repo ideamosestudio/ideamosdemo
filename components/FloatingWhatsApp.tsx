@@ -22,7 +22,7 @@ export default function FloatingWhatsApp() {
       button.hidden = visible.size > 0;
     }, { rootMargin: "0px 0px -80px 0px" });
     observer.observe(footer);
-    document.querySelectorAll("main[data-service] :is(#prueba,#propuesta)").forEach(section => observer.observe(section));
+    document.querySelectorAll('main[data-service] :is(#prueba,#propuesta),main[data-service]:not([data-service="pymes"]) > header').forEach(section => observer.observe(section));
     return () => { observer.disconnect(); button.hidden = false; };
   }, [pathname]);
   return (
