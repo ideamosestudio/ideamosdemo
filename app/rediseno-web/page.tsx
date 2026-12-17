@@ -3,7 +3,8 @@ import {SharedFooter} from "../../components/SharedHomeSections";
 import PageStructuredData from "../../components/PageStructuredData";
 import {createPageMetadata} from "../../lib/seo";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
-import {Compare,Guide} from "./Tools";
+import {Signs,Migration,Voices} from "./Editorial";
+import {Boot,Compare,Guide,Estimate,SearchDemo,Contact} from "./Tools";
 import ArrowIcon from "../../components/ArrowIcon";
 import s from "./page.module.css";
 
@@ -26,25 +27,31 @@ export default function Redesign(){
     <SiteHeader solid/>
     <PageStructuredData name="Rediseño de páginas web" path={path} description={description} serviceType="Rediseño y migración de sitios web"/>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:faq.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))})}}/>
-    <main className={s.page} data-native-scroll>
+    <main className={s.page} data-native-scroll data-sector="rediseno">
       <header id="hero" className={s.hero}><div className={s.grid}>
         <div><h1 className={s.label}>Rediseño de páginas web</h1>
           <p className={s.headline}>Tu negocio<br/>creció.<br/><em>¿Y tu web?</em></p>
           <p>Si después de pasar tu web tenés que mandar un audio para explicar qué hacés, es hora de revisarla.</p>
           <div className={s.links}><a className={s.cta} href={contact}>Cotizar rediseño <span aria-hidden="true"><ArrowIcon/></span></a><a href="#redmix">Ver antes y después <ArrowIcon direction="down"/></a></div>
         </div>
-        <picture><source media="(max-width:640px)" srcSet={base+"/media/rediseno/monitor-640.webp"}/><img src={base+"/media/rediseno/monitor-1200.webp"} width="1200" height="1200" alt="" fetchPriority="high"/></picture>
+        <div className={s.monitor}><picture><source media="(max-width:640px)" srcSet={base+"/media/rediseno/monitor-640.webp"}/><img src={base+"/media/rediseno/monitor-1200.webp"} width="1200" height="1200" alt="" fetchPriority="high"/></picture>
+          <Boot/>
+        </div>
       </div></header>
-      <section id="redmix"><div className={s.grid}>
+      <Signs/>
+      <section id="redmix" className={s.redmix}><div className={s.grid}>
         <div><p className={s.label}>Antes y después · Redmix</p><h2>¿Dónde pido el hormigón?</h2>
         <p>La primera portada le daba el centro de la escena al logo. En la nueva, el camión en obra muestra qué vende Redmix y el botón para pedir presupuesto se ve apenas entrás.</p>
         <p>Cuando alguien consulta desde la ficha del H21, el mensaje de WhatsApp ya identifica el hormigón que necesita.</p>
         <a className={s.textLink} href={base+"/casos-de-exito/redmix/"}>Ver el proyecto de Redmix <ArrowIcon/></a></div>
         <Compare/>
       </div></section>
+      <Estimate/>
+      <SearchDemo/>
+      <Migration/>
       <Guide/>
       <section><div className={s.wrap}>
-        <p className={s.label}>Cómo trabajamos</p><h2>Lo que ya funciona se cuida.</h2>
+        <p className={s.label}>Cómo trabajamos</p><h2>Del primer boceto al primer pedido.</h2>
         <div className={s.steps}>{[
           ["Antes de diseñar","Buscamos las páginas que ya traen clientes. Armamos un mapa de lo que se queda, lo que cambia de lugar y lo que falta."],
           ["Antes de publicar","Probamos el diseño en el celular con una tarea concreta. Seguimos el pedido hasta que llega al correo o al WhatsApp correcto."],
@@ -58,10 +65,11 @@ export default function Redesign(){
           ["krk-latinoamericana","KRK Latinoamericana","¿Buscás un repuesto o una planta completa?","El menú bilingüe separa la compra de componentes de los proyectos de ingeniería."]
         ].map(([slug,name,question,text])=><a key={slug} href={base+"/casos-de-exito/"+slug+"/"}><img src={base+"/portfolio/assets/thumbLarge-"+slug+".webp"} srcSet={base+"/media/sectores/preview/"+slug+".webp 720w, "+base+"/portfolio/assets/thumbLarge-"+slug+".webp 1100w"} sizes="(max-width:850px) 88vw,42vw" width="1200" height="833" loading="lazy" alt=""/><b>{name} <ArrowIcon/></b><h3>{question}</h3><p>{text}</p></a>)}</div>
       </div></section>
+      <Voices/>
       <section><div className={s.grid}><div><p className={s.label}>Preguntas frecuentes</p><h2>Antes de tocar tu sitio.</h2>
       <a className={s.textLink} href={base+"/posicionamiento-web/"}>Cómo trabajamos el SEO <ArrowIcon/></a></div>
       <div>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
-      <section className={s.close}><div className={s.wrap}><h2>Pasanos el link.</h2><p>Contanos qué tenés que explicar por WhatsApp cada vez que alguien visita tu web. Empecemos por ahí.</p><a className={s.cta} href={contact}>Hablar con Ideamos <ArrowIcon/></a></div></section>
+      <Contact/>
     </main>
     <SharedFooter/>
   </>

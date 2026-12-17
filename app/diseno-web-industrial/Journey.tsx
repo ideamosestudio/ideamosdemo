@@ -24,7 +24,7 @@ export function measure(event: string, params: Record<string, string | number>) 
   if (navigator.doNotTrack==="1") return;
   const sector=document.querySelector<HTMLElement>("main[data-sector]")?.dataset.sector??"industrial";
   const touch=document.querySelector<HTMLElement>("main[data-native-scroll]")?.dataset.touch??"direct";
-  command("event", "industrial_" + event, { sector, ...(event==="contact_intent"?{last_interaction:touch}:{}), ...params, send_to: "G-PZH5K8NS3P" });
+  command("event", (sector==="rediseno"?"rediseno_":"industrial_") + event, { sector, ...(event==="contact_intent"?{last_interaction:touch}:{}), ...params, send_to: "G-PZH5K8NS3P" });
 }
 
 const report: Parameters<typeof useReportWebVitals>[0] = ({name, value, rating}) => {
