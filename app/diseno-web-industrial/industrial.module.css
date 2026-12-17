@@ -762,3 +762,12 @@
 .page .scope:has(details:nth-of-type(1)[open]) .assembly picture:first-child img,.page .scope:has(details:nth-of-type(2)[open]) .assembly picture:nth-child(2) img,.page .scope:has(details:nth-of-type(3)[open]) .assembly picture:nth-child(3) img{filter:brightness(1.23) drop-shadow(0 0 17px #ff681d88)}
 }
 .page #opciones{scroll-margin-top:125px}
+@media(max-width:720px){
+ .page .quotes{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:12px;scrollbar-color:#ff681d transparent}
+ .page .quotes>figure{flex:0 0 90%;scroll-snap-align:start}
+ .page :is(.process,.example,.sectors,.scope,.voices){padding-block:44px}
+ .page .voices .wrap{padding-bottom:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .page .hero .art{background:radial-gradient(ellipse at var(--spot-x,60%) var(--spot-y,48%),#ff66151a,transparent 62%)}
+}

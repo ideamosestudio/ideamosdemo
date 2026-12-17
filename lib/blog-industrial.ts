@@ -1,3 +1,4 @@
+import {planPrices} from "./plan-prices";
 import type { BlogPost } from "./blog";
 
 export const industrialPosts: BlogPost[] = [
@@ -59,7 +60,7 @@ export const industrialPosts: BlogPost[] = [
     "imageAlt": "Calibre y engranaje sobre un plano de fabricación",
     "title": "¿Cuánto cuesta una web industrial en Argentina?",
     "description": "Compará presupuestos de diseño web industrial en Argentina con un ejemplo de costos de carga, mantenimiento, impuestos y alcance del proyecto.",
-    "intro": "Dos estudios te pasan un precio por un catálogo de cien productos. Uno incluye la carga inicial. El otro entrega un sistema vacío y capacita a tu equipo. ¿Cuál te cuesta menos cuando llega el día de publicar?",
+    "intro": `En Ideamos, una web de hasta cuatro páginas a medida parte de ${planPrices[1].price} ARS. Un catálogo industrial se cotiza aparte según las familias de productos, los filtros y las integraciones. Para comparar propuestas, sumá también el trabajo de cargar las fichas.`,
     "sections": [
       {
         "title": "Calculá lo que queda del lado de tu empresa",

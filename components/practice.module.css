@@ -1,0 +1,174 @@
+.practice {
+  margin: 24px 0 32px;
+  padding: 0 0 14px;
+  border-block: 1px solid #9997;
+  color: inherit;
+  font: 16px/1.45 Arial;
+  min-width: 0;
+}
+.practice summary {
+  cursor: pointer;
+  padding: 16px 0 3px;
+  list-style: disclosure-closed;
+  font:
+    800 19px/1.2 "Gilroy ExtraBold",
+    Arial;
+}
+.practice summary::marker {
+  color: #ff681d;
+}
+.practice[open] summary {
+  list-style: disclosure-open;
+}
+.practice small {
+  display: block;
+  margin: 10px 0 16px;
+  font: 14px/1.4 Arial;
+}
+.practice > div:not(.lab) > button {
+  border: 1px solid #888;
+  border-radius: 32px;
+  background: transparent;
+  color: inherit;
+  padding: 10px 14px;
+  min-height: 44px;
+  margin: 0 6px 8px 0;
+  font: 700 15px Arial;
+  cursor: pointer;
+}
+.practice > div:not(.lab) > button[aria-pressed="true"] {
+  background: #ff742e;
+  color: #111;
+  border-color: #ff742e;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: 12px;
+}
+.practice .fields label,
+.practice > label {
+  display: grid;
+  align-content: end;
+  gap: 6px;
+  font: 700 14px/1.4 Arial;
+}
+.practice .fields input,
+.practice > label input {
+  font: 16px Arial;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #999;
+  background: #fff;
+  color: #111;
+  padding: 11px;
+  border-radius: 5px;
+}
+.practice > output {
+  display: block;
+  margin: 15px 0;
+  padding-left: 16px;
+  border-left: 3px solid #ff681d;
+  font: 700 18px/1.5 Arial;
+}
+.lab {
+  --accent: #ff681d;
+  --highlight: #ff843d;
+  --display: "Gilroy ExtraBold", Arial;
+  --paper: #fff;
+  max-width: 590px;
+  margin: auto;
+  color: #fff;
+}
+.lab button {
+  cursor: pointer;
+  color: inherit;
+}
+.lab img,
+.lab svg {
+  max-width: 100%;
+}
+.lab input,
+.lab select,
+.lab textarea {
+  max-width: 100%;
+  min-width: 0;
+  color: #111;
+}
+.lab :is(select, input:not([type="checkbox"]), textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  accent-color: #ff722e;
+  font: 16px Arial;
+  margin: 6px 0;
+}
+.lab :is(select, input:not([type="range"]), textarea) {
+  color: #151515;
+  background: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 10px;
+}
+.lab label,
+.lab summary,
+.lab output {
+  color: #fff;
+}
+.lab summary {
+  cursor: pointer;
+  padding-block: 12px;
+  list-style: none;
+}
+.lab label {
+  min-width: 0;
+}
+.lab :is(p, small) {
+  color: inherit;
+}
+@media (max-width: 440px) {
+  .lab > div {
+    padding: 14px;
+    max-width: 100%;
+  }
+  .lab div:has(> button[aria-label^="Agregar "]) img {
+    width: 30px;
+    height: 30px;
+  }
+  .lab div:has(> button[aria-label^="Agregar "]) span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+  }
+  .lab div:has(> button[aria-label^="Agregar "]) small {
+    font-size: 12px;
+  }
+}
+.practice > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  list-style: none;
+}
+.practice > summary:after {
+  content: "+";
+  color: #ba4400;
+  font-size: 25px;
+}
+.practice[open] > summary:after {
+  content: "−";
+}
+.practice .lab details > summary {
+  list-style: none;
+  padding: 12px 0;
+}
+.practice .lab details > summary:before {
+  content: "+";
+  margin-right: 9px;
+  color: #ff873e;
+}
+.practice .lab details[open] > summary:before {
+  content: "−";
+}

@@ -159,7 +159,7 @@ export default function IndustrialPage() {
           </div>
         </div>
       </section>
-      <Workshop layout={workshopStyle.sheet} id="industrial"/>
+      <More label="Probá cómo armar una consulta técnica"><Workshop layout={workshopStyle.sheet} id="industrial"/></More>
       <Agreement kind={"industrial"}/>
       <div className={s.faq} id="preguntas-industria"><ServiceGuide service="industrial" topics={<Topics target="preguntas-frecuentes"/>}/><Checklist/></div>
       <IndustrialProjects />

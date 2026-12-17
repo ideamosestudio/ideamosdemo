@@ -5,6 +5,7 @@ export default function ModelView({ color }: { color?: number }) {
   const [open, toggle] = useState(false);
   const [status, set] = useState("Cargando vista 3D…");
   const canvas = useRef<HTMLCanvasElement>(null);
+  const zoom=useRef<HTMLInputElement>(null);
   const range = useRef<HTMLInputElement>(null);
   const engine = color === undefined;
   useEffect(() => {
@@ -14,7 +15,7 @@ export default function ModelView({ color }: { color?: number }) {
     import("./product-render")
       .then((m) => {
         if (!alive || !canvas.current || !range.current) return;
-        clean = m.mount(canvas.current, range.current, color);
+        clean = m.mount(canvas.current, range.current, color, zoom.current);
         set(engine ? (matchMedia("(prefers-reduced-motion: reduce)").matches?"Despiece · Arrastrá para girar":"Desplazate para separar las piezas") : "Modelo conceptual · Arrastrá para girar");
       })
       .catch(() => {
@@ -29,6 +30,7 @@ export default function ModelView({ color }: { color?: number }) {
     <div className={s.viewer} data-engine={engine} data-open={open}>
       {open && (
         <>
+          {!engine&&<label className={s.zoom}>Zoom<input type="range" min="100" max="180" step="5" defaultValue="100" ref={zoom}/></label>}
           <canvas aria-label={engine ? "Despiece de un rotor" : "Zapatilla tridimensional"} ref={canvas} />
           <div className={s.controls}>
             <small role="status">{status}</small>

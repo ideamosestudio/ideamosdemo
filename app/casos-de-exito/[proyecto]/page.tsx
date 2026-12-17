@@ -1,3 +1,4 @@
+import Reveal from "../../../components/Reveal";
 import {CaseAngle,CaseInvite} from "../../../components/CaseAngle";
 import Studio from "../../../components/studio/Studio";
 import CaseReading from "../../../components/CaseReading";
@@ -14,6 +15,18 @@ import s from "./case.module.css";
 export const dynamicParams = false;
 export const generateStaticParams = () => studies.map((p) => ({ proyecto: p.slug }));
 type Props = { params: Promise<{ proyecto: string }> };
+const prompts:Record<string,string>={
+ "krk-latinoamericana":"¿Vendés en más de un idioma?",
+ almat:"¿Tus clientes eligen mejor cuando ven el producto instalado?",
+ redmix:"¿Qué información necesita tu equipo para cotizar?",
+ cylsa:"¿Tus clientes buscan por medida o por aplicación?",
+ "mr-ingenieria-estructural":"¿Qué parte de la obra resolvió tu estudio?",
+ "raisa-joyas":"¿Querés una tienda a la altura de tus productos?",
+ "vanesa-klimaszewski":"¿Cómo piden turno tus pacientes?",
+ bogan:"¿Qué proyecto mostrarías en tu primera reunión?",
+ exelsia:"¿Qué podrían resolver tus clientes desde su cuenta?",
+ "el-pampa-hogar":"¿Qué necesita saber alguien antes de comprar en tu tienda?"
+};
 const asset = (path: string) => (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + path;
 async function details({ params }: Props) {
   const { proyecto } = await params;
@@ -66,6 +79,7 @@ export default async function Page(props: Props) {
         style={{ "--ink": ink, "--accent": accent } as React.CSSProperties}
       >
         <header>
+          <div className={s.backdrop} aria-hidden="true" style={{backgroundImage:"url("+asset(image)+")"}}/>
           <div>
             <a href={asset("/casos-de-exito/")}>Proyectos de Ideamos</a>
 
@@ -134,14 +148,14 @@ export default async function Page(props: Props) {
           <article>
             <div>
               <small>{p.slug === "almat" ? "Primer boceto" : "Portada anterior"}</small>
-              <img loading="lazy" alt="Versión anterior" src={asset(before)} />
+              <Reveal before={asset(before)} after={asset(image)} name={p.name} sketch={p.slug==="almat"}/>
             </div>
             <div>
               <h2>
                 {p.slug === "almat" ? "Cómo pedir un presupuesto desde la portada." : "Del logo al camión en obra."}
               </h2>
               <a href={asset("/rediseno-web/?caso=" + p.slug + "#redmix")}>
-                Deslizá para comparar
+                Ver también la versión móvil
               </a>
             </div>
           </article>
@@ -162,6 +176,7 @@ export default async function Page(props: Props) {
         <CaseReading slug={p.slug}/>
         <Studio topic={p.slug}/>
         <nav aria-label="Próximos pasos">
+          <h2>{prompts[p.slug]}</h2>
           <div>
             {guide && <a href={asset("/blog/" + guide.slug + "/")}>{guide.title}</a>}
             <a href={asset("/casos-de-exito/" + next.slug + "/")}>

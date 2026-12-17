@@ -72,11 +72,13 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
   const [list,b,c,d]=values.map(Number);
   const [cut,discount]=useState("0")
   const a=kind==="woocommerce"?list*(1-Number(cut)/100):list
-  const [extra, change] = useState(initial?.slice(4)??(kind === "ads" ? ["80000", "25"] : ["0", "0"]));
+  const [extra, change] = useState(initial?.slice(4,6)??(kind === "ads" ? ["80000", "25"] : ["0", "0"]));
+  const [fees,setFees]=useState(initial?.[6]??"0");
+  const management=kind==="ads"?Number(fees):0;
   const [x, y] = extra.map(Number);
   const extraOk =
     extra.every((v) => v.trim() !== "" && Number.isFinite(+v) && +v >= 0 && +v <= 999999999) &&
-    (kind !== "ads" || (x >= 0.01 && y <= 100));
+    (kind !== "ads" || (x >= 0.01 && y <= 100 && fees!=="" && management>=0 && management<=999999999));
   const more =
     kind === "ads"
       ? ["Margen por venta ($)", "Consultas útiles que compran (%)"]
@@ -97,8 +99,8 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
   useEffect(()=>{if(!send)return
   const ok=valid&&extraOk
   const summary=ok?num(qualified)+" consultas útiles · "+num(qualified*y/100)+" ventas estimadas":"Revisá los importes"
-  send({values:[...values,...extra],label:"Consultas útiles",value:ok?num(qualified):"—",fraction:ok?c*d/10000:0,detail:ok?num(clicks)+" clics · "+num(contacts)+" consultas · "+num(qualified*y/100)+" ventas":summary,report:ok?[...config.fields.map((q,i)=>q+" · "+values[i]),"Margen por venta · "+money(x),"Cierre · "+y+"%",summary,"Margen estimado después de pauta, antes de honorarios · "+money(qualified*y*x/100-a)].join("\n"):undefined})
-  },[send,values,extra,valid,extraOk,qualified,clicks,contacts,c,d,y,x,a,config])
+  send({values:[...values,...extra,fees],label:"Consultas útiles",value:ok?num(qualified):"—",fraction:ok?c*d/10000:0,detail:ok?num(clicks)+" clics · "+num(contacts)+" consultas · "+num(qualified*y/100)+" ventas":summary,report:ok?[...config.fields.map((q,i)=>q+" · "+values[i]),"Margen por venta · "+money(x),"Cierre · "+y+"%",summary,"Honorarios · "+money(management),"Margen tras pauta y honorarios · "+money(qualified*y*x/100-a-management)].join("\n"):undefined})
+  },[send,values,extra,valid,extraOk,qualified,clicks,contacts,c,d,y,x,a,config,fees,management])
   const profit = a - b - (a * c) / 100 - d - x - y;
   const saved = (a * (b - c)) / 60 - d;
   return (
@@ -123,6 +125,7 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
           </label>
         ))}
       </div>
+      {kind==="ads"&&<label>Honorarios mensuales ($)<input type="number" min="0" step="any" value={fees} onChange={ev=>setFees(ev.target.value)}/></label>}
       {kind==="woocommerce"&&<label>Descuento sobre el precio de lista (%)<input type="number" min="0" max="100" value={cut} onChange={e=>discount(e.target.value)}/></label>}
       {kind !== "ia" && (
         <div className={s.fields}>
@@ -196,15 +199,15 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
                 : "Sin ventas estimadas para calcular el costo por venta"}
             </span>
             <span>Ventas estimadas · {num((qualified * y) / 100)}</span>
-            <strong>{money(((qualified * y) / 100) * x - a)}</strong>margen estimado después de la pauta
+            <strong>{money(((qualified * y) / 100) * x - a - management)}</strong>margen estimado después de pauta y honorarios
             <p>
-              Para cubrir {money(a)} de pauta necesitás {Math.ceil(a / x)} ventas con ese margen.
+              Para cubrir {money(a)} de pauta y {money(management)} de honorarios necesitás {Math.ceil((a+management) / x)} ventas con ese margen.
             </p>
             <details className={s.forecast}>
               <summary>Comparar escenarios de cierre</summary>
               <p>
                 Variamos tu cierre un 25% hacia arriba y hacia abajo, con la misma inversión. Saldo tras
-                descontar pauta.
+                descontar pauta y honorarios.
               </p>
               {[0.75, 1, 1.25].map((factor, i) => {
                 const close = Math.min(100, y * factor);
@@ -214,13 +217,12 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
                       {["Conservador", "Base", "Optimista"][i]} · {num(close)}%
                     </b>
                     <meter min="0" max="100" value={close} aria-label="Cierre" />
-                    {money(((qualified * close) / 100) * x - a)}
+                    {money(((qualified * close) / 100) * x - a - management)}
                   </div>
                 );
               })}
               <p>
-                Para cubrir la pauta, el clic puede costar hasta {money((x * c * d * y) / 1000000)} con esas
-                tasas.
+                Con esas tasas, el costo máximo por clic para cubrir pauta y honorarios es {money((x * c * d * y * a) / (1000000 * Math.max(a + management, 0.01)))}.
               </p>
             </details>
             {qualified > 0 ? (
@@ -262,7 +264,7 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
                 config.tag.toLowerCase() +
                 ". " +
                 config.fields.map((label, i) => label + " " + values[i]).join(" · ") +
-                (kind==="woocommerce"?" · Descuento "+cut+"%":"") + (kind === "ia" ? "" : " · " + more.map((label, i) => label + " " + extra[i]).join(" · ")),
+                (kind==="woocommerce"?" · Descuento "+cut+"%":kind==="ads"?" · Honorarios "+money(management):"") + (kind === "ia" ? "" : " · " + more.map((label, i) => label + " " + extra[i]).join(" · ")),
             )
           }
           target="_blank"
@@ -410,8 +412,8 @@ function Search() {
 }
 const checks = [
   [
-    "¿Google muestra la URL correcta al inspeccionarla en Search Console?",
-    "Revisá la indexación y qué dirección eligió Google como canónica.",
+    "¿Encontrás la página correcta al buscar en Google tu marca y el servicio?",
+    "Buscá el título en Google. Si no aparece, pedí que revisen la dirección en Search Console para comprobar si está indexada.",
   ],
   [
     "¿El título menciona el servicio que vendés y la zona que atendés?",

@@ -641,3 +641,20 @@
 }
 .sector[data-sector] .demo input[type=number]{display:block;box-sizing:border-box;max-width:100%;width:100%;min-height:44px;background:#222;color:white; border:1px solid #ffffff70;border-radius:6px;font:16px Arial;padding:10px}
 .sector[data-sector] .demo summary{cursor:pointer;min-height:44px;line-height:1.3;padding:12px 0}
+.panel .row span{min-width:0;overflow-wrap:anywhere}
+.panel .row small{display:block}
+.panel details>summary{cursor:pointer;padding-block:12px}
+@media(max-width:760px){
+ .sector[data-sector]{--space:44px}
+ .sector[data-sector] :is(.demo,.case,.editorial,.questions,.contact){padding-block:42px}
+ .sector[data-sector] .split{row-gap:24px}
+ .sector[data-sector] .hero .art{max-height:68vw}
+ .sector[data-sector] .demo .panel{padding-inline:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sector[data-sector=logistica] .annotation path{animation:shipment 3s linear}
+ @keyframes shipment{from{stroke-dashoffset:165}}
+ .sector[data-sector=empresas-de-ingenieria] .blueprint{animation:drawing 2s ease-out}
+ @keyframes drawing{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}
+.panel .tabs button:focus-visible,.panel summary:focus-visible{outline:3px solid #ff8434;outline-offset:3px}

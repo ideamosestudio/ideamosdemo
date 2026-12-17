@@ -379,3 +379,25 @@
 .page[data-service] .toc{position:relative;top:auto}
 .page[data-service] .hero .wrap h1{text-wrap:balance}
 }
+
+.page[data-service]:is([data-service=ads],[data-service=seo],[data-service=ia],[data-service=sistemas]) .hero.hero{background:radial-gradient(ellipse at 85% 56%,#54240e,transparent 43%),#080809}
+.page[data-service=seo] .hero.hero{background:radial-gradient(ellipse at 85% 56%,#36373a,transparent 47%),#080809}
+.page[data-service=ads] .hero.hero .plate{position:absolute;inset:68px 0 0 32%;height:auto;opacity:.33;mask-image:linear-gradient(90deg,transparent,black)}
+@media(min-width:801px){
+ .page[data-service] .hero.hero .wrap{padding-block:clamp(36px,7svh,88px);min-height:clamp(520px,79svh,790px)}
+ .page[data-service] .hero.hero .wrap>div{width:53%}
+}
+@media(max-width:800px){
+ .page[data-service] .hero.hero .wrap{padding-top:32px}
+ .page[data-service] .hero.hero .wrap h1+p{margin-top:13px}
+ .page[data-service] .hero.hero .plate{height:clamp(225px,64vw,370px)}
+ .page[data-service] .wrap .pair{display:flex;align-items:start;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#ff681d transparent;padding-bottom:12px}
+ .page[data-service] .wrap .pair>a{flex:0 0 87%;scroll-snap-align:start;min-width:0}
+ .page[data-service] :is(.work,.voice,.questions,.end,.demo){padding-block:44px}
+}
+@media(max-width:760px){
+ .page[data-service] .formats{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:4px 0 12px;scrollbar-color:#ff681d transparent}
+ .page[data-service] .formats article{flex:0 0 87%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:start;min-width:0}
+ .page[data-service] .formats .cost{margin-top:auto}
+ .page[data-service] .formats .sketch{width:120px;height:auto;align-self:start}
+}

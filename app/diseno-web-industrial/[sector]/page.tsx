@@ -191,14 +191,14 @@ export default async function Sector(props:Props){
         </div>
       </section>
       {slug==="constructoras" || slug==="empresas-de-ingenieria"
-        ? <>{projectView}{solutions}{discovery}</>
-        : <>{solutions}{discovery}{projectView}</>}
+        ? <>{projectView}{solutions}<More label="Cómo te buscan en Google">{discovery}</More></>
+        : <>{solutions}<More label="Cómo te buscan en Google">{discovery}</More>{projectView}</>}
       {slug==="constructoras"&&<section className={s.comparison} aria-label="Antes y después del sitio de Redmix"><div className={s.inner}><Comparison/></div></section>}
       <aside className={s.reading} aria-label="Guía del sector">
         <div className={s.inner}><span>Guía práctica · Incluye lista de control</span>
           <a href={asset("/blog/"+guide.slug+"/")}>{guide.title}</a></div>
       </aside>
-      <Workshop layout={workshopStyle.sheet} id={slug}/>
+      <More label={({"metalurgicas":"Cómo cotizar el lote","logistica":"Calcular el peso facturable","fabricantes-de-maquinaria":"Comparar dos modelos","constructoras":"Cómo presentar una obra","empresas-de-ingenieria":"Detallar el alcance del cálculo","proveedores-industriales":"Probar referencias equivalentes"} as Record<string,string>)[slug]}><Workshop layout={workshopStyle.sheet} id={slug}/></More>
       <More label="Evaluar mi web y estimar el valor de las consultas"><Tools checks={note.checks} title={item.title} slug={slug}/></More>
       <More label="Qué pasa después de escribirnos"><Approach example={example}/></More>
       <Agreement kind={slug}/>

@@ -623,9 +623,13 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
       unique.add(q.acceptedAnswer.text);
     }
     const imgs=[...main.matchAll(/<img[^>]* src="([^"]+)"/g)];
-    const cards=imgs.filter(([,url])=>url.includes("/portfolio/assets/thumbLarge-"));
+    const cards=[...main.split('data-portfolio=""')[1].split("</section>")[0].matchAll(/<img[^>]* src="([^"]+)"[^>]*>/g)].filter(([,url])=>url.includes("/portfolio/assets/thumbLarge-"));
     const store=file.startsWith("desarrollo-tiendas-woocommerce/");
-    assert.equal(cards.length,pyme?7:store?5:3,file);
+    const portfolioImages=imgs.filter(([,url])=>url.includes("/portfolio/assets/thumbLarge-"));
+    assert.equal(portfolioImages.length,pyme?7:store?5:3,file);
+    const featured=store?"raisa-joya-20261001":file.includes("para-medicos")?"dra-vanesa-klimaszewski":file.includes("para-inmobiliarias")?"ideamos-inmobiliarias-app":null;
+    if(featured) assert.equal(portfolioImages.at(-1)[1],"/portfolio/assets/thumbLarge-"+featured+".webp",file);
+    assert.equal(cards.length,pyme?6:store?4:2,file);
     for(const [,url] of cards){
       const project=portfolio.find(item=>url==="/portfolio/"+item.thumbLarge);
       assert.ok(project,url);
@@ -782,6 +786,7 @@ test("el estudio aparece solo en las páginas nuevas y sus imágenes están disp
     if(!topic)continue;
     assert.ok(path && !topics.has(topic),path);
     topics.add(topic);
+    if(path.startsWith("blog/")) assert.equal((html.match(/data-practice=""/g)??[]).length,1,path);
     assert.equal((html.match(/id="propuesta-inicial"/g)??[]).length,1,path);
     assert.match(html,/Armar mi presupuesto/);
   }

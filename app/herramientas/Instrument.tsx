@@ -138,7 +138,7 @@ export function Save({
         onClick={async () => {
           try {
             const { saveSheet } = await import("../../components/worksheet");
-            await saveSheet(title, feed?.report ?? "");
+            await saveSheet(title, [feed?.label,feed?.value,feed?.detail,"","• Datos de la evaluación",feed?.report,"","• Próximo paso", "Revisá los supuestos con tu equipo antes de tomar decisiones. Los cálculos son orientativos."].filter(v=>v!==undefined).join("\n"));
           } catch {
             tell("No se pudo generar el informe.");
           }
@@ -163,6 +163,7 @@ export function Save({
                   }
                   if (i === 1) {
                     const a = JSON.parse(localStorage.getItem(key) ?? "null");
+                    if (id === "ads" && Array.isArray(a) && a.length === 6) a.push("0");
                     if (
                       !Array.isArray(a) ||
                       a.length !== feed.values.length ||

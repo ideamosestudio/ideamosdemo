@@ -242,7 +242,9 @@ export default function Tools() {
   return (
     <main id="inicio" data-native-scroll className={s.page}>
       <header>
-        <img className={s.desk} alt="" src={base + "/media/blog/materiales.webp"} fetchPriority="high" />
+        <svg className={s.spectrum} viewBox="0 0 640 400" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          {Array.from({length:42},(_,n)=><path key={n} d={`M-40 ${190+n*3} C150 80 180 ${360-n*6} 352 ${172+n*2} S 539 ${20+n*(3+i)} 700 ${220-n*4}`} stroke={n%8===0?"#ff8848":"#fa6b28"} strokeOpacity={n%8===0?.95:.48} strokeWidth={n%8===0?1.8:.7}/>)}
+        </svg>
         <small>Herramientas gratuitas de Ideamos</small>
         <h1>
           Ideamos <em>Lab</em>
@@ -279,7 +281,7 @@ export default function Tools() {
                 ][i]
               }{" "}
             </p>
-            <a href={base + "/" + path + "/"}>{cta}</a>
+            <a href={base + "/" + path + "/"}>{i===5&&feed?.fraction===1?"Evaluar el seguimiento mensual":i===4&&feed?.value==="0 h"?"Revisar el proceso con Ideamos":i===2&&feed?.value==="0"?"Revisar las búsquedas de mi campaña":cta}</a>
             <button
               onClick={async () => {
                 try {

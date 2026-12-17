@@ -58,3 +58,12 @@
 :global(#site-root) .page [data-tool-panel] :is(h2,h3,p,small){text-align:left!important}
 .page [data-tool-panel] .panel [data-hours=lab] h3{font-size:21px}
 }
+.page header{background:radial-gradient(ellipse at 85% 120%,#52240c,transparent 54%),#0c0c0d}
+.page header .spectrum{position:absolute;inset:0 0 0 auto;width:54%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.page header nav{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0;background:transparent;gap:8px}
+.page header nav a{padding:12px 0;border-top:1px solid #fff5;background:none;border-radius:0;scroll-margin-top:88px;font-size:clamp(14px,1.2vw,18px)}
+.page header nav a[aria-current],.page header nav a:hover{border-color:#ff742d;color:#ff955a}
+.page header h1{margin-bottom:6px}
+.page header>a{margin-bottom:20px}
+@media(max-width:850px){.page header nav{grid-template-columns:repeat(3,1fr)}.page header .spectrum{width:74%;opacity:.45}}
+@media(max-width:560px){.page header nav{grid-template-columns:1fr 1fr}.page header nav a{padding-block:8px}.page header .spectrum{height:65%;opacity:.36}}

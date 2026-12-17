@@ -249,3 +249,9 @@
     }
   }
 }
+@media(max-width:700px){
+ .studio[data-studio] .spread{padding-block:38px;gap:20px}
+ .studio[data-studio] .copy h2{font-size:clamp(28px,8vw,36px)!important;margin-block:12px}
+ .studio[data-studio] .copy p{font-size:16px;line-height:1.45}
+ .studio[data-studio] .stage img{max-height:210px;object-fit:contain}
+}

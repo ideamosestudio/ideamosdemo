@@ -67,17 +67,31 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
     const target = document.querySelector("main");
     if (!target) return;
     let tried = false;
+    let origin = "directo";
+    const emit = (event:string) => window.dataLayer?.push({event,pagina:topic,origen:origin});
     const mark = (event: Event) => {
       const el = event.target;
       if (!(el instanceof Element) || navigator.doNotTrack === "1") return;
-      if (
-        el.closest("[data-focus],#prueba,#demo,#catalogo,[data-tool-panel],.work-note,[data-reading]") &&
-        el.closest("button,select,input,textarea")
-      )
-        tried = true;
-      if (el.closest('a[href*="wa.me/"]') && event.type === "click" && tried) {
-        window.dataLayer?.push({ event: "simulacion_a_whatsapp", pagina: topic });
-        tried = false;
+      const click = event.type === "click";
+      const control = el.closest("button,select,input,textarea,summary");
+      const source = el.closest("[data-practice],[data-compare],[data-review],#prueba,#demo,#catalogo,[data-tool-panel],.work-note,[data-reading],[data-focus]");
+      if (source && control && !tried) {
+        tried=true;
+        origin=source.id || (source.hasAttribute("data-compare")?"comparador":"simulador");
+        emit("ideamos_prueba");
+      }
+      if(click && el.closest("[data-portfolio] a,#proyectos article a,[data-studio] button[aria-pressed],a[href*='/casos-de-exito/']")){
+        const link=el.closest("a")?.getAttribute("href")?.split(/[?#]/)[0];
+        origin=link?.split("/").filter(Boolean).pop() || (el.closest("button")?.textContent??"proyecto").slice(0,50);
+        emit("ideamos_proyecto");
+      }
+      if(click && el.closest('a[href*="wa.me/"],a[href^="mailto:"],#hero form button[type=submit]')){
+        if(el.closest("form:invalid")) return;
+        emit(el.closest('a[href^="mailto:"]')?"ideamos_intencion_email":"ideamos_intencion_whatsapp");
+        if(tried && el.closest('a[href*="wa.me/"]')) {
+          window.dataLayer?.push({ event: "simulacion_a_whatsapp", pagina: topic });
+          tried=false;
+        }
       }
     };
     target.addEventListener("click", mark, true);

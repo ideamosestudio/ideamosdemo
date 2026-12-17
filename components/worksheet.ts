@@ -3,6 +3,8 @@ export async function saveSheet(title: string, text: string) {
   const pdf = await PDFDocument.create(),
     bold = await pdf.embedFont(StandardFonts.HelveticaBold),
     regular = await pdf.embedFont(StandardFonts.Helvetica);
+  pdf.setTitle(title);
+  pdf.setAuthor("Ideamos");
   const black = rgb(0.07, 0.07, 0.08),
     orange = rgb(1, 0.37, 0.06);
   const clean = (s: string) =>
@@ -15,6 +17,7 @@ export async function saveSheet(title: string, text: string) {
     const p = pdf.addPage([595, 842]);
     p.drawRectangle({ x: 0, y: 725, width: 595, height: 117, color: black });
     p.drawRectangle({x:40,y:724,width:92,height:4,color:orange})
+    p.drawText("IDEAMOS LAB   /   MATERIAL DE TRABAJO", { x: 300, y: 792, font: bold, size: 9, color: rgb(.85,.85,.85) });
     p.drawText("Ideamos", { x: 40, y: 788, font: bold, size: 17, color: orange });
     p.drawText(clean(title), { x: 40, y: 747, font: bold, size: Math.min(20,510/Math.max(.1,bold.widthOfTextAtSize(clean(title),1))), color: rgb(1, 1, 1) });
     p.drawText("ideamos.com.ar     /     Documento de trabajo", {

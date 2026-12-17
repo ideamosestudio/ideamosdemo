@@ -1,3 +1,4 @@
+import Reveal from "../../components/Reveal";
 import More from "../../components/More";
 import workshopStyle from "../../components/workshop-service.module.css";
 import Workshop from "../../components/Workshop";
@@ -40,10 +41,10 @@ export default function Redesign(){
           <p>Rediseñamos tu web para que sea fácil pedir presupuesto. Cuidamos las páginas que ya te traen clientes.</p>
           <QuickReview/>
         </div>
-        <a className={s.print} href="#redmix">
-          <img src={base+"/media/redmix-despues.webp"} srcSet={base+"/media/redmix-despues-640.webp 640w, "+base+"/media/redmix-despues.webp 1280w"} sizes="(max-width:800px) 90vw,52vw" alt="Portada rediseñada de Redmix" fetchPriority="high"/>
-          <span>Redmix · Compará el antes y el después</span>
-        </a>
+        <div className={s.print}>
+          <Reveal name="Redmix" before={base+"/media/redmix-antes-640.webp"} after={base+"/media/redmix-despues.webp"} priority/>
+          <a href="#redmix"><span>Redmix · Compará el antes y el después</span></a>
+        </div>
       </div></header>
       <BrandCarousel/>
       <nav className={s.jump} aria-label="En esta página"><div className={s.wrap}>
@@ -76,7 +77,7 @@ export default function Redesign(){
       </div></section>
       <Migration/>
       <More label="Cómo leen tu web los asistentes de IA"><SearchDemo/></More>
-      <Workshop layout={workshopStyle.sheet} id="rediseno"/>
+      <More label="Decidí qué conservar de tu web"><Workshop layout={workshopStyle.sheet} id="rediseno"/></More>
       <Agreement kind={"rediseno"}/>
       <section><div className={s.grid}><div><p className={s.label}>Preguntas frecuentes</p><h2>Qué revisar antes de cambiar tu web.</h2>
       <p>Si todavía no tenés una web, conocé nuestro servicio de <a className={s.inline} href={base+"/diseno-web-autoadministrable/"}>diseño web para empresas</a>.</p>

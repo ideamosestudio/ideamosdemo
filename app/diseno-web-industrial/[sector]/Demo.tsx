@@ -93,7 +93,7 @@ function Works(){
       <button onClick={()=>{sequence.stop();setCut(100)}}>Proyecto</button>
     </div>
     <div className={s.caption}><output>{name} · {size}</output><button onClick={()=>{sequence.stop();gallery.current?.showModal()}}>Ampliar</button></div>
-    <button className={s.clear} onClick={async()=>{const {saveSheet}=await import("../../../components/worksheet");await saveSheet("Antecedente de obra", [name,works[i][0]+" · "+size,"Ejemplo para preparar una licitación","Datos que debe confirmar el responsable","• Ubicación, fecha y comitente","• Alcance contratado y tareas ejecutadas","• Responsable técnico y matrícula","• Certificado de recepción y permisos para publicar"].join("\n"))}}>Preparar ficha de obra</button>
+    <button className={s.clear} onClick={async()=>{const {saveSheet}=await import("../../../components/worksheet");await saveSheet("Antecedente de obra", [name,works[i][0]+" · "+size,"Ejemplo para preparar una licitación","• Material adjunto","Vista del proyecto y esquema estructural. Confirmar los derechos de uso.","• Alcance de ejemplo","Antecedente de cálculo estructural. Identificar por separado a quien ejecutó la obra.","• Datos que debe confirmar el responsable","• Ubicación, fecha y comitente","• Alcance contratado y tareas ejecutadas","• Responsable técnico y matrícula","• Certificado de recepción y permisos para publicar"].join("\n"))}}>Preparar ficha de obra</button>
     <dialog className={s.gallery} ref={gallery} aria-label="Galería de MR Ingeniería">
       <button onClick={()=>gallery.current?.close()}>Cerrar</button>
       <img src={media+key+(cut<50?1:0)+".webp"} alt={name} width="760" height="450" loading="lazy"/>
@@ -129,6 +129,7 @@ function Motor(){
     </div>
     <label>Serie de ejemplo<select value={serial} onChange={e=>setSerial(e.target.value)}><option>R-210</option><option>R-211</option><option>Sin placa</option></select></label>
     <output><strong>{serial==="Sin placa"?"Solicitar foto y medidas a posventa":serial+" / "+["RD","RT","ES"][index]+" · "+parts[index][0]}</strong> · {parts[index][1]}</output>
+    <p aria-live="polite">{serial==="Sin placa"?"El equipo queda pendiente de identificación.":index===1?"Ejemplo de posventa · El rotor se comparte entre R-210 y R-211.":"Ejemplo de posventa · La pieza cambia según la serie. Confirmá la placa antes de pedirla."}</p>
   </>;
 }
 
@@ -148,6 +149,12 @@ function Structure(){
     <div className={s.tabs}>{["Bases","Pórticos","Cubierta"].map((name,i)=><button key={name} aria-pressed={layers[i]} onClick={()=>{sequence.stop();toggle(layers.map((v,n)=>i===n?!v:v))}}>{layers[i]?"✓ ":""}{name}</button>)}</div>
     <button className={s.clear} onClick={()=>sequence.run([1,2,3].map(n=>()=>toggle([true,n>1,n>2])),900)}>Construir por etapas</button>
     <output>{layers.filter(Boolean).length} de 3 capas visibles · Modelo conceptual</output>
+    <details><summary>Ver ejemplo de memoria técnica</summary>
+      <p>Nave industrial · Documentación del estudio</p>
+      {["Fundaciones · Plano de replanteo y reacciones en apoyos.","Pórticos · Esquema de uniones y memoria de cálculo.","Cubierta · Disposición de correas y detalles de fijación."].map((line,i)=>layers[i]&&<p key={line}>{line}</p>)}
+      {!layers.some(Boolean)&&<p>Activá una capa para ver su documentación.</p>}
+      <small>Ejemplo de alcance. El cálculo definitivo requiere datos del terreno, cargas y revisión profesional.</small>
+    </details>
   </>;
 }
 
@@ -164,23 +171,25 @@ function Cart(){
   function importRows(){
    const next=catalog.map(()=>0),missing:string[]=[];
    for(const item of batch.split(/[;,\n]/).map(v=>v.trim()).filter(Boolean)){
-    const i=catalog.findIndex(x=>clean(x)===clean(item));
+    const i=catalog.findIndex((x,i)=>clean(x)===clean(item)||clean(aliases[i])===clean(item));
     if(i<0)missing.push(item);else next[i]++;
    }
    if(missing.length){warn("Revisá estas referencias antes de reemplazar el pedido · "+missing.join(", "));return}
    if(!next.some(Boolean)){warn("Pegá al menos un código.");return}
    search("");setQty(next);warn("Pedido actualizado. Ajustá las cantidades si hace falta.");
   }
-  const list=catalog.map((label,i)=>({label,i})).filter(x=>clean(x.label).includes(clean(term)));
+  const aliases=["REF-A30","REF-A44","REF-MT","REF-G70"];
+  const list=catalog.map((label,i)=>({label,i})).filter(x=>clean(x.label).includes(clean(term))||clean(aliases[x.i]).includes(clean(term)));
   return <>
     <label>Buscar por nombre o código<input type="search" list="referencias-demo" value={term} placeholder="Ej. AR-300" onChange={e=>search(e.target.value)}/></label>
+    <small>Probá con AR300 o con su referencia interna REF-A30. Los códigos internos son ilustrativos.</small>
     <datalist id="referencias-demo">{catalog.map(item=><option value={item} key={item}/>)}</datalist>
     <details className={s.bulk}><summary>Armar un pedido desde una lista</summary>
     <label>Un código por línea. Si se repite, sumamos otra unidad.
     <textarea maxLength={460} rows={3} value={batch} onChange={e=>{fill(e.target.value);warn("")}} placeholder={"AR300\nGD-700 R2"}/></label>
     <button onClick={importRows}>Reemplazar pedido</button><p role="status">{warning}</p></details>
-    {!list.length && <p>Sin coincidencias. Probá con «AR».</p>}
-    {list.map(({label,i})=><div key={label} className={s.row}><img src={media+"editorial/cyl"+i+".webp"} width="60" height="60" alt="" loading="lazy"/><span>{label}<br/><small className={s.unit}>$ {prices[i].toLocaleString("es-AR")} c/u</small></span>
+    {!list.length && <p>{clean(term)==="ar30o"?"¿Quisiste escribir AR-300? Revisá el último cero.":"Sin coincidencias. Probá con «AR»."}</p>}
+    {list.map(({label,i})=><div key={label} className={s.row}><img src={media+"editorial/cyl"+i+".webp"} width="60" height="60" alt="" loading="lazy"/><span>{label}<br/><small className={s.unit}>{aliases[i]} · </small><small className={s.unit}>$ {prices[i].toLocaleString("es-AR")} c/u</small></span>
       <button aria-label={"Quitar "+label} disabled={!qty[i]} onClick={()=>setQty(qty.map((q,n)=>n===i?q-1:q))}>−</button>{qty[i]}
       <button aria-label={"Agregar "+label} onClick={()=>setQty(qty.map((q,n)=>n===i?q+1:q))}>+</button></div>)}
     <small>Descuento sobre el pedido completo. Desde 4 unidades, 5&nbsp;%. Desde 10, 10&nbsp;%.</small>

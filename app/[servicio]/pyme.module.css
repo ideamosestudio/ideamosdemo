@@ -90,3 +90,7 @@
 .needs .tiles h3{border:0;padding:0;max-width:17ch;text-wrap:balance}
 @media(max-width:620px){.needs .tiles a{grid-template-columns:minmax(0,1fr) 30%;gap:0 16px}.needs .tiles img{aspect-ratio:3/4;align-self:start}.needs .tiles span{margin-top:14px}}
 .receipt a.consult{display:inline-flex;align-items:center;font:800 16px var(--face);background:#ff732b;color:#111;padding:14px 20px;min-height:48px;border-radius:32px;margin-top:20px}
+@media(max-width:760px){
+ .voices .voicesGrid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:12px;scrollbar-color:#ff681d transparent}
+ .voices .voicesGrid figure{flex:0 0 90%;scroll-snap-align:start;min-width:0}
+}

@@ -87,7 +87,7 @@ export const editorial = {
     scope: "Auditoría puntual o gestión mensual de SEO",
     compare:
       "Una auditoría sirve si tu equipo puede ejecutar las correcciones. La gestión mensual suma implementación, contenido y revisión de consultas con ventas.",
-    cost: "Cotizamos según la cantidad de plantillas, mercados y tareas de implementación. Acordamos fechas para las entregas y medimos la evolución sin prometer una fecha de posicionamiento.",
+    cost: "Primero relevamos las páginas y búsquedas actuales. Después corregimos los problemas prioritarios y comparamos clics y consultas mes a mes. Acordamos fechas para las entregas y medimos la evolución sin prometer una fecha de posicionamiento.",
   },
   ia: {
     label: "Calculá el ahorro",
@@ -123,7 +123,7 @@ export const editorial = {
     scope: "Integrar el sistema actual o desarrollar uno propio",
     compare:
       "Si tu ERP resuelve la operación y solo falta pasar datos, evaluá una integración. Si los permisos y aprobaciones viven fuera del sistema, probá un módulo propio.",
-    cost: "Estimamos por circuito, permisos y migración. Para fijar el primer hito, elegimos una orden real y acordamos qué debe poder hacer cada área antes de pasar a producción.",
+    cost: "Cotizamos el primer circuito por separado. Antes de empezar dejamos por escrito quién recibe el código, quién administra los permisos y qué incluyen los respaldos y el mantenimiento.",
   },
 };
 export type Service = keyof typeof editorial;

@@ -103,3 +103,12 @@
 .saved>div>div{border-left:2px solid #ff681d;padding-left:10px}
 .lab[data-kind=sistemas] .card details summary{cursor:pointer;padding:18px 0;font:700 16px var(--face)}
 .lab[data-kind=sistemas] .card button:disabled{opacity:.55;cursor:default}
+.checkup{padding:20px 7%;background:#171719;color:white;font:16px/1.5 Arial}
+.checkup>*{max-width:890px;margin:0 auto}
+.checkup summary{cursor:pointer;display:block;list-style:none;padding:14px 0;font:800 clamp(19px,2vw,29px)/1.2 'Gilroy ExtraBold',Arial}
+.checkup summary:after{content:"+";float:right;color:#ff783a}
+.checkup[open] summary:after{content:"−"}
+.checkup label{display:flex;gap:12px;border-bottom:1px solid #ffffff33;padding-block:13px;cursor:pointer}
+.checkup input{accent-color:#ff732d;flex:none;width:20px;height:20px}
+.checkup output,.checkup a{display:block;margin-block:20px}
+.checkup a{color:#ff955a;text-decoration:underline;text-underline-offset:5px}

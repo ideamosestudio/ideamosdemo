@@ -1,7 +1,7 @@
 import * as T from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 const tau = 2 * Math.PI;
-export function mount(canvas: HTMLCanvasElement, range: HTMLInputElement, color?: number) {
+export function mount(canvas: HTMLCanvasElement, range: HTMLInputElement, color?: number, zoom?:HTMLInputElement|null) {
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
   renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -237,6 +237,7 @@ export function mount(canvas: HTMLCanvasElement, range: HTMLInputElement, color?
     const t = motion ? T.MathUtils.clamp((innerHeight * 0.54 - rect.top) / h, 0, 1) : 0.72;
     camera.aspect = w / h;
     camera.position.z = engine ? 8.5 : Math.max(5.15, 7.2 / camera.aspect);
+    camera.zoom = zoom ? Number(zoom.value)/100 : 1;
     camera.updateProjectionMatrix();
     group.rotation.set(
       engine ? 0.64 : 0.32,
@@ -269,12 +270,14 @@ export function mount(canvas: HTMLCanvasElement, range: HTMLInputElement, color?
     }
   };
   range.oninput = update;
+  if(zoom) zoom.oninput = update;
   if (engine) window.addEventListener("scroll", update, { passive: true });
   return () => {
     active = false;
     resize.disconnect();
     window.removeEventListener("scroll", update);
     cancelAnimationFrame(frame);
+    if(zoom) zoom.oninput=null;
     canvas.onpointerdown = canvas.onpointermove = range.oninput = null;
     group.traverse((o) => {
       if (o instanceof T.Mesh) {

@@ -1,3 +1,4 @@
+import GuidePractice from "./GuidePractice";
 import {nextSteps} from "../lib/guide-actions";
 import { notes } from "../lib/field-notes";
 import GuideFile from "./GuideFile";
@@ -224,6 +225,7 @@ export default function BlogView({
             </aside>
             <article className="blog-article" aria-label={title}>
               {!note && cover}
+              {note && <GuidePractice id={id}/>}
               {post.sections.map((s, i) => (
                 <section key={s.title} id={`seccion-${i + 1}`}>
                   <h2>{s.title}</h2>

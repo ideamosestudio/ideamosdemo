@@ -568,3 +568,9 @@
  .migration summary{padding:12px 0}
  .transfer{max-width:460px}
 }
+@media(max-width:760px){
+ .page .films{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:12px;scrollbar-color:#ff681d transparent}
+ .page .films article{flex:0 0 90%;scroll-snap-align:start}
+ .page .films .project img{max-width:68px;height:auto}
+ .page .hero .print span{padding-right:0}
+}

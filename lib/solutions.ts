@@ -122,7 +122,7 @@ export const solutions:Solution[]=[
 {
  slug:"agencia-google-ads",art:"ads",parent:"marketing",title:"Agencia de",accent:"Google Ads",
  description:"Gestión de campañas de Google Ads en Argentina. Revisamos búsquedas, anuncios, páginas de destino y costo por consulta calificada junto con ventas.",
- opening:"¿Cuánto te cuesta conseguir una consulta?",intro:"Gestionamos tus campañas y seguimos cada consulta con tu equipo de ventas. Así podés decidir en qué búsquedas conviene invertir.",action:"Revisar mis campañas",
+ opening:"¿Cuánto te cuesta conseguir una consulta?",intro:"¿Pagás por clics o conseguís clientes? Revisamos los anuncios y seguimos las consultas con tu equipo para decidir dónde invertir.",action:"Revisar mis campañas",
  demo:"¿Pagarías por este clic?",prompt:"Imaginá que instalás aberturas a medida en Rosario. Probá tres búsquedas antes de definir una campaña.",
  options:[
  ["Pedir precio","“cotizar ventanas de aluminio Rosario”","La búsqueda coincide con la oferta y la zona. Llevaríamos el anuncio a una página que explique instalación, medidas y cómo pedir presupuesto."],

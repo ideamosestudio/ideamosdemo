@@ -1,0 +1,274 @@
+"use client";
+import { useState } from "react";
+import dynamic from "next/dynamic";
+import s from "./practice.module.css";
+import { planPrices } from "../lib/plan-prices";
+const Demo = dynamic(() => import("../app/diseno-web-industrial/[sector]/Demo"), {
+  loading: () => <p role="status">Cargando ejemplo…</p>,
+});
+const sector = {
+  "cotizar-corte-laser-bajo-plano": ["metalurgicas", "Probá el corte y adjuntá un plano de ejemplo"],
+  "ficha-de-obra-para-licitaciones": ["constructoras", "Elegí una obra y descargá su ficha"],
+  "catalogo-de-repuestos-por-serie": ["fabricantes-de-maquinaria", "Identificá el repuesto por serie"],
+  "portfolio-de-calculo-estructural": ["empresas-de-ingenieria", "Explorá la estructura por capas"],
+  "buscador-por-codigo-industrial": ["proveedores-industriales", "Buscá AR300 o pegá tu lista de ejemplo"],
+  "cotizador-de-fletes-por-corredor": ["logistica", "Compará rutas, peso y volumen"],
+} as const;
+const examples: Record<string, string[][]> = {
+  "como-aparecer-en-chatgpt": [
+    ["Pregunta", "¿Qué empresas reparan bombas en Pilar?"],
+    ["Fuente", "Contrastá cada empresa citada con su página de servicio y su cobertura vigente."],
+    [
+      "Comprobación",
+      "Guardá la pregunta y la fecha. Probá otra vez y anotá si cambió la fuente. Una mención aislada no garantiza visibilidad.",
+    ],
+  ],
+  "cuando-desarrollar-sistema-a-medida": [
+    ["Una persona", "Si hay un solo responsable y pocas excepciones, probá validar los campos de la planilla."],
+    [
+      "Proceso estándar",
+      "Si necesitás stock y facturación, probá primero importar diez pedidos a un sistema existente.",
+    ],
+    [
+      "Reglas propias",
+      "Si dos áreas aprueban precios por cliente con excepciones, probá ese circuito en un prototipo antes de contratar todo.",
+    ],
+  ],
+  "integrar-tokko-broker-con-tu-web": [
+    ["En Tokko", "Ejemplo P-304 · Venta en Palermo. Confirmá que la cuenta permita leer propiedades y fotos."],
+    [
+      "En la ficha",
+      "P-304 · 3 ambientes · Palermo. Al quitar la propiedad de publicación verificá que se retire también de los resultados.",
+    ],
+    [
+      "En ventas",
+      "Quiero visitar P-304. Enviá referencia y URL. Confirmá con el CRM si admite el alta de contactos y cómo evita duplicados.",
+    ],
+  ],
+  "como-conseguir-clientes-industriales": [
+    ["Búsqueda", "Rodillos de acero de 600 mm en Rosario."],
+    ["Consulta", "Necesito 20 unidades. ¿Pueden entregar en Rosario el viernes?"],
+    [
+      "Presupuesto",
+      "Ventas confirma diámetro, eje y fecha. Registrá el origen y el valor de la oferta para evaluar esa búsqueda.",
+    ],
+  ],
+  "como-aparecer-en-chatgpt-proveedores-industriales": [
+    ["Ficha ambigua", "Rodillo reforzado de gran resistencia. Falta saber si sirve para la cinta."],
+    [
+      "Ficha comprobable",
+      "Ejemplo R600 · Acero · Largo 600 mm · Diámetro 76 mm. Adjuntá la revisión vigente del plano y la carga admisible verificada.",
+    ],
+    [
+      "Verificación",
+      "Pedí al asistente el diámetro y la fuente. Si confunde diámetro con largo, corregí las etiquetas de la tabla.",
+    ],
+  ],
+  "catalogo-tecnico-web-o-pdf": [
+    ["En la web", "R600 · 600 mm · Acero. Filtrá por largo y consultá disponibilidad con la referencia incluida."],
+    [
+      "En el PDF",
+      "R600 · Revisión B. El plano acotado viaja al taller con fecha, tolerancias y enlace a la ficha vigente.",
+    ],
+  ],
+  "digitalizar-ventas-industriales-b2b": [
+    ["Por correo", "Ventas copia 12 referencias a mano y espera que depósito indique qué falta."],
+    [
+      "En el portal",
+      "El comprador recupera el pedido anterior. El sistema valida precios y reserva 11 referencias.",
+    ],
+    ["Excepción", "Falta una pieza. Consultá si acepta un envío parcial antes de confirmar la entrega."],
+  ],
+};
+const money = (value: number) => "$ " + value.toLocaleString("es-AR", { maximumFractionDigits: 0 });
+function Estimate({ id }: { id: string }) {
+  const ads = id === "cuanto-invertir-google-ads",
+    ai = id === "cuanto-cuesta-automatizar-con-ia",
+    industrial = id === "cuanto-cuesta-una-web-industrial-en-argentina",
+    compare = id === "woocommerce-vs-tiendanube";
+  const [pick, select] = useState(0);
+  const [inputs, change] = useState<string[]>([]);
+  const [amount, save] = useState("500000");
+  const base = Number(planPrices[2].price.replace(/\D/g, ""));
+  const presets = ai
+    ? [
+        [300, 150, 100, 900],
+        [600, 300, 100, 900],
+        [1200, 600, 160, 1350],
+      ]
+    : ads
+      ? [
+          [80000, 25, 10],
+          [25000, 20, 8],
+          [140000, 15, 5],
+        ]
+      : [[0]];
+  const [units, benefit, fixed, setup] = presets[pick];
+  const fields: [string, number][] = ai
+    ? [
+        ["Tareas al mes", units],
+        ["Valor recuperable por tarea ($)", (benefit * 1000) / units],
+        ["Operación mensual ($)", fixed * 1000],
+        ["Implementación ($)", setup * 1000],
+      ]
+    : ads
+      ? [
+          ["Margen por venta ($)", units],
+          ["Consultas que compran (%)", benefit],
+          ["Visitas que consultan (%)", fixed],
+          ["Honorarios mensuales ($)", 0],
+          ["Ventas objetivo por mes", 5],
+        ]
+      : industrial
+        ? [
+            ["Productos", 100],
+            ["Minutos por ficha", 30],
+            ["Costo por hora ($)", 15000],
+          ]
+        : compare
+          ? [
+              ["WooCommerce · Inicio ($)", 0],
+              ["Gastos mensuales ($)", 0],
+              ["Tiendanube · Inicio ($)", 0],
+              ["Gastos mensuales ($)", 0],
+            ]
+          : [
+              ["Desarrollo ($)", base],
+              ["Gastos mensuales ($)", 30000],
+              ["Comisiones mensuales ($)", 0],
+            ];
+  const values = fields.map(([, def], i) => inputs[i] ?? String(def));
+  const [a, b, c, d, e] = values.map(Number),
+    ok = values.every(
+      (v, i) => v !== "" && Number.isFinite(+v) && +v >= 0 && +v <= (ads && (i === 1 || i === 2) ? 100 : 1e10),
+    );
+  const net = a * b - c,
+    limit = Math.max(0, ((a * e - d) * b) / 100);
+  const result = ai
+    ? net > 0
+      ? money(net) + " por mes · Recupero en " + Math.ceil(d / net) + " meses"
+      : "El ahorro no cubre la operación"
+    : ads
+      ? e > 0
+        ? "Pauta máxima para " +
+          e +
+          " ventas · " +
+          money(Math.max(0, a * e - d)) +
+          " · Tope por clic " +
+          money((limit * c) / 100 / e)
+        : "Ingresá al menos una venta"
+      : industrial
+        ? money((a * b * c) / 60) +
+          " de carga interna · " +
+          ((a * b) / 60).toLocaleString("es-AR", { maximumFractionDigits: 1 }) +
+          " h"
+        : compare
+          ? "WooCommerce " + money(a + 12 * b) + " · Tiendanube " + money(c + 12 * d)
+          : money(a + 12 * (b + c)) + " el primer año";
+  return (
+    <>
+      {ai || ads ? (
+        <div>
+          {(ai
+            ? ["Poco volumen", "Volumen medio", "Alto volumen"]
+            : ["Instalaciones", "Reparaciones", "Proyectos"]
+          ).map((t, i) => (
+            <button
+              type="button"
+              key={t}
+              aria-pressed={pick === i}
+              onClick={() => {
+                select(i);
+                change([]);
+              }}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {compare && (
+        <p>
+          Ingresá los importes de ambas propuestas, incluidas comisiones, extensiones y soporte. Compará el total
+          anual en la misma moneda.
+        </p>
+      )}
+      <div className={s.fields}>
+        {fields.map(([label], i) => (
+          <label key={i}>
+            {compare && i === 1
+              ? "WooCommerce · Mensual ($)"
+              : compare && i === 3
+                ? "Tiendanube · Mensual ($)"
+                : label}
+            <input
+              type="number"
+              min={0}
+              step="any"
+              value={values[i]}
+              onChange={(event) => change(values.map((v, n) => (i === n ? event.target.value : v)))}
+            />
+          </label>
+        ))}
+      </div>
+      <output>
+        {!ok
+          ? "Revisá los importes y porcentajes."
+          : ads && (!b || !c)
+            ? "Con una tasa de cero no hay ventas."
+            : result}
+      </output>
+      {industrial && (
+        <label>
+          Extra por contratar la carga ($)
+          <input type="number" min="0" value={amount} onChange={(ev) => save(ev.target.value)} />
+          {ok && amount !== "" && +amount >= 0 && (
+            <span>
+              {(a * b * c) / 60 === +amount
+                ? "Ambas opciones cuestan lo mismo."
+                : "Diferencia a favor de " +
+                  ((a * b * c) / 60 > +amount ? "tercerizar" : "hacerlo internamente") +
+                  " · " +
+                  money(Math.abs((a * b * c) / 60 - Number(amount)))}
+            </span>
+          )}
+        </label>
+      )}
+      {ads && (
+        <small>Topes de equilibrio antes de impuestos y otros gastos. Para tener ganancia, invertí menos.</small>
+      )}
+    </>
+  );
+}
+export default function GuidePractice({ id }: { id: string }) {
+  const [open, toggle] = useState(false),
+    [pick, set] = useState(0);
+  const demo = sector[id as keyof typeof sector],
+    steps = examples[id];
+  return (
+    <details data-practice="" className={s.practice} onToggle={(e) => toggle(e.currentTarget.open)}>
+      <summary>{demo?.[1] ?? (steps ? "Ver un ejemplo paso a paso" : "Hacé la cuenta con tus datos")}</summary>
+      <small>Ejemplo ilustrativo · Los datos quedan en tu navegador</small>
+      {demo ? (
+        open && (
+          <div className={s.lab}>
+            <Demo slug={demo[0]} />
+          </div>
+        )
+      ) : steps ? (
+        <>
+          <div>
+            {steps.map(([label], i) => (
+              <button key={label} type="button" aria-pressed={i === pick} onClick={() => set(i)}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <output>{steps[pick][1]}</output>
+        </>
+      ) : (
+        <Estimate id={id} />
+      )}
+    </details>
+  );
+}

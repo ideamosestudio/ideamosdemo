@@ -1,0 +1,158 @@
+.scene {
+  position: absolute;
+  right: max(6vw, (100vw - 1320px)/2);
+  width: min(39vw, 564px);
+  top: calc(50% + 8px);
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: white;
+  font: 16px/1.45 Arial;
+  perspective: 960px;
+}
+.scene small {
+  display: block;
+  font:
+    700 11px/1.4 Poppins,
+    Arial;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #ff955a;
+}
+.scene strong {
+  display: block;
+  font:
+    800 clamp(24px, 2.3vw, 38px) / 1.07 "Gilroy ExtraBold",
+    Arial;
+  letter-spacing: -0.03em;
+  margin: 11px 0;
+}
+.search {
+  transform: rotateY(-9deg);
+  filter: drop-shadow(0 20px 24px #0008);
+}
+.query {
+  padding: 15px 22px;
+  border-radius: 40px;
+  background: #fff;
+  color: #171717;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 12px 0;
+  font-weight: 600;
+}
+.query i {
+  width: 17px;
+  height: 17px;
+  border: 2px solid #e54f00;
+  position: relative;
+  border-radius: 100%;
+  flex: none;
+}
+.query i:after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 2px;
+  transform: rotate(45deg);
+  bottom: -3px;
+  right: -6px;
+  background: #e54f00;
+}
+.result,
+.letter > div {
+  padding: clamp(20px, 2vw, 32px);
+  border-radius: 16px;
+  background: linear-gradient(115deg, #28282a, #141415);
+  border: 1px solid #fff3;
+  box-shadow: 0 22px 46px #0006;
+}
+.result span,
+.letter span {
+  color: #dedddb;
+}
+.letter > div:first-child {
+  background: #faf6f1;
+  color: #181818;
+  width: 90%;
+  transform: rotate(-4deg);
+}
+.letter > div:first-child small {
+  color: #984000;
+}
+.letter > div + div {
+  width: 85%;
+  margin: -14px 0 0 auto;
+  position: relative;
+  transform: rotate(2deg);
+}
+.letter b {
+  display: flex;
+  justify-content: space-between;
+  font:
+    800 24px "Gilroy ExtraBold",
+    Arial;
+  margin: 9px 0;
+}
+.letter i {
+  font-style: normal;
+}
+.erp {
+  transform: rotateY(-12deg) rotateX(4deg);
+}
+.scene .erp img {
+  display: block;
+  width: 100%;
+  border-radius: 9px;
+  box-shadow: 0 35px 55px #000a;
+  max-height: 46svh;
+  object-fit: cover;
+  object-position: top;
+}
+.erp small {
+  margin-top: 14px;
+  color: #eee;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .letter > div + div,
+  .result {
+    animation: arrive 0.8s 0.35s both cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      translate: 0 22px;
+    }
+  }
+}
+@media (max-width: 800px) {
+  .scene {
+    order: 2;
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: min(86%, 460px);
+    margin: 25px auto 88px;
+    font-size: 14px;
+  }
+  .search {
+    transform: none;
+  }
+  .result,
+  .letter > div {
+    padding: 16px;
+  }
+  .scene strong {
+    font-size: 22px;
+  }
+  .query {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  .letter b {
+    font-size: 20px;
+  }
+  .scene small {
+    font-size: 10px;
+  }
+}

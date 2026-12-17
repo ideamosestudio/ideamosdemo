@@ -77,9 +77,9 @@ export type Kind = keyof typeof offers;
 type Pair = [Kind, Project, Project];
 const sets: Record<string, Pair> = {
   pymes: ["web", "supercoffee", "gama-seguridad"],
-  inmobiliarias: ["catalog", "almat", "sphere-design"],
-  salud: ["web", "berenice-cura", "grosz-training-web"],
-  woocommerce: ["store", "gravedad-store", "3dfact"],
+  inmobiliarias: ["catalog", "ideamos-inmobiliarias-app", "aurea-propiedades"],
+  salud: ["web", "dra-vanesa-klimaszewski", "psicoterapia-pyp"],
+  woocommerce: ["store", "raisa-joya", "el-pampa-hogar"],
   ads: ["ads", "calltruck-web", "gama-seguridad"],
   seo: ["seo", "stroma", "aquapuel"],
   sistemas: ["system", "glix", "ivess-reggieri-pedidos-demo"],
@@ -99,7 +99,7 @@ const sets: Record<string, Pair> = {
   cylsa: ["catalog", "mayorista-2020", "krk-latinoamericana"],
   "mr-ingenieria-estructural": ["catalog", "sabater-ingenieria-demo", "sphere-design"],
   "raisa-joyas": ["store", "mirtatulaj", "el-pampa-hogar"],
-  "vanesa-klimaszewski": ["web", "psicoterapia-pyp", "grosz-training-web"],
+  "vanesa-klimaszewski": ["web", "psicoterapia-pyp", "dra-vanesa-klimaszewski"],
   bogan: ["web", "almat", "sphere-design"],
   exelsia: ["system", "glix", "ivess-reggieri-pedidos-demo"],
   "el-pampa-hogar": ["store", "editorial-argenta", "raisa-joya"],

@@ -11,3 +11,5 @@
 .viewer[data-engine=false] .controls{bottom:0}
 .viewer[data-engine=false] .controls small{font:12px Arial;letter-spacing:0;color:#fff;text-transform:none}
 @media(max-width:600px){.viewer[data-engine=true] .controls small{font-size:12px}.viewer.viewer.viewer button{font-size:13px;padding:8px 12px}}
+.viewer .zoom{display:flex;position:absolute;align-items:center;gap:6px;top:5%;left:4%;font:700 13px Arial;color:white}
+.viewer .zoom input{width:clamp(55px,15vw,94px);height:32px;padding:0;margin:0;accent-color:#ff681d}

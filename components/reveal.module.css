@@ -1,0 +1,71 @@
+.compare {
+  position: relative;
+  aspect-ratio: 16/9;
+  isolation: isolate;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px #0004;
+  border: 1px solid #ffffff38;
+}
+:global(#site-root) .compare.compare img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  box-shadow: none;
+  mix-blend-mode: normal;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+}
+.compare i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: #ff681d;
+}
+.compare i:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background:
+    linear-gradient(90deg, transparent 42%, #111 42% 46%, transparent 46% 54%, #111 54% 58%, transparent 58%)
+      center/100% 14px no-repeat,
+    #ff681d;
+  box-shadow: 0 5px 18px #0005;
+}
+.compare b {
+  position: absolute;
+  left: 3%;
+  bottom: 5%;
+  background: #090909dc;
+  color: white;
+  border-radius: 24px;
+  padding: 5px 9px;
+  font: 700 12px Arial;
+}
+.compare b.after {
+  left: auto;
+  right: 3%;
+}
+.compare input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.compare:focus-within {
+  outline: 3px solid #ff8733;
+  outline-offset: 4px;
+}
