@@ -46,9 +46,9 @@ export default function FieldNote({ id, note }: { id: string; note: string[] }) 
       <h3>{note[0]}</h3>
       <p>{note[1]}</p>
       <ol>
-        {note.slice(2).map((v, i) => (
+        {note.slice(2).map((v) => (
           <li key={v}>
-            <span>0{i + 1}</span>
+
             {v}
           </li>
         ))}

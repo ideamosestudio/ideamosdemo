@@ -718,3 +718,13 @@ test("seis herramientas enlazables y guía comercial en las páginas de servicio
     if(path==="diseno-web-industrial"||path==="desarrollo-tiendas-woocommerce")assert.match(html,/Despiece 3D|Girar 360°/);
   }
 });
+
+test("el sitio evita la numeración editorial con ceros iniciales", async () => {
+  const xml = await readFile(new URL("sitemap.xml", out), "utf8");
+  for (const [, url] of xml.matchAll(/<loc>(.*?)<\/loc>/g)) {
+    const path = new URL(url).pathname.slice(1);
+    const html = await readFile(new URL(path + "index.html", out), "utf8");
+    const page = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>|<!-- -->/gi, "");
+    assert.equal(/>\s*(?:PLAN )?0[1-9](?:\s*<|\s+[·—/])/.test(page), false, path || "home");
+  }
+});

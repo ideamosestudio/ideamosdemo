@@ -59,10 +59,10 @@ export default function Agreement({ kind }: { kind: string }) {
           </a>
         </div>
         <div>
-          {terms.map(([q, a], i) => (
+          {terms.map(([q, a]) => (
             <details key={q} name="contratacion">
               <summary>
-                <span>0{i + 1}</span>
+
                 {q}
               </summary>
               <p>{a}</p>

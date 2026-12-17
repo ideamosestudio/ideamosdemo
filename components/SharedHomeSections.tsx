@@ -44,7 +44,7 @@ export function HeroLogoTrack() {
 
 export function HeroChrome() {
   return <>
-    <div className="tech-frame frame-left"><i/><span>34°36&apos;S</span><b>001</b></div>
+    <div className="tech-frame frame-left"><i/><span>34°36&apos;S</span></div>
     <div className="tech-frame frame-right"><i/><span>DIGITAL SYSTEMS</span><b>2026</b></div>
     <div className="data-line line-a"><span>STRATEGY</span><i/></div>
     <div className="data-line line-b"><span>RESULTS</span><i/></div>

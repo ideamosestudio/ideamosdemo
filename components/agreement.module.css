@@ -5,11 +5,11 @@
 .guide.guide p{font:17px/1.5 Arial;color:#444;margin:16px 0;max-width:43ch}
 .guide.guide a,.context button{display:flex;gap:10px;align-items:center;width:fit-content;min-height:46px;font:800 16px var(--display);color:#161616;border:0;border-bottom:1px solid #ed6016;background:none;text-decoration:none;cursor:pointer}
 .guide details{border-top:1px solid #15151533}
-.guide.guide summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:26px 1fr 20px;gap:12px;align-items:center;padding:18px 0;font:800 clamp(18px,1.45vw,22px)/1.2 var(--display)}
+.guide.guide summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1fr 20px;gap:12px;align-items:center;padding:18px 0;font:800 clamp(18px,1.45vw,22px)/1.2 var(--display)}
 .guide summary::-webkit-details-marker{display:none}
 .guide summary span{font:13px monospace;color:#a83b07}
 .guide summary:after{content:"+";color:#b43b00}
 .guide details[open] summary:after{content:"−"}
-.guide details p{margin:0 0 24px 38px}
+.guide details p{margin:0 0 24px 0}
 .context{margin-top:24px;padding:20px;background:white}
 @media(max-width:800px){.guide>div{grid-template-columns:100%;gap:30px}.guide.guide p{font-size:16px}.guide.guide summary{gap:6px}}

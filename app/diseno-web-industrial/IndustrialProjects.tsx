@@ -110,9 +110,7 @@ export default function IndustrialProjects() {
       <span className={s.rule} />
     {ready && <div className={s.controls}>
       <button type="button" aria-label="Proyecto anterior" onClick={() => move(-1)}><ArrowIcon direction="left"/></button>
-      <span className={s.counter} aria-live={paused ? "polite" : "off"} aria-atomic="true">
-        <b>0{active+1}</b> / 0{total}<span className={s.sr}>{projects[active].name}</span>
-      </span>
+      <span className={s.sr} aria-live={paused ? "polite" : "off"} aria-atomic="true">{projects[active].name}</span>
       <button type="button" aria-label="Proyecto siguiente" onClick={() => move(1)}><ArrowIcon direction="right"/></button>
       {!reduced && <button type="button" aria-label={paused ? "Reanudar carrusel" : "Pausar carrusel"} onClick={() => setPaused(!paused)}>
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={paused ? "M7 4v16l13-8Z" : "M6 5h4v14H6zM14 5h4v14h-4z"}/></svg>

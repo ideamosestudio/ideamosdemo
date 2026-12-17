@@ -167,7 +167,7 @@ export default function Tools() {
         <div>
           <div>
             <small>
-              0{i + 1} / 06 · {label}
+              {label}
             </small>
             <h2>{title}</h2>
             <p>Trabajá con datos de ejemplo o con tus números. El enlace comparte solo la herramienta.</p>

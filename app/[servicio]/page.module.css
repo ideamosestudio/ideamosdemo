@@ -48,7 +48,6 @@
 .process ol{list-style:none;grid-template-columns:repeat(3,1fr);padding:0}
 .process li{border-top:1px solid #cecdc9;padding-top:23px;position:relative}
 .process li:before{content:"";position:absolute;top:-2px;left:0;width:38px;height:3px;background:var(--orange)}
-.process li span{display:block;color:#ab3900;font:700 14px monospace;margin-bottom:21px}
 .questions .wrap{align-items:start}
 .questions details{border-top:1px solid #c2c1bd}
 .questions summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:23px 0;font:800 clamp(20px,1.6vw,26px)/1.2 var(--face);letter-spacing:-.02em;list-style:none}
@@ -103,8 +102,7 @@
  .heading{align-items:flex-start;flex-direction:column;gap:15px}
  .pair{gap:42px;margin-top:22px}
  .pair h3{margin-top:20px}
- .process li{padding:20px 0 0 46px}
- .process li span{position:absolute;left:0;top:24px}
+ .process li{padding:20px 0 0}
  .questions summary{font-size:19px;padding:18px 0}
  .end .heading{align-items:flex-start;gap:25px}
  .end nav{margin-top:32px;padding-top:22px;gap:6px;padding-right:45px}

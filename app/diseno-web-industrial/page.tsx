@@ -141,7 +141,7 @@ export default function IndustrialPage() {
           <div><p className={s.label}>Diseño web por sector</p>
             <h2 id="rubro">¿En qué industria trabajás?</h2>
           </div>
-          <div>{sectors.map((item,i)=><a key={item.slug} href={asset(sectorPath(item.slug))}><small>0{i+1}</small>{item.name}<ArrowIcon /></a>)}</div>
+          <div>{sectors.map((item)=><a key={item.slug} href={asset(sectorPath(item.slug))}>{item.name}<ArrowIcon /></a>)}</div>
         </div>
       </section>
       <section className={s.scope} id="alcance">
@@ -150,8 +150,8 @@ export default function IndustrialPage() {
           <div>
             <p className={s.label}>Qué incluye</p>
             <h2>Tu web industrial, <br/>pieza por pieza.</h2>
-            {scope.map(([title, copy], i) => <details key={title} name="industrial-scope">
-              <summary><span>0{i+1}</span>{title}</summary>
+            {scope.map(([title, copy]) => <details key={title} name="industrial-scope">
+              <summary>{title}</summary>
               <p>{copy}</p>
             </details>)}
           </div>

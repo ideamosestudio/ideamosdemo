@@ -62,8 +62,8 @@ export default function ProposalAdditions() {
           <div><p className={s.eyebrow}>CÓMO TRABAJAMOS</p><h2 id="proposal-process">De la primera charla<br /><em>a tu próxima web.</em></h2></div>
           <p>Cuatro etapas para avanzar con claridad.<br />Sin necesitar que tengas todo resuelto desde el principio.</p>
         </header>
-        <ol className={s.steps}>{steps.map(([title, copy, outcome], i) => <li key={title}>
-          <div className={s.stepTop}><span>0{i + 1}</span></div>
+        <ol className={s.steps}>{steps.map(([title, copy, outcome]) => <li key={title}>
+          <div className={s.stepTop} aria-hidden="true"><span /></div>
           <h3>{title}</h3><p>{copy}</p><span className={s.stepOutcome}>{outcome}</span>
         </li>)}</ol>
         <div className={s.start}><p><strong>¿Por dónde arrancamos?</strong> Contanos qué hace tu empresa y qué querés mejorar. Con eso podemos empezar.</p><a href={WHATSAPP_URL} className="cta-glow primary"><span>Quiero una asesoría sin cargo</span></a></div>

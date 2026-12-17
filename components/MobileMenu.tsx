@@ -156,7 +156,7 @@ export default function MobileMenu({ items, logoSrc }: MobileMenuProps) {
         <ol>
           {items.map((item, index) => <li key={item.href} style={{ "--menu-index": index } as React.CSSProperties}>
             <a href={item.href} onClick={(event) => navigateAfterClose(event, item.href)}>
-              <small>{String(index + 1).padStart(2, "0")}</small>
+
               <span>{item.label}</span>
             </a>
           </li>)}

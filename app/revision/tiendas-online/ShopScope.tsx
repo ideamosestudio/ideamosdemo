@@ -17,8 +17,8 @@ export default function ShopScope() {
         <h2 id="shop-scope-title">Tu tienda. Tu operación.<br/><em>Un alcance claro.</em></h2>
         <p>No elegimos funciones por cantidad. Definimos lo que necesitás para vender, administrar y acompañar a tus clientes.</p>
       </header>
-      <div className={s.cards}>{scope.map(([title, description], i) => <article key={title}>
-        <span className={s.number} aria-hidden="true">0{i + 1}</span><h3>{title}</h3><p>{description}</p>
+      <div className={s.cards}>{scope.map(([title, description]) => <article key={title}>
+        <h3>{title}</h3><p>{description}</p>
       </article>)}</div>
       <details className={s.choice}>
         <summary>¿Una plataforma existente o un desarrollo a medida?<span aria-hidden="true">+</span></summary>

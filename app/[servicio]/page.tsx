@@ -85,7 +85,7 @@ export default async function Landing(props:Props){
  const method=<section className={s.process}><div className={s.wrap}>
     {story&&<figure className={s.desk}><img src={base+"/media/blog/"+(["ia","ads","seo"].includes(d.art)?"materiales":"boceto")+".webp"} width="506" height="289" loading="lazy" alt="Ilustración del proceso de diseño"/><figcaption>{({inmobiliarias:"La referencia de la propiedad tiene que viajar con la consulta.",salud:"Especialidad, cobertura y turnos antes de pedir datos al paciente.",woocommerce:"El comprador debería conocer el total antes de pagar.",ads:"La página tiene que responder a lo que prometió el anuncio.",seo:"Una buena página resuelve la duda que trajo al lector.",sistemas:"Probamos qué pasa si dos personas reservan la última unidad.",ia:"Cada tarea automática necesita una salida para los casos dudosos."})[d.art as Service]}</figcaption></figure>}
     <p className={s.label}>Cómo trabajamos</p><h2>{d.method}</h2>
-    <ol>{d.steps.map(([title,body],i)=><li key={title}><span>0{i+1}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
+    <ol>{d.steps.map(([title,body])=><li key={title}><h3>{title}</h3><p>{body}</p></li>)}</ol>
    </div></section>;
  const blocks={work,example,process:method,voice:story&&voice&&<section className={s.voice}>
     <div className={s.wrap}>

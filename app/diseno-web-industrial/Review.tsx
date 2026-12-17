@@ -70,8 +70,8 @@ export default function Review({slug="industrial",title="empresas industriales",
      </div>
      <div className={s.problems}>
        <strong>¿Qué te pasa hoy?</strong>
-       {problems.map(([issue,solution],i)=><details key={issue} name="problema">
-         <summary><span>0{i+1}</span>{issue}</summary><p>{solution}</p>
+       {problems.map(([issue,solution]) =><details key={issue} name="problema">
+         <summary>{issue}</summary><p>{solution}</p>
        </details>)}
      </div>
    </div>

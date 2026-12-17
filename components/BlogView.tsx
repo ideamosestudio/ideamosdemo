@@ -205,9 +205,6 @@ export default function BlogView({
               {!note && cover}
               {post.sections.map((s, i) => (
                 <section key={s.title} id={`seccion-${i + 1}`}>
-                  <span className="blog-section-number" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                   <h2>{s.title}</h2>
                   {s.paragraphs.map((p) => (
                     <p key={p}>{p}</p>

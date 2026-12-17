@@ -59,9 +59,7 @@ export default async function Page(props: Props) {
         <header>
           <div>
             <a href={asset("/casos-de-exito/")}>Proyectos de Ideamos</a>
-            <small>
-              {String(number + 1).padStart(2,"0")} / {studies.length}
-            </small>
+
             <h1>
               {p.name}
               <em>.</em>
@@ -115,9 +113,9 @@ export default async function Page(props: Props) {
               ))}
             </div>
             <ol>
-              {steps.map((t, i) => (
+              {steps.map((t) => (
                 <li key={t}>
-                  <em>0{i + 1}</em> {t}
+                   {t}
                 </li>
               ))}
             </ol>

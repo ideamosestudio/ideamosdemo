@@ -157,7 +157,6 @@ export default function ReviewInternalPage({ page, additions, evidence, guideCon
       if (section.visual === "xtreme") {
         return <Fragment key={`${section.title}-${sectionIndex}`}>
         <section className={`service-section service-visual service-xtreme ${page.hideSectionIndexes ? "without-service-index" : ""} ${page.sharedSectionBackground ? "shared-section-bg" : ""}`}>
-          {!page.hideSectionIndexes && <div className="service-index">0{sectionIndex + 2} — IDEAMOS <i /></div>}
           <header className="service-heading">
             <p>{section.eyebrow}</p>
             <h2>{section.title === "Creamos webs que generan\nconfianza y oportunidades"
@@ -182,7 +181,6 @@ export default function ReviewInternalPage({ page, additions, evidence, guideCon
       if (section.visual === "wilde") {
         return <Fragment key={`${section.title}-${sectionIndex}`}>
         <section className={`service-section design-problems ${page.sharedSectionBackground ? "shared-section-bg" : ""}`}>
-          {!page.hideSectionIndexes && <div className="service-index">0{sectionIndex + 2} — IDEAMOS <i /></div>}
           <header className="service-heading">
             <p>{section.eyebrow}</p>
             <h2>{section.title}</h2>
@@ -190,10 +188,9 @@ export default function ReviewInternalPage({ page, additions, evidence, guideCon
           </header>
           <div className="design-problems-layout">
             {section.items && <div className="design-problems-list">
-              {section.items.map((item, index) => <article key={item.title}>
+              {section.items.map((item) => <article key={item.title}>
                 <i />
                 <div>
-                  {!section.hideItemNumbers && <small>{String(index + 1).padStart(2, "0")}</small>}
                   <h3>{item.title}</h3>
                   <p>{item.copy}</p>
                 </div>
@@ -210,7 +207,6 @@ export default function ReviewInternalPage({ page, additions, evidence, guideCon
 
       return <section key={`${section.title}-${sectionIndex}`} className={`service-section ${section.dark ? "dark" : ""} ${section.contact ? "service-contact" : ""} ${section.variant === "benefits" ? "service-benefits" : ""} ${page.sharedSectionBackground ? "shared-section-bg" : ""}`}>
           {section.variant === "benefits" && <DarkGridBackground />}
-          {!page.hideSectionIndexes && <div className="service-index">0{sectionIndex + 2} — {section.dark ? "STRATEGY" : "IDEAMOS"} <i /></div>}
           <header className="service-heading">
             <p>{section.eyebrow}</p>
             <h2>{section.title}</h2>
@@ -219,7 +215,6 @@ export default function ReviewInternalPage({ page, additions, evidence, guideCon
           </header>
           {section.items && <div className={`service-items ${section.variant === "benefits" ? "service-benefits-grid" : ""}`}>
             {section.items.map((item, index) => <article key={item.title}>
-              {!section.hideItemNumbers && <small>{String(index + 1).padStart(2, "0")}</small>}
               {section.variant === "benefits"
                 ? <span className={`benefit-motion benefit-motion-${index + 1}`} aria-hidden="true"><i/><i/><i/><i/></span>
                 : <i />}

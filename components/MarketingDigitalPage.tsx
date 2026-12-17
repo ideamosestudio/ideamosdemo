@@ -146,7 +146,7 @@ export default function MarketingDigitalPage() {
       </header>
       <div className="md-method-layout">
         <DeviceMedia src="/media/marketing-modulo.webp" alt="Sitio institucional de Grupo Módulo" contain />
-        <div className="md-method-list">{method.map(([title, copy], index) => <article key={title}><small>0{index + 1}</small><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div>
+        <div className="md-method-list">{method.map(([title, copy]) => <article key={title}><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div>
       </div>
       <div className="md-double-actions"><Action>Quiero una asesoría sin cargo</Action><Action>Quiero contactar un experto</Action></div>
     </section>

@@ -10,9 +10,9 @@ export default function Approach({example}:{example:string}) {
   return <section id="proceso" className={s.approach} aria-labelledby="pasos">
     <div>
       <h2 id="pasos">¿Qué pasa después de escribirnos<span>?</span></h2>
-      <ol>{stages.map(([image,title,body],i)=><li key={title}>
+      <ol>{stages.map(([image,title,body]) =><li key={title}>
         <img src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/industrial/"+image+".webp"} loading="lazy" decoding="async" width="360" height="360" alt=""/>
-        <div><span aria-hidden="true">0{i+1}</span><strong>{title}</strong></div>
+        <div><strong>{title}</strong></div>
         {body}
       </li>)}</ol>
     </div>

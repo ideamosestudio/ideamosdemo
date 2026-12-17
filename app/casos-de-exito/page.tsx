@@ -72,7 +72,7 @@ export default function Page() {
     </section>
     </LightGridFrame>
 
-    <section className={s.index}><h2>Decisiones de diseño<span>.</span></h2><div>{studies.map((p,i)=><a key={p.slug} href={asset("/casos-de-exito/"+p.slug+"/")}><span>{String(i+1).padStart(2,"0")}</span><b>{p.name}</b><small>{p.category}</small></a>)}</div></section>
+    <section className={s.index}><h2>Decisiones de diseño<span>.</span></h2><div>{studies.map((p)=><a key={p.slug} href={asset("/casos-de-exito/"+p.slug+"/")}><b>{p.name}</b><small>{p.category}</small></a>)}</div></section>
     <PortfolioSection />
 
     <LightGridFrame className="cases-light-grid">

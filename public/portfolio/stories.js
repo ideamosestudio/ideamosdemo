@@ -9,7 +9,6 @@
   function update() {
     active = panels.reduce((best,p,i) => Math.abs(p.getBoundingClientRect().left-track.getBoundingClientRect().left) < Math.abs(panels[best].getBoundingClientRect().left-track.getBoundingClientRect().left) ? i : best, 0);
     dots.forEach((dot,i) => {if(i===active)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current')});
-    section.querySelector('.story-position').textContent = String(active+1).padStart(2,'0')+' / '+String(panels.length).padStart(2,'0');
     panels.forEach((panel,i) => {panel.inert = i!==active});
   }
   function select(index) {

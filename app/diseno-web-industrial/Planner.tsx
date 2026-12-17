@@ -77,7 +77,7 @@ export default function Planner({profiles, goals, company, selected}: Props) {
   return <section className={s.tools} id="cotizador" aria-label="Presupuesto y diagnóstico">
     <div className={s.wrap}>
       <div className={s.config}>
-        <p className={s.label}>Cotizá tu web · {step === 4 ? "Resumen" : "Paso 0" + (step + 1) + " / 04"}</p>
+        <p className={s.label}>Cotizá tu web · {step === 4 ? "Resumen" : "Paso " + (step + 1) + " de 4"}</p>
         <h2 tabIndex={-1} ref={heading}>{questions[step] ?? "Tu propuesta preliminar"}</h2>
         {step < 4 ? <>
           {step === 3 && <p>Elegí todas las que quieras o seguí para definirlas con el equipo.</p>}

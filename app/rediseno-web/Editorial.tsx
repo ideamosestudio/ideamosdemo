@@ -31,7 +31,7 @@ export function Migration(){
  return <section id="migracion" className={s.migration}><div className={s.grid}>
  <div><p className={s.label}>Migración web</p><h2>¿Qué pasa con tu SEO cuando cambiás de web?</h2>
  <div className={s.vault}><img loading="lazy" width="460" height="460" src={base+"/media/rediseno/caja.webp"} alt=""/><div>Inventario<i/>Respaldo<i/>Prueba</div></div></div>
- <div>{safeguards.map(([title,text],i)=><details name="proteccion" key={title} open={i===0}><summary><b>0{i+1}</b>{title}</summary><p>{text}</p></details>)}</div>
+ <div>{safeguards.map(([title,text],i)=><details name="proteccion" key={title} open={i===0}><summary>{title}</summary><p>{text}</p></details>)}</div>
  </div></section>
 }
 export function Voices(){

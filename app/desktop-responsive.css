@@ -314,7 +314,7 @@
   #site-root .shops-red-cta{min-width:0;width:min(100%,330px)}
   #site-root .shops-phone{transform:scale(1.18)}
 
-  #site-root .md-method-list article{grid-template-columns:36px 1fr;gap:16px}
+  #site-root .md-method-list article{grid-template-columns:1fr;gap:16px}
   #site-root .md-method-list h3,
   #site-root .pw-benefit-list h3{font-size:18px}
   #site-root .md-method-list p,

@@ -11,7 +11,7 @@ test("Portfolio aparece como enlace rastreable en los menús de escritorio y mó
     for (const className of ["nav-links desktop-navigation", "mobile-menu-nav"]) {
       const nav = html.match(new RegExp(`<nav class="${className}"[^>]*>([\\s\\S]*?)<\\/nav>`))?.[1];
       assert.ok(nav, `${slug}: ${className}`);
-      assert.match(nav, /<a href="(?:\/[^"\s]+)?\/portfolio\/"[^>]*>(?:<small>05<\/small><span>)?Portfolio/);
+      assert.match(nav, /<a href="(?:\/[^"\s]+)?\/portfolio\/"[^>]*>(?:<span>)?Portfolio/);
       assert.equal((nav.match(/<a /g) ?? []).length, 5);
     }
   }
