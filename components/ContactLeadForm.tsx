@@ -75,6 +75,7 @@ export default function ContactLeadForm({service,context}:{service?:string;conte
     if (honeypot) {
       form.reset();
       startedAt.current = now;
+      if(service) form.dispatchEvent(new Event("lead-finished",{bubbles:true}));
       setStatus("success");
       setFeedback("Recibimos tu mensaje y te responderemos a la brevedad.");
       return;
@@ -95,6 +96,7 @@ export default function ContactLeadForm({service,context}:{service?:string;conte
     const recentSubmission = getRecentSubmission();
 
     if (recentSubmission && now - recentSubmission.submittedAt < DUPLICATE_WINDOW_MS && recentSubmission.fingerprint === payloadFingerprint) {
+      if(service) form.dispatchEvent(new Event("lead-finished",{bubbles:true}));
       setStatus("success");
       setFeedback("Esta consulta ya fue enviada. Te responderemos a la brevedad.");
       return;
@@ -135,6 +137,7 @@ export default function ContactLeadForm({service,context}:{service?:string;conte
       saveRecentSubmission({ fingerprint: payloadFingerprint, submittedAt: Date.now() });
       form.reset();
       startedAt.current = Date.now();
+      if(service) form.dispatchEvent(new Event("lead-finished",{bubbles:true}));
       setStatus("success");
       setFeedback("Recibimos tu mensaje y te responderemos a la brevedad.");
       if(navigator.doNotTrack!=="1")window.dataLayer?.push({

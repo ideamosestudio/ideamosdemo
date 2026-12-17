@@ -251,3 +251,41 @@
 .page[data-service=sistemas] .hero:before{background-image:radial-gradient(#ff90423d 1px,transparent 1px);background-size:20px 20px}
 .page[data-service=ia] .hero{background:radial-gradient(ellipse at 82% 65%,#53210d 0%,#170e0a 27%,#070707 60%)}
 .pair h3 img.doctor{width:clamp(44px,5vw,62px);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 28%;flex:none;border-radius:50%}
+.page .edition{background:#fff;border-block:1px solid #16161615}
+.edition .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10%;align-items:start}
+.edition h2{max-width:17ch}
+.edition ul{list-style:none;padding:0;margin:24px 0 14px}
+.edition li{display:flex;align-items:start;gap:19px;border-top:1px solid #15151529;padding:19px 0;font:16px/1.5 Arial}
+.edition li svg{color:#c64706}
+.edition b{display:block;font:800 18px/1.3 var(--face);margin-bottom:5px}
+.edition a,.reads a{border-bottom:1px solid #c44711}
+.reads{margin-top:28px}
+.reads a{display:grid;grid-template-columns:auto 1fr auto;gap:16px;padding:14px 0;border-color:#1414142b}
+.reads img{display:block;object-fit:cover;border-radius:6px}
+.reads svg{color:#c34403}
+.desk{float:right;margin:0 0 30px 7%;width:29%}
+.desk img{width:100%;height:auto;display:block}
+.desk figcaption{font:13px/1.5 Arial;color:#555;margin-top:9px}
+.process ol{clear:both}
+.page:not([data-service=pymes]) .process{border-top:1px solid #0002}
+.page[data-service=woocommerce] .work{background:#f8f6f2;color:#141414}
+.page[data-service=woocommerce] .work .label{color:#444}
+.page[data-service=woocommerce] .work .pair a{background:none;padding:0;border-radius:0;color:#111}
+.page[data-service=woocommerce] .work .pair a p{color:#444}
+.page[data-service=woocommerce] .caseLabel{color:#ac3900}
+.page[data-service=woocommerce] .work a:not(.cta):hover{color:#a83600}
+.page[data-service=woocommerce] .work .pair a>div{box-shadow:0 15px 36px #33140013;border-radius:5px}
+.page[data-service=woocommerce] [id="prueba"]{border-top:1px solid #1112}
+.page[data-service=inmobiliarias] .hero{background:linear-gradient(90deg,#050505f7,#090909a6 46%,#0001 78%),var(--villa) center / cover}
+.page[data-service=inmobiliarias] .hero:before,.page[data-service=salud] .hero:before{display:none}
+.page[data-service=salud] .hero{background:linear-gradient(#070707 0 68px,transparent 68px),linear-gradient(90deg,#fbfaf7 36%,#fbfaf7ce 50%,transparent 72%),var(--clinic) 67% center / cover}
+.page[data-service=woocommerce] .hero{background:radial-gradient(ellipse at 80% 54%,#673216,#1a100b 35%,#080808 65%)}
+.page[data-service=woocommerce] .hero:before{background:none}
+@media(max-width:800px){
+.edition .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
+.desk{float:none;width:100%;margin:0 0 28px}
+.desk img{height:180px;object-fit:cover}
+.reads img{width:72px;height:54px}
+.page[data-service=inmobiliarias] .hero{background:linear-gradient(#090909 0%,#080808e6 35%,#06060644 70%,#090909),var(--villa) 69% bottom / auto 70% no-repeat,#090909}
+.page[data-service=salud] .hero{background:linear-gradient(#080808 0 68px,#fbfaf7 68px 50%,transparent 78%),var(--clinic) 70% bottom / auto 52% no-repeat,#fbfaf7}
+}

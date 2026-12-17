@@ -102,7 +102,22 @@ function Walk({ kind }: { kind: keyof typeof flow }) {
         <small>{stage}</small>
         {i < 2 && (
           <div className={s.serp}>
-            <i aria-hidden="true" /> {kind === "ads" ? "service de calderas Belgrano" : "bombas para riego"}
+            <i aria-hidden="true" />
+            <span>{kind === "ads" ? "service de calderas Belgrano" : "bombas para riego"}</span>
+          </div>
+        )}
+        {kind === "seo" && (
+          <div className={s.rank}>
+            Simulación de posición <b>12 a 6</b>
+            <svg width="74" height="26" viewBox="0 0 74 26" aria-hidden="true">
+              <path
+                d="M1 24L17 16L27 19L45 8L59 11L72 2"
+                stroke="#ff772d"
+                strokeWidth="2"
+                fill="none"
+                pathLength="1"
+              />
+            </svg>
           </div>
         )}
         <strong>{title}</strong>
@@ -120,11 +135,6 @@ export default function Showcase({ art }: { art: string }) {
   if (art === "salud")
     return (
       <div className={s.photo} data-photo="1">
-        <img
-          src={base + "/media/servicios/consulta.webp"}
-          alt="Consultorio ilustrativo"
-          fetchPriority="high"
-        />
         <div>
           <small>Consultorio · Ejemplo</small>
           <strong>Medicina familiar</strong>

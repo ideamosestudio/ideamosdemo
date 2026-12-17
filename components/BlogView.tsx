@@ -14,7 +14,8 @@ export default function BlogView({ post, category }: { post?: BlogPost; category
   const title = post?.title ?? category?.title ?? "Ideas para tu próxima web";
   const description = post?.intro ?? category?.description ?? "Guías prácticas para tomar mejores decisiones sobre el diseño web de tu empresa y tu tienda online. Sin vueltas: qué preparar, qué preguntar y cómo empezar.";
   const path = post ? `/blog/${post.slug}/` : category ? `/blog/${category.slug}/` : "/blog/";
-  const posts = blogPosts.filter(p => p !== post && (!topic || p.category === topic.slug));
+  const candidates = blogPosts.filter(p => p !== post && (!topic || p.category === topic.slug));
+  const posts = post ? [...candidates.filter(p=>p.service?.slug===post.service?.slug),...candidates.filter(p=>p.service?.slug!==post.service?.slug)].slice(0,3) : candidates;
   const crumbs = [{ name: "Inicio", path: "/" }, { name: "Blog", path: "/blog/" }];
   if (topic) crumbs.push({ name: topic.title, path: `/blog/${topic.slug}/` });
   if (post) crumbs.push({ name: post.title, path });
@@ -40,12 +41,12 @@ export default function BlogView({ post, category }: { post?: BlogPost; category
           <figure className="blog-cover"><img src={href(post.image)} srcSet={imageSet(post)} sizes="(max-width:800px) calc(100vw - 48px), 740px" alt={post.imageAlt} width="1200" height="686" loading="lazy" decoding="async" /></figure>
           {post.sections.map((s, i) => <section key={s.title} id={`seccion-${i + 1}`}><span className="blog-section-number" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h2>{s.title}</h2>{s.paragraphs.map(p => <p key={p}>{p}</p>)}{s.checklist && <div className="blog-checklist"><h3>Tu lista de verificación</h3><ul>{s.checklist.map(item => <li key={item}>{item}</li>)}</ul></div>}</section>)}
           {post.source && <p className="blog-source">Fuente técnica · <a href={post.source.url}>{post.source.label}</a>.</p>}
-          <aside className="blog-cta">{post.sector&&<GuideFile post={post}/>}{relatedCase && <a href={href("/casos-de-exito/"+relatedCase.image+"/")}>Caso {relatedCase.name} · {relatedCase.subject}</a>}<h2>{post.category === "tiendas-online" ? "Preparemos tu tienda online" : "Pensemos la web de tu empresa"}</h2><p>Contanos qué necesitás y qué tenés preparado. Podemos ayudarte a definir el alcance y los próximos pasos.</p>{post.sector ? <a href={href("/diseno-web-industrial/"+post.sector+"/")}>Probá la demo de tu sector</a> : post.industrial ? <a href={href("/diseno-web-industrial/#cotizador")}>Pedí un presupuesto para tu web industrial</a> : <a href={href(topic!.service)}>Conocé nuestro servicio de {post.category === "tiendas-online" ? "tiendas online" : "diseño web"}</a>}<a href={href("/portfolio/")}>Explorá proyectos de nuestro portfolio</a><a href={href("/contacto/")}>Hablemos de tu proyecto</a></aside>
+          <aside className="blog-cta">{post.sector&&<GuideFile post={post}/>}{relatedCase && <a href={href("/casos-de-exito/"+relatedCase.image+"/")}>Caso {relatedCase.name} · {relatedCase.subject}</a>}<h2>{post.service?.label ?? (post.category === "tiendas-online" ? "Preparemos tu tienda online" : "Pensemos la web de tu empresa")}</h2><p>Contanos qué necesitás y qué tenés preparado. Podemos ayudarte a definir el alcance y los próximos pasos.</p>{post.service ? <a href={href("/"+post.service.slug+"/")}>Explorá el servicio y probá la demo</a> : post.sector ? <a href={href("/diseno-web-industrial/"+post.sector+"/")}>Probá la demo de tu sector</a> : post.industrial ? <a href={href("/diseno-web-industrial/#cotizador")}>Pedí un presupuesto para tu web industrial</a> : <a href={href(topic!.service)}>Conocé nuestro servicio de {post.category === "tiendas-online" ? "tiendas online" : "diseño web"}</a>}<a href={href("/portfolio/")}>Explorá proyectos de nuestro portfolio</a><a href={href("/contacto/")}>Hablemos de tu proyecto</a></aside>
         </article>
       </div>}
       <section className="blog-list" aria-labelledby="blog-list-title"><h2 id="blog-list-title">{post ? "Seguí leyendo" : "Guías para decidir con claridad"}</h2><div className="blog-cards">{posts.map((p, i) => <article key={p.slug}>
         <img className="blog-card-image" src={href(p.image)} srcSet={imageSet(p)} sizes="(max-width:800px) calc(100vw - 96px), 500px" alt={p.imageAlt} width="1200" height="686" loading={!post && i === 0 ? "eager" : "lazy"} decoding="async" />
-        <p className="blog-eyebrow">{p.category === "tiendas-online" ? "TIENDAS ONLINE" : "DISEÑO WEB"}</p><h3><a href={href(`/blog/${p.slug}/`)}>{p.title}</a></h3><p>{p.description}</p></article>)}</div></section>
+        <p className="blog-eyebrow">{p.service?.label ?? (p.category === "tiendas-online" ? "TIENDAS ONLINE" : "DISEÑO WEB")}</p><h3><a href={href(`/blog/${p.slug}/`)}>{p.title}</a></h3><p>{p.description}</p></article>)}</div></section>
     </main>
     <SharedFooter />
   </div>;

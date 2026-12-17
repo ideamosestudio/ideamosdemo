@@ -15,7 +15,7 @@ test('all application pages constrain base URLs, embedded objects and form desti
   assert.match(html, /http-equiv="Content-Security-Policy"/i, file.pathname);
   assert.match(html, /base-uri (?:'|&#x27;)self(?:'|&#x27;)/, file.pathname);
   assert.match(html, /object-src (?:'|&#x27;)none(?:'|&#x27;)/, file.pathname);
-  if (file.pathname.endsWith('/portfolio/404.html')) {
+  if (file.pathname.endsWith('/portfolio/404.html') || file.pathname.endsWith('/seguimiento-comercial.html')) {
    assert.match(html, /form-action (?:'|&#x27;)none(?:'|&#x27;)/, file.pathname);
   } else {
    assert.match(html, /form-action (?:'|&#x27;)self(?:'|&#x27;) https:\/\/mailer\.ideamos\.com\.ar/, file.pathname);

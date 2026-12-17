@@ -341,3 +341,20 @@
 .stage[data-scene="woocommerce"] .screen>small{display:block}
 .stage.stage button{margin-top:12px}
 }
+.photo[data-photo="1"]{justify-content:flex-end;height:clamp(360px,60svh,540px)}
+.photo[data-photo="1"]>div{margin:0;border-radius:8px;width:min(100%,315px);border-top:3px solid #ff681d}
+.stage[data-scene="woocommerce"] .screen{background:none;box-shadow:none;border:none;transform:none;backdrop-filter:none;color:white;padding:0;width:min(100%,435px)}
+.stage[data-scene="woocommerce"] small{color:#ffac7d}
+.stage .serp span{font:14px/1.3 Arial}
+.rank{display:flex;gap:10px;align-items:center;font:13px/1.3 Arial;color:#ddd;margin-top:14px}
+.rank b{white-space:nowrap;color:#ff985e}
+@media(min-width:801px){
+.stage[data-scene="sistemas"] .screen{width:96%;transform:perspective(1050px) rotateY(-10deg) rotateX(4deg);box-shadow:8px 5px #383838,10px 6px #555,20px 38px 65px #0009}
+.stage[data-scene="sistemas"] .screen>small:after{content:"";float:right;width:8px;height:8px;background:#aaa;box-shadow:-14px 0 #888,-28px 0 #666;border-radius:50%}
+}
+@media(prefers-reduced-motion:no-preference){
+.stage[data-scene="ads"] .serp span{animation:query 2s steps(28)}
+@keyframes query{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.rank path{stroke-dasharray:1;animation:up 1.8s ease-out}
+@keyframes up{from{stroke-dashoffset:1}}
+}

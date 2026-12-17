@@ -1,3 +1,4 @@
+import {Fragment} from "react";
 import {notFound} from "next/navigation";
 import {solutions} from "../../lib/solutions";
 import {serviceLinks} from "../../lib/service-guides";
@@ -9,6 +10,7 @@ import PageStructuredData from "../../components/PageStructuredData";
 import ArrowIcon from "../../components/ArrowIcon";
 import {Lab,Brief,ServiceEvents} from "./Lab";
 import {Compare} from "./Scenes";
+import {Edition,Reads} from "./Edition";
 import Showcase from "./Showcase";
 import {editorial,type Service} from "./editorial";
 import {testimonials} from "../../lib/testimonials";
@@ -58,30 +60,7 @@ export default async function Landing(props:Props){
      <Example name={name} title={d.demo} options={d.options} art={d.art}/>
     </div>
    </section>;
- return <>
-  <SiteHeader solid/>
-  <PageStructuredData name={name} path={path} description={d.description} serviceType={name} parent={{name:parent.label,path:parent.href}}/>
-  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faq).replace(/</g,"\\u003c")}}/>
-  <main data-native-scroll data-service={d.art} className={s.page}>
-   <ServiceEvents art={d.art}/>
-   <header className={s.hero}>
-    <div className={s.wrap}>
-     <div>
-      <p className={s.label}>Ideamos · Argentina</p>
-      <h1>{d.title} <em>{d.accent}</em></h1>
-      <p>{pyme&&<strong>Que tu empresa se vea tan bien como trabaja. </strong>}{d.intro}</p>
-      <div className={s.actions}><a className={s.cta} href={pyme?"#orientador":"#propuesta"}>{pyme?"Elegir mi web":d.action} <ArrowIcon/></a><a href={d.art==="pymes"?"#presupuesto":"#prueba"}>{d.art==="pymes"?"Ver precios":story?.label} <ArrowIcon direction="down"/></a></div>
-     </div>
-     {story?<Showcase art={d.art}/>:<img src={base+"/media/servicios/"+d.art+".webp"} width="440" height="440" alt="" fetchPriority="high"/>}
-    </div>
-   </header>
-   {pyme&&<><Logos><HeroLogoTrack/></Logos><Needs/></>}
-   {story&&<>
-    <Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>
-    <Lab art={d.art}/>
-   </>}
-   {pyme&&example}
-   <section className={s.work} id="proyectos">
+ const work=<section className={s.work} id="proyectos">
     <div className={s.wrap}>
      <div className={s.heading}><div><p className={s.label}>Proyectos relacionados</p><h2>{d.context}</h2></div><a href={base+"/portfolio/"}>Ver portfolio <ArrowIcon/></a></div>
      {pyme&&<Comparison/>}
@@ -97,30 +76,55 @@ export default async function Landing(props:Props){
       </a>)}
      </div>
     </div>
-   </section>
-   {story&&voice&&<section className={s.voice}>
+   </section>;
+ const method=<section className={s.process}><div className={s.wrap}>
+    {story&&<figure className={s.desk}><img src={base+"/media/blog/"+(["ia","ads","seo"].includes(d.art)?"materiales":"boceto")+".webp"} width="506" height="289" loading="lazy" alt="Ilustración del proceso de diseño"/><figcaption>{({inmobiliarias:"La referencia de la propiedad tiene que viajar con la consulta.",salud:"Especialidad, cobertura y turnos antes de pedir datos al paciente.",woocommerce:"El comprador debería conocer el total antes de pagar.",ads:"La página tiene que responder a lo que prometió el anuncio.",seo:"Una buena página resuelve la duda que trajo al lector.",sistemas:"Probamos qué pasa si dos personas reservan la última unidad.",ia:"Cada tarea automática necesita una salida para los casos dudosos."})[d.art as Service]}</figcaption></figure>}
+    <p className={s.label}>Cómo trabajamos</p><h2>{d.method}</h2>
+    <ol>{d.steps.map(([title,body],i)=><li key={title}><span>0{i+1}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
+   </div></section>;
+ const blocks={work,example,process:method,voice:story&&voice&&<section className={s.voice}>
     <div className={s.wrap}>
      <div><p className={s.label}>Trabajar con Ideamos</p>
      <blockquote>“{voice.quote}”</blockquote>
      <p><b>{voice.name}</b><br/>{voice.role}</p></div>
      <video preload="none" playsInline controls poster={base+voice.image} aria-label={"Testimonio de "+voice.name} src={base+voice.video}/>
     </div>
-   </section>}
-   {!pyme&&example}
-   {pyme&&<Discovery/>}
-   <section className={s.process}><div className={s.wrap}>
-    <p className={s.label}>Cómo trabajamos</p><h2>{d.method}</h2>
-    <ol>{d.steps.map(([title,body],i)=><li key={title}><span>0{i+1}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
-   </div></section>
-   {pyme&&<><PymePlans/><Advisor/><Voices/></>}
-   {story&&<aside className={s.decision}><div className={s.wrap}>
+   </section>,decision:story&&<aside className={s.decision}><div className={s.wrap}>
     <div><p className={s.label}>Antes de invertir</p><h2>{story.scope}</h2><Compare kind={d.art as Service}/></div>
     <div><p>{story.compare}</p><h3>Inversión y plazos</h3><p>{story.cost}</p><a href={base+parent.href}>{d.art==="seo"?"Guía de posicionamiento web":parent.label} <ArrowIcon/></a></div>
-   </div></aside>}
+   </div></aside>,lab:<Lab art={d.art}/>,edition:<Edition kind={d.art as Service}/>};
+ const order:Record<Service,(keyof typeof blocks)[]>={
+ woocommerce:["work","lab","edition","example","voice","decision","process"],
+ inmobiliarias:["lab","work","edition","decision","voice","example","process"],
+ salud:["voice","work","lab","edition","example","decision","process"],
+ ads:["lab","edition","example","work","voice","process","decision"],
+ seo:["lab","decision","example","edition","work","process"],
+ sistemas:["lab","work","example","edition","process","voice","decision"],
+ ia:["example","lab","edition","decision","work","process"]};
+ return <>
+  <SiteHeader solid/>
+  <PageStructuredData name={name} path={path} description={d.description} serviceType={name} parent={{name:parent.label,path:parent.href}}/>
+  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faq).replace(/</g,"\\u003c")}}/>
+  <main data-native-scroll data-service={d.art} className={s.page}>
+   <ServiceEvents art={d.art}/>
+   <header className={s.hero} style={{"--villa":"url("+base+"/media/servicios/villa.webp)","--clinic":"url("+base+"/media/servicios/consultorio.webp)"} as React.CSSProperties}>
+    <div className={s.wrap}>
+     <div>
+      <p className={s.label}>{story?({ia:"Operaciones · IA",salud:"Salud digital",woocommerce:"Comercio electrónico",inmobiliarias:"Sector inmobiliario",sistemas:"Software de gestión",ads:"Publicidad en buscadores",seo:"Búsqueda orgánica"})[d.art as Service]:"Ideamos · Argentina"}</p>
+      <h1>{d.title} <em>{d.accent}</em></h1>
+      <p>{pyme&&<strong>Que tu empresa se vea tan bien como trabaja. </strong>}{d.intro}</p>
+      <div className={s.actions}><a className={s.cta} href={pyme?"#orientador":"#propuesta"}>{pyme?"Elegir mi web":d.action} <ArrowIcon/></a><a href={d.art==="pymes"?"#presupuesto":"#prueba"}>{d.art==="pymes"?"Ver precios":story?.label} <ArrowIcon direction="down"/></a></div>
+     </div>
+     {story?<Showcase art={d.art}/>:<img src={base+"/media/servicios/"+d.art+".webp"} width="440" height="440" alt="" fetchPriority="high"/>}
+    </div>
+   </header>
+   {pyme&&<><Logos><HeroLogoTrack/></Logos><Needs/></>}
+   {story&&<Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>}
+   {pyme?<>{example}{work}<Discovery/>{method}<PymePlans/><Advisor/><Voices/></>:order[d.art as Service].map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
    {!pyme&&<Brief art={d.art} name={name}/>}
    <section className={s.questions} id="preguntas"><div className={s.wrap}>
     <div><p className={s.label}>Preguntas frecuentes</p><h2>Antes de empezar.</h2>
-     {story?<a className={s.guide} href={base+"/blog/"+reading[d.art][0]+"/"}>{reading[d.art][1]} <ArrowIcon/></a>:<a href={base+parent.href}>{parent.label} <ArrowIcon/></a>}
+     {story?<Reads slug={d.slug} fallback={reading[d.art]}/>:<a href={base+parent.href}>{parent.label} <ArrowIcon/></a>}
     </div>
     <div>{d.faq.map(([q,a])=><details key={q} name="dudas"><summary>{q}</summary><p>{a}</p></details>)}</div>
    </div></section>

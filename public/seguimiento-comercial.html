@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self';object-src 'none';default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';font-src 'self';form-action 'none'">
+<title>Seguimiento comercial · Ideamos</title>
+<style>
+@font-face{font-family:Gilroy;src:url(fonts/Gilroy-ExtraBold.woff2)}
+*{box-sizing:border-box}body{background:#f8f6f3;color:#161616;font:16px/1.5 Arial;margin:0}header{background:#101010;color:white;padding:48px 6%}h1,b,button{font:normal clamp(34px,5vw,68px)/1 Gilroy,Arial}h1{margin:16px 0 0;letter-spacing:-.035em}em{color:#ff681d;font-style:normal}main{max-width:950px;width:88%;margin:40px auto}p{max-width:70ch}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:20px;padding:24px 0;border-top:1px solid #ccc}label{font-weight:bold;min-width:0}input,select,button{background:white;border:1px solid #aaa;display:block;width:100%;min-height:48px;font:inherit;color:inherit;border-radius:6px;padding:10px;margin-top:7px}button{font:18px Gilroy,Arial;cursor:pointer;border:none;background:#ff681d;padding:15px 26px;border-radius:30px;width:fit-content}b{font-size:24px}output{display:block;margin:20px 0}
+</style>
+<header>Ideamos &nbsp; / &nbsp; Seguimiento comercial<h1>De la consulta <em>al cierre.</em></h1></header>
+<main>
+<p>Elegí el mes del primer contacto y actualizá los totales de ese grupo a medida que avanza. Contá una vez a cada cliente potencial. Un clic en WhatsApp por sí solo no cuenta como consulta.</p>
+<section>
+<label>Mes<input id="period" type="month" required></label>
+<label>Servicio<select id="service"><option>Inmobiliarias</option><option>Salud</option><option>WooCommerce</option><option>Google Ads</option><option>SEO</option><option>Sistemas</option><option>IA</option></select></label>
+<label>Canal<select id="channel"><option>WhatsApp</option><option>Formulario</option><option>Otro</option></select></label>
+</section>
+<section id="values"></section>
+<b id="ratio"></b>
+<output id="status"></output>
+<button id="download">Descargar historial CSV</button>
+<p>Registro manual. Solo se guardan cantidades en este navegador. Si borrás sus datos, se pierde el historial. Descargá una copia al cerrar el mes.</p>
+</main>
+<script>
+const get=id=>document.getElementById(id)
+const filters=['period','service','channel'].map(get)
+const titles=['Consultas','Oportunidades','Presupuestos','Aceptados']
+const fields=titles.map(title=>{
+ const label=document.createElement('label'),field=document.createElement('input')
+ label.textContent=title
+ Object.assign(field,{type:'number',min:'0',max:'9999999',required:true,inputMode:'numeric'})
+ label.append(field)
+ get('values').append(label)
+ field.oninput=()=>render(true)
+ return field
+})
+const now=new Date()
+filters[0].value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')
+const key=()=>filters.map(e=>e.value).join(';')
+const nameKey='ideamos.totales.v1'
+let data={}
+let available=true
+try{data=JSON.parse(localStorage.getItem(nameKey)||'{}')}catch{available=false}
+function render(save){
+ const row=fields.map(e=>e.valueAsNumber)
+ const ok=filters[0].validity.valid&&fields.every((e,i)=>e.validity.valid&&(!i||row[i]<=row[i-1]))
+ get('ratio').textContent=ok&&row[2]?'Aceptación de presupuestos · '+(row[3]/row[2]).toLocaleString('es-AR',{style:'percent',maximumFractionDigits:1}):''
+ if(!ok){get('status').textContent='Sin guardar. Revisá el mes y los totales. Cada etapa debe ser igual o menor que la anterior.';return}
+ if(save){
+ data[key()]=row
+ try{if(available)localStorage.setItem(nameKey,JSON.stringify(data))}catch{available=false}
+ }
+ get('status').textContent=!available?'Almacenamiento bloqueado. Descargá el CSV antes de cerrar.':data[key()]?'Guardado en este navegador.':'Sin registros para esta selección.'
+}
+function load(){
+ fields.forEach((field,i)=>field.value=data[key()]?.[i]??0)
+ render(false)
+}
+filters.forEach(e=>e.onchange=load)
+load()
+get('download').onclick=()=>{
+ const rows=Object.keys(data).sort().map(k=>[k,...data[k]].join(';'))
+ const csv=['Mes;Servicio;Canal;'+titles.join(';'),...rows].join('\r\n')
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}))
+ link.download='ideamos-consultas.csv'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+}
+</script>
+</html>

@@ -167,10 +167,26 @@ export function ServiceEvents({art}:{art:string}){
   const main=document.querySelector("main[data-service]");
   if(!main)return;
   const used=new Set<string>();
+  const answered=new Set<Element>();
+  let editing=false;
+  function track(event:string){window.dataLayer?.push({event,servicio:art,ubicacion:"propuesta"})}
+  function abandon(){if(editing)track("servicio_formulario_abandono");editing=false}
+  function submitted(){editing=false}
   function report(e:Event){
    if(!(e.target instanceof Element))return;
    const source=e.target.closest(".floating-whatsapp")?"flotante":e.target.closest("section,header")?.id||"portada";
    const link=e.target.closest("a");
+   if(source==="propuesta"){
+    if(e.type==="input"&&e.target.closest("form")&&!editing){
+      editing=true;
+      track("servicio_formulario_inicio");
+    }
+    if(e.type==="change"&&e.target.matches("select")&&!answered.has(e.target)){
+      answered.add(e.target);
+      if(answered.size===1)track("servicio_asesor_inicio");
+      if(answered.size===4)track("servicio_asesor_completo");
+    }
+   }
    if(e.type==="click"&&link?.hostname==="wa.me"){
     window.dataLayer?.push({event:"servicio_whatsapp_click",servicio:art,ubicacion:source});
    }else if(!used.has(source)&&["prueba","portada"].includes(source)&&(e.type==="change"||e.target.closest("button"))){
@@ -182,7 +198,14 @@ export function ServiceEvents({art}:{art:string}){
   floating?.addEventListener("click",report);
   main.addEventListener("click",report);
   main.addEventListener("change",report);
-  return ()=>{floating?.removeEventListener("click",report);main.removeEventListener("click",report);main.removeEventListener("change",report)};
+  main.addEventListener("input",report);
+  main.addEventListener("lead-finished",submitted);
+  window.addEventListener("pagehide",abandon);
+  return ()=>{
+    window.removeEventListener("pagehide",abandon);
+    main.removeEventListener("input",report);
+    main.removeEventListener("lead-finished",submitted);
+    floating?.removeEventListener("click",report);main.removeEventListener("click",report);main.removeEventListener("change",report)};
  },[art]);
  return null;
 }

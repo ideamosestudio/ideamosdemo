@@ -331,3 +331,15 @@
 }
 .appraise,.tokko{border-top:1px solid #15151530;margin-top:22px;padding-top:18px;font-size:16px}
 .tokko summary{padding:11px 0;font:800 18px var(--face)}
+.property[data-gallery="0"] .frame{background:none}
+.property .frame{aspect-ratio:auto;height:clamp(188px,30svh,300px)}
+.property .listing{max-width:410px;margin-left:auto;margin-right:0;border-radius:10px;background:#110e0cda}
+.store.store.store img.shoe{object-fit:contain;max-width:88%;height:clamp(154px,min(30svh,47vw),250px);filter:drop-shadow(0 23px 14px #0008);rotate:-8deg;overflow:visible;margin:12px auto 26px}
+.store .tabs.tabs button[aria-pressed=true]{background:#fff;color:#151515!important}
+.network div:before{top:20px}
+.network i{position:relative;display:grid;place-items:center;background:#353535;width:42px;height:42px}
+.network [data-lit=true] i{color:#111}
+@media(prefers-reduced-motion:no-preference){
+.network [data-lit=true] i{animation:linkUp .55s ease-out}
+@keyframes linkUp{from{scale:.8;box-shadow:0 0 0 10px #ff681d66}}
+}

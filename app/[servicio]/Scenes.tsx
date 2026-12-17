@@ -36,8 +36,8 @@ export function Store() {
       <img
         key={variant}
         className={s.shoe}
-        src={src(variant ? "coral" : "arena")}
-        alt={variant ? "Zapatilla roja" : "Zapatilla blanca y naranja"}
+        src={src(variant ? "running-coral" : "running-arena")}
+        alt={variant ? "Zapatilla coral con suela negra" : "Zapatilla arena con detalles en naranja"}
         fetchPriority="high"
       />
       <strong>
@@ -116,9 +116,9 @@ export function Property() {
     [slot, time] = useState(0);
   const names = ["Fachada", "Living", "Comedor", "Plano"];
   return (
-    <div className={s.property}>
+    <div className={s.property} data-gallery={pic}>
       <div className={s.frame}>
-        {pic === 3 ? (
+        {pic === 0 ? null : pic === 3 ? (
           <Plan />
         ) : (
           <img
@@ -219,7 +219,30 @@ export function Intelligence() {
       <div className={s.network}>
         {[input, "IA", "Revisión", "Sistema"].map((node, i) => (
           <div key={node} data-lit={i <= step}>
-            <i />
+            <i>
+              <svg
+                aria-hidden="true"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="1.7"
+              >
+                <path
+                  d={
+                    [
+                      "M3 4h18v13H9l-6 4z M7 9h10 M7 13h6",
+                      "M10 3Q10 11 2 12Q10 13 10 21Q11 13 19 12Q11 11 10 3Z M19 2v6 M16 5h6",
+                      "M20 12a8 8 0 1 1-6-8 M8 11l4 4 9-11",
+                      "M3 4h18v16H3z M3 9h18 M9 9v11",
+                    ][i]
+                  }
+                />
+              </svg>
+            </i>
             {node}
           </div>
         ))}

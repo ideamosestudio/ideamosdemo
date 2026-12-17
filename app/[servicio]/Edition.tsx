@@ -1,0 +1,140 @@
+import type { Service } from "./editorial";
+import { serviceArticles } from "../../lib/service-articles";
+import s from "./page.module.css";
+import ArrowIcon from "../../components/ArrowIcon";
+
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const notes: Record<Service, string[]> = {
+  inmobiliarias: [
+    "¿Para qué tener web si ya publico en portales?",
+    "Un portal te presenta a quien está mirando una propiedad. Tu web sirve también al dueño que acaba de heredar un departamento y busca quién lo tase. Dale una entrada propia.",
+    "Buscador y fichas con referencia",
+    "Recorrido para solicitar una tasación",
+    "Probamos un alta, un cambio de precio y una baja con tu equipo.",
+    "La inmobiliaria valida la cartera y los permisos. Sincronización y soporte se detallan aparte.",
+  ],
+  salud: [
+    "Ya me encuentran por Instagram. ¿Qué aporta la web?",
+    "Una paciente llega por una recomendación a las once de la noche. Si ve dónde atendés, con qué coberturas y cómo pedir turno, puede resolverlo sin esperar a que abra recepción.",
+    "Directorio por sede y especialidad",
+    "Ficha del profesional y acceso a turnos",
+    "Recepción prueba una solicitud desde un teléfono y comprueba a qué sede llega.",
+    "El centro valida matrículas, horarios y coberturas. Acordamos quién publica las altas y bajas.",
+  ],
+  woocommerce: [
+    "¿Qué ganás al encargar la tienda?",
+    "Probar una compra es fácil. La prueba que más nos interesa es devolver un solo artículo de un pedido con descuento y comprobar qué pasa con el stock y el cobro.",
+    "Catálogo y reglas de variantes",
+    "Carrito, cobro y entrega configurados",
+    "Seguimos una compra de prueba desde el teléfono hasta la preparación del pedido.",
+    "Vos validás precios y cuentas de cobro. Hosting, licencias, actualizaciones y mantenimiento se cotizan por separado según el alcance.",
+  ],
+  ads: [
+    "Ya puse plata en anuncios. ¿Qué harían distinto?",
+    "Primero miraríamos juntos qué buscaba la gente que te escribió y qué pasó con cada presupuesto. Si la mitad pedía un servicio que no ofrecés, el problema empieza antes del clic.",
+    "Mapa de búsquedas, zonas y exclusiones",
+    "Anuncios y definición de conversiones",
+    "Contrastamos los contactos registrados con las oportunidades que reconoce ventas.",
+    "Tu equipo identifica consultas útiles. El presupuesto distingue pauta, gestión y cambios en la web.",
+  ],
+  seo: [
+    "¿Tengo que pagar todos los meses?",
+    "Si tenés a alguien que pueda corregir el sitio, una auditoría puntual puede alcanzar. Para un trabajo mensual pedí ver qué URL cambió, por qué y cómo se va a evaluar.",
+    "Diagnóstico y prioridades por página",
+    "Plan de contenido y enlaces internos",
+    "Revisamos una búsqueda comercial desde Google hasta el contacto y acordamos qué medir.",
+    "Definimos quién implementa cada ajuste. La gestión mensual incluye solo las tareas y revisiones acordadas.",
+  ],
+  sistemas: [
+    "¿De verdad conviene dejar Excel?",
+    "Si la planilla funciona, conservala. El primer módulo debería resolver el punto donde dos personas pisan un cambio o se aprueba una versión vieja.",
+    "Mapa de usuarios y permisos",
+    "Primer circuito funcional con historial",
+    "Dos roles trabajan sobre la misma orden. Verificamos qué pueden ver y quién autoriza cada cambio.",
+    "Tu equipo aporta casos de prueba. Documentamos migración, copias de seguridad y condiciones de soporte.",
+  ],
+  ia: [
+    "¿Y si la IA se equivoca?",
+    "En una cotización, confundir diez cajas con cien puede salir caro. Por eso diseñamos también el momento en que el asistente tiene que frenar y pedir una confirmación.",
+    "Muestra de prueba y criterios de error",
+    "Flujo piloto con revisión humana",
+    "Comparamos tiempo y correcciones frente al proceso manual, incluidos los pedidos incompletos.",
+    "Tu equipo aprueba los límites de uso. Separamos implementación, consumo y mantenimiento del modelo.",
+  ],
+};
+const strokes = [
+  "M4 5h16v14H4zM4 10h16M10 10v9",
+  "M4 12h5l3-7 3 14 2-7h3",
+  "M3 12l6 6L21 5",
+  "M12 3v18M3 12h18M5 5l14 14M19 5L5 19",
+];
+export function Edition({ kind }: { kind: Service }) {
+  const [q, a, ...lines] = notes[kind];
+  return (
+    <section className={s.edition} id="entrega">
+      <div className={s.wrap}>
+        <div>
+          <p className={s.label}>Una duda frecuente</p>
+          <h2>{q}</h2>
+          <p>{a}</p>
+        </div>
+        <div>
+          <h3>Qué recibís y qué acordamos</h3>
+          <ul>
+            {lines.map((line, i) => (
+              <li key={line}>
+                <svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={strokes[i]} />
+                </svg>
+                <div>
+                  {i > 1 && <b>{i === 2 ? "Prueba de entrega" : "Responsabilidades y soporte"}</b>}
+                  {line}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <a href="#propuesta">
+            Definir el alcance de mi proyecto <ArrowIcon direction="down" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+export function Reads({ slug, fallback }: { slug: string; fallback: string[] }) {
+  const guides = serviceArticles.filter((p) => p.service?.slug === slug);
+  return (
+    <div className={s.reads}>
+      {guides.length ? (
+        guides.map((p) => (
+          <a key={p.slug} href={base + "/blog/" + p.slug + "/"}>
+            <img
+              src={base + p.image.replace(".webp", "-640.webp")}
+              alt=""
+              width="94"
+              height="68"
+              loading="lazy"
+            />
+            {p.title}
+            <ArrowIcon />
+          </a>
+        ))
+      ) : (
+        <a href={base + "/blog/" + fallback[0] + "/"}>
+          {fallback[1]}
+          <ArrowIcon />
+        </a>
+      )}
+    </div>
+  );
+}
