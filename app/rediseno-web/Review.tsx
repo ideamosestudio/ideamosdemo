@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from "react";
 import {measure} from "../diseno-web-industrial/Journey";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
+import LocalReview from "./LocalReview";
 import Check from "./Check";
 import ArrowIcon from "../../components/ArrowIcon";
 import s from "./page.module.css";
@@ -98,8 +99,7 @@ export function Contact(){
  const [url,set]=useState("");
  const [state,status]=useState("idle");
  const [report,result]=useState<ReturnType<typeof readReport>>();
- const request=useRef<AbortController|null>(null);
- useEffect(()=>()=>request.current?.abort(),[]);
+ const request=useRef(0);
  let site="";
  try{site=clean(url)}catch{}
  const message="Hola, Ideamos. Quiero que revisen mi web"+(site?" en "+site:"")+"."+summary+(report?" Mi prueba móvil dio "+metrics.map(([,name],i)=>name+" "+Math.round(report.scores[i]*100)).join(", ")+".":"");
@@ -111,43 +111,31 @@ export function Contact(){
  <div><p className={s.label}>Diagnóstico comercial</p><h2>Probá tu web como si fueras cliente.</h2><p>Elegí un producto o servicio. Respondé cinco preguntas y llevate una primera recomendación. Podés hacerlo sin dejar tus datos.</p>
  <a className={s.textLink} href="#consulta-web">Ir a la prueba técnica o a WhatsApp <ArrowIcon direction="down"/></a></div>
  <Check onResult={setSummary}/></div>
- <div id="consulta-web" className={s.grid}><div><p className={s.label}>Diagnóstico móvil</p><h2>¿Qué frena tu web?</h2><p>Para medir la carga, la accesibilidad y el SEO técnico, probá tu página en Google o usá un informe de Lighthouse.</p></div>
- <form onSubmit={async e=>{
+ <div id="consulta-web" className={s.grid}><div><p className={s.label}>Diagnóstico móvil</p><h2>¿Qué frena tu web?</h2><p>Para medir la carga, la accesibilidad y el SEO técnico, probá tu página en Google o usá un informe de Lighthouse.</p><LocalReview/></div>
+ <form onSubmit={e=>{
    e.preventDefault();
    if(!site){status("invalid");return}
    set(site);
-   const controller=new AbortController();
-   request.current?.abort();request.current=controller;
-   const timer=setTimeout(()=>controller.abort(),45000);
-   status("loading");result(undefined);measure("review_start",{device:"mobile"});
-   try{
-     const endpoint=new URL("https://www.googleapis.com/pagespeedonline/v5/runPagespeed");
-     endpoint.searchParams.set("url",site);endpoint.searchParams.set("strategy","mobile");
-     metrics.forEach(([key])=>endpoint.searchParams.append("category",key));
-     const response=await fetch(endpoint,{signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer"});
-     if(!response.ok)throw Error();
-     const data=await response.json();
-     if(request.current===controller)finish(data.lighthouseResult);
-   }catch{if(request.current===controller){status("fallback");measure("review_unavailable",{})}}
-   finally{clearTimeout(timer)}
+   measure("review_start",{device:"mobile"});
+   const test=new URL("https://pagespeed.web.dev/analysis");
+   test.searchParams.set("url",site);
+   test.searchParams.set("form_factor","mobile");
+   window.open(test.href,"_blank","noopener,noreferrer");
  }}>
  <label htmlFor="web">Dirección pública de tu web</label>
- <input id="web" placeholder="tuempresa.com.ar" type="text" autoComplete="url" inputMode="url" maxLength={400} value={url} aria-invalid={state==="invalid"} onChange={e=>{request.current?.abort();request.current=null;set(e.target.value);status("idle");result(undefined)}} required/>
+ <input id="web" placeholder="tuempresa.com.ar" type="text" autoComplete="url" inputMode="url" maxLength={400} value={url} aria-invalid={state==="invalid"} onChange={e=>{request.current++;set(e.target.value);status("idle");result(undefined)}} required/>
  {state==="invalid"&&<p role="alert">Revisá la dirección. Por ejemplo, ideamos.com.ar</p>}
- <small>Al analizar, enviás la dirección pública sin parámetros a Google PageSpeed Insights. Usá solo páginas públicas.</small>
- <button className={s.cta} disabled={state==="loading"}>{state==="loading"?"Analizando en Google…":"Analizar mi web"} <ArrowIcon/></button>
- <div aria-live="polite">
- {state==="loading"&&<p>La prueba puede tardar hasta 45 segundos.</p>}
- {state==="fallback"&&<div className={s.report}><strong>Google no devolvió la medición.</strong><p>Podés correr la prueba móvil directamente en PageSpeed o pedirnos una revisión.</p>
- <a target="_blank" rel="noreferrer" href={"https://pagespeed.web.dev/analysis?url="+encodeURIComponent(site)+"&form_factor=mobile"}>Abrir PageSpeed <ArrowIcon/></a>
- <details><summary>Usar un informe de Lighthouse</summary><p>Importá el JSON móvil de esta URL. Se procesa en tu navegador.</p>
+ <small>Google recibe la dirección sin parámetros y abre la prueba móvil en otra pestaña. Usá solo páginas públicas.</small>
+ <button type="submit" className={s.cta}>Abrir Google PageSpeed <ArrowIcon/></button>
+ <div className={s.import}><details><summary>Usar un informe de Lighthouse</summary><p>Ingresá arriba la dirección evaluada y elegí el JSON móvil de esa URL. Se procesa en tu navegador.</p>
  <input aria-label="Informe móvil JSON" type="file" accept=".json" onChange={async e=>{
   const input=e.currentTarget;const file=input.files?.[0];if(!file)return;
-  const id=request.current;
+  const id=++request.current;
   try{if(file.size>15000000)throw Error();const data=JSON.parse(await file.text());if(id===request.current)finish(data)}
   catch{if(id===request.current)input.setCustomValidity("Revisá la URL, el formato móvil y las tres categorías.")}
   if(id===request.current){input.reportValidity();input.setCustomValidity("");input.value=""}
- }}/></details></div>}
+ }}/></details></div>
+ <div aria-live="polite">
  {report&&<div className={s.report}><strong>Tu web en celular · Lighthouse</strong>
  {metrics.map(([key,name],i)=><div className={s.score} key={key}><span>{name}</span><b>{Math.round(report.scores[i]*100)}/100</b></div>)}
  <p>Contenido principal visible en {(report.lcp/1000).toLocaleString("es-AR",{maximumFractionDigits:2})} s en esta simulación.</p>
@@ -155,5 +143,8 @@ export function Contact(){
  </div>
  <button className={s.direct} type="button" onClick={()=>{if(url&&!site){status("invalid");return}measure("contact_intent",{area:"revision",method:"whatsapp",report:report?1:0});window.location.assign(wa(message))}}>Quiero que revisen mi web <ArrowIcon/></button>
  <small>Se abre WhatsApp{summary?" con tu autoevaluación":""}. Vos decidís si enviás el mensaje.</small>
- </form></div></section>
+ </form></div>
+ <div className={s.finale}><div className={s.wrap}><h2>Tu próxima web debería ser <em>tu mejor argumento de venta.</em></h2>
+ <div><p>Mostranos la que tenés hoy. Te contamos por dónde empezaríamos.</p>
+ <a className={s.cta} href={wa(message)}>Hablemos por WhatsApp <ArrowIcon/></a></div></div></div></section>
 }

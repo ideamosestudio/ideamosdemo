@@ -73,7 +73,9 @@ export function Compare(){
       <div className={s.slider} data-almat={almat} data-phone={phone} data-mark={before===0?note:undefined}>
         {["despues","antes"].map((version,i)=>{
           const url=almat?base+"/media/rediseno/almat-"+version+(phone?"-movil":""):base+(phone?"/media/rediseno/":"/media/redmix-")+version;
-          return <img key={url} src={url+".webp"} srcSet={phone?undefined:url+"-640.webp 640w, "+url+".webp 1366w"} sizes={phone?undefined:expanded?"96vw":"(max-width:850px) 90vw, 50vw"} width={phone?780:1366} height={phone?1620:768} alt={almat?(i?"Primera versión de ALMAT con enlaces al pie":"ALMAT con el acceso a presupuesto bajo el título"):i?"Primera portada con el logo de Redmix en 3D":"Portada renovada con camión en obra y acceso al presupuesto"} loading="lazy" style={i?{clipPath:"inset(0 "+(100-before)+"% 0 0)"}:undefined}/>;
+          return <picture key={url}>
+          {!phone&&!expanded&&<source media="(max-width:480px)" srcSet={url+"-640.webp"}/>}
+          <img src={url+".webp"} srcSet={phone?undefined:url+"-640.webp 640w, "+url+".webp 1366w"} sizes={phone?undefined:expanded?"96vw":"(max-width:850px) 88vw, 50vw"} width={phone?780:1366} height={phone?1620:768} alt={almat?(i?"Primera versión de ALMAT con enlaces al pie":"ALMAT con el acceso a presupuesto bajo el título"):i?"Primera portada con el logo de Redmix en 3D":"Portada renovada con camión en obra y acceso al presupuesto"} loading="lazy" style={i?{clipPath:"inset(0 "+(100-before)+"% 0 0)"}:undefined}/></picture>;
         })}
         <span style={{left:before+"%"}} aria-hidden="true"><b><svg width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 4 4 9m0 0 5 5m6-10 5 5-5 5"/></svg></b></span>
         <input type="range" aria-label={"Comparar las portadas de "+project} aria-valuetext={before+"% de la primera portada"} value={before} onChange={e=>{setBefore(+e.target.value);if(!moved.current){measure("compare",{project,device:phone?"mobile":"desktop"});moved.current=true}}}/>

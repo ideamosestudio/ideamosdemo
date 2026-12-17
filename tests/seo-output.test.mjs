@@ -561,6 +561,8 @@ test("Rediseño web vincula el comparador, las preguntas y los casos publicados"
   assert.match(html, /data-industrial-start/);
   assert.match(main, /type="range"/);
   for(const id of ["calculadora","revision","web","precios","migracion","consulta-web"]) assert.ok(main.includes('id="'+id+'"'));
+  for(const label of ["¿Qué querés renovar?","Revisar un archivo HTML sin Google","Abrir Google PageSpeed","Tu próxima web debería ser"]) assert.ok(main.includes(label));
+  for(const project of ["almat","krk"]) for(const i of [0,1,2]) assert.ok((await readFile(new URL("media/rediseno/"+project+i+".webp",out))).length);
   assert.equal((main.match(/data-client="/g) ?? []).length,2);
   for(const version of ["antes","despues","almat-antes","almat-despues","almat-antes-movil","almat-despues-movil"]) assert.ok((await readFile(new URL("media/rediseno/"+version+".webp",out))).length);
   assert.match(main, /https:\/\/wa.me\//);

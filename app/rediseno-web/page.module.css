@@ -315,3 +315,53 @@
 @media(prefers-reduced-motion:no-preference){.answer>div{animation:lift .3s ease}}
 @media(max-width:850px){.films{gap:54px}.project{margin-top:23px}.page .project h3{font-size:22px}.page .project p{font-size:15px}.check{padding:24px 18px}.check button{font-size:14px}}
 @media(min-width:851px){.modern{translate:0 calc(var(--progress)*23%)}}
+@media(max-width:640px){.pointer{background-image:image-set(url('/media/rediseno/monitor-520.avif') type('image/avif'),url('/media/rediseno/monitor-640.webp') type('image/webp'))}}
+.modern:before{content:"";position:absolute;inset:1%;border-radius:4%;background:linear-gradient(115deg,transparent 18%,#fff2 39%,#fff1 40%,transparent 60%);background-size:210% 100%;background-position:calc(var(--progress)*100%) 50%;pointer-events:none}
+.modern div{box-shadow:0 0 0 2px #0b0b0b,0 2px 3px #ffffff70}
+.page .cases{background:radial-gradient(ellipse at 24% 41%,#39241b,transparent 48%),radial-gradient(ellipse at 80% 44%,#15232c,transparent 44%),#080808}
+.examples,.scope,.finale .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(38px,6vw,96px);margin-top:52px}
+.examples article,.scope>div{min-width:0}
+.laptop{border:1px solid #ffffff50;border-radius:3% / 5%;background:linear-gradient(120deg,#555,#131313 24%,#222);position:relative;padding:2% 1.5% 1.5%;box-shadow:0 35px 28px -20px #000b;margin:0 5% 36px}
+.laptop:after{content:"";position:absolute;left:-6%;bottom:-3%;width:112%;height:4%;border-radius:2px 2px 40% 40%;background:linear-gradient(90deg,#737373,#ddd 4%,#999 44%,#555 45%,#666 55%,#999 56%,#ddd 97%,#666);box-shadow:inset 0 -3px 3px #0008}
+.laptop img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+.switcher,.scope [role=group]{display:flex;gap:8px;flex-wrap:wrap}
+.switcher button,.scope button,.check .download{appearance:none;border:1px solid #ffffff60;background:none;border-radius:32px;color:inherit;font:800 15px var(--display);padding:10px 17px;min-height:45px}
+.switcher [aria-pressed=true],.switcher button:hover{background:white;color:#111}
+.page .examples .textLink{color:#ff914e;border:0;margin:24px 0 4px}
+.examples p{color:#ddd}
+.scope{border-bottom:1px solid #bbb;padding-bottom:40px}
+.scope [role=group]{margin-top:20px}
+.scope button{border-color:#888}
+.scope button[aria-pressed=true],.scope button:hover{background:#151515;color:white}
+.scope li{margin:10px 0}
+.scope li::marker{color:#bf4300}
+.scope .cta{margin-top:20px}
+.page .check .download{display:block;margin-top:24px}
+.page .check .download:hover{background:white;color:#121212}
+.page .close{padding-bottom:0}
+.close :is(.local,.import){border-color:#1116;margin-top:24px;width:100%}
+.close :is(.local,.import) summary{font-size:18px;gap:10px}
+.close :is(.local,.import) summary:after{color:#111}
+.page .close :is(.local,.import) input{font-size:14px;color:#111;max-width:100%}
+.page .close :is(.local,.import) p{font-size:16px;margin-bottom:10px}
+.local dl{background:#fff9f4;border-radius:16px;padding:8px 20px;font-size:16px}
+.local dl div{padding:12px 0;border-bottom:1px solid #ddd}
+.local dl div:last-child{border:0}
+.local dt{font-weight:bold}
+.local dd{margin:0}
+.finale{margin-top:clamp(50px,8vw,110px);padding:clamp(64px,8vw,136px) 0;color:#fff;background:radial-gradient(ellipse at 20% 120%,#4e260f,transparent 60%),#080808}
+.finale .wrap{margin-top:0;align-items:center;grid-template-columns:1.4fr 1fr}
+.finale em{color:var(--accent);font-style:normal}
+.page .finale p{font-size:clamp(20px,2vw,30px);margin:0}
+.page .finale .cta{color:#101010;background:var(--accent)}
+.page .finale .cta:hover{background:white}
+@media(prefers-reduced-motion:no-preference){.laptop img{animation:lift .32s ease-out}}
+@media(max-width:850px){
+ .examples,.scope,.finale .wrap{grid-template-columns:1fr;gap:36px;margin-top:32px}
+ .examples{gap:60px}
+ .finale .wrap{margin-top:0}
+ .switcher{gap:5px}
+ .switcher button{font-size:14px;padding:8px 11px}
+ .laptop{margin-bottom:24px}
+}
+@media(max-width:375px){.switcher button{font-size:13px;padding:8px}}

@@ -13,6 +13,15 @@ const items=[
 ] as const;
 export default function Check({onResult}:{onResult:(text:string)=>void}){
  const [answers,set]=useState<number[]>([]);
+ const [pdf,setPdf]=useState("idle");
+ async function save(){
+  setPdf("loading");
+  try{
+   const {download}=await import("./report");
+   await download(items,answers);
+   setPdf("idle");measure("report_download",{steps:5});
+  }catch{setPdf("error")}
+ }
  const n=answers.length;
  const question=items[n];
  const missed=items.filter((_,i)=>answers[i]===1);
@@ -36,6 +45,8 @@ export default function Check({onResult}:{onResult:(text:string)=>void}){
    <><p>{next?next[2]:"Antes de invertir en un rediseño, revisá las últimas diez consultas con ventas. ¿Cuántas llegaron con los datos necesarios para cotizar?"}</p>
    {missed.length>0&&<p><b>Para mejorar</b> · {missed.map(x=>x[0]).join(", ")}</p>}
    {unsure.length>0&&<p><b>Para comprobar</b> · {unsure.map(x=>x[0]).join(", ")}</p>}
+   <button type="button" className={s.download} disabled={pdf==="loading"} onClick={save}>{pdf==="loading"?"Preparando informe…":"Descargar mi plan en PDF"}</button>
+   {pdf==="error"&&<p role="alert">No pudimos preparar el PDF. Volvé a intentar con conexión.</p>}
    <a href="#consulta-web" className={s.cta}>Consultar por mi resultado <ArrowIcon direction="down"/></a></>}
    {n>0&&<button type="button" className={s.back} onClick={()=>change(question?answers.slice(0,-1):[])}>{question?"Volver":"Volver a empezar"}</button>}
  </div>
