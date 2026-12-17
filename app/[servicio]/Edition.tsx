@@ -19,7 +19,7 @@ const notes: Record<Service, string[]> = {
     "Directorio por sede y especialidad",
     "Ficha del profesional y acceso a turnos",
     "Recepción prueba una solicitud desde un teléfono y comprueba a qué sede llega.",
-    "El centro valida matrículas, horarios y coberturas. Acordamos quién publica las altas y bajas.",
+    "El centro valida matrículas, horarios y coberturas. Evitamos pedir diagnósticos e informes médicos en los formularios de contacto.",
   ],
   woocommerce: [
     "¿Qué ganás al encargar la tienda?",
@@ -27,7 +27,7 @@ const notes: Record<Service, string[]> = {
     "Catálogo y reglas de variantes",
     "Carrito, cobro y entrega configurados",
     "Seguimos una compra de prueba desde el teléfono hasta la preparación del pedido.",
-    "Vos validás precios y cuentas de cobro. Hosting, licencias, actualizaciones y mantenimiento se cotizan por separado según el alcance.",
+    "Vos validás precios y cuentas de cobro. Acordamos qué medios de pago, operadores logísticos y sistemas de stock conectar. Detallamos costos de hosting, licencias y soporte.",
   ],
   ads: [
     "Ya puse plata en anuncios. ¿Qué harían distinto?",
@@ -35,7 +35,7 @@ const notes: Record<Service, string[]> = {
     "Mapa de búsquedas, zonas y exclusiones",
     "Anuncios y definición de conversiones",
     "Contrastamos los contactos registrados con las oportunidades que reconoce ventas.",
-    "Tu equipo identifica consultas útiles. El presupuesto distingue pauta, gestión y cambios en la web.",
+    "Antes de empezar, acordamos quién administra la cuenta y qué accesos conservás. La propuesta separa la pauta de Google, los honorarios y los cambios en tu web.",
   ],
   seo: [
     "¿Tengo que pagar todos los meses?",
@@ -43,7 +43,7 @@ const notes: Record<Service, string[]> = {
     "Diagnóstico y prioridades por página",
     "Plan de contenido y enlaces internos",
     "Revisamos una búsqueda comercial desde Google hasta el contacto y acordamos qué medir.",
-    "Definimos quién implementa cada ajuste. La gestión mensual incluye solo las tareas y revisiones acordadas.",
+    "Al inicio registramos clics y consultas por página. Después corregimos problemas técnicos y revisamos los contenidos. Cada mes comparamos resultados y definimos el próximo cambio.",
   ],
   sistemas: [
     "¿De verdad conviene dejar Excel?",
@@ -51,7 +51,7 @@ const notes: Record<Service, string[]> = {
     "Mapa de usuarios y permisos",
     "Primer circuito funcional con historial",
     "Dos roles trabajan sobre la misma orden. Verificamos qué pueden ver y quién autoriza cada cambio.",
-    "Tu equipo aporta casos de prueba. Documentamos migración, copias de seguridad y condiciones de soporte.",
+    "Definimos permisos, copias de seguridad y soporte. La propuesta especifica qué código recibís, qué licencias necesitás y cómo exportar tus datos.",
   ],
   ia: [
     "¿Y si la IA se equivoca?",
@@ -59,7 +59,7 @@ const notes: Record<Service, string[]> = {
     "Muestra de prueba y criterios de error",
     "Flujo piloto con revisión humana",
     "Comparamos tiempo y correcciones frente al proceso manual, incluidos los pedidos incompletos.",
-    "Tu equipo aprueba los límites de uso. Separamos implementación, consumo y mantenimiento del modelo.",
+    "Antes de usar datos reales, acordamos qué se anonimiza, qué proveedor recibe la información y quién puede aprobar una respuesta. La propuesta separa desarrollo, consumo y mantenimiento.",
   ],
 };
 const strokes = [

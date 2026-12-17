@@ -1,3 +1,5 @@
+import workshopStyle from "../../components/workshop-service.module.css";
+import Workshop from "../../components/Workshop";
 import Agreement from "../../components/Agreement";
 import Checklist from "./Checklist";
 import Topics from "./Topics";
@@ -157,6 +159,7 @@ export default function IndustrialPage() {
           </div>
         </div>
       </section>
+      <Workshop layout={workshopStyle.sheet} id="industrial"/>
       <Agreement kind={"industrial"}/>
       <div className={s.faq} id="preguntas-industria"><ServiceGuide service="industrial" topics={<Topics target="preguntas-frecuentes"/>}/><Checklist/></div>
       <IndustrialProjects />

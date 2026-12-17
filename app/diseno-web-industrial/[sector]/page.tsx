@@ -1,3 +1,5 @@
+import workshopStyle from "../../../components/workshop-service.module.css";
+import Workshop from "../../../components/Workshop";
 import Agreement from "../../../components/Agreement";
 import Checklist from "../Checklist";
 import Drawing from "./Drawing";
@@ -101,7 +103,7 @@ export default async function Sector(props:Props){
   const discovery=(
       <section id="busquedas" className={s.discovery}>
         <div className={s.split}>
-          <div><p className={s.rubric}>Búsquedas en Google y con IA</p><h2>Si le preguntan a una IA a quién contratar, ¿aparece tu empresa?</h2>
+          <div><p className={s.rubric}>Búsquedas en Google y con IA</p><h2>{{metalurgicas:"Que te encuentren por material y espesor.",constructoras:"Antecedentes que se pueden verificar.","empresas-de-ingenieria":"Que se entienda qué calculó tu estudio.","fabricantes-de-maquinaria":"Cuando buscan el repuesto por modelo.","proveedores-industriales":"Cada código lleva a una ficha.",logistica:"Que se sepa hasta dónde llegás."}[slug]}</h2>
           <div className={s.prompt}>“{copy.search}”</div>
           <Visibility sector={slug}/>
             <a href={asset("/blog/"+industrialPosts[2].slug+"/")}>Cómo revisar tu visibilidad <ArrowIcon/></a>
@@ -195,6 +197,7 @@ export default async function Sector(props:Props){
         <div className={s.inner}><span>Guía práctica · Incluye lista de control</span>
           <a href={asset("/blog/"+guide.slug+"/")}>{guide.title} <ArrowIcon/></a></div>
       </aside>
+      <Workshop layout={workshopStyle.sheet} id={slug}/>
       <Tools checks={note.checks} title={item.title} slug={slug}/>
       <Approach example={example}/>
       <Agreement kind={slug}/>

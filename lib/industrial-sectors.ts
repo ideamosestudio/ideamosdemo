@@ -3,7 +3,7 @@ export const sectorPath = (slug: string) => `/diseno-web-industrial/${slug}/` as
 export const sectors = [
   {
     slug:"metalurgicas", name:"Metalúrgicas", title:"metalúrgicas", project:"almat", guide:3,
-    lead:"Diseñamos tu web para recibir consultas con material, espesor y cantidad. Así el taller puede evaluar el trabajo desde el primer mensaje.",
+    lead:"Diseñamos tu web para recibir pedidos con material, espesor, cantidad y terminación. Así el taller puede evaluar el lote desde el primer mensaje.",
     question:"¿Pueden hacer esta pieza?",
     steps:[
       ["Proceso", "Separamos corte, plegado y mecanizado según lo que hace tu planta. Para cada proceso mostramos una pieza terminada, los materiales y los límites de trabajo que valide tu equipo."],
@@ -16,7 +16,7 @@ export const sectors = [
   },
   {
     slug:"constructoras", name:"Constructoras", title:"constructoras", project:"redmix", guide:1,
-    lead:"Mostrá qué construiste, qué parte hiciste y en qué escala. Que quien prepara el pliego encuentre una obra como la suya.",
+    lead:"Armamos un portfolio de obras con ubicación, escala y alcance de tu trabajo para que quien prepara una licitación encuentre antecedentes relevantes.",
     question:"¿Ya hicieron una obra como la nuestra?",
     steps:[
       ["Tipo de obra","Organizamos naves, ampliaciones y obras civiles por uso y escala. Quien busca ampliar una planta en marcha puede encontrar antecedentes con esa restricción."],
@@ -29,7 +29,7 @@ export const sectors = [
   },
   {
     slug:"fabricantes-de-maquinaria", name:"Maquinaria", title:"fabricantes de maquinaria", project:"krk-latinoamericana", guide:3,
-    lead:"Ayudá a elegir el equipo por capacidad y a pedir el repuesto por modelo y número de serie.",
+    lead:"Desarrollamos un catálogo para comparar equipos por capacidad y pedir repuestos por modelo y número de serie. Cada consulta llega al área que corresponde.",
     question:"¿Equipo nuevo o repuesto?",
     steps:[
       ["Selección","Partimos del trabajo que hay que resolver. Para una cinta, por ejemplo, importa qué material transporta, cuánto mueve por hora y qué espacio tiene disponible la planta."],
@@ -42,7 +42,7 @@ export const sectors = [
   },
   {
     slug:"empresas-de-ingenieria", name:"Ingeniería", title:"empresas de ingeniería", project:"mr-ingenieria-estructural", guide:2,
-    lead:"Contá qué restricción resolviste y qué entregaste. Un plano y una decisión explican más que una galería de obras.",
+    lead:"Presentamos los proyectos de tu estudio con planos, decisiones de cálculo y entregables. El cliente puede identificar qué parte de su obra te puede encargar.",
     question:"¿Qué va a entregar el estudio?",
     steps:[
       ["Especialidad","Diferenciamos anteproyecto, cálculo, revisión y documentación ejecutiva. Cada servicio aclara qué insumos necesita el estudio y en qué etapa conviene convocarlo."],
@@ -55,7 +55,7 @@ export const sectors = [
   },
   {
     slug:"proveedores-industriales", name:"Proveedores industriales", title:"proveedores industriales", project:"cylsa", guide:4,
-    lead:"Reunimos códigos, medidas y alternativas en un catálogo que permite cotizar varias referencias juntas.",
+    lead:"Diseñamos catálogos con búsqueda por código y pedidos de varias referencias. Tu equipo recibe cantidades y unidades de venta para preparar el presupuesto.",
     question:"¿Tienen esta referencia o una equivalente?",
     steps:[
       ["Búsqueda","Reunimos códigos propios, nombres comerciales y medidas en una misma ficha. Probamos búsquedas con y sin guiones para que un código copiado de una orden de compra funcione."],
@@ -68,7 +68,7 @@ export const sectors = [
   },
   {
     slug:"logistica", name:"Logística", title:"empresas de logística", project:"calltruck-web", guide:0,
-    lead:"Hacé visible cada recorrido en Google y recibí pedidos de tarifa con origen, destino y tipo de carga.",
+    lead:"Mostramos tus rutas y zonas de cobertura en la web. El cliente puede pedir una tarifa con origen, destino, fecha y medidas de la carga.",
     question:"¿Qué carga hay que mover y cuándo?",
     steps:[
       ["Servicio","Separamos transporte, distribución y almacenamiento. Un viaje tiene origen y destino. Para reservar espacio en depósito, importan las posiciones, la rotación y el tiempo de permanencia."],

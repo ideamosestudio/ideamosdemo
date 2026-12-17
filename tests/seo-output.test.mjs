@@ -728,3 +728,26 @@ test("el sitio evita la numeración editorial con ceros iniciales", async () => 
     assert.equal(/>\s*(?:PLAN )?0[1-9](?:\s*<|\s+[·—/])/.test(page), false, path || "home");
   }
 });
+
+test("simulaciones, fichas y recorridos comerciales en las páginas de Ideamos",async()=>{
+ const sitemap=await readFile(new URL("sitemap.xml",out),"utf8");
+ let demos=0,views=0,guides=0;
+ for(const [,path] of sitemap.matchAll(/<loc>https:\/\/ideamos\.com\.ar\/([^<]+)<\/loc>/g)){
+  const html=await readFile(new URL(path+"index.html",out),"utf8");
+  if(html.includes('data-focus="')){
+   demos++;
+   assert.match(html,/Guardar PDF/);
+   assert.ok(html.includes('id="simulacion"'),path);
+  }
+  if(html.includes('data-case="')){
+   views++;
+   assert.ok(html.includes("Miralo de cerca."),path);
+  }
+  if(html.includes('class="work-note"')){
+   guides++;
+   assert.ok(html.includes("Guardar PDF"),path);
+   assert.ok(!html.includes("Contanos qué necesitás y qué tenés preparado."),path);
+  }
+ }
+ assert.deepEqual([demos,views,guides],[16,10,18]);
+});

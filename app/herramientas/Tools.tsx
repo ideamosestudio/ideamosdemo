@@ -1,4 +1,6 @@
 "use client";
+import Workshop from "../../components/Workshop";
+
 import { useEffect, useState } from "react";
 import { Calculator, Manual, Audit } from "../[servicio]/Lab";
 import LocalReview from "../rediseno-web/LocalReview";
@@ -14,20 +16,8 @@ const items = [
     "diseno-web-para-pymes",
     "Planificar mi web",
   ],
-  [
-    "auditoria",
-    "Auditor de HTML",
-    "¿Qué falta en el código de tu web?",
-    "rediseno-web",
-    "Evaluar un rediseño",
-  ],
-  [
-    "ads",
-    "Inversión en Ads",
-    "¿Cuánto podés pagar por una venta?",
-    "agencia-google-ads",
-    "Revisar mi campaña",
-  ],
+  ["auditoria", "Auditor de HTML", "¿Qué falta en el código de tu web?", "rediseno-web", "Evaluar un rediseño"],
+  ["ads", "Inversión en Ads", "¿Cuánto podés pagar por una venta?", "agencia-google-ads", "Revisar mi campaña"],
   [
     "tiendas",
     "Comparar tiendas",
@@ -85,6 +75,15 @@ function Brief() {
       >
         Descargar mi brief
       </button>
+      <button
+        disabled={!values.some((v) => v.trim())}
+        onClick={async () => {
+          const { saveSheet } = await import("../../components/worksheet");
+          await saveSheet("Brief para tu web", text);
+        }}
+      >
+        Guardar como PDF
+      </button>
     </>
   );
 }
@@ -124,9 +123,7 @@ function Compare() {
           "Cada respuesta suma un punto para una plataforma. Es una orientación inicial."
         )}
       </output>
-      <a href={base + "/blog/tiendas-online/woocommerce-vs-tiendanube/"}>
-        Comparar costos y responsabilidades
-      </a>
+      <a href={base + "/blog/tiendas-online/woocommerce-vs-tiendanube/"}>Comparar costos y responsabilidades</a>
     </>
   );
 }
@@ -157,7 +154,7 @@ export default function Tools() {
         </h1>
         <nav aria-label="Elegir herramienta">
           {items.map(([key, name], n) => (
-            <a key={key} href={"#" + key} aria-current={n === i ? "page" : undefined}>
+            <a key={key} id={key} href={"#" + key} aria-current={n === i ? "page" : undefined}>
               {name}
             </a>
           ))}
@@ -166,11 +163,40 @@ export default function Tools() {
       <section data-tool-panel className={lab.lab}>
         <div>
           <div>
-            <small>
-              {label}
-            </small>
+            <small>{label}</small>
             <h2>{title}</h2>
-            <p>Trabajá con datos de ejemplo o con tus números. El enlace comparte solo la herramienta.</p>
+            <img
+              className={s.art} data-light={i===3}
+              src={
+                base +
+                "/media/" +
+                [
+                  "industrial-consulta",
+                  "rediseno/monitor-640",
+                  "servicios/ads",
+                  "industrial-store",
+                  "servicios/sistemas",
+                  "industrial-busqueda",
+                ][i] +
+                ".webp"
+              }
+              alt=""
+              width="320"
+              height="210"
+            />
+            <p>
+              {
+                [
+                  "Reuní las decisiones del proyecto y descargá un PDF para compartir con tu equipo.",
+                  "Elegí un archivo HTML guardado en tu equipo. El análisis se hace en tu navegador.",
+                  "Calculá cuántas ventas cubren la pauta. Usá el margen de una venta, sin descontar dos veces la publicidad.",
+                  "Compará el mantenimiento, las reglas de venta y los costos a uno y dos años.",
+                  "Estimá cuánto tiempo podés recuperar y en qué plazo se compensaría la inversión.",
+                  "Separá lo que ya verificaste de lo que falta probar en Google y en los asistentes de IA.",
+                ][i]
+              }{" "}
+              El enlace comparte solo la herramienta.
+            </p>
             <a href={base + "/" + path + "/"}>
               {cta}
               <ArrowIcon />
@@ -200,6 +226,7 @@ export default function Tools() {
           ) : i === 3 ? (
             <div className={lab.card}>
               <Compare />
+              <Workshop compact id="tiendas" />
             </div>
           ) : i === 4 ? (
             <div className={lab.card}>

@@ -10,7 +10,7 @@ export const solutions:Solution[]=[
 {
  slug:"diseno-web-para-pymes",art:"pymes",parent:"web",title:"Diseño web",accent:"para pymes",
  description:"Diseño de páginas web para pymes en Argentina. Organizamos tus servicios, trabajos y consultas por WhatsApp para que cada pedido llegue con contexto.",
- opening:"¿Cuántos audios mandás para explicar lo que hacés?",intro:"Hace años que hacés bien las cosas. Ya es hora de que alguien que te encuentra por primera vez también lo sepa.",action:"Cotizar mi web",
+ opening:"¿Cuántos audios mandás para explicar lo que hacés?",intro:"Diseñamos una web para mostrar tus trabajos, explicar dónde atendés y recibir pedidos de presupuesto por WhatsApp.",action:"Cotizar mi web",
  demo:"¿Con qué web arranco?",prompt:"Elegí la pregunta que más se repite en tu WhatsApp.",
  options:[
  ["¿Llegan a mi zona?","Una página para el servicio principal","Publicá los barrios que cubrís y fotos de una instalación reciente. Pedile al cliente el tipo de equipo y el piso antes de coordinar la visita."],
@@ -42,7 +42,7 @@ export const solutions:Solution[]=[
 {
  slug:"diseno-web-para-inmobiliarias",art:"inmobiliarias",parent:"web",title:"Diseño web",accent:"para inmobiliarias",
  description:"Sitios web para inmobiliarias en Argentina con buscador, fichas de propiedades, consultas por WhatsApp y evaluación de integración con Tokko Broker.",
- opening:"¿Cuál de los tres departamentos te gustó?",intro:"Que cada consulta llegue con la propiedad, el precio y la referencia. Tu asesor puede empezar por coordinar la visita.",action:"Cotizar mi web",
+ opening:"¿Cuál de los tres departamentos te gustó?",intro:"Diseñamos tu buscador de propiedades y las fichas de cada inmueble. Al escribirte, el interesado ya tiene la referencia para coordinar una visita.",action:"Cotizar mi web",
  demo:"Una visita empieza en la ficha.",prompt:"Probá cómo cambia la consulta según la intención de quien entra. Ejemplos ficticios.",
  options:[
  ["Comprar","Palermo · 3 ambientes · Ref. P32","Vi el departamento con balcón de la calle Costa, referencia P32. ¿Sigue disponible? Quisiera visitarlo el sábado."],
@@ -67,7 +67,7 @@ export const solutions:Solution[]=[
 {
  slug:"diseno-web-para-medicos-y-clinicas",art:"salud",parent:"web",title:"Diseño web para",accent:"médicos y clínicas",
  description:"Diseño de sitios para médicos, consultorios y clínicas. Presentá profesionales, especialidades, sedes y formas de pedir turno desde el celular.",
- opening:"Antes de pedir turno, hay tres dudas.",intro:"Ayudá a tus pacientes a elegir profesional, consultar coberturas y pedir turno desde el celular.",action:"Consultar por mi centro",
+ opening:"Antes de pedir turno, hay tres dudas.",intro:"Armamos tu sitio con especialidades, coberturas y sedes para que el paciente encuentre a quién consultar y pueda pedir un turno desde el celular.",action:"Consultar por mi centro",
  demo:"Un acceso distinto para cada consulta.",prompt:"Elegí un recorrido de ejemplo. Esta demostración no reserva turnos ni pide información personal.",
  options:[
  ["Primera visita","Especialidad y profesional","La persona puede leer la presentación profesional, consultar las modalidades y acceder a la agenda correspondiente."],
@@ -92,7 +92,7 @@ export const solutions:Solution[]=[
 {
  slug:"desarrollo-tiendas-woocommerce",art:"woocommerce",parent:"shop",title:"Tiendas online con",accent:"WooCommerce",
  description:"Desarrollo de tiendas WooCommerce en Argentina. Configuración de WordPress, catálogo, pagos, envíos y migración de productos con pruebas de compra.",
- opening:"El carrito también tiene que cerrar para vos.",intro:"Elegí un color, sumá el envío y revisá el total. Así de simple debería ser comprar en tu tienda. La desarrollamos en WordPress.",action:"Cotizar WooCommerce",
+ opening:"El carrito también tiene que cerrar para vos.",intro:"Desarrollamos tu tienda en WordPress. Configuramos productos, pagos y envíos, y probamos una compra completa antes de abrir.",action:"Cotizar WooCommerce",
  demo:"Probá el pedido difícil.",prompt:"Elegí una condición de venta para ver qué revisaríamos antes de publicar.",
  options:[
  ["Talles y colores","Remera negra · M · Última unidad","Probamos que vender la última unidad descuente solo esa combinación. Si el pago se cancela, verificamos cuándo vuelve a estar disponible."],
@@ -122,7 +122,7 @@ export const solutions:Solution[]=[
 {
  slug:"agencia-google-ads",art:"ads",parent:"marketing",title:"Agencia de",accent:"Google Ads",
  description:"Gestión de campañas de Google Ads en Argentina. Revisamos búsquedas, anuncios, páginas de destino y costo por consulta calificada junto con ventas.",
- opening:"¿Cuánto te cuesta un pedido que podés atender?",intro:"¿Cuántos clics terminan en presupuestos? Gestionamos tus campañas y revisamos con ventas qué búsquedas traen clientes potenciales.",action:"Revisar mis campañas",
+ opening:"¿Cuánto te cuesta un pedido que podés atender?",intro:"Gestionamos tus campañas y seguimos cada consulta con tu equipo de ventas. Así podés decidir en qué búsquedas conviene invertir.",action:"Revisar mis campañas",
  demo:"¿Pagarías por este clic?",prompt:"Imaginá que instalás aberturas a medida en Rosario. Probá tres búsquedas antes de definir una campaña.",
  options:[
  ["Pedir precio","“cotizar ventanas de aluminio Rosario”","La búsqueda coincide con la oferta y la zona. Llevaríamos el anuncio a una página que explique instalación, medidas y cómo pedir presupuesto."],
@@ -150,7 +150,7 @@ export const solutions:Solution[]=[
 {
  slug:"agencia-posicionamiento-seo",art:"seo",parent:"seo",title:"Agencia de",accent:"posicionamiento SEO",
  description:"Agencia SEO en Argentina. Pedí una auditoría técnica o gestión mensual con implementación, contenidos y seguimiento de consultas orgánicas.",
- opening:"¿Qué escribe tu cliente antes de saber tu nombre?",intro:"¿Ya tenés una web y querés que te traiga consultas? Auditamos el sitio y trabajamos mes a mes sobre las búsquedas que acercan compradores.",action:"Pedir una revisión SEO",
+ opening:"¿Qué escribe tu cliente antes de saber tu nombre?",intro:"Revisamos qué páginas encuentra Google y cuáles generan consultas. Podés pedir una auditoría puntual o contratar la implementación y el seguimiento mensual.",action:"Pedir una revisión SEO",
  demo:"Tres búsquedas, tres destinos.",prompt:"Elegí qué está buscando el comprador de una fábrica. Mirá qué página conviene mostrarle.",
  options:[
  ["Un proveedor","“fabricante de rodillos transportadores”","Una página de categoría puede explicar qué líneas fabrica la empresa, qué aplicaciones cubre y cómo elegir entre ellas."],
@@ -178,7 +178,7 @@ export const solutions:Solution[]=[
 {
  slug:"desarrollo-de-sistemas-a-medida",art:"sistemas",parent:"web",title:"Desarrollo de",accent:"sistemas a medida",
  description:"Desarrollo de sistemas web a medida para empresas. Cotizadores, gestión de pedidos, permisos e integraciones con herramientas que tu equipo ya usa.",
- opening:"¿En cuántas planillas vive el mismo pedido?",intro:"Cuando ventas reserva mercadería, depósito necesita saberlo en el momento. Diseñamos sistemas que conectan a las dos áreas.",action:"Evaluar mi proceso",
+ opening:"¿En cuántas planillas vive el mismo pedido?",intro:"Diseñamos sistemas para que ventas, depósito y administración trabajen con el mismo pedido, desde la cotización hasta la entrega.",action:"Evaluar mi proceso",
  demo:"Un pedido cambia de manos.",prompt:"Recorré una orden de impresión de ejemplo. Cada área ve la información que necesita para avanzar.",
  options:[
  ["Ventas","Orden 184 · Pendiente de aprobación","El vendedor carga cantidad, papel y plazo. El sistema conserva la versión del presupuesto que recibió el cliente."],
@@ -203,7 +203,7 @@ export const solutions:Solution[]=[
 {
  slug:"automatizacion-de-procesos-con-ia",art:"ia",parent:"marketing",title:"Automatización de",accent:"procesos con IA",
  description:"Automatización de procesos con inteligencia artificial para empresas. Evaluamos consultas, extracción de datos y borradores con revisión humana y pruebas piloto.",
- opening:"De un mensaje suelto a un pedido que se puede revisar.",intro:"Convertí mensajes y documentos en pedidos que tu equipo pueda revisar. Probá qué pasa cuando un cliente se olvida de un dato.",action:"Proponer una tarea",
+ opening:"De un mensaje suelto a un pedido que se puede revisar.",intro:"Desarrollamos automatizaciones que leen pedidos y preparan respuestas. Si falta un dato o hay dudas sobre el precio, tu equipo decide cómo seguir.",action:"Proponer una tarea",
  demo:"Leé el pedido como lo haría ventas.",prompt:"“Necesito 80 cajas para el viernes. ¿Llegan a Tigre?” Recorré un ejemplo preparado, sin conexión a un modelo de IA.",
  options:[
  ["Extraer","80 cajas · Tigre · Entrega el viernes","El borrador separa cantidad, producto y destino. La fecha exacta queda pendiente porque el mensaje solo dice viernes."],

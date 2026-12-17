@@ -19,7 +19,7 @@ export const editorial = {
   },
   inmobiliarias: {
     label: "Filtrá propiedades",
-    hook: "¿Por cuál de los tres departamentos te escribió?",
+    hook: "La referencia viaja con la consulta.",
     copy: "Cuando la consulta llega sin referencia, el asesor vuelve a empezar. Probá los filtros y fijate qué datos necesita para coordinar una visita.",
     logos: ["remax", "almat-logo-white", "bgh", "oner", "ivess", "stromberg"],
     voice: 2,
@@ -37,7 +37,7 @@ export const editorial = {
   },
   salud: {
     label: "Simulá un turno",
-    hook: "El paciente busca un turno. ¿Por qué tiene que llamar tres veces?",
+    hook: "Un turno sin tres llamadas.",
     copy: "Especialidad, sede y horario pueden resolverse antes del primer mensaje. Probá cómo quedaría la solicitud para recepción.",
     logos: ["logo-original", "logo-blanco", "uba", "ivess", "santillana", "macba"],
     voice: 4,
@@ -55,7 +55,7 @@ export const editorial = {
   },
   ads: {
     label: "Estimá el costo",
-    hook: "Google te cobra el clic. ¿Qué pasó después?",
+    hook: "Google te cobró el clic. ¿Llegó la venta?",
     copy: "Un toque en WhatsApp puede terminar en un presupuesto o en silencio. Compará cuánto te cuesta llegar a alguien que sí podés atender.",
     logos: ["stromberg", "bgh", "remax", "oner", "wynns", "ivess"],
     voice: 0,
@@ -91,7 +91,7 @@ export const editorial = {
   },
   ia: {
     label: "Calculá el ahorro",
-    hook: "¿Cuánto talento se te va en copiar y pegar?",
+    hook: "El tiempo que perdés copiando pedidos.",
     copy: "Una respuesta rápida sirve si corregirla lleva menos tiempo que escribirla. Sumá los minutos de revisión y comprobá si vale la pena automatizar.",
     logos: ["ivess", "exelsia-logo", "logo-29bis-dark", "byte-logo", "bgh", "uba"],
     voice: 3,

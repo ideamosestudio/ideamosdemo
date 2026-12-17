@@ -1,3 +1,5 @@
+import workshopStyle from "../../components/workshop-service.module.css";
+import Workshop from "../../components/Workshop";
 import Agreement from "../../components/Agreement";
 import {Fragment} from "react";
 import {notFound} from "next/navigation";
@@ -36,7 +38,7 @@ async function getService({params}:Props){
 }
 export async function generateMetadata(props:Props){
  const {data,name,path}=await getService(props);
- return createPageMetadata({title:name+" | Ideamos",description:data.description,path,image:"/media/servicios/"+data.art+".jpg",imageAlt:name+" · Ideamos"});
+ return createPageMetadata({title:(({seo:"Agencia SEO en Argentina · Auditoría y gestión",ads:"Agencia de Google Ads en Argentina",woocommerce:"Desarrollo de tiendas WooCommerce en Argentina"} as Record<string,string>)[data.art]??name)+" | Ideamos",description:data.description,path,image:"/media/servicios/"+data.art+".jpg",imageAlt:name+" · Ideamos"});
 }
 export default async function Landing(props:Props){
  const {data:d,name,path}=await getService(props);
@@ -57,7 +59,7 @@ export default async function Landing(props:Props){
  const faq={"@context":"https://schema.org","@type":"FAQPage","@id":SITE_URL+path+"#preguntas",inLanguage:"es-AR",mainEntity:d.faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))};
  const related=solutions.filter(item=>d.related.includes(item.art));
  const relatedStudies=studies.filter(st=>d.cases.some(([key])=>key===st.image));
- const actions:Record<Service,string>={seo:"Revisar mi visibilidad",ads:"Revisar mi inversión",woocommerce:"Planear mi tienda",ia:"Evaluar una tarea",sistemas:"Simplificar mi proceso",inmobiliarias:"Cotizar mi sitio inmobiliario",salud:"Cotizar mi sitio médico"};
+ const actions:Record<Service,string>={seo:"Pedir una auditoría SEO",ads:"Consultar por mi campaña",woocommerce:"Cotizar mi tienda",ia:"Evaluar mi automatización",sistemas:"Cotizar mi sistema",inmobiliarias:"Cotizar mi sitio inmobiliario",salud:"Cotizar mi sitio médico"};
  const example=<section id="ejemplo" className={s.demo}>
     <div className={s.wrap}>
      <div><p className={s.label}>En la práctica</p><h2>{d.opening}</h2><p>{d.prompt}</p></div>
@@ -127,6 +129,7 @@ export default async function Landing(props:Props){
    {pyme&&<><Logos><HeroLogoTrack/></Logos><Needs/></>}
    {story&&<Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>}
    {pyme?<>{example}{work}<Discovery/>{method}<PymePlans/><Advisor/><Voices/></>:order[d.art as Service].map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
+   <Workshop layout={workshopStyle.sheet} id={d.art}/>
    {!pyme&&<Brief art={d.art} name={name}/>}
    <Agreement kind={d.art}/>
       <section className={s.questions} id="preguntas"><div className={s.wrap}>

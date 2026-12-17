@@ -18,6 +18,28 @@ export function mount(canvas: HTMLCanvasElement, range: HTMLInputElement, color?
   const light = new T.DirectionalLight(0xff7a33, 4);
   light.position.set(-3, 3, -2);
   scene.add(light);
+  const rim = new T.DirectionalLight(0xd7e7ff, 1.4);
+  rim.position.set(2, 4, 1);
+  scene.add(rim);
+  renderer.toneMappingExposure = 0.74;
+  const textureCanvas = document.createElement("canvas");
+  textureCanvas.width = textureCanvas.height = 256;
+  const ctx = textureCanvas.getContext("2d")!;
+  const pixels = ctx.createImageData(256, 256);
+  for (let i = 0; i < 65536; i++) {
+    const u = i % 256,
+      v = Math.floor(i / 256);
+    const value =
+      color === undefined
+        ? 132 + 38 * Math.sin((v * Math.PI) / 2) + 11 * Math.sin(u * v)
+        : 122 + 60 * Math.sin(((u + v) * Math.PI) / 4) * Math.cos(((u - v) * Math.PI) / 6) + 18 * Math.cos(v);
+    pixels.data.set([value, value, value, 255], i * 4);
+  }
+  ctx.putImageData(pixels, 0, 0);
+  const grain = new T.CanvasTexture(textureCanvas);
+  grain.wrapS = grain.wrapT = T.RepeatWrapping;
+  grain.repeat.set(2, 2);
+  grain.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
   const metal = (c: number, m = 0.85, r = 0.26) =>
     new T.MeshStandardMaterial({ color: c, metalness: m, roughness: r, side: T.DoubleSide });
   const alloy = metal(0xccced0),
@@ -50,6 +72,10 @@ export function mount(canvas: HTMLCanvasElement, range: HTMLInputElement, color?
     shaft = new T.Group();
   if (engine) {
     group.add(rotor, bearing, shaft);
+    alloy.bumpMap = grain;
+    alloy.bumpScale = 0.002;
+    alloy.roughness = 0.2;
+    const graphite = metal(0x383838, 0.85, 0.32);
     const ring = (parent: T.Group, outer: number, inner: number, h: number, y: number, mat: T.Material) => {
       const points = [
         [inner, -h],
@@ -90,9 +116,24 @@ export function mount(canvas: HTMLCanvasElement, range: HTMLInputElement, color?
       );
     ring(shaft, 0.207, 0.12, 0.58, 0, alloy);
     ring(shaft, 0.23, 0.12, 0.05, 0.56, orange);
+    for (let i = 0; i < 9; i++) ring(shaft, 0.21, 0.206, 0.008, 0.14 + i * 0.039, graphite);
+    ring(shaft, 0.235, 0.12, 0.024, -0.51, graphite);
+    ring(shaft, 0.214, 0.12, 0.012, 0.62, alloy);
+    ring(bearing, 0.629, 0.616, 0.113, 0, graphite);
+    ring(bearing, 0.341, 0.329, 0.113, 0, orange);
+    ring(rotor, 1.425, 1.416, 0.015, -0.43, graphite);
+    ring(rotor, 0.319, 0.277, 0.011, 0.526, alloy);
+    for (let i = 0; i < 12; i++) {
+      const x = Math.cos((i * tau) / 12) * 1.17,
+        z = Math.sin((i * tau) / 12) * 1.17;
+      part(new T.CylinderGeometry(0.072, 0.072, 0.026, 6), graphite, rotor).position.set(x, -0.513, z);
+      part(new T.CylinderGeometry(0.04, 0.04, 0.03, 6), alloy, rotor).position.set(x, -0.52, z);
+    }
   } else {
     const fabric = metal(color ? 0xf05620 : 0xd6bd93, 0.03, 0.85),
       rubber = metal(color ? 0x292623 : 0xe2d7bd, 0.04, 0.75);
+    fabric.bumpMap = grain;
+    fabric.bumpScale = 0.018;
     const foot = (u: number, v: number) => {
       const t = tau * v,
         x = (u - 0.5) * 3.5,
@@ -105,8 +146,8 @@ export function mount(canvas: HTMLCanvasElement, range: HTMLInputElement, color?
     };
     surface(foot, fabric, group, 80, 56);
     surface((u, v) => {
-      const [x, y, z] = foot(u, v);
-      return [x, y - 0.19, z * 1.05];
+      const [x, , z] = foot(u, 0);
+      return [x, -0.32 + 0.27 * (1 - u) ** 8 + 0.145 * Math.sin(tau * v), z * Math.cos(tau * v) * 1.075];
     }, rubber);
     surface((u, v) => {
       const [x, , z] = foot(u, v / 2);
@@ -129,9 +170,7 @@ export function mount(canvas: HTMLCanvasElement, range: HTMLInputElement, color?
       );
     for (let i = 0; i < 7; i++)
       tube(
-        Array.from({ length: 14 }, (_, j) =>
-          foot(0.32 + 0.047 * i + (0.025 * j) / 13, 0.15 + (0.2 * j) / 13),
-        ),
+        Array.from({ length: 14 }, (_, j) => foot(0.32 + 0.047 * i + (0.025 * j) / 13, 0.15 + (0.2 * j) / 13)),
         0.026,
         orange,
       );
@@ -147,6 +186,41 @@ export function mount(canvas: HTMLCanvasElement, range: HTMLInputElement, color?
     const cuff = part(new T.SphereGeometry(1, 40, 18), dark);
     cuff.scale.set(0.428, 0.09, 0.273);
     cuff.position.set(1, 0.644, 0);
+    tube(
+      Array.from({ length: 45 }, (_, k) => [
+        1 + 0.43 * Math.cos((tau * k) / 44),
+        0.646,
+        0.27 * Math.sin((tau * k) / 44),
+      ]),
+      0.048,
+      fabric,
+    );
+    const thread = metal(0xf4e6cb, 0.01, 0.89);
+    for (const side of [0, 1]) {
+      for (let i = 0; i < 7; i++) {
+        const [x, y, z] = foot(0.32 + 0.047 * i, side ? 0.35 : 0.15);
+        const eye = part(new T.TorusGeometry(0.042, 0.012, 5, 14), dark);
+        eye.position.set(x, y, z);
+        eye.rotation.x = side ? 0.72 : -0.72;
+      }
+      for (const shift of [0.06, 0.078, 0.26, 0.275, 0.74, 0.76]) {
+        tube(
+          Array.from({ length: 14 }, (_, i) =>
+            foot(shift + 0.04 * Math.sin(i * 0.22), side ? 0.49 - i * 0.01 : 0.01 + i * 0.01),
+          ),
+          0.008,
+          thread,
+        );
+      }
+      tube(
+        Array.from({ length: 32 }, (_, i) => {
+          const [x, , z] = foot(0.04 + i * 0.03, 0);
+          return [x, -0.34 + 0.27 * (0.96 - i * 0.03) ** 8, z * (side ? -1 : 1) * 1.075];
+        }),
+        0.012,
+        orange,
+      );
+    }
   }
   let start = 0,
     angle = 0,
@@ -165,8 +239,8 @@ export function mount(canvas: HTMLCanvasElement, range: HTMLInputElement, color?
     camera.position.z = engine ? 8.5 : Math.max(5.15, 7.2 / camera.aspect);
     camera.updateProjectionMatrix();
     group.rotation.set(
-      engine ? 0.64 : 0.17,
-      ((+range.value - 180) * tau) / 360 + (engine ? t * 0.6 : 0),
+      engine ? 0.64 : 0.32,
+      ((+range.value - 180) * tau) / 360 + (engine ? t * 0.6 : 0.34),
       engine ? -0.47 : 0.08,
     );
     group.position.y = engine ? -0.14 : -0.18;
@@ -208,6 +282,7 @@ export function mount(canvas: HTMLCanvasElement, range: HTMLInputElement, color?
         o.material.dispose();
       }
     });
+    grain.dispose();
     env.dispose();
     renderer.dispose();
   };

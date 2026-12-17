@@ -1,3 +1,5 @@
+import workshopStyle from "../../components/workshop-service.module.css";
+import Workshop from "../../components/Workshop";
 import Agreement from "../../components/Agreement";
 import SiteHeader from "../../components/SiteHeader";
 import {SharedFooter} from "../../components/SharedHomeSections";
@@ -37,7 +39,7 @@ export default function Redesign(){
       <header id="hero" className={s.hero}><div className={s.grid}>
         <div><h1 className={s.label}>Rediseño de páginas web</h1>
           <p className={s.headline}>Tu negocio<br/>creció.<br/><em>¿Y tu web?</em></p>
-          <p>Si después de pasar tu web tenés que mandar un audio para explicar qué hacés, es hora de revisarla.</p>
+          <p>Rediseñamos tu sitio para que se entienda qué ofrecés y cómo pedir presupuesto. Antes de cambiarlo, revisamos qué páginas ya te traen clientes.</p>
           <div className={s.links}><a className={s.cta} href={contact}>Cotizar rediseño <span aria-hidden="true"><ArrowIcon/></span></a><a href="#revision">Analizar mi web <ArrowIcon direction="down"/></a></div>
         </div>
         <div className={s.monitor}><picture><source media="(max-width:640px)" type="image/avif" srcSet={base+"/media/rediseno/monitor-520.avif"}/><source media="(max-width:640px)" srcSet={base+"/media/rediseno/monitor-640.webp"}/><img src={base+"/media/rediseno/monitor-1200.webp"} width="1200" height="1200" alt="" fetchPriority="high"/></picture>
@@ -63,6 +65,7 @@ export default function Redesign(){
       </div></section>
       <Migration/>
       <SearchDemo/>
+      <Workshop layout={workshopStyle.sheet} id="rediseno"/>
       <Agreement kind={"rediseno"}/>
       <section><div className={s.grid}><div><p className={s.label}>Preguntas frecuentes</p><h2>Antes de tocar tu sitio.</h2>
       <p>Si todavía no tenés una web, conocé nuestro servicio de <a className={s.inline} href={base+"/diseno-web-autoadministrable/"}>diseño web para empresas</a>.</p>

@@ -30,7 +30,7 @@ export function Sector() {
 }
 export function Pitch() {
   const {company}=useContext(Profile);
-  return <p className={s.lead} aria-live="polite"><span key={company}>{pitches[company] ?? "Que te encuentren cuando buscan lo que fabricás. Que entiendan por qué elegirte. Que te pidan una cotización."}</span></p>;
+  return <p className={s.lead} aria-live="polite"><span key={company}>{pitches[company] ?? "Diseñamos sitios y catálogos para fabricantes y proveedores. Tus clientes encuentran la pieza y te piden precio con medidas y cantidades."}</span></p>;
 }
 
 export function Comparison() {

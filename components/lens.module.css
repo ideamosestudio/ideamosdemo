@@ -1,0 +1,11 @@
+.lens{display:grid;grid-template-columns:58% 42%;align-items:center;background:var(--ink);color:white;overflow:hidden}
+.crop{position:relative;aspect-ratio:1.6;overflow:hidden;width:100%}
+:global(#site-root) .lens.lens .crop img{position:absolute;width:180%!important;max-width:none!important;height:auto;border-radius:0;box-shadow:none}
+.comment{padding:5vw}
+.comment small{color:color-mix(in srgb,var(--accent),white 40%)}
+.lens.lens button{min-height:44px;padding:8px 13px;font:800 16px "Gilroy ExtraBold",Arial;border:1px solid #fff6;border-radius:30px;background:#0c0c0c7a;color:white;margin:0 5px 8px 0;cursor:pointer}
+.lens button[aria-pressed=true]{background:white;color:#111}
+.lens.lens p{margin-top:20px;color:#eee;line-height:1.5;min-height:4.5em}
+@media(min-width:901px){.lens:is([data-case=almat],[data-case=raisa-joyas],[data-case=bogan],[data-case=krk-latinoamericana]){display:block;position:relative}.lens:is([data-case=almat],[data-case=raisa-joyas],[data-case=bogan],[data-case=krk-latinoamericana]) .crop{aspect-ratio:2.65}.lens:is([data-case=almat],[data-case=raisa-joyas],[data-case=bogan],[data-case=krk-latinoamericana]) .comment{max-width:1260px;margin:auto;display:grid;grid-template-columns:42% 58%;padding:48px 6vw}.comment small{grid-column:1/-1}.comment h2{grid-row:span 2}.lens[data-case=exelsia] .crop,.lens[data-case=el-pampa-hogar] .crop{order:2}.lens:is([data-case=exelsia],[data-case=el-pampa-hogar]){grid-template-columns:42% 58%}}
+@media(max-width:900px){.lens{grid-template-columns:100%}.comment{padding:28px 7vw 36px}.lens.lens button{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.crop img{transition:transform .8s ease,left .8s ease,top .8s ease}}

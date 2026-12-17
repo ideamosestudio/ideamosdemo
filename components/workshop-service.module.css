@@ -1,0 +1,19 @@
+.sheet{background:#fff;color:#161616;padding:clamp(64px,7vw,116px) max(6vw,(100vw - 1160px)/2)}
+.sheet>div{display:grid;grid-template-columns:44% 48%;gap:8%;align-items:center}
+.sheet >div>div:first-child small{font:700 12px Poppins,Arial;text-transform:uppercase;color:#a33905;letter-spacing:.1em}
+.sheet >div>div:first-child h2{font:800 clamp(36px,4.1vw,68px)/1.02 var(--face);letter-spacing:-.045em;margin:18px 0 26px;text-wrap:balance}
+.sheet>div>div:first-child img{display:block;width:100%;height:clamp(185px,18vw,275px);object-fit:contain}
+.sheet:is([data-focus=constructoras],[data-focus=metalurgicas],[data-focus=empresas-de-ingenieria]) img{object-fit:cover}
+.sheet[data-dark=true]{background:radial-gradient(ellipse at 20% 100%,#37261a,transparent 52%),#101011;color:white}
+.sheet[data-dark=true] small{color:#ff904f}
+@media(max-width:800px){.sheet>div{grid-template-columns:100%;gap:22px}.sheet >div>div:first-child img{height:145px}.sheet >div>div:first-child h2{font-size:clamp(32px,7vw,44px)}}
+.sheet.sheet{padding:clamp(58px,7vw,108px) max(6.5vw,(100vw - 1160px)/2)}
+.sheet[data-dark=true] >div>div:first-child img{mix-blend-mode:screen}
+.sheet[data-focus=metalurgicas] >div>div:first-child img{mix-blend-mode:normal}
+.sheet:is([data-focus=salud],[data-focus=inmobiliarias]) >div>div:first-child img{object-fit:cover}
+.sheet[data-focus=salud]{background:#edf4f2}
+.sheet[data-focus=inmobiliarias]{background:#f3eee7}
+.sheet[data-focus=logistica] >div>div:first-child img,.sheet[data-focus=proveedores-industriales] >div>div:first-child img{mix-blend-mode:multiply}
+:global(#site-root) .sheet p{text-align:left!important}
+@media(min-width:900px){.sheet:is([data-focus=ads],[data-focus=salud],[data-focus=constructoras],[data-focus=industrial],[data-focus=rediseno]) >div{grid-template-columns:48% 44%}.sheet:is([data-focus=ads],[data-focus=salud],[data-focus=constructoras],[data-focus=industrial],[data-focus=rediseno]) >div>div:first-child{order:2}}
+@media(max-width:800px){.sheet.sheet{padding-inline:6vw}.sheet >div>div:first-child img{max-width:100%!important}.sheet >div>div:last-child{padding:21px}.sheet >div>div:first-child h2{margin-bottom:18px}}

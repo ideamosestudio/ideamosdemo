@@ -16,3 +16,5 @@
 .page textarea{border:1px solid #bbb;padding:10px;border-radius:5px;margin-top:6px}
 .page section [hidden]{display:none}
 @media(max-width:650px){.page header{padding-block:95px 20px}.page nav{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.page nav a{font-size:14px}.page h1{margin-bottom:22px}.page section{padding-block:38px}.page section button{font-size:15px}}
+.page .art{width:100%;height:clamp(140px,18vw,230px);object-fit:contain;display:block;margin-block:20px}@media(max-width:700px){.page .art{width:90px;height:76px;float:right;margin:0 0 10px 10px}}
+.page nav a{scroll-margin-top:100px}.page .art{clip-path:circle(47% at center);object-fit:cover;width:170px;height:170px}.page .art[data-light=true]{mix-blend-mode:multiply}@media(max-width:700px){.page .art{width:86px;height:86px;margin-left:10px!important}}

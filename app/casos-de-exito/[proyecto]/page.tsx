@@ -1,3 +1,4 @@
+import CaseLens from "../../../components/CaseLens";
 import CaseGallery from "../../../components/CaseGallery";
 import { notFound } from "next/navigation";
 import { studies, styling } from "../../../lib/editions";
@@ -20,7 +21,13 @@ async function details({ params }: Props) {
     project,
     path: `/casos-de-exito/${proyecto}/` as const,
     image: "/portfolio/assets/thumbLarge-" + project.image + ".webp",
-    description: project.copy,
+    description: ({
+ "krk-latinoamericana":"Diseño web bilingüe para KRK Latinoamericana. Cómo separamos la búsqueda de componentes de los proyectos de ingeniería y transporte de materiales.",
+ almat:"Rediseño web para ALMAT Cerramientos. De la foto del ambiente a la elección del sistema de abertura y el pedido de presupuesto.",
+ redmix:"Rediseño web para Redmix. Compará las dos portadas y el recorrido para consultar por hormigón, traslado o alquiler de bomba.",
+ cylsa:"Catálogo de neumáticos para CYL. Explorá las líneas de producto y escuchá cómo cambió la experiencia comercial del cliente.",
+ "mr-ingenieria-estructural":"Sitio de MR Ingeniería. Cómo presentamos el trabajo de cálculo estructural a través de obras reales y el testimonio del estudio."
+ } as Record<string,string>)[project.slug]??project.copy,
   };
 }
 export async function generateMetadata(props: Props) {
@@ -97,6 +104,7 @@ export default async function Page(props: Props) {
             </a>
           </div>
         </article>
+        <CaseLens slug={p.slug} name={p.name} image={asset("/portfolio/assets/cover-"+p.image+".webp")}/>
         <section className={s.director} id="recorrido">
           <div>
             <small>Dirección de arte</small>
@@ -174,7 +182,7 @@ export default async function Page(props: Props) {
                 (guide ? "#cotizador" : p.service.endsWith("pymes") ? "#orientador" : "#propuesta"),
             )}
           >
-            {guide ? "Cotizá tu web industrial" : "Quiero un proyecto similar"}
+            {({cylsa:"Cotizar mi catálogo",redmix:"Cotizar mi web para construcción",almat:"Mostrar mis cerramientos","krk-latinoamericana":"Consultar por una web bilingüe","mr-ingenieria-estructural":"Presentar mi estudio",bogan:"Mostrar mis trabajos","el-pampa-hogar":"Cotizar mi tienda de muebles","raisa-joyas":"Cotizar mi tienda online","vanesa-klimaszewski":"Cotizar mi web médica",exelsia:"Evaluar un sistema para mi empresa"} as Record<string,string>)[p.slug]??"Quiero un proyecto similar"}
           </a>
         </nav>
       </main>

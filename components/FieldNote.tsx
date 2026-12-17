@@ -1,4 +1,6 @@
 "use client";
+import Workshop from "./Workshop";
+
 import { useState } from "react";
 const models: Record<string, [string, string, number, number, string, number]> = {
   "cuanto-cuesta-woocommerce-argentina": [
@@ -78,6 +80,6 @@ export default function FieldNote({ id, note }: { id: string; note: string[] }) 
           </output>
         </details>
       )}
-    </aside>
+    <Workshop compact id={id}/></aside>
   );
 }

@@ -3,8 +3,7 @@ import ModelView from "../../components/ModelView";
 import { useState, useEffect } from "react";
 import s from "./scenes.module.css";
 import ArrowIcon from "../../components/ArrowIcon";
-const src = (file: string) =>
-  (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/media/servicios/" + file + ".webp";
+const src = (file: string) => (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/media/servicios/" + file + ".webp";
 export function Tabs({
   items,
   index,
@@ -34,7 +33,8 @@ export function Store() {
     [ship, h] = useState(0),
     [pay, p] = useState(0);
   return (
-    <div className={s.store}><ModelView color={variant}/>
+    <div className={s.store}>
+      <ModelView color={variant} />
       <img
         key={variant}
         className={s.shoe}
@@ -186,6 +186,14 @@ const workflows = [
     "El estado requiere consultar el sistema.",
     "Derivar a logística antes de responder.",
   ],
+  [
+    "Operaciones",
+    "Llegaron 48 unidades y el remito indica 50.",
+    "Remito",
+    "Entrega parcial · Diferencia de dos unidades. El ingreso queda en revisión.",
+    "Borrador para compras · ¿Confirmás si queda un envío pendiente?",
+    "Depósito · Contar de nuevo antes de actualizar el saldo. Sin cambios automáticos.",
+  ],
 ];
 function TypeLine({ text }: { text: string }) {
   const [n, set] = useState(text.length);
@@ -211,10 +219,14 @@ function TypeLine({ text }: { text: string }) {
 export function Intelligence() {
   const [area, pick] = useState(0),
     [step, go] = useState(0);
-  const [quantity,adjust]=useState(12);
+  const [quantity, adjust] = useState(12);
   const [, original, input, ...raw] = workflows[area];
-  const format=(v:string)=>area?v:v.replace("12 cajas",quantity+" cajas").replace("42.000",(quantity*3500).toLocaleString("es-AR"));
-  const message=format(original),results=raw.map(format);
+  const format = (v: string) =>
+    area
+      ? v
+      : v.replace("12 cajas", quantity + " cajas").replace("42.000", (quantity * 3500).toLocaleString("es-AR"));
+  const message = format(original),
+    results = raw.map(format);
   return (
     <div className={s.ai}>
       <progress className={s.flowProgress} max={4} value={step + 1} aria-label="Etapa de la simulación" />
@@ -231,7 +243,16 @@ export function Intelligence() {
         <TypeLine key={message} text={message} />
       </div>
       <span className={s.readable}>{message}</span>
-      {area===0&&step===0&&<label className={s.units}>Cantidad de cajas <select value={quantity} onChange={e=>adjust(+e.target.value)}>{[6,12,24,48].map(n=><option key={n}>{n}</option>)}</select></label>}
+      {area === 0 && step === 0 && (
+        <label className={s.units}>
+          Cantidad de cajas{" "}
+          <select value={quantity} onChange={(e) => adjust(+e.target.value)}>
+            {[6, 12, 24, 48].map((n) => (
+              <option key={n}>{n}</option>
+            ))}
+          </select>
+        </label>
+      )}
       <div className={s.network}>
         {[input, "IA", "Revisión", "Sistema"].map((node, i) => (
           <div key={node} data-lit={i <= step}>
@@ -578,8 +599,8 @@ export function Compare({ kind }: { kind: keyof typeof examples }) {
             <summary>¿Ya publicás en Tokko Broker?</summary>
             <p>
               Con una propiedad de prueba verificamos si tu plan permite leer la ficha, qué pasa al actualizar
-              el precio y cuánto tarda en desaparecer un aviso dado de baja. Después comprobamos que la
-              consulta llegue al asesor con la referencia correcta.
+              el precio y cuánto tarda en desaparecer un aviso dado de baja. Después comprobamos que la consulta
+              llegue al asesor con la referencia correcta.
             </p>
           </details>
         </>

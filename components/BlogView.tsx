@@ -1,3 +1,4 @@
+import {nextSteps} from "../lib/guide-actions";
 import FieldNote from "./FieldNote";
 import { notes } from "../lib/field-notes";
 import GuideFile from "./GuideFile";
@@ -291,14 +292,13 @@ export default function BlogView({
                   </a>
                 )}
                 <h2>
-                  {post.service?.label ??
+                  {nextSteps[id]?.[0] ?? post.service?.label ??
                     (post.category === "tiendas-online"
                       ? "Preparemos tu tienda online"
                       : "Pensemos la web de tu empresa")}
                 </h2>
                 <p>
-                  Contanos qué necesitás y qué tenés preparado. Podemos ayudarte a definir el alcance y los
-                  próximos pasos.
+                  {nextSteps[id]?.[1] ?? "Contanos qué necesitás y qué tenés preparado. Podemos ayudarte a definir el alcance y los próximos pasos."}
                 </p>
                 {post.service ? (
                   <a href={href("/" + post.service.slug + "/")}>Explorá el servicio y probá la demo</a>

@@ -171,6 +171,7 @@ export function Calculator({ kind }: { kind: keyof typeof scenarios }) {
               [clicks, "Clics"],
               [contacts, "Consultas"],
               [qualified, "Consultas útiles"],
+              [(qualified * y) / 100, "Ventas"],
             ].map(([n, label]) => (
               <div
                 className={s.funnel}
@@ -191,6 +192,29 @@ export function Calculator({ kind }: { kind: keyof typeof scenarios }) {
             <p>
               Para cubrir {money(a)} de pauta necesitás {Math.ceil(a / x)} ventas con ese margen.
             </p>
+            <details className={s.forecast}>
+              <summary>Comparar escenarios de cierre</summary>
+              <p>
+                Variamos tu cierre un 25% hacia arriba y hacia abajo, con la misma inversión. Saldo tras
+                descontar pauta.
+              </p>
+              {[0.75, 1, 1.25].map((factor, i) => {
+                const close = Math.min(100, y * factor);
+                return (
+                  <div key={i}>
+                    <b>
+                      {["Conservador", "Base", "Optimista"][i]} · {num(close)}%
+                    </b>
+                    <meter min="0" max="100" value={close} aria-label="Cierre" />
+                    {money(((qualified * close) / 100) * x - a)}
+                  </div>
+                );
+              })}
+              <p>
+                Para cubrir la pauta, el clic puede costar hasta {money((x * c * d * y) / 1000000)} con esas
+                tasas.
+              </p>
+            </details>
             {qualified > 0 ? (
               <>
                 <strong>{money(a / qualified)}</strong>por consulta útil
@@ -218,6 +242,27 @@ export function Calculator({ kind }: { kind: keyof typeof scenarios }) {
         )}
       </output>
       <p>{config.note}</p>
+      {valid && extraOk && (
+        <a
+          className={s.send}
+          href={
+            "https://wa.me/" +
+            WHATSAPP_NUMBER +
+            "?text=" +
+            encodeURIComponent(
+              "Hola, Ideamos. Quisiera evaluar este escenario de " +
+                config.tag.toLowerCase() +
+                ". " +
+                config.fields.map((label, i) => label + " " + values[i]).join(" · ") +
+                (kind === "ia" ? "" : " · " + more.map((label, i) => label + " " + extra[i]).join(" · ")),
+            )
+          }
+          target="_blank"
+          rel="noreferrer"
+        >
+          Consultar con estos valores <ArrowIcon />
+        </a>
+      )}
     </div>
   );
 }
@@ -229,6 +274,7 @@ const listings = [
   ["Alquiler", "Palermo", "2 ambientes", "$ 790.000 por mes", "P–203"],
 ];
 function Search() {
+  const [limit, setLimit] = useState("");
   const [op, setOp] = useState(0),
     [zone, setZone] = useState(0),
     [rooms, setRooms] = useState(0);
@@ -236,6 +282,7 @@ function Search() {
     [ref, select] = useState("");
   const matches = listings.filter(
     (row) =>
+      (!limit || Number(row[3].replace(/\D/g, "")) <= Number(limit)) &&
       (!off || row[4] !== "P–304") &&
       [op, zone, rooms].every(
         (v, i) =>
@@ -252,15 +299,24 @@ function Search() {
     <div className={s.card}>
       <small>Cartera ficticia · Buenos Aires</small>
       <div className={s.fields}>
-        <Options label="Operación" items={["Todas", "Venta", "Alquiler"]} value={op} set={setOp} />
+        <Options
+          label="Operación"
+          items={["Todas", "Venta", "Alquiler"]}
+          value={op}
+          set={(n) => {
+            setOp(n);
+            setLimit("");
+          }}
+        />
         <Options label="Barrio" items={["Todos", "Palermo", "Caballito"]} value={zone} set={setZone} />
       </div>
-      <Options
-        label="Ambientes"
-        items={["Todos", "2 ambientes", "3 ambientes"]}
-        value={rooms}
-        set={setRooms}
-      />
+      <Options label="Ambientes" items={["Todos", "2 ambientes", "3 ambientes"]} value={rooms} set={setRooms} />
+      {op !== 0 && (
+        <label>
+          Hasta {op === 1 ? "USD" : "pesos por mes"}
+          <input type="number" min="0" value={limit} onChange={(e) => setLimit(e.target.value)} />
+        </label>
+      )}
       <div className={s.map}>
         <svg viewBox="0 0 350 135" width="100%" aria-hidden="true">
           <defs>
@@ -370,10 +426,20 @@ export function Audit() {
       ))}
       <SeoCheck />
       <output>
+        <b>Por revisar</b>
+        {checks
+          .filter((_, i) => !marked[i])
+          .map(([q, action]) => (
+            <p key={q}>{action}</p>
+          ))}
+        {count === checks.length && (
+          <p>Revisá cada mes si las fuentes que citan los asistentes siguen vigentes.</p>
+        )}
         <b>Próximo paso</b>
         <br />
-        {checks.find((_, i) => !marked[i])?.[1] ??
-          "Compará búsquedas, clics y presupuestos del último mes con el período anterior."}
+        {count < checks.length
+          ? "Elegí una página y repetí esta prueba después de los cambios."
+          : "Compará búsquedas, clics y presupuestos del último mes con el período anterior."}
       </output>
     </div>
   );
@@ -386,22 +452,25 @@ const states = [
     "La orden ya tiene precio aprobado. Falta validar la impresión.",
     "Confirmar impresión",
   ],
-  [
-    "Depósito",
-    "Lista para retirar",
-    "El taller terminó el trabajo. Registrá la entrega.",
-    "Registrar entrega",
-  ],
+  ["Depósito", "Lista para retirar", "El taller terminó el trabajo. Registrá la entrega.", "Registrar entrega"],
   ["Administración", "Entregada", "El pedido está listo para conciliar con la factura.", "Reiniciar demo"],
 ];
 export function Manual() {
-  const [data, set] = useState(["150", "8", "7000"]);
-  const [orders, minutes, cost] = data.map(Number);
+  const [data, set] = useState(["150", "8", "7000", "350000", "10000", "60"]);
+  const [orders, minutes, cost, setup, monthly, rate] = data.map(Number);
   const hours = (orders * minutes) / 60;
+  const net = (hours * cost * rate) / 100 - monthly;
   return (
     <div className={s.manual}>
       <h3>¿Cuánto cuesta la doble carga?</h3>
-      {["Pedidos por mes", "Minutos extra por pedido", "Costo por hora ($)"].map((t, i) => (
+      {[
+        "Pedidos por mes",
+        "Minutos extra por pedido",
+        "Costo por hora ($)",
+        "Inversión inicial ($)",
+        "Licencias por mes ($)",
+        "Tiempo recuperable (%)",
+      ].map((t, i) => (
         <label key={t}>
           {t}
           <input
@@ -413,9 +482,23 @@ export function Manual() {
         </label>
       ))}
       <output>
-        {data.every((v) => v.trim() && +v >= 0 && +v <= 9999999) && Number.isInteger(orders)
-          ? num(hours) + " h · " + money(hours * cost) + " por mes de trabajo duplicado."
-          : "Ingresá pedidos enteros y valores positivos o cero."}
+        {data.every((v) => v.trim() && +v >= 0 && +v <= 9999999) && Number.isInteger(orders) && rate <= 100 ? (
+          <>
+            {num(hours)} h · {money(hours * cost)} por mes de trabajo duplicado.
+            <p>
+              {num((hours * 12) / 52)} h semanales · {num(hours * 12)} h anuales.
+            </p>
+            <b>{money(net * 12 - setup)} de saldo el primer año</b>
+            <p>
+              {net > 0
+                ? "Recupero estimado en " + Math.ceil(setup / net) + " meses."
+                : "No hay recupero en este escenario."}{" "}
+              Supone que podés aprovechar el tiempo liberado.
+            </p>
+          </>
+        ) : (
+          "Usá pedidos enteros, importes positivos o cero y porcentajes de 0 a 100."
+        )}
       </output>
     </div>
   );
@@ -423,10 +506,28 @@ export function Manual() {
 function Board() {
   const [step, set] = useState(0);
   const [area, status, note, action] = states[step];
+  const [view, show] = useState(0);
+  const ledger = [
+    "Venta · " + status,
+    "Stock libre · " + (step ? "0" : "500") + " unidades",
+    "Cliente de prueba · Imprenta Sur · " + (step === 3 ? "retiró el pedido" : "retiro en planta"),
+    "Reporte · " +
+      (step === 3 ? "500 entregadas" : "500 pendientes") +
+      " · " +
+      (step ? "1 orden aprobada" : "sin aprobación"),
+  ];
   return (
     <div className={s.card}>
       <small>Panel de prueba · Orden 184</small>
       <h3>500 etiquetas adhesivas</h3>
+      <div className={s.dashboard}>
+        {["Ventas", "Stock", "Clientes", "Reportes"].map((t, i) => (
+          <button type="button" key={t} aria-pressed={i === view} onClick={() => show(i)}>
+            {t}
+          </button>
+        ))}
+      </div>
+      <p aria-live="polite">{ledger[view]}</p>
       <div className={s.steps}>
         {states.map(([name], i) => (
           <span key={name} data-active={i <= step}>
