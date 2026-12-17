@@ -1,8 +1,8 @@
 export const editorial = {
   woocommerce: {
     label: "Calculá tu margen",
-    hook: "El envío gratis lo paga alguien.",
-    copy: "Tu cliente ya vio el descuento. Antes de activarlo, mirá cuánto te queda después de pagar la comisión y despachar el pedido.",
+    hook: "¿Cuánto te queda si ofrecés envío gratis?",
+    copy: "Antes de lanzar una promoción, calculá cuánto ganás por venta después de descontar la comisión y el envío.",
     logos: ["logo-editorial-argenta", "logo-29bis-dark", "stromberg", "oner", "bgh", "kapelusz"],
     voice: 1,
     today: ["Vendo por redes", "Tengo una tienda", "Uso un sistema de stock"],
@@ -19,8 +19,8 @@ export const editorial = {
   },
   inmobiliarias: {
     label: "Filtrá propiedades",
-    hook: "La referencia viaja con la consulta.",
-    copy: "Cuando la consulta llega sin referencia, el asesor vuelve a empezar. Probá los filtros y fijate qué datos necesita para coordinar una visita.",
+    hook: "¿Por qué propiedad te escribieron?",
+    copy: "Probá los filtros y elegí un departamento. Mirá qué información recibe el asesor cuando le pedís una visita.",
     logos: ["remax", "almat-logo-white", "bgh", "oner", "ivess", "stromberg"],
     voice: 2,
     today: ["Solo uso portales", "Tengo web propia", "Estoy abriendo la inmobiliaria"],
@@ -37,8 +37,8 @@ export const editorial = {
   },
   salud: {
     label: "Simulá un turno",
-    hook: "Un turno sin tres llamadas.",
-    copy: "Especialidad, sede y horario pueden resolverse antes del primer mensaje. Probá cómo quedaría la solicitud para recepción.",
+    hook: "Cómo pedir turno desde el celular.",
+    copy: "Elegí la especialidad, la sede y el horario. Vas a ver el pedido de turno tal como lo recibiría el equipo de recepción.",
     logos: ["logo-original", "logo-blanco", "uba", "ivess", "santillana", "macba"],
     voice: 4,
     today: ["Consultorio individual", "Centro con varias especialidades", "Clínica con varias sedes"],
@@ -56,7 +56,7 @@ export const editorial = {
   ads: {
     label: "Estimá el costo",
     hook: "Google te cobró el clic. ¿Llegó la venta?",
-    copy: "Un toque en WhatsApp puede terminar en un presupuesto o en silencio. Compará cuánto te cuesta llegar a alguien que sí podés atender.",
+    copy: "De las personas que te escriben por WhatsApp, ¿cuántas piden algo que ofrecés? Calculá cuánto te cuesta conseguir una de esas consultas.",
     logos: ["stromberg", "bgh", "remax", "oner", "wynns", "ivess"],
     voice: 0,
     today: ["Nunca hice campañas", "Tengo campañas activas", "Dejé de invertir"],
@@ -110,7 +110,7 @@ export const editorial = {
   sistemas: {
     label: "Seguí una orden",
     hook: "Tres planillas. Un pedido. ¿Cuál tiene el precio correcto?",
-    copy: "Una corrección en ventas debería llegar al taller antes de imprimir. Pasá la orden de un área a otra y mirá qué cambia.",
+    copy: "Si el vendedor cambia la cantidad, ¿el taller se entera antes de imprimir? Seguí el pedido para ver qué recibe cada área.",
     logos: ["exelsia-logo", "logo-29bis-dark", "ivess", "bgh", "byte-logo", "wynns"],
     voice: 3,
     today: ["Trabajamos en planillas", "Tenemos un ERP", "Usamos herramientas separadas"],

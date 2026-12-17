@@ -14,9 +14,9 @@ const focus:Record<string,string>={
 const areas=["Google","Búsquedas con IA","Uso en celular","Calidad de las consultas","Credibilidad"];
 const icons=["search","ai","phone","chat","trust"] as const;
 const problems=[
- ["Google muestra primero a mi competencia","Elegí una búsqueda concreta y mirá qué página de tu sitio aparece. Si solo llega a la portada, armemos una página para ese servicio con ejemplos y un acceso directo a ventas."],
+ ["Google muestra primero a mi competencia","Elegí una búsqueda concreta y mirá qué página de tu sitio aparece. Si aparece la página de inicio, revisemos si conviene crear una página para ese servicio con ejemplos y un botón para pedir presupuesto."],
  ["El catálogo queda perdido en un PDF","Pasemos las referencias a fichas web que se puedan buscar y compartir. El PDF queda disponible para quien necesita descargarlo."],
- ["Ventas responde siempre lo mismo","Tomemos las tres dudas que más escucha tu equipo. Respondámoslas al lado del producto, donde se decide la compra."],
+ ["Mi equipo responde siempre las mismas preguntas","Podemos responder las tres preguntas más frecuentes en la ficha de cada producto."],
  ["Me piden precio sin darme los datos","Probemos el formulario con un pedido real. Si ventas necesita volver a preguntar algo para cotizar, sumemos ese dato a la consulta."],
  ["La web muestra poco de lo que hacemos","Elijamos un trabajo difícil. Con fotos del proceso, el alcance y una decisión técnica podemos mostrar por qué confiaron en vos."]
 ];
@@ -66,7 +66,7 @@ export default function Review({slug="industrial",title="empresas industriales",
    <div className={s.opportunities}>
      <div className={s.photo}>
        <img loading="lazy" decoding="async" src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/"+image+".webp"} alt=""/>
-       <h2>¿Dónde se te escapan las consultas<span>?</span></h2>
+       <h2>¿Qué podrías mejorar en tu web<span>?</span></h2>
      </div>
      <div className={s.problems}>
        <strong>¿Qué te pasa hoy?</strong>

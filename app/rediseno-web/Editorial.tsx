@@ -14,7 +14,7 @@ const signs=[
 
 export function Signs(){
  return <section className={s.intro}><div className={s.wrap}><p className={s.label}>Cinco señales</p>
- <h2>¿Hace cuánto que tu web dejó de representar a tu empresa?</h2>
+ <h2>¿Tu web todavía muestra lo que hacés?</h2>
  <div className={s.signs}>{signs.map(([id,title,text])=><article key={id}><img loading="lazy" src={base+"/media/rediseno/"+id+".webp"} width="320" height="320" alt=""/><div><h3>{title}</h3><p>{text}</p></div></article>)}</div></div></section>
 }
 const safeguards=[

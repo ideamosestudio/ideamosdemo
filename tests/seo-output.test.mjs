@@ -347,7 +347,7 @@ test("la página industrial incluye actividad, testimonios y contacto sin precar
   const html = await readFile(new URL("diseno-web-industrial/index.html", out), "utf8");
   const main = html.split("<main")[1].split("</main>")[0];
   assert.match(main, /Quiero más consultas comerciales/);
-  assert.match(main, /Tu empresa ya sabe fabricar/);
+  assert.match(main, /Mostranos qué fabricás/);
   assert.match(main, /Hablemos de tu proyecto/);
   assert.match(main, /Simulación con datos ficticios/);
   assert.match(main, /id="proceso"/);

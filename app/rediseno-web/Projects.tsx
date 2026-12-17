@@ -28,7 +28,7 @@ function Case({project}:{project:typeof projects[number]}){
 }
 export function Projects(){
  return <section id="casos" className={s.cases}><div className={s.wrap}>
- <p className={s.label}>Portfolio</p><h2>Dos maneras de ordenar una oferta.</h2>
+ <p className={s.label}>Portfolio</p><h2>Cómo presentamos los servicios de dos empresas.</h2>
  <div className={s.examples}>{projects.map(project=><Case key={project.id} project={project}/>)}</div></div></section>
 }
 const needs=[

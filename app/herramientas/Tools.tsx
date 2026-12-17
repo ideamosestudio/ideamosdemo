@@ -187,15 +187,15 @@ export default function Tools() {
             <p>
               {
                 [
-                  "Reuní las decisiones del proyecto y descargá un PDF para compartir con tu equipo.",
+                  "Respondé las preguntas y descargá un PDF con el resumen del proyecto.",
                   "Elegí un archivo HTML guardado en tu equipo. El análisis se hace en tu navegador.",
-                  "Calculá cuántas ventas cubren la pauta. Usá el margen de una venta, sin descontar dos veces la publicidad.",
+                  "Calculá cuántas ventas necesitás para cubrir lo que gastás en anuncios. Ingresá cuánto te queda por venta antes de descontar la publicidad.",
                   "Compará el mantenimiento, las reglas de venta y los costos a uno y dos años.",
                   "Estimá cuánto tiempo podés recuperar y en qué plazo se compensaría la inversión.",
                   "Separá lo que ya verificaste de lo que falta probar en Google y en los asistentes de IA.",
                 ][i]
               }{" "}
-              El enlace comparte solo la herramienta.
+              Si compartís el enlace, la otra persona verá la herramienta sin tus datos.
             </p>
             <a href={base + "/" + path + "/"}>
               {cta}

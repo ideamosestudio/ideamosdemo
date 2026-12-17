@@ -8,11 +8,11 @@ export const nextSteps: Record<string, [string, string]> = {
     "Decinos qué servicio querés promocionar, en qué zona y cuánto margen deja una venta. Así podemos estimar cuánto tendría sentido pagar por consulta.",
   ],
   "woocommerce-vs-tiendanube": [
-    "Elegí una plataforma con una compra real",
-    "Traé la venta más difícil de resolver en tu tienda. Revisamos juntos descuentos, envío y medios de pago antes de recomendar una plataforma.",
+    "¿WooCommerce o Tiendanube para tu tienda?",
+    "Contanos qué pedido te cuesta más resolver en tu tienda. Revisamos juntos descuentos, envío y medios de pago antes de recomendar una plataforma.",
   ],
   "como-aparecer-en-chatgpt": [
-    "Revisemos qué se entiende de tu oferta",
+    "¿Cómo describe ChatGPT a tu empresa?",
     "Compartinos tu web y una pregunta habitual de tus clientes. Te proponemos qué información aclarar y cómo comprobar si el cambio ayuda.",
   ],
   "cuando-desarrollar-sistema-a-medida": [
@@ -24,27 +24,27 @@ export const nextSteps: Record<string, [string, string]> = {
     "Describí la tarea, su frecuencia y quién valida el resultado. Usá un ejemplo sin datos personales para estimar el alcance de una prueba.",
   ],
   "integrar-tokko-broker-con-tu-web": [
-    "Conectá tu cartera con la web",
+    "Publicá en tu web las propiedades de Tokko",
     "Indicá cuántas propiedades publicás y qué cambios hacés en Tokko. Revisamos qué puede sincronizarse según los accesos disponibles.",
   ],
   "como-conseguir-clientes-industriales": [
-    "Busquemos más pedidos como el último que ganaste",
+    "¿Qué tipo de pedidos querés recibir?",
     "Contanos qué necesitaba ese comprador y con qué palabras pidió el producto. Elegimos una línea para empezar.",
   ],
   "cuanto-cuesta-una-web-industrial-en-argentina": [
     "Pedí una propuesta por etapas",
-    "Con el número de líneas, una ficha de muestra y los canales de venta podemos delimitar qué conviene publicar primero.",
+    "Contanos cuántas líneas de productos tenés y cómo las vendés. Con una ficha de ejemplo podemos recomendarte por dónde empezar.",
   ],
   "como-aparecer-en-chatgpt-proveedores-industriales": [
     "Revisemos una consulta técnica",
-    "Mandanos la URL pública de una ficha y una pregunta que te haga compras. Vamos a identificar qué datos faltan para responderla.",
+    "Mandanos el enlace a una ficha de producto y una pregunta que te haga seguido el equipo de compras de un cliente. Vamos a identificar qué datos faltan para responderla.",
   ],
   "catalogo-tecnico-web-o-pdf": [
-    "Pasá una línea del PDF a la web",
+    "Publicá tu primera línea de productos en la web",
     "Elegí una familia de piezas y contanos cómo las distingue el comprador. Podemos empezar por el filtro y una ficha modelo.",
   ],
   "digitalizar-ventas-industriales-b2b": [
-    "Diseñemos el pedido que necesita ventas",
+    "¿Qué datos necesita tu equipo para cotizar?",
     "Contanos qué cambia entre una compra nueva y una reposición. Definimos qué pedir en cada caso.",
   ],
   "cotizar-corte-laser-bajo-plano": [
@@ -53,7 +53,7 @@ export const nextSteps: Record<string, [string, string]> = {
   ],
   "ficha-de-obra-para-licitaciones": [
     "Preparemos tu portfolio de obras",
-    "Elegí un antecedente público y contanos a qué tipo de obra querés presentarte. Organizamos el material para esa decisión.",
+    "Elegí una obra que podamos mostrar y contanos a qué licitación querés presentarte. Te ayudamos a elegir qué planos, fotos y datos incluir.",
   ],
   "catalogo-de-repuestos-por-serie": [
     "Ordenemos tu catálogo de posventa",
@@ -68,7 +68,7 @@ export const nextSteps: Record<string, [string, string]> = {
     "Compartí referencias públicas con guiones, equivalencias o variantes. Definimos cuándo aceptar una coincidencia y cuándo derivarla a ventas.",
   ],
   "cotizador-de-fletes-por-corredor": [
-    "Armemos una consulta de flete por recorrido",
+    "¿Cómo cotizás un flete?",
     "Decinos qué corredor operás, qué carga aceptás y cuándo hay que revisar el precio. Diseñamos la primera versión del cotizador.",
   ],
 };

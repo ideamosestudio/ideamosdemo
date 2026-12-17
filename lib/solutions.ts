@@ -67,7 +67,7 @@ export const solutions:Solution[]=[
 {
  slug:"diseno-web-para-medicos-y-clinicas",art:"salud",parent:"web",title:"Diseño web para",accent:"médicos y clínicas",
  description:"Diseño de sitios para médicos, consultorios y clínicas. Presentá profesionales, especialidades, sedes y formas de pedir turno desde el celular.",
- opening:"Antes de pedir turno, hay tres dudas.",intro:"Armamos tu sitio con especialidades, coberturas y sedes para que el paciente encuentre a quién consultar y pueda pedir un turno desde el celular.",action:"Consultar por mi centro",
+ opening:"¿Qué necesita saber un paciente para pedir turno?",intro:"Armamos tu sitio con especialidades, coberturas y sedes para que el paciente encuentre a quién consultar y pueda pedir un turno desde el celular.",action:"Consultar por mi centro",
  demo:"Un acceso distinto para cada consulta.",prompt:"Elegí un recorrido de ejemplo. Esta demostración no reserva turnos ni pide información personal.",
  options:[
  ["Primera visita","Especialidad y profesional","La persona puede leer la presentación profesional, consultar las modalidades y acceder a la agenda correspondiente."],
@@ -92,7 +92,7 @@ export const solutions:Solution[]=[
 {
  slug:"desarrollo-tiendas-woocommerce",art:"woocommerce",parent:"shop",title:"Tiendas online con",accent:"WooCommerce",
  description:"Desarrollo de tiendas WooCommerce en Argentina. Configuración de WordPress, catálogo, pagos, envíos y migración de productos con pruebas de compra.",
- opening:"El carrito también tiene que cerrar para vos.",intro:"Desarrollamos tu tienda en WordPress. Configuramos productos, pagos y envíos, y probamos una compra completa antes de abrir.",action:"Cotizar WooCommerce",
+ opening:"¿Cómo se calcula el total de la compra?",intro:"Desarrollamos tu tienda en WordPress. Configuramos productos, pagos y envíos, y probamos una compra completa antes de abrir.",action:"Cotizar WooCommerce",
  demo:"Probá el pedido difícil.",prompt:"Elegí una condición de venta para ver qué revisaríamos antes de publicar.",
  options:[
  ["Talles y colores","Remera negra · M · Última unidad","Probamos que vender la última unidad descuente solo esa combinación. Si el pago se cancela, verificamos cuándo vuelve a estar disponible."],
@@ -122,7 +122,7 @@ export const solutions:Solution[]=[
 {
  slug:"agencia-google-ads",art:"ads",parent:"marketing",title:"Agencia de",accent:"Google Ads",
  description:"Gestión de campañas de Google Ads en Argentina. Revisamos búsquedas, anuncios, páginas de destino y costo por consulta calificada junto con ventas.",
- opening:"¿Cuánto te cuesta un pedido que podés atender?",intro:"Gestionamos tus campañas y seguimos cada consulta con tu equipo de ventas. Así podés decidir en qué búsquedas conviene invertir.",action:"Revisar mis campañas",
+ opening:"¿Cuánto te cuesta conseguir una consulta?",intro:"Gestionamos tus campañas y seguimos cada consulta con tu equipo de ventas. Así podés decidir en qué búsquedas conviene invertir.",action:"Revisar mis campañas",
  demo:"¿Pagarías por este clic?",prompt:"Imaginá que instalás aberturas a medida en Rosario. Probá tres búsquedas antes de definir una campaña.",
  options:[
  ["Pedir precio","“cotizar ventanas de aluminio Rosario”","La búsqueda coincide con la oferta y la zona. Llevaríamos el anuncio a una página que explique instalación, medidas y cómo pedir presupuesto."],
@@ -178,7 +178,7 @@ export const solutions:Solution[]=[
 {
  slug:"desarrollo-de-sistemas-a-medida",art:"sistemas",parent:"web",title:"Desarrollo de",accent:"sistemas a medida",
  description:"Desarrollo de sistemas web a medida para empresas. Cotizadores, gestión de pedidos, permisos e integraciones con herramientas que tu equipo ya usa.",
- opening:"¿En cuántas planillas vive el mismo pedido?",intro:"Desarrollamos software a medida para que ventas, depósito y administración trabajen con el mismo pedido, desde la cotización hasta la entrega.",action:"Evaluar mi proceso",
+ opening:"¿Cuántas veces cargan el mismo pedido?",intro:"Desarrollamos software a medida para que ventas, depósito y administración trabajen con el mismo pedido, desde la cotización hasta la entrega.",action:"Evaluar mi proceso",
  demo:"Un pedido cambia de manos.",prompt:"Recorré una orden de impresión de ejemplo. Cada área ve la información que necesita para avanzar.",
  options:[
  ["Ventas","Orden 184 · Pendiente de aprobación","El vendedor carga cantidad, papel y plazo. El sistema conserva la versión del presupuesto que recibió el cliente."],
@@ -191,7 +191,7 @@ export const solutions:Solution[]=[
  ["Puesta en marcha","Probamos con datos de ejemplo, validamos con usuarios de cada área y planificamos la migración, los respaldos y el soporte."]
  ],
  cases:[["29bis-cotizador","Cotizador de 29 Bis","La elección de formato, papel y cantidad prepara el pedido de impresión con su archivo y cálculo de precio.","https://cotizador.29bis.com.ar/"],["exelsia-sistema","Exelsia","La plataforma reúne clientes, operaciones de comercio exterior y documentación con acceso por cuenta.","https://exelsia-sistema.vercel.app/"]],
- context:"Dos operaciones que pedían herramientas distintas.",faq:[
+ context:"Dos empresas que necesitaban sistemas distintos.",faq:[
  ["¿Podemos migrar los datos de nuestras planillas?", "Probamos una muestra sin datos sensibles. Definimos cómo resolver clientes duplicados, códigos vacíos y fechas ambiguas. Antes del cambio comparamos registros y totales, y acordamos cómo volver atrás."],
  ["¿Puedo limitar quién ve costos y quién aprueba pedidos?", "Sí. Armamos una matriz de permisos por rol y probamos con cuentas separadas. Un operario puede ver cantidades y fechas sin acceder al margen comercial."],
  ["¿Cuándo conviene un sistema a medida?","Cuando la operación depende de reglas propias y adaptar una herramienta estándar obliga a repetir tareas o perder información. Antes de desarrollar comparamos las alternativas."],
@@ -204,7 +204,7 @@ export const solutions:Solution[]=[
  slug:"automatizacion-de-procesos-con-ia",art:"ia",parent:"marketing",title:"Automatización de",accent:"procesos con IA",
  description:"Automatización de procesos con inteligencia artificial para empresas. Evaluamos consultas, extracción de datos y borradores con revisión humana y pruebas piloto.",
  opening:"De un mensaje suelto a un pedido que se puede revisar.",intro:"Desarrollamos automatizaciones que leen pedidos y preparan respuestas. Si falta un dato o hay dudas sobre el precio, tu equipo decide cómo seguir.",action:"Proponer una tarea",
- demo:"Leé el pedido como lo haría ventas.",prompt:"“Necesito 80 cajas para el viernes. ¿Llegan a Tigre?” Recorré un ejemplo preparado, sin conexión a un modelo de IA.",
+ demo:"¿Qué datos faltan para cotizar el pedido?",prompt:"“Necesito 80 cajas para el viernes. ¿Llegan a Tigre?” Recorré un ejemplo preparado, sin conexión a un modelo de IA.",
  options:[
  ["Extraer","80 cajas · Tigre · Entrega el viernes","El borrador separa cantidad, producto y destino. La fecha exacta queda pendiente porque el mensaje solo dice viernes."],
  ["Validar","Faltan medidas, fecha y código postal","Las reglas del negocio frenan la cotización hasta identificar la caja, comprobar la entrega y consultar disponibilidad."],

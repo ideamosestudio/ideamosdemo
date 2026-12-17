@@ -6,11 +6,11 @@ type Notes = {
 export const notes:Record<string,Notes>={
  metalurgicas:{
   flow:['Corte láser', 'Inoxidable · 3 mm', '80 soportes', 'Coordinar envío del plano'],
-  opinion:"Una foto de la máquina no dice si aceptás veinte piezas.",
+  opinion:"¿Tu cliente puede saber si aceptás un pedido de 20 piezas?",
   story:"Probá leer tu web con un plano en la mano. Buscá el espesor máximo, el lote mínimo y si entregás la pieza plegada. Cada dato que falta es una llamada que el comprador tiene que hacer antes de decidir si te pide precio.",
   ai:"Un asistente podría leer «80 soportes en inox de 3 mm» y preparar un borrador con cantidad, material y espesor. Si falta la calidad del acero, la pregunta queda a la vista. El taller confirma la factibilidad y el precio antes de responder.",
-  measure:"De los últimos diez pedidos, ¿cuántos pudo cotizar ventas sin volver a pedir medidas?",
-  scope:"Tomaría un trabajo que tu taller repite todas las semanas. Con una foto autorizada, los límites de la máquina y un pedido anonimizado podemos diseñar la ficha de corte. El canal privado de planos y la conexión con producción se cotizan por separado.",
+  measure:"De los últimos diez pedidos, ¿cuántos pudiste cotizar sin volver a pedir las medidas?",
+  scope:"Podemos empezar con un trabajo que tu taller hace todas las semanas. Con una foto autorizada, los límites de la máquina y un pedido anonimizado podemos diseñar la ficha de corte. El canal privado de planos y la conexión con producción se cotizan por separado.",
   checks:[
    ["¿Se ve qué materiales cortás?","Publicá los materiales junto al proceso que admite cada uno."],
    ["¿Indicás los espesores por material?","Armá una tabla de espesores revisada por el taller."],
@@ -24,11 +24,11 @@ export const notes:Record<string,Notes>={
  },
  constructoras:{
   flow:['Obras industriales', 'Ampliación de planta', 'Ficha del contrato', 'Invitar a licitación'],
-  opinion:"La obra más fotogénica puede ser la menos útil para ganar una licitación.",
+  opinion:"¿Qué obras conviene mostrar en una licitación?",
   story:"Un director de planta que va a ampliar un depósito quiere saber si pudiste trabajar mientras seguían entrando camiones. Una foto del acceso provisorio y dos líneas sobre la secuencia de obra pueden decirle más que diez renders del frente.",
   ai:"A partir de fichas aprobadas, un buscador con IA podría reunir obras en plantas activas y devolver la superficie y el alcance con un enlace al antecedente. Si el comitente pidió reserva, esa obra queda fuera del índice público.",
   measure:"Cuando llega una invitación a cotizar, ¿sabés qué antecedente miró el comitente?",
-  scope:"Empezaría por tres obras que representen contratos que querés repetir. Revisamos permisos, elegimos fotos de distintas etapas y armamos una ficha que tu equipo pueda reutilizar. Un portal de inversores requiere otra estimación.",
+  scope:"Elegimos tres obras parecidas a las que querés hacer en el futuro. Revisamos permisos, elegimos fotos de distintas etapas y armamos una ficha que tu equipo pueda reutilizar. Un portal de inversores requiere otra estimación.",
   checks:[
    ["¿Las obras se pueden filtrar por destino?","Separá las obras por el uso que les da el comitente."],
    ["¿Cada ficha aclara qué parte ejecutaste?","Diferenciá proyecto, dirección y ejecución."],
@@ -42,11 +42,11 @@ export const notes:Record<string,Notes>={
  },
  "fabricantes-de-maquinaria":{
   flow:['Posventa', 'Modelo y serie', 'Despiece', 'Consultar por el rotor'],
-  opinion:"El que tiene la máquina parada entra por otro lado.",
+  opinion:"Si la máquina se para, ¿cómo encuentra tu cliente el repuesto?",
   story:"Son las seis de la mañana y mantenimiento tiene una foto de la chapa del equipo. Obligar a esa persona a recorrer el catálogo de máquinas nuevas es perder tiempo. Le daríamos un acceso directo a repuestos desde la portada.",
   ai:"Con manuales autorizados, un asistente podría encontrar la página del despiece que corresponde al modelo consultado. Si hay dos revisiones, pide la serie. Posventa verifica la compatibilidad antes de ofrecer el recambio.",
   measure:"¿Cuántas consultas de posventa llegan con la serie correcta desde el primer mensaje?",
-  scope:"Elegiría una familia con dos modelos fáciles de confundir. Con sus fichas y un manual vigente probamos el comparador. Modelar piezas en 3D, preparar traducciones o conectar un inventario requiere estimar horas adicionales.",
+  scope:"Elegimos dos modelos de la misma línea que sean fáciles de confundir. Con sus fichas y un manual vigente probamos el comparador. Modelar piezas en 3D, preparar traducciones o conectar un inventario requiere estimar horas adicionales.",
   checks:[
    ["¿Se llega a repuestos desde el inicio?","Agregá una entrada directa para quien ya tiene un equipo."],
    ["¿Se pueden comparar dos capacidades en la misma unidad?","Normalizá unidades y condiciones de ensayo."],
@@ -60,11 +60,11 @@ export const notes:Record<string,Notes>={
  },
  "empresas-de-ingenieria":{
   flow:['Estructuras metálicas', 'Nave industrial', 'Memoria de cálculo', 'Pedir honorarios'],
-  opinion:"En la foto de la nave terminada, el cálculo es invisible.",
+  opinion:"¿Cómo mostrás qué parte de la obra calculó tu equipo?",
   story:"La misma imagen podría estar en la web del arquitecto, la constructora o el estudio que calculó la estructura. Para que se entienda tu aporte, mostraríamos un corte, la restricción de luz libre y el criterio que definió la solución.",
   ai:"Un buscador interno podría localizar antecedentes por disciplina, material y tipo de entregable para preparar una propuesta. Conviene exigir que cite la ficha de origen y que el responsable revise cada atribución antes de enviarla.",
   measure:"¿Los pedidos de honorarios distinguen un anteproyecto de la documentación ejecutiva?",
-  scope:"Partiría de una memoria que se pueda divulgar y una reunión con quien tomó la decisión de cálculo. Armamos una lámina para la web y validamos los créditos. Las vistas interactivas y los accesos privados se estiman aparte.",
+  scope:"Revisamos una memoria de cálculo que se pueda publicar y hablamos con el profesional responsable. Armamos una lámina para la web y validamos los créditos. Las vistas interactivas y los accesos privados se estiman aparte.",
   checks:[
    ["¿Se distinguen las disciplinas del estudio?","Asigná a cada disciplina un antecedente concreto."],
    ["¿Se entiende qué documentación entregás?","Mostrá el índice de una entrega autorizada."],
@@ -78,11 +78,11 @@ export const notes:Record<string,Notes>={
  },
  "proveedores-industriales":{
   flow:['Buscar AR440', 'Ver AR-440', 'Sumar 12 unidades', 'Consultar alternativas'],
-  opinion:"Tu comprador tiene el código. Ahorrale el menú.",
+  opinion:"¿Se puede buscar un repuesto por su código?",
   story:"Copiá una referencia de una factura vieja y pegala en el buscador de tu web. Ahora probá sin el guion. Si en un caso aparece el producto y en el otro desaparece, hay una mejora más urgente que cambiar la portada.",
   ai:"La IA podría transformar un pedido escrito en lenguaje cotidiano en una lista de referencias candidatas. Para un código exacto priorizaríamos la coincidencia directa. Si hay varias medidas, el comprador elige y ventas confirma equivalencias y stock.",
   measure:"¿Qué códigos se buscan sin resultados aunque figuren en tu lista de productos?",
-  scope:"Usaría una planilla de una familia, con códigos, variantes y fotos. Primero probamos diez búsquedas típicas y un pedido de varios renglones. La sincronización con el ERP depende de la documentación y los permisos del sistema.",
+  scope:"Empezamos con una planilla de productos de la misma línea, con códigos, variantes y fotos. Primero probamos diez búsquedas típicas y un pedido de varios renglones. La sincronización con el ERP depende de la documentación y los permisos del sistema.",
   checks:[
    ["¿El buscador reconoce códigos sin guiones?","Probá referencias con y sin separadores y guardá sus alias."],
    ["¿Cada variante tiene su propia medida?","Mostrá medida, unidad de venta y presentación al lado del código."],
@@ -96,11 +96,11 @@ export const notes:Record<string,Notes>={
  },
  logistica:{
   flow:['Distribución semanal', 'Rosario a Buenos Aires', 'Cuatro pallets', 'Pedir tarifa'],
-  opinion:"Decir «llegamos a todo el país» deja una duda. ¿Llegan el jueves?",
+  opinion:"¿Podés entregar esa carga el jueves?",
   story:"Quien despacha mercadería el viernes necesita saber hasta qué hora recibís, en qué depósito y con qué frecuencia sale el camión. Empezaríamos por el corredor que más llamadas genera y pondríamos esos datos al lado del recorrido.",
   ai:"Un asistente podría ordenar los mensajes de WhatsApp por origen, destino, bultos y fecha. Si faltan peso o medidas, prepara la pregunta para operaciones. La disponibilidad se confirma con la flota antes de comprometer una entrega.",
   measure:"¿Cuántos pedidos de tarifa llegan con los dos códigos postales y el volumen de la carga?",
-  scope:"Elegiría un trayecto regular con sus días de salida y restricciones. Armamos el mapa y la solicitud de tarifa con operaciones. El seguimiento en vivo depende de la plataforma de flota y de los datos que permita compartir.",
+  scope:"Elegimos una ruta habitual y revisamos los días de salida y las restricciones de carga. Armamos el mapa y la solicitud de tarifa con operaciones. El seguimiento en vivo depende de la plataforma de flota y de los datos que permita compartir.",
   checks:[
    ["¿Se puede consultar la cobertura por localidad?","Publicá los puntos de retiro y entrega de un corredor habitual."],
    ["¿Se ve la próxima frecuencia de salida?","Indicá días de despacho y horario de corte."],

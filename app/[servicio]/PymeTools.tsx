@@ -85,13 +85,13 @@ export function Advisor(){
    </div>
   </div>
   <div className={s.calculator} id="recupero">
-   <div><small>Simulador de inversión</small><h2>¿Cuántas ventas necesitás para recuperar tu web?</h2>
-    <p>Si cobrás $ 100.000 y gastás $ 60.000 en concretar la venta, ingresá 40000. El cálculo queda en tu dispositivo.</p></div>
+   <div><small>Simulador de inversión</small><h2>¿Cuántas ventas más necesitás para recuperar la inversión?</h2>
+    <p>Elegí un plan e ingresá cuánto te queda después de cubrir los costos de cada venta. Si vendés a $100.000 y tus costos son $60.000, escribí 40000. Estos datos quedan en tu dispositivo.</p></div>
    <div className={s.receipt}>
     <label>Inversión inicial<select value={selected} onChange={e=>choose(+e.target.value)}>{planPrices.map((p,i)=><option key={p.name} value={i}>{p.name} · {p.price}</option>)}</select></label>
     <label>¿Cuánto te queda por venta? (ARS)<input type="text" inputMode="numeric" maxLength={12} value={margin} placeholder="Ej. 40000" onChange={e=>setMargin(e.target.value)} aria-invalid={!!margin&&!valid}/></label>
     <output aria-live="polite">{valid?<><b>{sales.toLocaleString("es-AR")}</b>{sales===1?"venta adicional":"ventas adicionales"}</>:margin?"Ingresá un monto mayor a cero, sin decimales.":"Ingresá tu ganancia para calcular."}</output>
-    <p>Dividimos el precio inicial del plan por tu ganancia por venta y redondeamos hacia arriba. Es una estimación sin gastos recurrentes ni garantía de ventas.</p>
+    <p>Dividimos el costo inicial de la web por lo que te queda de cada venta. Redondeamos hacia arriba. El cálculo no incluye gastos mensuales ni predice ventas.</p>
    </div>
   </div>
  </div>

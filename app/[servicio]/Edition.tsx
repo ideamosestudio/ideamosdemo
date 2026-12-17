@@ -5,7 +5,7 @@ import s from "./page.module.css";
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const notes: Record<Service, string[]> = {
   inmobiliarias: [
-    "¿Para qué tener web si ya publico en portales?",
+    "Si ya publico en portales, ¿para qué necesito una web?",
     "Un portal te presenta a quien está mirando una propiedad. Tu web sirve también al dueño que acaba de heredar un departamento y busca quién lo tase. Dale una entrada propia.",
     "Buscador y fichas con referencia",
     "Recorrido para solicitar una tasación",

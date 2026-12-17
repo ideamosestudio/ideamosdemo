@@ -145,7 +145,7 @@ export default async function Page(props: Props) {
             </div>
             <div>
               <h2>
-                {p.slug === "almat" ? "El presupuesto, junto a la propuesta." : "Del logo al camión en obra."}
+                {p.slug === "almat" ? "Cómo pedir un presupuesto desde la portada." : "Del logo al camión en obra."}
               </h2>
               <a href={asset("/rediseno-web/?caso=" + p.slug + "#redmix")}>
                 Deslizá para comparar

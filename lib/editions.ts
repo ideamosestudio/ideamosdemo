@@ -66,7 +66,7 @@ export const styling: Record<string, string[]> = {
   "krk-latinoamericana": [
     "#061424",
     "#cd883d",
-    "El título en dos registros separa la idea inicial de la puesta en marcha.",
+    "El cambio de tipografía destaca las dos etapas del trabajo, desde la idea hasta la puesta en marcha.",
     "Componentes",
     "Ingeniería",
     "Consulta",
@@ -74,7 +74,7 @@ export const styling: Record<string, string[]> = {
   almat: [
     "#352820",
     "#d6ae8b",
-    "Las letras finas dejan pasar la luz del ambiente. Los botones anticipan dos caminos posibles.",
+    "El título deja ver el ambiente. Desde la portada podés pedir un presupuesto o explorar el catálogo.",
     "Ambiente",
     "Sistema",
     "Presupuesto",
@@ -82,7 +82,7 @@ export const styling: Record<string, string[]> = {
   redmix: [
     "#292929",
     "#e4432d",
-    "Las mayúsculas condensadas hacen legibles los servicios sobre el movimiento de la obra.",
+    "Las letras altas y angostas permiten leer los dos servicios sobre la foto del camión.",
     "Hormigón",
     "Bombeo",
     "Cotización",
@@ -90,7 +90,7 @@ export const styling: Record<string, string[]> = {
   cylsa: [
     "#121213",
     "#ae2022",
-    "El peso de la tipografía acompaña el volumen de la cubierta. El rojo marca la acción.",
+    "El título se lee junto a la cubierta y el botón rojo indica dónde hacer una consulta.",
     "Uso",
     "Cubierta",
     "Disponibilidad",
@@ -98,7 +98,7 @@ export const styling: Record<string, string[]> = {
   "mr-ingenieria-estructural": [
     "#0d2438",
     "#eeb253",
-    "La itálica sobre la obra terminada contrasta con el dibujo técnico de fondo.",
+    "El título en cursiva se distingue del plano que aparece de fondo.",
     "Obra",
     "Estructura",
     "Memoria de cálculo",
@@ -114,7 +114,7 @@ export const styling: Record<string, string[]> = {
   "vanesa-klimaszewski": [
     "#144e40",
     "#b8df61",
-    "El verde oscuro sostiene la lectura sobre blanco. La palabra en cursiva le da calidez al saludo.",
+    "El texto verde oscuro se lee con claridad sobre el fondo blanco. La cursiva destaca el saludo.",
     "Especialidad",
     "Trayectoria",
     "Turno",
@@ -122,7 +122,7 @@ export const styling: Record<string, string[]> = {
   bogan: [
     "#392c22",
     "#cfb491",
-    "La frase corta en blanco mantiene a la vista el material y la iluminación del mueble.",
+    "El título corto deja ver la textura de la madera y la luz sobre la mesada.",
     "Ambiente",
     "Proyecto",
     "Consulta",
@@ -138,7 +138,7 @@ export const styling: Record<string, string[]> = {
   exelsia: [
     "#10172a",
     "#f43f3e",
-    "El formulario ocupa su propio plano. El botón de ingreso concentra el color.",
+    "El formulario está separado del resto de la página para que los clientes encuentren rápido dónde ingresar.",
     "Acceso",
     "Operación",
     "Documentos",

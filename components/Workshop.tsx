@@ -7,59 +7,59 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 type Sample = [string, string, string, string[], string[], string[]];
 const samples: Record<string, Sample> = {
   ia: [
-    "El pedido que conviene frenar.",
+    "¿Cuándo hace falta que alguien revise el pedido?",
     "Ventas",
     "¿Qué llegó por WhatsApp?",
     ["Pedido completo", "Sin destino", "Precio dudoso"],
     ["12 cajas a Rosario", "12 cajas para el viernes", "12 cajas al precio del año pasado"],
     [
-      "El borrador suma $42.000 sin flete. Ventas confirma disponibilidad y entrega antes de enviarlo.",
+      "El pedido suma $42.000 sin envío. Antes de mandar el presupuesto, el equipo confirma el stock y la fecha de entrega.",
       "Falta la localidad. El sistema pregunta dónde entregar y mantiene la cotización en espera.",
-      "La tarifa pudo cambiar. El pedido se deriva a una persona para comparar la lista vigente.",
+      "El precio es del año pasado. Alguien del equipo tiene que compararlo con la lista actual antes de responder.",
     ],
   ],
   sistemas: [
-    "La última unidad tiene dos compradores.",
+    "¿Qué pasa si dos vendedores reservan la última unidad?",
     "Depósito",
     "Acción de ventas",
     ["Ver disponibilidad", "Reservar para Ana", "Confirmar entrega"],
-    ["Una unidad disponible", "Una unidad reservada", "Una unidad facturada"],
+    ["Una unidad disponible", "Una unidad reservada", "Una unidad entregada"],
     [
-      "Dos vendedores consultan el mismo saldo. El primero que confirme la reserva toma la unidad.",
-      "El segundo vendedor ve el bloqueo y puede ofrecer otra fecha. Stock físico 1, disponible 0.",
-      "La salida descuenta la unidad física, libera la reserva y deja un movimiento a nombre de Ana.",
+      "Los dos vendedores ven que queda una unidad. El primero que confirma la reserva se la asigna a su cliente.",
+      "La unidad sigue en el depósito, pero ya está reservada. El segundo vendedor puede ofrecer otra fecha de entrega.",
+      "Cuando se entrega el producto, el sistema descuenta la unidad del stock y registra la entrega a nombre de Ana.",
     ],
   ],
   seo: [
-    "La búsqueda detrás de la venta.",
+    "¿Qué página le sirve a quien hace esta búsqueda?",
     "Contenido",
     "Qué escribe el comprador",
     ["Cómo dimensionar una bomba", "Bomba de riego de 2 HP", "Repuesto para bomba modelo R"],
     ["Guía de cálculo", "Ficha de producto", "Catálogo de repuestos"],
     [
       "Publicá el caudal, la altura y un ejemplo resuelto. Desde la guía enlazá a la familia de bombas que cumple esas condiciones.",
-      "Mostrá la curva de rendimiento y la disponibilidad. Llevá modelo y potencia al pedido de cotización.",
-      "Pedí serie y foto de placa. Derivá la búsqueda a posventa con la referencia original.",
+      "Mostrá la curva de rendimiento y la disponibilidad. Incluí el modelo y la potencia en el pedido de cotización.",
+      "Pedí el número de serie y una foto de la placa. Enviá esos datos al equipo de posventa.",
     ],
   ],
   ads: [
-    "Las búsquedas que pagarías dos veces.",
+    "¿En qué búsquedas te conviene mostrar tu anuncio?",
     "Campaña de reparaciones",
-    "Consulta de Google",
+    "Qué busca la persona en Google",
     ["Reparación de caldera en Belgrano", "Curso de reparación de calderas", "Manual de caldera gratis"],
     ["Atender", "Revisar «curso»", "Revisar «manual gratis»"],
     [
-      "La zona y la necesidad coinciden. La página tiene que mostrar cobertura y agenda antes de pedir datos.",
+      "Si reparás calderas en Belgrano, mostrá qué días atendés en el barrio y cómo pedir una visita.",
       "Si no ofrecés capacitación, evaluá excluir esta búsqueda. Revisá primero qué consultas útiles podrías perder.",
-      "Una descarga rara vez pide visita técnica. Compará cierres antes de modificar la campaña.",
+      "Quien busca un manual quizás quiera hacer la reparación por su cuenta. Revisá cuántas de esas búsquedas terminaron en una visita técnica.",
     ],
   ],
   pymes: [
-    "Se puede arrancar con poco.",
+    "¿Qué podés usar para armar tu primera web?",
     "Primera publicación",
     "Qué tenés a mano",
     ["Solo Instagram", "Un PDF de productos", "Fotos de trabajos"],
-    ["Tres pedidos reales", "Una familia de productos", "Una historia de cliente"],
+    ["Tres preguntas frecuentes", "Una familia de productos", "Una historia de cliente"],
     [
       "Elegí tres preguntas que contestás por audio. Usalas para explicar servicio, zona y condiciones. Después, sumá una vía de consulta.",
       "Elegí la línea más consultada. Pasá medidas y usos a fichas navegables y conservá el PDF como descarga.",
@@ -67,19 +67,19 @@ const samples: Record<string, Sample> = {
     ],
   ],
   inmobiliarias: [
-    "Del cartel a la tasación.",
+    "¿Qué datos pedir para tasar una propiedad?",
     "Captación de propietarios",
     "Qué quiere hacer el dueño",
     ["Vender", "Alquilar", "Comparar opciones"],
     ["Tasación para venta", "Valor locativo", "Entrevista inicial"],
     [
-      "Pedí barrio, tipo y superficie. Creá una oportunidad en el CRM y coordiná una visita antes de sugerir precio.",
+      "Preguntá en qué barrio está, qué tipo de propiedad es y cuántos metros tiene. Registrá la consulta en el CRM y coordiná una visita antes de sugerir un precio.",
       "Relevá expensas, disponibilidad y estado. Derivá el contacto a alquileres con esos datos.",
       "Mostrá qué incluye una tasación. Ofrecé una llamada sin exigir la dirección exacta de entrada.",
     ],
   ],
   salud: [
-    "Una agenda según cómo atendés.",
+    "¿Cómo organizás los turnos?",
     "Atención médica",
     "Tipo de centro",
     ["Consultorio", "Centro médico", "Clínica"],
@@ -91,7 +91,7 @@ const samples: Record<string, Sample> = {
     ],
   ],
   woocommerce: [
-    "La trastienda de una compra.",
+    "¿Qué hacés cuando entra un pedido?",
     "Administración",
     "Estado del pedido",
     ["Pago pendiente", "Pago acreditado", "Pedido mayorista", "Devolución"],
@@ -110,7 +110,7 @@ const samples: Record<string, Sample> = {
     ["Trae pedidos", "Cambió de dirección", "Dejamos de ofrecerlo"],
     ["Mantener la dirección", "Redirigir al equivalente", "Revisar enlaces"],
     [
-      "Guardá una línea de base de clics y consultas. Probá el formulario y compará el rendimiento una vez publicada.",
+      "Anotá cuántos clics y consultas recibe la página hoy. Cuando publiques la nueva versión, probá el formulario y compará los resultados.",
       "Configurá una redirección permanente directa. Actualizá enlaces internos, URL canónica y sitemap. Probá la dirección anterior.",
       "Si no hay reemplazo real, devolvé 404 o 410 y quitá la URL del sitemap. Evitá mandar todo a la portada.",
     ],
@@ -139,9 +139,9 @@ const samples: Record<string, Sample> = {
     ],
   ],
   industrial: [
-    "Tu primer catálogo, sin pasar todo el PDF.",
+    "¿Qué datos necesitás para cotizar un pedido de rodillos?",
     "Catálogo técnico",
-    "Familia para empezar",
+    "Qué incluye el pedido",
     ["Rodillos", "Rodillos y soportes", "Con repuestos"],
     ["12 rodillos · RT-600", "12 RT-600 y 24 soportes", "12 RT-600, 24 soportes y 2 kits"],
     [
@@ -322,16 +322,15 @@ function calculate(kind: string, v: string[]) {
               [0.5, 1, 2].map((n) => "$" + fmt(n * ((((a / b) * c) / 100) * d - a))).join(" / ") +
               ". Antes de impuestos y gestión.",
           ]
-        : ["Revisá los datos", "Clic mayor que cero y conversión entre 0 y 100%."];
+        : ["Revisá los datos", "Ingresá un costo por clic mayor que cero y una tasa de conversión entre 0 y 100 %."];
     case "automatizar": {
       const net = (a - c) * b - d;
       return [
         "$" + fmt(net) + " netos al mes",
         net > 0
-          ? "Recupero estimado en " +
-            Math.ceil(e / net) +
-            " meses si el tiempo recuperado se aprovecha por completo."
-          : "No hay recupero con este escenario.",
+          ? "Si aprovechás todo el tiempo que ahorrás, recuperarías la inversión en " +
+            (Math.ceil(e / net) === 1 ? "un mes." : Math.ceil(e / net) + " meses.")
+          : "Con estos valores, el ahorro mensual no alcanza para recuperar la inversión.",
       ];
     }
     default:

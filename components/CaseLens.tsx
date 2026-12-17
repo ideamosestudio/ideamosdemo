@@ -43,7 +43,7 @@ const cuts: Record<string, [string, number, number, string][]> = {
     ["Contacto", 100, 0, "El botón amarillo queda separado de la navegación técnica."],
   ],
   "raisa-joyas": [
-    ["Detalle", 96, 57, "La piel y el metal dan una referencia de escala para el aro."],
+    ["Detalle", 96, 57, "Al ver el aro puesto, podés imaginar su tamaño."],
     ["Luz", 95, 86, "El contraste dirige la mirada al brillo del collar."],
     ["Colección", 0, 71, "La fotografía editorial comparte espacio con el acceso a la tienda."],
   ],
@@ -68,7 +68,7 @@ const cuts: Record<string, [string, number, number, string][]> = {
     ],
   ],
   "el-pampa-hogar": [
-    ["Dormitorio", 59, 62, "La foto muestra el colchón en contexto."],
+    ["Dormitorio", 59, 62, "La cama y los muebles del dormitorio ayudan a imaginar cuánto espacio ocupa el colchón."],
     ["Categoría", 0, 53, "El nombre de la categoría aparece junto al acceso a los productos."],
     ["Compra", 98, 0, "El comprador puede volver al carrito desde la navegación principal."],
   ],

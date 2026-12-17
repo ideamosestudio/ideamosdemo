@@ -185,7 +185,7 @@ export default function IndustrialPage() {
           srcSet={asset("/media/industrial-cnc-960.webp") + " 960w, " + asset("/media/industrial-cnc-1920.webp") + " 1920w"}
           sizes="100vw" width="1920" height="800" alt="" loading="lazy" decoding="async" />
         <div className={s.wrap}>
-          <h2>Tu empresa ya sabe fabricar.<br/><em>Hagamos que también sepa vender online.</em></h2>
+          <h2>Mostranos qué fabricás.<br/><em>Te ayudamos a venderlo online.</em></h2>
           <p>Contanos qué hacés, a quién le vendés y qué te gustaría conseguir con tu próxima web.</p>
           <a className={s.button} href="#cotizador" data-origin="cierre">Hablemos de tu proyecto</a>
         </div>
