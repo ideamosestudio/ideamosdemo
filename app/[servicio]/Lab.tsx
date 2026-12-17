@@ -2,6 +2,8 @@
 import {useEffect,useState} from "react";
 import ArrowIcon from "../../components/ArrowIcon";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
+import ContactLeadForm from "../../components/ContactLeadForm";
+import {Calendar,SeoCheck} from "./Scenes";
 import {editorial} from "./editorial";
 import s from "./lab.module.css";
 import p from "./page.module.css";
@@ -13,7 +15,7 @@ function Options({label,items,value,set}:{label:string;items:string[];value:numb
 }
 
 const scenarios={
- woocommerce:{title:"¿Cuánto te queda de cada carrito?",tag:"Margen por pedido",body:"Simulá una venta en pesos. Si absorbés el envío o cambiás la comisión del medio de pago, el resultado también cambia.",fields:["Precio cobrado ($)","Costo del producto ($)","Comisión (%)","Envío a tu cargo ($)"],initial:[85000,48000,6,5000],note:"Margen antes de impuestos, publicidad, devoluciones y gastos fijos. La comisión se calcula sobre el precio cobrado."},
+ woocommerce:{title:"¿Cuánto te queda de cada carrito?",tag:"Margen por pedido",body:"Simulá una venta en pesos. Si absorbés el envío o cambiás la comisión del medio de pago, el resultado también cambia.",fields:["Precio cobrado ($)","Costo del producto ($)","Comisión (%)","Envío a tu cargo ($)"],initial:[85000,48000,6,5000],note:"Margen estimado. Incluí impuestos, devoluciones y gastos proporcionales en otros costos. La comisión se calcula sobre el precio cobrado."},
  ads:{title:"¿Qué compra tu presupuesto?",tag:"Simulador de Google Ads",body:"Probá qué pasa si la página consigue más consultas con la misma inversión. Usá el costo por clic de tu cuenta y la proporción de contactos que ventas puede atender.",fields:["Pauta mensual ($)","Costo por clic ($)","Clics que consultan (%)","Consultas útiles (%)"],initial:[400000,2000,5,60],note:"Escenario ilustrativo en pesos, sin impuestos ni honorarios. Los resultados son promedios estimados. Una consulta útil todavía no es una venta."},
  ia:{title:"¿Cuánto tiempo vuelve a tu equipo?",tag:"Prueba de viabilidad",body:"Elegí una tarea repetitiva. Contá los minutos que lleva hoy y los que seguirías dedicando a revisar cada resultado, incluidas las correcciones.",fields:["Tareas por semana","Minutos por tarea hoy","Minutos con revisión","Horas de ajuste semanal"],initial:[100,12,4,2],note:"Estimación semanal. Incluí el tiempo de espera en el que el equipo queda ocupado. Para decidir la inversión también hay que sumar implementación, licencias y consumo."}
 };
@@ -21,23 +23,32 @@ function Calculator({kind}:{kind:keyof typeof scenarios}){
  const config=scenarios[kind];
  const [values,set]=useState(()=>config.initial.map(String));
  const [a,b,c,d]=values.map(Number);
+ const [extra,change]=useState(kind==="ads"?["80000","25"]:["0","0"]);
+ const [x,y]=extra.map(Number);
+ const extraOk=extra.every(v=>v.trim()!==""&&Number.isFinite(+v)&&+v>=0&&+v<=999999999)&&(kind!=="ads"||(x>=0.01&&y<=100));
+ const more=kind==="ads"?["Margen por venta ($)","Consultas útiles que compran (%)"]:["Publicidad por venta ($)","Otros costos por venta ($)"];
  const valid=values.every((v,i)=>v.trim()!==""&&Number.isFinite(+v)&&+v>=0&&+v<=((kind==="ads"&&i>=2)||(kind==="woocommerce"&&i===2)?100:999999999)&&(!(kind==="ia"&&i===0)||Number.isInteger(+v)))&&(kind!=="ads"||b>=0.01);
  const clicks=b?a/b:0,contacts=clicks*c/100,qualified=contacts*d/100;
- const profit=a-b-a*c/100-d;
+ const profit=a-b-a*c/100-d-x-y;
  const saved=a*(b-c)/60-d;
  return <div className={s.card}>
   <small>Ejemplo editable</small>
   <div className={s.fields}>{config.fields.map((label,i)=><label key={label}>{label}
    <input type="number" step="any" min={kind==="ads"&&i===1?"0.01":"0"} value={values[i]} inputMode="decimal" onChange={e=>{const next=values.slice();next[i]=e.target.value;set(next)}}/>
   </label>)}</div>
-  <output aria-live="polite">{!valid?(kind==="ia"?"Usá cantidades enteras de tareas y tiempos de cero o más.":kind==="ads"?"Revisá la pauta, los porcentajes de 0 a 100 y el costo por clic mayor a cero.":"Ingresá importes de cero o más y una comisión entre 0 y 100%."):kind==="woocommerce"?<>
-   <div className={s.bar} aria-hidden="true">{[b,a*c/100,d,Math.max(0,profit)].map((n,i)=><i key={i} style={{flex:n}}/>)}</div>
-   <span>Producto {money(b)} · Comisión {money(a*c/100)} · Envío {money(d)}</span>
+  {kind!=="ia"&&<div className={s.fields}>{more.map((label,i)=><label key={label}>{label}
+  <input type="number" min="0" inputMode="decimal" step="any" value={extra[i]} onChange={e=>change(extra.map((v,j)=>i===j?e.target.value:v))}/></label>)}</div>}
+  <output aria-live="polite">{!extraOk?(kind==="ads"?"Usá un margen positivo y un porcentaje entre 0 y 100.":"Ingresá importes iguales o mayores a cero."):!valid?(kind==="ia"?"Usá cantidades enteras de tareas y tiempos de cero o más.":kind==="ads"?"Revisá la pauta, los porcentajes de 0 a 100 y el costo por clic mayor a cero.":"Ingresá importes de cero o más y una comisión entre 0 y 100%."):kind==="woocommerce"?<>
+   <div className={s.bar} aria-hidden="true">{[b,a*c/100,d+x+y,Math.max(0,profit)].map((n,i)=><i key={i} style={{flex:n}}/>)}</div>
+   <span>Producto {money(b)} · Comisión {money(a*c/100)} · Envío {money(d)} · Extras {money(x+y)}</span>
    <strong>{money(profit)}</strong>{profit<0?"Pérdida por pedido":a?num(profit/a*100)+"% de margen por pedido":"Sin ingresos"}</>:kind==="ads"?<>
    {[[clicks,"Clics"],[contacts,"Consultas"],[qualified,"Consultas útiles"]].map(([n,label])=><div className={s.funnel} key={label} style={{backgroundSize:(clicks?Number(n)/clicks*100:0)+"% 100%"}}>{label}<b>{num(Number(n))}</b></div>)}
+   <span>Ventas estimadas · {num(qualified*y/100)}</span>
+   <strong>{money(qualified*y/100*x-a)}</strong>margen estimado después de la pauta
+   <p>Para cubrir {money(a)} de pauta necesitás {Math.ceil(a/x)} ventas con ese margen.</p>
    {qualified>0?<><strong>{money(a/qualified)}</strong>por consulta útil</>:"Sin consultas útiles estimadas"}</>:<>
    <span>Hoy {num(a*b/60)} h · Con asistencia {num(a*c/60+d)} h</span>
-   <strong>{num(Math.abs(saved))} h</strong>{saved<0?"extra por semana. Conviene revisar el proceso.":saved===0?"Sin ahorro de tiempo":"de ahorro semanal estimado"}</>}</output>
+   <strong>{num(Math.abs(saved))} h</strong>{saved<0?"extra por semana. Conviene revisar el proceso.":saved===0?"Sin ahorro de tiempo":"de ahorro semanal estimado"}<p>{saved<0?"Tiempo adicional":"Ahorro estimado"} · {num(Math.abs(saved)*52/12)} h por mes · {num(Math.abs(saved)*52)} h por año, con 52 semanas de actividad.</p></>}</output>
   <p>{config.note}</p>
  </div>
 }
@@ -57,22 +68,6 @@ function Search(){
  <output>{matches.length?matches.map((r)=><div className={s.row} key={r[4]}><b>{r[1]} · {r[2]}</b><span>{r[0]} · {r[3]}</span><small>Ref. {r[4]}</small></div>):"Sin coincidencias. Probá con otro barrio o cambiá los ambientes."}</output>
  <button onClick={()=>{setOp(0);setZone(0);setRooms(0)}}>Limpiar filtros</button></div>
 }
-const agendas=[
- ["Medicina familiar","Belgrano","Lunes","09:30","11:00"],
- ["Cardiología","Caballito","Miércoles","14:00","16:30"],
- ["Dermatología","Belgrano","Viernes","10:15","12:30"]
-];
-function Agenda(){
- const [specialty,set]=useState(0),[slot,pick]=useState("");
- const row=agendas[specialty];
- return <div className={s.card}><small>Agenda de muestra</small>
-  <Options label="Especialidad" items={agendas.map(r=>r[0])} value={specialty} set={v=>{set(v);pick("")}}/>
-  <h3>{row[1]} · {row[2]}</h3>
-  <div className={s.slots}>{row.slice(3).map(time=><button key={time} aria-pressed={slot===time} onClick={()=>pick(time)}>{time}</button>)}</div>
-  <output>{slot?row[0]+" en "+row[1]+" a las "+slot+". La solicitud quedaría pendiente de confirmación por recepción.":"Elegí un horario para ver el próximo paso."}</output>
-  <p>Simulación sin reserva real. No se solicitan datos de pacientes.</p>
- </div>
-}
 const checks=[
  ["¿Google muestra la URL correcta al inspeccionarla en Search Console?","Revisá la indexación y qué dirección eligió Google como canónica."],
  ["¿El título menciona el servicio que vendés y la zona que atendés?","Reescribí el título con el servicio concreto y la zona, si corresponde."],
@@ -84,7 +79,7 @@ function Audit(){
  const count=marked.filter(Boolean).length;
  return <div className={s.card}><small>Autoevaluación · {count} de 4</small>
  {checks.map(([q],i)=><label key={q} className={s.check}><input type="checkbox" checked={marked[i]} onChange={()=>set(marked.map((v,n)=>n===i?!v:v))}/>{q}</label>)}
- <output><b>Próximo paso</b><br/>{checks.find((_,i)=>!marked[i])?.[1]??"Compará búsquedas, clics y presupuestos del último mes con el período anterior."}</output>
+ <SeoCheck/><output><b>Próximo paso</b><br/>{checks.find((_,i)=>!marked[i])?.[1]??"Compará búsquedas, clics y presupuestos del último mes con el período anterior."}</output>
  </div>
 }
 const states=[
@@ -93,6 +88,14 @@ const states=[
  ["Despacho","Lista para retirar","El taller terminó el trabajo. Registrá la entrega.","Registrar entrega"],
  ["Administración","Entregada","El pedido está listo para conciliar con la factura.","Reiniciar demo"]
 ];
+function Manual(){
+ const [data,set]=useState(["150","8","7000"]);
+ const [orders,minutes,cost]=data.map(Number);
+ const hours=orders*minutes/60;
+ return <div className={s.manual}><h3>¿Cuánto cuesta la doble carga?</h3>
+ {["Pedidos por mes","Minutos extra por pedido","Costo por hora ($)"].map((t,i)=><label key={t}>{t}<input type="number" min="0" value={data[i]} onChange={e=>set(data.map((v,j)=>i===j?e.target.value:v))}/></label>)}
+ <output>{data.every(v=>v.trim()&&+v>=0&&+v<=9999999)&&Number.isInteger(orders)?num(hours)+" h · "+money(hours*cost)+" por mes de trabajo duplicado.":"Ingresá pedidos enteros y valores positivos o cero."}</output></div>
+}
 function Board(){
  const [step,set]=useState(0);
  const [area,status,note,action]=states[step];
@@ -127,8 +130,9 @@ export function Lab({art}:{art:string}){
  return <section id="prueba" className={s.lab} data-kind={kind}>
   <div className={p.wrap}>
    <div><p className={p.label}>{tool.tag}</p><h2>{story.hook}</h2><p>{story.copy}</p><details className={s.help}><summary>{tool.title}</summary><p>{tool.body}</p></details>
+    {kind==="sistemas"&&<Manual/>}
     <a href="#propuesta">Preparar mi consulta <ArrowIcon direction="down"/></a></div>
-   {kind==="inmobiliarias"?<Search/>:kind==="salud"?<Agenda/>:kind==="sistemas"?<Board/>:kind==="seo"?<Audit/>:<Calculator kind={kind}/>}
+   {kind==="inmobiliarias"?<Search/>:kind==="salud"?<div className={s.card}><Calendar/></div>:kind==="sistemas"?<Board/>:kind==="seo"?<Audit/>:<Calculator kind={kind}/>}
   </div>
  </section>
 }
@@ -150,6 +154,10 @@ export function Brief({art,name}:{art:string;name:string}){
    <details className={s.message}><summary>Ver mensaje antes de abrir WhatsApp</summary>{message}</details>
    <p className={s.preview}>Podés editar el mensaje antes de enviarlo.</p>
    <a className={p.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar por WhatsApp <ArrowIcon/></a>
+   <details className={s.email}><summary>Prefiero consultar por email</summary>
+   <p>Incluimos las opciones que elegiste. Podés sumar los detalles de tu proyecto abajo.</p>
+   <ContactLeadForm service={art} context={message}/>
+   </details>
   </div>
  </div></section>
 }

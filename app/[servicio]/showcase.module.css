@@ -323,3 +323,21 @@
 .stage[data-scene="sistemas"] .slide {
   margin-top: 14px;
 }
+.stage[data-scene=ia] .screen{width:95%}
+.stage[data-scene=ia] img{top:-16%;width:55%!important}
+.serp{font:14px Arial;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #ccc;color:#252525;border-radius:30px;padding:12px 15px;margin-top:12px}
+.serp i{height:13px;width:13px;flex:none;border:2px solid #777;border-radius:50%;position:relative}
+.serp i:after{content:"";position:absolute;width:7px;height:2px;transform:rotate(45deg);background:#777;right:-6px;bottom:-3px}
+@media(max-width:800px){.stage[data-scene=ia] img{top:-10px}.stage[data-scene=ia] .screen{width:100%}}
+@media(min-width:801px){
+.stage[data-scene="sistemas"]>img,.stage[data-scene="ia"]>img{display:none}
+.stage[data-scene="sistemas"],.stage[data-scene="ia"]{align-items:center}
+.stage[data-scene="sistemas"] .screen,.stage[data-scene="ia"] .screen{width:100%;box-shadow:0 30px 90px #ff681d1a,0 12px 25px #0006,inset 0 1px #fff2}
+}
+@media(max-width:800px){
+.stage:is([data-scene="sistemas"],[data-scene="ia"]){padding-top:0}
+.stage:is([data-scene="sistemas"],[data-scene="ia"])>img{display:none}
+.stage .screen{padding:18px}
+.stage[data-scene="woocommerce"] .screen>small{display:block}
+.stage.stage button{margin-top:12px}
+}

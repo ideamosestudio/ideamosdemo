@@ -29,7 +29,7 @@
 .lab .card .check{flex-direction:row;align-items:flex-start;justify-content:start;gap:14px;padding:13px 0;cursor:pointer;font:17px/1.45 Arial;margin:0}
 .check input{accent-color:#a63700;width:21px;height:21px;flex:none;margin:2px 0}
 .steps{margin-top:30px}
-.steps span{border-top:4px solid #bbb;padding:10px 0;flex:1;font:800 14px var(--face)}
+.steps span{position:relative;border-top:4px solid #bbb;padding:10px 0;flex:1;font:800 14px var(--face)}
 .steps span[data-active=true]{border-color:var(--orange)}
 [data-kind=sistemas] .card,[data-kind=ia] .card{background:linear-gradient(155deg,#29292a,#101010);color:white}
 [data-kind=sistemas] .card small,[data-kind=ia] .card small,[data-kind=ia] .card strong{color:#ff9058}
@@ -67,3 +67,19 @@
 .advice b{color:#ff945d}
 .lab .card output{overflow-wrap:anywhere}
 @media(min-width:851px){.brief>div{align-items:start}.brief>div>div:first-child{position:sticky;top:110px}}
+.manual{padding:24px 0 10px}
+.manual h3{margin-bottom:18px}
+.email{margin-top:15px}
+.email summary{cursor:pointer;padding:14px 0;font:800 17px/1.2 var(--face);text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:6px}
+.email form{margin-top:16px}
+.email form input,.email form textarea{font:16px Arial;width:100%;min-width:0;background:white;color:#151515;padding:14px;border:0;border-radius:9px;margin-top:8px}
+.email form button{background:var(--orange);border:0;padding:14px 24px;border-radius:28px;color:#111}
+.email.email form :is(p,a){font:14px/1.5 Arial;display:inline;min-height:0;color:#fff}
+.email.email form a{text-decoration:underline}
+.email.email form>p{display:block;margin:18px 0}
+.email.email form section{padding:8px 0}
+.email form textarea{resize:vertical}
+@media(max-width:520px){.lab[data-kind=ads] .fields,.lab[data-kind=woocommerce] .fields{align-items:end}.lab .card label{line-height:1.3}}
+.steps span:not(:last-child):after{content:"→";position:absolute;right:4px;top:9px;color:#ff9955}
+.steps span{padding-right:21px;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){.steps span{transition:border-color .35s}.bar i,.funnel{transition:flex .4s,background-size .4s}}

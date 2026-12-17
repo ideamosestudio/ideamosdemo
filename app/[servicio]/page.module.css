@@ -236,3 +236,18 @@
 .page[data-service=seo] .hero h1{font-size:min(5.1vw,78px)}
 .page[data-service=woocommerce] .hero{background:linear-gradient(#080808 0 68px,transparent 68px),linear-gradient(112deg,#0b0b0b 65%,#ea5613 65%)}
 }
+.page .pair .caseNote{border-left:2px solid var(--orange);padding-left:16px;color:#ddd;font-size:16px}
+.guide{margin-top:22px}
+.page[data-service=woocommerce] .pair a:first-child,.page[data-service=woocommerce] .pair a:nth-child(2){background:linear-gradient(155deg,#272321,#141414);padding:clamp(15px,2vw,30px);border-radius:22px}
+.page[data-service=woocommerce] .pair a:is(:first-child,:nth-child(2)) img{aspect-ratio:1.65}
+.page[data-service=woocommerce] .pair a:hover img{transform:scale(1.03)}
+.page[data-service=woocommerce] .pair a:hover{color:#ff9a64}
+.page[data-service=woocommerce] .pair a p{color:#dedede}
+@media(max-width:800px){
+.page:not([data-service=pymes]) .hero .wrap{gap:22px;padding:0}
+.page:not([data-service=pymes]) .hero{padding-top:90px;padding-bottom:24px}
+.page:not([data-service=pymes]) .actions{margin-top:16px}
+}
+.page[data-service=sistemas] .hero:before{background-image:radial-gradient(#ff90423d 1px,transparent 1px);background-size:20px 20px}
+.page[data-service=ia] .hero{background:radial-gradient(ellipse at 82% 65%,#53210d 0%,#170e0a 27%,#070707 60%)}
+.pair h3 img.doctor{width:clamp(44px,5vw,62px);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 28%;flex:none;border-radius:50%}

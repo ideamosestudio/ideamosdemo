@@ -48,7 +48,7 @@ declare global {
   }
 }
 
-export default function ContactLeadForm() {
+export default function ContactLeadForm({service,context}:{service?:string;context?:string}={}) {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [feedback, setFeedback] = useState("");
   const startedAt = useRef(0);
@@ -87,6 +87,7 @@ export default function ContactLeadForm() {
       return;
     }
 
+    if(context)formData.set("mensaje",context+"\n\n"+String(formData.get("mensaje")??""));
     const payload = ["nombre", "empresa", "email", "telefono", "mensaje"]
       .map((field) => String(formData.get(field) ?? "").trim().toLowerCase())
       .join("\u001f");
@@ -136,10 +137,11 @@ export default function ContactLeadForm() {
       startedAt.current = Date.now();
       setStatus("success");
       setFeedback("Recibimos tu mensaje y te responderemos a la brevedad.");
-      window.dataLayer?.push({
+      if(navigator.doNotTrack!=="1")window.dataLayer?.push({
         event: "generate_lead",
         event_category: "engagement",
         event_label: "contact_form",
+        ...(service?{servicio:service,ubicacion:"propuesta"}:{}),
       });
     } catch {
       setStatus("error");
@@ -169,7 +171,7 @@ export default function ContactLeadForm() {
       <label>Email<input required maxLength={254} type="email" name="email" placeholder="nombre@empresa.com" autoComplete="email"/></label>
       <label>Teléfono<input required minLength={8} maxLength={30} pattern="[0-9+() -]{8,30}" type="tel" name="telefono" placeholder="+54" autoComplete="tel" inputMode="tel"/></label>
     </div>
-    <label>Mensaje<textarea required minLength={20} maxLength={2000} name="mensaje" rows={4} placeholder="Contanos brevemente sobre tu proyecto"/></label>
+    <label>Mensaje<textarea required minLength={20} maxLength={context?1600:2000} name="mensaje" rows={4} placeholder="Contanos brevemente sobre tu proyecto"/></label>
     <button className="contact-submit" type="submit" disabled={status === "sending"}>
       {status === "sending" ? "Enviando..." : "Enviar consulta"}
     </button>

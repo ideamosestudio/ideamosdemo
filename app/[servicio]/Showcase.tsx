@@ -1,59 +1,10 @@
 "use client";
 import { useState } from "react";
+import { Store, Property, Intelligence, Curve } from "./Scenes";
 import s from "./showcase.module.css";
 import ArrowIcon from "../../components/ArrowIcon";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const photos = ["casa", "consulta"];
-function Store() {
-  const [black, set] = useState(false),
-    [step, go] = useState(0),
-    [ship, delivery] = useState(false);
-  const item = "Bolso · " + (black ? "Grafito" : "Mandarina");
-  return (
-    <>
-      <div className={s.product} style={{ color: black ? "#34343a" : "#ff681d" }}>
-        <svg viewBox="0 0 220 205" width="170" aria-hidden="true">
-          <path d="M80 90V50a30 36 0 0160 0v40" fill="none" stroke="currentColor" strokeWidth="11" />
-          <path fill="currentColor" d="M36 65L174 54L198 178L171 194L28 183Z" />
-          <path fill="#0004" d="M174 54L198 178L171 194Z" />
-          <path stroke="#fff5" strokeDasharray="3 2" fill="none" d="M37 73L174 62M34 176L167 187" />
-          <text fill="white" x="51" y="143" fontSize="49" fontWeight="bold" letterSpacing="-4">
-            Lona.
-          </text>
-        </svg>
-      </div>
-      <strong>{item}</strong>
-      {!step ? (
-        <div className={s.buttons}>
-          {["Mandarina", "Grafito"].map((t, i) => (
-            <button key={t} aria-pressed={black === !!i} onClick={() => set(!!i)}>
-              {t}
-            </button>
-          ))}
-        </div>
-      ) : step === 1 ? (
-        <div className={s.buttons}>
-          {["Retiro", "Envío + $5.000"].map((t, i) => (
-            <button key={t} aria-pressed={ship === !!i} onClick={() => delivery(!!i)}>
-              {t}
-            </button>
-          ))}
-        </div>
-      ) : (
-        <span>Pedido de muestra · {ship ? "A domicilio" : "Retiro en tienda"} · Sin cobro</span>
-      )}
-      <button
-        onClick={() => {
-          go((step + 1) % 3);
-          if (step === 2) delivery(false);
-        }}
-      >
-        {["Agregar al carrito", "Finalizar demo", "Volver a probar"][step]} · {ship ? "$90.000" : "$85.000"}
-      </button>
-    </>
-  );
-}
 const flow = {
   ads: [
     [
@@ -79,26 +30,6 @@ const flow = {
       "¿Tienen turno esta semana?",
       "Mi caldera mural pierde presión. Estoy en Belgrano. ¿Cuánto cuesta la visita?",
       "Repetir recorrido",
-    ],
-  ],
-  ia: [
-    [
-      "Mensaje recibido",
-      "«Mandame 12 cajas a Rosario, como la última vez. Para el lunes.»",
-      "Un pedido con información incompleta.",
-      "Ordenar el mensaje",
-    ],
-    [
-      "Extracción simulada",
-      "12 cajas · Rosario",
-      "Fecha por confirmar. Faltan el producto y la dirección exacta.",
-      "Revisar borrador",
-    ],
-    [
-      "Revisión humana",
-      "«¿Qué producto va en las cajas y a qué dirección las enviamos? ¿Para qué fecha?»",
-      "Pendiente de tu aprobación. No se envió ningún mensaje.",
-      "Volver al original",
     ],
   ],
   seo: [
@@ -129,6 +60,12 @@ function Stock() {
     <>
       <div className={s.slide} key={qty}>
         <small>Depósito central · Lote 024</small>
+        <Curve
+          values={[160, 160, 160, 160, 160]
+            .slice(0, 5 - qty)
+            .concat(Array.from({ length: qty }, (_, i) => 120 - i * 40))}
+          label="Unidades disponibles"
+        />
         <strong>{stock} unidades disponibles</strong>
         <div className={s.stock}>
           {Array.from({ length: 16 }, (_, i) => (
@@ -163,6 +100,11 @@ function Walk({ kind }: { kind: keyof typeof flow }) {
       </div>
       <div key={i} className={s.slide}>
         <small>{stage}</small>
+        {i < 2 && (
+          <div className={s.serp}>
+            <i aria-hidden="true" /> {kind === "ads" ? "service de calderas Belgrano" : "bombas para riego"}
+          </div>
+        )}
         <strong>{title}</strong>
         <span>{copy}</span>
       </div>
@@ -174,43 +116,28 @@ function Walk({ kind }: { kind: keyof typeof flow }) {
   );
 }
 export default function Showcase({ art }: { art: string }) {
-  const photo = art === "salud" ? 1 : art === "inmobiliarias" ? 0 : -1;
-  const [open, toggle] = useState(false);
-  if (photo >= 0)
+  if (art === "inmobiliarias") return <Property />;
+  if (art === "salud")
     return (
-      <div className={s.photo} data-photo={photo}>
-        <img src={base + "/media/servicios/" + photos[photo] + ".webp"} alt="" fetchPriority="high" />
-        {photo === 0 ? (
-          <div>
-            <small>Ficha de ejemplo</small>
-            <strong>Casa con jardín</strong>
-            {open ? (
-              <div className={s.map}>
-                <b>● Palermo</b>
-                <small>Mapa ilustrativo · CABA</small>
-              </div>
-            ) : (
-              <span>4 ambientes · 186 m² · Palermo</span>
-            )}
-            <button aria-expanded={open} onClick={() => toggle(!open)}>
-              {open ? "Volver a la ficha" : "Ver ubicación aproximada"}
-            </button>
-          </div>
-        ) : (
-          <div>
-            <small>Consultorio · Ejemplo</small>
-            <strong>Medicina familiar</strong>
-            <span>Belgrano · Atención presencial</span>
-            <a href="#prueba">
-              Ver horarios <ArrowIcon direction="down" />
-            </a>
-          </div>
-        )}
+      <div className={s.photo} data-photo="1">
+        <img
+          src={base + "/media/servicios/consulta.webp"}
+          alt="Consultorio ilustrativo"
+          fetchPriority="high"
+        />
+        <div>
+          <small>Consultorio · Ejemplo</small>
+          <strong>Medicina familiar</strong>
+          <span>Belgrano · Atención presencial</span>
+          <a href="#prueba">
+            Ver horarios <ArrowIcon direction="down" />
+          </a>
+        </div>
       </div>
     );
   return (
     <div className={s.stage} data-scene={art}>
-      {art !== "woocommerce" && (
+      {!["woocommerce", "sistemas", "ia"].includes(art) && (
         <img
           src={base + "/media/servicios/" + art + ".webp"}
           alt=""
@@ -222,7 +149,9 @@ export default function Showcase({ art }: { art: string }) {
       <div className={s.screen}>
         <small>Demo interactiva</small>
         <div aria-live="polite">
-          {art === "woocommerce" ? (
+          {art === "ia" ? (
+            <Intelligence />
+          ) : art === "woocommerce" ? (
             <Store />
           ) : art === "sistemas" ? (
             <Stock />

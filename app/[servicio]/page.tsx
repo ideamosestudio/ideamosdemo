@@ -8,6 +8,7 @@ import {SharedFooter,HeroLogoTrack} from "../../components/SharedHomeSections";
 import PageStructuredData from "../../components/PageStructuredData";
 import ArrowIcon from "../../components/ArrowIcon";
 import {Lab,Brief,ServiceEvents} from "./Lab";
+import {Compare} from "./Scenes";
 import Showcase from "./Showcase";
 import {editorial,type Service} from "./editorial";
 import {testimonials} from "../../lib/testimonials";
@@ -37,7 +38,16 @@ export default async function Landing(props:Props){
  const {data:d,name,path}=await getService(props);
  const pyme=d.art==="pymes";
  const story=pyme?null:editorial[d.art as Service];
- const voice=story?testimonials[story.voice]:null;
+ const voice=story&&!["seo","ia"].includes(d.art)?testimonials[story.voice]:null;
+ const reading:Record<string,string[]> = {
+ woocommerce:["tiendas-online/como-crear-fichas-de-producto","Cómo preparar una ficha de producto"],
+ inmobiliarias:["diseno-web-profesional/preparar-contenido-web-empresa","Qué materiales preparar para tu web"],
+ salud:["diseno-web-profesional/mejorar-velocidad-sitio-web","Cómo mejorar la carga desde el celular"],
+ ads:["diseno-web-profesional/formulario-contacto-consultas-comerciales","Cómo pedir los datos que necesita ventas"],
+ seo:["diseno-web-profesional/como-aparecer-en-chatgpt-proveedores-industriales","Cómo presentar tu oferta en búsquedas con IA"],
+ ia:["diseno-web-profesional/digitalizar-ventas-industriales-b2b","Cómo digitalizar los pedidos B2B"],
+ sistemas:["diseno-web-profesional/cotizador-de-fletes-por-corredor","Un ejemplo de cotización por recorrido"]
+ };
  const parent=serviceLinks[d.parent];
  const contact="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Quiero consultar por el servicio de "+name+". ¿Qué necesitan para preparar una propuesta?");
  const faq={"@context":"https://schema.org","@type":"FAQPage","@id":SITE_URL+path+"#preguntas",inLanguage:"es-AR",mainEntity:d.faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))};
@@ -81,7 +91,9 @@ export default async function Landing(props:Props){
         srcSet={base+"/portfolio/assets/thumb-"+key+".webp 480w, "+base+"/portfolio/assets/thumbLarge-"+key+".webp 1100w"}
         sizes="(max-width:800px) 86vw, (min-width:1400px) 600px, 42vw" loading="lazy" decoding="async" alt={"Portada de "+project}/></div>
        {story&&<small className={s.caseLabel}>{key.includes("brief")||key.includes("app-form")?"Herramienta de Ideamos":d.art==="inmobiliarias"?"Propuesta de Ideamos":d.art==="ia"?"Proceso para evaluar":d.art==="ads"?"Página de destino":d.art==="seo"?"Arquitectura de contenidos":"Proyecto web"}</small>}
-       <h3>{project} <ArrowIcon/></h3><p>{text}</p>
+       <h3>{key==="dra-vanesa-klimaszewski"&&<img className={s.doctor} loading="lazy" src={base+"/media/servicios/vanesa.webp"} width="60" height="60" alt=""/>}{project} <ArrowIcon/></h3><p>{text}</p>
+       {key==="exelsia-sistema"&&<p className={s.caseNote}><b>Qué mirar</b> · Cómo se relaciona la documentación de cada operación con su cliente y qué información debe quedar detrás del acceso privado.</p>}
+       {key==="29bis-cotizador"&&<p className={s.caseNote}><b>Probá el cotizador</b> · Mantené el papel y el formato, cambiá la tirada y compará el total antes de adjuntar un archivo.</p>}
       </a>)}
      </div>
     </div>
@@ -102,13 +114,13 @@ export default async function Landing(props:Props){
    </div></section>
    {pyme&&<><PymePlans/><Advisor/><Voices/></>}
    {story&&<aside className={s.decision}><div className={s.wrap}>
-    <div><p className={s.label}>Antes de invertir</p><h2>{story.scope}</h2></div>
+    <div><p className={s.label}>Antes de invertir</p><h2>{story.scope}</h2><Compare kind={d.art as Service}/></div>
     <div><p>{story.compare}</p><h3>Inversión y plazos</h3><p>{story.cost}</p><a href={base+parent.href}>{d.art==="seo"?"Guía de posicionamiento web":parent.label} <ArrowIcon/></a></div>
    </div></aside>}
    {!pyme&&<Brief art={d.art} name={name}/>}
    <section className={s.questions} id="preguntas"><div className={s.wrap}>
     <div><p className={s.label}>Preguntas frecuentes</p><h2>Antes de empezar.</h2>
-     <a href={base+parent.href}>{parent.label} <ArrowIcon/></a>
+     {story?<a className={s.guide} href={base+"/blog/"+reading[d.art][0]+"/"}>{reading[d.art][1]} <ArrowIcon/></a>:<a href={base+parent.href}>{parent.label} <ArrowIcon/></a>}
     </div>
     <div>{d.faq.map(([q,a])=><details key={q} name="dudas"><summary>{q}</summary><p>{a}</p></details>)}</div>
    </div></section>

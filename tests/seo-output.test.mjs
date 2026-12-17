@@ -259,7 +259,7 @@ test("el formulario conserva las defensas antispam", async () => {
   assert.match(source, /SUBMISSION_COOLDOWN_MS/);
   assert.match(source, /DUPLICATE_WINDOW_MS/);
   assert.match(source, /AbortController/);
-  assert.match(source, /maxLength=\{2000\}/);
+  assert.match(source, /maxLength=\{context\?1600:2000\}/);
   assert.match(source, /formData\.set\("g-recaptcha-response", await getRecaptchaToken\(\)\)/);
 });
 
@@ -653,7 +653,10 @@ test("las siete demos ofrecen una propuesta, una comparación y evidencia accesi
     assert.match(brief,/Ver mensaje antes de abrir WhatsApp/);
     assert.match(main,/Inversión y plazos/);
     assert.match(main,/carrusel de logos/);
-    assert.match(main,/Testimonio de /);
+    if(!/^(agencia-posicionamiento-seo|automatizacion-de-procesos-con-ia)/.test(file))assert.match(main,/Testimonio de /);
+    assert.match(brief,/Prefiero consultar por email/);
+    assert.match(main,/href="\/blog\//);
+    assert.match(brief,/name="mensaje"/);
     for(const [,asset] of main.matchAll(/<video[^>]*?(?:poster|src)="([^"]+)"/g))await access(new URL(asset.slice(1),out));
     hooks.add(main.split('id="prueba"')[1].split("<h2>")[1].split("</h2>")[0]);
   }

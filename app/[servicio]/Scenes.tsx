@@ -1,0 +1,510 @@
+"use client";
+import { useState, useEffect } from "react";
+import s from "./scenes.module.css";
+import ArrowIcon from "../../components/ArrowIcon";
+const src = (file: string) =>
+  (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/media/servicios/" + file + ".webp";
+export function Tabs({
+  items,
+  index,
+  onPick,
+  label,
+}: {
+  items: readonly string[];
+  index: number;
+  onPick: (i: number) => void;
+  label: string;
+}) {
+  return (
+    <div className={s.tabs} role="group" aria-label={label}>
+      {items.map((item, i) => (
+        <button key={item} aria-pressed={index === i} onClick={() => onPick(i)}>
+          {item}
+        </button>
+      ))}
+    </div>
+  );
+}
+export function Store() {
+  const [variant, v] = useState(0),
+    [size, z] = useState(1),
+    [step, go] = useState(0),
+    [ship, h] = useState(0),
+    [pay, p] = useState(0);
+  return (
+    <div className={s.store}>
+      <img
+        key={variant}
+        className={s.shoe}
+        src={src(variant ? "coral" : "arena")}
+        alt={variant ? "Zapatilla roja" : "Zapatilla blanca y naranja"}
+        fetchPriority="high"
+      />
+      <strong>
+        Running · {variant ? "Coral" : "Arena"} · {38 + size}
+      </strong>
+      {!step ? (
+        <>
+          <Tabs items={["Arena", "Coral"]} index={variant} onPick={v} label="Modelo" />
+          <Tabs items={["38", "39", "40", "41"]} index={size} onPick={z} label="Talle" />
+        </>
+      ) : step === 1 ? (
+        <>
+          <Tabs items={["Retiro", "Envío + $5.000"]} index={ship} onPick={h} label="Entrega" />
+          <Tabs items={["Tarjeta", "Transferencia"]} index={pay} onPick={p} label="Pago" />
+        </>
+      ) : (
+        <span>
+          Pedido simulado · {ship ? "Envío" : "Retiro"} · {pay ? "Transferencia" : "Tarjeta"} · Sin cobro
+        </span>
+      )}
+      <button
+        onClick={() => {
+          go((step + 1) % 3);
+          if (step === 2) {
+            h(0);
+            p(0);
+          }
+        }}
+      >
+        {["Agregar al carrito", "Finalizar demo", "Volver a probar"][step]} · {ship ? "$90.000" : "$85.000"}
+      </button>
+    </div>
+  );
+}
+function Plan() {
+  return (
+    <svg
+      viewBox="0 0 380 260"
+      className={s.plan}
+      role="img"
+      aria-label="Plano ilustrativo de una casa con tres dormitorios, cocina, estar y jardín"
+    >
+      <rect width="380" height="260" fill="#171718" />
+      <g stroke="#eee" strokeWidth="3" fill="none">
+        <path d="M24 22H356V235H24ZM24 96H62M84 96H168M192 96H276M299 96H356M130 22V96M240 22V96M238 96V138M238 158V184M24 184H142M178 184H356" />
+      </g>
+      <g stroke="#aaa" fill="none">
+        <path d="M36 31h42v30H36zM144 31h42v30h-42zM251 31h42v30h-42zM46 116h72v12H46zM342 105v63h-14v-63z" />
+      </g>
+      <g fill="#fff" fontSize="12">
+        <text x="37" y="81">
+          Dormitorio 1
+        </text>
+        <text x="143" y="81">
+          Dormitorio 2
+        </text>
+        <text x="251" y="81">
+          Dormitorio 3
+        </text>
+        <text x="76" y="155">
+          Estar comedor
+        </text>
+        <text x="259" y="147">
+          Cocina
+        </text>
+        <text x="167" y="216" fill="#ff9054">
+          Jardín
+        </text>
+      </g>
+    </svg>
+  );
+}
+export function Property() {
+  const [pic, pick] = useState(0),
+    [visit, set] = useState(false),
+    [slot, time] = useState(0);
+  const names = ["Fachada", "Living", "Comedor", "Plano"];
+  return (
+    <div className={s.property}>
+      <div className={s.frame}>
+        {pic === 3 ? (
+          <Plan />
+        ) : (
+          <img
+            key={pic}
+            src={src(["casa", "living", "comedor"][pic])}
+            alt={names[pic] + " de referencia"}
+            fetchPriority="high"
+          />
+        )}
+      </div>
+      <div className={s.listing}>
+        <Tabs label="Galería ilustrativa" items={names} index={pic} onPick={pick} />
+        <small>Propiedad ficticia · Imágenes ilustrativas</small>
+        <strong>Casa con jardín</strong>
+        <span>Palermo · 4 ambientes · 186 m²</span>
+        {visit && (
+          <>
+            <Tabs label="Horario de visita" items={["Mañana", "Tarde"]} index={slot} onPick={time} />
+            <span aria-live="polite">
+              “Quiero visitar la casa de Palermo, ref. P–106, por la {slot ? "tarde" : "mañana"}”. Simulación
+              sin envío.
+            </span>
+          </>
+        )}
+        <button aria-expanded={visit} onClick={() => set(!visit)}>
+          {visit ? "Volver a la ficha" : "Simular una visita"} <ArrowIcon />
+        </button>
+      </div>
+    </div>
+  );
+}
+const workflows = [
+  [
+    "Ventas",
+    "Necesito 12 cajas en Rosario para el lunes.",
+    "WhatsApp",
+    "12 cajas · Rosario",
+    "Faltan el producto y la dirección.",
+    "Pedir los datos antes de cotizar.",
+  ],
+  [
+    "Administración",
+    "Te adjunto la factura 148 por $86.000. Vence el 12 de mayo.",
+    "Documento",
+    "Factura 148 · $86.000",
+    "Vencimiento 12/05. Falta validar el proveedor.",
+    "Comparar con la orden de compra.",
+  ],
+  [
+    "Soporte",
+    "No puedo seguir el envío 713. ¿Ya salió?",
+    "Correo",
+    "Pedido 713 · Seguimiento",
+    "El estado requiere consultar el sistema.",
+    "Derivar a logística antes de responder.",
+  ],
+];
+function TypeLine({ text }: { text: string }) {
+  const [n, set] = useState(text.length);
+  useEffect(() => {
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    if (media.matches) return;
+    let i = 0;
+    const timer = setInterval(() => {
+      set(++i);
+      if (i >= text.length) clearInterval(timer);
+    }, 36);
+    return () => clearInterval(timer);
+  }, [text]);
+  return (
+    <div className={s.type} aria-label={text}>
+      <span aria-hidden="true">
+        {text.slice(0, n)}
+        <i />
+      </span>
+    </div>
+  );
+}
+export function Intelligence() {
+  const [area, pick] = useState(0),
+    [step, go] = useState(0);
+  const [, message, input, ...results] = workflows[area];
+  return (
+    <div className={s.ai}>
+      <Tabs
+        label="Área"
+        items={workflows.map((a) => a[0])}
+        index={area}
+        onPick={(i) => {
+          pick(i);
+          go(0);
+        }}
+      />
+      <div aria-hidden="true">
+        <TypeLine key={area} text={message} />
+      </div>
+      <span className={s.readable}>{message}</span>
+      <div className={s.network}>
+        {[input, "IA", "Revisión", "Sistema"].map((node, i) => (
+          <div key={node} data-lit={i <= step}>
+            <i />
+            {node}
+          </div>
+        ))}
+      </div>
+      <div aria-live="polite" key={area + "-" + step} className={s.result}>
+        {step ? results[step - 1] : "Elegí un área y seguí el mensaje."}
+      </div>
+      <button onClick={() => go((step + 1) % 4)}>
+        {["Ordenar el mensaje", "Revisar borrador", "Ver próxima tarea", "Volver al original"][step]}{" "}
+        <ArrowIcon />
+      </button>
+    </div>
+  );
+}
+export function Curve({ values, label }: { values: number[]; label: string }) {
+  const points = values
+    .map((v, i) => [(i * 300) / (values.length - 1), 84 - (v * 76) / Math.max(1, ...values)].join(","))
+    .join(" ");
+  return (
+    <svg
+      className={s.curve}
+      key={points}
+      viewBox="-5 0 310 94"
+      role="img"
+      aria-label={label + " · " + values.join(", ")}
+    >
+      <path d="M0 8H300M0 46H300M0 84H300" stroke="currentColor" opacity=".14" />
+      <polygon points={"0,84 " + points + " 300,84"} fill="#ff681d24" />
+      <polyline points={points} stroke="#ff681d" strokeWidth="3" strokeLinejoin="round" fill="none" />
+      {points.split(" ").map((xy, i) => (
+        <circle key={i} cx={xy.split(",")[0]} cy={xy.split(",")[1]} r="4" fill="#ff681d" />
+      ))}
+    </svg>
+  );
+}
+export function Calendar() {
+  const [type, pick] = useState(0),
+    [day, date] = useState(0),
+    [slot, set] = useState("");
+  const rows = [
+    ["Medicina familiar", "Belgrano", "09:30", "11:00"],
+    ["Cardiología", "Caballito", "14:00", "16:30"],
+    ["Dermatología", "Belgrano", "10:15", "12:30"],
+  ];
+  const [name, zone, ...slots] = rows[type];
+  return (
+    <div className={s.agenda}>
+      <label>
+        Especialidad
+        <select
+          value={type}
+          onChange={(e) => {
+            pick(+e.target.value);
+            set("");
+          }}
+        >
+          {rows.map(([n], i) => (
+            <option key={n} value={i}>
+              {n}
+            </option>
+          ))}
+        </select>
+      </label>
+      <b>{zone} · Abril 2027 · Demo</b>
+      <Tabs
+        label="Día disponible"
+        items={["Lun 05", "Mar 06", "Mié 07", "Jue 08", "Vie 09"]}
+        index={day}
+        onPick={(i) => {
+          date(i);
+          set("");
+        }}
+      />
+      <Tabs label="Horario" items={slots} index={slots.indexOf(slot)} onPick={(i) => set(slots[i])} />
+      <output>
+        {slot
+          ? name +
+            " en " +
+            zone +
+            " · " +
+            (day + 5) +
+            " de abril a las " +
+            slot +
+            ". Pendiente de confirmación por recepción."
+          : "Elegí un día y un horario para ver el próximo paso."}
+      </output>
+      <p>Simulación sin reserva real ni datos personales.</p>
+    </div>
+  );
+}
+export function SeoCheck() {
+  const [value, set] = useState(""),
+    [mode, pick] = useState(0);
+  let url: URL | undefined;
+  try {
+    const u = new URL(value.includes("://") ? value : "https://" + value);
+    if (
+      /^https?:$/.test(u.protocol) &&
+      u.hostname.includes(".") &&
+      !u.username &&
+      !u.password &&
+      !u.search &&
+      !u.hash &&
+      /[a-z]$/i.test(u.hostname)
+    )
+      url = u;
+  } catch {}
+  const data = [
+    [120, 150, 170, 155, 210, 242],
+    [120, 155, 182, 173, 134, 117],
+  ][mode];
+  return (
+    <div className={s.seo}>
+      <label>
+        URL pública para revisar
+        <input
+          type="url"
+          placeholder="https://tuempresa.com.ar"
+          value={value}
+          onChange={(e) => set(e.target.value.trim())}
+        />
+      </label>
+      {value && !url && <p>Ingresá una URL pública sin parámetros ni credenciales.</p>}
+      {url && (
+        <>
+          <p>
+            {url.protocol === "https:"
+              ? "Usa una dirección HTTPS."
+              : "La dirección empieza con HTTP. Verificá si redirige a HTTPS."}{" "}
+            {url.pathname === "/"
+              ? "Estás evaluando la portada. Probá también una página de servicio."
+              : "Revisá que el título responda a la búsqueda de esa página."}
+          </p>
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href={"https://pagespeed.web.dev/analysis?url=" + encodeURIComponent(url.href)}
+          >
+            Analizar en Google PageSpeed ↗
+          </a>
+          <p>
+            Al abrir el informe compartís esa URL con Google para evaluar rendimiento, accesibilidad y SEO
+            técnico.
+          </p>
+        </>
+      )}
+      <details>
+        <summary>Explorá dos escenarios de tráfico</summary>
+        <Tabs label="Tráfico orgánico" index={mode} onPick={pick} items={["Crecimiento", "Caída"]} />
+        <Curve label="Clics por mes" values={data} />
+        <p>
+          Ejemplo de seis meses · {data[0]} a {data[5]} clics mensuales.{" "}
+          {mode
+            ? "Revisá en qué consultas cayó la página y si cambió la URL que aparece."
+            : "Compará cuántos de esos clics terminaron en un pedido de precio."}
+        </p>
+      </details>
+    </div>
+  );
+}
+const examples = {
+  inmobiliarias: [
+    "Portal o web propia",
+    ["Portal", "Web propia", "Tasación"],
+    [
+      "Una persona descubre el aviso y compara propiedades de distintas inmobiliarias. Mantené precio y disponibilidad al día.",
+      "En tu sitio puede guardar una búsqueda y consultar por la referencia. Si usás Tokko Broker, validamos acceso, actualización de precio y baja antes de conectar.",
+      "El propietario indica barrio, superficie y tipo de inmueble. Tu asesor coordina la visita en privado sin exponer la dirección.",
+    ],
+  ],
+  salud: [
+    "¿Cómo se organiza tu recepción?",
+    ["Consultorio", "Centro médico", "Clínica"],
+    [
+      "En la ficha de Google Maps y en tu web, mantené los mismos horarios y un acceso directo al turno. Respondé reseñas sin revelar datos del paciente.",
+      "Mostrá coberturas y profesionales por especialidad. Cada solicitud llega con sede y horario para evitar otra llamada.",
+      "Separá las agendas por sede. Derivá los estudios y datos de salud a un canal clínico con acceso restringido.",
+    ],
+  ],
+  woocommerce: [
+    "WooCommerce o Tiendanube",
+    ["Catálogo simple", "Venta mayorista", "Mantenimiento"],
+    [
+      "Si una plantilla y las opciones de envío disponibles cubren tu operación, Tiendanube permite empezar con el alojamiento resuelto.",
+      "Para precios por cliente, mínimos por caja y reglas propias, probá un pedido de punta a punta. En WooCommerce podés adaptar el circuito con extensiones o desarrollo.",
+      "Compará plan, comisiones y aplicaciones de Tiendanube con alojamiento, licencias, actualizaciones y soporte de WooCommerce.",
+    ],
+  ],
+  ads: [
+    "Misma pauta, distinto resultado",
+    ["Sin filtrar", "Con seguimiento", "Errores frecuentes"],
+    [
+      "De 20 mensajes, 12 llegan de zonas sin cobertura. Con $400.000 de pauta, los 8 contactos útiles cuestan $50.000 cada uno.",
+      "Si con la misma inversión 16 de 20 consultas están dentro de tu zona y cumplen los requisitos, el costo baja a $25.000. Ejemplo hipotético.",
+      "Contar dos veces un formulario, comprar búsquedas sin intención comercial y enviar todos los anuncios a la portada distorsiona la evaluación.",
+    ],
+  ],
+  seo: [
+    "Cómo te encuentran",
+    ["SEO", "Google Ads", "IA y búsqueda"],
+    [
+      "Para captar demanda sostenida, publicá una respuesta útil por intención y medí consultas por página en Search Console y Analytics.",
+      "Para probar una oferta puntual, usá anuncios y una página específica. Los términos que traen clientes pueden orientar el contenido orgánico.",
+      "Para ChatGPT, Gemini y las respuestas con IA de Google, mantené datos coherentes, páginas rastreables y fuentes identificables. Contrastá respuestas con tu web. Ningún cambio garantiza una mención.",
+    ],
+  ],
+  sistemas: [
+    "¿Quién puede cambiar una orden?",
+    ["Planillas", "Sistema", "Respaldo"],
+    [
+      "Una corrección en la copia de ventas puede no llegar al taller. Antes de imprimir, alguien tiene que verificar el último archivo.",
+      "Ventas aprueba, producción consulta la versión vigente y despacho registra la entrega. Cada modificación queda asociada a un usuario.",
+      "Definí permisos por rol, frecuencia de copias y plazo de recuperación. Una prueba de restauración confirma si el equipo puede volver a operar.",
+    ],
+  ],
+  ia: [
+    "Del pedido a la oportunidad",
+    ["Proceso manual", "Con asistencia", "Privacidad"],
+    [
+      "Una persona lee el mensaje, busca al cliente, copia los datos al sistema y pregunta por lo que falta.",
+      "El asistente extrae campos, marca dudas y prepara la respuesta. Una persona valida precio y disponibilidad antes de registrar la oportunidad en el CRM.",
+      "Probá con datos anónimos. Acordá quién accede al historial, cuánto se conserva y qué tareas requieren revisión humana.",
+    ],
+  ],
+} as const;
+function Appraisal() {
+  const [zone, choose] = useState(0),
+    [home, set] = useState(0);
+  const zones = ["Palermo", "Caballito", "Belgrano"],
+    homes = ["Departamento", "Casa", "PH"];
+  return (
+    <div className={s.appraise}>
+      <b>Pedido de tasación · Demo</b>
+      <Tabs items={zones} label="Barrio" index={zone} onPick={choose} />
+      <Tabs items={homes} label="Tipo de inmueble" index={home} onPick={set} />
+      <output>
+        “Quiero tasar mi {homes[home] === "PH" ? "PH" : homes[home].toLowerCase()} en {zones[zone]}. ¿Cuándo
+        podrían visitarme?”
+      </output>
+    </div>
+  );
+}
+export function Compare({ kind }: { kind: keyof typeof examples }) {
+  const [i, set] = useState(0);
+  const [title, options, copy] = examples[kind];
+  return (
+    <div className={s.compare}>
+      {kind === "salud" && (
+        <img src={src("atencion")} loading="lazy" alt="Escritorio preparado para una videoconsulta" />
+      )}
+      {kind === "woocommerce" && (
+        <div className={s.marks}>
+          {["woocommerce-icon", "woocommerce-mercadopago-icon", "andreani"].map((icon, n) => (
+            <img
+              key={icon}
+              src={src(icon)}
+              loading="lazy"
+              alt={["WooCommerce", "Mercado Pago", "Andreani"][n]}
+            />
+          ))}
+        </div>
+      )}
+      <h3>{title}</h3>
+      <Tabs label={title} items={options} index={i} onPick={set} />
+      <p aria-live="polite" key={i}>
+        {copy[i]}
+      </p>
+      {kind === "inmobiliarias" && (
+        <>
+          {i === 2 && <Appraisal />}
+          <details className={s.tokko}>
+            <summary>¿Ya publicás en Tokko Broker?</summary>
+            <p>
+              Con una propiedad de prueba verificamos si tu plan permite leer la ficha, qué pasa al actualizar
+              el precio y cuánto tarda en desaparecer un aviso dado de baja. Después comprobamos que la
+              consulta llegue al asesor con la referencia correcta.
+            </p>
+          </details>
+        </>
+      )}
+      {kind === "ads" && (
+        <a href="#propuesta">
+          Pedir una revisión de mis campañas <ArrowIcon />
+        </a>
+      )}
+    </div>
+  );
+}
