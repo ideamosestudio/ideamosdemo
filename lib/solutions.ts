@@ -49,10 +49,10 @@ export const solutions:Solution[]=[
  ["Alquilar","Caballito · 2 ambientes · Ref. C14","Me interesa la unidad C14. ¿Cuáles son las expensas actuales y qué garantías aceptan?"],
  ["Tasar","Solicitud de tasación · Villa Urquiza","Quiero vender un PH de 85 m² con patio en Villa Urquiza. ¿Podemos coordinar una tasación?"]
  ],
- method:"Cada propiedad tiene su propio recorrido.",steps:[
- ["Buscador y mapa","Definimos filtros según tu cartera. Operación, zona, ambientes, moneda y rango de precio se conservan al volver de una ficha."],
- ["Ficha compartible","Galería, planos, expensas y condiciones se reúnen en un enlace. Acordamos con vos si mostrar la dirección exacta o una zona aproximada."],
- ["Seguimiento comercial","Definimos cómo enviar referencia y origen al asesor. Si usás un CRM, revisamos qué permite su API antes de prometer sincronización."]
+ method:"De la búsqueda a la visita.",steps:[
+ ["Buscador y mapa","Si alguien busca dos ambientes en Palermo y abre una propiedad, al volver encuentra el mismo mapa, la misma zona y su tope de precio."],
+ ["Una ficha para compartir","Fotos, plano, expensas y condiciones viajan en un solo enlace. Vos elegís si se ve la dirección exacta o la zona aproximada."],
+ ["Una consulta con contexto","El asesor recibe el código de la propiedad y sabe por cuál le escriben. Si usás un CRM, revisamos qué datos podemos enviarle automáticamente."]
  ],
  cases:[["aurea-propiedades","Ideamos Propiedades","Demo de navegación por operación y zona, con un recorrido separado para propietarios.","https://estudioideamos.github.io/aurea-propiedades/"],["ideamos-inmobiliarias-app","Ideamos Inmobiliarias","Nuestra propuesta de gestión de propiedades y consultas, con opciones para Tokko Broker.","https://propiedades.ideamos.ar/"]],
  context:"Explorá nuestras dos propuestas inmobiliarias.",faq:[
@@ -129,7 +129,7 @@ export const solutions:Solution[]=[
  ["Reparar","“arreglo de persianas Rosario”","Si la empresa solo instala aberturas nuevas, conviene revisar esos términos y excluir las búsquedas de reparación que no puede atender."],
  ["Aprender","“curso de carpintería de aluminio”","La intención es formativa. Evaluaríamos una palabra negativa para cuidar el presupuesto de captación."]
  ],
- method:"Qué revisamos en tu cuenta.",steps:[
+ method:"Del clic a la consulta.",steps:[
  ["Demanda real","Analizamos términos de búsqueda, ubicaciones y horarios. Separamos servicios cuando tienen márgenes o públicos diferentes."],
  ["Anuncio y destino","El anuncio promete algo concreto. Revisamos que la página responda a esa promesa y facilite la consulta en celular."],
  ["Costo por oportunidad","Dividimos la inversión publicitaria por los contactos que cumplen el criterio acordado con ventas. Mostramos aparte honorarios y otros costos."]
@@ -157,7 +157,7 @@ export const solutions:Solution[]=[
  ["Una medida","“rodillo galvanizado de 600 mm”","Una ficha con medidas, material, compatibilidad y pedido de precio responde mejor que una portada genérica. Primero confirmamos que el modelo exista."],
  ["Una solución","“cómo elegir un rodillo para zona húmeda”","Una guía técnica revisada por el fabricante puede explicar los criterios de selección y enlazar los modelos compatibles."]
  ],
- method:"Un plan con prioridades verificables.",steps:[
+ method:"Dónde se pierden las visitas.",steps:[
  ["Auditoría técnica","Revisamos rastreo, indexación, enlaces internos, duplicados y experiencia móvil. Documentamos qué corregir, dónde y cómo verificarlo."],
  ["Contenido y arquitectura","Cruzamos las consultas de Search Console con lo que escucha ventas. Si una página ya responde a la búsqueda, la mejoramos antes de abrir otra."],
  ["Seguimiento","Comparamos clics orgánicos y contactos por página de entrada. Separamos búsquedas de marca y de servicio para entender de dónde viene el cambio."]
@@ -185,7 +185,7 @@ export const solutions:Solution[]=[
  ["Producción","Orden 184 · Archivo confirmado","Con el presupuesto aprobado, el taller recibe el archivo validado, las especificaciones y la fecha de entrega."],
  ["Administración","Orden 184 · Lista para facturar","Administración consulta el importe aprobado y la entrega. Si existe una conexión con facturación, se registra el comprobante asociado."]
  ],
- method:"Qué construimos en la primera versión.",steps:[
+ method:"La primera prueba, con tu equipo.",steps:[
  ["Circuito y excepciones","Probamos un pedido normal y otro que se cancela o cambia. Identificamos qué pasos pueden resolverse en tus herramientas actuales."],
  ["Roles y permisos","Definimos quién puede ver, editar y aprobar. Acordamos qué cambios deben quedar registrados y qué información se puede exportar."],
  ["Puesta en marcha","Probamos con datos de ejemplo, validamos con usuarios de cada área y planificamos la migración, los respaldos y el soporte."]
@@ -210,7 +210,7 @@ export const solutions:Solution[]=[
  ["Validar","Faltan medidas, fecha y código postal","Las reglas del negocio frenan la cotización hasta identificar la caja, comprobar la entrega y consultar disponibilidad."],
  ["Responder","Borrador para revisar","¿Qué medidas tienen las cajas? Pasame el código postal y la fecha exacta para que podamos confirmar stock y envío. Una persona revisa el mensaje antes de enviarlo."]
  ],
- method:"Cómo decidimos si vale la pena.",steps:[
+ method:"Cuándo conviene automatizar.",steps:[
  ["Elegimos una tarea","Si una regla fija resuelve el problema, usamos esa regla. Evaluamos IA cuando hay textos libres, documentos variables o consultas difíciles de clasificar."],
  ["Probamos con ejemplos","Usamos muestras anonimizadas y acordamos qué errores serían críticos. Definimos permisos, proveedor, costos de uso y conservación de datos antes de conectar sistemas."],
  ["Medimos la mejora","Comparamos el tiempo por tarea, las correcciones y los casos que requieren intervención. Si el piloto falla, el equipo conserva su circuito manual."]

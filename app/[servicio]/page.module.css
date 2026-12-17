@@ -36,18 +36,14 @@
 .panel a,.questions a{margin-top:20px;border-bottom:1px solid #999}
 .panel svg,.questions svg,.pair svg,.end nav svg{color:#e9550a}
 .heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
-.heading h2,.process h2{max-width:21ch}
+.heading h2{max-width:21ch}
 .heading>a{flex:none}
 .work{background:radial-gradient(ellipse at 25% 50%,#322317,transparent 55%),#0d0d0e}
-.pair,.process ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%;margin-top:clamp(32px,4vw,60px)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%;margin-top:clamp(32px,4vw,60px)}
 .page .pair a{display:block}
 .pair a>div{overflow:hidden;border-radius:15px;background:#222;box-shadow:0 18px 42px #0004;border:1px solid #ffffff26}
 .pair img{display:block;width:100%;aspect-ratio:1.83;height:auto;object-fit:cover;object-position:top}
 .pair h3{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:27px}
-.process{background:#fff}
-.process ol{list-style:none;grid-template-columns:repeat(3,1fr);padding:0}
-.process li{border-top:1px solid #cecdc9;padding-top:23px;position:relative}
-.process li:before{content:"";position:absolute;top:-2px;left:0;width:38px;height:3px;background:var(--orange)}
 .questions .wrap{align-items:start}
 .questions details{border-top:1px solid #c2c1bd}
 .questions summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:23px 0;font:800 clamp(20px,1.6vw,26px)/1.2 var(--face);letter-spacing:-.02em;list-style:none}
@@ -80,7 +76,7 @@
 }
 @media(max-width:800px){
  .page{font-size:17px}
- .hero .wrap,.demo .wrap,.questions .wrap,.pair,.process ol{grid-template-columns:1fr;gap:32px}
+ .hero .wrap,.demo .wrap,.questions .wrap,.pair{grid-template-columns:1fr;gap:32px}
  .hero{padding:94px 0 30px;background:radial-gradient(ellipse at 52% 74%,#3b1b09,transparent 40%),#060606}
  .hero .wrap{gap:20px;min-height:0}
  .page .label{font-size:11px;margin-bottom:16px}
@@ -102,7 +98,6 @@
  .heading{align-items:flex-start;flex-direction:column;gap:15px}
  .pair{gap:42px;margin-top:22px}
  .pair h3{margin-top:20px}
- .process li{padding:20px 0 0}
  .questions summary{font-size:19px;padding:18px 0}
  .end .heading{align-items:flex-start;gap:25px}
  .end nav{margin-top:32px;padding-top:22px;gap:6px;padding-right:45px}
@@ -160,7 +155,6 @@
 }
 @keyframes arrival{from{transform:translateY(12px) rotate(-2deg) scale(.96)}}
 @keyframes light{from{opacity:.15}}
-.page:not([data-service=pymes]) .process{background:#fff}
 .page:not([data-service=pymes]) .hero{position:relative;isolation:isolate}
 .page:not([data-service=pymes]) .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 75% 52%,transparent 0 66px,#ffffff0b 67px,transparent 68px);mask-image:linear-gradient(90deg,transparent 35%,#000)}
 .page:is([data-service=sistemas],[data-service=inmobiliarias]) .hero:before{background:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:46px 46px}
@@ -261,11 +255,6 @@
 .reads a{display:grid;grid-template-columns:auto 1fr auto;gap:16px;padding:14px 0;border-color:#1414142b}
 .reads img{display:block;object-fit:cover;border-radius:6px}
 .reads svg{color:#c34403}
-.desk{float:right;margin:0 0 30px 7%;width:29%}
-.desk img{width:100%;height:auto;display:block}
-.desk figcaption{font:13px/1.5 Arial;color:#555;margin-top:9px}
-.process ol{clear:both}
-.page:not([data-service=pymes]) .process{border-top:1px solid #0002}
 .page[data-service=woocommerce] .work{background:#f8f6f2;color:#141414}
 .page[data-service=woocommerce] .work .label{color:#444}
 .page[data-service=woocommerce] .work .pair a{background:none;padding:0;border-radius:0;color:#111}
@@ -281,8 +270,6 @@
 .page[data-service=woocommerce] .hero:before{background:none}
 @media(max-width:800px){
 .edition .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
-.desk{float:none;width:100%;margin:0 0 28px}
-.desk img{height:180px;object-fit:cover}
 .reads img{width:72px;height:54px}
 .page[data-service=inmobiliarias] .hero{background:linear-gradient(#090909 0%,#080808e6 35%,#06060644 70%,#090909),var(--villa) 69% bottom / auto 70% no-repeat,#090909}
 .page[data-service=salud] .hero{background:linear-gradient(#080808 0 68px,#fbfaf7 68px 50%,transparent 78%),var(--clinic) 70% bottom / auto 52% no-repeat,#fbfaf7}
@@ -293,7 +280,7 @@
 .page .toc svg{width:15px}
 .page .studyLink{margin:0 0 26px;border-bottom:1px solid #ff681d}
 .page [id]{scroll-margin-top:84px}
-@media(max-width:800px){.page:not([data-service=pymes]) .process ol{gap:18px}.page .toc a{gap:4px}.page .toc{padding:0 6px}.page .toc svg{display:none}}
+@media(max-width:800px){.page .toc a{gap:4px}.page .toc{padding:0 6px}.page .toc svg{display:none}}
 @media(max-width:800px) and (min-height:560px){
  .page .toc{position:sticky;top:60px;box-shadow:0 6px 14px #14141410}
  .page [id]{scroll-margin-top:124px}
@@ -307,3 +294,29 @@
  .page[data-service=woocommerce] .work .pair a:nth-child(even){transform:translateY(30px)}
 }
 .studyLink+.studyLink{margin-left:16px}@media(max-width:650px){.studyLink+.studyLink{margin-left:0;display:flex;width:fit-content}}
+.page .spread{padding:0;background:white;display:grid;grid-template-columns:1fr 1fr;border-block:1px solid #15151518}
+.spread header{isolation:isolate;position:relative;display:flex;align-items:flex-end;background:#131314;color:white;padding:clamp(44px,5vw,90px) max(6vw,(100vw - 1230px)/2);padding-right:4vw;min-height:clamp(490px,44vw,770px)}
+.spread header img,.spread header:after{content:"";position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.spread header:after{z-index:-1;background:linear-gradient(0deg,#090909f5,#090909ae 38%,transparent 82%)}
+.page .spread h2{font-size:clamp(37px,4vw,68px);max-width:17ch;line-height:1.04;color:white}
+.spread h2 span{color:var(--orange)}
+.page .spread .label{margin-bottom:17px;color:white}
+.notes{align-self:center;padding:clamp(48px,5vw,85px) max(7vw,(100vw - 1230px)/2) clamp(48px,5vw,85px) 6vw}
+.notes>div+div{margin-top:clamp(22px,2vw,35px);padding-top:clamp(22px,2vw,35px);border-top:1px solid #15151530}
+.page .notes h3{font-size:clamp(23px,2vw,32px)}
+.page .notes p{font-size:clamp(16px,1.24vw,19px);margin-top:10px;line-height:1.54}
+@media(min-width:861px){
+.page:is([data-service=salud],[data-service=ads],[data-service=sistemas]) .spread header{order:2;padding-left:5vw}
+.page:is([data-service=salud],[data-service=ads],[data-service=sistemas]) .notes{padding-inline:max(7vw,(100vw - 1230px)/2) 6vw}
+}
+@media(max-width:860px){
+.page .spread{grid-template-columns:100%}
+.spread header{min-height:clamp(300px,74vw,440px);padding:38px 7%}
+.page .spread h2{font-size:clamp(32px,8vw,46px)}
+.notes{padding:36px 7% 48px}
+}
+@media(max-width:860px){
+:global(#site-root) .page .spread :is(h2,h3,p){text-align:left!important;margin-inline:0}
+:global(#site-root) .page .spread .label{justify-content:flex-start}
+.page .notes{padding-right:max(7%,68px)}
+}
