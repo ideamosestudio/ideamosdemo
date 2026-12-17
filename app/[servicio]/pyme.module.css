@@ -85,3 +85,8 @@
 @keyframes travel{to{transform:translateX(-50%)}}
 .logos[data-paused=true]>div>div{animation-play-state:paused!important}
 .chat .stages{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.stages button{padding:7px 12px;min-height:44px;font:800 14px "Gilroy ExtraBold",Arial;background:white;color:#121212;border:1px solid #ccc;border-radius:25px;cursor:pointer}.stages button[aria-pressed=true]{background:#ff742e;border-color:#ff742e}
+.needs .tiles img{aspect-ratio:5/4;width:100%;object-fit:cover;mix-blend-mode:normal;transition:filter .35s ease;filter:saturate(.78)}
+.needs .tiles a:is(:hover,:focus-visible) img{transform:none;filter:saturate(1.15)}
+.needs .tiles h3{border:0;padding:0;max-width:17ch;text-wrap:balance}
+@media(max-width:620px){.needs .tiles a{grid-template-columns:minmax(0,1fr) 30%;gap:0 16px}.needs .tiles img{aspect-ratio:3/4;align-self:start}.needs .tiles span{margin-top:14px}}
+.receipt a.consult{display:inline-flex;align-items:center;font:800 16px var(--face);background:#ff732b;color:#111;padding:14px 20px;min-height:48px;border-radius:32px;margin-top:20px}

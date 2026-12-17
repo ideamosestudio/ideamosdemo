@@ -119,9 +119,9 @@ export default function PosicionamientoWebPage() {
       <div className="pw-seo-lead">
         <div className="pw-copy" data-reveal>
           <p>POSICIONAMIENTO ORGÁNICO</p>
-          <h3>Descubrí las ventajas de utilizar SEO para posicionar tu sitio web en Google</h3>
-          <div>Optimizamos tu sitio para los motores de búsqueda y para las personas: palabras clave relevantes, contenido de calidad, estructura técnica y autoridad. Los resultados requieren trabajo sostenido, pero sus beneficios son duraderos y no pagás por cada clic.</div>
-          <Action>Chateá con un experto</Action>
+          <h3>¿Qué servicio busca tu próximo cliente?</h3>
+          <div>Revisamos qué páginas de tu sitio aparecen cuando alguien busca lo que ofrecés. Si ya tenés una web, podemos evaluar qué conviene corregir primero y cómo medir las consultas que llegan desde Google.</div>
+          <a className="orange-cta pw-action" href={asset("/agencia-posicionamiento-seo/")}>Ver auditoría y gestión SEO</a>
         </div>
         <div className="pw-tablet"><img src={asset("/media/posicionamiento-tablet.webp")} alt="Tablet con panel de posicionamiento SEO en Google" width="1312" height="932" loading="lazy" decoding="async" /></div>
       </div>
@@ -131,9 +131,9 @@ export default function PosicionamientoWebPage() {
       </div>
     </section>
 
-    <section className="pw-section pw-maps">
+    <section id="google-maps" className="pw-section pw-maps">
       <div className="pw-maps-lead">
-        <div className="pw-copy" data-reveal><p>BÚSQUEDAS LOCALES</p><h2>Google Mi Negocio:<br/><span>Aparecé en los mapas de Google y vendé más</span></h2><div>Google Mi Negocio te permite administrar y mejorar tu presencia en Google Maps y en las búsquedas locales. Te ayudamos a aprovechar la plataforma y destacarte frente a tu competencia.</div></div>
+        <div className="pw-copy" data-reveal><p>BÚSQUEDAS LOCALES</p><h2>Posicionamiento en Google Maps<br/><span>¿Te encuentran en tu zona?</span></h2><div>Cuando alguien busca un servicio cerca, necesita saber si atendés en su barrio, en qué horario y cómo contactarte. Revisamos tu Perfil de Empresa en Google, las categorías, las fotos y las zonas de atención. Después medimos llamadas, pedidos de indicaciones y visitas a tu web.</div></div>
         <div className="pw-maps-image"><img src={asset("/media/posicionamiento-maps.webp")} alt="Teléfono con mapa de Google y marcador de ubicación" width="2048" height="1417" loading="lazy" decoding="async" /></div>
       </div>
       <div className="pw-maps-grid">{mapsServices.map(([title, copy]) => <article key={title}><i/><h3>{title}</h3><p>{copy}</p></article>)}</div>

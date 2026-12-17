@@ -1,0 +1,78 @@
+.reading {
+  display: grid;
+  grid-template-columns: 42% 51%;
+  gap: 7%;
+  align-items: center;
+  background: #f6f4ef;
+  color: #161616;
+  padding: clamp(50px, 6vw, 104px) max(7vw, (100vw - 1280px)/2);
+}
+.reading.reading small {
+  color: #934014;
+  display: block;
+  letter-spacing: 0.09em;
+  margin: 0 0 14px;
+}
+.reading.reading button {
+  font:
+    800 16px "Gilroy ExtraBold",
+    Arial;
+  min-height: 46px;
+  border: 0;
+  background: transparent;
+  color: #535353;
+  border-bottom: 2px solid #aaa;
+  padding: 9px 0;
+  margin: 16px 16px 0 0;
+  cursor: pointer;
+}
+.reading.reading button:is(:hover, [aria-pressed="true"]) {
+  color: #161616;
+  border-color: #ff681d;
+}
+.reading > div + div {
+  border-left: 1px solid #0003;
+  padding-left: 10%;
+}
+.reading strong {
+  font:
+    800 clamp(24px, 2.2vw, 38px) / 1.1 "Gilroy ExtraBold",
+    Arial;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.reading.reading p {
+  margin: 14px 0 0;
+  font: 17px/1.55 Arial;
+  color: #414141;
+  max-width: 50ch;
+  text-align: left;
+}
+@media (max-width: 780px) {
+  .reading {
+    grid-template-columns: 100%;
+    gap: 28px;
+  }
+  .reading > div + div {
+    border: 0;
+    padding: 0;
+  }
+  .reading.reading button {
+    font-size: 15px;
+    margin-right: 12px;
+  }
+  .reading.reading p {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reading > div + div > div {
+    animation: show 0.35s ease-out;
+  }
+  @keyframes show {
+    from {
+      opacity: 0.25;
+      transform: translateY(6px);
+    }
+  }
+}

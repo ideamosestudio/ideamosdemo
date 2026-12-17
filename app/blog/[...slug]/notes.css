@@ -29,3 +29,11 @@
 .blog-heading[data-feature=true]>:not(figure){grid-column:1}
 .blog-heading[data-feature=true] h1{font-size:clamp(38px,3.85vw,73px)}
 }
+.blog-article .work-note{border-top:0;background:#f7f6f2;margin-block:clamp(34px,4vw,62px)}
+.blog-article .work-note>small{display:flex;align-items:center;gap:13px;color:#702f0a}
+.blog-article .work-note>small:before{content:"";width:30px;height:3px;background:#ff681d}
+.blog-article .work-note>h3{text-wrap:balance}
+.blog-article .work-note>details:last-child{margin-bottom:0}
+.blog-article .work-note>details>summary{padding:18px 20px;background:#151515;color:white;font:800 19px/1.26 "Gilroy ExtraBold",Arial}
+.blog-article .work-note>details>summary::marker{color:#ff803c}
+@media(max-width:540px){.blog-article .work-note{margin-inline:-3vw;padding:16px}.blog-article .work-note>details>summary{font-size:17px;padding:15px 12px}.blog-article .work-note label{margin:6px 0}}

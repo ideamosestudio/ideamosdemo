@@ -73,6 +73,13 @@ const cuts: Record<string, [string, number, number, string][]> = {
     ["Compra", 98, 0, "El comprador puede volver al carrito desde la navegación principal."],
   ],
 };
+const headlines:Record<string,string>={
+ "krk-latinoamericana":"De la cinta a la terminal.",
+ almat:"La luz a través del perfil.",redmix:"El camión en plena obra.",cylsa:"El dibujo de la cubierta.",
+ "mr-ingenieria-estructural":"Lo que sostiene la fachada.",
+ "raisa-joyas":"El brillo sobre la piel.","vanesa-klimaszewski":"Una primera presentación.",
+ bogan:"La cocina, de pared a pared.",exelsia:"El ingreso al área privada.","el-pampa-hogar":"Elegir desde el dormitorio."
+};
 export default function CaseLens({ slug, image, name }: { slug: string; image: string; name: string }) {
   const [n, set] = useState(0),
     list = cuts[slug];
@@ -91,8 +98,8 @@ export default function CaseLens({ slug, image, name }: { slug: string; image: s
         />
       </div>
       <div className={s.comment}>
-        <small>Dirección de arte</small>
-        <h2>Miralo de cerca.</h2>
+        <small>Explorá la portada</small>
+        <h2>{headlines[slug]}</h2>
         <div>
           {list.map(([label], i) => (
             <button key={label} aria-pressed={n === i} onClick={() => set(i)}>

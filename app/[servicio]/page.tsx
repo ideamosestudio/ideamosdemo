@@ -1,3 +1,4 @@
+import Report from "./Report";
 import workshopStyle from "../../components/workshop-service.module.css";
 import Workshop from "../../components/Workshop";
 import Agreement from "../../components/Agreement";
@@ -142,6 +143,7 @@ export default async function Landing(props:Props){
    {pyme&&<><Logos><HeroLogoTrack/></Logos><Needs/></>}
    {story&&<Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>}
    {pyme?<>{example}{work}<Discovery/>{method}<PymePlans/><Advisor/><Voices/></>:order[d.art as Service].map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
+   {(d.art==="seo"||d.art==="ads")&&<Report service={d.art}/>}
    <Workshop layout={workshopStyle.sheet} id={d.art}/>
    {!pyme&&<Brief art={d.art} name={name}/>}
    <Agreement kind={d.art}/>

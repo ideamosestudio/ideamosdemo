@@ -48,9 +48,22 @@ function Brief() {
     "Plazo e inversión estimados",
   ];
   const [values, set] = useState(labels.map(() => ""));
+  const [feedback,notify]=useState("");
+  const storageKey="ideamos:brief-local-v1";
+  function draft(action:"save"|"load"|"clear"){
+   try{
+     if(action==="save"){localStorage.setItem(storageKey,JSON.stringify(values));notify("Borrador guardado en este navegador.")}
+     if(action==="load"){const raw=localStorage.getItem(storageKey);if(!raw){notify("No hay un borrador guardado.");return}
+       const data:unknown=JSON.parse(raw);if(!Array.isArray(data)||data.length!==labels.length||!data.every(x=>typeof x==="string"&&x.length<=600))throw Error();
+       if(values.some(Boolean)&&!window.confirm("¿Reemplazar las respuestas actuales por el borrador?"))return;
+       set(data);notify("Recuperamos tu borrador.")}
+     if(action==="clear"){localStorage.removeItem(storageKey);notify("Borrador eliminado del navegador.")}
+   }catch{notify("No pudimos acceder al almacenamiento del navegador. Podés guardar un PDF.")}
+  }
   const text = labels.map((q, i) => q + "\n" + (values[i].trim() || "Por definir")).join("\n\n");
   return (
     <>
+      <div className={s.progress}><progress aria-label="Respuestas completadas" value={values.filter(v=>v.trim()).length} max={labels.length}/><span>{values.filter(v=>v.trim()).length} de {labels.length} respuestas</span></div>
       {labels.map((q, i) => (
         <label key={q}>
           {q}
@@ -83,6 +96,12 @@ function Brief() {
       >
         Guardar como PDF
       </button>
+      <details className={s.draft}><summary>Seguir en otro momento</summary>
+      <p>Si elegís guardar, las respuestas quedan en este navegador hasta que las borres. Evitá hacerlo en un equipo compartido.</p>
+      <button onClick={()=>draft("save")} disabled={!values.some(v=>v.trim())}>Guardar en este equipo</button>
+      <button onClick={()=>draft("load")}>Recuperar borrador</button>
+      <button onClick={()=>draft("clear")}>Borrar borrador</button>
+      <p role="status">{feedback}</p></details>
     </>
   );
 }

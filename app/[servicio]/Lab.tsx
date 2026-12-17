@@ -273,6 +273,8 @@ const listings = [
   ["Alquiler", "Palermo", "2 ambientes", "$ 790.000 por mes", "P–203"],
 ];
 function Search() {
+  const [saved,save]=useState<string[]>([]);
+  const picks=listings.filter(row=>saved.includes(row[4]));
   const [limit, setLimit] = useState("");
   const [op, setOp] = useState(0),
     [zone, setZone] = useState(0),
@@ -347,11 +349,12 @@ function Search() {
           );
         })}
       </div>
-      <p>Mapa esquemático · Elegí una referencia para destacarla.</p>
+      <p>Elegí una referencia en el mapa o guardá dos propiedades para compararlas.</p>
       <button
         aria-pressed={off}
         onClick={() => {
           hide(!off);
+          if(!off)save(saved.filter(k=>k!=="P–304"));
           select("");
         }}
       >
@@ -371,10 +374,17 @@ function Search() {
                   {r[0]} · {r[3]}
                 </span>
                 <small>Ref. {r[4]}</small>
+                <button className={s.favorite} aria-label={"Guardar "+r[4]} aria-pressed={saved.includes(r[4])} disabled={!saved.includes(r[4])&&saved.length===2} onClick={()=>save(saved.includes(r[4])?saved.filter(k=>k!==r[4]):[...saved,r[4]])}>{saved.includes(r[4])?"Quitar":"Guardar"}</button>
               </div>
             ))
           : "Sin coincidencias. Probá con otro barrio o cambiá los ambientes."}
       </output>
+      {picks.length>0&&<div className={s.saved} aria-live="polite">
+      <strong>{picks.length===1?"Tu selección":"Compará las propiedades"}</strong>
+      <div>{picks.map(([operation,city,rooms,price,key])=><div key={key}><b>{key}</b><br/>{operation}<br/>{city}<br/>{rooms}<br/>{price}
+      <button className={s.favorite} onClick={()=>save(saved.filter(x=>x!==key))}>Quitar {key}</button></div>)}</div>
+      <p>Así le llega al asesor</p>
+      <p>Hola, me interesa {picks.length===1?"la propiedad":"comparar las propiedades"} {picks.map(r=>r[4]+" en "+r[1]).join(" y ")}. ¿Podemos coordinar una visita?</p></div>}
       <button
         onClick={() => {
           setOp(0);
@@ -754,9 +764,20 @@ export function Brief({ art, name }: { art: string; name: string }) {
       "Diseñemos el pedido de tasación.",
     ],
   };
+  const [extraInfo,setInfo]=useState("");
+  const context:Record<string,[string,string]>={
+   inmobiliarias:["Cartera y sistema actual","Ej. 80 propiedades en Tokko"],
+   salud:["Consultorios y agenda","Ej. Dos sedes, agenda propia"],
+   woocommerce:["Productos y plataforma","Ej. 300 artículos en Tiendanube"],
+   ads:["Servicio y zona","Ej. Instalaciones en CABA"],
+   seo:["Web y búsqueda que te interesa","Ej. Repuestos agrícolas en Rosario"],
+   ia:["Tarea y frecuencia","Ej. 40 facturas por semana"],
+   sistemas:["Proceso que querés mejorar","Ej. Reservar stock entre sucursales"]
+  };
   const [caseSlug, caseName] = proof[art as Kind];
   const message = [
     "Hola, Ideamos. Me interesa una propuesta de " + name + ".",
+    extraInfo.trim() && context[art][0]+" · "+extraInfo.trim(),
     business.trim() && "Rubro · " + business.trim(),
     done.includes(0) && story.today[today] + ".",
     done.includes(1) && items[choice] + ".",
@@ -809,7 +830,7 @@ export function Brief({ art, name }: { art: string; name: string }) {
               Rubro (opcional)
               <input
                 maxLength={60}
-                placeholder="Ej. Calzado"
+                placeholder={art==="salud"?"Ej. Odontología":art==="inmobiliarias"?"Ej. Desarrolladora":"Actividad de tu empresa"}
                 value={business}
                 onChange={(e) => setBusiness(e.target.value)}
               />
@@ -824,7 +845,9 @@ export function Brief({ art, name }: { art: string; name: string }) {
               />
             </label>
           </div>
+          <label>{context[art][0]} (opcional)<input value={extraInfo} maxLength={130} placeholder={context[art][1]} onChange={e=>setInfo(e.target.value)}/></label>
           <div className={s.advice} aria-live="polite">
+            {art==="ads"&&done.includes(0)&&<p>{["Definamos una zona, el servicio a promocionar y cuánto te queda por cada trabajo.","Revisemos qué búsquedas consumen presupuesto y cuáles terminan en ventas.","Antes de reactivar la campaña, veamos qué resultados dejó y si sigue funcionando la medición."][today]}</p>}
             <b>Por dónde empezar</b>
             <br />
             {done.includes(2) ? advice : "Elegí un objetivo para recibir una recomendación."}{" "}

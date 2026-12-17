@@ -624,3 +624,13 @@
 .sector[data-sector=empresas-de-ingenieria] .hero .art{object-position:center;width:55%}
 .sector[data-sector] .hero .inner{padding-block:clamp(110px,10vw,166px) clamp(64px,6vw,110px)}
 }
+.bulk{padding:12px 0}
+.bulk summary{cursor:pointer;min-height:44px;line-height:1.4;padding:8px 0}
+.bulk textarea{display:block;color:#181818;background:white;margin:12px 0;width:100%;padding:12px;font:16px/1.4 Arial;border-radius:6px}
+.bulk p{overflow-wrap:anywhere}
+.sector[data-sector=empresas-de-ingenieria] .hero .blueprint{display:block;opacity:.48;mix-blend-mode:screen}
+.sector[data-sector=logistica] .hero .annotation{display:block;opacity:.75;bottom:6%;filter:drop-shadow(0 1px 4px #000)}
+@media(min-width:801px) and (prefers-reduced-motion:no-preference){
+ .sector[data-sector]:not([data-lite]) .hero .art{animation:focusScene 1.5s cubic-bezier(.18,.66,.3,1) both}
+ @keyframes focusScene{from{scale:1.035}to{scale:1}}
+}

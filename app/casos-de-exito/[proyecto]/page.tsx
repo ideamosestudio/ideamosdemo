@@ -1,3 +1,4 @@
+import CaseReading from "../../../components/CaseReading";
 import CaseLens from "../../../components/CaseLens";
 import CaseGallery from "../../../components/CaseGallery";
 import { notFound } from "next/navigation";
@@ -58,7 +59,7 @@ export default async function Page(props: Props) {
       <SiteHeader solid />
       <PageStructuredData name={p.name} path={path} description={description} parent={{name:"Casos de éxito",path:"/casos-de-exito/"}} workImage={image} />
       <main id="inicio"
-        className={s.story}
+        className={s.story} data-project={p.slug}
         data-native-scroll
         style={{ "--ink": ink, "--accent": accent } as React.CSSProperties}
       >
@@ -166,6 +167,7 @@ export default async function Page(props: Props) {
             />
           </article>
         )}
+        <CaseReading slug={p.slug}/>
         <nav aria-label="Próximos pasos">
           <div>
             {guide && <a href={asset("/blog/" + guide.slug + "/")}>{guide.title}</a>}

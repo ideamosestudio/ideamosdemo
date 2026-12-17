@@ -25,12 +25,14 @@ export function Tabs({
   );
 }
 export function Store() {
+  const [price,edit]=useState("85000"),[paid,credit]=useState(false);
   const [qty, quantity] = useState(1),
     [variant, v] = useState(0),
     [size, z] = useState(1),
     [step, go] = useState(0),
     [ship, h] = useState(0),
     [pay, p] = useState(0);
+  const ready=Number.isInteger(+price)&&+price>0&&+price<=100000000;
   return (
     <div className={s.store}>
       <ModelView color={variant} />
@@ -66,8 +68,16 @@ export function Store() {
           {ship ? "Envío" : "Retiro"} · {pay ? "Transferencia" : "Tarjeta"} · Sin cobro
         </span>
       )}
-      <button
+      {step===2&&<div className={s.inventory}>
+      <b>Vista de administración · Demo</b>
+      <output>{paid?"Pago acreditado · "+(8-qty)+" pares en depósito":"Pago pendiente · 8 pares en depósito"} · {paid?0:qty} reservados · {8-qty} disponibles</output>
+      <button onClick={()=>credit(!paid)}>{paid?"Volver a pendiente":"Simular pago acreditado"}</button></div>}
+      {!step&&<details className={s.inventory}><summary>Probar un cambio de precio</summary><label>Precio por par ($)<input type="number" min="1" step="1" max="100000000" value={price} onChange={e=>edit(e.target.value)}/></label>
+      {!ready&&<span>Ingresá un precio entero entre $1 y $100.000.000.</span>}</details>}
+      <button disabled={!ready}
         onClick={() => {
+          if(!ready)return;
+          credit(false);
           go((step + 1) % 3);
           if (step === 2) {
             quantity(1);
@@ -77,7 +87,7 @@ export function Store() {
         }}
       >
         {["Agregar al carrito", "Finalizar demo", "Volver a probar"][step]} · $
-        {(qty * 85000 + ship * 5000).toLocaleString("es-AR")}
+        {ready?(qty * +price + ship * 5000).toLocaleString("es-AR"):"—"}
       </button>
     </div>
   );
@@ -325,6 +335,7 @@ export function Calendar() {
     ["Cardiología", "Caballito", "14:00", "16:30"],
     ["Dermatología", "Belgrano", "10:15", "12:30"],
   ];
+  const [coverage,filter]=useState(0);
   const [name, zone, ...first] = rows[type];
   const slots = doctor ? ["15:15", "17:45"] : first;
   return (
@@ -334,7 +345,7 @@ export function Calendar() {
         <select
           value={type}
           onChange={(e) => {
-            assign(0);
+            assign(coverage===2?1:0);
             confirm(false);
             pick(+e.target.value);
             set("");
@@ -348,6 +359,10 @@ export function Calendar() {
         </select>
       </label>
       <label>
+        Atención
+        <select value={coverage} onChange={e=>{filter(+e.target.value);assign(+e.target.value===2?1:0);set("");confirm(false)}}>
+          <option value="0">Particular</option><option value="1">Plan A · Ejemplo</option><option value="2">Plan B · Ejemplo</option>
+        </select></label><label>
         Profesional · Directorio ficticio
         <select
           value={doctor}
@@ -361,7 +376,7 @@ export function Calendar() {
             ["Dra. Acosta", "Dr. Varela"],
             ["Dr. Luna", "Dra. Lagos"],
             ["Dra. Sáenz", "Dr. Palacio"],
-          ][type].map((v, i) => (
+          ][type].map((v, i) => coverage&&i!==coverage-1?null:(
             <option value={i} key={v}>
               {v}
             </option>

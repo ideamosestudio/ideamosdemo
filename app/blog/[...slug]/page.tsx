@@ -1,3 +1,4 @@
+import FieldNote from "../../../components/FieldNote";
 import "./notes.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -15,4 +16,4 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const metadata = createPageMetadata({ title: content.title, description: content.description, path: `/blog/${slug}/`, ...(post ? { image: post.image } : {}) });
   return post ? { ...metadata, openGraph: { ...metadata.openGraph, type: "article", images: [{ url: post.image, width: 1200, height: 686, alt: post.imageAlt }], publishedTime: publishedDate(post), modifiedTime: modifiedDate(post), authors: ["Ideamos"] } } : metadata;
 }
-export default async function BlogContentPage(props: Props) { const { post, category } = await find(props); if (!post && !category) notFound(); return <BlogView post={post} category={category} />; }
+export default async function BlogContentPage(props: Props) { const { post, category } = await find(props); if (!post && !category) notFound(); return <BlogView FieldNote={FieldNote} post={post} category={category} />; }

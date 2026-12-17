@@ -5,11 +5,10 @@ import SiteHeader from "../../components/SiteHeader";
 import {SharedFooter} from "../../components/SharedHomeSections";
 import PageStructuredData from "../../components/PageStructuredData";
 import {createPageMetadata} from "../../lib/seo";
-import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import BrandCarousel from "../diseno-web-industrial/BrandCarousel";
 import {Signs,Migration,Voices} from "./Editorial";
 import {Compare,Guide,Estimate,SearchDemo} from "./Tools";
-import {Contact,Follow} from "./Review";
+import {Contact,Follow,QuickReview} from "./Review";
 import {Projects,Scope} from "./Projects";
 import {planPrices} from "../../lib/plan-prices";
 import s from "./page.module.css";
@@ -19,7 +18,6 @@ const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
 const title="Rediseño de páginas web en Argentina | Ideamos";
 const description="Rediseño web en Argentina para empresas con un sitio activo. Compará el antes y después, consultá precios y descargá un diagnóstico según tu tipo de web.";
 export const metadata=createPageMetadata({title,description,path,image:"/media/rediseno/social.jpg",imageAlt:"Rediseño web de Ideamos"});
-const contact="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Quiero cotizar el rediseño de mi página web. Les paso el enlace para que la veamos juntos.");
 const faq=[
  ["¿Cuánto cuesta rediseñar una página web?","El precio de un sitio nuevo sirve como referencia. Para renovar uno existente también contamos las páginas que hay que migrar, las direcciones que cambian y las integraciones que tenemos que probar. Para cotizar, pasanos la URL, qué querés cambiar y qué sistemas tienen que seguir conectados. La propuesta separa diseño, contenido, desarrollo y migración según corresponda."],
  ["¿Cuánto tarda el rediseño y qué pasa mientras tanto?","Definimos el plazo al revisar las plantillas, el volumen de contenido y quién aprueba cada etapa. Trabajamos en una versión de prueba mientras tu sitio sigue publicado. Antes del cambio acordamos una ventana de publicación y cómo volver atrás si algo falla."],
@@ -39,7 +37,7 @@ export default function Redesign(){
         <div><h1 className={s.label}>Rediseño de páginas web</h1>
           <p className={s.headline}>Tu negocio<br/>creció.<br/><em>¿Y tu web?</em></p>
           <p>Rediseñamos tu sitio para que se entienda qué ofrecés y cómo pedir presupuesto. Antes de cambiarlo, revisamos qué páginas ya te traen clientes.</p>
-          <div className={s.links}><a className={s.cta} href={contact}>Cotizar rediseño</a><a href="#revision">Analizar mi web</a></div>
+          <QuickReview/>
         </div>
         <a className={s.print} href="#redmix">
           <img src={base+"/media/redmix-despues.webp"} srcSet={base+"/media/redmix-despues-640.webp 640w, "+base+"/media/redmix-despues.webp 1280w"} sizes="(max-width:800px) 90vw,52vw" alt="Portada rediseñada de Redmix" fetchPriority="high"/>

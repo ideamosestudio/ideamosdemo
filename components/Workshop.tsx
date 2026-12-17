@@ -3,31 +3,59 @@ import { useState } from "react";
 import { WHATSAPP_NUMBER } from "../lib/whatsapp";
 import s from "./workshop.module.css";
 
-const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+import Plate from "./Plate";
+import { journals } from "./plates";
 type Sample = [string, string, string, string[], string[], string[]];
 const samples: Record<string, Sample> = {
   ia: [
-    "¿Cuándo hace falta que alguien revise el pedido?",
+    "¿Qué puede resolver la IA y qué revisa tu equipo?",
     "Ventas",
-    "¿Qué llegó por WhatsApp?",
-    ["Pedido completo", "Sin destino", "Precio dudoso"],
-    ["12 cajas a Rosario", "12 cajas para el viernes", "12 cajas al precio del año pasado"],
+    "Elegí un mensaje de ejemplo",
+    ["Pedido completo", "Sin destino", "Precio dudoso", "Factura", "Reclamo", "Presupuesto sin respuesta"],
+    [
+      "12 cajas a Rosario",
+      "12 cajas para el viernes",
+      "12 cajas al precio del año pasado",
+      "Factura lista para validar",
+      "Cambio de producto",
+      "Seguimiento pendiente",
+    ],
     [
       "El pedido suma $42.000 sin envío. Antes de mandar el presupuesto, el equipo confirma el stock y la fecha de entrega.",
       "Falta la localidad. El sistema pregunta dónde entregar y mantiene la cotización en espera.",
       "El precio es del año pasado. Alguien del equipo tiene que compararlo con la lista actual antes de responder.",
+      "Administración recibe el importe, la fecha y el número de factura. Verifica el documento original antes de registrarlo.",
+      "La consulta se deriva a posventa con la referencia del pedido. Una persona revisa si corresponde el cambio.",
+      "El sistema prepara un recordatorio con la fecha y la oferta vigente. Ventas decide cuándo enviarlo.",
     ],
   ],
   sistemas: [
     "¿Qué pasa si dos vendedores reservan la última unidad?",
     "Depósito",
     "Acción de ventas",
-    ["Ver disponibilidad", "Reservar para Ana", "Confirmar entrega"],
-    ["Una unidad disponible", "Una unidad reservada", "Una unidad entregada"],
+    [
+      "Ver disponibilidad",
+      "Reservar para Ana",
+      "Confirmar entrega",
+      "Otra reserva",
+      "Cambiar precio",
+      "Sin permisos",
+    ],
+    [
+      "Una unidad disponible",
+      "Una unidad reservada",
+      "Una unidad entregada",
+      "Sin disponibilidad",
+      "Falta aprobación",
+      "Acceso restringido",
+    ],
     [
       "Los dos vendedores ven que queda una unidad. El primero que confirma la reserva se la asigna a su cliente.",
       "La unidad sigue en el depósito, pero ya está reservada. El segundo vendedor puede ofrecer otra fecha de entrega.",
       "Cuando se entrega el producto, el sistema descuenta la unidad del stock y registra la entrega a nombre de Ana.",
+      "Si Ana ya reservó la última unidad, el pedido de otro vendedor queda en espera. Depósito puede sugerir otra fecha.",
+      "La nueva tarifa queda pendiente hasta que la apruebe un responsable. El sistema conserva el precio original y la fecha del cambio.",
+      "Depósito puede preparar el pedido sin ver los márgenes del equipo comercial. El servidor verifica el permiso en cada consulta.",
     ],
   ],
   seo: [
@@ -178,6 +206,8 @@ const inputs: Record<string, [string, string, string[]?][]> = {
     ["Bultos iguales", "4"],
     ["Peso por bulto en kg", "20"],
     ["Divisor en cm³/kg", "5000"],
+    ["Corredor", "Buenos Aires – Rosario", ["Buenos Aires – Rosario", "Rosario – Córdoba"]],
+    ["Descarga", "En depósito", ["En depósito", "Con grúa", "Horario restringido"]],
   ],
   "fabricantes-de-maquinaria": [
     ["Serie de la placa", "R-210", ["R-210", "R-211", "Sin placa"]],
@@ -194,6 +224,7 @@ const inputs: Record<string, [string, string, string[]?][]> = {
     ["Tiendanube · Inicio ($)", "350000"],
     ["Plan y aplicaciones al mes ($)", "60000"],
     ["Comisiones extra al mes ($)", "0"],
+    ["Necesidad principal", "Costo", ["Costo", "Reglas de venta propias", "Poco mantenimiento"]],
   ],
   sistema: [
     ["Usuarios", "4"],
@@ -223,6 +254,7 @@ const inputs: Record<string, [string, string, string[]?][]> = {
     ["Pedido", "Nuevo", ["Nuevo", "Reposición"]],
     ["Unidades", "60"],
     ["Destino", "Rosario", ["Rosario", "Córdoba", "Retiro"]],
+    ["Disponibilidad", "En stock", ["En stock", "Stock parcial"]],
   ],
 };
 const fmt = (n: number) => n.toLocaleString("es-AR", { maximumFractionDigits: 2 });
@@ -256,7 +288,14 @@ function calculate(kind: string, v: string[]) {
               fmt(e * d) +
               " kg · Volumétrico " +
               fmt((a * b * c * d) / f) +
-              " kg. Se toma el mayor. Confirmá divisor y redondeo con el transporte.",
+              " kg. Se toma el mayor. " +
+              (v[7] === "En depósito"
+                ? "Tarifa de ejemplo a $" +
+                  (v[6].startsWith("Rosario") ? "140" : "120") +
+                  " por kg · $" +
+                  fmt(Math.max((a * b * c) / f, e) * d * (v[6].startsWith("Rosario") ? 140 : 120)) +
+                  " sin adicionales."
+                : "La descarga requiere cotización manual. Confirmá equipo y horario."),
           ]
         : ["Faltan datos", "Usá medidas positivas y bultos enteros."];
     case "fabricantes-de-maquinaria":
@@ -283,7 +322,13 @@ function calculate(kind: string, v: string[]) {
           ];
     case "tiendas":
       return [
-        "Costo total estimado",
+        v[5] === "Poco mantenimiento"
+          ? "Evaluá Tiendanube y confirmá las aplicaciones incluidas"
+          : v[5] === "Reglas de venta propias"
+            ? "Probá tus reglas en WooCommerce antes de elegir"
+            : a + 24 * b === c + 24 * (d + e)
+              ? "Mismo costo a dos años"
+              : (a + 24 * b < c + 24 * (d + e) ? "WooCommerce" : "Tiendanube") + " cuesta menos a dos años",
         "A 12 meses · WooCommerce $" +
           fmt(a + 12 * b) +
           " / Tiendanube $" +
@@ -322,7 +367,10 @@ function calculate(kind: string, v: string[]) {
               [0.5, 1, 2].map((n) => "$" + fmt(n * ((((a / b) * c) / 100) * d - a))).join(" / ") +
               ". Antes de impuestos y gestión.",
           ]
-        : ["Revisá los datos", "Ingresá un costo por clic mayor que cero y una tasa de conversión entre 0 y 100 %."];
+        : [
+            "Revisá los datos",
+            "Ingresá un costo por clic mayor que cero y una tasa de conversión entre 0 y 100 %.",
+          ];
     case "automatizar": {
       const net = (a - c) * b - d;
       return [
@@ -337,7 +385,7 @@ function calculate(kind: string, v: string[]) {
       return [
         b && Number.isInteger(b) ? v[0] + " · " + b + " unidades" : "Revisá las unidades",
         v[2] +
-          " · " +
+          (v[3] === "Stock parcial" ? " · Acordar una entrega parcial antes de despachar. " : " · ") +
           (v[0] === "Nuevo"
             ? "Validar alta y condición de pago."
             : "Recuperar el último pedido y verificar precios y stock actuales."),
@@ -398,13 +446,6 @@ samples.pdf = [
     "Plano acotado, revisión y tolerancias aprobadas. Agregá un enlace a la ficha para verificar vigencia.",
   ],
 ];
-const art: Record<string, string> = {
-  tiendas: "woocommerce",
-  pauta: "ads",
-  sistema: "sistemas",
-  automatizar: "ia",
-  tokko: "inmobiliarias",
-};
 const titles: Record<string, string> = {
   metalurgicas: "Del plano al lote.",
   logistica: "Una caja liviana también ocupa lugar.",
@@ -417,39 +458,78 @@ const titles: Record<string, string> = {
   automatizar: "Cuándo se paga solo.",
   b2b: "Volver a pedir.",
 };
-export default function Workshop({ id, compact = false, layout="" }: { id: string; layout?:string; compact?: boolean }) {
+export default function Workshop({
+  id,
+  compact = false,
+  layout = "",
+}: {
+  id: string;
+  layout?: string;
+  compact?: boolean;
+}) {
   const kind = articles[id] ?? id,
     sample = samples[kind],
     fields = inputs[kind];
   const [pick, set] = useState(0),
     [values, update] = useState(() => fields?.map((f) => f[1]) ?? []);
+  const [notes, edit] = useState<Record<string, string>>({});
+  const journal = journals[id];
+  const [snapshot, save] = useState("");
   if (!sample && !fields) return null;
   const [title, tag] = sample ?? [titles[kind], sectors[kind]];
   const [result, note] = sample ? [sample[4][pick], sample[5][pick]] : calculate(kind, values);
   const context = sample ? sample[3][pick] : fields.map(([label], n) => label + " · " + values[n]).join("\n");
   const report = [tag + " · Ejemplo ilustrativo", context, result, note].join("\n\n");
-  const image = art[kind] ?? kind;
-  const src = kind==="salud"?"/media/servicios/consultorio.webp":kind==="inmobiliarias"?"/media/servicios/living.webp":["woocommerce", "ads", "sistemas", "salud", "seo", "ia", "pymes", "inmobiliarias"].includes(image)
-    ? "/media/servicios/" + image + ".webp"
-    : "/media/" +
-      ((
-        {
-          metalurgicas: "industrial-cnc-960",
-          logistica: "industrial-store",
-          "proveedores-industriales": "industrial-catalog",
-          rediseno: "rediseno/monitor-640",
-          constructoras: "industrial/redmix",
-          "empresas-de-ingenieria": "industrial/mr",
-        } as Record<string, string>
-      )[image] ?? "industrial-rodamiento") +
-      ".webp";
+  const plate = <Plate kind={kind} values={values} pick={pick} result={result} />;
+  const worksheet = journal
+    ? journal
+        .slice(1)
+        .map((q) => q + "\n" + (notes[q]?.trim() || "______________________________"))
+        .join("\n\n")
+    : "";
+  const documentText = [worksheet, report, snapshot && "Escenario anterior\n" + snapshot]
+    .filter(Boolean)
+    .join("\n\n");
+  const invalid = /^(Revisá|Faltan datos|Usá fichas|Revisar referencia)/.test(result);
+  function interaction(action: string) {
+    if (navigator.doNotTrack !== "1")
+      window.dataLayer?.push({ event: "ideamos_simulacion", recurso: id, accion: action });
+  }
+  const service = (
+    {
+      ia: "automatización de procesos",
+      ads: "Google Ads",
+      seo: "posicionamiento SEO",
+      sistemas: "un sistema a medida",
+      woocommerce: "una tienda online",
+      rediseno: "el rediseño de mi web",
+      inmobiliarias: "una web inmobiliaria",
+      salud: "una web para mi centro de atención",
+      pymes: "una web para mi negocio",
+      industrial: "una web industrial",
+      metalurgicas: "una web para mi metalúrgica",
+      logistica: "una web para mi empresa de logística",
+      constructoras: "una web para mi constructora",
+      "empresas-de-ingenieria": "una web para mi estudio de ingeniería",
+      "proveedores-industriales": "un catálogo de insumos",
+      "fabricantes-de-maquinaria": "un catálogo de equipos y repuestos",
+    } as Record<string, string>
+  )[kind];
   const controls = (
     <div className={s.console}>
       {sample ? (
         <fieldset>
           <legend>{sample[2]}</legend>
           {sample[3].map((v, n) => (
-            <button key={v} type="button" aria-pressed={n === pick} onClick={() => set(n)}>
+            <button
+              key={v}
+              type="button"
+              aria-pressed={n === pick}
+              onClick={() => {
+                set(n);
+                interaction("seleccion");
+              }}
+            >
               {v}
             </button>
           ))}
@@ -483,23 +563,81 @@ export default function Workshop({ id, compact = false, layout="" }: { id: strin
           })}
         </div>
       )}
+      {compact && plate}
       <div aria-live="polite" className={s.result}>
         <div key={pick}>
           <strong>{result}</strong>
           <p>{note}</p>
         </div>
       </div>
+      {fields && (
+        <div className={s.scenarios}>
+          {snapshot && (
+            <div>
+              <b>Escenario anterior</b>
+              <p>{snapshot}</p>
+            </div>
+          )}
+          <button
+            disabled={invalid}
+            onClick={() => {
+              save(snapshot ? "" : report);
+              if (!snapshot) interaction("comparar");
+            }}
+          >
+            {snapshot ? "Quitar comparación" : "Guardar para comparar"}
+          </button>
+          <button
+            onClick={() => {
+              update(fields.map((f) => f[1]));
+              save("");
+            }}
+          >
+            Restablecer valores
+          </button>
+        </div>
+      )}
+      {journal && (
+        <details className={s.journal}>
+          <summary>Completar mi ficha</summary>
+          <p>
+            Los datos quedan en esta página hasta que la cierres o recargues. Podés descargar una copia editable.
+            Evitá incluir datos privados.
+          </p>
+          {journal.slice(1).map((q) => (
+            <label key={q}>
+              {q}
+              <textarea
+                rows={2}
+                maxLength={420}
+                value={notes[q] ?? ""}
+                onChange={(e) => edit({ ...notes, [q]: e.target.value })}
+              />
+            </label>
+          ))}
+          <button
+            disabled={invalid}
+            onClick={() => {
+              const a = document.createElement("a");
+              a.href = URL.createObjectURL(
+                new Blob([journal[0] + "\n\n" + documentText], { type: "text/plain;charset=utf-8" }),
+              );
+              a.download = id + ".txt";
+              a.click();
+              setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+            }}
+          >
+            Descargar como texto editable
+          </button>
+        </details>
+      )}
       <div className={s.actions}>
         <button
+          disabled={invalid}
           onClick={async () => {
             const { saveSheet } = await import("./worksheet");
-            await saveSheet(
-              tag,
-              report +
-                (kind === "constructoras"
-                  ? "\n\nObra y ubicación\n________________________\n\nAlcance y autoría\n________________________\n\nSuperficie y plazo\n________________________\n\nReferencias\n________________________"
-                  : ""),
-            );
+            await saveSheet(journal?.[0] ?? tag, documentText);
+            interaction("pdf");
           }}
         >
           Guardar PDF
@@ -512,10 +650,32 @@ export default function Workshop({ id, compact = false, layout="" }: { id: strin
               "https://wa.me/" +
               WHATSAPP_NUMBER +
               "?text=" +
-              encodeURIComponent("Hola, Ideamos. Me interesa contratar "+(({ia:"una automatización",ads:"gestión de Google Ads",seo:"una auditoría SEO",sistemas:"un sistema a medida",woocommerce:"una tienda online",rediseno:"un rediseño web"} as Record<string,string>)[kind]??"el diseño de mi web")+". Probé esta simulación y quisiera hablar de mi caso.\n" + report)
+              encodeURIComponent(
+                "Hola, Ideamos. Quiero consultar por " +
+                  service +
+                  "." +
+                  (invalid
+                    ? ""
+                    : sample
+                      ? " Me interesa ver cómo resolver este caso en mi empresa · " + context + "."
+                      : " Probé la simulación y me gustaría adaptarla a mi empresa.\n" + report),
+              )
             }
           >
-            {({ia:"Evaluar mi proceso",seo:"Pedir una auditoría",ads:"Revisar mi campaña",pymes:"Planear mi web",sistemas:"Evaluar mi sistema",salud:"Consultar por mi agenda",inmobiliarias:"Cotizar mi sitio",woocommerce:"Cotizar mi tienda",rediseno:"Revisar mi migración",industrial:"Cotizar mi catálogo"} as Record<string,string>)[kind]??"Consultar por mi web"}
+            {(
+              {
+                ia: "Evaluar mi proceso",
+                seo: "Pedir una auditoría",
+                ads: "Revisar mi campaña",
+                pymes: "Planear mi web",
+                sistemas: "Evaluar mi sistema",
+                salud: "Consultar por mi agenda",
+                inmobiliarias: "Cotizar mi sitio",
+                woocommerce: "Cotizar mi tienda",
+                rediseno: "Revisar mi migración",
+                industrial: "Cotizar mi catálogo",
+              } as Record<string, string>
+            )[kind] ?? "Consultar por mi web"}
           </a>
         )}
       </div>
@@ -524,17 +684,34 @@ export default function Workshop({ id, compact = false, layout="" }: { id: strin
   if (compact)
     return (
       <details className={s.short}>
-        <summary>{title} · Simular</summary>
+        <summary>{title} · Probar y descargar</summary>
         {controls}
       </details>
     );
   return (
-    <section className={s.work+" "+layout} id="simulacion" data-focus={kind} data-dark={["ads","ia","sistemas","industrial","metalurgicas","seo","pymes","woocommerce","rediseno","fabricantes-de-maquinaria"].includes(kind)} data-tool-panel>
+    <section
+      className={s.work + " " + layout}
+      id="simulacion"
+      data-focus={kind}
+      data-dark={[
+        "ads",
+        "ia",
+        "sistemas",
+        "industrial",
+        "metalurgicas",
+        "seo",
+        "pymes",
+        "woocommerce",
+        "rediseno",
+        "fabricantes-de-maquinaria",
+      ].includes(kind)}
+      data-tool-panel
+    >
       <div>
         <div>
           <small>{tag} · Simulación</small>
           <h2>{title}</h2>
-          <img loading="lazy" src={base + src} width="480" height="300" alt="" />
+          {plate}
         </div>
         {controls}
       </div>

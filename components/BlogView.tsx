@@ -1,5 +1,4 @@
 import {nextSteps} from "../lib/guide-actions";
-import FieldNote from "./FieldNote";
 import { notes } from "../lib/field-notes";
 import GuideFile from "./GuideFile";
 import { projects } from "../lib/industrial-cases";
@@ -20,10 +19,12 @@ const href = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path
 const imageSet = (post: BlogPost) =>
   `${href(post.image.replace(".webp", "-640.webp"))} 640w, ${href(post.image)} 1200w`;
 export default function BlogView({
+  FieldNote,
   post,
   category,
 }: {
   post?: BlogPost;
+  FieldNote?: React.ComponentType<{id:string;note:string[]}>;
   category?: (typeof blogCategories)[number];
 }) {
   const id = post?.slug.split("/").pop() ?? "";
@@ -231,7 +232,7 @@ export default function BlogView({
                       </ul>
                     </div>
                   )}
-                  {i === 0 && note && <FieldNote id={id} note={note} />}
+                  {i === 0 && note && FieldNote && <FieldNote id={id} note={note} />}
                 </section>
               ))}
               {id === "woocommerce-vs-tiendanube" && (

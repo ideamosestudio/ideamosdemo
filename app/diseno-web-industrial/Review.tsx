@@ -69,9 +69,9 @@ export default function Review({slug="industrial",title="empresas industriales",
        <h2>¿Qué podrías mejorar en tu web<span>?</span></h2>
      </div>
      <div className={s.problems}>
-       <strong>¿Qué te pasa hoy?</strong>
+       <strong>Elegí lo que te pasa hoy</strong>
        {problems.map(([issue,solution]) =><details key={issue} name="problema">
-         <summary>{issue}</summary><p>{solution}</p>
+         <summary>{issue}</summary><p>{solution} <a className={s.tryIt} href="#revision" >Probar con mi web</a></p>
        </details>)}
      </div>
    </div>

@@ -741,7 +741,7 @@ test("simulaciones, fichas y recorridos comerciales en las páginas de Ideamos",
   }
   if(html.includes('data-case="')){
    views++;
-   assert.ok(html.includes("Miralo de cerca."),path);
+   assert.ok(html.includes("Explorá la portada")&&html.includes('data-reading="'),path);
   }
   if(html.includes('class="work-note"')){
    guides++;
@@ -750,4 +750,23 @@ test("simulaciones, fichas y recorridos comerciales en las páginas de Ideamos",
   }
  }
  assert.deepEqual([demos,views,guides],[16,10,18]);
+});
+
+test("fichas de trabajo, ejemplos rotulados y recorridos de contratación",async()=>{
+  const sitemap=await readFile(new URL("sitemap.xml",out),"utf8");
+  const pages=[...sitemap.matchAll(/<loc>https:\/\/ideamos\.com\.ar\/([^<]+)<\/loc>/g)];
+  const sheets=new Set();
+  for (const [,path] of pages){
+    const html=(await readFile(new URL(path+"index.html",out),"utf8")).replace(/<script\b[^>]*>[\s\S]*?<\/script>|<!-- -->/gi,"");
+    if(html.includes('class="work-note"')){
+      assert.ok(html.includes("Descargar como texto editable"),path);
+      assert.ok(html.includes("Completar mi ficha"),path);
+      sheets.add(path);
+    }
+    if(html.includes('data-case="'))assert.ok(html.includes("Elegí una situación"),path);
+    if(path.startsWith("agencia-"))assert.match(html,/Simulación con datos ficticios/);
+    if(path==="rediseno-web/")assert.match(html,/¿Qué web te gustaría renovar/);
+    if(path==="posicionamiento-web/")assert.ok(html.includes('id="google-maps"')&&html.includes('/agencia-posicionamiento-seo/'));
+  }
+  assert.equal(sheets.size,18);
 });

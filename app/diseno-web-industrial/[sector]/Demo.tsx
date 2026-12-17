@@ -40,7 +40,7 @@ function Cut(){
 function Metal(){
   const [material,setMaterial]=useState("Inoxidable");
   const [mm,setMm]=useState("3");
-  const [qty,setQty]=useState(80);
+  const [qty,setQty]=useState(80),[drawing,attach]=useState(false);
   return <>
     <Viewer model={{kind:"metal",material,thickness:+mm}}>
     <svg className={s.part} viewBox="0 0 400 165" role="img" aria-label="Esquema de soporte plegado">
@@ -61,7 +61,9 @@ function Metal(){
       <label>Espesor<select value={mm} onChange={e=>setMm(e.target.value)}>{[2,3,4,6].map(n=><option key={n} value={n}>{n} mm</option>)}</select></label>
     </div>
     <label>Unidades · {qty}<input type="range" min="10" max="500" step="10" value={qty} onChange={e=>setQty(+e.target.value)}/></label>
-    <output>Necesito {qty} soportes de {material.toLowerCase()} de {mm} mm, cortados y plegados. ¿A quién le envío el plano?</output>
+    <button aria-pressed={drawing} onClick={()=>attach(!drawing)}>{drawing?"Quitar plano de ejemplo":"Simular envío de un plano"}</button>
+    {drawing&&<p>Soporte · Revisión B · {mm} mm · Archivo de ejemplo. El taller debe confirmar tolerancias y radio de plegado.</p>}
+    <output>Necesito {qty} soportes de {material.toLowerCase()} de {mm} mm, cortados y plegados. {drawing?"Adjunto la revisión B para evaluar.":"¿A quién le envío el plano?"}</output>
   </>;
 }
 
@@ -146,22 +148,37 @@ function Structure(){
 
 const catalog=["AR-300","AR-440","Range Runner MT","GD-700 R2"];
 function Cart(){
+  const [batch,fill]=useState(""),[warning,warn]=useState("");
   const [term,search]=useState("");
   const [qty,setQty]=useState(catalog.map(()=>0));
   const count=qty.reduce((a,b)=>a+b,0);
   const prices=[148000,192000,285000,227000];
   const subtotal=qty.reduce((a,b,i)=>a+b*prices[i],0);
   const discount=count>=10?10:count>=4?5:0;
-  const clean=(v:string)=>v.toLowerCase().replace(/[-\s]/g,"");
+  const clean=(v:string)=>v.toLowerCase().replace(/[-.\s]/g,"");
+  function importRows(){
+   const next=catalog.map(()=>0),missing:string[]=[];
+   for(const item of batch.split(/[;,\n]/).map(v=>v.trim()).filter(Boolean)){
+    const i=catalog.findIndex(x=>clean(x)===clean(item));
+    if(i<0)missing.push(item);else next[i]++;
+   }
+   if(missing.length){warn("Revisá estas referencias antes de reemplazar el pedido · "+missing.join(", "));return}
+   if(!next.some(Boolean)){warn("Pegá al menos un código.");return}
+   search("");setQty(next);warn("Pedido actualizado. Ajustá las cantidades si hace falta.");
+  }
   const list=catalog.map((label,i)=>({label,i})).filter(x=>clean(x.label).includes(clean(term)));
   return <>
     <label>Buscar por nombre o código<input type="search" value={term} placeholder="Ej. AR-300" onChange={e=>search(e.target.value)}/></label>
+    <details className={s.bulk}><summary>Armar un pedido desde una lista</summary>
+    <label>Un código por línea. Si se repite, sumamos otra unidad.
+    <textarea maxLength={460} rows={3} value={batch} onChange={e=>{fill(e.target.value);warn("")}} placeholder={"AR300\nGD-700 R2"}/></label>
+    <button onClick={importRows}>Reemplazar pedido</button><p role="status">{warning}</p></details>
     {!list.length && <p>Sin coincidencias. Probá con «AR».</p>}
     {list.map(({label,i})=><div key={label} className={s.row}><img src={media+"editorial/cyl"+i+".webp"} width="60" height="60" alt="" loading="lazy"/><span>{label}<br/><small className={s.unit}>$ {prices[i].toLocaleString("es-AR")} c/u</small></span>
       <button aria-label={"Quitar "+label} disabled={!qty[i]} onClick={()=>setQty(qty.map((q,n)=>n===i?q-1:q))}>−</button>{qty[i]}
       <button aria-label={"Agregar "+label} onClick={()=>setQty(qty.map((q,n)=>n===i?q+1:q))}>+</button></div>)}
     <small>Descuento sobre el pedido completo. Desde 4 unidades, 5&nbsp;%. Desde 10, 10&nbsp;%.</small>
-    <button className={s.clear} disabled={!qty.some(Boolean)} onClick={()=>{setQty(catalog.map(()=>0));search("")}}>Vaciar pedido</button>
+    <button className={s.clear} disabled={!qty.some(Boolean)} onClick={()=>{setQty(catalog.map(()=>0));search("");warn("");fill("")}}>Vaciar pedido</button>
     <output>{qty.some(Boolean)?"Para cotizar · "+catalog.flatMap((name,i)=>qty[i]?[qty[i]+" × "+name]:[]).join(" / "):"Sumá piezas para armar el pedido."}
       {count>0&&<strong className={s.price}>{count} u. · {discount}&nbsp;% de descuento · $&nbsp;{(subtotal*(100-discount)/100).toLocaleString("es-AR")}</strong>}</output>
   </>;

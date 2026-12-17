@@ -162,3 +162,19 @@ export function Contact(){
  <LocalReview/></details>
  </form></div></div></section>
 }
+
+export function QuickReview(){
+ const [error,show]=useState(false);
+ return <form className={s.quick} onSubmit={e=>{
+ e.preventDefault();
+ let url;
+ try{url=clean(String(new FormData(e.currentTarget).get("site")))}catch{show(true);return}
+ measure("contact_intent",{area:"portada",method:"whatsapp"});
+ window.location.assign(wa("Hola, Ideamos. Quiero rediseñar "+url+" ¿Podemos revisar qué conviene cambiar y qué mantener?"))
+ }}>
+ <label htmlFor="site">¿Qué web te gustaría renovar?</label>
+ <div><input type="text" name="site" id="site" autoComplete="url" inputMode="url" required maxLength={400} placeholder="tuempresa.com.ar" aria-invalid={error} onChange={()=>show(false)}/><button type="submit">Consultar por WhatsApp</button></div>
+ {error&&<small role="alert">Revisá el dominio. Por ejemplo, ideamos.com.ar</small>}
+ <a href="#revision">Prefiero hacer el diagnóstico</a>
+ </form>
+}

@@ -95,3 +95,9 @@
 .lab .card .map button{max-width:26%;font:800 12px var(--face);justify-content:center;white-space:nowrap;padding-inline:2px}
 .forecast summary{cursor:pointer;min-height:44px;padding:14px 0;font-weight:bold}.forecast>div{display:grid;margin:14px 0}.forecast meter{width:100%;height:16px;accent-color:#ff650d}
 .lab .dashboard{display:flex;gap:5px;flex-wrap:wrap}.lab .dashboard button{font-size:14px;padding:9px 13px;min-height:44px}.lab .card .send{display:inline-flex;align-items:center;gap:8px;min-height:46px;color:#161616;font:800 16px var(--face);border-bottom:1px solid #ff6307}.send svg{width:17px}
+.card.card button.favorite{width:fit-content;min-height:44px;padding:8px 12px;border-radius:22px;font:800 15px "Gilroy ExtraBold",Arial;color:#151515;background:#fff;border:1px solid #aaa;margin:6px 0;cursor:pointer}
+.card.card button.favorite[aria-pressed=true]{color:white;background:#161616}
+.card.card button.favorite:disabled{opacity:.5}
+.saved{padding-block:18px;border-block:1px solid #ccc;margin-block:14px}
+.saved>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:14px;line-height:1.5;margin-top:16px}
+.saved>div>div{border-left:2px solid #ff681d;padding-left:10px}

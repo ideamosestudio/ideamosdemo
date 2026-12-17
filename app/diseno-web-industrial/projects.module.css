@@ -176,3 +176,6 @@
   .gallery .heading h2 { max-width: none; }
   .controls { gap: 12px; }
 }
+.gallery[data-ready=true]{background:radial-gradient(ellipse at 76% 68%,#492d22,transparent 42%),linear-gradient(105deg,#090a0b 28%,#1b1919 76%,#111214)}
+.gallery .slide[data-position="0"] .screen a{box-shadow:0 1px 0 #ffebd678,0 7px 1px #191615,0 8px 1px #df75495e,0 24px 38px -12px #000a}
+@media(min-width:960px) and (max-height:740px){.gallery[data-ready=true]{padding-block:38px}.gallery .heading{margin-bottom:30px}}

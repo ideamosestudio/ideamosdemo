@@ -83,3 +83,7 @@
 @media(max-width:850px){
  .audit,.quiz>div:first-child {scroll-margin-top:128px}
 }
+.review a.tryIt{display:flex;align-items:center;min-height:44px;width:fit-content;font:800 16px "Gilroy ExtraBold",Arial;color:#ff925a;text-underline-offset:5px;text-decoration:underline}
+.review[data-rubro=industrial] .photo{min-height:360px}
+.review[data-rubro=industrial] .problems{padding-block:34px}
+@media(max-width:760px){.review[data-rubro=industrial] .photo{min-height:220px}}

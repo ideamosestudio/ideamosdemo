@@ -1,0 +1,94 @@
+.report {
+  padding: 0 max(7vw, (100vw - 1160px)/2);
+  background: #181819;
+  color: white;
+  border-block: 1px solid #ffffff26;
+}
+.report summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+  padding: 32px 0;
+  font:
+    800 clamp(23px, 2vw, 34px) / 1.15 "Gilroy ExtraBold",
+    Arial;
+  letter-spacing: -0.025em;
+}
+.report summary:after {
+  content: "+";
+  color: #ff762a;
+  margin-left: auto;
+  font-size: 28px;
+}
+.report[open] summary:after {
+  content: "−";
+}
+.report summary span,
+.report small {
+  font:
+    600 12px/1.4 Poppins,
+    Arial;
+  text-transform: uppercase;
+  color: #ff955d;
+  letter-spacing: 0.08em;
+}
+.report summary::-webkit-details-marker {
+  display: none;
+}
+.report dl,
+.analysis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin: 28px 0;
+}
+.report dl div {
+  border-top: 1px solid #ffffff50;
+  padding-top: 18px;
+}
+.report dt {
+  font: 16px Arial;
+  color: #eee;
+}
+.report dd {
+  font:
+    800 clamp(24px, 3vw, 48px) "Gilroy ExtraBold",
+    Arial;
+  letter-spacing: -0.04em;
+  margin: 6px 0;
+}
+.analysis {
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  margin-bottom: 60px;
+}
+.analysis strong {
+  font:
+    800 24px "Gilroy ExtraBold",
+    Arial;
+}
+.analysis.analysis p {
+  font: 17px/1.55 Arial;
+  color: #ddd;
+  margin-top: 14px;
+}
+@media (max-width: 760px) {
+  .report dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .report summary span {
+    display: none;
+  }
+  .analysis {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .analysis.analysis p {
+    font-size: 16px;
+  }
+  .report dt {
+    font-size: 14px;
+  }
+}

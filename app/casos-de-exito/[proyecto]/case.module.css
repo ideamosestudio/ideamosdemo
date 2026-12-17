@@ -41,3 +41,35 @@
 .story .devices img:first-child{transform:none;box-shadow:0 22px 50px #0007;border-radius:7px}
 @media(min-width:851px){.story header{grid-template-columns:36% 59%;gap:5%;padding-block:clamp(138px,11vw,190px) clamp(82px,8vw,133px)}.story header h1{font-size:clamp(36px,4.2vw,77px)}}
 @media(max-width:850px){.story header{padding-bottom:62px;gap:34px}.story header h1{margin:12px 0}.story header p{margin-bottom:6px}}
+
+/* The cover, detail spread and mobile screen use the actual project captures. */
+.story[data-project] header{isolation:isolate;position:relative;background:linear-gradient(117deg,#090a0b 15%,var(--ink))}
+.story[data-project] header::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 85% 68%,color-mix(in srgb,var(--accent),transparent 65%),transparent 50%)}
+.story[data-project] header h1{letter-spacing:-.055em;line-height:1.01}
+.story[data-project] .devices img:first-child{border-radius:2px;box-shadow:0 30px 54px #0007}
+.story[data-project] .devices img+img{box-shadow:-9px 13px 44px #0008}
+.story[data-project] article h2{text-wrap:balance}
+.story[data-project] article p{max-width:56ch;text-wrap:pretty}
+.story[data-project] article h3{margin:28px 0 10px}
+.story:is([data-project=vanesa-klimaszewski],[data-project=almat],[data-project=el-pampa-hogar]) header{background:#f2eee7;color:#171717}
+.story:is([data-project=vanesa-klimaszewski],[data-project=almat],[data-project=el-pampa-hogar]) header :is(a,p){color:#1b1b1c}
+.story:is([data-project=vanesa-klimaszewski],[data-project=almat],[data-project=el-pampa-hogar]) article:first-of-type{background:#fff}
+.story:is([data-project=mr-ingenieria-estructural],[data-project=exelsia]) header:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:68px 68px;mask-image:linear-gradient(120deg,transparent,#000)}
+@media(min-width:901px){
+.story:is([data-project=krk-latinoamericana],[data-project=bogan],[data-project=redmix]) header{grid-template-columns:1fr;gap:46px;padding-bottom:0}
+.story:is([data-project=krk-latinoamericana],[data-project=bogan],[data-project=redmix]) header>div:first-child{display:grid;grid-template-columns:1fr auto;align-items:end;gap:14px 32px}
+.story:is([data-project=krk-latinoamericana],[data-project=bogan],[data-project=redmix]) header h1{grid-row:2;font-size:clamp(52px,6.2vw,94px);margin:0}
+.story:is([data-project=krk-latinoamericana],[data-project=bogan],[data-project=redmix]) header p{margin:0;justify-self:end}
+.story:is([data-project=krk-latinoamericana],[data-project=bogan],[data-project=redmix]) header a:last-child{justify-self:end}
+.story:is([data-project=krk-latinoamericana],[data-project=bogan],[data-project=redmix]) .devices{margin:0;aspect-ratio:2.55}
+.story:is([data-project=krk-latinoamericana],[data-project=bogan],[data-project=redmix]) .devices img:first-child{position:absolute;inset:0;height:100%;object-fit:cover;object-position:center 42%}
+.story:is([data-project=krk-latinoamericana],[data-project=bogan],[data-project=redmix]) .devices img+img{right:4%;bottom:-15%;width:17%}
+.story:is([data-project=almat],[data-project=raisa-joyas],[data-project=el-pampa-hogar]) header{grid-template-columns:55% 39%;gap:6%}
+.story:is([data-project=almat],[data-project=raisa-joyas],[data-project=el-pampa-hogar]) .devices{order:-1}
+.story[data-project=vanesa-klimaszewski] header h1{font-size:clamp(32px,3.9vw,66px)}
+.story:is([data-project=mr-ingenieria-estructural],[data-project=cylsa]) .director{grid-template-columns:60% 33%}
+.story:is([data-project=mr-ingenieria-estructural],[data-project=cylsa]) .director video{order:-1}
+}
+@media(max-width:480px){.story[data-project] header h1{font-size:clamp(31px,9vw,42px)}.story[data-project] header{padding-bottom:56px}.story[data-project] article h3{font-size:22px}}
+.story:is([data-project=vanesa-klimaszewski],[data-project=almat],[data-project=el-pampa-hogar]) header:after{content:"";position:absolute;inset:0 0 auto;height:68px;background:#080809;z-index:-1}
+@media(max-width:850px){.story[data-project] header{padding-top:112px}}

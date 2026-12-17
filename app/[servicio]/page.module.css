@@ -356,3 +356,11 @@
 .page[data-service] .hero .wrap h1+p{max-width:min(43ch,41vw)}
 }
 .page[data-service=salud] .hero.hero{background:linear-gradient(#0a0a0a 68px,#f6f4ef 68px)}
+@media(min-width:960px){
+.page[data-service=pymes] .work .pair{grid-template-columns:repeat(5,minmax(0,1fr));gap:58px 4%;align-items:center}
+.page[data-service=pymes] .work .pair a{grid-column:span 2}
+.page[data-service=pymes] .work .pair a:is(:first-child,:nth-child(4),:nth-child(5)){grid-column:span 3}
+.page[data-service=pymes] .work .pair a>div{border-radius:4px}
+.page[data-service=pymes] .work .pair a h3{font-size:clamp(24px,2.25vw,38px)}
+.page[data-service=pymes] .work .pair a p{max-width:52ch}
+}
