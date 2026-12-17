@@ -661,8 +661,8 @@ const briefs = {
     "Detectar pedidos incompletos",
   ],
   seo: [
-    "¿Dónde perdés oportunidades?",
-    "Según el síntoma, revisamos el rastreo, el contenido o el camino hasta el contacto.",
+    "¿Cómo te encuentran en Google?",
+    "Contanos si tu web aparece en las búsquedas y si te llegan consultas. Con tus respuestas te sugerimos por dónde empezar.",
     "Google no muestra mi web",
     "Aparezco pero no recibo clics",
     "Tengo visitas sin consultas",
@@ -807,7 +807,7 @@ export function Brief({ art, name }: { art: string; name: string }) {
    salud:["Consultorios y agenda","Ej. Dos sedes, agenda propia"],
    woocommerce:["Productos y plataforma","Ej. 300 artículos en Tiendanube"],
    ads:["Servicio y zona","Ej. Instalaciones en CABA"],
-   seo:["Web y búsqueda que te interesa","Ej. Repuestos agrícolas en Rosario"],
+   seo:["¿Con qué búsqueda querés que aparezca tu web?","Ej. Repuestos agrícolas en Rosario"],
    ia:["Tarea y frecuencia","Ej. 40 facturas por semana"],
    sistemas:["Proceso que querés mejorar","Ej. Reservar stock entre sucursales"]
   };
@@ -862,27 +862,30 @@ export function Brief({ art, name }: { art: string; name: string }) {
             value={done.includes(3) ? time : -1}
             set={answer(3, when)}
           />
-          <div className={s.fields}>
-            <label>
-              Rubro (opcional)
-              <input
-                maxLength={60}
-                placeholder={art==="salud"?"Ej. Odontología":art==="inmobiliarias"?"Ej. Desarrolladora":"Actividad de tu empresa"}
-                value={business}
-                onChange={(e) => setBusiness(e.target.value)}
-              />
-            </label>
-            <label>
-              Inversión (opcional)
-              <input
-                maxLength={45}
-                placeholder="Monto y moneda"
-                value={budget}
-                onChange={(e) => setBudget(e.target.value)}
-              />
-            </label>
-          </div>
-          <label>{context[art][0]} (opcional)<input value={extraInfo} maxLength={130} placeholder={context[art][1]} onChange={e=>setInfo(e.target.value)}/></label>
+          <fieldset className={s.context}>
+            <legend>Datos opcionales</legend>
+            <div className={s.fields}>
+              <label>
+                Rubro
+                <input
+                  maxLength={60}
+                  placeholder={art==="salud"?"Ej. Odontología":art==="inmobiliarias"?"Ej. Desarrolladora":"Actividad de tu empresa"}
+                  value={business}
+                  onChange={(e) => setBusiness(e.target.value)}
+                />
+              </label>
+              <label>
+                Inversión
+                <input
+                  maxLength={45}
+                  placeholder="Monto y moneda"
+                  value={budget}
+                  onChange={(e) => setBudget(e.target.value)}
+                />
+              </label>
+            </div>
+            <label>{context[art][0]}<input value={extraInfo} maxLength={130} placeholder={context[art][1]} onChange={e=>setInfo(e.target.value)}/></label>
+          </fieldset>
           <div className={s.advice} aria-live="polite">
             {art==="ads"&&done.includes(0)&&<p>{["Definamos una zona, el servicio a promocionar y cuánto te queda por cada trabajo.","Revisemos qué búsquedas consumen presupuesto y cuáles terminan en ventas.","Antes de reactivar la campaña, veamos qué resultados dejó y si sigue funcionando la medición."][today]}</p>}
             <b>Por dónde empezar</b>

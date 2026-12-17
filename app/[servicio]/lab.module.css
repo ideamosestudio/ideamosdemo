@@ -9,7 +9,7 @@
 .card small{display:block;margin-bottom:22px;color:#a53900;font:700 12px/1.4 Poppins,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 .lab label,.brief label{display:flex;flex-direction:column;justify-content:end;text-align:left;font:800 16px/1.35 var(--face);margin-bottom:18px}
-.lab select,.brief select,.lab input[type=number]{width:100%;min-width:0;margin-top:8px;color:#141414;background:white;border:1px solid #aaa;border-radius:9px;padding:12px;font:16px Arial;min-height:48px}
+.lab select,.lab input[type=number]{width:100%;min-width:0;margin-top:8px;color:#141414;background:white;border:1px solid #aaa;border-radius:9px;padding:12px;font:16px Arial;min-height:48px}
 .lab output{display:block;line-height:1.45;font-size:17px;padding-top:18px;border-top:1px solid #ccc}
 .lab output strong{display:block;margin-top:14px;font:800 clamp(30px,3vw,50px)/1.05 var(--face);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 .lab .card p,.brief .preview{font:15px/1.45 Arial,sans-serif;color:#545454}
@@ -35,10 +35,31 @@
 [data-kind=sistemas] .card small,[data-kind=ia] .card small,[data-kind=ia] .card strong{color:#ff9058}
 [data-kind=ia] .card p{color:#ccc}
 [data-kind=sistemas] .card button{background:#ff7628;color:#111}
-.brief{background:radial-gradient(ellipse at 95% 10%,#482410,transparent 60%),#101010;color:white}
+.brief{background:radial-gradient(ellipse at 95% 10%,#301d14,transparent 56%),#101010;color:white}
 .brief>div>div p:not(:first-child){color:#dedede}
-.brief .preview{margin:0 0 20px}
-.brief select{padding-right:24px}
+.brief .preview{margin:0 0 20px;color:#dedede}
+.brief>div>div{min-width:0}
+.brief .context{min-inline-size:0;margin:8px 0 0;padding:0;border:0}
+.context legend{
+ display:flex;align-items:center;gap:16px;width:100%;margin-bottom:18px;padding:0;
+ font:700 12px/1.5 var(--face);letter-spacing:.1em;text-transform:uppercase;color:#ff965d
+}
+.context legend::after{content:"";height:1px;background:#ffffff38;flex:1}
+.brief :is(select,.context input){
+ box-sizing:border-box;width:100%;min-width:0;height:48px;margin:9px 0 0;
+ padding:0 14px;border:1px solid #85817d;border-radius:9px;
+ color-scheme:dark;background:#212121;color:#fff;font:400 16px/1.4 Arial,sans-serif;
+ scroll-margin-top:100px;text-overflow:ellipsis
+}
+.brief select{cursor:pointer;padding-right:8px}
+.brief .context input::placeholder{color:#bebbb8;opacity:1}
+.brief :is(select,.context input):hover{border-color:#c6c1bc}
+.brief :is(select,.context input):focus{
+ border-color:#ff914f;outline:2px solid #ff914f;outline-offset:2px;background:#191919
+}
+.brief .context>label{margin-bottom:0}
+.brief .message{overflow-wrap:anywhere}
+@media(max-width:560px){.context .fields{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:850px){
  .lab>div,.brief>div{grid-template-columns:minmax(0,1fr);gap:28px}
  .lab .card{padding:22px}
@@ -87,7 +108,6 @@
 .map svg{display:block;min-height:145px;background:#ebe8e1}
 .lab .card .map button{position:absolute;padding:5px 6px;min-height:44px;min-width:44px;font-size:12px;margin:0}
 .row[data-current=true]{box-shadow:inset 3px 0 #ff681d;padding-left:10px;background:#ff681d10}
-.brief .fields input{box-sizing:border-box;min-width:0;width:100%;background:#fff;color:#141414;border:1px solid #aaa;border-radius:9px;padding:12px;font:16px Arial;margin-top:8px}
 .progress{font:800 15px var(--face);margin-bottom:20px}
 .progress progress{display:block;width:100%;height:6px;accent-color:#ff681d;margin-top:10px}
 .lab[data-kind=sistemas] .card p{color:#eee}
