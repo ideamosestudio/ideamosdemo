@@ -1,0 +1,194 @@
+export type Solution={
+ slug:string; art:string; parent:"web"|"shop"|"marketing"|"seo"; title:string; accent:string; description:string;
+ opening:string; intro:string; action:string;
+ demo:string; prompt:string; options:[string,string,string][];
+ method:string; steps:[string,string][];
+ cases:[string,string,string,string][]; context:string;
+ faq:[string,string][]; close:string; related:string[]
+};
+export const solutions:Solution[]=[
+{
+ slug:"diseno-web-para-pymes",art:"pymes",parent:"web",title:"Diseño web",accent:"para pymes",
+ description:"Diseño de páginas web para pymes en Argentina. Organizamos tus servicios, trabajos y consultas por WhatsApp para que cada pedido llegue con contexto.",
+ opening:"¿Cuántos audios mandás para explicar lo que hacés?",intro:"Si repetís la misma explicación cada vez que te piden precio, ahí tenés el primer texto que debería estar en tu web.",action:"Cotizar mi web",
+ demo:"¿Con qué web arranco?",prompt:"Elegí la pregunta que más se repite en tu WhatsApp.",
+ options:[
+ ["¿Llegan a mi zona?","Una página para el servicio principal","Mostrá la zona de cobertura, los horarios y un trabajo de la zona. Al pedir presupuesto, el cliente ya puede indicar el barrio."],
+ ["¿Hacen este trabajo?","Una página por especialidad","Mostrá dos encargos distintos y explicá qué incluye cada uno. El mensaje de consulta puede llegar con el servicio elegido."],
+ ["¿Me pasás el catálogo?","Un catálogo que se pueda compartir","Agrupá productos por uso. Si el precio depende del volumen, dejá que el comprador indique la cantidad antes de cotizar."]
+ ],
+ method:"Una web que puedas sostener.",steps:[
+ ["Qué mostrar primero","Arrancamos por el trabajo que más te interesa vender. Con fotos propias y una explicación breve, dejamos claro qué hacés y para quién."],
+ ["Qué editar vos","Si cambiás productos cada semana, te conviene un panel. Si solo cambia el horario dos veces al año, evaluamos el costo de mantenerlo."],
+ ["Qué medir","Probamos el recorrido desde el celular. Después cruzamos las consultas con los presupuestos que pudo armar tu equipo."]
+ ],
+ cases:[["almat","ALMAT","El ambiente terminado ayuda a elegir una abertura antes de hablar de perfiles.","/casos-de-exito/almat/"],["gama-seguridad","GAMA Seguridad","El cliente puede distinguir custodia, protección ejecutiva y seguridad electrónica.","https://seguridadgama.com.ar/"]],
+ context:"Dos formas de explicar un servicio.",faq:[
+ ["¿Cuánto cuesta una web para una pyme?","Una página única y un sitio con varias especialidades llevan alcances distintos. Mirá los planes de referencia y contanos si ya tenés dominio, fotos y textos. Separamos la puesta en marcha de los gastos recurrentes."],
+ ["¿Puedo empezar con una sola página?","Sí. Si ofrecés un servicio claro, podemos concentrar presentación, ejemplos y contacto en una página. Dejamos previstas las direcciones de futuras secciones."],
+ ["¿Sirve si ya vendo por Instagram?","Sí. Podés compartir un enlace estable con condiciones, zonas y ejemplos, y mantener la conversación en WhatsApp o Instagram."],
+ ["¿Qué pasa si ya tengo una web?","Revisamos qué páginas reciben visitas y qué consultas generan. A veces alcanza con mejorar una ficha o el formulario. Si hace falta migrar, definimos las redirecciones."]
+ ],close:"¿Qué te preguntaron hoy por WhatsApp?",related:["seo","sistemas"]
+},
+{
+ slug:"diseno-web-para-inmobiliarias",art:"inmobiliarias",parent:"web",title:"Diseño web",accent:"para inmobiliarias",
+ description:"Sitios web para inmobiliarias en Argentina con buscador, fichas de propiedades, consultas por WhatsApp y evaluación de integración con Tokko Broker.",
+ opening:"¿Cuál de los tres departamentos te gustó?",intro:"Cuando te escriben por una propiedad, el asesor necesita saber cuál vieron. Diseñamos el recorrido desde el filtro del buscador hasta la consulta por esa unidad.",action:"Consultar por mi inmobiliaria",
+ demo:"Una visita empieza en la ficha.",prompt:"Probá cómo cambia la consulta según la intención de quien entra. Ejemplos ficticios.",
+ options:[
+ ["Comprar","Palermo · 3 ambientes · Ref. P32","Vi el departamento con balcón de la calle Costa, referencia P32. ¿Sigue disponible? Quisiera visitarlo el sábado."],
+ ["Alquilar","Caballito · 2 ambientes · Ref. C14","Me interesa la unidad C14. ¿Cuáles son las expensas actuales y qué garantías aceptan?"],
+ ["Tasar","Solicitud de tasación · Villa Urquiza","Quiero vender un PH de 85 m² con patio en Villa Urquiza. ¿Podemos coordinar una tasación?"]
+ ],
+ method:"Cada propiedad tiene su propio recorrido.",steps:[
+ ["Buscador y mapa","Definimos filtros según tu cartera. Operación, zona, ambientes, moneda y rango de precio se conservan al volver de una ficha."],
+ ["Ficha compartible","Galería, planos, expensas y condiciones se reúnen en un enlace. Acordamos con vos si mostrar la dirección exacta o una zona aproximada."],
+ ["Seguimiento comercial","Definimos cómo enviar referencia y origen al asesor. Si usás un CRM, revisamos qué permite su API antes de prometer sincronización."]
+ ],
+ cases:[["aurea-propiedades","Ideamos Propiedades","Demo de navegación por operación y zona, con un recorrido separado para propietarios.","https://estudioideamos.github.io/aurea-propiedades/"],["ideamos-inmobiliarias-app","Ideamos Inmobiliarias","Nuestra propuesta de gestión de propiedades y consultas, con opciones para Tokko Broker.","https://propiedades.ideamos.ar/"]],
+ context:"Explorá nuestras dos propuestas inmobiliarias.",faq:[
+ ["¿Se puede conectar la web a Tokko Broker?","Primero verificamos el plan, los permisos y los campos disponibles. Probamos una publicación, un cambio de precio y una baja antes de sincronizar la cartera."],
+ ["¿Necesito un CRM para publicar?","Podés empezar con carga manual si tenés pocas unidades. Si ya mantenés una cartera grande en otro sistema, conviene evaluar la integración para evitar duplicar tareas."],
+ ["¿Qué hacemos cuando una propiedad se vende?","Actualizamos su estado y retiramos el pedido de visita. Según la utilidad de la ficha, podemos sugerir opciones similares o retirar la página del índice."],
+ ["¿Cómo presupuestan una web inmobiliaria?","Contanos cuántas propiedades activas tenés, dónde las cargás y cómo repartís las consultas. El mapa, las integraciones y la migración se detallan en la propuesta."]
+ ],close:"¿Dónde cargás tus propiedades hoy?",related:["ads","ia"]
+},
+{
+ slug:"diseno-web-para-medicos-y-clinicas",art:"salud",parent:"web",title:"Diseño web para",accent:"médicos y clínicas",
+ description:"Diseño de sitios para médicos, consultorios y clínicas. Presentá profesionales, especialidades, sedes y formas de pedir turno desde el celular.",
+ opening:"Antes de pedir turno, hay tres dudas.",intro:"¿Me atienden por mi cobertura? ¿En qué sede? ¿Cómo reservo? Organizamos la información para que el paciente encuentre esas respuestas desde el celular.",action:"Consultar por mi centro",
+ demo:"Un acceso distinto para cada consulta.",prompt:"Elegí un recorrido de ejemplo. Esta demostración no reserva turnos ni pide información personal.",
+ options:[
+ ["Primera visita","Especialidad y profesional","La persona puede leer la presentación profesional, consultar las modalidades y acceder a la agenda correspondiente."],
+ ["Buscar una sede","Ubicación y horarios","Cada sede reúne mapa, indicaciones de acceso, horarios de recepción y profesionales que atienden ahí."],
+ ["Cambiar un turno","Gestión de reservas","Quien ya tiene turno encuentra el canal de reprogramación de su sede sin volver a recorrer las especialidades."]
+ ],
+ method:"Qué necesita saber un paciente.",steps:[
+ ["Quién atiende","Preparamos perfiles con formación, matrícula cuando corresponda y datos que valida el profesional responsable."],
+ ["Cómo pedir turno","Podemos enlazar una agenda externa o estudiar su integración. Si la confirmación depende de recepción, el sitio lo aclara."],
+ ["Qué datos pedir","En el contacto general evitamos solicitar diagnósticos, estudios o historias clínicas. Definimos con el centro el canal adecuado para información sensible."]
+ ],
+ cases:[["dra-vanesa-klimaszewski","Dra. Vanesa Klimaszewski","Trayectoria, atención en medicina familiar y diabetología, y acceso para coordinar una consulta.","https://doctoravanesaklima.com.ar/"],["psicoterapia-pyp","Psicoterapia P&P","El equipo explica cómo funciona la atención online en español y cómo dar el primer paso.","https://psicoterapiapyp.com/"]],
+ context:"Un consultorio y un equipo de profesionales.",faq:[
+ ["¿Puedo seguir usando mi agenda actual?","Sí, si ofrece un enlace de reserva podemos dirigir a cada profesional a su agenda. Para mostrar disponibilidad en la web necesitamos verificar la integración con el proveedor."],
+ ["¿Quién actualiza las coberturas?","Podemos habilitar la edición por sede o especialidad y acordar quién revisa los cambios. Conviene indicar cuándo el paciente debe confirmar su plan con recepción."],
+ ["¿También trabajan con profesionales independientes?","Sí. Para un solo consultorio solemos priorizar presentación, prestaciones, ubicación, horarios y acceso a turnos."],
+ ["¿Qué define el costo del proyecto?","El número de sedes y profesionales, la carga inicial, la agenda y los permisos de edición. Para cotizar alcanza con información institucional. No envíes datos de pacientes."]
+ ],close:"¿Cómo se pide un turno en tu centro?",related:["seo","pymes"]
+},
+{
+ slug:"desarrollo-tiendas-woocommerce",art:"woocommerce",parent:"shop",title:"Tiendas online con",accent:"WooCommerce",
+ description:"Desarrollo de tiendas WooCommerce en Argentina. Configuración de WordPress, catálogo, pagos, envíos y migración de productos con pruebas de compra.",
+ opening:"El carrito también tiene que cerrar para vos.",intro:"Cada variante, descuento y forma de entrega cambia el total. Desarrollamos tu tienda en WordPress y probamos los pedidos que más trabajo le dan a tu equipo.",action:"Cotizar WooCommerce",
+ demo:"Probá el pedido difícil.",prompt:"Elegí una condición de venta para ver qué revisaríamos antes de publicar.",
+ options:[
+ ["Talles y colores","Remera negra · M · Última unidad","Probamos que vender la última unidad descuente solo esa combinación. Si el pago se cancela, verificamos cuándo vuelve a estar disponible."],
+ ["Envío sin cargo","Cupón aplicado · Total bajo el mínimo","Acordamos si el beneficio depende del importe antes o después del cupón. Lo comprobamos con un carrito a cada lado del límite."],
+ ["Retiro en local","Compra aprobada · Retiro pendiente","Revisamos que el cliente reciba la dirección correcta y un aviso separado cuando su pedido esté listo para retirar."]
+ ],
+ method:"Del catálogo al pedido cobrado.",steps:[
+ ["Productos","Preparamos atributos, variantes, categorías y códigos de stock. Validamos una muestra antes de importar el catálogo completo."],
+ ["Cobro y entrega","Evaluamos Mercado Pago, transferencias y operadores de envío según tus cuentas. Probamos pagos aprobados, rechazados y pendientes."],
+ ["Mantenimiento","Definimos copias de seguridad, actualizaciones de WordPress y extensiones, responsables y pruebas de compra después de cada cambio."]
+ ],
+ cases:[["29bis","29 Bis","El sitio reúne servicios de impresión, encargos y venta de productos de papelería.","https://29bis.com.ar/"],["editorial-argenta-20261001","Editorial Argenta","El catálogo de obras y autores convive con una propuesta para quienes quieren publicar.","https://ideamos.ar/argenta/"]],
+ context:"Dos tiendas desarrolladas con WooCommerce.",faq:[
+ ["¿Cuánto cuesta mantener WooCommerce?","El presupuesto distingue desarrollo, hosting, dominio, licencias y mantenimiento. Los cargos de pasarelas y operadores dependen de los proveedores que elijas."],
+ ["¿Puedo migrar desde otra plataforma?","Revisamos qué permite exportar, cómo trasladar variantes e imágenes y qué URLs necesitan redirección. Pedidos históricos y cuentas se evalúan aparte."],
+ ["¿Puedo facturar desde mi sistema actual?","Depende del conector o la API. Verificamos cómo se informa un pago, qué ocurre con las devoluciones y quién mantiene la integración."],
+ ["¿Voy a poder cargar productos?","Sí. Acordamos los permisos y practicamos con un producto real, desde las fotos y los atributos hasta la publicación."]
+ ],close:"¿Qué pedido te cuesta resolver online?",related:["sistemas","ads"]
+},
+{
+ slug:"agencia-google-ads",art:"ads",parent:"marketing",title:"Agencia de",accent:"Google Ads",
+ description:"Gestión de campañas de Google Ads en Argentina. Revisamos búsquedas, anuncios, páginas de destino y costo por consulta calificada junto con ventas.",
+ opening:"¿Cuánto te cuesta un pedido que podés atender?",intro:"Dos anuncios pueden traer la misma cantidad de mensajes y dejarte presupuestos muy distintos. Seguimos la consulta desde la búsqueda hasta la respuesta de ventas.",action:"Revisar mis campañas",
+ demo:"¿Pagarías por este clic?",prompt:"Imaginá que instalás aberturas a medida en Rosario. Probá tres búsquedas antes de definir una campaña.",
+ options:[
+ ["Pedir precio","“cotizar ventanas de aluminio Rosario”","La búsqueda coincide con la oferta y la zona. Llevaríamos el anuncio a una página que explique instalación, medidas y cómo pedir presupuesto."],
+ ["Reparar","“arreglo de persianas Rosario”","Si la empresa solo instala aberturas nuevas, conviene revisar esos términos y excluir las búsquedas de reparación que no puede atender."],
+ ["Aprender","“curso de carpintería de aluminio”","La intención es formativa. Evaluaríamos una palabra negativa para cuidar el presupuesto de captación."]
+ ],
+ method:"Qué revisamos en tu cuenta.",steps:[
+ ["Demanda real","Analizamos términos de búsqueda, ubicaciones y horarios. Separamos servicios cuando tienen márgenes o públicos diferentes."],
+ ["Anuncio y destino","El anuncio promete algo concreto. Revisamos que la página responda a esa promesa y facilite la consulta en celular."],
+ ["Costo por oportunidad","Dividimos la inversión publicitaria por los contactos que cumplen el criterio acordado con ventas. Mostramos aparte honorarios y otros costos."]
+ ],
+ cases:[["ideamos-google-ads-brief","Brief de Google Ads","Este es el formulario que usamos para definir oferta, público y zonas antes de configurar una campaña.","https://ads.ideamos.com.ar/"],["redmix","Redmix","Ejemplo de página de destino que diferencia un pedido de hormigón de una consulta por bombeo.","/casos-de-exito/redmix/"]],
+ context:"Del armado de la campaña a la página de destino.",faq:[
+ ["¿Cuánto tengo que invertir en Google Ads?","Revisamos demanda, zona, competencia y valor de una venta antes de proponer una prueba. El presupuesto de medios se separa de los honorarios de gestión."],
+ ["¿Pueden revisar una cuenta que ya está activa?","Sí. Pedimos acceso mediante invitación, revisamos la medición y señalamos qué conservaríamos y qué ajustaríamos. No compartas contraseñas."],
+ ["¿Un clic en WhatsApp cuenta como venta?","Solo indica intención de contacto. Para conocer la calidad de una campaña hay que contrastar los clics con conversaciones, propuestas y ventas registradas."],
+ ["¿Necesito una landing nueva?","Si la página actual responde a la búsqueda, carga bien y permite medir la consulta, podemos empezar ahí. Una página específica tiene sentido cuando la oferta se pierde entre otros servicios."]
+ ],close:"¿Qué servicio querés vender y en qué zona?",related:["seo","pymes"]
+},
+{
+ slug:"agencia-posicionamiento-seo",art:"seo",parent:"seo",title:"Agencia de",accent:"posicionamiento SEO",
+ description:"Posicionamiento SEO para empresas en Argentina. Auditoría técnica, investigación de búsquedas, contenido y seguimiento de consultas desde Google.",
+ opening:"¿Qué escribe tu cliente antes de saber tu nombre?",intro:"Trabajamos las búsquedas que describen lo que vendés. Revisamos qué página aparece en Google, qué le falta al comprador y cuándo termina consultando.",action:"Pedir una revisión SEO",
+ demo:"Tres búsquedas, tres destinos.",prompt:"Elegí qué está buscando el comprador de una fábrica. Mirá qué página conviene mostrarle.",
+ options:[
+ ["Un proveedor","“fabricante de rodillos transportadores”","Una página de categoría puede explicar qué líneas fabrica la empresa, qué aplicaciones cubre y cómo elegir entre ellas."],
+ ["Una medida","“rodillo galvanizado de 600 mm”","Una ficha con medidas, material, compatibilidad y pedido de precio responde mejor que una portada genérica. Primero confirmamos que el modelo exista."],
+ ["Una solución","“cómo elegir un rodillo para zona húmeda”","Una guía técnica revisada por el fabricante puede explicar los criterios de selección y enlazar los modelos compatibles."]
+ ],
+ method:"Un plan con prioridades verificables.",steps:[
+ ["Auditoría técnica","Revisamos rastreo, indexación, enlaces internos, duplicados y experiencia móvil. Documentamos qué corregir, dónde y cómo verificarlo."],
+ ["Contenido y arquitectura","Cruzamos las consultas de Search Console con lo que escucha ventas. Si una página ya responde a la búsqueda, la mejoramos antes de abrir otra."],
+ ["Seguimiento","Comparamos clics orgánicos y contactos por página de entrada. Separamos búsquedas de marca y de servicio para entender de dónde viene el cambio."]
+ ],
+ cases:[["krk-latinoamericana","KRK Latinoamericana","La estructura diferencia componentes, equipos y proyectos de ingeniería en dos idiomas.","/casos-de-exito/krk-latinoamericana/"],["mr-ingenieria-estructural","MR Ingeniería","Una galería de estructuras respalda las páginas de servicios con ejemplos de obra.","/casos-de-exito/mr-ingenieria-estructural/"]],
+ context:"Cómo organizamos información técnica.",faq:[
+ ["¿Cuánto tarda el SEO en generar consultas?","Depende del punto de partida, la demanda y la competencia. Primero verificamos que Google pueda descubrir las páginas. Después observamos impresiones, clics y contactos durante períodos comparables."],
+ ["¿Trabajan el SEO para búsquedas con inteligencia artificial?","Hacemos explícitos servicios, cobertura, fuentes y casos, y revisamos que el contenido se pueda rastrear. Ningún marcado garantiza aparecer en una respuesta generada."],
+ ["¿Qué incluye una propuesta mensual?","Definimos qué ajustes técnicos, contenidos y mediciones entran en cada etapa. El alcance indica quién implementa los cambios y qué necesita aprobación de tu equipo."],
+ ["¿Pueden garantizar el primer puesto?","Las posiciones varían según la búsqueda, ubicación y competencia. Acordamos entregables verificables y revisamos el impacto en las consultas que tu empresa puede atender."]
+ ],close:"¿Por qué búsqueda querés que te encuentren?",related:["ads","inmobiliarias"]
+},
+{
+ slug:"desarrollo-de-sistemas-a-medida",art:"sistemas",parent:"web",title:"Desarrollo de",accent:"sistemas a medida",
+ description:"Desarrollo de sistemas web a medida para empresas. Cotizadores, gestión de pedidos, permisos e integraciones con herramientas que tu equipo ya usa.",
+ opening:"¿En cuántas planillas vive el mismo pedido?",intro:"Seguimos una operación de punta a punta. Diseñamos un sistema web para que ventas, administración y producción trabajen sobre el mismo registro.",action:"Evaluar mi proceso",
+ demo:"Un pedido cambia de manos.",prompt:"Recorré una orden de impresión de ejemplo. Cada área ve la información que necesita para avanzar.",
+ options:[
+ ["Ventas","Orden 184 · Pendiente de aprobación","El vendedor carga cantidad, papel y plazo. El sistema conserva la versión del presupuesto que recibió el cliente."],
+ ["Producción","Orden 184 · Archivo confirmado","Con el presupuesto aprobado, el taller recibe el archivo validado, las especificaciones y la fecha de entrega."],
+ ["Administración","Orden 184 · Lista para facturar","Administración consulta el importe aprobado y la entrega. Si existe una conexión con facturación, se registra el comprobante asociado."]
+ ],
+ method:"Qué construimos en la primera versión.",steps:[
+ ["Circuito y excepciones","Probamos un pedido normal y otro que se cancela o cambia. Identificamos qué pasos pueden resolverse en tus herramientas actuales."],
+ ["Roles y permisos","Definimos quién puede ver, editar y aprobar. Acordamos qué cambios deben quedar registrados y qué información se puede exportar."],
+ ["Puesta en marcha","Probamos con datos de ejemplo, validamos con usuarios de cada área y planificamos la migración, los respaldos y el soporte."]
+ ],
+ cases:[["29bis-cotizador","Cotizador de 29 Bis","La elección de formato, papel y cantidad prepara el pedido de impresión con su archivo y cálculo de precio.","https://cotizador.29bis.com.ar/"],["exelsia-sistema","Exelsia","La plataforma reúne clientes, operaciones de comercio exterior y documentación con acceso por cuenta.","https://exelsia-sistema.vercel.app/"]],
+ context:"Dos operaciones que pedían herramientas distintas.",faq:[
+ ["¿Cuándo conviene un sistema a medida?","Cuando la operación depende de reglas propias y adaptar una herramienta estándar obliga a repetir tareas o perder información. Antes de desarrollar comparamos las alternativas."],
+ ["¿Se puede integrar con mi ERP?","Necesitamos conocer su versión, permisos y documentación. Si no hay una API disponible, evaluamos intercambios de archivos y controles de duplicados."],
+ ["¿Qué define el costo y el plazo?","Cantidad de circuitos, roles, integraciones y datos históricos. Cotizamos una primera etapa con condiciones de aceptación y dejamos las funciones restantes identificadas."],
+ ["¿Qué pasa con el código y los datos?","Antes de empezar acordamos por escrito titularidad, licencias, accesos, alojamiento, exportación y mantenimiento. También definimos cómo recuperar una copia ante una falla."]
+ ],close:"¿Qué dato tiene que cargar dos veces tu equipo?",related:["ia","woocommerce"]
+},
+{
+ slug:"automatizacion-de-procesos-con-ia",art:"ia",parent:"marketing",title:"Automatización de",accent:"procesos con IA",
+ description:"Automatización de procesos con inteligencia artificial para empresas. Evaluamos consultas, extracción de datos y borradores con revisión humana y pruebas piloto.",
+ opening:"De un mensaje suelto a un pedido que se puede revisar.",intro:"Identificamos tareas repetitivas donde la inteligencia artificial puede ordenar información. Definimos qué valida el sistema, qué revisa una persona y qué pasa cuando faltan datos.",action:"Proponer una tarea",
+ demo:"Leé el pedido como lo haría ventas.",prompt:"“Necesito 80 cajas para el viernes. ¿Llegan a Tigre?” Recorré un ejemplo preparado, sin conexión a un modelo de IA.",
+ options:[
+ ["Extraer","80 cajas · Tigre · Entrega el viernes","El borrador separa cantidad, producto y destino. La fecha exacta queda pendiente porque el mensaje solo dice viernes."],
+ ["Validar","Faltan medidas, fecha y código postal","Las reglas del negocio frenan la cotización hasta identificar la caja, comprobar la entrega y consultar disponibilidad."],
+ ["Responder","Borrador para revisar","¿Qué medidas tienen las cajas? Pasame el código postal y la fecha exacta para que podamos confirmar stock y envío. Una persona revisa el mensaje antes de enviarlo."]
+ ],
+ method:"Cómo decidimos si vale la pena.",steps:[
+ ["Elegimos una tarea","Si una regla fija resuelve el problema, usamos esa regla. Evaluamos IA cuando hay textos libres, documentos variables o consultas difíciles de clasificar."],
+ ["Probamos con ejemplos","Usamos muestras anonimizadas y acordamos qué errores serían críticos. Definimos permisos, proveedor, costos de uso y conservación de datos antes de conectar sistemas."],
+ ["Medimos la mejora","Comparamos el tiempo por tarea, las correcciones y los casos que requieren intervención. Si el piloto falla, el equipo conserva su circuito manual."]
+ ],
+ cases:[["app-form-ecommerce-ideamos","Brief de ecommerce","Este formulario organiza contenido y definiciones comerciales. Es un ejemplo de cómo estructurar datos antes de evaluar IA.","https://tienda.ideamos.com.ar/"],["29bis-cotizador","Cotizador de 29 Bis","El cálculo usa datos elegidos por el comprador. Ilustra dónde conviene mantener reglas de precio explícitas.","https://cotizador.29bis.com.ar/"]],
+ context:"Procesos relacionados que ya ordenamos sin IA.",faq:[
+ ["¿Por dónde empiezo si nunca usé IA?","Elegí una tarea frecuente y describí quién la hace, qué recibe y qué entrega. Para conversar alcanza un ejemplo inventado, sin información privada."],
+ ["¿La IA puede contestar sola a mis clientes?","En una primera prueba proponemos borradores sujetos a revisión. Precios, compromisos y excepciones necesitan reglas, autorizaciones y un responsable definido."],
+ ["¿Cómo se calcula el costo?","Separamos diseño del circuito, integración y pruebas de los cargos por uso del modelo y otras herramientas. El volumen mensual y el tamaño de los documentos influyen en el gasto."],
+ ["¿Qué pasa si interpreta mal un pedido?","Validamos los campos obligatorios y derivamos casos ambiguos. Antes de ampliar el uso revisamos errores con ejemplos representativos y acordamos cuándo detener el proceso."]
+ ],close:"¿Qué tarea repetís todos los días?",related:["sistemas","pymes"]
+}
+];

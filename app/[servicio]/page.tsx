@@ -1,0 +1,85 @@
+import {notFound} from "next/navigation";
+import {solutions} from "../../lib/solutions";
+import {serviceLinks} from "../../lib/service-guides";
+import {createPageMetadata,SITE_URL} from "../../lib/seo";
+import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
+import SiteHeader from "../../components/SiteHeader";
+import {SharedFooter} from "../../components/SharedHomeSections";
+import PageStructuredData from "../../components/PageStructuredData";
+import ArrowIcon from "../../components/ArrowIcon";
+import Example from "./Example";
+import s from "./page.module.css";
+
+export const dynamicParams=false;
+export function generateStaticParams(){
+ return solutions.map(service=>({servicio:service.slug}));
+}
+type Props={params:Promise<{servicio:string}>};
+const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
+async function getService({params}:Props){
+ const {servicio}=await params;
+ const data=solutions.find(item=>item.slug===servicio);
+ if(!data)notFound();
+ return {data,name:data.title+" "+data.accent,path:`/${data.slug}/` as const};
+}
+export async function generateMetadata(props:Props){
+ const {data,name,path}=await getService(props);
+ return createPageMetadata({title:name+" | Ideamos",description:data.description,path,image:"/media/servicios/"+data.art+".jpg",imageAlt:name+" · Ideamos"});
+}
+export default async function Landing(props:Props){
+ const {data:d,name,path}=await getService(props);
+ const parent=serviceLinks[d.parent];
+ const contact="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Quiero consultar por el servicio de "+name+". ¿Qué necesitan para preparar una propuesta?");
+ const faq={"@context":"https://schema.org","@type":"FAQPage","@id":SITE_URL+path+"#preguntas",inLanguage:"es-AR",mainEntity:d.faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))};
+ const related=solutions.filter(item=>d.related.includes(item.art));
+ return <>
+  <SiteHeader solid/>
+  <PageStructuredData name={name} path={path} description={d.description} serviceType={name} parent={{name:parent.label,path:parent.href}}/>
+  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faq).replace(/</g,"\\u003c")}}/>
+  <main data-native-scroll data-service={d.art} className={s.page}>
+   <header className={s.hero}>
+    <div className={s.wrap}>
+     <div>
+      <p className={s.label}>Ideamos · Argentina</p>
+      <h1>{d.title} <em>{d.accent}</em></h1>
+      <p>{d.intro}</p>
+      <div className={s.actions}><a className={s.cta} href={contact}>{d.action} <ArrowIcon/></a><a href="#ejemplo">Ver ejemplo <ArrowIcon direction="down"/></a></div>
+     </div>
+     <img src={base+"/media/servicios/"+d.art+".webp"} width="440" height="440" alt="" fetchPriority="high"/>
+    </div>
+   </header>
+   <section id="ejemplo" className={s.demo}>
+    <div className={s.wrap}>
+     <div><p className={s.label}>En la práctica</p><h2>{d.opening}</h2><p>{d.prompt}</p></div>
+     <Example name={name} title={d.demo} options={d.options} art={d.art}/>
+    </div>
+   </section>
+   <section className={s.work} id="proyectos">
+    <div className={s.wrap}>
+     <div className={s.heading}><div><p className={s.label}>Proyectos relacionados</p><h2>{d.context}</h2></div><a href={base+"/portfolio/"}>Ver portfolio <ArrowIcon/></a></div>
+     <div className={s.pair}>
+      {d.cases.map(([key,project,text,url])=><a key={key} href={url.startsWith("/")?base+url:url} target="_blank" rel="noopener noreferrer">
+       <div><img width="1100" height="620" src={base+"/portfolio/assets/thumbLarge-"+key+".webp"} loading="lazy" decoding="async" alt={"Portada de "+project}/></div>
+       <h3>{project} <ArrowIcon/></h3><p>{text}</p>
+      </a>)}
+     </div>
+    </div>
+   </section>
+   <section className={s.process}><div className={s.wrap}>
+    <p className={s.label}>Cómo trabajamos</p><h2>{d.method}</h2>
+    <ol>{d.steps.map(([title,body],i)=><li key={title}><span>0{i+1}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
+   </div></section>
+   <section className={s.questions} id="preguntas"><div className={s.wrap}>
+    <div><p className={s.label}>Preguntas frecuentes</p><h2>Antes de empezar.</h2>
+     <a href={base+parent.href}>{parent.label} <ArrowIcon/></a>
+    </div>
+    <div>{d.faq.map(([q,a])=><details key={q} name="dudas"><summary>{q}</summary><p>{a}</p></details>)}</div>
+   </div></section>
+   <section className={s.end}><div className={s.wrap}>
+    <div className={s.heading}><h2>{d.close}</h2><a className={s.cta} href={contact}>Hablar con Ideamos <ArrowIcon/></a></div>
+    <nav aria-label="Servicios relacionados">{related.map(item=><a key={item.slug} href={base+"/"+item.slug+"/"}>{item.title} {item.accent} <ArrowIcon/></a>)}</nav>
+   </div></section>
+  </main>
+  <SharedFooter/>
+ </>;
+}

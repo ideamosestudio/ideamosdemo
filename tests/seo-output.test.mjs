@@ -16,6 +16,14 @@ const pagePaths = [
   ["testimonios/index.html", "https://ideamos.com.ar/testimonios/"],
   ["portfolio/index.html", "https://ideamos.com.ar/portfolio/"],
   ["contacto/index.html", "https://ideamos.com.ar/contacto/"],
+  ["diseno-web-para-pymes/index.html", "https://ideamos.com.ar/diseno-web-para-pymes/"],
+  ["diseno-web-para-inmobiliarias/index.html", "https://ideamos.com.ar/diseno-web-para-inmobiliarias/"],
+  ["diseno-web-para-medicos-y-clinicas/index.html", "https://ideamos.com.ar/diseno-web-para-medicos-y-clinicas/"],
+  ["desarrollo-tiendas-woocommerce/index.html", "https://ideamos.com.ar/desarrollo-tiendas-woocommerce/"],
+  ["agencia-google-ads/index.html", "https://ideamos.com.ar/agencia-google-ads/"],
+  ["agencia-posicionamiento-seo/index.html", "https://ideamos.com.ar/agencia-posicionamiento-seo/"],
+  ["desarrollo-de-sistemas-a-medida/index.html", "https://ideamos.com.ar/desarrollo-de-sistemas-a-medida/"],
+  ["automatizacion-de-procesos-con-ia/index.html", "https://ideamos.com.ar/automatizacion-de-procesos-con-ia/"],
   ["rediseno-web/index.html", "https://ideamos.com.ar/rediseno-web/"],
 ];
 
@@ -577,4 +585,29 @@ test("Rediseño web vincula el comparador, las preguntas y los casos publicados"
   assert.equal(faq.mainEntity.length,6);
   for(const item of faq.mainEntity) assert.ok(main.includes(item.name) && main.includes(item.acceptedAnswer.text));
   assert.ok((await readFile(new URL("diseno-web-autoadministrable/index.html",out),"utf8")).includes('/rediseno-web/'));
+});
+
+test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias",async()=>{
+  const unique = new Set();
+  const files=pagePaths.slice(10,18);
+  const guides=await Promise.all(pagePaths.slice(1,5).map(([file])=>readFile(new URL(file,out),"utf8")));
+  for(const [file,canonical] of files){
+    const html=await readFile(new URL(file,out),"utf8");
+    const main=html.split("<main")[1].split("</main>")[0];
+    assert.equal((main.match(/<h1\b/g)??[]).length,1);
+    assert.ok(guides.some(page=>page.includes(new URL(canonical).pathname)),file);
+    assert.match(main,/https:\/\/wa.me\//);
+    assert.match(main,/id="ejemplo"/);
+    assert.equal((main.match(/aria-pressed=/g)??[]).length,3);
+    const faq=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m=>JSON.parse(m[1])).find(a=>a["@type"]==="FAQPage");
+    assert.equal(faq.mainEntity.length,4);
+    for(const q of faq.mainEntity){
+      assert.ok(main.includes(q.name)&&main.includes(q.acceptedAnswer.text));
+      unique.add(q.acceptedAnswer.text);
+    }
+    const imgs=[...main.matchAll(/<img[^>]* src="([^"]+)"/g)];
+    assert.equal(imgs.length,3,file);
+    for(const [,src] of imgs) await access(new URL(src.slice(1),out));
+  }
+  assert.equal(unique.size,32);
 });

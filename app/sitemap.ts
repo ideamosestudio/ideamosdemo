@@ -1,3 +1,4 @@
+import {solutions} from "../lib/solutions";
 import {sectors,sectorPath} from "../lib/industrial-sectors";
 import {projects} from "../lib/industrial-cases";
 import type { MetadataRoute } from "next";
@@ -37,5 +38,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(lastModified[path] ? { lastModified: lastModified[path] } : {}),
     changeFrequency,
     priority,
-  })), ...sectors.map(s=>({url:SITE_URL+sectorPath(s.slug),lastModified:"2026-12-16",priority:0.8})), ...projects.map(p=>({url:SITE_URL+"/casos-de-exito/"+p.image+"/",lastModified:"2026-12-16",priority:0.7})), ...blogPaths.map(path => ({ url: `${SITE_URL}${path}`, lastModified: blogLastModified(path), priority: 0.5, changeFrequency: "monthly" as const }))];
+  })), ...solutions.map(s=>({url:SITE_URL+"/"+s.slug+"/",priority:0.85})), ...sectors.map(s=>({url:SITE_URL+sectorPath(s.slug),lastModified:"2026-12-16",priority:0.8})), ...projects.map(p=>({url:SITE_URL+"/casos-de-exito/"+p.image+"/",lastModified:"2026-12-16",priority:0.7})), ...blogPaths.map(path => ({ url: `${SITE_URL}${path}`, lastModified: blogLastModified(path), priority: 0.5, changeFrequency: "monthly" as const }))];
 }

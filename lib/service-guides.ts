@@ -22,7 +22,7 @@ export const serviceGuides = {
       ["¿Cuánto cuesta y cuánto tarda una página web?", "El costo y el plazo dependen de la cantidad de páginas, los textos e imágenes disponibles, las integraciones y las revisiones. Para cotizar tu web, contanos qué necesita resolver tu empresa y si ya tenés un dominio o un sitio existente."],
       ["¿La web incluye posicionamiento en Google?", "La estructura, los títulos y el contenido son la base para que Google entienda tu web. Definimos ese alcance en la propuesta. Competir por búsquedas comerciales requiere además un trabajo sostenido de SEO; publicar el sitio no garantiza una posición determinada."],
     ],
-    related: ["rediseno", "industrial", "shop", "seo"],
+    related: ["pymes", "inmobiliarias", "salud", "sistemas", "rediseno", "industrial", "shop", "seo"],
   },
   shop: {
     title: "Antes de lanzar tu tienda",
@@ -33,7 +33,7 @@ export const serviceGuides = {
       ["¿Puedo gestionar productos, stock y pedidos?", "Definimos cómo vas a administrar productos, stock y pedidos según la plataforma elegida. Si necesitás conectar un sistema externo, primero comprobamos sus posibilidades de integración y acordamos el alcance: la sincronización automática no se da por incluida."],
       ["¿Cómo consigo visitas para mi tienda online?", "Podés combinar posicionamiento SEO, contenido útil y campañas de publicidad para atraer compradores. Después del lanzamiento, la clave es medir compras y consultas reales, además de visitas, para identificar qué canales aportan oportunidades a tu negocio."],
     ],
-    related: ["marketing", "seo"],
+    related: ["woocommerce", "marketing", "seo"],
   },
   seo: {
     title: "Antes de invertir en SEO",
@@ -44,7 +44,7 @@ export const serviceGuides = {
       ["¿Cómo se mide si el posicionamiento está funcionando?", "Search Console permite revisar búsquedas, impresiones y clics orgánicos. Analytics ayuda a entender las visitas y acciones del sitio. Para medir resultados comerciales también hay que registrar consultas calificadas y ventas: un clic en WhatsApp no confirma que haya llegado un mensaje."],
       ["¿Para qué sirve el Perfil de Empresa de Google?", "Ayuda a presentar el negocio en Google y Maps con datos de contacto, servicios, horarios y reseñas. La información debe ser real y estar actualizada. Su visibilidad local también depende de la ubicación de quien busca y de la relevancia del negocio."],
     ],
-    related: ["web", "marketing"],
+    related: ["organico", "ads", "web", "marketing"],
   },
   marketing: {
     title: "Antes de invertir en marketing",
@@ -55,12 +55,20 @@ export const serviceGuides = {
       ["¿Cómo sé si mi inversión está dando resultados?", "Relacioná el gasto con consultas calificadas, presupuestos y ventas, además de revisar clics y visitas. Para calcular rentabilidad también hacen falta los costos y márgenes del negocio; una conversión registrada no equivale necesariamente a una venta."],
       ["¿Qué información necesitan para una primera asesoría?", "Contanos qué vende tu empresa, a quién, en qué zonas y qué canales usás actualmente. Si ya tenés una web o campañas, compartí sus objetivos y resultados disponibles para identificar prioridades y preparar una propuesta acorde."],
     ],
-    related: ["web", "shop", "seo"],
+    related: ["ia", "ads", "web", "shop", "seo"],
   },
 } as const;
 
 export type ServiceGuideKey = keyof typeof serviceGuides;
 export const serviceLinks = {
+  pymes: {href:"/diseno-web-para-pymes/", label:"Diseño web para pymes"},
+  inmobiliarias: {href:"/diseno-web-para-inmobiliarias/", label:"Diseño web para inmobiliarias"},
+  salud: {href:"/diseno-web-para-medicos-y-clinicas/", label:"Diseño web para médicos y clínicas"},
+  woocommerce: {href:"/desarrollo-tiendas-woocommerce/", label:"Tiendas online con WooCommerce"},
+  ads: {href:"/agencia-google-ads/", label:"Agencia de Google Ads"},
+  organico: {href:"/agencia-posicionamiento-seo/", label:"Agencia de posicionamiento SEO"},
+  sistemas: {href:"/desarrollo-de-sistemas-a-medida/", label:"Desarrollo de sistemas a medida"},
+  ia: {href:"/automatizacion-de-procesos-con-ia/", label:"Automatización de procesos con IA"},
   rediseno: { href: "/rediseno-web/", label: "Rediseño de páginas web" },
   industrial: { href: "/diseno-web-industrial/", label: "Diseño web industrial" },
   web: { href: "/diseno-web-autoadministrable/", label: "Diseño web profesional para empresas" },
