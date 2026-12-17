@@ -84,21 +84,25 @@ function Works(){
   const [,name,size,key]=works[i]; const [bid,mode]=useState(false);
   const gallery=useRef<HTMLDialogElement>(null);
   return <>
-    <div className={s.tabs}>{works.map(([label],n)=><button key={label} aria-pressed={n===i} onClick={()=>{sequence.stop();change(n);setCut(54)}}>{label}</button>)}</div>
-    <div className={s.compare}>
+    <div className={s.workPreview}>
+    <div className={s.tabs} role="group" aria-label="Tipo de obra">{works.map(([label],n)=><button key={label} aria-pressed={n===i} onClick={()=>{sequence.stop();change(n);setCut(54)}}>{label}</button>)}</div>
+    <div className={s.workCompare}>
       {[1,0].map(side=><img key={side} src={media+key+side+".webp"} alt={(side?"Estructura de ":"Vista de ")+name} width="760" height="450" loading="lazy" style={side?undefined:{clipPath:"inset(0 "+(100-cut)+"% 0 0)"}}/>)}
-      <i style={{left:cut+"%"}}/>
+      {cut > 0 && cut < 100 && <i aria-hidden="true" style={{left:cut+"%"}}/>}
       <input type="range" aria-label="Comparar proyecto y estructura" value={cut} onChange={e=>{sequence.stop();setCut(+e.target.value)}}/>
     </div>
     <div className={s.phases}>
       <button onClick={()=>{sequence.stop();setCut(0)}}>Estructura</button>
-      <button onClick={()=>sequence.run(Array.from({length:51},(_,n)=>()=>setCut(n*2)),40)}>Ver evolución</button>
+      <button onClick={()=>sequence.run(Array.from({length:51},(_,n)=>()=>setCut(n*2)),40)}>Ver transición</button>
       <button onClick={()=>{sequence.stop();setCut(100)}}>Proyecto</button>
     </div>
-    <div className={s.tabs}><button aria-pressed={!bid} onClick={()=>mode(false)}>Cliente particular</button><button aria-pressed={bid} onClick={()=>mode(true)}>Licitación</button></div>
-    <p aria-live="polite">{bid?`Para presentar ${name} como antecedente de cálculo, acreditá el alcance sobre los ${size} con el contrato y el certificado de recepción.`:"¿Buscás una obra similar? Para consultar, indicá ubicación, superficie estimada y uso del espacio."}</p>
-    <div className={s.caption}><output>{name} · {size} · {works[i][0]}</output><button onClick={()=>{sequence.stop();gallery.current?.showModal()}}>Ampliar</button></div>
-    <button className={s.clear} onClick={async()=>{const {saveSheet}=await import("../../../components/worksheet");await saveSheet("Antecedente de obra", [name,works[i][0]+" · "+size,"Ejemplo para preparar una licitación","• Material adjunto","Vista del proyecto y esquema estructural. Confirmar los derechos de uso.","• Alcance de ejemplo","Antecedente de cálculo estructural. Identificar por separado a quien ejecutó la obra.","• Datos que debe confirmar el responsable","Ubicación, fecha y comitente","Alcance contratado y tareas ejecutadas","Responsable técnico y matrícula","Certificado de recepción y permisos para publicar","• Registro para completar","Ubicación  __________________________________________","Comitente  __________________________________________","Responsable técnico  __________________________________","Referencia del certificado  ______________________________"].join("\n"))}}>Preparar ficha de obra</button>
+    <div className={s.caption}><output><strong>{name}</strong> <span>{size}</span></output><button onClick={()=>{sequence.stop();gallery.current?.showModal()}}>Ampliar</button></div>
+    </div>
+    <div className={s.workInfo}>
+    <div className={s.tabs} role="group" aria-label="Destinatario de la ficha"><button aria-pressed={!bid} onClick={()=>mode(false)}>Particular</button><button aria-pressed={bid} onClick={()=>mode(true)}>Licitación</button></div>
+    <p aria-live="polite">{bid?`Para presentar ${name} en una licitación, adjuntá el contrato y el certificado que acreditan el cálculo de los ${size}.`:"Para pedir presupuesto por una obra similar, indicá dónde se haría, qué superficie tendría y qué uso le darías."}</p>
+    <button className={s.clear} onClick={async()=>{const {saveSheet}=await import("../../../components/worksheet");await saveSheet("Antecedente de obra", [name,works[i][0]+" · "+size,"Ejemplo para preparar una licitación","• Material adjunto","Vista del proyecto y esquema estructural. Confirmar los derechos de uso.","• Alcance de ejemplo","Antecedente de cálculo estructural. Identificar por separado a quien ejecutó la obra.","• Datos que debe confirmar el responsable","Ubicación, fecha y comitente","Alcance contratado y tareas ejecutadas","Responsable técnico y matrícula","Certificado de recepción y permisos para publicar","• Registro para completar","Ubicación  __________________________________________","Comitente  __________________________________________","Responsable técnico  __________________________________","Referencia del certificado  ______________________________"].join("\n"))}}>Descargar ficha de ejemplo</button>
+    </div>
     <dialog className={s.gallery} ref={gallery} aria-label="Galería de MR Ingeniería">
       <button onClick={()=>gallery.current?.close()}>Cerrar</button>
       <img src={media+key+(cut<50?1:0)+".webp"} alt={name} width="760" height="450" loading="lazy"/>
@@ -284,5 +288,5 @@ export default function Demo({slug,offer}:{slug:keyof typeof demos;offer?:string
   const Panel=demos[slug];
   return <div className={s.panel}><Panel/>{offer && <a href="#cotizador" className={s.fromDemo} onClick={()=>{
     window.dispatchEvent(new CustomEvent("ideamos:feature",{detail:offer}))
-  }}>{{metalurgicas:"Quiero recibir pedidos por lote",constructoras:"Quiero mostrar el avance de mis obras","fabricantes-de-maquinaria":"Quiero un despiece para mi catálogo","empresas-de-ingenieria":"Quiero mostrar modelos por capas","proveedores-industriales":"Quiero recibir pedidos de varios códigos",logistica:"Quiero un simulador de fletes"}[slug]}</a>}</div>;
+  }}>{{metalurgicas:"Quiero recibir pedidos por lote",constructoras:"Quiero mostrar mis obras","fabricantes-de-maquinaria":"Quiero un despiece para mi catálogo","empresas-de-ingenieria":"Quiero mostrar modelos por capas","proveedores-industriales":"Quiero recibir pedidos de varios códigos",logistica:"Quiero un simulador de fletes"}[slug]}</a>}</div>;
 }

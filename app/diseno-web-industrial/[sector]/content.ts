@@ -10,7 +10,7 @@ export const content = {
   },
   constructoras:{
     headline:"Tu próxima obra",accent:"se decide mirando la anterior.",
-    demo:"Una obra, dos miradas.",prompt:"Filtrá por tipo de obra y deslizá para ver la estructura detrás del proyecto. Ejemplos del portfolio de MR Ingeniería.",
+    demo:"Una obra, dos miradas.",prompt:"Elegí una obra de MR Ingeniería y deslizá el control para comparar la estructura con el proyecto terminado.",
     search:"Constructoras de naves industriales con experiencia en plantas activas",
     signal:"Una ficha por obra explica ubicación, superficie, alcance y condiciones de ejecución. Así se puede distinguir una ampliación de una obra desde cero.",
     feature:"Portfolio de obras", options:["Filtro por tipología","Comparador de etapas","Recepción de licitaciones"],
