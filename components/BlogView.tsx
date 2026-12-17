@@ -223,7 +223,7 @@ export default function BlogView({
           <>
           {note && <GuideLead id={id} url={href(post.service ? "/"+post.service.slug+"/#propuesta" : "/diseno-web-industrial/"+(post.sector ? post.sector+"/" : "")+"#cotizador")}/>}
           <div className="blog-reading">
-            <aside className="blog-toc">
+            <aside className="blog-toc" data-guide={note ? "true" : undefined}>
               <nav aria-label="Contenido del artículo">
                 <strong>En esta guía</strong>
                 {post.sections.map((s, i) => (

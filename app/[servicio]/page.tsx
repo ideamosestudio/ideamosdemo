@@ -58,6 +58,16 @@ export default async function Landing(props:Props){
  sistemas:["diseno-web-profesional/cotizador-de-fletes-por-corredor","Un ejemplo de cotización por recorrido"]
  };
  const parent=serviceLinks[d.parent];
+ const nextStep = {
+   pymes:"Con un ejemplo de lo que vendés y la zona donde trabajás, podemos recomendarte qué publicar y cuánto invertir.",
+   inmobiliarias:"Contanos qué sistema usás y dónde publicás. Revisamos si podés mantener las fichas al día desde un solo lugar.",
+   salud:"Contanos si usás una agenda online, teléfono o WhatsApp. Te proponemos un recorrido para elegir especialidad y reservar. No incluyas datos de pacientes.",
+   woocommerce:"Pasá el enlace a un producto y contanos qué pasa al elegir una variante, pagar o calcular el envío.",
+   ads:"Con la zona, el presupuesto mensual y el margen por venta podemos estimar cuánto te conviene pagar por consulta.",
+   seo:"Mandanos tu web y una frase que usaría un cliente. Revisamos qué página responde mejor a esa búsqueda.",
+   sistemas:"Elegí un pedido típico y contanos por qué planillas o sistemas pasa hasta que lo facturás.",
+   ia:"Describí la tarea con un ejemplo ficticio. Te ayudamos a separar lo que se puede automatizar de lo que necesita revisión."
+ }[d.art as Service | "pymes"];
  const contact="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Quiero consultar por el servicio de "+name+". ¿Qué necesitan para preparar una propuesta?");
  const faq={"@context":"https://schema.org","@type":"FAQPage","@id":SITE_URL+path+"#preguntas",inLanguage:"es-AR",mainEntity:d.faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))};
  const related=solutions.filter(item=>d.related.includes(item.art));
@@ -160,7 +170,7 @@ export default async function Landing(props:Props){
     <div>{d.faq.map(([q,a])=><details key={q} name="dudas"><summary>{q}</summary><p>{a}</p></details>)}</div>
    </div></section>
    <section id="contacto-servicio" className={s.end}><div className={s.wrap}>
-    <div className={s.heading}><div><h2>{d.close}{pyme&&<em> Contanos.</em>}</h2>{pyme&&<p>Con un ejemplo de lo que vendés y la zona donde trabajás, podemos recomendarte qué publicar y cuánto invertir.</p>}</div><a className={s.cta} href={contact}>{pyme?"Quiero recibir una propuesta":"Hablar con Ideamos"}</a></div>
+    <div className={s.heading}><div><h2>{d.close}{pyme&&<em> Contanos.</em>}</h2><p>{nextStep}</p></div><a className={s.cta} href={contact}>{pyme?"Quiero recibir una propuesta":"Consultar por WhatsApp"}</a></div>
     <nav aria-label="Servicios relacionados">{related.map(item=><a key={item.slug} href={base+"/"+item.slug+"/"}>{item.title} {item.accent}</a>)}</nav>
    </div></section>
   </main>

@@ -162,3 +162,12 @@
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.story .devices:hover img:first-child{scale:1.018}}
 @media(max-width:600px){.story header a.request,.story header .request+a{font-size:15px}.story header h1{margin:20px 0 14px}.story header{row-gap:15px}}
+
+.story[data-project] header h1{margin-bottom:12px}
+.story[data-project] header h1+p{margin:0 0 24px;text-wrap:balance;color:#edeae6}
+.story[data-project] article>h2{letter-spacing:-.04em;text-wrap:balance}
+.story[data-project] article>h2:before{display:block;content:"";width:52px;height:3px;margin-bottom:22px;background:#ff681d}
+.story[data-project] article>div>p{margin-top:0;text-wrap:pretty}
+.story[data-project] article>div>h3{margin:28px 0 10px;line-height:1.1;text-wrap:balance}
+@media(min-width:901px){.story[data-project] article>h2{position:sticky;top:110px}}
+@media(max-width:600px){.story[data-project] header h1+p{margin-bottom:16px}.story[data-project] article>h2:before{margin-bottom:15px}}

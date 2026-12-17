@@ -180,9 +180,9 @@ export default async function Sector(props:Props){
       <section id="criterio" className={s.editorial}>
         <div className={s.split}>
           <div className={s.insight}>
-            <p className={s.rubric}>La mirada de Ideamos · {item.name}</p>
+            <p className={s.rubric}>{item.name} · Diseño web</p>
             <h2>{note.opinion}</h2>
-            <details><summary>Cómo lo pensamos en Ideamos</summary><p>{note.story}</p><a href="#caso">Ver la decisión de diseño</a></details>
+            <details><summary>Por qué importa al cotizar</summary><p>{note.story}</p><a href="#caso">Ver la decisión de diseño</a></details>
             <p className={s.metric}>{note.measure}</p>
           </div>
           <div className={s.detailPhoto}><Drawing slug={slug}/>

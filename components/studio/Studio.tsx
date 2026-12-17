@@ -14,14 +14,59 @@ const path = (id: string, large = true) =>
   "-" +
   id +
   ".webp";
+// Captura móvil y color de acento extraído de la portada de cada proyecto.
+const artwork: Record<string,[string,string]> = {
+  "almat": ["almat", "#654c38"],
+  "redmix": ["redmix", "#994031"],
+  "cylsa": ["cylsa", "#52171d"],
+  "krk-latinoamericana": ["krk-latinoamericana-centered", "#2f2824"],
+  "calltruck-web": ["calltruck-web", "#a34714"],
+  "vatten": ["vatten", "#0d4988"],
+  "mr-ingenieria-estructural": ["mr-ingenieria-estructural-centered", "#14506c"],
+  "sabater-ingenieria-demo": ["sabater-ingenieria-demo", "#6b7d75"],
+  "maguimel": ["maguimel", "#7e3a34"],
+  "gama-seguridad": ["gama-seguridad", "#63654c"],
+  "3dfact": ["3dfact", "#886d70"],
+  "sphere-design": ["sphere-design-centered", "#514434"],
+  "glix": ["glix", "#493d4c"],
+  "mayorista-2020": ["mayorista-2020", "#4e6089"],
+  "aquapuel": ["aquapuel", "#1f487f"],
+  "supercoffee": ["supercoffee-centered", "#8b653d"],
+  "psicoterapia-pyp": ["psicoterapia-pyp", "#96ac7a"],
+  "dra-vanesa-klimaszewski": ["dra-vanesa-klimaszewski-centered", "#958f7f"],
+  "ideamos-inmobiliarias-app": ["ideamos-inmobiliarias-app", "#8a8b5e"],
+  "aurea-propiedades": ["aurea-propiedades-centered", "#a8c240"],
+  "bogan": ["bogan-20261001", "#65503d"],
+  "byte-conectividad": ["byte-conectividad", "#253071"],
+  "stroma": ["stroma-centered", "#0c1b3c"],
+  "hvac-prof-demo": ["hvac-prof-demo", "#2a5c59"],
+  "ivess-reggieri-pedidos-demo": ["ivess-reggieri-pedidos-demo", "#4283c1"],
+  "29bis-cotizador": ["29bis-cotizador", "#ea988c"],
+  "29bis": ["29bis", "#d96b85"],
+  "app-form-ecommerce-ideamos": ["app-form-ecommerce-ideamos-centered", "#2a1e1c"],
+  "ideamos-google-ads-brief": ["ideamos-google-ads-brief-centered", "#2a1e1b"],
+  "raisa-joya-20261001": ["raisa-joya-20261001", "#654730"],
+  "el-pampa-hogar-20261001": ["el-pampa-hogar-20261001", "#6fae82"],
+  "editorial-argenta-20261001": ["editorial-argenta-20261001", "#3f5749"],
+  "mirtatulaj-20261001": ["mirtatulaj-20261001", "#b66b3b"],
+  "exelsia-sistema": ["exelsia-sistema", "#4f2527"],
+  "grosz-training-web": ["grosz-training-web-centered", "#a82f18"],
+  "oner-vfx": ["oner-vfx", "#26231d"],
+  "gravedad-store": ["gravedad-store", "#ba7e0d"],
+  "berenice-cura": ["berenice-cura", "#29323e"],
+  "presupuestos-app": ["presupuestos-app", "#d74b3a"],
+};
 const isDemo = (id: string) =>
   id.includes("demo") || ["aurea-propiedades", "ideamos-inmobiliarias-app"].includes(id);
 export default function Studio({ topic, context = topic }: { topic: string; context?: string }) {
   const [second, pick] = useState(false);
+  const viewer = useRef<HTMLDialogElement>(null);
+  const [view, setView] = useState<"web" | "mobile" | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [, a, b] = selection(context);
   const key = second ? b : a;
   const [name, id, story] = projects[key];
+  const [mobile, tint] = artwork[id] ?? [];
   const demo = isDemo(key);
   const [service, choose] = useState(profileKey(guides[context] ?? context));
   const [kind] = selection(service);
@@ -213,6 +258,7 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
   return (
     <div className={s.studio} data-studio={topic} id="propuesta-inicial">
       <div className={s.spread}>
+        <div className={s.ambient} aria-hidden="true" style={{backgroundColor:tint}}/>
         <div className={s.copy}>
           <span className={s.label}>
             {typeof topic === "string" &&
@@ -264,7 +310,10 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
             Armar mi presupuesto
           </button>
         </div>
-        <div className={s.stage}>
+        <button type="button" className={s.stage} aria-label={"Ampliar vista de "+name} aria-haspopup="dialog" onClick={()=>{
+          setView(mobile && window.matchMedia("(max-width:760px)").matches ? "mobile" : "web");
+          viewer.current?.showModal();
+        }}>
           <img
             key={id}
             src={path(id)}
@@ -273,7 +322,8 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
             loading="lazy"
             alt={"Vista del sitio de " + name}
           />
-        </div>
+          <span>Ampliar</span>
+        </button>
       </div>
       <dialog
         data-lenis-prevent=""
@@ -465,6 +515,17 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
             </>
           )}
         </div>
+      </dialog>
+      <dialog className={s.viewer} ref={viewer} data-lenis-prevent="" aria-label={"Vistas de "+name} onClose={()=>setView(null)}>
+        <div className={s.viewerBar}>
+          <strong>{name}</strong>
+          {mobile && <div role="group" aria-label="Formato de pantalla">
+            <button type="button" aria-pressed={view==="web"} onClick={()=>setView("web")}>Escritorio</button>
+            <button type="button" aria-pressed={view==="mobile"} onClick={()=>setView("mobile")}>Celular</button>
+          </div>}
+          <button type="button" onClick={()=>viewer.current?.close()}>Cerrar</button>
+        </div>
+        {view && <img key={view} data-view={view} src={view==="web"?path(id):(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/portfolio/assets/mobile-"+mobile+".webp"} alt={name+(view==="web"?" en escritorio":" en celular")}/>}
       </dialog>
     </div>
   );

@@ -415,3 +415,10 @@
  .formats article:hover .sketch{transform:translateY(-4px)}
  .formats .sketch{transition:transform .35s}
 }
+
+.page[data-service] .end .heading p{color:#e1dedb;font:clamp(16px,1.32vw,20px)/1.48 Roboto,Arial,sans-serif;max-width:52ch;margin:20px 0 0;text-wrap:pretty}
+.page[data-service] .end .heading .cta{flex:none}
+.page[data-service] .work .pair .caseLabel{display:flex;align-items:center;gap:12px;font:700 11px/1.5 Poppins,Arial;text-transform:uppercase;letter-spacing:.1em;margin:22px 0 8px}
+.page[data-service] .work .pair .caseLabel:after{content:"";height:1px;background:currentColor;flex:1;opacity:.28}
+.page[data-service] .work .pair a p{text-wrap:pretty}
+@media(max-width:760px){.page[data-service] .end .heading p{margin-top:14px}.page[data-service] .work .pair .caseLabel{margin-top:16px}}
