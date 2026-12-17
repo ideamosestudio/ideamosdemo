@@ -1,6 +1,5 @@
 "use client";
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import s from "./practice.module.css";
 import { planPrices } from "../lib/plan-prices";
@@ -320,8 +319,22 @@ export default function GuidePractice({ id }: { id: string }) {
     [pick, set] = useState(0);
   const demo = sector[id as keyof typeof sector],
     steps = examples[id];
+  useEffect(() => {
+    const show = () => {
+      const el = document.querySelector<HTMLDetailsElement>("details#practica");
+      if (location.hash === "#practica" && el) el.open = true;
+    };
+    show();
+    window.addEventListener("hashchange", show);
+    const link = document.querySelector('.guide-lead a[href="#practica"]');
+    link?.addEventListener("click", show);
+    return () => {
+      window.removeEventListener("hashchange", show);
+      link?.removeEventListener("click", show);
+    };
+  }, []);
   return (
-    <details data-practice="" className={s.practice} onToggle={(e) => toggle(e.currentTarget.open)}>
+    <details id="practica" style={{scrollMarginTop:100}} data-practice="" className={s.practice} onToggle={(e) => toggle(e.currentTarget.open)}>
       <summary>{demo?.[1] ?? (steps ? "Ver un ejemplo paso a paso" : "Hacé la cuenta con tus datos")}</summary>
       <small>Ejemplo ilustrativo · Los datos quedan en tu navegador</small>
       {demo ? (

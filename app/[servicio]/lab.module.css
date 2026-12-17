@@ -181,3 +181,9 @@
 .lab[data-kind] .help+details[open]{padding-bottom:18px}
 .lab[data-kind]>div>div:first-child>details+a{margin-top:16px}
 .lab[data-kind=ads] .balance .explanation small{color:#ddd}
+.recap{margin-top:24px;padding-top:20px;border-top:1px solid #fff4}
+.recap>span{color:#ff965d;font:12px var(--face);letter-spacing:.12em;text-transform:uppercase}
+.recap ul{list-style:none;padding:0;margin:14px 0 18px;font:16px/1.45 Arial}
+.recap li{margin-top:6px}
+@media(max-width:850px),(max-height:690px){.recap{display:none}}
+.brief>div>div:first-child:has(.recap){top:86px}

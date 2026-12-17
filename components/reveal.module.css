@@ -69,3 +69,7 @@
   outline: 3px solid #ff8733;
   outline-offset: 4px;
 }
+.views{display:flex;align-items:center;justify-content:center;gap:4px;margin:12px auto 0;border-top:1px solid #ffffff35}
+.views button{min-height:44px;flex:1;cursor:pointer;background:none;color:#ddd;border:0;border-top:2px solid transparent;font:15px "Gilroy ExtraBold",Arial;padding:4px}
+.views button[aria-pressed=true]{color:#ff945c;border-color:#ff7326}
+@media(prefers-reduced-motion:no-preference){.views button{transition:border-color .2s,color .2s}}

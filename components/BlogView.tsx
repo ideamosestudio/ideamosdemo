@@ -1,3 +1,4 @@
+import GuideLead, { guideTopics } from "./GuideLead";
 import GuidePractice from "./GuidePractice";
 import {nextSteps} from "../lib/guide-actions";
 import { notes } from "../lib/field-notes";
@@ -166,7 +167,7 @@ export default function BlogView({
         />
         <header className="blog-heading" data-feature={!!note}>
           <nav aria-label="Ruta de navegación" className="blog-crumbs">
-            {crumbs.map((c, i) => (
+            {(note ? crumbs.slice(0, -1) : crumbs).map((c, i) => (
               <span key={c.path}>
                 {i > 0 && <span aria-hidden="true"> / </span>}
                 {i === crumbs.length - 1 ? (
@@ -177,7 +178,7 @@ export default function BlogView({
               </span>
             ))}
           </nav>
-          <p className="blog-eyebrow">{post ? "GUÍA PRÁCTICA" : "BLOG · IDEAMOS"}</p>
+          <p className="blog-eyebrow">{post ? (guideTopics[id] ?? "GUÍA PRÁCTICA") : "BLOG · IDEAMOS"}</p>
           <h1>
             {post || category ? (
               title
@@ -219,6 +220,8 @@ export default function BlogView({
           {note && cover}
         </header>
         {post && (
+          <>
+          {note && <GuideLead id={id} url={href(post.service ? "/"+post.service.slug+"/#propuesta" : "/diseno-web-industrial/"+(post.sector ? post.sector+"/" : "")+"#cotizador")}/>}
           <div className="blog-reading">
             <aside className="blog-toc">
               <nav aria-label="Contenido del artículo">
@@ -350,6 +353,7 @@ export default function BlogView({
               </aside>
             </article>
           </div>
+          </>
         )}
         {note && Studio && <Studio topic={id}/> }
         <section data-suggested={note?"guides":undefined} className="blog-list" aria-labelledby="blog-list-title">

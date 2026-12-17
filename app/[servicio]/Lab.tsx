@@ -832,6 +832,11 @@ export function Brief({ art, name }: { art: string; name: string }) {
           <p className={p.label}>Armá tu consulta</p>
           <h2>{title}</h2>
           <p>{body}</p>
+          {done.length>0 && <aside className={s.recap} aria-label="Resumen de tu consulta">
+            <span>Tu consulta</span>
+            <ul>{[story.today[today],items[choice],story.goals[goal],dates[time]].map((text,i)=>done.includes(i)&&<li key={i}>{text}</li>)}</ul>
+            <a className={p.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar con estos datos</a>
+          </aside>}
         </div>
         <div>
           <div className={s.progress}>
@@ -890,7 +895,7 @@ export function Brief({ art, name }: { art: string; name: string }) {
             {art==="ads"&&done.includes(0)&&<p>{["Definamos una zona, el servicio a promocionar y cuánto te queda por cada trabajo.","Revisemos qué búsquedas consumen presupuesto y cuáles terminan en ventas.","Antes de reactivar la campaña, veamos qué resultados dejó y si sigue funcionando la medición."][today]}</p>}
             <b>Por dónde empezar</b>
             <br />
-            {done.includes(2) ? advice : "Elegí un objetivo para recibir una recomendación."}{" "}
+            {done.includes(2) ? advice : done.includes(1) ? "" : "Elegí un objetivo para recibir una recomendación."}{" "}
             {done.includes(1) && focus[art as Kind][choice]}{" "}
             {budget.trim() && "Separemos lo imprescindible de lo que puede esperar a una segunda etapa."}{" "}
             {time === 1

@@ -1,4 +1,5 @@
 "use client";
+import Trial from "./Trial";
 import {useRef} from "react";
 import Showcase from "./Showcase";
 import s from "./cover.module.css";
@@ -11,7 +12,9 @@ export default function CoverDemo({art}:ComponentProps<typeof Showcase>){
   <button type="button" aria-haspopup="dialog" className={s.open} onClick={()=>{ref.current?.showModal()}}>{names[art]} <span aria-hidden="true">＋</span></button>
   <dialog aria-label={names[art]} ref={ref} className={s.dialog} onClick={ev=>{if(ev.target===ev.currentTarget||(ev.target as Element).closest("a"))ref.current?.close()}}>
    <div><button className={s.close} type="button" onClick={()=>ref.current?.close()}>Cerrar ×</button>
+    {art==="ia"&&<Trial/>}
     <Showcase art={art}/>
+    <a className={s.consult} href="#propuesta">{{ads:"Revisar mi campaña",salud:"Planificar los turnos de mi equipo",woocommerce:"Cotizar mi tienda",inmobiliarias:"Consultar por mi inmobiliaria",seo:"Revisar mi posicionamiento",ia:"Evaluar una tarea de mi empresa",sistemas:"Evaluar mi proceso"}[art as "ads"|"salud"|"woocommerce"|"inmobiliarias"|"seo"|"ia"|"sistemas"]}</a>
    </div>
   </dialog>
  </>

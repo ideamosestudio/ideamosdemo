@@ -2,6 +2,7 @@ import {planPrices} from "../../lib/plan-prices";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import s from "./page.module.css";
 
+const management = ["Si cambiás las fotos o los textos seguido, pedí que esas secciones sean editables.", "Si sumás trabajos con frecuencia, pedí un panel para publicar proyectos y editar servicios.", "Podés gestionar precios, stock y pedidos desde la tienda."];
 const formats = [
   {label:"Ofrezco un servicio", text:"Una página con fotos, zona de atención y un formulario para pedir presupuesto."},
   {label:"Ofrezco varios servicios", text:"Hasta cuatro páginas a medida. Cada servicio tiene espacio para explicar qué incluye y mostrar trabajos."},
@@ -28,16 +29,17 @@ function SiteSketch({index}:{index:number}){
 
 export default function PymePlans(){
  return <section className={s.plans} id="presupuesto"><div className={s.wrap}>
-  <p className={s.label}>Precios para pymes</p>
+  <p className={s.label}>Diseño web para empresas · Precios en pesos</p>
   <h2>¿Qué web te conviene?</h2>
   <div className={s.formats}>
    {formats.map(({label,text},index)=>{
     const plan=planPrices[index];
-    const message="Hola, Ideamos. "+label+". Me interesa el plan "+plan.name+" para mi pyme. ¿Qué incluiría el presupuesto y qué gastos tendría después?";
+    const message="Hola, Ideamos. "+label+". Me interesa el plan "+plan.name+" para mi pyme. ¿Incluye panel de administración y capacitación? ¿Qué gastos tendría después?";
     return <article key={plan.name}>
      <SiteSketch index={index}/>
      <h3>{label}</h3><p>{text}</p>
      <div className={s.cost}>{plan.name}<strong>Desde {plan.price}</strong></div>
+     <details className={s.ownership}><summary>¿Qué puedo administrar?</summary><p>{management[index]} Consultanos qué incluye la capacitación.</p></details>
      <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Cotizar por WhatsApp</a>
     </article>;
    })}

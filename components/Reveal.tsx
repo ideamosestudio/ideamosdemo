@@ -32,7 +32,7 @@ export default function Reveal({
   }, [priority]);
   const left = sketch ? "Boceto" : "Antes";
   return (
-    <div className={s.compare} data-compare="">
+    <><div className={s.compare} data-compare="">
       <img
         alt={"Nueva portada de " + name}
         src={after}
@@ -67,5 +67,8 @@ export default function Reveal({
         }}
       />
     </div>
+    {priority && <div className={s.views} role="group" aria-label="Vista de la portada">
+      {[100,50,0].map((value,i)=><button type="button" key={value} aria-pressed={i===1 ? cut>0 && cut<100 : cut===value} onClick={()=>{touched.current=true;setCut(value)}}>{[left,"Comparar","Después"][i]}</button>)}
+    </div>}</>
   );
 }

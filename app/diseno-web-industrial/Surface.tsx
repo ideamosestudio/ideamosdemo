@@ -18,5 +18,7 @@ function aim({currentTarget: node, clientX, clientY, pointerType}: PointerEvent<
 export default function Surface({children, href}: {children: ReactNode; href?: string}) {
   return href
     ? <a href={href} onPointerMove={aim}>{children}</a>
-    : <div className={s.art} onPointerMove={aim}><ModelView/>{children}</div>;
+    : <div className={s.art} onPointerMove={aim} onPointerLeave={({currentTarget})=>{
+        for(const prop of ["--spot-x","--spot-y","--yaw","--pitch"])currentTarget.style.removeProperty(prop);
+      }}><ModelView/>{children}</div>;
 }

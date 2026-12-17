@@ -99,7 +99,7 @@ export default function IndustrialPage() {
             <p className={s.label}>SEO para empresas industriales</p>
             <h2>Tu cliente conoce la pieza. ¿Ya te conoce a vos?</h2>
             <p className={s.body}>Un comprador busca por medida, por material o por uso. Diseñamos cada ficha para que llegue a la pieza correcta.</p>
-            <a className={s.link} href={asset("/agencia-posicionamiento-seo/")}>Cómo trabajamos el SEO</a>
+            <a className={s.link} href={asset("/agencia-posicionamiento-seo/")}>Cómo trabajamos el SEO</a> <a className={s.link} href="#proyectos">Ver proyectos industriales</a>
           </div>
           <div>
           <div className={s.searches}>
@@ -151,7 +151,7 @@ export default function IndustrialPage() {
           <Assembly />
           <div>
             <p className={s.label}>Qué incluye</p>
-            <h2>Qué incluye <br/>tu web industrial.</h2>
+            <h2>Tu web industrial, <br/>pieza por pieza.</h2>
             {scope.map(([title, copy]) => <details key={title} name="industrial-scope">
               <summary>{title}</summary>
               <p>{copy}</p>

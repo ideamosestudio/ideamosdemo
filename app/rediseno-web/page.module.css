@@ -581,3 +581,5 @@
 .paths>div{padding:9px 0;font-size:14px}
 .investment details summary{cursor:pointer;font:16px/1.4 "Gilroy ExtraBold",Arial,sans-serif;padding:14px 0}
 @media(max-width:500px){.renovate>div{display:block}.renovate dd{margin-top:5px}}
+.hero .print [role=group]+a{display:block;text-align:center}
+@media(max-height:740px){.hero .print [role=group]+a{display:none}}

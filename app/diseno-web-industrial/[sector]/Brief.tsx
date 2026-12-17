@@ -1,6 +1,6 @@
 "use client";
 
-import {useState,useRef} from "react";
+import {useState,useRef,useEffect} from "react";
 import {publicSite} from "../publicSite";
 import {WHATSAPP_NUMBER} from "../../../lib/whatsapp";
 import Estimate,{reference} from "../Estimate";
@@ -11,6 +11,17 @@ export default function Brief({title,slug,options}:{title:string;slug:string;opt
   const [plan,choose]=useState(1);
   const [review,setReview]=useState(false);
   const [selected,setSelected]=useState([options[0]]);
+  useEffect(()=>{
+    function addFeature(event:Event){
+      const feature=(event as CustomEvent).detail
+      if(!options.includes(feature))return
+      setReview(false)
+      setSelected(prev=>prev.includes(feature)?prev:[...prev,feature])
+      measure("demo_to_quote",{sector:slug})
+    }
+    window.addEventListener("ideamos:feature",addFeature)
+    return ()=>window.removeEventListener("ideamos:feature",addFeature)
+  },[options,slug])
   const [start,setStart]=useState("Desde cero");
   const [error,setError]=useState(false);
   const address=useRef<HTMLInputElement>(null);

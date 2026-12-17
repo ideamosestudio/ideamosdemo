@@ -65,6 +65,8 @@ export default async function Page(props: Props) {
   const { project: p, path, image, description } = await details(props);
   const [focus,sector,goal,work]=dossier[p.slug];
   const guide = industrialPosts[p.guide];
+  const contact = asset("/" + p.service + "/" + (guide ? "#cotizador" : p.service.endsWith("pymes") ? "#orientador" : "#propuesta"));
+  const request = ({cylsa:"Cotizar mi catálogo",redmix:"Cotizar mi web para construcción",almat:"Mostrar mis cerramientos","krk-latinoamericana":"Consultar por una web bilingüe","mr-ingenieria-estructural":"Presentar mi estudio",bogan:"Mostrar mis trabajos","el-pampa-hogar":"Cotizar mi tienda de muebles","raisa-joyas":"Cotizar mi tienda online","vanesa-klimaszewski":"Cotizar mi web médica",exelsia:"Evaluar un sistema para mi empresa"} as Record<string,string>)[p.slug]??"Quiero un proyecto similar";
   const number = studies.indexOf(p),
     next = studies[(number + 1) % studies.length];
   const tour: Record<string,[string,string]> = {
@@ -114,6 +116,7 @@ export default async function Page(props: Props) {
               <em>.</em>
             </h1>
             <p>{p.category}</p>
+            <a className={s.request} href={contact}>{request}</a>
             <a href="#recorrido">
               {tourLabel}
             </a>
@@ -210,16 +213,7 @@ export default async function Page(props: Props) {
               Siguiente proyecto · {next.name}
             </a>
           </div>
-          <a
-            href={asset(
-              "/" +
-                p.service +
-                "/" +
-                (guide ? "#cotizador" : p.service.endsWith("pymes") ? "#orientador" : "#propuesta"),
-            )}
-          >
-            {({cylsa:"Cotizar mi catálogo",redmix:"Cotizar mi web para construcción",almat:"Mostrar mis cerramientos","krk-latinoamericana":"Consultar por una web bilingüe","mr-ingenieria-estructural":"Presentar mi estudio",bogan:"Mostrar mis trabajos","el-pampa-hogar":"Cotizar mi tienda de muebles","raisa-joyas":"Cotizar mi tienda online","vanesa-klimaszewski":"Cotizar mi web médica",exelsia:"Evaluar un sistema para mi empresa"} as Record<string,string>)[p.slug]??"Quiero un proyecto similar"}
-          </a>
+          <a href={contact}>{request}</a>
         </nav>
       </main>
       <SharedFooter />

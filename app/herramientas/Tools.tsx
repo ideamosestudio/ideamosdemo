@@ -280,7 +280,7 @@ export default function Tools() {
           <div>
             <small>{label}</small>
             <h2>{title}</h2>
-            <Instrument feed={feed} index={i} />
+            <div id="resumen" tabIndex={-1}><Instrument feed={feed} index={i} /></div>
             <p>
               {
                 [
@@ -317,6 +317,10 @@ export default function Tools() {
           </div>
           {i > 0 && (
             <div className={s.panel}>
+              {feed && [2,3,4].includes(i) && <button type="button" className={s.liveResult} aria-controls="resumen" onClick={()=>{
+                document.getElementById("resumen")?.focus({preventScroll:true})
+                document.getElementById("resumen")?.scrollIntoView({block:"center"})
+              }}><span>{feed.label}</span><strong>{feed.value}</strong></button>}
               <div key={i + "-" + revision}>
                 {i === 1 ? (
                   <div className={lab.card}>

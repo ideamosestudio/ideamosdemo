@@ -158,7 +158,7 @@ export default async function Sector(props:Props){
           <p className={s.lead}>{item.lead}</p>
           <div className={s.actions}>
             <a className={s.cta} href="#cotizador">{call}</a>
-            <a href="#demo">Probar la demo</a>
+            <a href="#demo">{{metalurgicas:"Probar un pedido",constructoras:"Comparar etapas","fabricantes-de-maquinaria":"Explorar el motor","empresas-de-ingenieria":"Ver la estructura","proveedores-industriales":"Buscar por código",logistica:"Simular un flete"}[slug]}</a>
           </div>
         </div>
       </header>
@@ -174,7 +174,7 @@ export default async function Sector(props:Props){
             <p>{copy.prompt}</p>
             {slug!=="fabricantes-de-maquinaria" && <small>Ejemplo ilustrativo. No se envían datos.</small>}
           </div>
-          <Demo slug={slug}/>
+          <Demo slug={slug} offer={copy.options[1]}/>
         </div>
       </section>
       <section id="criterio" className={s.editorial}>

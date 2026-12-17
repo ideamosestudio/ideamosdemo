@@ -653,13 +653,12 @@
 
 /* Clientes y recorridos por industria */
 .sectors {background:linear-gradient(105deg,#efede9,#faf9f6);color:#171717;padding:var(--feature-space) 0;border-top:1px solid #dfddd9}
-.sectors .wrap {display:grid;grid-template-columns:38% 55%;gap:7%;align-items:center}
-.sectors h2 {font-size:clamp(36px,4.3vw,68px);text-wrap:balance}
-.sectors .wrap>div:last-child {display:grid;grid-template-columns:repeat(2,1fr);column-gap:6%}
-.sectors a {display:flex;align-items:center;gap:12px;padding:22px 0;border-bottom:1px solid #14141533;font:800 clamp(18px,1.55vw,24px)/1.16 var(--display);letter-spacing:-.02em}
-.sectors a:hover {color:#b33800}
-.sectors small {color:#ab3700;font:600 13px monospace}
-.sectors a svg {margin-left:auto;width:18px}
+.sectors .wrap{display:grid;gap:clamp(24px,2.5vw,40px)}
+.sectors .wrap>div:first-child{display:flex;align-items:center;gap:36px}
+.page .sectors .label{margin:0;flex:none}
+.page .sectors h2{font-size:clamp(36px,3.75vw,62px);text-wrap:balance;margin:0}
+.sectors a{font:800 clamp(19px,1.9vw,30px)/1.12 var(--display);letter-spacing:-.025em}
+@media(max-width:960px){.sectors .wrap>div:first-child{display:grid;gap:14px}}
 .sectors a:focus-visible {outline-offset:2px}
 .invite .wrap h2 {max-width:53%;font-size:clamp(34px,3.65vw,58px);text-wrap:balance}
 .roadmap {margin:24px 0;padding:24px;border:1px solid #ffffff24;border-radius:20px;background:linear-gradient(125deg,#ffffff0f,transparent)}
@@ -690,8 +689,8 @@
  .index .wrap a:focus-visible {outline-offset:-3px}
 }
 @media(max-width:600px){
- .sectors .wrap>div:last-child {grid-template-columns:100%}
- .sectors a {padding-block:16px;font-size:20px}
+
+
 }
 @media(prefers-reduced-motion:no-preference){
  @supports(animation-timeline:view()){
@@ -701,7 +700,7 @@
   .invite::before {z-index:1}
   .invite .wrap {z-index:2}
   @keyframes glide {from {translate:-18% 0;opacity:.22} 50% {opacity:1} to {translate:19% 0;opacity:.25}}
-  .sectors a {animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+
  }
 }
 .page[data-lite] *, .page[data-lite] ::before,.page[data-lite] ::after,.page[data-lite] .hero::before,.page[data-lite] .scope::before,.page[data-lite] .invite::before {animation:none!important;transition-duration:0s!important}
@@ -709,7 +708,18 @@
 
 .voices .wrap>h2 {max-width:19ch;margin:0 0 clamp(30px,4vw,60px)}
 .hero .art {position:relative}
-.hero .art::before {content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 48% 55% at 62% 45%,#ff641c24,transparent 74%);pointer-events:none}
+.hero .art::before {
+ content:"";position:absolute;pointer-events:none;z-index:1;
+ width:144%;height:144%;left:50%;top:50%;
+ transform:translate(calc((var(--spot-x,60%) - 50%)/1.44 - 50%),calc((var(--spot-y,48%) - 50%)/1.44 - 50%));
+ background:radial-gradient(ellipse closest-side,#ff823424,#ff661513 37%,#ff651905 70%,#ff651900 100%);
+ opacity:.56
+}
+.hero .art:has([data-open=true])::before{opacity:0}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .hero .art::before{transition:opacity .36s,transform .18s ease-out}
+ .hero .art:not(:has([data-open=true])):hover::before{opacity:1}
+}
 @media(max-width:760px){
  .page .hero .art img {mask-image:linear-gradient(transparent,#000 7%,#000 94%,transparent)}
 }
@@ -768,19 +778,22 @@
  .page :is(.process,.example,.sectors,.scope,.voices){padding-block:44px}
  .page .voices .wrap{padding-bottom:0}
 }
-@media(prefers-reduced-motion:no-preference){
- .page .hero .art{background:radial-gradient(ellipse at var(--spot-x,60%) var(--spot-y,48%),#ff66151a,transparent 62%)}
-}
-.page .sectors .wrap>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.page .sectors a{position:relative;display:flex;align-items:end;min-height:145px;isolation:isolate;color:white;background:#111;overflow:hidden;padding:18px;border:none;font-size:clamp(18px,1.8vw,25px)}
+
+.page .sectors .wrap>div:last-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.25vw,20px)}
+@media(max-width:900px){.page .sectors .wrap>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:961px){.page .sectors{padding-block:clamp(44px,7.5svh,100px)}.page .sectors .wrap>div:first-child{justify-content:space-between}.page .sectors .label{flex:1}.page .sectors .label:after{content:"";flex:1;height:1px;background:#16161630}}
+
+.page .sectors a{position:relative;display:flex;align-items:end;min-height:clamp(150px,min(16vw,27svh),240px);isolation:isolate;color:white;background:#111;overflow:hidden;padding:18px;border:none;font-size:clamp(18px,1.8vw,25px)}
 .page .sectors a img,.page .sectors a::before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .65s ease}
 .page .sectors a::before{content:"";background:linear-gradient(0deg,#060606f5 0%,#06060691 40%,transparent);z-index:-1}
-.page .sectors a span{color:white;line-height:1.06;text-shadow:0 1px 5px #000}
+.page .sectors a span{min-width:0;text-wrap:balance;color:white;line-height:1.06;text-shadow:0 1px 5px #000}
 @media(prefers-reduced-motion:no-preference){.page .sectors a:hover img{transform:scale(1.06)}}
-@media(max-width:600px){.page .sectors .wrap>div:last-child{gap:8px}.page .sectors a{padding:10px;min-height:130px;font-size:16px;overflow-wrap:anywhere}}
+@media(max-width:600px){.page .sectors .wrap>div:last-child{gap:8px}.page .sectors a{padding:10px;min-height:clamp(124px,35vw,168px);font-size:clamp(15px,4.4vw,21px);overflow-wrap:normal}}
 @supports(animation-timeline:view()){
 @media(prefers-reduced-motion:no-preference){
 .hero .art:after{content:"";pointer-events:none;position:absolute;inset:4%;border-radius:50%;mix-blend-mode:screen;background:linear-gradient(120deg,transparent 30%,#ffd4aa45 46%,transparent 60%);background-size:250% 100%;animation:glint linear both;animation-timeline:--engine;animation-range:exit 0% exit 60%}
 @keyframes glint{from{background-position:100% 0}to{background-position:0 0}}
 }}
 .page .example .wrap,.page .sectors .wrap{align-items:start}
+.process .link+.link{margin-left:24px}
+@media(max-width:780px){.process .link+.link{margin:4px 0 0;display:flex;width:fit-content}.page .process,.page .scope,.page .example,.page .sectors{padding-block:clamp(40px,11vw,60px)}}
