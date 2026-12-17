@@ -100,3 +100,4 @@
 .editor label{font:600 15px Poppins,Arial;display:block;margin-top:16px}
 .editor input{display:block;margin-top:6px;background:white;color:#171717;border:1px solid #aaa;min-height:46px;padding:10px;width:100%;font:16px Roboto,Arial;box-sizing:border-box}
 @media(max-width:720px){.editor{grid-template-columns:100%}}
+.compare{align-items:start}

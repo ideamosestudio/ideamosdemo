@@ -77,7 +77,7 @@
   display: grid;
   grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
   gap: clamp(48px, 6vw, 90px);
-  align-items: center;
+  align-items: start;
 }
 #site-root .service-directory__eyebrow {
   display: flex;

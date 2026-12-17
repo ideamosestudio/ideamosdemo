@@ -783,3 +783,4 @@
 .hero .art:after{content:"";pointer-events:none;position:absolute;inset:4%;border-radius:50%;mix-blend-mode:screen;background:linear-gradient(120deg,transparent 30%,#ffd4aa45 46%,transparent 60%);background-size:250% 100%;animation:glint linear both;animation-timeline:--engine;animation-range:exit 0% exit 60%}
 @keyframes glint{from{background-position:100% 0}to{background-position:0 0}}
 }}
+.page .example .wrap,.page .sectors .wrap{align-items:start}

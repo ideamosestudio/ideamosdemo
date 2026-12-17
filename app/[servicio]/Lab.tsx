@@ -51,10 +51,10 @@ const scenarios = {
     note: "Margen estimado. Incluí impuestos, devoluciones y gastos proporcionales en otros costos. La comisión se calcula sobre el precio cobrado.",
   },
   ads: {
-    title: "¿Qué compra tu presupuesto?",
+    title: "¿Qué datos uso para calcularlo?",
     tag: "Simulador de Google Ads",
-    body: "Probá qué pasa si la página consigue más consultas con la misma inversión. Usá el costo por clic de tu cuenta y la proporción de contactos que ventas puede atender.",
-    fields: ["Pauta mensual ($)", "Costo por clic ($)", "Clics que consultan (%)", "Consultas útiles (%)"],
+    body: "Usá el costo promedio por clic de Google Ads. De todas las consultas, ¿qué porcentaje corresponde a clientes que podés atender? Ese es el porcentaje de consultas útiles. El cierre indica cuántas de ellas terminan en una venta.",
+    fields: ["Pauta mensual ($)", "Costo por clic ($)", "Clics con consulta (%)", "Consultas útiles (%)"],
     initial: [400000, 2000, 5, 60],
     note: "Escenario ilustrativo en pesos, sin impuestos. Ingresá los honorarios si corresponden. Los resultados son promedios estimados. Una consulta útil todavía no es una venta.",
   },
@@ -82,7 +82,7 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
     (kind !== "ads" || (x >= 0.01 && y <= 100 && fees!=="" && management>=0 && management<=999999999));
   const more =
     kind === "ads"
-      ? ["Margen por venta ($)", "Consultas útiles que compran (%)"]
+      ? ["Margen por venta ($)", "Cierre de ventas (%)"]
       : ["Publicidad por venta ($)", "Otros costos por venta ($)"];
   const valid =cut!==""&&+cut>=0&&+cut<=100&&
     values.every(
@@ -106,7 +106,8 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
   const saved = (a * (b - c)) / 60 - d;
   return (
     <div className={s.card}>
-      <small>Ejemplo editable</small>
+      <div className={s.parameters}>
+      <small>{kind === "ads" ? "Inversión y consultas" : "Ejemplo editable"}</small>
       <div className={s.fields}>
         {config.fields.map((label, i) => (
           <label key={label}>
@@ -126,7 +127,7 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
           </label>
         ))}
       </div>
-      {kind==="ads"&&<label>Honorarios mensuales ($)<input type="number" min="0" step="any" value={fees} onChange={ev=>setFees(ev.target.value)}/></label>}
+      {kind==="ads"&&<><small>Costos y ventas</small><label>Honorarios mensuales ($)<input type="number" inputMode="decimal" min="0" step="any" value={fees} onChange={ev=>setFees(ev.target.value)}/></label></>}
       {kind==="woocommerce"&&<label>Descuento sobre el precio de lista (%)<input type="number" min="0" max="100" value={cut} onChange={e=>discount(e.target.value)}/></label>}
       {kind !== "ia" && (
         <div className={s.fields}>
@@ -145,10 +146,12 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
           ))}
         </div>
       )}
+      </div>
+      <div className={s.balance}>
       <output aria-live="polite">
         {!extraOk ? (
           kind === "ads" ? (
-            "Usá un margen positivo y un porcentaje entre 0 y 100."
+            "Revisá que el margen sea positivo, los honorarios no sean negativos y el cierre esté entre 0 y 100%."
           ) : (
             "Ingresá importes iguales o mayores a cero."
           )
@@ -179,11 +182,16 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
           </>
         ) : kind === "ads" ? (
           <>
+            <div className={s.metrics}>
+              <div><span>Pauta por consulta útil</span><strong>{qualified > 0 ? money(a / qualified) : "Sin consultas"}</strong></div>
+              <div><span>Margen tras pauta y honorarios</span><strong>{money(qualified * y * x / 100 - a - management)}</strong></div>
+            </div>
+            <div className={s.flow}>
             {[
               [clicks, "Clics"],
               [contacts, "Consultas"],
               [qualified, "Consultas útiles"],
-              [(qualified * y) / 100, "Ventas"],
+              [(qualified * y) / 100, "Ventas al mes"],
             ].map(([n, label]) => (
               <div
                 className={s.funnel}
@@ -191,17 +199,19 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
                 style={{ backgroundSize: (clicks ? (Number(n) / clicks) * 100 : 0) + "% 100%" }}
               >
                 {label}
-                <b>{num(Number(n))}</b>
+                <b>{Number(n).toLocaleString("es-AR", { maximumFractionDigits: 2 })}</b>
               </div>
             ))}
+            </div>
+            <div className={s.explanation}>
             <span>
               {qualified * y > 0
                 ? "Costo de pauta por venta · " + money(a / ((qualified * y) / 100))
                 : "Sin ventas estimadas para calcular el costo por venta"}
             </span>
-            <span>Promedio mensual estimado · {num((qualified * y) / 100)} ventas</span>
+
             {qualified*y>0&&!Number.isInteger(qualified*y/100)&&<small>Es un promedio. En dos meses equivaldría a unas {Math.round(qualified*y/50)} ventas si se mantienen las mismas condiciones.</small>}
-            <strong>{money(((qualified * y) / 100) * x - a - management)}</strong>margen estimado después de pauta y honorarios
+
             <p>
               {x>0?<>Para cubrir {money(a)} de pauta y {money(management)} de honorarios necesitás {Math.ceil((a+management) / x)} ventas con ese margen. {qualified*y*x/100<a+management?"Antes de ampliar la campaña, revisá qué búsquedas traen consultas que podés atender.":""}</>:"Ingresá un margen positivo para calcular el punto de equilibrio."}
             </p>
@@ -227,13 +237,7 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
                 Con esas tasas, el costo máximo por clic para cubrir pauta y honorarios es {money((x * c * d * y * a) / (1000000 * Math.max(a + management, 0.01)))}.
               </p>
             </details>
-            {qualified > 0 ? (
-              <>
-                <strong>{money(a / qualified)}</strong>por consulta útil
-              </>
-            ) : (
-              "Sin consultas útiles estimadas"
-            )}
+            </div>
           </>
         ) : (
           <>
@@ -275,6 +279,7 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
           Consultar con estos valores
         </a>
       )}
+      </div>
     </div>
   );
 }

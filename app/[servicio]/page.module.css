@@ -401,3 +401,8 @@
  .page[data-service] .formats .cost{margin-top:auto}
  .page[data-service] .formats .sketch{width:120px;height:auto;align-self:start}
 }
+
+.demo .wrap{align-items:start}
+@media(min-width:851px){
+ .page section[data-kind]{padding-block:clamp(48px,4.5vw,78px)}
+}
