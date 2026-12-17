@@ -111,7 +111,7 @@ const sets: Record<string, Pair> = {
   "digitalizar-ventas-industriales-b2b": ["system", "29bis-cotizador", "ivess-reggieri-pedidos-demo"],
   "cuanto-cuesta-una-web-industrial-en-argentina": ["catalog", "3dfact", "vatten"],
 };
-const guides: Record<string, string> = {
+export const guides: Record<string, string> = {
   "cuando-desarrollar-sistema-a-medida": "sistemas",
   "cuanto-cuesta-automatizar-con-ia": "ia",
   "como-conseguir-clientes-industriales": "industrial",

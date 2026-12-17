@@ -15,7 +15,7 @@ const signs=[
 export function Signs(){
  return <section className={s.intro}><div className={s.wrap}><p className={s.label}>Cinco señales</p>
  <h2>¿Tu web todavía muestra lo que hacés?</h2>
- <div className={s.signs}>{signs.map(([id,title,text])=><article key={id}><img loading="lazy" src={base+"/media/rediseno/"+id+".webp"} width="320" height="320" alt=""/><div><h3>{title}</h3><p>{text}</p></div></article>)}</div></div></section>
+ <div className={s.signs}>{signs.map(([id,title,text])=><article key={id}><div><h3>{title}</h3><p>{text}</p></div></article>)}</div></div></section>
 }
 const safeguards=[
  ["Posicionamiento","Identificamos qué búsquedas traen visitas y a qué páginas llegan. Si cambia una URL, indicamos su destino equivalente con una redirección permanente."],
@@ -29,7 +29,7 @@ const safeguards=[
 export function Migration(){
  return <section id="migracion" className={s.migration}><div className={s.grid}>
  <div><p className={s.label}>Migración web</p><h2>¿Qué pasa con tu SEO cuando cambiás de web?</h2>
- <div className={s.vault}><img loading="lazy" width="460" height="460" src={base+"/media/rediseno/caja.webp"} alt=""/><div>Inventario<i/>Respaldo<i/>Prueba</div></div></div>
+ <div className={s.vault}><div>Inventario<i/>Respaldo<i/>Prueba</div></div></div>
  <div>{safeguards.map(([title,text],i)=><details name="proteccion" key={title} open={i===0}><summary>{title}</summary><p>{text}</p></details>)}</div>
  </div></section>
 }

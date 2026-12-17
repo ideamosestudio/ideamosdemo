@@ -456,3 +456,15 @@
 .local .manual{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer;margin:10px 0;font:400 16px/1.45 Arial,sans-serif}
 .local .manual input[type=checkbox]{width:20px;height:20px;min-height:0;appearance:auto;flex:none;margin:0;accent-color:#161616}
 .score meter{flex:1;min-width:24px;width:0;margin:0 12px}
+.page .signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
+.page .signs article{align-items:start;padding-top:20px;border-top:1px solid #bfbcb6}
+.page .signs article h3{font-size:23px;line-height:1.1}
+.page .vault{padding:0;min-height:0;height:auto;display:block;margin-top:28px;background:transparent;aspect-ratio:auto}
+.page .vault>div{position:static;display:flex;align-items:center;width:100%;gap:10px;font:700 15px "Gilroy ExtraBold",Arial;color:inherit;transform:none}
+.page .vault i{height:2px;flex:1;background:#ff681d}
+@media(min-width:820px){.page .hero .headline{font-size:clamp(52px,5.9vw,90px);text-wrap:balance}}
+.page .sync summary{padding:16px 0;cursor:pointer;font:700 17px "Gilroy ExtraBold",Arial}
+.page .parallel{position:relative;display:grid;max-width:100%;margin:auto}
+.page .parallel[data-portrait=true]{width:min(240px,80%)}
+.page .parallel img{width:100%;height:auto;grid-area:1/1}
+.page .parallel input{position:static;width:100%;opacity:1;min-height:44px;accent-color:#ff681d}

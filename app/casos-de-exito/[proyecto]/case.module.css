@@ -78,3 +78,19 @@
  .story[data-project] .devices img+img{transition:translate .55s ease}
  .story[data-project] .devices:hover img+img{translate:0 -3%}
 }
+
+.story[data-project] .director{background:linear-gradient(115deg,#fff,color-mix(in srgb,var(--accent) 9%,white));color:#161616}
+.story[data-project] .director :is(h2,p,li,small){color:inherit}
+.story[data-project] .director h2{text-wrap:balance}
+.story[data-project] .direction{margin-block:18px;border-block:1px solid #20202030}
+.story[data-project] .direction summary{cursor:pointer;padding:14px 0;font:700 16px "Gilroy ExtraBold",Arial}
+.story[data-project] .direction p{margin:0 0 18px;font-size:16px}
+.story[data-project] .director video{box-shadow:0 24px 48px #16161620;border-radius:4px}
+.story:is([data-project=exelsia],[data-project=mr-ingenieria-estructural]) .director{background:linear-gradient(90deg,#15151509 1px,transparent 1px),linear-gradient(#15151509 1px,transparent 1px),#f6f5f2;background-size:46px 46px}
+.story:is([data-project=raisa-joyas],[data-project=bogan]) .director{background:#f5ede3}
+.story[data-project=vanesa-klimaszewski] .director{background:#e9f2ee}
+@media(min-width:960px){.story:is([data-project=almat],[data-project=krk-latinoamericana],[data-project=raisa-joyas]) .director{grid-template-columns:36% 58%;gap:6%}}
+.story[data-project] .director ol{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:baseline;margin:20px 0 0}
+.story[data-project] .director ol li{padding:0;border:0;font-size:15px}
+.story[data-project] .director ol li:before{content:"";display:inline-block;height:2px;width:14px;vertical-align:middle;margin-right:7px;background:var(--accent)}
+@media(max-width:760px){.story[data-project] .director :is(h2,p,small,div){text-align:left!important}.story[data-project] .director{padding-block:38px}.story[data-project] .director video{grid-row:1;margin-bottom:12px}}

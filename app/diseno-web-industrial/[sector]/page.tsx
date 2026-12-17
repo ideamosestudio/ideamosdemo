@@ -1,3 +1,4 @@
+import More from "../../../components/More";
 import workshopStyle from "../../../components/workshop-service.module.css";
 import Workshop from "../../../components/Workshop";
 import Agreement from "../../../components/Agreement";
@@ -161,7 +162,7 @@ export default async function Sector(props:Props){
           </div>
         </div>
       </header>
-      <BrandCarousel/>
+      <BrandCarousel sector={slug}/>
       <nav className={s.shortcuts} aria-label="Secciones del sector"><div className={s.inner}>
         <a href="#demo">Demo</a><a href="#caso">Proyecto</a><a href="#revision">Diagnóstico</a><a href="#preguntas">Dudas</a><a href="#cotizador">Cotizar</a>
       </div></nav>
@@ -198,8 +199,8 @@ export default async function Sector(props:Props){
           <a href={asset("/blog/"+guide.slug+"/")}>{guide.title}</a></div>
       </aside>
       <Workshop layout={workshopStyle.sheet} id={slug}/>
-      <Tools checks={note.checks} title={item.title} slug={slug}/>
-      <Approach example={example}/>
+      <More label="Evaluar mi web y estimar el valor de las consultas"><Tools checks={note.checks} title={item.title} slug={slug}/></More>
+      <More label="Qué pasa después de escribirnos"><Approach example={example}/></More>
       <Agreement kind={slug}/>
       <section id="preguntas" className={s.questions}><div className={s.split}>
         <div><p className={s.rubric}>Preguntas frecuentes</p><h2>Antes de empezar.</h2>

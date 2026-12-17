@@ -1,3 +1,4 @@
+import More from "../../components/More";
 import Report from "./Report";
 import workshopStyle from "../../components/workshop-service.module.css";
 import Workshop from "../../components/Workshop";
@@ -99,7 +100,7 @@ export default async function Landing(props:Props){
      {d.steps.map(([title,body])=><div key={title}><h3>{title}</h3><p>{body}</p></div>)}
    </div>
  </section>;
- const blocks={work,example,process:method,voice:story&&voice&&<section className={s.voice}>
+ const blocks={work,example:<More label={d.art==="woocommerce"?"Probar una compra de principio a fin":d.art==="salud"?"Cómo organizar la agenda":"Ver un ejemplo paso a paso"}>{example}</More>,process:<More label={d.method}>{method}</More>,voice:story&&voice&&<section className={s.voice}>
     <div className={s.wrap}>
      <div><p className={s.label}>Trabajar con Ideamos</p>
      <blockquote>“{voice.quote}”</blockquote>
@@ -140,9 +141,9 @@ export default async function Landing(props:Props){
     {story&&<CoverDemo art={d.art}/>}
    </header>
    <nav className={s.toc} aria-label="Accesos de la página"><a href="#proyectos">Proyectos</a><a href={pyme?"#presupuesto":"#inversion"}>Inversión</a><a href={pyme?"#orientador":"#propuesta"}>Mi propuesta</a></nav>
-   {pyme&&<><Logos><HeroLogoTrack/></Logos><Needs/></>}
+   {pyme&&<><Logos><HeroLogoTrack/></Logos><More label="Cuándo conviene invertir en una web"><Needs/></More></>}
    {story&&<Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>}
-   {pyme?<>{example}{work}<Discovery/>{method}<PymePlans/><Advisor/><Voices/></>:order[d.art as Service].map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
+   {pyme?<>{example}{work}<More label="Cómo te buscan tus próximos clientes"><Discovery/></More>{method}<PymePlans/><Advisor/><Voices/></>:order[d.art as Service].map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
    {(d.art==="seo"||d.art==="ads")&&<Report service={d.art}/>}
    <Workshop layout={workshopStyle.sheet} id={d.art}/>
    {!pyme&&<Brief art={d.art} name={name}/>}

@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import type {Channel} from "../herramientas/Instrument";
+import { useState,useEffect } from "react";
 import s from "./page.module.css";
 import { measure } from "../diseno-web-industrial/Journey";
 
@@ -44,10 +45,11 @@ function review(html: string) {
     check("Contacto", hasContact, "Formulario o enlace directo detectado", "Comprobá cómo llegar al contacto"),
   ];
 }
-export default function LocalReview() {
+export default function LocalReview({send}:Channel={}) {
   const [checks, set] = useState<ReturnType<typeof review>>();
   const total = checks?.filter((c) => c.applies).length ?? 0;
   const count = checks?.filter((c) => c.issue).length ?? 0;
+  useEffect(()=>send?.({values:[],label:"Lectura del código",value:checks?(total-count)+" de "+total:"HTML",fraction:total?(total-count)/total:0,detail:checks?"Controles sin alertas":"El archivo queda en tu dispositivo.",report:checks?.map(c=>c.name+" · "+c.result).join("\n")}),[send,checks,count,total])
   const [error, fail] = useState(false);
   return (
     <details className={s.local}>

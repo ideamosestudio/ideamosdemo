@@ -38,6 +38,7 @@ function Cut(){
   </details>;
 }
 function Metal(){
+  const [finish,finishAs]=useState("Sin tratamiento")
   const [material,setMaterial]=useState("Inoxidable");
   const [mm,setMm]=useState("3");
   const [qty,setQty]=useState(80),[drawing,attach]=useState(false);
@@ -60,10 +61,11 @@ function Metal(){
       <label>Material<select value={material} onChange={e=>setMaterial(e.target.value)}>{["Inoxidable","Aluminio","Acero al carbono"].map(m=><option key={m}>{m}</option>)}</select></label>
       <label>Espesor<select value={mm} onChange={e=>setMm(e.target.value)}>{[2,3,4,6].map(n=><option key={n} value={n}>{n} mm</option>)}</select></label>
     </div>
+    <label>Terminación<select value={finish} onChange={e=>finishAs(e.target.value)}><option>Sin tratamiento</option><option>Pintura en polvo</option><option>Pulido</option></select></label>
     <label>Unidades · {qty}<input type="range" min="10" max="500" step="10" value={qty} onChange={e=>setQty(+e.target.value)}/></label>
     <button aria-pressed={drawing} onClick={()=>attach(!drawing)}>{drawing?"Quitar plano de ejemplo":"Simular envío de un plano"}</button>
     {drawing&&<p>Soporte · Revisión B · {mm} mm · Archivo de ejemplo. El taller debe confirmar tolerancias y radio de plegado.</p>}
-    <output>Necesito {qty} soportes de {material.toLowerCase()} de {mm} mm, cortados y plegados. {drawing?"Adjunto la revisión B para evaluar.":"¿A quién le envío el plano?"}</output>
+    <output>Necesito {qty} soportes de {material.toLowerCase()} de {mm} mm, cortados y plegados. Terminación · {finish}. {drawing?"Adjunto la revisión B para evaluar.":"¿A quién le envío el plano?"}</output>
   </>;
 }
 
@@ -91,6 +93,7 @@ function Works(){
       <button onClick={()=>{sequence.stop();setCut(100)}}>Proyecto</button>
     </div>
     <div className={s.caption}><output>{name} · {size}</output><button onClick={()=>{sequence.stop();gallery.current?.showModal()}}>Ampliar</button></div>
+    <button className={s.clear} onClick={async()=>{const {saveSheet}=await import("../../../components/worksheet");await saveSheet("Antecedente de obra", [name,works[i][0]+" · "+size,"Ejemplo para preparar una licitación","Datos que debe confirmar el responsable","• Ubicación, fecha y comitente","• Alcance contratado y tareas ejecutadas","• Responsable técnico y matrícula","• Certificado de recepción y permisos para publicar"].join("\n"))}}>Preparar ficha de obra</button>
     <dialog className={s.gallery} ref={gallery} aria-label="Galería de MR Ingeniería">
       <button onClick={()=>gallery.current?.close()}>Cerrar</button>
       <img src={media+key+(cut<50?1:0)+".webp"} alt={name} width="760" height="450" loading="lazy"/>
@@ -110,6 +113,7 @@ const parts=[
  ["Estator","La ficha del equipo reúne los datos del bobinado y la documentación del fabricante.",72,33],
 ] as const;
 function Motor(){
+  const [serial,setSerial]=useState("R-210");
   const [index,show]=useState(0);
   const [open,setOpen]=useState(true);
   return <>
@@ -123,7 +127,8 @@ function Motor(){
       {parts.map(([label],i)=><button key={label} aria-pressed={index===i} onClick={()=>{show(i);setOpen(true)}}>{label}</button>)}
       <button className={s.assemble} onClick={()=>setOpen(!open)}>{open?"Ensamblar":"Desarmar"}</button>
     </div>
-    <output><strong>{parts[index][0]}</strong> · {parts[index][1]}</output>
+    <label>Serie de ejemplo<select value={serial} onChange={e=>setSerial(e.target.value)}><option>R-210</option><option>R-211</option><option>Sin placa</option></select></label>
+    <output><strong>{serial==="Sin placa"?"Solicitar foto y medidas a posventa":serial+" / "+["RD","RT","ES"][index]+" · "+parts[index][0]}</strong> · {parts[index][1]}</output>
   </>;
 }
 
@@ -168,7 +173,8 @@ function Cart(){
   }
   const list=catalog.map((label,i)=>({label,i})).filter(x=>clean(x.label).includes(clean(term)));
   return <>
-    <label>Buscar por nombre o código<input type="search" value={term} placeholder="Ej. AR-300" onChange={e=>search(e.target.value)}/></label>
+    <label>Buscar por nombre o código<input type="search" list="referencias-demo" value={term} placeholder="Ej. AR-300" onChange={e=>search(e.target.value)}/></label>
+    <datalist id="referencias-demo">{catalog.map(item=><option value={item} key={item}/>)}</datalist>
     <details className={s.bulk}><summary>Armar un pedido desde una lista</summary>
     <label>Un código por línea. Si se repite, sumamos otra unidad.
     <textarea maxLength={460} rows={3} value={batch} onChange={e=>{fill(e.target.value);warn("")}} placeholder={"AR300\nGD-700 R2"}/></label>
@@ -190,6 +196,11 @@ function Route(){
   const [stage,setStage]=useState(0);
   const [to,select]=useState(0);
   const [load,setLoad]=useState(4);
+  const [mass,weigh]=useState("150"),[height,measure]=useState("120")
+  const valid=+mass>0&&+height>0&&+height<=250&&+mass<=3000
+  const volume=120*100*(+height)/5000
+  const billable=load*Math.max(volume,+mass)
+  const extra=Math.max(0,billable-load*300)*40
   const base=[90000,165000,126000][to];
   const money=(n:number)=>"$ "+n.toLocaleString("es-AR");
   const {path,km}=trips[to];
@@ -209,9 +220,13 @@ function Route(){
     <div className={s.credits}>Natural Earth · OSRM · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></div>
     <label>Destino desde Buenos Aires<select value={to} onChange={e=>{sequence.stop();setStage(0);select(+e.target.value)}}>{routes.map((r,i)=><option key={r} value={i}>{r}</option>)}</select></label>
     <label>Pallets · {load}<input type="range" min="1" max="12" value={load} onChange={e=>{sequence.stop();setStage(0);setLoad(+e.target.value)}}/></label>
-    <button className={s.clear} onClick={()=>sequence.run([()=>setStage(1),()=>setStage(2)],2600)} disabled={stage===1}>Simular entrega</button>
+    <details><summary>Calcular por peso y volumen</summary>
+    <p>Pallet de 120 × 100 cm. En este ejemplo se usa un divisor de 5.000 cm³/kg.</p>
+    <div className={s.fields}><label>Alto (cm)<input type="number" min="1" max="250" value={height} onChange={e=>{sequence.stop();setStage(0);measure(e.target.value)}}/></label><label>Peso (kg)<input type="number" min="1" max="3000" value={mass} onChange={e=>{sequence.stop();setStage(0);weigh(e.target.value)}}/></label></div>
+    {valid&&<p>Volumétrico por pallet · {+volume.toFixed(2)} kg. Se factura el mayor entre peso real y volumétrico. Exceso sobre 300 kg por pallet a $40/kg.</p>}</details>
+    <button className={s.clear} onClick={()=>sequence.run([()=>setStage(1),()=>setStage(2)],2600)} disabled={stage===1||!valid}>Simular entrega</button>
     <div role="status">{["Listo para retirar","En tránsito a "+routes[to],"Entregado en "+routes[to]][stage]}</div>
-    <output>{km} km aprox. · {money(base+load*12000)} ARS · Tarifa ficticia<br/>{money(base)} de base + $ 12.000 por pallet.</output>
+    <output>{valid?<>{km} km aprox. · {money(base+load*12000+extra)} ARS · Tarifa ficticia<br/>{money(base)} de base + $ 12.000 por pallet. Peso facturable total · {+billable.toFixed(2)} kg. Exceso · {money(extra)}.</>:"Revisá el alto (1 a 250 cm) y el peso (1 a 3000 kg)."}</output>
   </>;
 }
 

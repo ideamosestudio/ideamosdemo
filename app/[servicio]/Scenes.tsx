@@ -158,8 +158,7 @@ export function Property() {
           <>
             <Tabs label="Horario de visita" items={["Mañana", "Tarde"]} index={slot} onPick={time} />
             <span aria-live="polite">
-              “Quiero visitar la casa de Palermo, ref. P–106, por la {slot ? "tarde" : "mañana"}”. Simulación
-              sin envío.
+              “Quiero visitar la casa de Palermo, ref. P–106, por la {slot ? "tarde" : "mañana"}”. Simulación sin envío. El asesor recibe la referencia P–106 y la franja elegida junto al mensaje.
             </span>
           </>
         )}
@@ -336,8 +335,10 @@ export function Calendar() {
     ["Dermatología", "Belgrano", "10:15", "12:30"],
   ];
   const [coverage,filter]=useState(0);
-  const [name, zone, ...first] = rows[type];
-  const slots = doctor ? ["15:15", "17:45"] : first;
+  const [branch,chooseBranch]=useState(0)
+  const [name, main, ...first] = rows[type];
+  const zone=branch?"Recoleta":main;
+  const slots = branch ? (doctor?["16:00","18:30"]:["08:30","13:45"]):doctor ? ["15:15", "17:45"] : first;
   return (
     <div className={s.agenda}>
       <label>
@@ -383,6 +384,7 @@ export function Calendar() {
           ))}
         </select>
       </label>
+      <label>Sede<select value={branch} onChange={e=>{chooseBranch(+e.target.value);set("");confirm(false)}}><option value="0">{main}</option><option value="1">Recoleta</option></select></label>
       <b>{zone} · Abril 2027 · Demo</b>
       <Tabs
         label="Día disponible"

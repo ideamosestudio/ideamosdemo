@@ -1,4 +1,5 @@
 "use client";
+import Instrument, { Save, type Feed, type Channel } from "./Instrument";
 import Studio from "../../components/studio/Studio";
 import Workshop from "../../components/Workshop";
 
@@ -9,13 +10,7 @@ import s from "./tools.module.css";
 import lab from "../[servicio]/lab.module.css";
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const items = [
-  [
-    "brief",
-    "Brief para tu web",
-    "¿Qué tendría que lograr tu web?",
-    "diseno-web-para-pymes",
-    "Planificar mi web",
-  ],
+  ["brief", "Brief para tu web", "¿Qué tendría que lograr tu web?", "diseno-web-para-pymes", "Planificar mi web"],
   ["auditoria", "Auditor de HTML", "¿Qué falta en el código de tu web?", "rediseno-web", "Evaluar un rediseño"],
   ["ads", "Inversión en Ads", "¿Cuánto podés pagar por una venta?", "agencia-google-ads", "Revisar mi campaña"],
   [
@@ -40,7 +35,7 @@ const items = [
     "Evaluar mi posicionamiento",
   ],
 ];
-function Brief() {
+function Brief({ send }: Channel) {
   const labels = [
     "¿Qué vendés y a quién?",
     "¿Qué querés que haga el visitante?",
@@ -49,22 +44,65 @@ function Brief() {
     "Plazo e inversión estimados",
   ];
   const [values, set] = useState(labels.map(() => ""));
-  const [feedback,notify]=useState("");
-  const storageKey="ideamos:brief-local-v1";
-  function draft(action:"save"|"load"|"clear"){
-   try{
-     if(action==="save"){localStorage.setItem(storageKey,JSON.stringify(values));notify("Borrador guardado en este navegador.")}
-     if(action==="load"){const raw=localStorage.getItem(storageKey);if(!raw){notify("No hay un borrador guardado.");return}
-       const data:unknown=JSON.parse(raw);if(!Array.isArray(data)||data.length!==labels.length||!data.every(x=>typeof x==="string"&&x.length<=600))throw Error();
-       if(values.some(Boolean)&&!window.confirm("¿Reemplazar las respuestas actuales por el borrador?"))return;
-       set(data);notify("Recuperamos tu borrador.")}
-     if(action==="clear"){localStorage.removeItem(storageKey);notify("Borrador eliminado del navegador.")}
-   }catch{notify("No pudimos acceder al almacenamiento del navegador. Podés guardar un PDF.")}
+  const filled = values.filter((v) => v.trim()).length;
+  useEffect(
+    () =>
+      send?.({
+        values: [],
+        value: filled + " de 5",
+        fraction: filled / 5,
+        label: "Tu proyecto",
+        detail: filled === 5 ? "Listo para descargar" : "Respuestas completas",
+      }),
+    [filled, send],
+  );
+  const [feedback, notify] = useState("");
+  const storageKey = "ideamos:brief-local-v1";
+  function draft(action: "save" | "load" | "clear") {
+    try {
+      if (action === "save") {
+        localStorage.setItem(storageKey, JSON.stringify(values));
+        notify("Borrador guardado en este navegador.");
+      }
+      if (action === "load") {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) {
+          notify("No hay un borrador guardado.");
+          return;
+        }
+        const data: unknown = JSON.parse(raw);
+        if (
+          !Array.isArray(data) ||
+          data.length !== labels.length ||
+          !data.every((x) => typeof x === "string" && x.length <= 600)
+        )
+          throw Error();
+        if (values.some(Boolean) && !window.confirm("¿Reemplazar las respuestas actuales por el borrador?"))
+          return;
+        set(data);
+        notify("Recuperamos tu borrador.");
+      }
+      if (action === "clear") {
+        localStorage.removeItem(storageKey);
+        notify("Borrador eliminado del navegador.");
+      }
+    } catch {
+      notify("No pudimos acceder al almacenamiento del navegador. Podés guardar un PDF.");
+    }
   }
   const text = labels.map((q, i) => q + "\n" + (values[i].trim() || "Por definir")).join("\n\n");
   return (
     <>
-      <div className={s.progress}><progress aria-label="Respuestas completadas" value={values.filter(v=>v.trim()).length} max={labels.length}/><span>{values.filter(v=>v.trim()).length} de {labels.length} respuestas</span></div>
+      <div className={s.progress}>
+        <progress
+          aria-label="Respuestas completadas"
+          value={values.filter((v) => v.trim()).length}
+          max={labels.length}
+        />
+        <span>
+          {values.filter((v) => v.trim()).length} de {labels.length} respuestas
+        </span>
+      </div>
       {labels.map((q, i) => (
         <label key={q}>
           {q}
@@ -97,22 +135,47 @@ function Brief() {
       >
         Guardar como PDF
       </button>
-      <details className={s.draft}><summary>Seguir en otro momento</summary>
-      <p>Si elegís guardar, las respuestas quedan en este navegador hasta que las borres. Evitá hacerlo en un equipo compartido.</p>
-      <button onClick={()=>draft("save")} disabled={!values.some(v=>v.trim())}>Guardar en este equipo</button>
-      <button onClick={()=>draft("load")}>Recuperar borrador</button>
-      <button onClick={()=>draft("clear")}>Borrar borrador</button>
-      <p role="status">{feedback}</p></details>
+      <details className={s.draft}>
+        <summary>Seguir en otro momento</summary>
+        <p>
+          Si elegís guardar, las respuestas quedan en este navegador hasta que las borres. Evitá hacerlo en un
+          equipo compartido.
+        </p>
+        <button onClick={() => draft("save")} disabled={!values.some((v) => v.trim())}>
+          Guardar en este equipo
+        </button>
+        <button onClick={() => draft("load")}>Recuperar borrador</button>
+        <button onClick={() => draft("clear")}>Borrar borrador</button>
+        <p role="status">{feedback}</p>
+      </details>
     </>
   );
 }
-function Compare() {
-  const [a, choose] = useState(["", "", ""]);
-  const options = [
-    ["¿Tenés WordPress?", "Sí, quiero conservarlo", "No necesito conservarlo"],
-    ["Servidor y actualizaciones", "Tengo soporte técnico", "Prefiero un servicio alojado"],
-    ["Operación", "Necesito reglas a medida", "Me sirven las funciones estándar"],
-  ];
+const options = [
+  ["¿Tenés WordPress?", "Sí, quiero conservarlo", "No necesito conservarlo"],
+  ["Servidor y actualizaciones", "Tengo soporte técnico", "Prefiero un servicio alojado"],
+  ["Operación", "Necesito reglas a medida", "Me sirven las funciones estándar"],
+];
+function Compare({ send, initial }: Channel) {
+  const [a, choose] = useState(initial ?? ["", "", ""]);
+  const total = a.filter(Boolean).length;
+  useEffect(() => {
+    const count = a.filter((v) => v === "1").length;
+    send?.({
+      values: a,
+      label: "Criterios resueltos",
+      value: total + " de 3",
+      fraction: total / 3,
+      detail: total === 3 ? (count >= 2 ? "Evaluá WooCommerce" : "Evaluá Tiendanube") : "Respondé para comparar",
+      report:
+        total === 3
+          ? [
+              ...options.map(([q, ...opts], i) => q + " · " + opts[+a[i] - 1]),
+              count >= 2 ? "Evaluá WooCommerce" : "Evaluá Tiendanube",
+            ].join("\n")
+          : undefined,
+    });
+  }, [send, a, total]);
   const woo = a.filter((v) => v === "1").length >= 2;
   return (
     <>
@@ -147,10 +210,18 @@ function Compare() {
   );
 }
 export default function Tools() {
+  const [stats, send] = useState<Feed>();
+  const [revision, bump] = useState(0);
+  const [snapshot, restore] = useState<string[]>();
+  const channel = { send, initial: snapshot };
   const [i, select] = useState(0),
     [copied, copy] = useState(false);
   useEffect(() => {
     const sync = () => {
+      if (location.hash === "#propuesta-inicial") return;
+      if(location.hash!=="#brief")send(undefined);
+      restore(undefined);
+      bump((r) => r + 1);
       select(
         Math.max(
           0,
@@ -163,16 +234,25 @@ export default function Tools() {
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);
+  const feed =
+    i === 0 && !stats
+      ? { values: [], value: "0 de 5", fraction: 0, label: "Tu proyecto", detail: "Respuestas completas" }
+      : stats;
   const [, label, title, path, cta] = items[i];
   return (
     <main id="inicio" data-native-scroll className={s.page}>
       <header>
-        <img className={s.desk} alt="" src={base+"/media/blog/materiales.webp"} fetchPriority="high"/>
-        <small>Ideamos / Recursos gratuitos</small>
+        <img className={s.desk} alt="" src={base + "/media/blog/materiales.webp"} fetchPriority="high" />
+        <small>Herramientas gratuitas de Ideamos</small>
         <h1>
-          Antes de invertir<em>.</em>
+          Ideamos <em>Lab</em>
         </h1>
-        <a href="#propuesta-inicial" style={{display:"inline-block",color:"#ff853e",paddingBlock:12,fontWeight:700}}>Armar mi presupuesto</a>
+        <a
+          href="#propuesta-inicial"
+          style={{ display: "inline-block", color: "#ff853e", paddingBlock: 12, fontWeight: 700 }}
+        >
+          Armar mi presupuesto
+        </a>
         <nav aria-label="Elegir herramienta">
           {items.map(([key, name], n) => (
             <a key={key} id={key} href={"#" + key} aria-current={n === i ? "page" : undefined}>
@@ -186,25 +266,7 @@ export default function Tools() {
           <div>
             <small>{label}</small>
             <h2>{title}</h2>
-            <img
-              className={s.art} data-light={i===3}
-              src={
-                base +
-                "/media/" +
-                [
-                  "industrial-consulta",
-                  "rediseno/monitor-640",
-                  "servicios/ads",
-                  "industrial-store",
-                  "servicios/sistemas",
-                  "industrial-busqueda",
-                ][i] +
-                ".webp"
-              }
-              alt=""
-              width="320"
-              height="210"
-            />
+            <Instrument feed={feed} index={i} />
             <p>
               {
                 [
@@ -216,12 +278,8 @@ export default function Tools() {
                   "Separá lo que ya verificaste de lo que falta probar en Google y en los asistentes de IA.",
                 ][i]
               }{" "}
-              Si compartís el enlace, la otra persona verá la herramienta sin tus datos.
             </p>
-            <a href={base + "/" + path + "/"}>
-              {cta}
-
-            </a>
+            <a href={base + "/" + path + "/"}>{cta}</a>
             <button
               onClick={async () => {
                 try {
@@ -232,39 +290,55 @@ export default function Tools() {
                 }
               }}
             >
-              {copied ? "Enlace copiado" : "Copiar enlace"}
+              {copied ? "Enlace copiado" : "Copiar enlace sin datos"}
             </button>
           </div>
           <div hidden={i !== 0} className={lab.card}>
-            <Brief />
+            <Brief send={i === 0 ? send : undefined} />
           </div>
-          {i === 1 ? (
-            <div className={lab.card}>
-              <LocalReview />
+          {i > 0 && (
+            <div className={s.panel}>
+              <div key={i + "-" + revision}>
+                {i === 1 ? (
+                  <div className={lab.card}>
+                    <LocalReview send={send} />
+                  </div>
+                ) : i === 2 ? (
+                  <Calculator kind="ads" {...channel} />
+                ) : i === 3 ? (
+                  <div className={lab.card}>
+                    <Compare {...channel} />
+                    <Workshop compact id="tiendas" />
+                  </div>
+                ) : i === 4 ? (
+                  <div className={lab.card}>
+                    <Manual {...channel} />
+                  </div>
+                ) : i === 5 ? (
+                  <div>
+                    <Audit {...channel} />
+                    <p>
+                      Para evaluar IA, repetí una consulta sin nombrar tu marca y verificá si cita tu URL y si
+                      reproduce tus condiciones correctamente. La prueba es manual.
+                    </p>
+                  </div>
+                ) : null}
+              </div>
+              <Save
+                key={i}
+                id={items[i][0]}
+                title={label}
+                feed={feed}
+                restore={(v) => {
+                  restore(v);
+                  bump((r) => r + 1);
+                }}
+              />
             </div>
-          ) : i === 2 ? (
-            <Calculator kind="ads" />
-          ) : i === 3 ? (
-            <div className={lab.card}>
-              <Compare />
-              <Workshop compact id="tiendas" />
-            </div>
-          ) : i === 4 ? (
-            <div className={lab.card}>
-              <Manual />
-            </div>
-          ) : i === 5 ? (
-            <div>
-              <Audit />
-              <p>
-                Para evaluar IA, repetí una consulta sin nombrar tu marca y verificá si cita tu URL y si
-                reproduce tus condiciones correctamente. La prueba es manual.
-              </p>
-            </div>
-          ) : null}
+          )}
         </div>
       </section>
-      <Studio topic="herramientas"/>
+      <Studio key={i} topic="herramientas" context={["pymes", "rediseno", "ads", "woocommerce", "ia", "seo"][i]} />
     </main>
   );
 }

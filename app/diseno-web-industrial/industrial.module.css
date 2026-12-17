@@ -756,3 +756,9 @@
 }
 .page .hero .art:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 74% 54%,#ff702329,transparent 42%),linear-gradient(115deg,transparent 35%,#fff1 49%,transparent 58%);mask-image:radial-gradient(closest-side,#000 50%,transparent);mix-blend-mode:screen}
 @media(prefers-reduced-motion:no-preference) and (min-width:960px){.page:not([data-lite]) .hero .art:after{animation:lightPass 5s ease-out both}@keyframes lightPass{from{transform:translateX(-24%);opacity:0}48%{opacity:1}to{transform:translateX(12%);opacity:.38}}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.page .hero .art:not(:has([data-open=true])):hover:after{background:radial-gradient(circle at var(--spot-x,60%) var(--spot-y,45%),#ffdfb650,transparent 31%);mix-blend-mode:screen;animation:none}
+.page .scope:has(details[open]) .assembly picture img{animation:none;transition:filter .4s,translate .4s;filter:brightness(.66)}
+.page .scope:has(details:nth-of-type(1)[open]) .assembly picture:first-child img,.page .scope:has(details:nth-of-type(2)[open]) .assembly picture:nth-child(2) img,.page .scope:has(details:nth-of-type(3)[open]) .assembly picture:nth-child(3) img{filter:brightness(1.23) drop-shadow(0 0 17px #ff681d88)}
+}
+.page #opciones{scroll-margin-top:125px}

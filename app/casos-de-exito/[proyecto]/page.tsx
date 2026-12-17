@@ -1,3 +1,4 @@
+import {CaseAngle,CaseInvite} from "../../../components/CaseAngle";
 import Studio from "../../../components/studio/Studio";
 import CaseReading from "../../../components/CaseReading";
 import CaseLens from "../../../components/CaseLens";
@@ -108,19 +109,8 @@ export default async function Page(props: Props) {
         <CaseLens slug={p.slug} name={p.name} image={asset("/portfolio/assets/cover-"+p.image+".webp")}/>
         <section className={s.director} id="recorrido">
           <div>
-            <small>Dirección de arte</small>
-            <h2>
-              De escritorio a celular<em>.</em>
-            </h2>
-            <p>{caption}</p>
-            <div className={s.palette}>
-              {[ink, accent].map((c) => (
-                <span key={c}>
-                  <i style={{ background: c }} />
-                  {c}
-                </span>
-              ))}
-            </div>
+            <CaseAngle slug={p.slug}/>
+            <details className={s.direction}><summary>Dirección de arte</summary><p>{caption}</p></details>
             <ol>
               {steps.map((t) => (
                 <li key={t}>
@@ -128,6 +118,7 @@ export default async function Page(props: Props) {
                 </li>
               ))}
             </ol>
+            <CaseInvite slug={p.slug}/>
           </div>
           <video
             aria-label={"Montaje de capturas de " + p.name + " en escritorio y celular"}

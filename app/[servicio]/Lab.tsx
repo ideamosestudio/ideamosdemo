@@ -1,4 +1,5 @@
 "use client";
+import type {Channel} from "../herramientas/Instrument";
 import { useEffect, useState } from "react";
 import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
 import ContactLeadForm from "../../components/ContactLeadForm";
@@ -44,7 +45,7 @@ const scenarios = {
     title: "¿Cuánto te queda de cada carrito?",
     tag: "Margen por pedido",
     body: "Simulá una venta en pesos. Si absorbés el envío o cambiás la comisión del medio de pago, el resultado también cambia.",
-    fields: ["Precio cobrado ($)", "Costo del producto ($)", "Comisión (%)", "Envío a tu cargo ($)"],
+    fields: ["Precio de lista ($)", "Costo del producto ($)", "Comisión (%)", "Envío a tu cargo ($)"],
     initial: [85000, 48000, 6, 5000],
     note: "Margen estimado. Incluí impuestos, devoluciones y gastos proporcionales en otros costos. La comisión se calcula sobre el precio cobrado.",
   },
@@ -65,11 +66,13 @@ const scenarios = {
     note: "Estimación semanal. Incluí el tiempo de espera en el que el equipo queda ocupado. Para decidir la inversión también hay que sumar implementación, licencias y consumo.",
   },
 };
-export function Calculator({ kind }: { kind: keyof typeof scenarios }) {
+export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios } & Channel) {
   const config = scenarios[kind];
-  const [values, set] = useState(() => config.initial.map(String));
-  const [a, b, c, d] = values.map(Number);
-  const [extra, change] = useState(kind === "ads" ? ["80000", "25"] : ["0", "0"]);
+  const [values, set] = useState(() => initial?.slice(0,4)??config.initial.map(String));
+  const [list,b,c,d]=values.map(Number);
+  const [cut,discount]=useState("0")
+  const a=kind==="woocommerce"?list*(1-Number(cut)/100):list
+  const [extra, change] = useState(initial?.slice(4)??(kind === "ads" ? ["80000", "25"] : ["0", "0"]));
   const [x, y] = extra.map(Number);
   const extraOk =
     extra.every((v) => v.trim() !== "" && Number.isFinite(+v) && +v >= 0 && +v <= 999999999) &&
@@ -78,7 +81,7 @@ export function Calculator({ kind }: { kind: keyof typeof scenarios }) {
     kind === "ads"
       ? ["Margen por venta ($)", "Consultas útiles que compran (%)"]
       : ["Publicidad por venta ($)", "Otros costos por venta ($)"];
-  const valid =
+  const valid =cut!==""&&+cut>=0&&+cut<=100&&
     values.every(
       (v, i) =>
         v.trim() !== "" &&
@@ -91,6 +94,11 @@ export function Calculator({ kind }: { kind: keyof typeof scenarios }) {
   const clicks = b ? a / b : 0,
     contacts = (clicks * c) / 100,
     qualified = (contacts * d) / 100;
+  useEffect(()=>{if(!send)return
+  const ok=valid&&extraOk
+  const summary=ok?num(qualified)+" consultas útiles · "+num(qualified*y/100)+" ventas estimadas":"Revisá los importes"
+  send({values:[...values,...extra],label:"Consultas útiles",value:ok?num(qualified):"—",fraction:ok?c*d/10000:0,detail:ok?num(clicks)+" clics · "+num(contacts)+" consultas · "+num(qualified*y/100)+" ventas":summary,report:ok?[...config.fields.map((q,i)=>q+" · "+values[i]),"Margen por venta · "+money(x),"Cierre · "+y+"%",summary,"Margen estimado después de pauta, antes de honorarios · "+money(qualified*y*x/100-a)].join("\n"):undefined})
+  },[send,values,extra,valid,extraOk,qualified,clicks,contacts,c,d,y,x,a,config])
   const profit = a - b - (a * c) / 100 - d - x - y;
   const saved = (a * (b - c)) / 60 - d;
   return (
@@ -115,6 +123,7 @@ export function Calculator({ kind }: { kind: keyof typeof scenarios }) {
           </label>
         ))}
       </div>
+      {kind==="woocommerce"&&<label>Descuento sobre el precio de lista (%)<input type="number" min="0" max="100" value={cut} onChange={e=>discount(e.target.value)}/></label>}
       {kind !== "ia" && (
         <div className={s.fields}>
           {more.map((label, i) => (
@@ -155,7 +164,7 @@ export function Calculator({ kind }: { kind: keyof typeof scenarios }) {
               ))}
             </div>
             <span>
-              Producto {money(b)} · Comisión {money((a * c) / 100)} · Envío {money(d)} · Extras {money(x + y)}
+              Cobrado {money(a)} · Producto {money(b)} · Comisión {money((a * c) / 100)} · Envío {money(d)} · Extras {money(x + y)}
             </span>
             <strong>{money(profit)}</strong>
             {profit < 0
@@ -253,7 +262,7 @@ export function Calculator({ kind }: { kind: keyof typeof scenarios }) {
                 config.tag.toLowerCase() +
                 ". " +
                 config.fields.map((label, i) => label + " " + values[i]).join(" · ") +
-                (kind === "ia" ? "" : " · " + more.map((label, i) => label + " " + extra[i]).join(" · ")),
+                (kind==="woocommerce"?" · Descuento "+cut+"%":"") + (kind === "ia" ? "" : " · " + more.map((label, i) => label + " " + extra[i]).join(" · ")),
             )
           }
           target="_blank"
@@ -417,9 +426,10 @@ const checks = [
     "Vinculá cada consulta con su página de origen y su resultado comercial.",
   ],
 ];
-export function Audit() {
-  const [marked, set] = useState<boolean[]>(checks.map(() => false));
+export function Audit({send,initial}:Channel={}) {
+  const [marked, set] = useState<boolean[]>(checks.map((_,i) => initial?.[i]==="1"));
   const count = marked.filter(Boolean).length;
+  useEffect(()=>send?.({values:marked.map(v=>v?"1":"0"),label:"Comprobaciones",value:count+" de 4",fraction:count/4,detail:"Verificadas por vos",report:checks.map(([q,action],i)=>q+" · "+(marked[i]?"Verificado":action)).join("\n")}),[marked,count,send])
   return (
     <div className={s.card}>
       <small>Autoevaluación · {count} de 4</small>
@@ -464,22 +474,29 @@ const states = [
   ["Depósito", "Lista para retirar", "El taller terminó el trabajo. Registrá la entrega.", "Registrar entrega"],
   ["Administración", "Entregada", "El pedido está listo para conciliar con la factura.", "Reiniciar demo"],
 ];
-export function Manual() {
-  const [data, set] = useState(["150", "8", "7000", "350000", "10000", "60"]);
-  const [orders, minutes, cost, setup, monthly, rate] = data.map(Number);
-  const hours = (orders * minutes) / 60;
-  const net = (hours * cost * rate) / 100 - monthly;
-  return (
-    <div className={s.manual}>
-      <h3>¿Cuánto cuesta la doble carga?</h3>
-      {[
+  const labels=[
         "Pedidos por mes",
         "Minutos extra por pedido",
         "Costo por hora ($)",
         "Inversión inicial ($)",
         "Licencias por mes ($)",
         "Tiempo recuperable (%)",
-      ].map((t, i) => (
+      ]
+export function Manual({send,initial}:Channel={}) {
+  const [data, set] = useState(initial??["150", "8", "7000", "350000", "10000", "60"]);
+  const [orders, minutes, cost, setup, monthly, rate] = data.map(Number);
+  const hours = (orders * minutes) / 60;
+  const net = (hours * cost * rate) / 100 - monthly;
+  useEffect(()=>{if(!send)return
+  const ok=data.every(v=>v.trim()&&+v>=0&&+v<=9999999)&&Number.isInteger(orders)&&rate<=100
+  const detail=ok?num(hours*rate/100)+" h recuperables al mes":"Revisá los valores"
+  send({values:data,label:"Carga duplicada al mes",value:ok?num(hours)+" h":"—",detail,fraction:ok?rate/100:0,report:ok?[...labels.map((q,i)=>q+" · "+data[i]),detail,"Ahorro neto mensual · "+money(net),"Saldo estimado del primer año · "+money(net*12-setup),net>0?"Recupero en "+Math.ceil(setup/net)+" meses":"Sin recupero estimado"].join("\n"):undefined})
+  },[send,data,hours,rate,orders,net,setup])
+
+  return (
+    <div className={s.manual} data-hours={send?"lab":undefined}>
+      <h3>{send?"Tu operación mensual":"¿Cuánto cuesta la doble carga?"}</h3>
+      {labels.map((t, i) => (
         <label key={t}>
           {t}
           <input
@@ -516,6 +533,10 @@ function Board() {
   const [step, set] = useState(0);
   const [area, status, note, action] = states[step];
   const [view, show] = useState(0);
+  const [role,changeRole]=useState("Responsable")
+  const [connection,link]=useState("Depósito")
+  const allowed=role==="Responsable" ||role===area
+
   const ledger = [
     "Venta · " + status,
     "Stock libre · " + (step ? "0" : "500") + " unidades",
@@ -561,7 +582,12 @@ function Board() {
               ? "500 en depósito"
               : "500 entregadas · 0 pendientes"}
       </p>
-      <button onClick={() => set((step + 1) % states.length)}>
+      <details><summary>Probar permisos e integraciones</summary>
+        <label>Perfil<select value={role} onChange={e=>changeRole(e.target.value)}>{["Responsable","Ventas","Taller","Depósito","Administración"].map(r=><option key={r}>{r}</option>)}</select></label>
+        <label>Sistema conectado<select value={connection} onChange={e=>link(e.target.value)}><option>Depósito</option><option>Facturación</option></select></label>
+        <p>{connection==="Depósito"?ledger[1]:step===3?"Orden entregada. Se puede conciliar la factura.":"Facturación espera la confirmación de entrega."} · Simulación local</p></details>
+        {!allowed&&<p role="status">Esta acción requiere el perfil de {area} o Responsable.</p>}
+      <button disabled={!allowed} onClick={() => set((step + 1) % states.length)}>
         {action}
       </button>
     </div>

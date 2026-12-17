@@ -9,7 +9,10 @@ const logos: Record<string,string> = {
   "krk-latinoamericana":"krk", almat:"almat", redmix:"redmix", cylsa:"cyl", "mr-ingenieria-estructural":"mr",
 };
 
-export default function BrandCarousel() {
+export default function BrandCarousel({sector=""}:{sector?:string}) {
+ const first:Record<string,string[]>={metalurgicas:["almat","krk"],constructoras:["redmix","mr"],"fabricantes-de-maquinaria":["krk","cyl"],"empresas-de-ingenieria":["mr","krk"],"proveedores-industriales":["cyl","krk"],logistica:["cyl","redmix"]};
+ const rank=(id:string)=>first[sector]?.indexOf(logos[id])??-1;
+ const ordered=[...projects].sort((a,b)=>(rank(a.image)<0?9:rank(a.image))-(rank(b.image)<0?9:rank(b.image)));
   const strip = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -62,7 +65,7 @@ export default function BrandCarousel() {
         onTouchEnd={()=>setTouching(false)} onTouchCancel={()=>setTouching(false)}
         onScroll={()=>{if(touching) setPaused(true);}}>
         {[false,true].map(copy=><div key={String(copy)} className={s.line} aria-hidden={copy || undefined}>
-          {projects.map(project=>{
+          {ordered.map(project=>{
             const logo=logos[project.image];
             return <a key={logo} data-logo={logo} href={base+"/casos-de-exito/"+project.image+"/"} tabIndex={copy?-1:0}
               aria-label={"Ver caso de "+project.name+(logo==="mr"?" Estructural":"")} onFocus={event=>{

@@ -1,3 +1,4 @@
+import More from "../../components/More";
 import workshopStyle from "../../components/workshop-service.module.css";
 import Workshop from "../../components/Workshop";
 import Agreement from "../../components/Agreement";
@@ -35,7 +36,7 @@ export default function Redesign(){
     <main id="inicio" className={s.page} data-native-scroll data-sector="rediseno">
       <header id="hero" className={s.hero}><div className={s.grid}>
         <div><h1 className={s.label}>Rediseño de páginas web</h1>
-          <p className={s.headline}>Tu negocio<br/>creció.<br/><em>¿Y tu web?</em></p>
+          <p className={s.headline}>Tu empresa cambió.<br/><em>¿Y tu web?</em></p>
           <p>Rediseñamos tu sitio para que se entienda qué ofrecés y cómo pedir presupuesto. Antes de cambiarlo, revisamos qué páginas ya te traen clientes.</p>
           <QuickReview/>
         </div>
@@ -48,10 +49,10 @@ export default function Redesign(){
       <nav className={s.jump} aria-label="En esta página"><div className={s.wrap}>
         <a href="#orientacion">¿Necesito renovar?</a><a href="#redmix">Antes y después</a><a href="#precios">Precios</a><a href="#migracion">Migración y SEO</a><a href="#revision">Diagnóstico</a>
       </div></nav>
-      <Signs/>
-      <Guide/>
       <Compare/>
-      <Projects/>
+      <Guide/>
+      <More label="Señales de que tu web necesita cambios"><Signs/></More>
+      <More label="Ver otros proyectos de rediseño"><Projects/></More>
       <Voices/>
       <section id="precios"><div className={s.wrap}>
         <p className={s.label}>Inversión y plazos</p><h2>¿Cuánto cuesta renovar una web en Argentina?</h2>
@@ -62,7 +63,7 @@ export default function Redesign(){
         <a className={s.textLink} href={base+"/blog/seo/renovacion-de-sitio-web-2026-seo-conversiones/"}>Qué revisar antes de renovar tu web</a>
       </div></section>
       <Migration/>
-      <SearchDemo/>
+      <More label="Cómo leen tu web los asistentes de IA"><SearchDemo/></More>
       <Workshop layout={workshopStyle.sheet} id="rediseno"/>
       <Agreement kind={"rediseno"}/>
       <section><div className={s.grid}><div><p className={s.label}>Preguntas frecuentes</p><h2>Qué revisar antes de cambiar tu web.</h2>

@@ -369,3 +369,13 @@
  .page[data-service] .hero .plate img{transition:scale 1.25s cubic-bezier(.22,.7,.25,1)}
  .page[data-service] .hero:has(.actions a:is(:hover,:focus-visible)) .plate img{scale:1.025}
 }
+
+@media(max-width:760px){
+.page[data-service] .work .pair{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#ff681d #8884;padding-bottom:17px;max-width:100%;margin-inline:0}
+.page[data-service] .work .pair>a{flex:0 0 86%;min-width:0;scroll-snap-align:start}
+.page[data-service] .work .pair>a:focus-visible{outline-offset:-3px}
+.page[data-service] .work .wrap{min-width:0}
+.page[data-service] .work .pair>a p{font-size:16px}
+.page[data-service] .toc{position:relative;top:auto}
+.page[data-service] .hero .wrap h1{text-wrap:balance}
+}

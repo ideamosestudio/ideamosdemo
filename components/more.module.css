@@ -1,0 +1,62 @@
+details.fold[data-deeper] {
+  background: #f8f7f4;
+  color: #141414;
+  border: 0;
+  border-block: 1px solid #19191920;
+  padding: 0;
+  margin: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+}
+details.fold[data-deeper] + details.fold[data-deeper] {
+  border-top: 0;
+}
+details.fold[data-deeper] > summary {
+  cursor: pointer;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  font:
+    700 clamp(18px, 1.8vw, 26px) / 1.2 "Gilroy ExtraBold",
+    Arial,
+    sans-serif;
+  text-align: left;
+  letter-spacing: -0.025em;
+  padding: 26px max(6vw, (100vw - 1160px)/2);
+  margin: 0;
+  min-height: 72px;
+  color: inherit;
+}
+details.fold[data-deeper] > summary::-webkit-details-marker {
+  display: none;
+}
+details.fold[data-deeper] > summary:before {
+  content: none;
+}
+details.fold[data-deeper] > summary:after {
+  content: "";
+  width: 17px;
+  height: 17px;
+  flex: none;
+  background:
+    linear-gradient(#ff681d 0 0) center/100% 3px no-repeat,
+    linear-gradient(#ff681d 0 0) center/3px 100% no-repeat;
+  position: static;
+  transform: none;
+}
+details.fold[data-deeper][open] > summary:after {
+  background-size:
+    100% 3px,
+    0 0;
+}
+details.fold[data-deeper] > summary:is(:hover, :focus-visible) {
+  background: #ffefe4;
+}
+@media (max-width: 760px) {
+  details.fold[data-deeper] > summary {
+    padding-block: 18px;
+  }
+}

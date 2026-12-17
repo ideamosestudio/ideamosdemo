@@ -1,3 +1,4 @@
+import More from "../../components/More";
 import workshopStyle from "../../components/workshop-service.module.css";
 import Workshop from "../../components/Workshop";
 import Agreement from "../../components/Agreement";
@@ -120,7 +121,7 @@ export default function IndustrialPage() {
           <CatalogExample />
         </div>
       </section>
-      <section className={s.options} id="opciones">
+      <More label="Comparar catálogo, tienda B2B y web de servicios"><section className={s.options} id="opciones">
         <div className={s.wrap}>
           <p className={s.label}>Cómo elegir</p>
           <h2>¿Qué web va con tu negocio?</h2>
@@ -137,7 +138,7 @@ export default function IndustrialPage() {
           </div>
         </div>
       </section>
-      <section className={s.sectors} id="sectores" aria-labelledby="rubro">
+      </More><section className={s.sectors} id="sectores" aria-labelledby="rubro">
         <div className={s.wrap}>
           <div><p className={s.label}>Diseño web por sector</p>
             <h2 id="rubro">¿En qué industria trabajás?</h2>
@@ -177,8 +178,8 @@ export default function IndustrialPage() {
           </details>
         </div>
       </section>
-      <Review/>
-      <Approach example="una consulta que haya recibido ventas"/>
+      <More label="Revisar cómo llegan las consultas a ventas"><Review/></More>
+      <More label="Cómo preparamos tu proyecto"><Approach example="una consulta que haya recibido ventas"/></More>
       <ProjectBrief />
       <section className={s.invite} id="cierre">
         <img className={s.cnc} src={asset("/media/industrial-cnc-1920.webp")}

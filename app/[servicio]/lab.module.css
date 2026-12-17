@@ -101,3 +101,5 @@
 .saved{padding-block:18px;border-block:1px solid #ccc;margin-block:14px}
 .saved>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:14px;line-height:1.5;margin-top:16px}
 .saved>div>div{border-left:2px solid #ff681d;padding-left:10px}
+.lab[data-kind=sistemas] .card details summary{cursor:pointer;padding:18px 0;font:700 16px var(--face)}
+.lab[data-kind=sistemas] .card button:disabled{opacity:.55;cursor:default}

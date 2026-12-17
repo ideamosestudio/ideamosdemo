@@ -1,7 +1,8 @@
 "use client";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
+import { getProfile, timing } from "./profiles";
 import projects from "./projects.json";
-import { selection, offers, examples, type Kind } from "./catalog";
+import { selection, guides, offers, examples, type Kind } from "./catalog";
 import { planPrices } from "../../lib/plan-prices";
 import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
 import s from "./studio.module.css";
@@ -14,48 +15,83 @@ const path = (id: string, large = true) =>
   ".webp";
 const isDemo = (id: string) =>
   id.includes("demo") || ["aurea-propiedades", "ideamos-inmobiliarias-app"].includes(id);
-export default function Studio({ topic }: { topic: string }) {
+export default function Studio({ topic, context = topic }: { topic: string; context?: string }) {
   const [second, pick] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
-  const [start, a, b] = selection(topic);
+  const [start, a, b] = selection(context);
   const key = second ? b : a;
   const [name, id, story] = projects[key];
   const demo = isDemo(key);
   const [kind, choose] = useState<Kind>(start);
-  const initial = /inmobiliarias|tokko/.test(topic)
-    ? 1
-    : /ingenieria|constructoras|obra|logistica|fletes|almat|redmix|estructural/.test(topic)
-      ? 2
-      : 0;
-  const [scope, setScope] = useState(start === "catalog" ? initial : 0);
+  const [scope, setScope] = useState(0);
+  const profile = kind === start ? getProfile(guides[context] ?? context) : null;
+  const bespoke = !!profile?.scope;
+  const fields = [...(profile?.fields ?? []), timing];
+  const [answers, answer] = useState<Record<string, string>>({});
+  const selected = fields.map(([label, first]) => label + " · " + (answers[label] ?? first));
+
   const [connect, integration] = useState(false),
     [ready, result] = useState(false);
   const [title, question, options, details] = offers[kind];
   const plan =
-    !connect && scope < 2 && (kind === "web" || kind === "store")
+    !bespoke &&
+    !connect &&
+    !(kind === "store" && answers.Inicio === "Migración de tienda") &&
+    scope < 2 &&
+    (kind === "web" || kind === "store")
       ? planPrices[scope + (kind === "store" ? 2 : 0)]
       : null;
   const price = plan
     ? plan.price + " ARS · Precio orientativo, sujeto a confirmación."
     : "A cotizar según el alcance.";
-  const solution = plan?.name ?? (kind === "web" ? "Web a medida" : title);
+  const solution = profile?.scope ? profile.title : (plan?.name ?? (kind === "web" ? "Web a medida" : title));
   const detail =
-    (details[scope] ?? details[0]) +
+    (profile?.scope || details[scope] || details[0]) +
     (connect ? " Revisamos la conexión con tu sistema y qué datos permite intercambiar." : "");
   const ref =
-    kind === "catalog"
+    profile?.example ??
+    (kind === "catalog"
       ? ["vatten", "ideamos-inmobiliarias-app", "mr-ingenieria-estructural"][scope]
       : kind === start
         ? key
-        : examples[kind];
+        : examples[kind]);
   const sample = projects[ref as keyof typeof projects];
   const reference = (isDemo(ref) ? "Demo del estudio · " : "Referencia de diseño · ") + sample[0];
-  const message = [solution, options[scope], detail, price, reference, sample[2]].join("\n");
+  const choices = [...(!bespoke ? [options[scope]] : []), ...selected];
+  const message = [solution, ...choices, detail, price, reference].join("\n");
+  const track = (event: string) => {
+    if (navigator.doNotTrack !== "1") window.dataLayer?.push({ event, servicio: kind, origen: topic });
+  };
+
+  useEffect(() => {
+    const target = document.querySelector("main");
+    if (!target) return;
+    let tried = false;
+    const mark = (event: Event) => {
+      const el = event.target;
+      if (!(el instanceof Element) || navigator.doNotTrack === "1") return;
+      if (
+        el.closest("[data-focus],#prueba,#demo,#catalogo,[data-tool-panel],.work-note,[data-reading]") &&
+        el.closest("button,select,input,textarea")
+      )
+        tried = true;
+      if (el.closest('a[href*="wa.me/"]') && event.type === "click" && tried) {
+        window.dataLayer?.push({ event: "simulacion_a_whatsapp", pagina: topic });
+        tried = false;
+      }
+    };
+    target.addEventListener("click", mark, true);
+    target.addEventListener("change", mark, true);
+    return () => {
+      target.removeEventListener("click", mark, true);
+      target.removeEventListener("change", mark, true);
+    };
+  }, [topic]);
   const [failed, error] = useState(false);
   function switchView(next: boolean) {
     result(next);
     error(false);
-    if (next && navigator.doNotTrack !== "1") window.gtag?.("event", "propuesta_inicial", { servicio: kind });
+    if (next) track("propuesta_inicial");
     requestAnimationFrame(() => {
       dialog.current?.scrollTo(0, 0);
       dialog.current?.querySelector<HTMLElement>("h2")?.focus();
@@ -91,7 +127,10 @@ export default function Studio({ topic }: { topic: string }) {
             type="button"
             className={s.action}
             aria-haspopup="dialog"
-            onClick={() => dialog.current?.showModal()}
+            onClick={() => {
+              track("abrir_propuesta");
+              dialog.current?.showModal();
+            }}
           >
             Armar mi presupuesto
           </button>
@@ -121,8 +160,9 @@ export default function Studio({ topic }: { topic: string }) {
           {!ready ? (
             <>
               <p>
-                Elegí una opción para ver el alcance y el precio cuando hay una tarifa publicada. No hace falta
-                dejar tus datos.
+                {bespoke
+                  ? "Definí el alcance antes de pedir un precio a medida."
+                  : "Consultá el alcance y los precios publicados sin dejar tus datos."}
               </p>
               <label>
                 Servicio
@@ -131,36 +171,56 @@ export default function Studio({ topic }: { topic: string }) {
                   onChange={(e) => {
                     choose(e.target.value as Kind);
                     setScope(0);
+                    answer({});
+                    integration(false);
                   }}
                 >
                   {Object.entries(offers).map(([k, v]) => (
                     <option key={k} value={k}>
-                      {v[0]}
+                      {k === start && profile?.scope ? profile.title : v[0]}
                     </option>
                   ))}
                 </select>
               </label>
-              <label>
-                {question}
-                <select value={scope} onChange={(e) => setScope(+e.target.value)}>
-                  {options.map((x, i) => (
-                    <option key={x} value={i}>
-                      {x}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className={s.check}>
-                <input type="checkbox" checked={connect} onChange={(e) => integration(e.target.checked)} />
-                Necesito conectarlo con un sistema que ya uso.
-              </label>
+              {!bespoke && (
+                <label>
+                  {question}
+                  <select value={scope} onChange={(e) => setScope(+e.target.value)}>
+                    {options.map((x, i) => (
+                      <option key={x} value={i}>
+                        {x}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {fields.map(([label, ...choices]) => (
+                <label key={label}>
+                  {label}
+                  <select
+                    value={answers[label] ?? choices[0]}
+                    onChange={(e) => answer({ ...answers, [label]: e.target.value })}
+                  >
+                    {choices.map((x) => (
+                      <option key={x}>{x}</option>
+                    ))}
+                  </select>
+                </label>
+              ))}
+              {(!profile ||
+                !["Sitio inmobiliario", "Google Ads", "Posicionamiento orgánico"].includes(profile.title)) && (
+                <label className={s.check}>
+                  <input type="checkbox" checked={connect} onChange={(e) => integration(e.target.checked)} />
+                  Necesito conectarlo con un sistema que ya uso.
+                </label>
+              )}
               <button type="button" className={s.action} onClick={() => switchView(true)}>
                 Ver mi propuesta
               </button>
             </>
           ) : (
             <>
-              <p>{options[scope]}</p>
+              <p style={{ whiteSpace: "pre-line" }}>{choices.join("\n")}</p>
               <strong>{price}</strong>
               <p>{detail}</p>
               <div className={s.ref}>
@@ -175,6 +235,7 @@ export default function Studio({ topic }: { topic: string }) {
                   "?text=" +
                   encodeURIComponent("Hola, Ideamos. ¿Podemos revisar esta propuesta?\n" + message)
                 }
+                onClick={() => track("clic_whatsapp_propuesta")}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -189,7 +250,8 @@ export default function Studio({ topic }: { topic: string }) {
                   onClick={async () => {
                     try {
                       const { saveSheet } = await import("../worksheet");
-                      await saveSheet("Propuesta inicial", message);
+                      await saveSheet("Propuesta inicial", message + "\n" + sample[2]);
+                      track("descarga_propuesta");
                     } catch {
                       error(true);
                     }

@@ -572,7 +572,7 @@ test("Rediseño web vincula el comparador, las preguntas y los casos publicados"
   for(const label of ["¿Qué querés renovar?","Revisar un archivo HTML sin Google","Abrir Google PageSpeed","Tu próxima web debería ser"]) assert.ok(main.includes(label));
   for(const label of ["Institucional","Tienda online","Catálogo de productos","Web de servicios"]) assert.ok(main.includes(label));
   assert.match(main,/Opciones avanzadas[\s\S]*Usar un informe de Lighthouse[\s\S]*Revisar un archivo HTML/);
-  const order=["orientacion","redmix","casos","precios","migracion","revision"].map(id=>main.indexOf('id="'+id+'"'));
+  const order=["redmix","orientacion","casos","precios","migracion","revision"].map(id=>main.indexOf('id="'+id+'"'));
   assert.ok(order.every((position,i)=>position>=0&&(!i||position>order[i-1])));
   assert.ok(main.includes("/diseno-web-autoadministrable/"));
   assert.ok((await readFile(new URL("media/rediseno/firma.png",out))).length);
@@ -790,3 +790,21 @@ test("el estudio aparece solo en las páginas nuevas y sus imágenes están disp
     for(const size of ["thumb","thumbLarge"])await access(new URL("portfolio/assets/"+size+"-"+id+".webp",out));
   }
 });
+
+test("Ideamos Lab usa datos en lugar de objetos decorativos y cada recurso tiene un destino", async()=>{
+ const tools=await readFile(new URL("herramientas/index.html",out),"utf8")
+ const panel=tools.split("data-tool-panel")[1].split("</section>")[0]
+ assert.ok(panel.includes("<svg"))
+ assert.doesNotMatch(panel, /servicios\/sistemas.webp|industrial-consulta.webp/)
+ for(const name of ["pauta","sistema","costo-woo","automatizar","busqueda-ia","precio-web-industrial"]){
+ const artwork=await readFile(new URL("media/blog/"+name+".svg",out),"utf8")
+ assert.match(artwork,/viewBox="0 0 600 430"/)
+ assert.doesNotMatch(artwork,/<script|<foreignObject/)
+ }
+ const sector=await readFile(new URL("diseno-web-industrial/logistica/index.html",out),"utf8")
+ assert.match(sector,/Web para transporte y logística/)
+ assert.match(sector,/Calcular por peso y volumen/)
+ const casePage=await readFile(new URL("casos-de-exito/redmix/index.html",out),"utf8")
+ assert.match(casePage,/La decisión comercial/)
+ assert.doesNotMatch(casePage,/>#e4432d</)
+})

@@ -360,3 +360,6 @@
 }
 .aiAnswer{font:15px/1.45 Arial;border-left:2px solid #ff681d;padding-left:14px;margin-bottom:14px}
 .steps{display:flex;flex-wrap:wrap;gap:6px 11px;margin-block:12px}.steps.steps.steps span{font:700 12px Arial;opacity:.69}.steps.steps.steps span[data-active=true]{color:#ff914a;opacity:1;text-decoration:underline;text-underline-offset:4px}
+.stage:is([data-scene=ads],[data-scene=seo]){background:radial-gradient(ellipse at 90% 0,#553524,#111114 64%);padding:clamp(18px,4vw,46px);display:flex;align-items:center;justify-content:center}
+.stage:is([data-scene=ads],[data-scene=seo]) .screen{position:static;max-width:100%;margin:0;transform:none;min-width:0;width:100%}
+.screen select.industry{display:block;min-height:44px;border-radius:6px;padding:10px;width:100%;background:#f9f6ee;color:#141414;margin:6px 0 16px;font-size:16px}

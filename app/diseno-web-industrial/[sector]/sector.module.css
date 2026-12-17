@@ -639,3 +639,5 @@
  .sector[data-sector] .hero .art{transition:filter .6s ease}
  .sector[data-sector] .hero:has(a:is(:hover,:focus-visible)) .art{filter:brightness(1.08) contrast(1.03)}
 }
+.sector[data-sector] .demo input[type=number]{display:block;box-sizing:border-box;max-width:100%;width:100%;min-height:44px;background:#222;color:white; border:1px solid #ffffff70;border-radius:6px;font:16px Arial;padding:10px}
+.sector[data-sector] .demo summary{cursor:pointer;min-height:44px;line-height:1.3;padding:12px 0}

@@ -79,6 +79,7 @@ export function Compare(){
     frameId.current=requestAnimationFrame(tick);
   }
   const [phone,setPhone]=useState(false);
+  const [both,syncViews]=useState(false);
   const [note,setNote]=useState(0);
   const [expanded,expand]=useState(false);
   const dialog=useRef<HTMLDialogElement>(null);
@@ -103,6 +104,13 @@ export function Compare(){
     </figure>
     <div className={s.notes}>{notes.map(([name],i)=><button key={name} aria-pressed={i===note} onClick={()=>{setNote(i);setBefore(0)}}>{name}</button>)}</div>
     <p aria-live="polite">{notes[note][1]}</p>
+    {!expanded&&<details className={s.sync} onToggle={e=>syncViews(e.currentTarget.open)}>
+      <summary>Comparar al mismo tiempo en {phone?"escritorio":"celular"}</summary>
+      {both&&<div className={s.parallel} data-portrait={!phone}>{["despues","antes"].map((v,n)=>{
+        const url=almat?"almat-"+v+(!phone?"-movil":""):v
+        return <img key={url} src={base+(phone&&!almat?"/media/redmix-":"/media/rediseno/")+url+".webp"} alt={n?"Antes":"Después"} loading="lazy" style={n?{clipPath:"inset(0 "+(100-before)+"% 0 0)"}:undefined}/>
+      })}<input aria-label="Mover ambas comparaciones" type="range" value={before} onChange={e=>setBefore(+e.target.value)}/></div>}
+    </details>}
   </>;
   return <section id="redmix" className={s.redmix}><div className={s.grid}>
     <div><p className={s.label}>Antes y después</p>

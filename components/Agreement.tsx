@@ -1,3 +1,4 @@
+import More from "./More";
 import Studio from "./studio/Studio";
 import { decisions } from "./decisions";
 import s from "./agreement.module.css";
@@ -43,7 +44,7 @@ export default function Agreement({ kind }: { kind: string }) {
   return (
     <>
     <Studio topic={kind}/>
-    <aside className={s.guide} aria-label="Guía de contratación">
+    <More label="Qué conviene preguntar antes de contratar"><aside className={s.guide} aria-label="Guía de contratación">
       <div>
         <div>
           <small>Guía de contratación · Ideamos</small>
@@ -64,6 +65,6 @@ export default function Agreement({ kind }: { kind: string }) {
           <ContextLink kind={kind} />
         </div>
       </div>
-    </aside></>
+    </aside></More></>
   );
 }

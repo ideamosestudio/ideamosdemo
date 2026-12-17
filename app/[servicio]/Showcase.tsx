@@ -88,10 +88,17 @@ function Stock() {
 }
 function Walk({ kind }: { kind: keyof typeof flow }) {
   const [i, set] = useState(0);
-  const rows = flow[kind],
+  const [ad,choose]=useState(0)
+  const rows = kind==="ads"&&ad ? [
+   ["Búsqueda","Rodillos industriales en Rosario","Compras necesita un repuesto para la línea de producción.","Ver anuncio"],
+   ["Patrocinado · Ejemplo","Rodillos para cintas transportadoras","Fabricación según plano. Cotizá por largo y cantidad.","Abrir anuncio"],
+   ["Página de destino","¿Qué medida y cantidad necesitás?","Acero · 600 mm · 12 unidades","Preparar consulta"],
+   ["Consulta preparada","¿Entregan en Rosario?","Necesito 12 rodillos de acero de 600 mm. ¿Qué plazo de fabricación tienen?","Repetir recorrido"]
+  ]:flow[kind],
     [stage, title, copy, action] = rows[i];
   return (
     <>
+      {kind==="ads"&&<label>Ejemplo de campaña<select className={s.industry} value={ad} onChange={e=>{choose(+e.target.value);set(0)}}><option value="0">Servicio a domicilio</option><option value="1">Venta industrial</option></select></label>}
       <div className={s.track}>
         {rows.map(([label], j) => (
           <i key={label} data-on={j <= i} />
@@ -103,7 +110,7 @@ function Walk({ kind }: { kind: keyof typeof flow }) {
         {i < 2 && (
           <div className={s.serp}>
             <i aria-hidden="true" />
-            <span>{kind === "ads" ? "service de calderas Belgrano" : "bombas para riego"}</span>
+            <span>{kind === "ads" ? ad?"rodillos industriales Rosario":"service de calderas Belgrano" : "bombas para riego"}</span>
           </div>
         )}
         {kind === "seo" && (
@@ -153,15 +160,6 @@ export default function Showcase({ art }: { art: string }) {
     );
   return (
     <div className={s.stage} data-scene={art}>
-      {!["woocommerce", "sistemas", "ia"].includes(art) && (
-        <img
-          src={base + "/media/servicios/" + art + ".webp"}
-          alt=""
-          width="440"
-          height="440"
-          loading="lazy"
-        />
-      )}
       <div className={s.screen}>
         <small>Demo interactiva</small>
         <div aria-live="polite">

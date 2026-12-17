@@ -35,14 +35,17 @@ export default function BlogView({
     "costo-woo":"portadas/woocommerce-720","pauta":"portadas/ads-720","comparar-tiendas":"blog/fichas-de-producto",
     "busqueda-ia":"portadas/seo-720","sistema":"portadas/sistemas-720","automatizar":"portadas/ia-720",
     "tokko":"sectores/editorial/arquitectura-720","precio-web-industrial":"portadas/taller-720",
-    "proveedores-ia":"portadas/deposito-720","catalogo-pdf":"blog/materiales","ventas-b2b":"sectores/editorial/puerto",
-    "guia-metalurgicas":"sectores/metalurgicas","guia-constructoras":"sectores/editorial/obra-civil",
-    "guia-fabricantes-de-maquinaria":"sectores/fabricantes-de-maquinaria","guia-empresas-de-ingenieria":"sectores/editorial/cercha",
+    "proveedores-ia":"blog/proveedores-ia","catalogo-pdf":"blog/materiales","ventas-b2b":"sectores/editorial/puerto",
+    "guia-metalurgicas":"sectores/editorial/metalurgicas","guia-constructoras":"sectores/editorial/obra",
+    "guia-fabricantes-de-maquinaria":"sectores/fabricantes-de-maquinaria","guia-empresas-de-ingenieria":"sectores/editorial/empresas-de-ingenieria",
     "guia-proveedores-industriales":"sectores/editorial/piezas","guia-logistica":"sectores/editorial/ruta-720"
   };
   const photo=post&&photos[post.image.split("/").pop()?.replace(".webp","")??""];
-  const cover = post && (
-    <figure className="blog-cover"><picture>
+  const print=post?.image.split("/").pop()?.replace(".webp","")??""
+  const engraved=note && ["costo-woo","pauta","busqueda-ia","sistema","automatizar","precio-web-industrial"].includes(print)
+  const cover=post&&(
+    <figure className={engraved?"blog-cover art-print":"blog-cover"}><picture>
+      {engraved&&<source type="image/svg+xml" srcSet={href("/media/blog/"+print+".svg")}/>}
       {photo&&<source type="image/webp" srcSet={href("/media/"+photo+".webp")}/>}
       <img
         src={href(post.image)}
@@ -67,8 +70,11 @@ export default function BlogView({
     category?.description ??
     "Guías prácticas para tomar mejores decisiones sobre el diseño web de tu empresa y tu tienda online. Sin vueltas: qué preparar, qué preguntar y cómo empezar.";
   const path = post ? `/blog/${post.slug}/` : category ? `/blog/${category.slug}/` : "/blog/";
-  const candidates = blogPosts.filter((p) => p !== post && (!topic || p.category === topic.slug));
+  const candidates = blogPosts.filter((p) => p !== post && (note&&post?.sector&&p.industrial || !topic || p.category === topic.slug));
+  const related:Record<string,string[]> = {
+ "logistica":["digitalizar-ventas","clientes-industriales"],"metalurgicas":["catalogo-tecnico","web-industrial"],"constructoras":["portfolio-de-calculo","clientes-industriales"],"empresas-de-ingenieria":["ficha-de-obra","clientes-industriales"],"fabricantes-de-maquinaria":["buscador-por-codigo","catalogo-tecnico"],"proveedores-industriales":["repuestos-por-serie","digitalizar-ventas"]}
   const rank = (p: BlogPost) =>
+    35*Number(!!post?.sector&&related[post.sector]?.some(fragment=>p.slug.includes(fragment))) +
     Number(Boolean(p.service && p.service.slug === post?.service?.slug)) * 10 +
     Number(!!post?.industrial && !!p.industrial) * 4 +
     Number(!!post?.sector && p.sector === post.sector) * 4 +
@@ -328,14 +334,14 @@ export default function BlogView({
                     {post.category === "tiendas-online" ? "tiendas online" : "diseño web"}
                   </a>
                 )}
-                <a href={href("/portfolio/")}>Explorá proyectos de nuestro portfolio</a>
-                <a href={href("/contacto/")}>Hablemos de tu proyecto</a>
+                {!note&&<a href={href("/portfolio/")}>Explorá proyectos de nuestro portfolio</a>}
+                {!note&&<a href={href("/contacto/")}>Hablemos de tu proyecto</a>}
               </aside>
             </article>
           </div>
         )}
         {note && Studio && <Studio topic={id}/> }
-        <section className="blog-list" aria-labelledby="blog-list-title">
+        <section data-suggested={note?"guides":undefined} className="blog-list" aria-labelledby="blog-list-title">
           <h2 id="blog-list-title">{post ? "Seguí leyendo" : "Guías para decidir con claridad"}</h2>
           <div className="blog-cards">
             {posts.map((p, i) => (
