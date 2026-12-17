@@ -139,7 +139,6 @@
  .terms{align-items:flex-start;flex-direction:column;gap:8px}
 }
 /* Mantener la alineación con los controles y precios frente a las reglas móviles globales. */
-.page[data-service=pymes] section .wrap :is(h2,h3,p){text-align:left!important}
 .page[data-service=pymes] .hero{isolation:isolate;position:relative;overflow:hidden}
 .page[data-service=pymes] .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse closest-side at 74% 55%,#ff671c4a,transparent),repeating-linear-gradient(120deg,#fff04b05 0 1px,transparent 1px 10px);mask-image:linear-gradient(90deg,transparent,#000)}
 .page[data-service=pymes] .hero strong{display:block;color:white;margin-bottom:6px;font-family:var(--face)}
@@ -163,3 +162,16 @@
 }
 @keyframes arrival{from{transform:translateY(12px) rotate(-2deg) scale(.96)}}
 @keyframes light{from{opacity:.15}}
+.page:not([data-service=pymes]) .process{background:#fff}
+.page:not([data-service=pymes]) .hero{position:relative;isolation:isolate}
+.page:not([data-service=pymes]) .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 75% 52%,transparent 0 66px,#ffffff0b 67px,transparent 68px);mask-image:linear-gradient(90deg,transparent 35%,#000)}
+.page:is([data-service=sistemas],[data-service=inmobiliarias]) .hero:before{background:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:46px 46px}
+.page[data-service=salud] .hero{background:radial-gradient(ellipse at 78% 55%,#273a35,#080808 48%)}
+.page[data-service=ia] .hero:before{background:repeating-linear-gradient(145deg,transparent 0 26px,#ff671516 27px,transparent 28px)}
+.page[data-service=woocommerce] .hero:before{background:linear-gradient(125deg,transparent 62%,#ff69140e 62% 80%,transparent 80%)}
+@media(max-width:800px){
+ .page:not([data-service=pymes]) .hero:before{mask-image:linear-gradient(transparent 45%,#000)}
+ .page:not([data-service=pymes]) .hero img{width:min(72%,30svh,320px)}
+ .page:not([data-service=pymes]) .hero .actions{column-gap:13px}
+}
+.page[data-service] section .wrap :is(h2,h3,p){text-align:left!important}

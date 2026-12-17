@@ -56,6 +56,8 @@ export const solutions:Solution[]=[
  ],
  cases:[["aurea-propiedades","Ideamos Propiedades","Demo de navegación por operación y zona, con un recorrido separado para propietarios.","https://estudioideamos.github.io/aurea-propiedades/"],["ideamos-inmobiliarias-app","Ideamos Inmobiliarias","Nuestra propuesta de gestión de propiedades y consultas, con opciones para Tokko Broker.","https://propiedades.ideamos.ar/"]],
  context:"Explorá nuestras dos propuestas inmobiliarias.",faq:[
+ ["¿Cómo capto propiedades además de recibir consultas por avisos?", "Separamos la tasación del buscador. Al propietario le pedimos tipo de inmueble, barrio y un medio de contacto. El asesor acuerda la visita sin publicar la dirección exacta."],
+ ["¿Qué pasa si cambia el precio en Tokko?", "Antes de lanzar, probamos una actualización de punta a punta. Acordamos cada cuánto se sincroniza, cómo se avisa un error y quién puede corregir un aviso desactualizado."],
  ["¿Se puede conectar la web a Tokko Broker?","Primero verificamos el plan, los permisos y los campos disponibles. Probamos una publicación, un cambio de precio y una baja antes de sincronizar la cartera."],
  ["¿Necesito un CRM para publicar?","Podés empezar con carga manual si tenés pocas unidades. Si ya mantenés una cartera grande en otro sistema, conviene evaluar la integración para evitar duplicar tareas."],
  ["¿Qué hacemos cuando una propiedad se vende?","Actualizamos su estado y retiramos el pedido de visita. Según la utilidad de la ficha, podemos sugerir opciones similares o retirar la página del índice."],
@@ -79,6 +81,8 @@ export const solutions:Solution[]=[
  ],
  cases:[["dra-vanesa-klimaszewski","Dra. Vanesa Klimaszewski","Trayectoria, atención en medicina familiar y diabetología, y acceso para coordinar una consulta.","https://doctoravanesaklima.com.ar/"],["psicoterapia-pyp","Psicoterapia P&P","El equipo explica cómo funciona la atención online en español y cómo dar el primer paso.","https://psicoterapiapyp.com/"]],
  context:"Un consultorio y un equipo de profesionales.",faq:[
+ ["¿Cómo me encuentran los pacientes de cada sede?", "Cada sede puede tener una página con dirección, mapa, especialidades y horarios reales. Contrastamos esos datos con el Perfil de Empresa de Google y vinculamos el canal de turnos correspondiente."],
+ ["¿Qué datos conviene pedir para reservar?", "Para coordinar, priorizamos sede, horario y contacto. Evitamos pedir diagnósticos o estudios en formularios comerciales. Si hay que intercambiar documentación, definimos con el centro un canal adecuado."],
  ["¿Puedo seguir usando mi agenda actual?","Sí, si ofrece un enlace de reserva podemos dirigir a cada profesional a su agenda. Para mostrar disponibilidad en la web necesitamos verificar la integración con el proveedor."],
  ["¿Quién actualiza las coberturas?","Podemos habilitar la edición por sede o especialidad y acordar quién revisa los cambios. Conviene indicar cuándo el paciente debe confirmar su plan con recepción."],
  ["¿También trabajan con profesionales independientes?","Sí. Para un solo consultorio solemos priorizar presentación, prestaciones, ubicación, horarios y acceso a turnos."],
@@ -107,6 +111,8 @@ export const solutions:Solution[]=[
   ["editorial-argenta-20261001","Editorial Argenta","El catálogo permite explorar títulos por autor y deja un acceso distinto para quienes quieren publicar.","https://ideamos.ar/argenta/"]
  ],
  context:"Cuatro tiendas desarrolladas con WooCommerce.",faq:[
+ ["¿Cómo prueban un pago que queda pendiente?", "Armamos un pedido de prueba y revisamos el estado en WooCommerce, la reserva de stock y el correo que recibe el comprador. También comprobamos que una confirmación repetida no duplique el pedido."],
+ ["¿Puedo ofrecer retiro y envío en la misma tienda?", "Sí. Definimos sucursales, códigos postales y condiciones para el envío gratis. Si el despacho depende del peso o el volumen, necesitamos esos datos en cada ficha para calcular la tarifa."],
  ["¿Cuánto cuesta mantener WooCommerce?","El presupuesto distingue desarrollo, hosting, dominio, licencias y mantenimiento. Los cargos de pasarelas y operadores dependen de los proveedores que elijas."],
  ["¿Puedo migrar desde otra plataforma?","Revisamos qué permite exportar, cómo trasladar variantes e imágenes y qué URLs necesitan redirección. Pedidos históricos y cuentas se evalúan aparte."],
  ["¿Puedo facturar desde mi sistema actual?","Depende del conector o la API. Verificamos cómo se informa un pago, qué ocurre con las devoluciones y quién mantiene la integración."],
@@ -133,6 +139,8 @@ export const solutions:Solution[]=[
   ["frosz-complete","Frosz × Gelato Fit","Ejemplo de destino para una búsqueda de producto. Después de elegir un sabor de gelato, el visitante puede averiguar dónde comprarlo.","https://frosz.com.ar/"]
  ],
  context:"Del armado de la campaña a la página de destino.",faq:[
+ ["¿Qué diferencia hay entre pauta y honorarios?", "La pauta paga el espacio publicitario en Google. Los honorarios cubren tareas como configurar la cuenta, preparar anuncios y revisar conversiones. En la propuesta separamos esos importes y los cambios que necesite la web."],
+ ["¿Cómo saben qué anuncios generan presupuestos?", "Acordamos con ventas qué califica como oportunidad. Si el sistema y los permisos lo permiten, asociamos cada contacto con su origen y verificamos cuántos avanzaron a presupuesto."],
  ["¿Cuánto tengo que invertir en Google Ads?","Revisamos demanda, zona, competencia y valor de una venta antes de proponer una prueba. El presupuesto de medios se separa de los honorarios de gestión."],
  ["¿Pueden revisar una cuenta que ya está activa?","Sí. Pedimos acceso mediante invitación, revisamos la medición y señalamos qué conservaríamos y qué ajustaríamos. No compartas contraseñas."],
  ["¿Un clic en WhatsApp cuenta como venta?","Solo indica intención de contacto. Para conocer la calidad de una campaña hay que contrastar los clics con conversaciones, propuestas y ventas registradas."],
@@ -159,6 +167,8 @@ export const solutions:Solution[]=[
   ["vatten","Vatten","Calderas, ósmosis y efluentes responden a búsquedas técnicas distintas. La navegación separa cada necesidad de tratamiento.","https://ideamosestudio.github.io/vatten/"]
  ],
  context:"Cómo organizamos el contenido según la búsqueda.",faq:[
+ ["¿Cómo saben si dos páginas compiten por la misma búsqueda?", "En Search Console cruzamos consultas y URLs. Si dos páginas alternan para la misma intención, revisamos enlaces, contenido y conversiones antes de decidir si conviene diferenciarlas o unificarlas."],
+ ["¿Qué ayuda a aparecer en búsquedas locales?", "Publicar servicios y zonas reales, mantener coherentes los horarios y el teléfono, y mostrar trabajos de la zona. Evitamos repetir el mismo texto en decenas de páginas cambiando el barrio."],
  ["¿Cuánto tarda el SEO en generar consultas?","Depende del punto de partida, la demanda y la competencia. Primero verificamos que Google pueda descubrir las páginas. Después observamos impresiones, clics y contactos durante períodos comparables."],
  ["¿Trabajan el SEO para búsquedas con inteligencia artificial?","Hacemos explícitos servicios, cobertura, fuentes y casos, y revisamos que el contenido se pueda rastrear. Ningún marcado garantiza aparecer en una respuesta generada."],
  ["¿Qué incluye una propuesta mensual?","Definimos qué ajustes técnicos, contenidos y mediciones entran en cada etapa. El alcance indica quién implementa los cambios y qué necesita aprobación de tu equipo."],
@@ -182,6 +192,8 @@ export const solutions:Solution[]=[
  ],
  cases:[["29bis-cotizador","Cotizador de 29 Bis","La elección de formato, papel y cantidad prepara el pedido de impresión con su archivo y cálculo de precio.","https://cotizador.29bis.com.ar/"],["exelsia-sistema","Exelsia","La plataforma reúne clientes, operaciones de comercio exterior y documentación con acceso por cuenta.","https://exelsia-sistema.vercel.app/"]],
  context:"Dos operaciones que pedían herramientas distintas.",faq:[
+ ["¿Podemos migrar los datos de nuestras planillas?", "Probamos una muestra sin datos sensibles. Definimos cómo resolver clientes duplicados, códigos vacíos y fechas ambiguas. Antes del cambio comparamos registros y totales, y acordamos cómo volver atrás."],
+ ["¿Puedo limitar quién ve costos y quién aprueba pedidos?", "Sí. Armamos una matriz de permisos por rol y probamos con cuentas separadas. Un operario puede ver cantidades y fechas sin acceder al margen comercial."],
  ["¿Cuándo conviene un sistema a medida?","Cuando la operación depende de reglas propias y adaptar una herramienta estándar obliga a repetir tareas o perder información. Antes de desarrollar comparamos las alternativas."],
  ["¿Se puede integrar con mi ERP?","Necesitamos conocer su versión, permisos y documentación. Si no hay una API disponible, evaluamos intercambios de archivos y controles de duplicados."],
  ["¿Qué define el costo y el plazo?","Cantidad de circuitos, roles, integraciones y datos históricos. Cotizamos una primera etapa con condiciones de aceptación y dejamos las funciones restantes identificadas."],
@@ -208,6 +220,8 @@ export const solutions:Solution[]=[
   ["app-form-ecommerce-ideamos","Brief Ecommerce","Antes de redactar una propuesta, el formulario reúne los requisitos de la tienda. Es un punto de partida para evaluar qué tareas automatizar.","https://tienda.ideamos.com.ar/"]
  ],
  context:"Dos procesos para evaluar antes de sumar IA.",faq:[
+ ["¿Qué datos se comparten con el proveedor de IA?", "Antes del piloto identificamos qué campos son necesarios, cuáles se pueden ocultar y qué condiciones de retención ofrece el proveedor. Arrancamos con ejemplos ficticios o anonimizados."],
+ ["¿Cuándo alcanza con una automatización sin IA?", "Si el dato tiene un formato estable y la decisión sigue una regla exacta, suele alcanzar con una integración convencional. Reservamos la IA para interpretar texto variable y dejamos cálculos y autorizaciones en reglas verificables."],
  ["¿Por dónde empiezo si nunca usé IA?","Elegí una tarea frecuente y describí quién la hace, qué recibe y qué entrega. Para conversar alcanza un ejemplo inventado, sin información privada."],
  ["¿La IA puede contestar sola a mis clientes?","En una primera prueba proponemos borradores sujetos a revisión. Precios, compromisos y excepciones necesitan reglas, autorizaciones y un responsable definido."],
  ["¿Cómo se calcula el costo?","Separamos diseño del circuito, integración y pruebas de los cargos por uso del modelo y otras herramientas. El volumen mensual y el tamaño de los documentos influyen en el gasto."],

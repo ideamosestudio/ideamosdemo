@@ -7,6 +7,7 @@ import SiteHeader from "../../components/SiteHeader";
 import {SharedFooter,HeroLogoTrack} from "../../components/SharedHomeSections";
 import PageStructuredData from "../../components/PageStructuredData";
 import ArrowIcon from "../../components/ArrowIcon";
+import {Lab,Brief,ServiceEvents} from "./Lab";
 import Example from "./Example";
 import {Logos,Comparison,Advisor} from "./PymeTools";
 import {Needs,Voices,Discovery} from "./PymeStory";
@@ -36,54 +37,61 @@ export default async function Landing(props:Props){
  const contact="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Quiero consultar por el servicio de "+name+". ¿Qué necesitan para preparar una propuesta?");
  const faq={"@context":"https://schema.org","@type":"FAQPage","@id":SITE_URL+path+"#preguntas",inLanguage:"es-AR",mainEntity:d.faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))};
  const related=solutions.filter(item=>d.related.includes(item.art));
+ const example=<section id="ejemplo" className={s.demo}>
+    <div className={s.wrap}>
+     <div><p className={s.label}>En la práctica</p><h2>{d.opening}</h2><p>{d.prompt}</p></div>
+     <Example name={name} title={d.demo} options={d.options} art={d.art}/>
+    </div>
+   </section>;
  return <>
   <SiteHeader solid/>
   <PageStructuredData name={name} path={path} description={d.description} serviceType={name} parent={{name:parent.label,path:parent.href}}/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faq).replace(/</g,"\\u003c")}}/>
   <main data-native-scroll data-service={d.art} className={s.page}>
+   <ServiceEvents art={d.art}/>
    <header className={s.hero}>
     <div className={s.wrap}>
      <div>
       <p className={s.label}>Ideamos · Argentina</p>
       <h1>{d.title} <em>{d.accent}</em></h1>
       <p>{pyme&&<strong>Que tu empresa se vea tan bien como trabaja. </strong>}{d.intro}</p>
-      <div className={s.actions}><a className={s.cta} href={pyme?"#orientador":contact}>{pyme?"Elegir mi web":d.action} <ArrowIcon/></a><a href={d.art==="pymes"?"#presupuesto":"#ejemplo"}>{d.art==="pymes"?"Ver precios":"Ver ejemplo"} <ArrowIcon direction="down"/></a></div>
+      <div className={s.actions}><a className={s.cta} href={pyme?"#orientador":contact}>{pyme?"Elegir mi web":d.action} <ArrowIcon/></a><a href={d.art==="pymes"?"#presupuesto":"#prueba"}>{d.art==="pymes"?"Ver precios":"Probar ahora"} <ArrowIcon direction="down"/></a></div>
      </div>
      <img src={base+"/media/servicios/"+d.art+".webp"} width="440" height="440" alt="" fetchPriority="high"/>
     </div>
    </header>
    {pyme&&<><Logos><HeroLogoTrack/></Logos><Needs/></>}
-   <section id="ejemplo" className={s.demo}>
-    <div className={s.wrap}>
-     <div><p className={s.label}>En la práctica</p><h2>{d.opening}</h2><p>{d.prompt}</p></div>
-     <Example name={name} title={d.demo} options={d.options} art={d.art}/>
-    </div>
-   </section>
+   {!pyme&&<Lab art={d.art}/>}
+   {pyme&&example}
    <section className={s.work} id="proyectos">
     <div className={s.wrap}>
      <div className={s.heading}><div><p className={s.label}>Proyectos relacionados</p><h2>{d.context}</h2></div><a href={base+"/portfolio/"}>Ver portfolio <ArrowIcon/></a></div>
      {pyme&&<Comparison/>}
      <div className={s.pair}>
       {d.cases.map(([key,project,text,url])=><a key={key} href={url.startsWith("/")?base+url:url} target="_blank" rel="noopener noreferrer">
-       <div><img width="1100" height="620" src={base+"/portfolio/assets/thumbLarge-"+key+".webp"} loading="lazy" decoding="async" alt={"Portada de "+project}/></div>
+       <div><img width="1100" height="620" src={base+"/portfolio/assets/thumbLarge-"+key+".webp"}
+        srcSet={base+"/portfolio/assets/thumb-"+key+".webp 480w, "+base+"/portfolio/assets/thumbLarge-"+key+".webp 1100w"}
+        sizes="(max-width:800px) 86vw, (min-width:1400px) 600px, 42vw" loading="lazy" decoding="async" alt={"Portada de "+project}/></div>
        <h3>{project} <ArrowIcon/></h3><p>{text}</p>
       </a>)}
      </div>
     </div>
    </section>
+   {!pyme&&example}
    {pyme&&<Discovery/>}
    <section className={s.process}><div className={s.wrap}>
     <p className={s.label}>Cómo trabajamos</p><h2>{d.method}</h2>
     <ol>{d.steps.map(([title,body],i)=><li key={title}><span>0{i+1}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
    </div></section>
    {pyme&&<><PymePlans/><Advisor/><Voices/></>}
+   {!pyme&&<Brief art={d.art} name={name}/>}
    <section className={s.questions} id="preguntas"><div className={s.wrap}>
     <div><p className={s.label}>Preguntas frecuentes</p><h2>Antes de empezar.</h2>
      <a href={base+parent.href}>{parent.label} <ArrowIcon/></a>
     </div>
     <div>{d.faq.map(([q,a])=><details key={q} name="dudas"><summary>{q}</summary><p>{a}</p></details>)}</div>
    </div></section>
-   <section className={s.end}><div className={s.wrap}>
+   <section id="contacto-servicio" className={s.end}><div className={s.wrap}>
     <div className={s.heading}><div><h2>{d.close}{pyme&&<em> Que se note.</em>}</h2>{pyme&&<p>Contanos qué hacés, qué querés vender y dónde querés llegar. Te ayudamos a decidir qué web necesitás.</p>}</div><a className={s.cta} href={contact}>{pyme?"Quiero recibir una propuesta":"Hablar con Ideamos"} <ArrowIcon/></a></div>
     <nav aria-label="Servicios relacionados">{related.map(item=><a key={item.slug} href={base+"/"+item.slug+"/"}>{item.title} {item.accent} <ArrowIcon/></a>)}</nav>
    </div></section>

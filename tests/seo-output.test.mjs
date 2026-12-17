@@ -600,10 +600,17 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
     assert.ok(guides.some(page=>page.includes(new URL(canonical).pathname)),file);
     assert.match(main,/https:\/\/wa.me\//);
     assert.match(main,/id="ejemplo"/);
-    assert.equal((main.match(/aria-pressed=/g)??[]).length,3);
+    const example=main.split('id="ejemplo"')[1].split('</section>')[0];
+    assert.equal((example.match(/aria-pressed=/g)??[]).length,3);
+    if(!file.startsWith("diseno-web-para-pymes/")){
+      assert.match(main,/href="#prueba"/);
+      assert.match(main,/id="prueba"/);
+      assert.match(main,/id="propuesta"/);
+      assert.match(main,/<output/);
+    }
     const faq=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m=>JSON.parse(m[1])).find(a=>a["@type"]==="FAQPage");
     const pyme=file.startsWith("diseno-web-para-pymes/");
-    assert.equal(faq.mainEntity.length,pyme?6:4);
+    assert.equal(faq.mainEntity.length,6);
     if(pyme){
       assert.match(main,/href="#presupuesto"/);
       assert.match(main,/Ejemplo de mensaje que te llegaría/);
@@ -633,5 +640,5 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
     }
     for(const [,src] of imgs) await access(new URL(src.slice(1),out));
   }
-  assert.equal(unique.size,34);
+  assert.equal(unique.size,48);
 });
