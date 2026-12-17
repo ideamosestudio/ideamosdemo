@@ -173,7 +173,7 @@ export function QuickReview(){
  window.location.assign(wa("Hola, Ideamos. Quiero rediseñar "+url+" ¿Podemos revisar qué conviene cambiar y qué mantener?"))
  }}>
  <label htmlFor="site">¿Qué web te gustaría renovar?</label>
- <div><input type="text" name="site" id="site" autoComplete="url" inputMode="url" required maxLength={400} placeholder="tuempresa.com.ar" aria-invalid={error} onChange={()=>show(false)}/><button type="submit">Consultar por WhatsApp</button></div>
+ <div><input type="text" name="site" id="site" autoComplete="url" inputMode="url" required maxLength={400} placeholder="tuempresa.com.ar" aria-invalid={error} onChange={()=>show(false)}/><button type="submit" aria-label="Consultar por WhatsApp"><span>Consultar por </span>WhatsApp</button></div>
  {error&&<small role="alert">Revisá el dominio. Por ejemplo, ideamos.com.ar</small>}
  <a href="#revision">Prefiero hacer el diagnóstico</a>
  </form>

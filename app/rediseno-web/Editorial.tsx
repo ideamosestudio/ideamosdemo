@@ -18,18 +18,26 @@ export function Signs(){
  <div className={s.signs}>{signs.map(([id,title,text])=><article key={id}><div><h3>{title}</h3><p>{text}</p></div></article>)}</div></div></section>
 }
 const safeguards=[
- ["Posicionamiento","Identificamos qué búsquedas traen visitas y a qué páginas llegan. Si cambia una URL, indicamos su destino equivalente con una redirección permanente."],
+ ["Enlaces y posicionamiento","Si alguien guardó el enlace al servicio de bombeo, tiene que llegar a ese servicio, aunque cambie la dirección. Para eso configuramos una redirección permanente y probamos el enlace anterior."],
  ["Continuidad del sitio","Tu web sigue publicada mientras trabajamos en una copia. Antes del cambio guardamos un respaldo y acordamos cuándo volver atrás si falla una función clave."],
  ["Dominio y correos","Verificamos titularidad y accesos. Antes de cambiar el servidor guardamos los registros DNS y después probamos el envío y la recepción."],
- ["Contenido útil","Revisamos páginas, fotos, documentos y enlaces que tu equipo ya comparte. Decidimos con vos qué conservar y qué actualizar."],
- ["Historial de medición","Comprobamos el acceso a Analytics y Search Console. Conservamos las propiedades disponibles y probamos los eventos de contacto."],
+ ["Textos, fotos y archivos","Revisamos páginas, fotos, documentos y enlaces que tu equipo ya comparte. Decidimos con vos qué conservar y qué actualizar."],
+ ["Analytics y Search Console","Comprobamos el acceso a Analytics y Search Console. Conservamos las propiedades disponibles y probamos los eventos de contacto."],
  ["Productos y datos","Si hay una tienda, acordamos qué se exporta. Comparamos cantidades, variantes y precios en una copia de prueba antes de la migración."],
  ["Integraciones","Listamos formularios, pagos, envíos y sistemas de gestión. Probamos un recorrido completo en cada conexión incluida en el proyecto."]
 ];
 export function Migration(){
  return <section id="migracion" className={s.migration}><div className={s.grid}>
  <div><p className={s.label}>Migración web</p><h2>¿Qué pasa con tu SEO cuando cambiás de web?</h2>
- <div className={s.vault}><div>Inventario<i/>Respaldo<i/>Prueba</div></div></div>
+ <a href="#redmix" className={s.transfer} aria-label="Comparar las dos versiones de Redmix">
+   <svg viewBox="0 0 520 260" fill="none" aria-hidden="true">
+     <path d="M110 95V197Q110 226 139 226H286M256 35H406Q430 35 430 59V138" stroke="#ff732e" strokeDasharray="5 5" strokeWidth="2"/>
+     <circle cx="166" cy="226" r="5" fill="#ff732e"/>
+   </svg>
+   <img src={base+"/media/redmix-antes-640.webp"} alt="Web anterior de Redmix" loading="lazy" width="640" height="360"/>
+   <img src={base+"/media/redmix-despues-640.webp"} alt="Rediseño de Redmix" loading="lazy" width="640" height="360"/>
+ </a>
+ <p className={s.caption}>Redmix · <a href="#redmix">Compará las dos versiones</a></p></div>
  <div>{safeguards.map(([title,text],i)=><details name="proteccion" key={title} open={i===0}><summary>{title}</summary><p>{text}</p></details>)}</div>
  </div></section>
 }

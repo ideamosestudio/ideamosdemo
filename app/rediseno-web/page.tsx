@@ -37,7 +37,7 @@ export default function Redesign(){
       <header id="hero" className={s.hero}><div className={s.grid}>
         <div><h1 className={s.label}>Rediseño de páginas web</h1>
           <p className={s.headline}>Tu empresa cambió.<br/><em>¿Y tu web?</em></p>
-          <p>Rediseñamos tu sitio para que se entienda qué ofrecés y cómo pedir presupuesto. Antes de cambiarlo, revisamos qué páginas ya te traen clientes.</p>
+          <p>Rediseñamos tu web para que sea fácil pedir presupuesto. Cuidamos las páginas que ya te traen clientes.</p>
           <QuickReview/>
         </div>
         <a className={s.print} href="#redmix">
@@ -54,13 +54,25 @@ export default function Redesign(){
       <More label="Señales de que tu web necesita cambios"><Signs/></More>
       <More label="Ver otros proyectos de rediseño"><Projects/></More>
       <Voices/>
-      <section id="precios"><div className={s.wrap}>
-        <p className={s.label}>Inversión y plazos</p><h2>¿Cuánto cuesta renovar una web en Argentina?</h2>
-        <p>Estos son los precios de partida de nuestros planes en pesos argentinos. Para un rediseño, cotizamos por separado lo que hay que migrar, reescribir o conectar.</p>
-        <div className={s.prices}>{planPrices.map(({name,detail,price})=><a key={name} href={base+"/precios/"}><h3>{name}</h3><span>{detail}</span><small>Desde</small><strong>{price}</strong></a>)}</div>
-        <Scope/>
-        <details className={s.sim}><summary>Simulá cuánto podrían aportar más consultas</summary><Estimate/></details>
-        <a className={s.textLink} href={base+"/blog/seo/renovacion-de-sitio-web-2026-seo-conversiones/"}>Qué revisar antes de renovar tu web</a>
+      <section id="precios" className={s.investment}><div className={s.wrap}>
+        <div className={s.quote}>
+          <div>
+            <p className={s.label}>Inversión y plazos</p>
+            <h2>¿Cuánto cuesta renovar tu web?</h2>
+            <p>Tomamos como referencia el precio de una web nueva. La migración, la redacción y las integraciones se cotizan aparte.</p>
+            <div className={s.rates}>
+              <div><span>Plan de referencia</span><span>Desde · ARS</span></div>
+              {planPrices.map(({name,detail,price})=><div key={name}>
+                <div><strong>{name}</strong><small>{detail}</small></div><b>{price}</b>
+              </div>)}
+            </div>
+            <a className={s.textLink} href={base+"/precios/"}>Comparar los planes completos</a>
+          </div>
+          <Scope/>
+        </div>
+        <details className={s.sim}><summary>Simulá cuánto podrían aportar más consultas</summary><Estimate/>
+          <a className={s.textLink} href={base+"/blog/seo/renovacion-de-sitio-web-2026-seo-conversiones/"}>Qué revisar antes de renovar tu web</a>
+        </details>
       </div></section>
       <Migration/>
       <More label="Cómo leen tu web los asistentes de IA"><SearchDemo/></More>

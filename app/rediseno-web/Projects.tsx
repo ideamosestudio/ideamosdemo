@@ -41,9 +41,18 @@ const needs=[
 export function Scope(){
  const [picked,choose]=useState<number[]>([]);
  const msg="Hola, Ideamos. Quiero saber cuánto cuesta renovar mi web y cuándo podríamos publicarla."+(picked.length?" Me interesa trabajar en "+picked.map(i=>needs[i][0]).join(", ")+".":"");
- return <div className={s.scope}><div><h3>¿Qué querés renovar?</h3><p>Elegí una o varias opciones para armar tu consulta.</p>
- <div role="group" aria-label="Alcance del rediseño">{needs.map(([name],i)=><button key={name} aria-pressed={picked.includes(i)} onClick={()=>choose(picked.includes(i)?picked.filter(j=>i!==j):[...picked,i])}>{name}</button>)}</div></div>
- <div><h3>{picked.length?"Qué influye en el presupuesto":"¿Cuándo se publica?"}</h3>
- <div aria-live="polite">{picked.length?<ul>{picked.map(i=><li key={i}>{needs[i][1]}</li>)}</ul>:<p>Decinos qué material tenés y para cuándo lo necesitás. Con el alcance definido acordamos una fecha para el primer diseño y otra para publicar.</p>}</div>
- <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Pedir precio y fecha</a></div></div>
+ return <div className={s.scope}>
+   <h3>¿Qué querés renovar?</h3>
+   <p>Marcá lo que te interesa y lo incluimos en tu consulta.</p>
+   <div role="group" aria-label="Alcance del rediseño">
+     {needs.map(([name],i)=><button key={name} type="button" aria-pressed={picked.includes(i)}
+       onClick={()=>choose(picked.includes(i)?picked.filter(j=>i!==j):[...picked,i])}>{name}</button>)}
+   </div>
+   <div aria-live="polite">
+     {picked.length>0 && <><h4>Qué vamos a revisar</h4><ul>{picked.map(i=><li key={i}>{needs[i][1]}</li>)}</ul></>}
+   </div>
+   <h4>¿Cuándo se publica?</h4>
+   <p>Con tu web actual y los cambios que tenés en mente, podemos estimar el plazo y proponerte una fecha de publicación.</p>
+   <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Pedir precio y fecha por WhatsApp</a>
+ </div>
 }
