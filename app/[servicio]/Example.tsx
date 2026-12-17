@@ -1,6 +1,5 @@
 "use client";
 import {useState} from "react";
-import ArrowIcon from "../../components/ArrowIcon";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import s from "./page.module.css";
 
@@ -30,6 +29,6 @@ export default function Example({name,title,options,art}:Props){
     {art==="pymes"&&<p className={s.sample}><strong>Ejemplo de mensaje que te llegaría</strong>{inquiries[selected]}</p>}
    </div>
   </div>
-  <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Consultar por mi caso <ArrowIcon/></a>
+  <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Consultar por mi caso</a>
  </div>
 }

@@ -6,7 +6,6 @@ import { Calculator, Manual, Audit } from "../[servicio]/Lab";
 import LocalReview from "../rediseno-web/LocalReview";
 import s from "./tools.module.css";
 import lab from "../[servicio]/lab.module.css";
-import ArrowIcon from "../../components/ArrowIcon";
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const items = [
   [
@@ -200,7 +199,7 @@ export default function Tools() {
             </p>
             <a href={base + "/" + path + "/"}>
               {cta}
-              <ArrowIcon />
+
             </a>
             <button
               onClick={async () => {

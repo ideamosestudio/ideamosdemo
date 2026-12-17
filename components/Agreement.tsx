@@ -1,5 +1,4 @@
 import s from "./agreement.module.css";
-import ArrowIcon from "./ArrowIcon";
 import ContextLink from "./ContextLink";
 const terms = [
   [
@@ -55,7 +54,7 @@ export default function Agreement({ kind }: { kind: string }) {
             finales.
           </p>
           <a href={base + "/herramientas/#" + tool}>
-            Abrir herramientas gratuitas <ArrowIcon />
+            Abrir herramientas gratuitas
           </a>
         </div>
         <div>

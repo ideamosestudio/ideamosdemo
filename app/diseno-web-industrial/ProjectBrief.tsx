@@ -4,7 +4,6 @@ import {Profile, Simulator} from "./Experience";
 import Planner from "./Planner";
 import { Journey, measure } from "./Journey";
 import { useContext, useState } from "react";
-import ArrowIcon from "../../components/ArrowIcon";
 import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
 import s from "./industrial.module.css";
 
@@ -91,7 +90,7 @@ export default function ProjectBrief() {
             <input type="radio" name="objetivo-industrial" checked={i === index}
               onClick={() => { if (selected === null && i === 0) { setIndex(0); measure("goal", { goal: goals[0].art, company }); } }}
               onChange={() => { setIndex(i); measure("goal", { goal: goals[i].art, company }); }} />
-            <span>{need}</span><ArrowIcon />
+            <span>{need}</span>
           </label>)}
         </div>
       </div>
@@ -104,7 +103,7 @@ export default function ProjectBrief() {
           </div>
           <p>{profile?.ideas[index] ?? goal.plan}</p>
         </div>
-        <a className={s.button} href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`}>{goal.action} <ArrowIcon /></a>
+        <a className={s.button} href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`}>{goal.action}</a>
         <small>Se abre WhatsApp con tu consulta lista para enviar.</small>
       </div>
     </div>

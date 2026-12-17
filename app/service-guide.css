@@ -127,7 +127,7 @@
 #site-root .service-directory__services { border-top: 1px solid #494949; }
 #site-root .service-directory__item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 42px;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 20px;
   padding: 26px 4px;
@@ -211,7 +211,7 @@
 }
 @media (max-width: 480px) {
   #site-root .service-directory { padding-block: 56px; }
-  #site-root .service-directory__item { gap: 12px; grid-template-columns: minmax(0, 1fr) 34px; padding-block: 22px; }
+  #site-root .service-directory__item { gap: 12px; grid-template-columns: minmax(0, 1fr); padding-block: 22px; }
   #site-root .service-directory__arrow { width: 34px; height: 34px; font-size: 20px; }
   #site-root .service-directory__detail { font-size: 13px; }
 }

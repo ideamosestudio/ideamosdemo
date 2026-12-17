@@ -1,6 +1,5 @@
 "use client";
 import {useState} from "react";
-import ArrowIcon from "../../components/ArrowIcon";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import {measure} from "../diseno-web-industrial/Journey";
 import s from "./page.module.css";
@@ -23,7 +22,7 @@ function Case({project}:{project:typeof projects[number]}){
  return <article>
   <div className={s.laptop}><img key={index} src={base+"/media/rediseno/"+project.id+index+".webp"} alt={project.name+" · "+label} width="1024" height="576" loading="lazy" decoding="async"/></div>
   <div className={s.switcher} role="group" aria-label={"Pantallas de "+project.name}>{project.views.map(([name],i)=><button key={name} aria-pressed={i===index} onClick={()=>{set(i);measure("portfolio_view",{project:project.id,screen:i})}}>{name}</button>)}</div>
-  <a className={s.textLink} href={base+"/casos-de-exito/"+project.slug+"/"}>{project.name} <ArrowIcon/></a>
+  <a className={s.textLink} href={base+"/casos-de-exito/"+project.slug+"/"}>{project.name}</a>
   <div aria-live="polite"><h3>{heading}</h3><p>{copy}</p></div>
  </article>
 }
@@ -46,5 +45,5 @@ export function Scope(){
  <div role="group" aria-label="Alcance del rediseño">{needs.map(([name],i)=><button key={name} aria-pressed={picked.includes(i)} onClick={()=>choose(picked.includes(i)?picked.filter(j=>i!==j):[...picked,i])}>{name}</button>)}</div></div>
  <div><h3>{picked.length?"Qué influye en el presupuesto":"¿Cuándo se publica?"}</h3>
  <div aria-live="polite">{picked.length?<ul>{picked.map(i=><li key={i}>{needs[i][1]}</li>)}</ul>:<p>Decinos qué material tenés y para cuándo lo necesitás. Con el alcance definido acordamos una fecha para el primer diseño y otra para publicar.</p>}</div>
- <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Pedir precio y fecha <ArrowIcon/></a></div></div>
+ <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Pedir precio y fecha</a></div></div>
 }

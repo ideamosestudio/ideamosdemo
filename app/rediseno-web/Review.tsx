@@ -4,7 +4,6 @@ import {measure} from "../diseno-web-industrial/Journey";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import LocalReview from "./LocalReview";
 import Check from "./Check";
-import ArrowIcon from "../../components/ArrowIcon";
 import s from "./page.module.css";
 
 const wa=(text:string)=>"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text);
@@ -86,7 +85,7 @@ export function Follow(){
   document.addEventListener("close",schedule,true);
   return ()=>{observer?.disconnect();window.removeEventListener("resize",watchControls);cancelAnimationFrame(frame);events.forEach(type=>window.removeEventListener(type,schedule));document.removeEventListener("click",click,true);document.removeEventListener("close",schedule,true);if(floating&&original){floating.href=original;floating.removeAttribute("data-covered")}};
  },[]);
- return section?<a href="#revision" className={s.follow} onClick={()=>measure("review_jump",{area:section})}>Analizar mi web <ArrowIcon/></a>:null;
+ return section?<a href="#revision" className={s.follow} onClick={()=>measure("review_jump",{area:section})}>Analizar mi web</a>:null;
 }
 function clean(raw:string){
  const value=raw.trim();
@@ -124,7 +123,7 @@ export function Contact(){
  }
  return <section className={s.close} id="revision"><div className={s.grid}>
  <div><p className={s.label}>Diagnóstico comercial</p><h2>Probá tu web como si fueras cliente.</h2><p>Elegí tu tipo de web y respondé cinco preguntas. Te llevás un PDF con tus prioridades y el primer cambio que haríamos. Sin dejar tus datos.</p>
- <a className={s.textLink} href="#consulta-web">Prefiero hablar con Ideamos <ArrowIcon direction="down"/></a></div>
+ <a className={s.textLink} href="#consulta-web">Prefiero hablar con Ideamos</a></div>
  <Check onResult={setSummary}/></div>
  <div id="consulta-web" className={s.finale}><div className={s.wrap}>
  <div><h2>Tu próxima web debería ser <em>tu mejor argumento de venta.</em></h2><p>Mostranos tu web y contanos qué pedido te gustaría recibir más seguido. Te decimos por dónde empezaríamos.</p></div>
@@ -132,7 +131,7 @@ export function Contact(){
  <label htmlFor="web">Dirección de tu web</label>
  <input id="web" placeholder="tuempresa.com.ar" type="text" autoComplete="url" inputMode="url" maxLength={400} value={url} aria-invalid={state==="invalid"} onChange={e=>{request.current++;set(e.target.value);status("idle");result(undefined)}} required/>
  {state==="invalid"&&<p role="alert">Revisá la dirección. Por ejemplo, ideamos.com.ar</p>}
- <button className={s.cta} type="button" onClick={()=>{if(url&&!site){status("invalid");return}measure("contact_intent",{area:"revision",method:"whatsapp",report:report?1:0});window.location.assign(wa(message))}}>Quiero que revisen mi web <ArrowIcon/></button>
+ <button className={s.cta} type="button" onClick={()=>{if(url&&!site){status("invalid");return}measure("contact_intent",{area:"revision",method:"whatsapp",report:report?1:0});window.location.assign(wa(message))}}>Quiero que revisen mi web</button>
  <small>Se abre WhatsApp{summary?" con tu autoevaluación":""}. Vos decidís si enviás el mensaje.</small>
  <details className={s.advanced}><summary>Opciones avanzadas</summary>
  <p className={s.label}>Diagnóstico móvil</p>
@@ -145,7 +144,7 @@ export function Contact(){
    test.searchParams.set("url",site);
    test.searchParams.set("form_factor","mobile");
    window.open(test.href,"_blank","noopener,noreferrer");
- }} className={s.direct}>Abrir Google PageSpeed <ArrowIcon/></button>
+ }} className={s.direct}>Abrir Google PageSpeed</button>
  <div className={s.import}><details><summary>Usar un informe de Lighthouse</summary><p>Ingresá arriba la dirección evaluada y elegí el JSON móvil de esa URL. Se procesa en tu navegador.</p>
  <input aria-label="Informe móvil JSON" type="file" accept=".json" onChange={async e=>{
   const input=e.currentTarget;const file=input.files?.[0];if(!file)return;

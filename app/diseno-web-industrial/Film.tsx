@@ -1,7 +1,6 @@
 "use client";
 import {useRef, useState} from "react";
 import {measure} from "./Journey";
-import ArrowIcon from "../../components/ArrowIcon";
 import s from "./film.module.css";
 
 type Person={name:string;role:string;video:string;quote:string;site:string};
@@ -32,7 +31,7 @@ export default function Film({person,compact=false}:{person:Person;compact?:bool
    <div className={s.copy}>
     <svg aria-hidden="true" width="32" height="24" viewBox="0 0 32 24" fill="#ff681d"><path d="M0 24V14Q0 3 13 0v5Q6 7 6 13h7v11ZM18 24V14Q18 3 31 0v5q-7 2-7 8h7v11Z"/></svg>
     <blockquote>{quote}</blockquote>
-    <a className={s.visit} href={site} target="_blank" rel="noopener noreferrer">Conocé {client==="mr"?"MR Ingeniería":"CYL Neumáticos"} <ArrowIcon/></a>
+    <a className={s.visit} href={site} target="_blank" rel="noopener noreferrer">Conocé {client==="mr"?"MR Ingeniería":"CYL Neumáticos"}</a>
    </div>
    <dialog ref={player} className={s.player} aria-label={"Testimonio de "+name} onClose={()=>setPlaying(false)} onClick={e=>{if(e.target===e.currentTarget)player.current?.close()}}>
     <div><strong>{name}</strong><button type="button" onClick={()=>player.current?.close()}>Cerrar ×</button></div>

@@ -1,5 +1,4 @@
 
-import ArrowIcon from "../../components/ArrowIcon";
 import Film from "../diseno-web-industrial/Film";
 import {testimonials} from "../../lib/testimonials";
 import s from "./page.module.css";
@@ -44,7 +43,7 @@ export function Voices(){
      <img loading="lazy" alt="" src={base+"/media/sectores/preview/"+slug+"-phone.webp"} width="108" height="200"/>
      <div><h3>{cyl?"¿Para ruta o para obra?":"¿Ya hicieron una obra así?"}</h3>
      <p>{cyl?"Para elegir una cubierta sin saber el modelo, el primer paso es contar para qué la usás. En CYL organizamos cuatro líneas y sumamos una vista 3D del dibujo.":"Antes de encargar un cálculo, el cliente busca una estructura parecida a la suya. Reunimos las obras de MR en una galería de hormigón y metal."}</p>
-     <b>Ver el caso de {cyl?"CYL":"MR"} <ArrowIcon/></b></div>
+     <b>Ver el caso de {cyl?"CYL":"MR"}</b></div>
    </a></article>
  })}</div></div></section>
 }

@@ -1,6 +1,5 @@
 import Aprons from "./Aprons";
 import {testimonials} from "../../lib/testimonials";
-import ArrowIcon from "../../components/ArrowIcon";
 import s from "./pyme.module.css";
 import page from "./page.module.css";
 
@@ -16,7 +15,7 @@ export function Needs(){
   <p className={page.label}>El día a día de tu pyme</p><h2>¿Cuánto negocio se te está escapando?</h2>
   <div className={s.tiles}>{needs.map(([art,title,copy,href,cta])=><a key={art} href={href}>
    <img src={base+"/media/industrial-"+art+".webp"} width="160" height="160" loading="lazy" alt=""/>
-   <h3>{title}</h3><p>{copy}</p><span>{cta} <ArrowIcon/></span>
+   <h3>{title}</h3><p>{copy}</p><span>{cta}</span>
   </a>)}</div>
  </div></section>
 }
@@ -36,7 +35,7 @@ export function Discovery(){
    <h2>¿Cómo te encuentra alguien que todavía no sabe tu nombre?</h2>
    <p>En Google, ChatGPT o Gemini, tu cliente puede describir un problema entero. Publicamos respuestas concretas sobre lo que hacés, dónde trabajás y qué necesitás para cotizar.</p>
    <p>Eso facilita que personas y buscadores entiendan tu oferta. Ningún sitio tiene garantizada una recomendación.</p>
-   <a href={base+"/agencia-posicionamiento-seo/"}>Cómo trabajamos el SEO <ArrowIcon/></a></div>
+   <a href={base+"/agencia-posicionamiento-seo/"}>Cómo trabajamos el SEO</a></div>
   <Aprons/>
  </div></section>
 }

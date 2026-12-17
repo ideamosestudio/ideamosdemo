@@ -20,7 +20,6 @@ import { Assembly } from "./Diagrams";
 import CatalogExample from "./CatalogExample";
 import SiteHeader from "../../components/SiteHeader";
 import { SharedFooter } from "../../components/SharedHomeSections";
-import ArrowIcon from "../../components/ArrowIcon";
 import PageStructuredData from "../../components/PageStructuredData";
 import ServiceGuide from "../../components/ServiceGuide";
 import { createPageMetadata } from "../../lib/seo";
@@ -65,8 +64,8 @@ export default function IndustrialPage() {
             <h1>Diseño web <br/><em>industrial.</em></h1>
             <Pitch />
             <div className={s.actions}>
-              <a className={s.button} href={contact} title="Quiero más consultas comerciales"><span>Quiero más consultas<span className={s.qualifier}> comerciales</span></span> <ArrowIcon /></a>
-              <a className={s.link} href="#catalogo">Probar el catálogo <ArrowIcon direction="down" /></a>
+              <a className={s.button} href={contact} title="Quiero más consultas comerciales"><span>Quiero más consultas<span className={s.qualifier}> comerciales</span></span></a>
+              <a className={s.link} href="#catalogo">Probar el catálogo</a>
             </div>
           </div>
           <Surface>
@@ -99,7 +98,7 @@ export default function IndustrialPage() {
             <p className={s.label}>SEO para empresas industriales</p>
             <h2>Tu cliente conoce la pieza. ¿Ya te conoce a vos?</h2>
             <p className={s.body}>Un comprador busca por medida, por material o por uso. Diseñamos cada ficha para que llegue a la pieza correcta.</p>
-            <a className={s.link} href={asset("/posicionamiento-web/")}>Cómo trabajamos el SEO <ArrowIcon /></a>
+            <a className={s.link} href={asset("/posicionamiento-web/")}>Cómo trabajamos el SEO</a>
           </div>
           <div>
           <div className={s.searches}>
@@ -133,7 +132,7 @@ export default function IndustrialPage() {
               </picture>
               <h3>{option.title}</h3>
               <p>{option.copy}</p>
-              <span>{option.action} <ArrowIcon /></span>
+              <span>{option.action}</span>
             </Surface>)}
           </div>
         </div>
@@ -143,7 +142,7 @@ export default function IndustrialPage() {
           <div><p className={s.label}>Diseño web por sector</p>
             <h2 id="rubro">¿En qué industria trabajás?</h2>
           </div>
-          <div>{sectors.map((item)=><a key={item.slug} href={asset(sectorPath(item.slug))}>{item.name}<ArrowIcon /></a>)}</div>
+          <div>{sectors.map((item)=><a key={item.slug} href={asset(sectorPath(item.slug))}>{item.name}</a>)}</div>
         </div>
       </section>
       <section className={s.scope} id="alcance">
@@ -174,7 +173,7 @@ export default function IndustrialPage() {
           </div>
           <details className={s.guides}>
             <summary>5 guías para vender mejor en la industria</summary>
-            {industrialPosts.map(post => <a key={post.slug} href={asset("/blog/" + post.slug + "/")}>{post.title} <ArrowIcon /></a>)}
+            {industrialPosts.map(post => <a key={post.slug} href={asset("/blog/" + post.slug + "/")}>{post.title}</a>)}
           </details>
         </div>
       </section>
@@ -188,7 +187,7 @@ export default function IndustrialPage() {
         <div className={s.wrap}>
           <h2>Tu empresa ya sabe fabricar.<br/><em>Hagamos que también sepa vender online.</em></h2>
           <p>Contanos qué hacés, a quién le vendés y qué te gustaría conseguir con tu próxima web.</p>
-          <a className={s.button} href="#cotizador" data-origin="cierre">Hablemos de tu proyecto <ArrowIcon direction="up" /></a>
+          <a className={s.button} href="#cotizador" data-origin="cierre">Hablemos de tu proyecto</a>
         </div>
       </section>
     </main></Personalize>

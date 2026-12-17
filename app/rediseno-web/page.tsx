@@ -12,7 +12,6 @@ import {Compare,Guide,Estimate,SearchDemo} from "./Tools";
 import {Contact,Follow} from "./Review";
 import {Projects,Scope} from "./Projects";
 import {planPrices} from "../../lib/plan-prices";
-import ArrowIcon from "../../components/ArrowIcon";
 import s from "./page.module.css";
 
 const path="/rediseno-web/";
@@ -40,11 +39,11 @@ export default function Redesign(){
         <div><h1 className={s.label}>Rediseño de páginas web</h1>
           <p className={s.headline}>Tu negocio<br/>creció.<br/><em>¿Y tu web?</em></p>
           <p>Rediseñamos tu sitio para que se entienda qué ofrecés y cómo pedir presupuesto. Antes de cambiarlo, revisamos qué páginas ya te traen clientes.</p>
-          <div className={s.links}><a className={s.cta} href={contact}>Cotizar rediseño <span aria-hidden="true"><ArrowIcon/></span></a><a href="#revision">Analizar mi web <ArrowIcon direction="down"/></a></div>
+          <div className={s.links}><a className={s.cta} href={contact}>Cotizar rediseño</a><a href="#revision">Analizar mi web</a></div>
         </div>
         <a className={s.print} href="#redmix">
           <img src={base+"/media/redmix-despues.webp"} srcSet={base+"/media/redmix-despues-640.webp 640w, "+base+"/media/redmix-despues.webp 1280w"} sizes="(max-width:800px) 90vw,52vw" alt="Portada rediseñada de Redmix" fetchPriority="high"/>
-          <span>Redmix · Compará el antes y el después <ArrowIcon direction="down"/></span>
+          <span>Redmix · Compará el antes y el después</span>
         </a>
       </div></header>
       <BrandCarousel/>
@@ -59,10 +58,10 @@ export default function Redesign(){
       <section id="precios"><div className={s.wrap}>
         <p className={s.label}>Inversión y plazos</p><h2>¿Cuánto cuesta renovar una web en Argentina?</h2>
         <p>Estos son los precios de partida de nuestros planes en pesos argentinos. Para un rediseño, cotizamos por separado lo que hay que migrar, reescribir o conectar.</p>
-        <div className={s.prices}>{planPrices.map(({name,detail,price})=><a key={name} href={base+"/precios/"}><h3>{name} <ArrowIcon/></h3><span>{detail}</span><small>Desde</small><strong>{price}</strong></a>)}</div>
+        <div className={s.prices}>{planPrices.map(({name,detail,price})=><a key={name} href={base+"/precios/"}><h3>{name}</h3><span>{detail}</span><small>Desde</small><strong>{price}</strong></a>)}</div>
         <Scope/>
         <details className={s.sim}><summary>Simulá cuánto podrían aportar más consultas</summary><Estimate/></details>
-        <a className={s.textLink} href={base+"/blog/seo/renovacion-de-sitio-web-2026-seo-conversiones/"}>Qué revisar antes de renovar tu web <ArrowIcon/></a>
+        <a className={s.textLink} href={base+"/blog/seo/renovacion-de-sitio-web-2026-seo-conversiones/"}>Qué revisar antes de renovar tu web</a>
       </div></section>
       <Migration/>
       <SearchDemo/>
@@ -70,7 +69,7 @@ export default function Redesign(){
       <Agreement kind={"rediseno"}/>
       <section><div className={s.grid}><div><p className={s.label}>Preguntas frecuentes</p><h2>Antes de tocar tu sitio.</h2>
       <p>Si todavía no tenés una web, conocé nuestro servicio de <a className={s.inline} href={base+"/diseno-web-autoadministrable/"}>diseño web para empresas</a>.</p>
-      <a className={s.textLink} href={base+"/posicionamiento-web/"}>Cómo trabajamos el SEO <ArrowIcon/></a></div>
+      <a className={s.textLink} href={base+"/posicionamiento-web/"}>Cómo trabajamos el SEO</a></div>
       <div>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
       <Contact/><Follow/>
     </main>

@@ -1,7 +1,6 @@
 import SeasonalLogo from "./SeasonalLogo";
 import type { ReactNode } from "react";
 import FooterColumn from "./FooterColumn";
-import ArrowIcon from "./ArrowIcon";
 import { WHATSAPP_URL } from "../lib/whatsapp";
 
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
@@ -12,7 +11,7 @@ export default function EditorialFooter({ socials }: { socials: ReactNode }) {
       <div className="ef-intro">
         <div><p className="ef-eyebrow"><span /> SIGAMOS CONECTADOS</p>
           <h2>Hagamos algo<br/><em>que se destaque.</em></h2></div>
-        <a className="ef-cta" href={WHATSAPP_URL}>Contanos tu idea <ArrowIcon direction="right" /></a>
+        <a className="ef-cta" href={WHATSAPP_URL}>Contanos tu idea</a>
       </div>
       <div className="ef-grid">
         <div className="ef-brand"><SeasonalLogo/><p>Diseño web y tiendas online para impulsar tu negocio.</p></div>
@@ -28,6 +27,6 @@ export default function EditorialFooter({ socials }: { socials: ReactNode }) {
         <img className="ef-wordmark-fill" src={asset("/logos/ideamos-wordmark-fill.svg")} width="660" height="121" alt="" loading="lazy" decoding="async" />
       </span>
     </div>
-    <div className="ef-bottom"><span>© 2026 ESTUDIO IDEAMOS</span><a href="#inicio">Volver arriba <ArrowIcon direction="up" /></a></div>
+    <div className="ef-bottom"><span>© 2026 ESTUDIO IDEAMOS</span><a href="#inicio">Volver arriba</a></div>
   </footer>;
 }

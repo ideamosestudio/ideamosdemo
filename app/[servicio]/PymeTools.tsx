@@ -3,7 +3,6 @@
 import {useState,useEffect,type ReactNode} from "react";
 import {planPrices} from "../../lib/plan-prices";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
-import ArrowIcon from "../../components/ArrowIcon";
 import s from "./pyme.module.css";
 
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
@@ -15,7 +14,7 @@ export function Comparison(){
    <small>Supercoffee · Cafetería</small>
    <h3>Del boceto al primer café.</h3>
    <p>La estructura ubica la carta y el contacto. La foto del café servido hace que te den ganas de ir. Deslizá del boceto ilustrativo a la portada real de Supercoffee.</p>
-   <a href="https://estudioideamos.github.io/supercoffee/">Visitar Supercoffee <ArrowIcon/></a>
+   <a href="https://estudioideamos.github.io/supercoffee/">Visitar Supercoffee</a>
   </div>
   <div>
    <div className={s.wipe}>
@@ -81,7 +80,7 @@ export function Advisor(){
      {checkout&&<label>Familias de productos<select value={extended?"1":"0"} onChange={e=>{extend(e.target.value==="1");choose(null)}}><option value="0">Hasta 10 categorías</option><option value="1">Entre 11 y 40 categorías</option></select></label>}
      <h3>{label}</h3><p>{explanation}{note}</p>
      <strong>{catalog?"Cotización a medida":"Desde "+plan.price}</strong>
-     <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Pedir esta propuesta <ArrowIcon/></a>
+     <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Pedir esta propuesta</a>
     </div>}</div>
    </div>
   </div>

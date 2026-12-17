@@ -1,7 +1,6 @@
 import type { Service } from "./editorial";
 import { serviceArticles } from "../../lib/service-articles";
 import s from "./page.module.css";
-import ArrowIcon from "../../components/ArrowIcon";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const notes: Record<Service, string[]> = {
@@ -104,7 +103,7 @@ export function Edition({ kind }: { kind: Service }) {
             ))}
           </ul>
           <a href="#propuesta">
-            Definir el alcance de mi proyecto <ArrowIcon direction="down" />
+            Definir el alcance de mi proyecto
           </a>
         </div>
       </div>
@@ -126,13 +125,13 @@ export function Reads({ slug, fallback }: { slug: string; fallback: string[] }) 
               loading="lazy"
             />
             {p.title}
-            <ArrowIcon />
+
           </a>
         ))
       ) : (
         <a href={base + "/blog/" + fallback[0] + "/"}>
           {fallback[1]}
-          <ArrowIcon />
+
         </a>
       )}
     </div>

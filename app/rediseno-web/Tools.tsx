@@ -4,7 +4,6 @@ import {useEffect,useRef,useState} from "react";
 import {measure} from "../diseno-web-industrial/Journey";
 import {conserveMotion} from "../diseno-web-industrial/motion";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
-import ArrowIcon from "../../components/ArrowIcon";
 import s from "./page.module.css";
 
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
@@ -114,7 +113,7 @@ export function Compare(){
         <p>Para revisar la portada hicimos una prueba. ¿Podés reconocer el servicio y pedir precio sin bajar por la página? Reemplazamos el logo en 3D por el camión en obra y llevamos el presupuesto al frente.</p>
         <p>Cuando alguien consulta desde la ficha del H21, el mensaje de WhatsApp ya identifica el hormigón que necesita.</p>
 </>}
-    <a className={s.textLink} href={base+"/casos-de-exito/"+project.toLowerCase()+"/"}>Ver el proyecto de {project} <ArrowIcon/></a></div></div>
+    <a className={s.textLink} href={base+"/casos-de-exito/"+project.toLowerCase()+"/"}>Ver el proyecto de {project}</a></div></div>
     <div className={s.compare}>{content}<dialog className={s.zoom} data-mobile={phone} ref={dialog} aria-label={project+" en pantalla completa"} onClose={()=>expand(false)}>{expanded&&content}</dialog></div></div></section>
 }
 const choices=[
@@ -130,10 +129,10 @@ export function Guide(){
   const msg="Hola, Ideamos. Quiero revisar mi web. "+symptom+". ¿Podemos evaluar por dónde empezar?";
   return <section className={s.guide} id="orientacion"><div className={s.grid}>
     <div><p className={s.label}>Cuándo conviene rediseñar</p><h2>Quizás no necesitás una web nueva.</h2>
-      <div role="group" aria-label="Elegí una situación">{choices.map(([option],i)=><button key={option} aria-pressed={selected===i} onClick={()=>select(i)}>{option}<span aria-hidden="true"><ArrowIcon/></span></button>)}</div>
+      <div role="group" aria-label="Elegí una situación">{choices.map(([option],i)=><button key={option} aria-pressed={selected===i} onClick={()=>select(i)}>{option}</button>)}</div>
     </div>
     <div className={s.answer}><div key={title} aria-live="polite" aria-atomic="true"><p className={s.label}>Por dónde empezar</p><h3>{title}</h3><p>{description}</p></div>
-      <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Consultar por mi caso <span aria-hidden="true"><ArrowIcon/></span></a>
+      <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Consultar por mi caso</a>
     </div>
   </div></section>
 }

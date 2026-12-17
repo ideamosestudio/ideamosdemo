@@ -1,6 +1,5 @@
 import {planPrices} from "../../lib/plan-prices";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
-import ArrowIcon from "../../components/ArrowIcon";
 import s from "./page.module.css";
 
 const formats = [
@@ -39,11 +38,11 @@ export default function PymePlans(){
      <SiteSketch index={index}/>
      <h3>{label}</h3><p>{text}</p>
      <div className={s.cost}>{plan.name}<strong>Desde {plan.price}</strong></div>
-     <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Cotizar por WhatsApp <ArrowIcon/></a>
+     <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Cotizar por WhatsApp</a>
     </article>;
    })}
   </div>
   <div className={s.terms}><p>Valores de referencia en pesos argentinos. Antes de avanzar, revisamos el dominio, el alojamiento y el mantenimiento que necesitás.</p>
-   <a href={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/precios/"}>Comparar todos los planes <ArrowIcon/></a></div>
+   <a href={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/precios/"}>Comparar todos los planes</a></div>
  </div></section>
 }

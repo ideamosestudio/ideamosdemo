@@ -7,7 +7,6 @@ import { createPageMetadata } from "../../../lib/seo";
 import SiteHeader from "../../../components/SiteHeader";
 import PageStructuredData from "../../../components/PageStructuredData";
 import { SharedFooter } from "../../../components/SharedHomeSections";
-import ArrowIcon from "../../../components/ArrowIcon";
 import s from "./case.module.css";
 export const dynamicParams = false;
 export const generateStaticParams = () => studies.map((p) => ({ proyecto: p.slug }));
@@ -73,7 +72,7 @@ export default async function Page(props: Props) {
             </h1>
             <p>{p.category}</p>
             <a href="#recorrido">
-              Ver recorrido <ArrowIcon direction="down" />
+              Ver recorrido
             </a>
           </div>
           <div className={s.devices}>
@@ -100,7 +99,7 @@ export default async function Page(props: Props) {
             <h3>Cómo diseñamos el recorrido</h3>
             <p>{p.decision}</p>
             <a href={p.url} target="_blank" rel="noopener noreferrer">
-              Explorá el sitio de {p.name} <ArrowIcon />
+              Explorá el sitio de {p.name}
             </a>
           </div>
         </article>
@@ -149,7 +148,7 @@ export default async function Page(props: Props) {
                 {p.slug === "almat" ? "El presupuesto, junto a la propuesta." : "Del logo al camión en obra."}
               </h2>
               <a href={asset("/rediseno-web/?caso=" + p.slug + "#redmix")}>
-                Deslizá para comparar <ArrowIcon />
+                Deslizá para comparar
               </a>
             </div>
           </article>
@@ -171,7 +170,7 @@ export default async function Page(props: Props) {
           <div>
             {guide && <a href={asset("/blog/" + guide.slug + "/")}>{guide.title}</a>}
             <a href={asset("/casos-de-exito/" + next.slug + "/")}>
-              Siguiente proyecto · {next.name} <ArrowIcon />
+              Siguiente proyecto · {next.name}
             </a>
           </div>
           <a

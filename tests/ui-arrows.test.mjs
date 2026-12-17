@@ -10,7 +10,12 @@ async function checkHtml(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const url = new URL(entry.name + (entry.isDirectory() ? "/" : ""), directory);
     if (entry.isDirectory()) await checkHtml(url);
-    else if (entry.name.endsWith(".html")) assert.doesNotMatch(await readFile(url, "utf8"), textArrows, url.pathname);
+    else if (entry.name.endsWith(".html")) {
+      const html = await readFile(url,"utf8");
+      assert.doesNotMatch(html,textArrows,url.pathname);
+      assert.doesNotMatch(html,/class="(?:site-arrow|arrow-icon|service-directory__arrow)/,url.pathname);
+      assert.doesNotMatch(html,/<a [^>]*>(?:(?!<\/a>)[\s\S])*?class="carousel-control-icon"/,url.pathname);
+    }
   }
 }
 
@@ -18,13 +23,13 @@ test("las páginas publicadas no usan caracteres de texto como flechas", async (
   await checkHtml(out);
 });
 
-test("las flechas compartidas son SVG decorativos con trazos escalables", async () => {
+test("solo los controles del carrusel conservan indicadores de dirección", async () => {
   const html = await readFile(new URL("index.html", out), "utf8");
-  const icons = [...html.matchAll(/<svg class="site-arrow"[^>]*>[\s\S]*?<\/svg>/g)].map(match => match[0]);
-  assert.equal(icons.length, 8); // Four editorial service links, two carousel controls and two footer links.
+  const icons = [...html.matchAll(/<svg class="carousel-control-icon"[^>]*>[\s\S]*?<\/svg>/g)].map(match => match[0]);
+  assert.equal(icons.length, 2);
   const footer = html.match(/<footer class="editorial-footer">[\s\S]*?<\/footer>/)?.[0];
   assert.ok(footer);
-  assert.equal((footer.match(/class="site-arrow"/g) ?? []).length, 2);
+  assert.doesNotMatch(footer,/site-arrow|carousel-control-icon/);
   assert.match(html, /<svg class="site-play-icon"[^>]*aria-hidden="true"[^>]*><path d="M5 3v18l16-9Z"/);
   for (const icon of icons) {
     assert.match(icon, /viewBox="0 0 24 24"/);
@@ -38,13 +43,13 @@ test("las flechas compartidas son SVG decorativos con trazos escalables", async 
     const page = await readFile(new URL(`${slug}/index.html`, out), "utf8");
     const faq = page.match(/<section class="service-guide service-faq"[\s\S]*?<\/section>/)?.[0];
     assert.ok(faq, slug);
-    assert.equal((faq.match(/class="site-arrow"/g) ?? []).length, {"diseno-web-autoadministrable":12,"marketing-digital":9,"posicionamiento-web":8,"tiendas-online":7,"diseno-web-industrial":6}[slug], slug);
+    assert.doesNotMatch(faq,/site-arrow|carousel-control-icon/);
   }
 });
 
-test("el portfolio conserva SVG tanto en HTML como al generar tarjetas y abrir proyectos", async () => {
+test("el portfolio no vuelve a insertar flechas al generar tarjetas", async () => {
   const html = await readFile(new URL("portfolio/index.html", out), "utf8");
-  assert.ok((html.match(/class="arrow-icon inline-arrow"/g) ?? []).length >= 47);
+  assert.doesNotMatch(html,/arrow-icon|inline-arrow/);
   const dialogActions = html.match(/<div class="dialog-actions">[\s\S]*?<\/div>/)?.[0];
   assert.ok(dialogActions);
   assert.doesNotMatch(dialogActions, /arrow-icon/);
@@ -53,8 +58,8 @@ test("el portfolio conserva SVG tanto en HTML como al generar tarjetas y abrir p
   const ui = context.PortfolioUI;
   const card = ui.card({ id: "preview", name: "Proyecto", category: "apps", sector: "Sector", description: "Descripción" });
   assert.doesNotMatch(card, textArrows);
-  assert.match(card, /Conocer el proyecto <svg/);
-  assert.match(ui.inlineArrowIcon, /aria-hidden="true" focusable="false"/);
+  assert.match(card, /Conocer el proyecto<\/span>/);
+  assert.doesNotMatch(card,/arrow-icon|inline-arrow/);
   const gallery = await readFile(new URL("portfolio/gallery.js", out), "utf8");
   assert.doesNotMatch(gallery, textArrows);
   assert.match(gallery, /openProject\(link\.dataset\.project\)/);

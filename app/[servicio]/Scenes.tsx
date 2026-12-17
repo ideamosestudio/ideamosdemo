@@ -2,7 +2,6 @@
 import ModelView from "../../components/ModelView";
 import { useState, useEffect } from "react";
 import s from "./scenes.module.css";
-import ArrowIcon from "../../components/ArrowIcon";
 const src = (file: string) => (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/media/servicios/" + file + ".webp";
 export function Tabs({
   items,
@@ -155,7 +154,7 @@ export function Property() {
           </>
         )}
         <button aria-expanded={visit} onClick={() => set(!visit)}>
-          {visit ? "Volver a la ficha" : "Simular una visita"} <ArrowIcon />
+          {visit ? "Volver a la ficha" : "Simular una visita"}
         </button>
       </div>
     </div>
@@ -289,7 +288,7 @@ export function Intelligence() {
       </div>
       <button onClick={() => go((step + 1) % 4)}>
         {["Ordenar el mensaje", "Revisar borrador", "Ver próxima tarea", "Volver al original"][step]}{" "}
-        <ArrowIcon />
+
       </button>
     </div>
   );
@@ -463,7 +462,7 @@ export function SeoCheck() {
             rel="noopener noreferrer"
             href={"https://pagespeed.web.dev/analysis?url=" + encodeURIComponent(url.href)}
           >
-            Analizar en Google PageSpeed ↗
+            Analizar en Google PageSpeed
           </a>
           <p>
             Al abrir el informe compartís esa URL con Google para evaluar rendimiento, accesibilidad y SEO
@@ -607,7 +606,7 @@ export function Compare({ kind }: { kind: keyof typeof examples }) {
       )}
       {kind === "ads" && (
         <a href="#propuesta">
-          Pedir una revisión de mis campañas <ArrowIcon />
+          Pedir una revisión de mis campañas
         </a>
       )}
     </div>

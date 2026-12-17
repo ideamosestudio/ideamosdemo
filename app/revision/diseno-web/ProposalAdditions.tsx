@@ -1,4 +1,3 @@
-import ArrowIcon from "../../../components/ArrowIcon";
 import { WHATSAPP_URL } from "../../../lib/whatsapp";
 import s from "./additions.module.css";
 
@@ -34,7 +33,7 @@ export default function ProposalAdditions() {
             <p className={s.eyebrow}>QUÉ INCLUYE EL PROYECTO</p>
             <h2 id="proposal-scope">Diseño web a medida.<br /><em>Un alcance claro.</em></h2>
             <p>Definimos qué necesita tu web, qué vas a recibir y cómo vamos a trabajar. Todo acordado antes de empezar.</p>
-            <a className={s.link} href={WHATSAPP_URL}>Definamos tu próxima web <ArrowIcon /></a>
+            <a className={s.link} href={WHATSAPP_URL}>Definamos tu próxima web</a>
           </header>
           <div className={s.deliverables}>{scope.map(([title, copy], i) => <article key={title}>
             <span className={s.scopeIcon}><ScopeIcon index={i} /></span>
@@ -51,7 +50,7 @@ export default function ProposalAdditions() {
           </dl>
           <div className={s.deliveryFoot}>
             <p className={s.deliveryNote}>El alcance final queda por escrito. Dominio, hosting, mantenimiento, producción de contenido y campañas de SEO o publicidad se detallan por separado cuando correspondan.</p>
-            <a className={s.deliveryGuide} href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/blog/diseno-web-profesional/diseno-web-profesional/`}>Guía: qué incluye una web profesional <ArrowIcon /></a>
+            <a className={s.deliveryGuide} href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/blog/diseno-web-profesional/diseno-web-profesional/`}>Guía: qué incluye una web profesional</a>
           </div>
         </details>
       </div>

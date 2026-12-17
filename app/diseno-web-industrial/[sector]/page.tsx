@@ -25,7 +25,6 @@ import {notFound} from "next/navigation";
 import SiteHeader from "../../../components/SiteHeader";
 import {SharedFooter} from "../../../components/SharedHomeSections";
 import PageStructuredData from "../../../components/PageStructuredData";
-import ArrowIcon from "../../../components/ArrowIcon";
 import {sectors,sectorPath} from "../../../lib/industrial-sectors";
 import {projects} from "../../../lib/industrial-cases";
 import {industrialPosts} from "../../../lib/blog-industrial";
@@ -107,7 +106,7 @@ export default async function Sector(props:Props){
           <div><p className={s.rubric}>Búsquedas en Google y con IA</p><h2>{{metalurgicas:"Que te encuentren por material y espesor.",constructoras:"Antecedentes que se pueden verificar.","empresas-de-ingenieria":"Que se entienda qué calculó tu estudio.","fabricantes-de-maquinaria":"Cuando buscan el repuesto por modelo.","proveedores-industriales":"Cada código lleva a una ficha.",logistica:"Que se sepa hasta dónde llegás."}[slug]}</h2>
           <div className={s.prompt}>“{copy.search}”</div>
           <Visibility sector={slug}/>
-            <a href={asset("/blog/"+industrialPosts[2].slug+"/")}>Cómo revisar tu visibilidad <ArrowIcon/></a>
+            <a href={asset("/blog/"+industrialPosts[2].slug+"/")}>Cómo revisar tu visibilidad</a>
           </div>
           <div>
             <Conversation slug={slug}/>
@@ -123,7 +122,7 @@ export default async function Sector(props:Props){
           <div><p className={s.rubric}>Decisiones de diseño · Ideamos</p><h2>{name}</h2>
             <h3>{project?.question??"¿Una mudanza o una operación de distribución?"}</h3>
             <p>{item.reference}</p>
-            <a href={link}>Ver proyecto <ArrowIcon/></a>
+            <a href={link}>Ver proyecto</a>
           </div>
         </div>
         {voice && <div className={s.inner+" "+s.voice}>
@@ -157,8 +156,8 @@ export default async function Sector(props:Props){
           <p className={s.headline}>{copy.headline} <em>{copy.accent}</em></p>
           <p className={s.lead}>{item.lead}</p>
           <div className={s.actions}>
-            <a className={s.cta} href="#cotizador">{call} <ArrowIcon direction="down"/></a>
-            <a href="#demo">Probar la demo <ArrowIcon direction="down"/></a>
+            <a className={s.cta} href="#cotizador">{call}</a>
+            <a href="#demo">Probar la demo</a>
           </div>
         </div>
       </header>
@@ -182,7 +181,7 @@ export default async function Sector(props:Props){
           <div className={s.insight}>
             <p className={s.rubric}>La mirada de Ideamos · {item.name}</p>
             <h2>{note.opinion}</h2>
-            <details><summary>Cómo lo pensamos en Ideamos</summary><p>{note.story}</p><a href="#caso">Ver la decisión de diseño <ArrowIcon direction="down"/></a></details>
+            <details><summary>Cómo lo pensamos en Ideamos</summary><p>{note.story}</p><a href="#caso">Ver la decisión de diseño</a></details>
             <p className={s.metric}>{note.measure}</p>
           </div>
           <div className={s.detailPhoto}><Drawing slug={slug}/>
@@ -196,7 +195,7 @@ export default async function Sector(props:Props){
       {slug==="constructoras"&&<section className={s.comparison} aria-label="Antes y después del sitio de Redmix"><div className={s.inner}><Comparison/></div></section>}
       <aside className={s.reading} aria-label="Guía del sector">
         <div className={s.inner}><span>Guía práctica · Incluye lista de control</span>
-          <a href={asset("/blog/"+guide.slug+"/")}>{guide.title} <ArrowIcon/></a></div>
+          <a href={asset("/blog/"+guide.slug+"/")}>{guide.title}</a></div>
       </aside>
       <Workshop layout={workshopStyle.sheet} id={slug}/>
       <Tools checks={note.checks} title={item.title} slug={slug}/>
@@ -210,15 +209,15 @@ export default async function Sector(props:Props){
       </div><Checklist/></section>
       <section id="cotizador" className={s.contact}><div className={s.split}>
         <div><p className={s.rubric}>Hablá con el equipo de Ideamos</p><h2>{copy.close}</h2><p>{copy.invite}</p>
-          <a href={chat}>Consultar por WhatsApp <ArrowIcon/></a>
+          <a href={chat}>Consultar por WhatsApp</a>
         </div>
         <Brief title={item.title} slug={slug} options={copy.options}/>
       </div></section>
       <nav aria-label="Recursos relacionados" className={s.inner}>
-        <a href={asset("/blog/"+industrialPosts[item.guide].slug+"/")}>{industrialPosts[item.guide].title} <ArrowIcon/></a>
-        <a href={asset("/diseno-web-industrial/#cotizador")}>Cotizador industrial completo <ArrowIcon/></a>
-        <a href={asset(sectorPath(sibling.slug))}>Diseño web para {sibling.title} <ArrowIcon/></a>
-        <a href={asset("/diseno-web-industrial/")}>Diseño web industrial <ArrowIcon/></a>
+        <a href={asset("/blog/"+industrialPosts[item.guide].slug+"/")}>{industrialPosts[item.guide].title}</a>
+        <a href={asset("/diseno-web-industrial/#cotizador")}>Cotizador industrial completo</a>
+        <a href={asset(sectorPath(sibling.slug))}>Diseño web para {sibling.title}</a>
+        <a href={asset("/diseno-web-industrial/")}>Diseño web industrial</a>
       </nav>
     </main>
     <SharedFooter/>

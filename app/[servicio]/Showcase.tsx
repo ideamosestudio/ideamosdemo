@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { Store, Property, Intelligence, Curve } from "./Scenes";
 import s from "./showcase.module.css";
-import ArrowIcon from "../../components/ArrowIcon";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const flow = {
@@ -82,7 +81,7 @@ function Stock() {
         </span>
       </div>
       <button onClick={() => setQty((qty + 1) % 5)}>
-        {qty === 4 ? "Liberar reservas" : "Reservar 40 unidades"} <ArrowIcon />
+        {qty === 4 ? "Liberar reservas" : "Reservar 40 unidades"}
       </button>
     </>
   );
@@ -132,7 +131,7 @@ function Walk({ kind }: { kind: keyof typeof flow }) {
       </div>
       <button onClick={() => set((i + 1) % rows.length)}>
         {action}
-        <ArrowIcon />
+
       </button>
     </>
   );
@@ -147,7 +146,7 @@ export default function Showcase({ art }: { art: string }) {
           <strong>Medicina familiar</strong>
           <span>Belgrano · Atención presencial</span>
           <a href="#prueba">
-            Ver horarios <ArrowIcon direction="down" />
+            Ver horarios
           </a>
         </div>
       </div>

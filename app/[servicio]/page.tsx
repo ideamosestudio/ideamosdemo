@@ -10,7 +10,6 @@ import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import SiteHeader from "../../components/SiteHeader";
 import {SharedFooter,HeroLogoTrack} from "../../components/SharedHomeSections";
 import PageStructuredData from "../../components/PageStructuredData";
-import ArrowIcon from "../../components/ArrowIcon";
 import {studies} from "../../lib/editions";
 import {Lab,Brief,ServiceEvents} from "./Lab";
 import {Compare} from "./Scenes";
@@ -68,8 +67,8 @@ export default async function Landing(props:Props){
    </section>;
  const work=<section className={s.work} id="proyectos">
     <div className={s.wrap}>
-     <div className={s.heading}><div><p className={s.label}>Proyectos relacionados</p><h2>{d.context}</h2></div><a href={base+"/portfolio/"}>Ver portfolio <ArrowIcon/></a></div>
-     {relatedStudies.map(study=><a key={study.slug} className={s.studyLink} href={base+"/casos-de-exito/"+study.slug+"/"}>Ver el caso de {study.name} <ArrowIcon/></a>)}
+     <div className={s.heading}><div><p className={s.label}>Proyectos relacionados</p><h2>{d.context}</h2></div><a href={base+"/portfolio/"}>Ver portfolio</a></div>
+     {relatedStudies.map(study=><a key={study.slug} className={s.studyLink} href={base+"/casos-de-exito/"+study.slug+"/"}>Ver el caso de {study.name}</a>)}
      {pyme&&<Comparison/>}
      <div className={s.pair}>
       {d.cases.map(([key,project,text,url])=><a key={key} href={url.startsWith("/")?base+url:url} target="_blank" rel="noopener noreferrer">
@@ -77,7 +76,7 @@ export default async function Landing(props:Props){
         srcSet={base+"/portfolio/assets/thumb-"+key+".webp 480w, "+base+"/portfolio/assets/thumbLarge-"+key+".webp 1100w"}
         sizes="(max-width:800px) 86vw, (min-width:1400px) 600px, 42vw" loading="lazy" decoding="async" alt={"Portada de "+project}/></div>
        {story&&<small className={s.caseLabel}>{key.includes("brief")||key.includes("app-form")?"Herramienta de Ideamos":d.art==="inmobiliarias"?"Propuesta de Ideamos":d.art==="ia"?"Proceso para evaluar":d.art==="ads"?"Página de destino":d.art==="seo"?"Arquitectura de contenidos":"Proyecto web"}</small>}
-       <h3>{key==="dra-vanesa-klimaszewski"&&<img className={s.doctor} loading="lazy" src={base+"/media/servicios/vanesa.webp"} width="60" height="60" alt=""/>}{project} <ArrowIcon/></h3><p>{text}</p>
+       <h3>{key==="dra-vanesa-klimaszewski"&&<img className={s.doctor} loading="lazy" src={base+"/media/servicios/vanesa.webp"} width="60" height="60" alt=""/>}{project}</h3><p>{text}</p>
        {key==="exelsia-sistema"&&<p className={s.caseNote}><b>Qué mirar</b> · Cómo se relaciona la documentación de cada operación con su cliente y qué información debe quedar detrás del acceso privado.</p>}
        {key==="29bis-cotizador"&&<p className={s.caseNote}><b>Probá el cotizador</b> · Mantené el papel y el formato, cambiá la tirada y compará el total antes de adjuntar un archivo.</p>}
       </a>)}
@@ -108,7 +107,7 @@ export default async function Landing(props:Props){
     </div>
    </section>,decision:story&&<aside className={s.decision} id="inversion"><div className={s.wrap}>
     <div><p className={s.label}>Antes de invertir</p><h2>{story.scope}</h2><Compare kind={d.art as Service}/></div>
-    <div><p>{story.compare}</p><h3>Inversión y plazos</h3><p>{story.cost}</p><a href={base+parent.href}>{d.art==="seo"?"Guía de posicionamiento web":parent.label} <ArrowIcon/></a></div>
+    <div><p>{story.compare}</p><h3>Inversión y plazos</h3><p>{story.cost}</p><a href={base+parent.href}>{d.art==="seo"?"Guía de posicionamiento web":parent.label}</a></div>
    </div></aside>,lab:<Lab art={d.art}/>,edition:<Edition kind={d.art as Service}/>};
  const order:Record<Service,(keyof typeof blocks)[]>={
  woocommerce:["work","lab","edition","example","voice","decision","process"],
@@ -134,12 +133,12 @@ export default async function Landing(props:Props){
       <p className={s.label}>{story?({ia:"Operaciones · IA",salud:"Salud digital",woocommerce:"Comercio electrónico",inmobiliarias:"Sector inmobiliario",sistemas:"Software de gestión",ads:"Publicidad en buscadores",seo:"Búsqueda orgánica"})[d.art as Service]:"Ideamos · Argentina"}</p>
       <h1>{d.title} <em>{d.accent}</em></h1>
       <p>{d.intro}</p>
-      <div className={s.actions}><a className={s.cta} href={pyme?"#orientador":"#propuesta"}>{pyme?"Elegir mi web":actions[d.art as Service]} <ArrowIcon/></a><a href={d.art==="pymes"?"#presupuesto":"#prueba"}>{d.art==="pymes"?"Ver precios":story?.label} <ArrowIcon direction="down"/></a></div>
+      <div className={s.actions}><a className={s.cta} href={pyme?"#orientador":"#propuesta"}>{pyme?"Elegir mi web":actions[d.art as Service]}</a><a href={d.art==="pymes"?"#presupuesto":"#prueba"}>{d.art==="pymes"?"Ver precios":story?.label}</a></div>
      </div>
     </div>
     {story&&<CoverDemo art={d.art}/>}
    </header>
-   <nav className={s.toc} aria-label="Accesos de la página"><a href="#proyectos">Proyectos</a><a href={pyme?"#presupuesto":"#inversion"}>Inversión</a><a href={pyme?"#orientador":"#propuesta"}>Mi propuesta <ArrowIcon direction="down"/></a></nav>
+   <nav className={s.toc} aria-label="Accesos de la página"><a href="#proyectos">Proyectos</a><a href={pyme?"#presupuesto":"#inversion"}>Inversión</a><a href={pyme?"#orientador":"#propuesta"}>Mi propuesta</a></nav>
    {pyme&&<><Logos><HeroLogoTrack/></Logos><Needs/></>}
    {story&&<Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>}
    {pyme?<>{example}{work}<Discovery/>{method}<PymePlans/><Advisor/><Voices/></>:order[d.art as Service].map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
@@ -148,13 +147,13 @@ export default async function Landing(props:Props){
    <Agreement kind={d.art}/>
       <section className={s.questions} id="preguntas"><div className={s.wrap}>
     <div><p className={s.label}>Preguntas frecuentes</p><h2>Antes de empezar.</h2>
-     {story?<Reads slug={d.slug} fallback={reading[d.art]}/>:<a href={base+parent.href}>{parent.label} <ArrowIcon/></a>}
+     {story?<Reads slug={d.slug} fallback={reading[d.art]}/>:<a href={base+parent.href}>{parent.label}</a>}
     </div>
     <div>{d.faq.map(([q,a])=><details key={q} name="dudas"><summary>{q}</summary><p>{a}</p></details>)}</div>
    </div></section>
    <section id="contacto-servicio" className={s.end}><div className={s.wrap}>
-    <div className={s.heading}><div><h2>{d.close}{pyme&&<em> Que se note.</em>}</h2>{pyme&&<p>Contanos qué hacés, qué querés vender y dónde querés llegar. Te ayudamos a decidir qué web necesitás.</p>}</div><a className={s.cta} href={contact}>{pyme?"Quiero recibir una propuesta":"Hablar con Ideamos"} <ArrowIcon/></a></div>
-    <nav aria-label="Servicios relacionados">{related.map(item=><a key={item.slug} href={base+"/"+item.slug+"/"}>{item.title} {item.accent} <ArrowIcon/></a>)}</nav>
+    <div className={s.heading}><div><h2>{d.close}{pyme&&<em> Que se note.</em>}</h2>{pyme&&<p>Contanos qué hacés, qué querés vender y dónde querés llegar. Te ayudamos a decidir qué web necesitás.</p>}</div><a className={s.cta} href={contact}>{pyme?"Quiero recibir una propuesta":"Hablar con Ideamos"}</a></div>
+    <nav aria-label="Servicios relacionados">{related.map(item=><a key={item.slug} href={base+"/"+item.slug+"/"}>{item.title} {item.accent}</a>)}</nav>
    </div></section>
   </main>
   <SharedFooter/>

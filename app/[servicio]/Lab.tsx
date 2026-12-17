@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import ArrowIcon from "../../components/ArrowIcon";
 import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
 import ContactLeadForm from "../../components/ContactLeadForm";
 import { Calendar, SeoCheck } from "./Scenes";
@@ -260,7 +259,7 @@ export function Calculator({ kind }: { kind: keyof typeof scenarios }) {
           target="_blank"
           rel="noreferrer"
         >
-          Consultar con estos valores <ArrowIcon />
+          Consultar con estos valores
         </a>
       )}
     </div>
@@ -553,7 +552,7 @@ function Board() {
               : "500 entregadas · 0 pendientes"}
       </p>
       <button onClick={() => set((step + 1) % states.length)}>
-        {action} <ArrowIcon />
+        {action}
       </button>
     </div>
   );
@@ -659,7 +658,7 @@ export function Lab({ art }: { art: string }) {
           </details>
           {kind === "sistemas" && <Manual />}
           <a href="#propuesta">
-            Preparar mi consulta <ArrowIcon direction="down" />
+            Preparar mi consulta
           </a>
         </div>
         {kind === "inmobiliarias" ? (
@@ -846,7 +845,7 @@ export function Brief({ art, name }: { art: string; name: string }) {
             className={p.cta}
             href={"https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message)}
           >
-            Consultar por WhatsApp <ArrowIcon />
+            Consultar por WhatsApp
           </a>
           <details className={s.email}>
             <summary>Prefiero consultar por email</summary>
@@ -862,7 +861,7 @@ export function Brief({ art, name }: { art: string; name: string }) {
                   : "#proyectos"
               }
             >
-              Referencia de diseño · {caseName} <ArrowIcon />
+              Referencia de diseño · {caseName}
             </a>
           )}
         </div>

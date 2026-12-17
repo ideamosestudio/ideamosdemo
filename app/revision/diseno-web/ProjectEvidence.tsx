@@ -1,4 +1,3 @@
-import ArrowIcon from "../../../components/ArrowIcon";
 import { testimonials } from "../../../lib/testimonials";
 import s from "./additions.module.css";
 
@@ -26,7 +25,7 @@ export default function ProjectEvidence() {
         <figure className={s.caseImage}>
           <a className={s.caseImageLink} href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`Visitar el sitio de ${item.name} (abre en una pestaña nueva)`}>
           <img src={href(`/portfolio/assets/thumbLarge-${item.id}.webp`)} srcSet={`${href(`/portfolio/assets/thumb-${item.id}.webp`)} 480w, ${href(`/portfolio/assets/thumbLarge-${item.id}.webp`)} 1200w`} sizes="(max-width: 600px) calc(100vw - 48px), (max-width: 1340px) 42vw, 569px" width="1200" height="833" loading="lazy" decoding="async" alt={`Captura del proyecto de diseño web de ${item.name}`} />
-          <span className={s.caseImageArrow}><ArrowIcon /></span>
+
           </a>
         </figure>
         <dl className={s.caseFacts}>
@@ -38,10 +37,10 @@ export default function ProjectEvidence() {
           {testimonial && <div className={s.caseTestimonial}>
             <a href={href(testimonial.video)} target="_blank" rel="noopener noreferrer" aria-label={`Ver testimonio de ${testimonial.name} (video en una pestaña nueva)`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z" strokeLinejoin="round"/></svg>Ver testimonio de {testimonial.name.split(" ")[0]}</a>
           </div>}
-          <a className={s.link} href={item.url} target="_blank" rel="noopener noreferrer">Ver sitio de {item.name}<ArrowIcon /></a>
+          <a className={s.link} href={item.url} target="_blank" rel="noopener noreferrer">Ver sitio de {item.name}</a>
         </div>
       </article>})}</div>
-      <div className={s.caseMore}><p>Otros desafíos. Más proyectos.</p><a href={href("/portfolio/")}>Explorar portfolio <ArrowIcon /></a></div>
+      <div className={s.caseMore}><p>Otros desafíos. Más proyectos.</p><a href={href("/portfolio/")}>Explorar portfolio</a></div>
     </div>
   </section>;
 }

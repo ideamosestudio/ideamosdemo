@@ -1,7 +1,6 @@
 "use client";
 import {useRef,useState} from "react";
 import {measure} from "../diseno-web-industrial/Journey";
-import ArrowIcon from "../../components/ArrowIcon";
 import s from "./page.module.css";
 
 import {profiles} from "./profiles";
@@ -36,7 +35,7 @@ export default function Check({onResult}:{onResult:(text:string)=>void}){
  if(!profile)return <div className={s.check} data-check="">
    <p className={s.label}>Tu punto de partida</p>
    <h3 ref={title} tabIndex={-1}>¿Qué tipo de web tenés?</h3>
-   <div className={s.kinds}>{profiles.map((item,i)=><button key={item.name} onClick={()=>{pick(item);change([]);measure("check_start",{profile:i})}}>{item.name}<ArrowIcon/></button>)}</div>
+   <div className={s.kinds}>{profiles.map((item,i)=><button key={item.name} onClick={()=>{pick(item);change([]);measure("check_start",{profile:i})}}>{item.name}</button>)}</div>
  </div>;
  return <div className={s.check} data-check="">
    <button className={s.kind} onClick={()=>{pick(undefined);change([]);setPdf("idle")}}>{profile.name} <span>Cambiar</span></button>
@@ -49,7 +48,7 @@ export default function Check({onResult}:{onResult:(text:string)=>void}){
    {unsure.length>0&&<p><b>Para comprobar</b> · {unsure.map(x=>x[0]).join(", ")}</p>}
    <button type="button" className={s.download} disabled={pdf==="loading"} onClick={save}>{pdf==="loading"?"Preparando informe…":"Descargar mi plan en PDF"}</button>
    {pdf==="error"&&<p role="alert">No pudimos preparar el PDF. Volvé a intentar con conexión.</p>}
-   <a href="#consulta-web" className={s.cta}>Consultar por mi resultado <ArrowIcon direction="down"/></a></>}
+   <a href="#consulta-web" className={s.cta}>Consultar por mi resultado</a></>}
    {n>0&&<button type="button" className={s.back} onClick={()=>change(question?answers.slice(0,-1):[])}>{question?"Volver":"Volver a empezar"}</button>}
  </div>
 }

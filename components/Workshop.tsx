@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { WHATSAPP_NUMBER } from "../lib/whatsapp";
 import s from "./workshop.module.css";
-import ArrowIcon from "./ArrowIcon";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 type Sample = [string, string, string, string[], string[], string[]];
@@ -517,7 +516,7 @@ export default function Workshop({ id, compact = false, layout="" }: { id: strin
               encodeURIComponent("Hola, Ideamos. Me interesa contratar "+(({ia:"una automatización",ads:"gestión de Google Ads",seo:"una auditoría SEO",sistemas:"un sistema a medida",woocommerce:"una tienda online",rediseno:"un rediseño web"} as Record<string,string>)[kind]??"el diseño de mi web")+". Probé esta simulación y quisiera hablar de mi caso.\n" + report)
             }
           >
-            {({ia:"Evaluar mi proceso",seo:"Pedir una auditoría",ads:"Revisar mi campaña",pymes:"Planear mi web",sistemas:"Evaluar mi sistema",salud:"Consultar por mi agenda",inmobiliarias:"Cotizar mi sitio",woocommerce:"Cotizar mi tienda",rediseno:"Revisar mi migración",industrial:"Cotizar mi catálogo"} as Record<string,string>)[kind]??"Consultar por mi web"} <ArrowIcon />
+            {({ia:"Evaluar mi proceso",seo:"Pedir una auditoría",ads:"Revisar mi campaña",pymes:"Planear mi web",sistemas:"Evaluar mi sistema",salud:"Consultar por mi agenda",inmobiliarias:"Cotizar mi sitio",woocommerce:"Cotizar mi tienda",rediseno:"Revisar mi migración",industrial:"Cotizar mi catálogo"} as Record<string,string>)[kind]??"Consultar por mi web"}
           </a>
         )}
       </div>

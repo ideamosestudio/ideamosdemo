@@ -1,5 +1,4 @@
 "use client";
-import ArrowIcon from "../../../components/ArrowIcon";
 
 import {useState,useRef} from "react";
 import {publicSite} from "../publicSite";
@@ -24,7 +23,7 @@ export default function Brief({title,slug,options}:{title:string;slug:string;opt
     window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Les escribo por diseño web para "+title+". "+request),"_blank","noopener,noreferrer");
     measure("contact_intent",{placement:review?"diagnostico":"cotizador",sector:slug});
   }}>
-    <button className={s.offer} type="button" onClick={()=>{setReview(true);requestAnimationFrame(()=>address.current?.focus())}}>Mandanos tu web. Te mostramos tres mejoras. <span aria-hidden="true"><ArrowIcon direction="down"/></span></button>
+    <button className={s.offer} type="button" onClick={()=>{setReview(true);requestAnimationFrame(()=>address.current?.focus())}}>Mandanos tu web. Te mostramos tres mejoras.</button>
     <div className={s.tabs}>
       <button type="button" aria-pressed={!review} onClick={()=>setReview(false)}>Presupuesto</button>
       <button id="diagnostico" type="button" aria-pressed={review} onClick={()=>setReview(true)}>Diagnóstico gratis</button>

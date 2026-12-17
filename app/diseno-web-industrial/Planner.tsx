@@ -1,7 +1,6 @@
 "use client";
 
 import {publicSite} from "./publicSite";
-import ArrowIcon from "../../components/ArrowIcon";
 import Estimate, {reference} from "./Estimate";
 import { useEffect, useRef, useState } from "react";
 import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
@@ -110,12 +109,12 @@ export default function Planner({profiles, goals, company, selected}: Props) {
           {step > 0 && <button onClick={() => move(step - 1)}>Atrás</button>}
           {step < 4 ? <button className={s.button} disabled={step < 3 && indices[step] < 0}
             onClick={() => {setAnswers(indices.map((v,i) => i <= step ? v : answers[i])); move(step + 1);}}>
-            {step === 3 ? "Ver recomendación" : "Continuar"} <ArrowIcon direction="right" /></button>
+            {step === 3 ? "Ver recomendación" : "Continuar"}</button>
             : <button className={s.button} onClick={() => {stage.current=0; measure("planner_request",{placement:source.current,company:profiles[who].name,goal:why,scope:count}); consult("cotizador",[
               "Hola, Ideamos. Quisiera un presupuesto para mi web industrial.", profiles[who].name,
               goals[why].need, "Módulo sugerido: "+modulesByProfile[who], "Productos o servicios: " + sizes[count], "Funciones: " + featuresText,reference(plan),
               "¿Qué inversión y plazos estiman?",
-            ].join("\n"))}}>Pedir presupuesto <ArrowIcon /></button>}
+            ].join("\n"))}}>Pedir presupuesto</button>}
           {step === 4 && <button onClick={() => {setAnswers([-1,-1,-1]); setExtra([]); choose(1); move(0); stage.current=0;}}>Reiniciar</button>}
         </div>
       </div>
@@ -139,7 +138,7 @@ export default function Planner({profiles, goals, company, selected}: Props) {
           <input id="industrial-url" ref={address} required inputMode="url" autoComplete="url" placeholder="tuempresa.com.ar" maxLength={300}
             aria-invalid={error} aria-describedby="site-info" onChange={() => setError(false)} />
           <small id="site-info" role="status">{error ? "Ingresá un dominio público válido, sin usuario ni contraseña." : "Abrimos WhatsApp con el enlace. Enviá el mensaje para que nuestro equipo revise tu sitio."}</small>
-          <button className={s.button}>Quiero un diagnóstico gratuito <ArrowIcon /></button>
+          <button className={s.button}>Quiero un diagnóstico gratuito</button>
         </form>
       </div>
     </div>

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { testimonials } from "../../../lib/testimonials";
 import { WHATSAPP_URL } from "../../../lib/whatsapp";
 import { pauseManagedBackgroundVideos } from "../../components/ManagedBackgroundVideo";
-import ArrowIcon from "../../../components/ArrowIcon";
+import CarouselControl from "../../../components/ArrowIcon";
 import PlayIcon from "../../../components/PlayIcon";
 import s from "./additions.module.css";
 
@@ -46,7 +46,7 @@ export default function ReviewTestimonials() {
         <div className="home-testimonials__person"><img src={asset(testimonial.avatar)} alt="" width="300" height="300" loading="lazy" decoding="async" /><div><strong>{testimonial.name}</strong><span>{testimonial.role}</span></div></div>
         <div className={`home-testimonials__actions ${s.testimonialActions}`}>
           <a className="orange-cta" href={WHATSAPP_URL}><span className="desktop-only">CHATEÁ CON UN EXPERTO</span><span className="mobile-only">Contactanos</span></a>
-          <a className={s.testimonialSite} href={testimonial.site} target="_blank" rel="noopener noreferrer">Ver sitio web <ArrowIcon /></a>
+          <a className={s.testimonialSite} href={testimonial.site} target="_blank" rel="noopener noreferrer">Ver sitio web</a>
         </div>
       </div>
       <div className="home-testimonials__visual">
@@ -55,9 +55,9 @@ export default function ReviewTestimonials() {
           <span className="home-testimonials__play" aria-hidden="true"><PlayIcon /></span>
         </button>
         <div className="home-testimonials__controls" aria-label="Cambiar testimonio">
-          <button type="button" onClick={() => setActive((active + testimonials.length - 1) % testimonials.length)} aria-label="Testimonio anterior"><ArrowIcon direction="left" /></button>
+          <button type="button" onClick={() => setActive((active + testimonials.length - 1) % testimonials.length)} aria-label="Testimonio anterior"><CarouselControl direction="left"/></button>
           <div>{testimonials.map((item, i) => <button key={item.name} type="button" className={active === i ? "is-active" : ""} aria-label={`Ver testimonio de ${item.name}`} aria-pressed={active === i} onClick={() => setActive(i)} />)}</div>
-          <button type="button" onClick={() => setActive((active + 1) % testimonials.length)} aria-label="Siguiente testimonio"><ArrowIcon direction="right" /></button>
+          <button type="button" onClick={() => setActive((active + 1) % testimonials.length)} aria-label="Siguiente testimonio"><CarouselControl direction="right"/></button>
         </div>
       </div>
     </div>

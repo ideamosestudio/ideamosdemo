@@ -1,4 +1,3 @@
-import ArrowIcon from "../../../components/ArrowIcon";
 import s from "./review.module.css";
 
 const href = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
@@ -23,15 +22,15 @@ export default function ShopScope() {
       <details className={s.choice}>
         <summary>¿Una plataforma existente o un desarrollo a medida?<span aria-hidden="true">+</span></summary>
         <div><p>Un diseño personalizado puede funcionar sobre una plataforma existente. Un desarrollo a medida implica resolver funciones o reglas específicas: precios por cliente, cotizaciones o integraciones particulares. Primero revisamos catálogo, operación, presupuesto y responsables de mantenimiento.</p>
-        <a href={href("/blog/tiendas-online/tienda-online-a-medida-o-plataforma/")}>Compará las opciones para tu tienda <ArrowIcon /></a></div>
+        <a href={href("/blog/tiendas-online/tienda-online-a-medida-o-plataforma/")}>Compará las opciones para tu tienda</a></div>
       </details>
       <div className={s.next}>
         <div><h3>Empecemos por tu catálogo.</h3><p>Traé una muestra de productos, cómo vendés hoy y qué querés simplificar. Si ya tenés tienda, revisamos qué conservar antes de migrar.</p></div>
         <a className="cta-glow primary" href={href("/contacto/")}><span>Contanos tu proyecto</span></a>
       </div>
       <nav className={s.resources} aria-label="Recursos para tu tienda online">
-        <a href={href("/portfolio/")}>Explorá nuestro portfolio <ArrowIcon /></a>
-        <a href={href("/blog/tiendas-online/que-necesitas-para-lanzar-tienda-online/")}>Prepará el lanzamiento <ArrowIcon /></a>
+        <a href={href("/portfolio/")}>Explorá nuestro portfolio</a>
+        <a href={href("/blog/tiendas-online/que-necesitas-para-lanzar-tienda-online/")}>Prepará el lanzamiento</a>
       </nav>
     </div>
   </section>;

@@ -6,7 +6,7 @@ import {conserveMotion} from "./motion";
 import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
 import {projects} from "../../lib/industrial-cases";
 import {measure} from "./Journey";
-import ArrowIcon from "../../components/ArrowIcon";
+import CarouselControl from "../../components/ArrowIcon";
 import s from "./projects.module.css";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -109,9 +109,9 @@ export default function IndustrialProjects() {
       <h2 id="industrial-projects">Proyectos industriales</h2>
       <span className={s.rule} />
     {ready && <div className={s.controls}>
-      <button type="button" aria-label="Proyecto anterior" onClick={() => move(-1)}><ArrowIcon direction="left"/></button>
+      <button type="button" aria-label="Proyecto anterior" onClick={() => move(-1)}><CarouselControl direction="left"/></button>
       <span className={s.sr} aria-live={paused ? "polite" : "off"} aria-atomic="true">{projects[active].name}</span>
-      <button type="button" aria-label="Proyecto siguiente" onClick={() => move(1)}><ArrowIcon direction="right"/></button>
+      <button type="button" aria-label="Proyecto siguiente" onClick={() => move(1)}><CarouselControl direction="right"/></button>
       {!reduced && <button type="button" aria-label={paused ? "Reanudar carrusel" : "Pausar carrusel"} onClick={() => setPaused(!paused)}>
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={paused ? "M7 4v16l13-8Z" : "M6 5h4v14H6zM14 5h4v14h-4z"}/></svg>
       </button>}
@@ -163,7 +163,7 @@ export default function IndustrialProjects() {
             aria-label={`Explorar ${project.name} en pantalla completa`}>
             <img src={large} srcSet={sources} sizes={sizes}
               alt={`Sitio web de ${project.name}`} width="1200" height="833" loading="lazy" decoding="async" draggable={false} />
-            <span className={s.external}><ArrowIcon /></span>
+
           </a>
           <img className={s.reflection} src={large} srcSet={sources} sizes={sizes}
             alt="" width="1200" height="833" loading="lazy" decoding="async" />
@@ -174,8 +174,8 @@ export default function IndustrialProjects() {
             <strong>{project.headline}</strong>
             <p>{project.copy}</p>
             <div className={s.links}>
-              <a href={project.url} target="_blank" rel="noopener noreferrer" onFocus={() => setPaused(true)}>Ver sitio <ArrowIcon /></a>
-              <a href={base + "/casos-de-exito/" + project.image + "/"}>Ver caso <ArrowIcon direction="right" /></a>
+              <a href={project.url} target="_blank" rel="noopener noreferrer" onFocus={() => setPaused(true)}>Ver sitio</a>
+              <a href={base + "/casos-de-exito/" + project.image + "/"}>Ver caso</a>
             </div>
           </div>
         </article>;

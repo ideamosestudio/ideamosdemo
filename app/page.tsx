@@ -13,7 +13,6 @@ import {
   WebScreenRotator,
 } from "../components/HomeClientEnhancements";
 import { WHATSAPP_URL } from "../lib/whatsapp";
-import ArrowIcon from "../components/ArrowIcon";
 
 const moduleBaseStyles = `
 #site-root .home-page .hero h1>.hero-title-desktop{padding:.05em .1em .11em;margin:-.05em -.1em -.11em;overflow:visible}
@@ -128,7 +127,7 @@ export function HomePage({ testCopy = false }: { testCopy?: boolean } = {}) {
                 <span className="service-directory__title">{service.title}</span>
                 <span className="service-directory__detail">{service.description}</span>
               </span>
-              <span className="service-directory__arrow" aria-hidden="true"><ArrowIcon /></span>
+
             </a>
           ))}
         </nav>
