@@ -18,6 +18,7 @@ export function Signs(){
  <div className={s.signs}>{signs.map(([id,title,text])=><article key={id}><img loading="lazy" src={base+"/media/rediseno/"+id+".webp"} width="320" height="320" alt=""/><div><h3>{title}</h3><p>{text}</p></div></article>)}</div></div></section></>
 }
 const safeguards=[
+ ["Continuidad del sitio","Tu web sigue publicada mientras trabajamos en una copia. Antes del cambio guardamos un respaldo y acordamos cuándo volver atrás si falla una función clave."],
  ["Posicionamiento","Identificamos qué búsquedas traen visitas y a qué páginas llegan. Si cambia una URL, indicamos su destino equivalente con una redirección permanente."],
  ["Dominio y correos","Verificamos titularidad y accesos. Antes de cambiar el servidor guardamos los registros DNS y después probamos el envío y la recepción."],
  ["Contenido útil","Revisamos páginas, fotos, documentos y enlaces que tu equipo ya comparte. Decidimos con vos qué conservar y qué actualizar."],
@@ -26,7 +27,7 @@ const safeguards=[
  ["Integraciones","Listamos formularios, pagos, envíos y sistemas de gestión. Probamos un recorrido completo en cada conexión incluida en el proyecto."]
 ];
 export function Migration(){
- return <section className={s.migration}><div className={s.grid}>
+ return <section id="migracion" className={s.migration}><div className={s.grid}>
  <div><p className={s.label}>Migración web</p><h2>Cambiar tu web sin empezar de cero.</h2>
  <div className={s.vault}><img loading="lazy" width="460" height="460" src={base+"/media/rediseno/caja.webp"} alt=""/><div>Inventario<i/>Respaldo<i/>Prueba</div></div></div>
  <div>{safeguards.map(([title,text],i)=><details name="proteccion" key={title} open={i===0}><summary><b>0{i+1}</b>{title}</summary><p>{text}</p></details>)}</div>

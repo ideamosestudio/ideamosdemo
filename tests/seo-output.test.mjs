@@ -560,9 +560,9 @@ test("Rediseño web vincula el comparador, las preguntas y los casos publicados"
   assert.match(html, /"@type":"Service"/);
   assert.match(html, /data-industrial-start/);
   assert.match(main, /type="range"/);
-  for(const id of ["calculadora","revision","web"]) assert.ok(main.includes('id="'+id+'"'));
+  for(const id of ["calculadora","revision","web","precios","migracion"]) assert.ok(main.includes('id="'+id+'"'));
   assert.equal((main.match(/data-client="/g) ?? []).length,2);
-  for(const version of ["antes","despues"]) assert.ok((await readFile(new URL("media/rediseno/"+version+".webp",out))).length);
+  for(const version of ["antes","despues","almat-antes","almat-despues","almat-antes-movil","almat-despues-movil"]) assert.ok((await readFile(new URL("media/rediseno/"+version+".webp",out))).length);
   assert.match(main, /https:\/\/wa.me\//);
   for (const id of ["almat","krk-latinoamericana","redmix"]) assert.ok(main.includes("/casos-de-exito/"+id+"/"));
   const faq = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m=>JSON.parse(m[1])).find(v=>v["@type"]==="FAQPage");

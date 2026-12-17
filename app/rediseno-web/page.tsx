@@ -4,7 +4,9 @@ import PageStructuredData from "../../components/PageStructuredData";
 import {createPageMetadata} from "../../lib/seo";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import {Signs,Migration,Voices} from "./Editorial";
-import {Boot,Compare,Guide,Estimate,SearchDemo,Contact} from "./Tools";
+import {Boot,Compare,Guide,Estimate,SearchDemo} from "./Tools";
+import {Contact,Follow} from "./Review";
+import {planPrices} from "../../lib/plan-prices";
 import ArrowIcon from "../../components/ArrowIcon";
 import s from "./page.module.css";
 
@@ -32,34 +34,30 @@ export default function Redesign(){
         <div><h1 className={s.label}>Rediseño de páginas web</h1>
           <p className={s.headline}>Tu negocio<br/>creció.<br/><em>¿Y tu web?</em></p>
           <p>Si después de pasar tu web tenés que mandar un audio para explicar qué hacés, es hora de revisarla.</p>
-          <div className={s.links}><a className={s.cta} href={contact}>Cotizar rediseño <span aria-hidden="true"><ArrowIcon/></span></a><a href="#redmix">Ver antes y después <ArrowIcon direction="down"/></a></div>
+          <div className={s.links}><a className={s.cta} href={contact}>Cotizar rediseño <span aria-hidden="true"><ArrowIcon/></span></a><a href="#revision">Analizar mi web <ArrowIcon direction="down"/></a></div>
         </div>
         <div className={s.monitor}><picture><source media="(max-width:640px)" srcSet={base+"/media/rediseno/monitor-640.webp"}/><img src={base+"/media/rediseno/monitor-1200.webp"} width="1200" height="1200" alt="" fetchPriority="high"/></picture>
           <Boot/>
         </div>
       </div></header>
       <Signs/>
-      <section id="redmix" className={s.redmix}><div className={s.grid}>
-        <div><p className={s.label}>Antes y después · Redmix</p><h2>¿Dónde pido el hormigón?</h2>
-        <p>La primera portada le daba el centro de la escena al logo. En la nueva, el camión en obra muestra qué vende Redmix y el botón para pedir presupuesto se ve apenas entrás.</p>
-        <p>Cuando alguien consulta desde la ficha del H21, el mensaje de WhatsApp ya identifica el hormigón que necesita.</p>
-        <a className={s.textLink} href={base+"/casos-de-exito/redmix/"}>Ver el proyecto de Redmix <ArrowIcon/></a></div>
-        <Compare/>
-      </div></section>
+      <Compare/>
       <Estimate/>
+      <aside className={s.domain}><div className={s.wrap}>
+      <p>Tu competencia renovó su web.<br/>Vos renovaste <em>el dominio.</em></p>
+      <a className={s.textLink} href="#revision">Revisá tu web <ArrowIcon/></a></div></aside>
       <SearchDemo/>
       <Migration/>
       <Guide/>
-      <section><div className={s.wrap}>
-        <p className={s.label}>Cómo trabajamos</p><h2>Del primer boceto al primer pedido.</h2>
-        <div className={s.steps}>{[
-          ["Antes de diseñar","Buscamos las páginas que ya traen clientes. Armamos un mapa de lo que se queda, lo que cambia de lugar y lo que falta."],
-          ["Antes de publicar","Probamos el diseño en el celular con una tarea concreta. Seguimos el pedido hasta que llega al correo o al WhatsApp correcto."],
-          ["Con la web en línea","Revisamos enlaces, redirecciones y formularios. Comparamos las búsquedas y las consultas con el punto de partida."]
-        ].map(([name,text],i)=><div key={name}><b>0{i+1}</b><h3>{name}</h3><p>{text}</p></div>)}</div>
+      <section id="precios"><div className={s.wrap}>
+        <p className={s.label}>Inversión y plazos</p><h2>¿Cuánto sale renovar tu web?</h2>
+        <p>Estos son los precios de partida de nuestros planes en pesos argentinos. Para un rediseño, cotizamos por separado lo que hay que migrar, reescribir o conectar.</p>
+        <div className={s.prices}>{planPrices.map(({name,detail,price})=><a key={name} href={base+"/precios/"}><h3>{name} <ArrowIcon/></h3><span>{detail}</span><small>Desde</small><strong>{price}</strong></a>)}</div>
+        <div className={s.deadline}><div><h3>¿Cuándo se publica?</h3><p>Pasame tu web y la fecha que tenés en mente. Revisamos cuántas páginas cambian, qué material está listo y qué hay que probar. Con eso definimos una fecha para el primer diseño y otra para salir en línea.</p></div>
+        <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Quisiera saber cuánto cuesta rediseñar mi web y cuándo podríamos publicarla.")}>Pedir precio y fecha <ArrowIcon/></a></div>
         <a className={s.textLink} href={base+"/blog/seo/renovacion-de-sitio-web-2026-seo-conversiones/"}>Qué revisar antes de renovar tu web <ArrowIcon/></a>
       </div></section>
-      <section className={s.cases}><div className={s.wrap}><p className={s.label}>Portfolio</p><h2>Dos maneras de ordenar una oferta.</h2>
+      <section id="casos" className={s.cases}><div className={s.wrap}><p className={s.label}>Portfolio</p><h2>Dos maneras de ordenar una oferta.</h2>
         <div className={s.pair}>{[
           ["almat","ALMAT","¿Qué abertura queda bien en mi casa?","La foto del ambiente terminado orienta a quien todavía no conoce el nombre del perfil."],
           ["krk-latinoamericana","KRK Latinoamericana","¿Buscás un repuesto o una planta completa?","El menú bilingüe separa la compra de componentes de los proyectos de ingeniería."]
@@ -69,7 +67,7 @@ export default function Redesign(){
       <section><div className={s.grid}><div><p className={s.label}>Preguntas frecuentes</p><h2>Antes de tocar tu sitio.</h2>
       <a className={s.textLink} href={base+"/posicionamiento-web/"}>Cómo trabajamos el SEO <ArrowIcon/></a></div>
       <div>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
-      <Contact/>
+      <Contact/><Follow/>
     </main>
     <SharedFooter/>
   </>
