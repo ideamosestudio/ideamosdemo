@@ -8,6 +8,7 @@ import {SharedFooter} from "../../components/SharedHomeSections";
 import PageStructuredData from "../../components/PageStructuredData";
 import ArrowIcon from "../../components/ArrowIcon";
 import Example from "./Example";
+import PymePlans from "./PymePlans";
 import s from "./page.module.css";
 
 export const dynamicParams=false;
@@ -43,7 +44,7 @@ export default async function Landing(props:Props){
       <p className={s.label}>Ideamos · Argentina</p>
       <h1>{d.title} <em>{d.accent}</em></h1>
       <p>{d.intro}</p>
-      <div className={s.actions}><a className={s.cta} href={contact}>{d.action} <ArrowIcon/></a><a href="#ejemplo">Ver ejemplo <ArrowIcon direction="down"/></a></div>
+      <div className={s.actions}><a className={s.cta} href={contact}>{d.action} <ArrowIcon/></a><a href={d.art==="pymes"?"#presupuesto":"#ejemplo"}>{d.art==="pymes"?"Ver precios":"Ver ejemplo"} <ArrowIcon direction="down"/></a></div>
      </div>
      <img src={base+"/media/servicios/"+d.art+".webp"} width="440" height="440" alt="" fetchPriority="high"/>
     </div>
@@ -69,6 +70,7 @@ export default async function Landing(props:Props){
     <p className={s.label}>Cómo trabajamos</p><h2>{d.method}</h2>
     <ol>{d.steps.map(([title,body],i)=><li key={title}><span>0{i+1}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
    </div></section>
+   {d.art==="pymes"&&<PymePlans/>}
    <section className={s.questions} id="preguntas"><div className={s.wrap}>
     <div><p className={s.label}>Preguntas frecuentes</p><h2>Antes de empezar.</h2>
      <a href={base+parent.href}>{parent.label} <ArrowIcon/></a>

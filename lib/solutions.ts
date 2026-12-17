@@ -10,25 +10,27 @@ export const solutions:Solution[]=[
 {
  slug:"diseno-web-para-pymes",art:"pymes",parent:"web",title:"Diseño web",accent:"para pymes",
  description:"Diseño de páginas web para pymes en Argentina. Organizamos tus servicios, trabajos y consultas por WhatsApp para que cada pedido llegue con contexto.",
- opening:"¿Cuántos audios mandás para explicar lo que hacés?",intro:"Si repetís la misma explicación cada vez que te piden precio, ahí tenés el primer texto que debería estar en tu web.",action:"Cotizar mi web",
+ opening:"¿Cuántos audios mandás para explicar lo que hacés?",intro:"Tu próximo cliente quiere saber si hacés lo que necesita, si llegás a su zona y cuánto cuesta. Diseñamos tu web para que te escriba con un pedido concreto.",action:"Cotizar mi web",
  demo:"¿Con qué web arranco?",prompt:"Elegí la pregunta que más se repite en tu WhatsApp.",
  options:[
- ["¿Llegan a mi zona?","Una página para el servicio principal","Mostrá la zona de cobertura, los horarios y un trabajo de la zona. Al pedir presupuesto, el cliente ya puede indicar el barrio."],
- ["¿Hacen este trabajo?","Una página por especialidad","Mostrá dos encargos distintos y explicá qué incluye cada uno. El mensaje de consulta puede llegar con el servicio elegido."],
+ ["¿Llegan a mi zona?","Una página para el servicio principal","Publicá los barrios que cubrís y fotos de una instalación reciente. Pedile al cliente el tipo de equipo y el piso antes de coordinar la visita."],
+ ["¿Hacen este trabajo?","Una página por especialidad","Mostrá aberturas ya instaladas con el tipo de vidrio y la forma de apertura. El cliente puede elegir el modelo y pedir una cotización."],
  ["¿Me pasás el catálogo?","Un catálogo que se pueda compartir","Agrupá productos por uso. Si el precio depende del volumen, dejá que el comprador indique la cantidad antes de cotizar."]
  ],
- method:"Una web que puedas sostener.",steps:[
- ["Qué mostrar primero","Arrancamos por el trabajo que más te interesa vender. Con fotos propias y una explicación breve, dejamos claro qué hacés y para quién."],
- ["Qué editar vos","Si cambiás productos cada semana, te conviene un panel. Si solo cambia el horario dos veces al año, evaluamos el costo de mantenerlo."],
- ["Qué medir","Probamos el recorrido desde el celular. Después cruzamos las consultas con los presupuestos que pudo armar tu equipo."]
+ method:"¿Qué te pedimos para arrancar?",steps:[
+ ["Un pedido real","Contanos qué te preguntaron y qué te faltó saber para pasar un precio. Con eso armamos el recorrido hasta la consulta."],
+ ["Fotos de un trabajo","Elegí un proyecto que quieras repetir. Vos nos contás qué resolviste y nosotros lo traducimos en una página que tu cliente entienda."],
+ ["Una prueba con tu equipo","Antes de publicar, hacé un pedido desde el celular. Revisamos juntos si quien lo recibe tiene los datos para cotizar."]
  ],
  cases:[["almat","ALMAT","El ambiente terminado ayuda a elegir una abertura antes de hablar de perfiles.","/casos-de-exito/almat/"],["gama-seguridad","GAMA Seguridad","El cliente puede distinguir custodia, protección ejecutiva y seguridad electrónica.","https://seguridadgama.com.ar/"]],
  context:"Dos formas de explicar un servicio.",faq:[
  ["¿Cuánto cuesta una web para una pyme?","Una página única y un sitio con varias especialidades llevan alcances distintos. Mirá los planes de referencia y contanos si ya tenés dominio, fotos y textos. Separamos la puesta en marcha de los gastos recurrentes."],
+ ["¿Cuánto tarda y qué puede demorar la publicación?","El plazo depende de cuántas páginas haya que preparar y de si hay que cargar productos o conectar pagos. Antes de empezar acordamos las fechas de entrega y quién aprueba los contenidos."],
+ ["¿Voy a poder cambiar precios y fotos?","Las tiendas incluyen un panel para editar productos. Si querés hacer cambios frecuentes en una web de servicios, pedinos que incluyamos la edición de esas secciones en la propuesta."],
  ["¿Puedo empezar con una sola página?","Sí. Si ofrecés un servicio claro, podemos concentrar presentación, ejemplos y contacto en una página. Dejamos previstas las direcciones de futuras secciones."],
  ["¿Sirve si ya vendo por Instagram?","Sí. Podés compartir un enlace estable con condiciones, zonas y ejemplos, y mantener la conversación en WhatsApp o Instagram."],
  ["¿Qué pasa si ya tengo una web?","Revisamos qué páginas reciben visitas y qué consultas generan. A veces alcanza con mejorar una ficha o el formulario. Si hace falta migrar, definimos las redirecciones."]
- ],close:"¿Qué te preguntaron hoy por WhatsApp?",related:["seo","sistemas"]
+ ],close:"¿Qué querés que te pidan por WhatsApp?",related:["seo","sistemas"]
 },
 {
  slug:"diseno-web-para-inmobiliarias",art:"inmobiliarias",parent:"web",title:"Diseño web",accent:"para inmobiliarias",
