@@ -10,7 +10,7 @@ export const solutions:Solution[]=[
 {
  slug:"diseno-web-para-pymes",art:"pymes",parent:"web",title:"Diseño web",accent:"para pymes",
  description:"Diseño de páginas web para pymes en Argentina. Organizamos tus servicios, trabajos y consultas por WhatsApp para que cada pedido llegue con contexto.",
- opening:"¿Cuántos audios mandás para explicar lo que hacés?",intro:"Tu próximo cliente quiere saber si hacés lo que necesita, si llegás a su zona y cuánto cuesta. Diseñamos tu web para que te escriba con un pedido concreto.",action:"Cotizar mi web",
+ opening:"¿Cuántos audios mandás para explicar lo que hacés?",intro:"Hace años que hacés bien las cosas. Ya es hora de que alguien que te encuentra por primera vez también lo sepa.",action:"Cotizar mi web",
  demo:"¿Con qué web arranco?",prompt:"Elegí la pregunta que más se repite en tu WhatsApp.",
  options:[
  ["¿Llegan a mi zona?","Una página para el servicio principal","Publicá los barrios que cubrís y fotos de una instalación reciente. Pedile al cliente el tipo de equipo y el piso antes de coordinar la visita."],
@@ -22,15 +22,22 @@ export const solutions:Solution[]=[
  ["Fotos de un trabajo","Elegí un proyecto que quieras repetir. Vos nos contás qué resolviste y nosotros lo traducimos en una página que tu cliente entienda."],
  ["Una prueba con tu equipo","Antes de publicar, hacé un pedido desde el celular. Revisamos juntos si quien lo recibe tiene los datos para cotizar."]
  ],
- cases:[["almat","ALMAT","El ambiente terminado ayuda a elegir una abertura antes de hablar de perfiles.","/casos-de-exito/almat/"],["gama-seguridad","GAMA Seguridad","El cliente puede distinguir custodia, protección ejecutiva y seguridad electrónica.","https://seguridadgama.com.ar/"]],
- context:"Dos formas de explicar un servicio.",faq:[
+ cases:[
+  ["maguimel","Textil Maguimel","Un colegio necesita uniformes. Una fábrica, ropa de trabajo. Cada uno encuentra su línea y cómo pedir prendas a medida.","https://textilmaguimel.com.ar/"],
+  ["bogan","Bogan Sukaldeak","Antes de hablar de materiales, el visitante recorre cocinas ya instaladas y puede pedir una propuesta para su espacio.","https://ideamos.ar/bogan/"],
+  ["aquapuel","Aquapuel","Una familia y una oficina consumen cantidades distintas de agua. Los formatos de bidón ayudan a elegir qué pedir.","https://ideamosestudio.github.io/aquapuel/"],
+  ["grosz-training-web","Grosz Training","Quien busca entrenamiento puede comparar planes y entender el método antes de escribirle al entrenador.","https://estudioideamos.github.io/grosz-training-web/"],
+  ["mayorista-2020","Mayorista 2020","¿Cómo compro y dónde retiro? Las modalidades de compra y las sucursales orientan la consulta por WhatsApp.","https://estudioideamos.github.io/mayorista-2020/"],
+  ["sphere-design","Sphere Design","Un estudio de arquitectura puede comparar un render, una película y una experiencia inmersiva antes de pedir una cotización.","https://estudioideamos.github.io/sphere-design/"]
+ ],
+ context:"Seis negocios. Seis maneras de vender.",faq:[
  ["¿Cuánto cuesta una web para una pyme?","Una página única y un sitio con varias especialidades llevan alcances distintos. Mirá los planes de referencia y contanos si ya tenés dominio, fotos y textos. Separamos la puesta en marcha de los gastos recurrentes."],
  ["¿Cuánto tarda y qué puede demorar la publicación?","El plazo depende de cuántas páginas haya que preparar y de si hay que cargar productos o conectar pagos. Antes de empezar acordamos las fechas de entrega y quién aprueba los contenidos."],
  ["¿Voy a poder cambiar precios y fotos?","Las tiendas incluyen un panel para editar productos. Si querés hacer cambios frecuentes en una web de servicios, pedinos que incluyamos la edición de esas secciones en la propuesta."],
  ["¿Puedo empezar con una sola página?","Sí. Si ofrecés un servicio claro, podemos concentrar presentación, ejemplos y contacto en una página. Dejamos previstas las direcciones de futuras secciones."],
  ["¿Sirve si ya vendo por Instagram?","Sí. Podés compartir un enlace estable con condiciones, zonas y ejemplos, y mantener la conversación en WhatsApp o Instagram."],
  ["¿Qué pasa si ya tengo una web?","Revisamos qué páginas reciben visitas y qué consultas generan. A veces alcanza con mejorar una ficha o el formulario. Si hace falta migrar, definimos las redirecciones."]
- ],close:"¿Qué querés que te pidan por WhatsApp?",related:["seo","sistemas"]
+ ],close:"Tu empresa ya creció.",related:["seo","sistemas"]
 },
 {
  slug:"diseno-web-para-inmobiliarias",art:"inmobiliarias",parent:"web",title:"Diseño web",accent:"para inmobiliarias",
@@ -93,8 +100,13 @@ export const solutions:Solution[]=[
  ["Cobro y entrega","Evaluamos Mercado Pago, transferencias y operadores de envío según tus cuentas. Probamos pagos aprobados, rechazados y pendientes."],
  ["Mantenimiento","Definimos copias de seguridad, actualizaciones de WordPress y extensiones, responsables y pruebas de compra después de cada cambio."]
  ],
- cases:[["29bis","29 Bis","El sitio reúne servicios de impresión, encargos y venta de productos de papelería.","https://29bis.com.ar/"],["editorial-argenta-20261001","Editorial Argenta","El catálogo de obras y autores convive con una propuesta para quienes quieren publicar.","https://ideamos.ar/argenta/"]],
- context:"Dos tiendas desarrolladas con WooCommerce.",faq:[
+ cases:[
+  ["raisa-joya-20261001","Raisa Joyas","En joyería, los detalles deciden la compra. La fotografía de cada pieza guía el recorrido por la colección.","https://ideamos.ar/raisa/"],
+  ["el-pampa-hogar-20261001","El Pampa Hogar","La búsqueda de un colchón empieza en el dormitorio. Organizar la tienda por ambientes acorta el camino hasta el producto y su precio.","https://elpampahogarmuebleria.com/"],
+  ["29bis","29 Bis","El sitio separa los encargos de impresión de los artículos de papelería que se pueden comprar directamente.","https://29bis.com.ar/"],
+  ["editorial-argenta-20261001","Editorial Argenta","El catálogo permite explorar títulos por autor y deja un acceso distinto para quienes quieren publicar.","https://ideamos.ar/argenta/"]
+ ],
+ context:"Cuatro tiendas desarrolladas con WooCommerce.",faq:[
  ["¿Cuánto cuesta mantener WooCommerce?","El presupuesto distingue desarrollo, hosting, dominio, licencias y mantenimiento. Los cargos de pasarelas y operadores dependen de los proveedores que elijas."],
  ["¿Puedo migrar desde otra plataforma?","Revisamos qué permite exportar, cómo trasladar variantes e imágenes y qué URLs necesitan redirección. Pedidos históricos y cuentas se evalúan aparte."],
  ["¿Puedo facturar desde mi sistema actual?","Depende del conector o la API. Verificamos cómo se informa un pago, qué ocurre con las devoluciones y quién mantiene la integración."],
@@ -116,7 +128,10 @@ export const solutions:Solution[]=[
  ["Anuncio y destino","El anuncio promete algo concreto. Revisamos que la página responda a esa promesa y facilite la consulta en celular."],
  ["Costo por oportunidad","Dividimos la inversión publicitaria por los contactos que cumplen el criterio acordado con ventas. Mostramos aparte honorarios y otros costos."]
  ],
- cases:[["ideamos-google-ads-brief","Brief de Google Ads","Este es el formulario que usamos para definir oferta, público y zonas antes de configurar una campaña.","https://ads.ideamos.com.ar/"],["redmix","Redmix","Ejemplo de página de destino que diferencia un pedido de hormigón de una consulta por bombeo.","/casos-de-exito/redmix/"]],
+ cases:[
+  ["ideamos-google-ads-brief","Brief Google Ads","El formulario que usamos para definir la oferta, las zonas y el público antes de preparar anuncios.","https://ads.ideamos.com.ar/"],
+  ["frosz-complete","Frosz × Gelato Fit","Ejemplo de destino para una búsqueda de producto. Después de elegir un sabor de gelato, el visitante puede averiguar dónde comprarlo.","https://frosz.com.ar/"]
+ ],
  context:"Del armado de la campaña a la página de destino.",faq:[
  ["¿Cuánto tengo que invertir en Google Ads?","Revisamos demanda, zona, competencia y valor de una venta antes de proponer una prueba. El presupuesto de medios se separa de los honorarios de gestión."],
  ["¿Pueden revisar una cuenta que ya está activa?","Sí. Pedimos acceso mediante invitación, revisamos la medición y señalamos qué conservaríamos y qué ajustaríamos. No compartas contraseñas."],
@@ -139,8 +154,11 @@ export const solutions:Solution[]=[
  ["Contenido y arquitectura","Cruzamos las consultas de Search Console con lo que escucha ventas. Si una página ya responde a la búsqueda, la mejoramos antes de abrir otra."],
  ["Seguimiento","Comparamos clics orgánicos y contactos por página de entrada. Separamos búsquedas de marca y de servicio para entender de dónde viene el cambio."]
  ],
- cases:[["krk-latinoamericana","KRK Latinoamericana","La estructura diferencia componentes, equipos y proyectos de ingeniería en dos idiomas.","/casos-de-exito/krk-latinoamericana/"],["mr-ingenieria-estructural","MR Ingeniería","Una galería de estructuras respalda las páginas de servicios con ejemplos de obra.","/casos-de-exito/mr-ingenieria-estructural/"]],
- context:"Cómo organizamos información técnica.",faq:[
+ cases:[
+  ["byte-conectividad","Byte Conectividad","Quien busca internet para su casa necesita comprobar la cobertura. Quien contrata para una empresa busca los servicios corporativos.","https://estudioideamos.github.io/byte-conectividad/"],
+  ["vatten","Vatten","Calderas, ósmosis y efluentes responden a búsquedas técnicas distintas. La navegación separa cada necesidad de tratamiento.","https://ideamosestudio.github.io/vatten/"]
+ ],
+ context:"Cómo organizamos el contenido según la búsqueda.",faq:[
  ["¿Cuánto tarda el SEO en generar consultas?","Depende del punto de partida, la demanda y la competencia. Primero verificamos que Google pueda descubrir las páginas. Después observamos impresiones, clics y contactos durante períodos comparables."],
  ["¿Trabajan el SEO para búsquedas con inteligencia artificial?","Hacemos explícitos servicios, cobertura, fuentes y casos, y revisamos que el contenido se pueda rastrear. Ningún marcado garantiza aparecer en una respuesta generada."],
  ["¿Qué incluye una propuesta mensual?","Definimos qué ajustes técnicos, contenidos y mediciones entran en cada etapa. El alcance indica quién implementa los cambios y qué necesita aprobación de tu equipo."],
@@ -185,8 +203,11 @@ export const solutions:Solution[]=[
  ["Probamos con ejemplos","Usamos muestras anonimizadas y acordamos qué errores serían críticos. Definimos permisos, proveedor, costos de uso y conservación de datos antes de conectar sistemas."],
  ["Medimos la mejora","Comparamos el tiempo por tarea, las correcciones y los casos que requieren intervención. Si el piloto falla, el equipo conserva su circuito manual."]
  ],
- cases:[["app-form-ecommerce-ideamos","Brief de ecommerce","Este formulario organiza contenido y definiciones comerciales. Es un ejemplo de cómo estructurar datos antes de evaluar IA.","https://tienda.ideamos.com.ar/"],["29bis-cotizador","Cotizador de 29 Bis","El cálculo usa datos elegidos por el comprador. Ilustra dónde conviene mantener reglas de precio explícitas.","https://cotizador.29bis.com.ar/"]],
- context:"Procesos relacionados que ya ordenamos sin IA.",faq:[
+ cases:[
+  ["ivess-reggieri-pedidos-demo","Ivess Reggieri","Un alta y un pedido requieren datos distintos. Separar ambos recorridos permite definir qué información revisar en cada caso.","https://app.ivessreggieri.com.ar/"],
+  ["app-form-ecommerce-ideamos","Brief Ecommerce","Antes de redactar una propuesta, el formulario reúne los requisitos de la tienda. Es un punto de partida para evaluar qué tareas automatizar.","https://tienda.ideamos.com.ar/"]
+ ],
+ context:"Dos procesos para evaluar antes de sumar IA.",faq:[
  ["¿Por dónde empiezo si nunca usé IA?","Elegí una tarea frecuente y describí quién la hace, qué recibe y qué entrega. Para conversar alcanza un ejemplo inventado, sin información privada."],
  ["¿La IA puede contestar sola a mis clientes?","En una primera prueba proponemos borradores sujetos a revisión. Precios, compromisos y excepciones necesitan reglas, autorizaciones y un responsable definido."],
  ["¿Cómo se calcula el costo?","Separamos diseño del circuito, integración y pruebas de los cargos por uso del modelo y otras herramientas. El volumen mensual y el tamaño de los documentos influyen en el gasto."],

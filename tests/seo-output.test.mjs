@@ -589,6 +589,8 @@ test("Rediseño web vincula el comparador, las preguntas y los casos publicados"
 
 test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias",async()=>{
   const unique = new Set();
+  const portfolio=JSON.parse((await readFile(new URL("public/portfolio/projects.js",root),"utf8")).replace(/^window.PROJECTS = /,"").trim().replace(/;$/,""));
+  const seen=new Set();
   const files=pagePaths.slice(10,18);
   const guides=await Promise.all(pagePaths.slice(1,5).map(([file])=>readFile(new URL(file,out),"utf8")));
   for(const [file,canonical] of files){
@@ -614,7 +616,21 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
       unique.add(q.acceptedAnswer.text);
     }
     const imgs=[...main.matchAll(/<img[^>]* src="([^"]+)"/g)];
-    assert.equal(imgs.length,3,file);
+    const cards=imgs.filter(([,url])=>url.includes("/portfolio/assets/thumbLarge-"));
+    const store=file.startsWith("desarrollo-tiendas-woocommerce/");
+    assert.equal(cards.length,pyme?6:store?4:2,file);
+    for(const [,url] of cards){
+      const project=portfolio.find(item=>url==="/portfolio/"+item.thumbLarge);
+      assert.ok(project,url);
+      assert.ok(!seen.has(project.id),project.name);
+      seen.add(project.id);
+      if(pyme)assert.equal(project.category,"corporativos");
+      if(store)assert.ok(project.category==="tiendas"&&project.technologies.includes("WooCommerce"));
+    }
+    if(pyme){
+      for(const id of ["orientador","recupero","busquedas"])assert.ok(main.includes('id="'+id+'"'));
+      assert.equal((main.match(/<video/g)??[]).length,2);
+    }
     for(const [,src] of imgs) await access(new URL(src.slice(1),out));
   }
   assert.equal(unique.size,34);

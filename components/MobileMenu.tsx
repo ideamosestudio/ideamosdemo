@@ -148,7 +148,7 @@ export default function MobileMenu({ items, logoSrc }: MobileMenuProps) {
       <div className="mobile-menu-grid" aria-hidden="true" />
       <div className="mobile-menu-orbit" aria-hidden="true"><i /><i /></div>
       <div className="mobile-menu-top">
-        <img src={logoSrc} alt="Ideamos" width="870" height="213" />
+        <img src={logoSrc} style={{aspectRatio:"870/213",objectFit:"contain",scale:logoSrc.endsWith("navidad.png")?"1.10":undefined}} alt="Ideamos" width="870" height="213" />
         <span>MENÚ</span>
       </div>
 
