@@ -1,9 +1,20 @@
 import type { Project } from "./catalog";
-type Profile = { title: string; example: Project; scope: string; fields: string[][] };
-function profile(title: string, example: Project, scope: string, ...rows: string[]): Profile {
+type Profile = {
+  title: string;
+  example: Project;
+  scope: string;
+  fields: string[][];
+};
+function profile(
+  title: string,
+  example: Project,
+  scope: string,
+  ...rows: string[]
+): Profile {
   return { title, example, scope, fields: rows.map((row) => row.split("|")) };
 }
-const deadline = "Plazo deseado|A definir|En un mes|En dos o tres meses|Este semestre";
+const deadline =
+  "Plazo deseado|A definir|En un mes|En dos o tres meses|Este semestre";
 const profiles: Record<string, Profile> = {
   inmobiliarias: profile(
     "Sitio inmobiliario",
@@ -152,3 +163,66 @@ export function getProfile(id: string) {
   };
   return { ...p, example: example[id] ?? p.example };
 }
+
+export function profileKey(id: string) {
+  return routes[id] ?? (profiles[id] ? id : "pymes");
+}
+
+export const serviceGroups = {
+  "Sitios y tiendas": [
+    "pymes",
+    "rediseno",
+    "woocommerce",
+    "inmobiliarias",
+    "salud",
+  ],
+  "Industria y logística": [
+    "industrial",
+    "fabricantes-de-maquinaria",
+    "proveedores-industriales",
+    "metalurgicas",
+    "constructoras",
+    "empresas-de-ingenieria",
+    "logistica",
+  ],
+  "Marketing y tecnología": ["seo", "ads", "sistemas", "ia"],
+};
+
+export const prompts: Record<string, string> = {
+  Cartera: "¿Cuántas propiedades publicás?",
+  Sucursales: "¿Cuántas oficinas atienden las consultas?",
+  Gestión: "¿Dónde administrás las propiedades?",
+  Actualización: "¿Cómo querés actualizar la web?",
+  Tasaciones: "¿Querés recibir pedidos de tasación?",
+  Atención: "¿Cómo está organizado el equipo?",
+  Turnos: "¿Cómo querés dar los turnos?",
+  Oferta: "¿Qué vendés?",
+  "Material disponible": "¿Qué material tenés para empezar?",
+  Proceso: "¿Qué trabajo hace tu taller?",
+  Pedidos: "¿Qué tipo de pedidos recibís?",
+  Obras: "¿Qué tipo de obras hacés?",
+  Prioridad: "¿Qué te interesa resolver primero?",
+  Líneas: "¿Cuántas líneas de máquinas fabricás?",
+  Posventa: "¿Qué necesitan tus clientes después de comprar?",
+  Especialidad: "¿En qué se especializa tu estudio?",
+  Antecedentes: "¿Qué tipo de proyectos vas a mostrar?",
+  Referencias: "¿Cuántos productos tiene tu catálogo?",
+  Venta: "¿Cómo compran tus clientes?",
+  Servicio: "¿Qué servicio de logística ofrecés?",
+  Cobertura: "¿Qué cobertura tenés?",
+  Tarifa: "¿Cómo querés cotizar los envíos?",
+  Actividad: "¿A qué se dedica tu empresa?",
+  "Hoy tengo": "¿Con qué contás hoy?",
+  Inicio: "¿Arrancás de cero o ya vendés online?",
+  Entrega: "¿Cómo entregás los pedidos?",
+  "Plataforma actual": "¿En qué está hecha tu web?",
+  Campañas: "¿Ya hiciste campañas en Google?",
+  "Medición actual": "¿Qué medís hoy?",
+  Necesidad: "¿Qué tipo de ayuda buscás?",
+  Sitio: "¿Qué tipo de sitio tenés?",
+  "Punto de partida": "¿Cómo trabajás hoy?",
+  Usuarios: "¿Cuántas personas lo van a usar?",
+  "Volumen por mes": "¿Cuántas tareas hay por mes?",
+  Control: "¿Qué querés revisar personalmente?",
+  "Plazo deseado": "¿Cuándo te gustaría empezar a usarlo?",
+};

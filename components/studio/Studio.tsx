@@ -1,9 +1,15 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
-import { getProfile, timing } from "./profiles";
+import {
+  getProfile,
+  timing,
+  profileKey,
+  serviceGroups,
+  prompts,
+} from "./profiles";
 import { advice } from "./advice";
 import projects from "./projects.json";
-import { selection, guides, offers, type Kind } from "./catalog";
+import { selection, guides, offers } from "./catalog";
 import { planPrices } from "../../lib/plan-prices";
 import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
 import s from "./studio.module.css";
@@ -26,14 +32,14 @@ export default function Studio({
 }) {
   const [second, pick] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
-  const [start, a, b] = selection(context);
+  const [, a, b] = selection(context);
   const key = second ? b : a;
   const [name, id, story] = projects[key];
   const demo = isDemo(key);
-  const [kind, choose] = useState<Kind>(start);
+  const [service, choose] = useState(profileKey(guides[context] ?? context));
+  const [kind] = selection(service);
   const [scope, setScope] = useState(0);
-  const profile =
-    kind === start ? getProfile(guides[context] ?? context) : null;
+  const profile = getProfile(service)!;
   const bespoke = !!profile?.scope;
   const fields = [...(profile?.fields ?? []), timing];
   const [answers, answer] = useState<Record<string, string>>({});
@@ -47,21 +53,30 @@ export default function Studio({
   const plan =
     !bespoke &&
     !connect &&
-    !(kind === "store" && answers.Inicio === "Migración de tienda") &&
+    !(kind === "store" && values.Inicio === "Migración de tienda") &&
     scope < 2 &&
     (kind === "web" || kind === "store")
       ? planPrices[scope + (kind === "store" ? 2 : 0)]
       : null;
-  const solution = values.Posventa
-    ? "Catálogo con " +
-      {
-        Manuales: "manuales",
-        "Repuestos por serie": "buscador de repuestos",
-        "Asistencia técnica": "soporte técnico",
-      }[values.Posventa]
-    : profile?.scope
-      ? profile.title
-      : (plan?.name ?? (kind === "web" ? "Web a medida" : title));
+  const solution =
+    values.Inicio === "Migración de tienda"
+      ? "Migración a WooCommerce"
+      : service === "seo" && values.Necesidad === "Migración"
+        ? "Migración con revisión SEO"
+        : service === "ads"
+          ? scope
+            ? "Google Ads para vender online"
+            : "Google Ads para recibir consultas"
+          : values.Posventa
+            ? "Catálogo con " +
+              {
+                Manuales: "manuales",
+                "Repuestos por serie": "buscador de repuestos",
+                "Asistencia técnica": "soporte técnico",
+              }[values.Posventa]
+            : profile?.scope
+              ? profile.title
+              : (plan?.name ?? (kind === "web" ? "Web a medida" : title));
   const [detail, questionToQuote] = advice(
     kind,
     scope,
@@ -69,11 +84,11 @@ export default function Studio({
     details[scope] ?? details[0],
   );
   const price = plan ? "Desde " + plan.price + " ARS" : "Presupuesto a medida";
-  const next = values.Posventa && connect ? "Para darte un precio necesitamos saber cuántos modelos tenés y qué sistema querés conectar." :
-    questionToQuote +
-    (connect
-      ? " ¿Con qué sistema lo querés conectar?"
-      : "");
+  const next =
+    values.Posventa && connect
+      ? "Para darte un precio necesitamos saber cuántos modelos tenés y qué sistema querés conectar."
+      : questionToQuote +
+        (connect ? " ¿Con qué sistema lo querés conectar?" : "");
   const choices = [
     ...(!bespoke ? [options[scope]] : []),
     ...fields
@@ -94,12 +109,11 @@ export default function Studio({
     .filter(Boolean)
     .join("\n");
   const report = [
-    solution,
+    "• " + solution,
     detail,
-    price,
-    "Para cotizar",
+    "• " + price,
     next,
-    "Mis respuestas",
+    "• Mis respuestas",
     ...choices,
   ].join("\n");
   const track = (event: string) => {
@@ -255,77 +269,71 @@ export default function Studio({
             <>
               <p>
                 {bespoke
-                  ? "Elegí las opciones que describen tu empresa. Te mostramos qué web te conviene y qué necesitamos para cotizarla."
-                  : "Te recomendamos por dónde empezar y, si hay un plan que encaja, te mostramos su precio de referencia."}
+                  ? "Contanos cómo trabajás para recomendarte qué incluir en tu web."
+                  : "Elegí las opciones que más se acercan a tu proyecto. Podés cambiarlas después."}
               </p>
               <label>
                 Servicio
                 <select
-                  value={kind}
+                  value={service}
                   onChange={(e) => {
-                    choose(e.target.value as Kind);
+                    choose(e.target.value);
                     setScope(0);
                     answer({});
                     integration(false);
                   }}
                 >
-                  {Object.entries(offers).map(([k, v]) => (
-                    <option key={k} value={k}>
-                      {k === start && profile?.scope ? profile.title : v[0]}
-                    </option>
+                  {Object.entries(serviceGroups).map(([group, ids]) => (
+                    <optgroup label={group} key={group}>
+                      {ids.map((id) => (
+                        <option key={id} value={id}>
+                          {getProfile(id)!.title}
+                        </option>
+                      ))}
+                    </optgroup>
                   ))}
                 </select>
               </label>
-              {!bespoke && (
-                <label>
-                  {question}
-                  <select
-                    value={scope}
-                    onChange={(e) => setScope(+e.target.value)}
-                  >
-                    {options.map((x, i) => (
-                      <option key={x} value={i}>
-                        {x}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              )}
-              {fields.map(([label, ...choices]) => (
-                <label key={label}>
-                  {(
-                    {
-                      Líneas: "¿Cuántas líneas de máquinas fabricás?",
-                      Posventa:
-                        "¿Qué necesitan tus clientes después de comprar?",
-                      "Plazo deseado": "¿Cuándo te gustaría tenerlo listo?",
-                    } as Record<string, string>
-                  )[label] ?? label}
-                  <select
-                    value={answers[label] ?? choices[0]}
-                    onChange={(e) =>
-                      answer({ ...answers, [label]: e.target.value })
-                    }
-                  >
-                    {choices.map((x) => (
-                      <option key={x}>{x}</option>
-                    ))}
-                  </select>
-                </label>
-              ))}
-              {(!profile ||
-                ![
-                  "Sitio inmobiliario",
-                  "Google Ads",
-                  "Posicionamiento orgánico",
-                ].includes(profile.title)) && (
+              <div className={s.fields}>
+                {!bespoke && (
+                  <label>
+                    {question}
+                    <select
+                      value={scope}
+                      onChange={(e) => setScope(+e.target.value)}
+                    >
+                      {options.map((x, i) => (
+                        <option key={x} value={i}>
+                          {x}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+                {fields.map(([label, ...choices]) => (
+                  <label key={label}>
+                    {prompts[label] ?? label}
+                    <select
+                      value={answers[label] ?? choices[0]}
+                      onChange={(e) =>
+                        answer({ ...answers, [label]: e.target.value })
+                      }
+                    >
+                      {choices.map((x) => (
+                        <option key={x}>{x}</option>
+                      ))}
+                    </select>
+                  </label>
+                ))}
+              </div>
+              {!["inmobiliarias", "ads", "seo"].includes(service) && (
                 <label className={s.check}>
                   <input
                     type="checkbox"
                     checked={connect}
                     onChange={(e) => integration(e.target.checked)}
                   />
-                  Necesito conectarlo con un sistema que ya uso.
+                  Quiero conectar un sistema que ya uso.
                 </label>
               )}
               <button
