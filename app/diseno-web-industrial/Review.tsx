@@ -1,4 +1,5 @@
 "use client";
+import {buttonContact} from "../../lib/measurement";
 import {useRef,useState} from "react";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import Glyph from "./Glyph";
@@ -58,7 +59,7 @@ export default function Review({slug="industrial",title="empresas industriales",
    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
  }
  function share(){
-   window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. ¿Qué cambiarían primero?\n"+report),"_blank","noopener,noreferrer");
+   buttonContact("diagnostico");window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. ¿Qué cambiarían primero?\n"+report),"_blank","noopener,noreferrer");
    if(navigator.doNotTrack!=="1") measure("contact_intent",{placement:"autoevaluacion",sector:slug});
  }
  const image=slug==="industrial"?"industrial-cnc-960":"sectores/"+slug;

@@ -55,7 +55,7 @@ export function CaseAngle({ slug }: { slug: string }) {
   const [title, body] = insights[slug];
   return (
     <>
-      <small>
+      <small>Por qué lo diseñamos así ·{" "}
         {(
           {
             "krk-latinoamericana": "Navegación bilingüe",

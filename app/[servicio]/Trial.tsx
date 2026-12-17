@@ -13,9 +13,14 @@ export default function Trial(){
  return <details className={s.trial}>
  <summary>Escribir un pedido de prueba</summary>
  <p>Simulación local con reglas simples. Usá datos ficticios y seguí el formato del ejemplo.</p>
+ <label>Probar otro pedido<select value={text} onChange={e=>{approve(false);write(e.target.value)}} style={{width:"100%",padding:10,color:"#161616",background:"white",fontSize:16}}>
+ <option value="" disabled>Elegí un ejemplo</option>
+ {["Mandame 12 cajas de tornillos a Rosario para el viernes.","Necesito 6 pallets de pintura en Córdoba para el lunes.","Mandame lo mismo del jueves.","Quiero 20 bolsas de cemento."].map(x=><option value={x} key={x}>{x}</option>)}
+ </select></label>
  <label>Mensaje del cliente<textarea maxLength={180} value={text} onChange={e=>{approve(false);write(e.target.value)}}/></label>
  <dl>{fields.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value||"A confirmar"}</dd></div>)}</dl>
  <p role="status">{approved?"Borrador aprobado para que ventas valide stock y fecha. No se envió nada.":ready?"Revisá el pedido antes de aprobarlo.":"El pedido queda pendiente hasta completar los datos."}</p>
+ {!ready&&<p>Antes de cotizar, ventas tiene que preguntar por {fields.filter(([,v])=>!v).map(([label])=>label?.toLowerCase()).join(", ")}.</p>}
  <button disabled={!ready||approved} onClick={()=>approve(true)}>Aprobar borrador</button>
  </details>
 }

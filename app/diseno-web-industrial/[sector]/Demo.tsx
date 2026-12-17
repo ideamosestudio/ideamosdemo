@@ -23,7 +23,7 @@ function useSequence(){
   }};
 }
 
-function Cut(){
+function Cut({mm,material}:{mm:string;material:string}){
   const [playing,play]=useState(false);
   const path="M55 42 h210 q5 0 5 5 v86 h-220 v-86 q0-5 5-5 Z M84 63 a9 9 0 1 0 -18 0 a9 9 0 1 0 18 0 M254 63 a9 9 0 1 0 -18 0 a9 9 0 1 0 18 0 M193 88 a33 33 0 1 0 -66 0 a33 33 0 1 0 66 0 M84 113 a9 9 0 1 0 -18 0 a9 9 0 1 0 18 0 M254 113 a9 9 0 1 0 -18 0 a9 9 0 1 0 18 0";
   return <details className={s.cut} onToggle={e=>play(e.currentTarget.open)}>
@@ -34,6 +34,7 @@ function Cut(){
       {playing&&<path className={s.trace} d={path} fill="none" pathLength="1" stroke="var(--highlight)" strokeWidth="3"/>}
       <path d="M50 133h220v27H50Z" fill="#969ba0" stroke="#eee" strokeDasharray="3 3"/>
     </svg>
+    <p>{material} · {mm} mm · Plano de práctica. La línea de puntos indica el pliegue.</p>
     <button className={s.clear} onClick={()=>{play(false);requestAnimationFrame(()=>requestAnimationFrame(()=>play(true)))}}>Repetir corte</button>
   </details>;
 }
@@ -57,7 +58,7 @@ function Metal(){
       <path stroke="var(--highlight)" fill="none" d="M280 82l43-54h58"/>
       <text x="326" y="22" fill="white" fontSize="14">{mm} mm</text>
     </svg></Viewer>
-    <Cut/>
+    <Cut mm={mm} material={material}/>
     <label>Tolerancia de ejemplo<select value={tolerance} onChange={ev=>tolerate(ev.target.value)}><option value="">A confirmar</option><option>± 0,2 mm</option><option>± 0,5 mm</option><option>Según plano</option></select></label>
     <div className={s.fields}>
       <label>Material<select value={material} onChange={e=>setMaterial(e.target.value)}>{["Inoxidable","Aluminio","Acero al carbono"].map(m=><option key={m}>{m}</option>)}</select></label>
@@ -77,6 +78,23 @@ const works=[
  ["Residencial","La Posta","250 m²","la-posta"],
  ["Educación","Escuela Los Arrayanes","50 m²","arrayanes"],
 ];
+function BuildStages(){
+ const [phase,set]=useState(0);
+ return <div className={s.build}>
+  <svg viewBox="0 0 360 176" role="img" aria-label="Esquema por etapas de una nave">
+    <path fill="#ddd9d3" d="M8 114L177 58 353 113 182 172Z"/>
+    <g fill="#a59e94">{[0,1,2,3].map(i=><path key={i} transform={"translate("+(-34*i)+" "+11*i+")"} d="M158 76l12 -4 13 4 -12 5z M287 117l12 -4 13 4 -12 5z"/>)}</g>
+    {phase>0&&<g stroke="#d65610" strokeWidth="3" fill="none">
+      {[0,1,2,3].map(i=><path key={i} transform={"translate("+(-34*i)+" "+11*i+")"} d="M170 76V21L235 17 299 62V117"/>)}
+      <path d="M170 21L68 54M235 17L133 50M299 62L197 95"/>
+    </g>}
+    {phase>1&&<g fill="#393b3c" stroke="#f2eee8"><path d="M68 54L133 50 197 95V150L68 109Z"/><path fill="#525659" d="M197 95L299 62V117L197 150Z"/><path fill="#979b9c" d="M68 54L170 21 235 17 299 62 197 95 133 50Z"/><path d="M235 17L133 50"/></g>}
+    {phase>2&&<g fill="#ff7b31"><path d="M97 118V78L143 92V133Z"/><path d="M215 101L281 80V91L215 112Z"/></g>}
+  </svg>
+  <div className={s.tabs}>{["Bases","Estructura","Cierre","Entrega"].map((v,i)=><button key={v} aria-pressed={phase===i} onClick={()=>set(i)}>{v}</button>)}</div>
+  <p aria-live="polite">{["Se replantea la obra y se preparan las bases.","Se montan los pórticos de acero.","Se colocan la cubierta y los cerramientos.","Se completan los accesos y se revisa la obra con el cliente."][phase]}</p>
+ </div>
+}
 function Works(){
   const sequence=useSequence();
   const [i,change]=useState(0);
@@ -85,6 +103,11 @@ function Works(){
   const gallery=useRef<HTMLDialogElement>(null);
   return <>
     <div className={s.workPreview}>
+    <details className={s.progression}>
+      <summary>Del terreno a la entrega</summary>
+      <p>Secuencia ilustrativa de una nave industrial</p>
+      <BuildStages/>
+    </details>
     <div className={s.tabs} role="group" aria-label="Tipo de obra">{works.map(([label],n)=><button key={label} aria-pressed={n===i} onClick={()=>{sequence.stop();change(n);setCut(54)}}>{label}</button>)}</div>
     <div className={s.workCompare}>
       {[1,0].map(side=><img key={side} src={media+key+side+".webp"} alt={(side?"Estructura de ":"Vista de ")+name} width="760" height="450" loading="lazy" style={side?undefined:{clipPath:"inset(0 "+(100-cut)+"% 0 0)"}}/>)}
@@ -226,6 +249,9 @@ function Cart(){
   return <>
     <label>Lista de precios de ejemplo<select value={wholesale?"flota":"general"} onChange={e=>priceList(e.target.value==="flota")}><option value="general">General</option><option value="flota">Flotas · 10 % menos</option></select></label>
     <label>Buscar por nombre o código<input type="search" list="referencias-demo" value={term} placeholder="Ej. AR-300" onChange={e=>search(e.target.value)}/></label>
+    <details><summary>Reponer una compra anterior</summary>
+    <p>Ejemplo de flota · 4 AR-300 y 2 GD-700 R2. Reemplaza la lista actual y aplica el precio de flotas.</p>
+    <button onClick={()=>{priceList(true);setQty([4,0,0,2]);search("");warn("")}}>Usar este pedido</button></details>
     <small>Probá con AR300 o con su referencia interna REF-A30. Los códigos internos son ilustrativos.</small>
     <datalist id="referencias-demo">{catalog.map(item=><option value={item} key={item}/>)}</datalist>
     <details className={s.bulk}><summary>Armar un pedido desde una lista</summary>
@@ -248,6 +274,7 @@ function Cart(){
 const routes=["Rosario","Córdoba","Mar del Plata"];
 function Route(){
   const sequence=useSequence();
+  const [weekly,setWeekly]=useState(false);
   const [stage,setStage]=useState(0);
   const [to,select]=useState(0);
   const [load,setLoad]=useState(4);
@@ -272,6 +299,8 @@ function Route(){
       <circle cx={stage===2?trips[to].end[0]:337} cy={stage===2?trips[to].end[1]:160} r="10" fill="var(--highlight)" stroke="white" strokeWidth="3" opacity={stage===1?0:1}/>
       <text x="346" y="157" fill="white">Buenos Aires</text>
     </svg>
+    <div className={s.tabs}><button aria-pressed={!weekly} onClick={()=>setWeekly(false)}>Envío puntual</button><button aria-pressed={weekly} onClick={()=>setWeekly(true)}>Semanal</button></div>
+    {weekly&&valid&&<p>Cuatro viajes en el mes · {money((base+load*12000+extra)*4)} ARS. Depósito de salida en Buenos Aires, entrega en {routes[to]}.</p>}
     <div className={s.credits}>Natural Earth · OSRM · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></div>
     <label>Destino desde Buenos Aires<select value={to} onChange={e=>{sequence.stop();setStage(0);select(+e.target.value)}}>{routes.map((r,i)=><option key={r} value={i}>{r}</option>)}</select></label>
     <div className={s.loads} aria-hidden="true">{Array.from({length:12},(_,i)=><i key={i} data-loaded={i<load}/>)}</div>

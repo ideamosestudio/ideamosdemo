@@ -1,5 +1,6 @@
 "use client";
 
+import {buttonContact} from "../../lib/measurement";
 import {publicSite} from "./publicSite";
 import Estimate, {reference} from "./Estimate";
 import { useEffect, useRef, useState } from "react";
@@ -21,7 +22,7 @@ const features = ["Pedidos de cotización", "Descargas técnicas", "Acceso para 
 const questions = ["¿A qué se dedica tu empresa?", "¿Qué querés lograr?", "¿Cuántos productos o servicios querés mostrar?", "¿Qué funciones necesitás?"];
 
 function consult(kind: string, body: string) {
-  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(body), "_blank", "noopener,noreferrer");
+  buttonContact("planificador");window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(body), "_blank", "noopener,noreferrer");
   measure("contact_intent", {placement: kind});
 }
 

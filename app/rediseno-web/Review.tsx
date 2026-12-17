@@ -1,4 +1,5 @@
 "use client";
+import {buttonContact} from "../../lib/measurement";
 import {useEffect,useRef,useState} from "react";
 import {measure} from "../diseno-web-industrial/Journey";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
@@ -59,7 +60,6 @@ export function Follow(){
    set(visible?current:"");
    areaName=current;
    if(floating){
-    floating.toggleAttribute("data-covered",atForm||!!blocked);
     const message=wa("Hola, Ideamos. "+(subjects[current]||"Quiero consultar por el rediseño de mi web."));
     if(floating.href!==message)floating.href=message;
    }
@@ -83,7 +83,7 @@ export function Follow(){
   events.forEach(type=>window.addEventListener(type,schedule,{passive:true}));
   document.addEventListener("click",click,true);
   document.addEventListener("close",schedule,true);
-  return ()=>{observer?.disconnect();window.removeEventListener("resize",watchControls);cancelAnimationFrame(frame);events.forEach(type=>window.removeEventListener(type,schedule));document.removeEventListener("click",click,true);document.removeEventListener("close",schedule,true);if(floating&&original){floating.href=original;floating.removeAttribute("data-covered")}};
+  return ()=>{observer?.disconnect();window.removeEventListener("resize",watchControls);cancelAnimationFrame(frame);events.forEach(type=>window.removeEventListener(type,schedule));document.removeEventListener("click",click,true);document.removeEventListener("close",schedule,true);if(floating&&original){floating.href=original}};
  },[]);
  return section?<a href="#revision" className={s.follow} onClick={()=>measure("review_jump",{area:section})}>Analizar mi web</a>:null;
 }
@@ -137,7 +137,7 @@ export function Contact(){
  <label htmlFor="web">Dirección de tu web</label>
  <input id="web" placeholder="tuempresa.com.ar" type="text" autoComplete="url" inputMode="url" maxLength={400} value={url} aria-invalid={state==="invalid"} onChange={e=>{request.current++;set(e.target.value);status("idle");result(undefined)}} required/>
  {state==="invalid"&&<p role="alert">Revisá la dirección. Por ejemplo, ideamos.com.ar</p>}
- <button className={s.cta} type="button" onClick={()=>{if(url&&!site){status("invalid");return}measure("contact_intent",{area:"revision",method:"whatsapp",report:report?1:0});window.location.assign(wa(message))}}>Quiero que revisen mi web</button>
+ <button className={s.cta} type="button" onClick={()=>{if(url&&!site){status("invalid");return}measure("contact_intent",{area:"revision",method:"whatsapp",report:report?1:0});buttonContact("rediseno");window.location.assign(wa(message))}}>Quiero que revisen mi web</button>
  <small>Se abre WhatsApp{summary?" con tu autoevaluación":""}. Vos decidís si enviás el mensaje.</small>
  <details className={s.advanced}><summary>Opciones avanzadas</summary>
  <p className={s.label}>Diagnóstico móvil</p>
@@ -176,7 +176,7 @@ export function QuickReview(){
  let url;
  try{url=clean(String(new FormData(e.currentTarget).get("site")))}catch{show(true);return}
  measure("contact_intent",{area:"portada",method:"whatsapp"});
- window.location.assign(wa("Hola, Ideamos. Quiero rediseñar "+url+" ¿Podemos revisar qué conviene cambiar y qué mantener?"))
+ buttonContact("rediseno");window.location.assign(wa("Hola, Ideamos. Quiero rediseñar "+url+" ¿Podemos revisar qué conviene cambiar y qué mantener?"))
  }}>
  <label htmlFor="site">¿Qué web te gustaría renovar?</label>
  <div><input type="text" name="site" id="site" autoComplete="url" inputMode="url" required maxLength={400} placeholder="tuempresa.com.ar" aria-invalid={error} onChange={()=>show(false)}/><button type="submit" aria-label="Consultar por WhatsApp"><span>Consultar por </span>WhatsApp</button></div>

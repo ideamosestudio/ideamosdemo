@@ -150,15 +150,19 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
     ...(connect ? ["Necesito conectarlo con mi sistema actual."] : []),
     ...(deadline !== "A definir" ? ["Plazo deseado: " + deadline.toLowerCase() + " (a confirmar)"] : []),
   ];
-  const message = [
+  const [edit,setEdit]=useState<{original:string;value:string}>();
+  const [reference,include]=useState(false);
+  const original = [
     "Hola, Ideamos. Quisiera pedir un presupuesto para este proyecto.",
     solution,
+    reference?"Me interesa "+(demo?"la propuesta de ":"el proyecto de ")+name+" como referencia.":"",
     ...choices,
     plan ? price + " (orientativo)" : "",
     "¿Me confirman el precio y el plazo?",
   ]
     .filter(Boolean)
     .join("\n");
+  const message=edit?.original===original?edit.value:original;
   const reason = !uncertain
     ? (
         {
@@ -480,6 +484,12 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
                     {preview[2]}
                   </figcaption>
                 </figure>
+              </details>
+              <details className={s.answers}>
+                <summary>Personalizar el mensaje de WhatsApp</summary>
+                <label className={s.check}><input type="checkbox" checked={reference} onChange={e=>include(e.target.checked)}/>Mencionar {name} como referencia</label>
+                <label>Tu consulta<textarea rows={6} maxLength={1500} style={{display:"block",width:"100%",padding:12,fontSize:16,color:"#171717",background:"#fff",border:"1px solid #999",borderRadius:8}} value={message} onChange={e=>setEdit({original,value:e.target.value})}/></label>
+                <small>Si cambiás la referencia o tus respuestas se vuelve a preparar la consulta. El PDF conserva las respuestas originales.</small>
               </details>
               <a
                 className={s.action}

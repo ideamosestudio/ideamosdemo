@@ -132,36 +132,6 @@ export function Journey({message, company, goal}: {message: string; company: str
       hero.removeEventListener("pointerleave",clear);
     };
   },[]);
-  // Keep the floating contact clear of controls without polling on scroll.
-  useEffect(() => {
-    const button = document.querySelector<HTMLElement>(".floating-whatsapp");
-    if (!button || !window.IntersectionObserver) return;
-    let observer: IntersectionObserver | undefined;
-    const observe = () => {
-      observer?.disconnect();
-      button.removeAttribute("data-obstructs");
-      if (innerWidth > 960) return;
-      const hits = new Set<Element>();
-      const edge = document.querySelector("main[data-sector]") ? 104 : innerWidth <= 720 ? 72 : 92;
-      const area = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) hits.add(entry.target);
-          else hits.delete(entry.target);
-        }
-        button.toggleAttribute("data-obstructs", hits.size > 0);
-      }, {rootMargin: `${edge-innerHeight}px 0px 0px ${edge-innerWidth}px`});
-      document.querySelectorAll("main a, main button, main summary, main fieldset, main select, main [role=radiogroup], main figcaption, main output, main input, main :is(h1, h2, h3, p, blockquote, li, #busqueda-ia, #antes-despues, #antes-de-contratar, #revision, figure:has(a[data-client]), #consulta, #criterio), main[data-sector] :is(#demo, #preguntas, #comparador, #caso, #asistente), #cotizador")
-        .forEach(el => area.observe(el));
-      observer = area;
-    };
-    observe();
-    window.addEventListener("resize", observe);
-    return () => {
-      observer?.disconnect();
-      button.removeAttribute("data-obstructs");
-      window.removeEventListener("resize", observe);
-    };
-  }, []);
   useEffect(() => {
     const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(`a[href^="https://wa.me/${WHATSAPP_NUMBER}"]`))
       .filter(link => !link.closest("#propuesta"));

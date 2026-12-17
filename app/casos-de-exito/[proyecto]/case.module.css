@@ -171,3 +171,21 @@
 .story[data-project] article>div>h3{margin:28px 0 10px;line-height:1.1;text-wrap:balance}
 @media(min-width:901px){.story[data-project] article>h2{position:sticky;top:110px}}
 @media(max-width:600px){.story[data-project] header h1+p{margin-bottom:16px}.story[data-project] article>h2:before{margin-bottom:15px}}
+.story[data-project] .director h2{text-wrap:balance}
+.story[data-project] .director video{border-radius:0}
+.story[data-project=raisa-joyas] .director{background:#faf3ef;color:#231917}
+.story[data-project=mr-ingenieria-estructural] .director{background-image:linear-gradient(#8d8d8d12 1px,transparent 1px),linear-gradient(90deg,#8d8d8d12 1px,transparent 1px);background-size:36px 36px}
+.story[data-project=vanesa-klimaszewski] .director h2{letter-spacing:-.025em;line-height:1.12}
+@media(min-width:960px){
+ .story:is([data-project=bogan],[data-project=almat],[data-project=el-pampa-hogar]) .director{grid-template-columns:55% 38%;gap:7%}
+ .story:is([data-project=bogan],[data-project=almat],[data-project=el-pampa-hogar]) .director video{grid-column:1;grid-row:1}
+ .story[data-project=krk-latinoamericana] .director{grid-template-columns:34% 61%;gap:5%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .story[data-project] .devices>img:nth-child(2){animation:phoneIn .9s cubic-bezier(.2,.75,.22,1) both}
+ @keyframes phoneIn{from{opacity:0;translate:0 5%}to{opacity:1;translate:0 0}}
+ @supports(animation-timeline:view()){
+  .story[data-project] .director video{animation:filmReveal both linear;animation-timeline:view();animation-range:entry 0% entry 75%}
+  @keyframes filmReveal{from{clip-path:inset(8% 0 2% 0);scale:.97}to{clip-path:inset(0);scale:1}}
+ }
+}

@@ -254,7 +254,6 @@
  .page .compare>figure .slider[data-phone=true]{width:min(80%,210px,41svh)}
  .page :is(input,button,a,summary){scroll-margin-block:100px}
 }
-:global(body):has(.page) :global(.floating-whatsapp[data-covered]){display:none}
 .monitor{--progress:0}
 .monitor picture{display:block}
 .monitor :is(picture,.display,.pointer){opacity:calc(1 - var(--progress))}
@@ -583,3 +582,7 @@
 @media(max-width:500px){.renovate>div{display:block}.renovate dd{margin-top:5px}}
 .hero .print [role=group]+a{display:block;text-align:center}
 @media(max-height:740px){.hero .print [role=group]+a{display:none}}
+.guide .answer .change{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;margin:0 0 28px;border-bottom:1px solid #8886;padding-bottom:22px;font-size:16px;line-height:1.4}
+.change span{grid-row:1;font:700 13px/1.5 Poppins,Arial;margin-bottom:8px}
+.change b{border-left:2px solid #8888;padding-left:12px}
+.change b:last-child{border-color:#ff701d}

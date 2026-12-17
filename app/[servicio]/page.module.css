@@ -430,3 +430,16 @@
 .page[data-service=salud] .hero .wrap p:not(.label){font-size:clamp(17px,1.45vw,21px);line-height:1.55}
 .page[data-service=inmobiliarias] .hero .plate{overflow:hidden}
 @media(min-width:1000px){.page[data-service=inmobiliarias] .hero.hero .plate{left:36%;width:64%}}
+@media(min-width:1000px){
+ .page:is([data-service=pymes],[data-service=inmobiliarias]) .work .pair{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:52px 3vw}
+ .page:is([data-service=pymes],[data-service=inmobiliarias]) .work .pair>a{grid-column:span 5;min-width:0;width:100%}
+ .page:is([data-service=pymes],[data-service=inmobiliarias]) .work .pair>a:is(:nth-child(4n+1),:nth-child(4n)){grid-column:span 7}
+ .page:is([data-service=pymes],[data-service=inmobiliarias]) .work .pair>a:is(:nth-child(4n+2),:nth-child(4n+3)){padding-top:4vw}
+}
+@media(prefers-reduced-motion:no-preference){
+ .page .work .pair>a:active img{scale:.985}
+ @supports(animation-timeline:view()){
+ .page .work .pair>a>div:first-child{animation:uncover both linear;animation-timeline:view();animation-range:entry 0% entry 67%}
+ @keyframes uncover{from{clip-path:inset(6% 0 0);opacity:.75}to{clip-path:inset(0);opacity:1}}
+ }
+}

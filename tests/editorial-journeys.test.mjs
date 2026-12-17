@@ -6,7 +6,7 @@ test("El directorio ofrece diez proyectos con imágenes disponibles",async()=>{
  const html=await page("casos-de-exito");
  const section=html.split('id="proyectos"')[1].split("</section>")[0];
  assert.match(section,/Filtrar proyectos/);
- const images=[...section.matchAll(/src="([^"]+cover-[^"]+.webp)"/g)];
+ const images=[...section.matchAll(/src="([^"]+thumbLarge-[^"]+.webp)"/g)];
  assert.equal(images.length,10);
  for(const [,url] of images)await access(new URL("../out/"+url.slice(url.indexOf("portfolio/")),import.meta.url));
 });

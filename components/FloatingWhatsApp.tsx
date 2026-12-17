@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { WHATSAPP_URL } from "../lib/whatsapp";
 
@@ -9,58 +10,36 @@ const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${pat
 export default function FloatingWhatsApp() {
   const link = useRef<HTMLAnchorElement>(null);
   const pathname = usePathname();
+  const [overlay,setOverlay]=useState<HTMLDialogElement|null>(null);
+  const [context,setContext]=useState(WHATSAPP_URL);
+  const [atFooter,hide]=useState(false);
   useEffect(() => {
-    const button = link.current;
-    const footer = document.querySelector(".editorial-footer");
-    if (!button || !footer || !window.IntersectionObserver) return;
-    const visible = new Set<Element>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target);
-          else visible.delete(entry.target);
-        }
-        button.hidden = visible.size > 0;
-      },
-      { rootMargin: "0px 0px -80px 0px" },
-    );
-    observer.observe(footer);
-    document
-      .querySelectorAll(
-        '[data-tool-panel],main[data-service] :is(#prueba,#propuesta),main[data-service]:not([data-service="pymes"]) > header',
-      )
-      .forEach((section) => observer.observe(section));
-    let collision: IntersectionObserver | undefined;
-    const targets = document.querySelectorAll("main :is(button, a, summary, input, textarea, select, video, h1, h2, h3, p, blockquote, output), main [data-reading], .work-note, main #catalogo fieldset, main #practica, main[data-sector] #demo, main #proyectos[aria-label], main #orientador, main #recupero");
-    function resize() {
-      collision?.disconnect();
-      targets.forEach((el) => visible.delete(el));
-      if (!button) return;
-      button.hidden = visible.size > 0;
-      if (innerWidth > 850) return;
-      collision = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) visible.add(entry.target);
-            else visible.delete(entry.target);
-          }
-          button.hidden = visible.size > 0;
-        },
-        { rootMargin: `-${Math.max(0, innerHeight - 90)}px 0px 0px -${Math.max(0, innerWidth - 90)}px` },
-      );
-      targets.forEach((el) => collision?.observe(el));
-    }
-    resize();
-    window.addEventListener("resize", resize);
-    return () => {
-      window.removeEventListener("resize", resize);
-      collision?.disconnect();
-      observer.disconnect();
-      button.hidden = false;
+    const footer=document.querySelector(".editorial-footer");
+    const observer=footer&&window.IntersectionObserver?new IntersectionObserver(([entry])=>hide(entry.isIntersecting)):null;
+    if(footer)observer?.observe(footer);
+    // A modal makes the rest of the document inert. Keep one operable link in the top layer.
+    const update=()=>{
+      const modals=document.querySelectorAll<HTMLDialogElement>("dialog:modal");
+      setContext(link.current?.href??WHATSAPP_URL);
+      setOverlay(modals[modals.length-1]??null);
     };
+    const dialogs=new MutationObserver(changes=>{
+      if(changes.some(c=>c.target instanceof HTMLDialogElement||[...c.removedNodes].some(n=>n instanceof Element&&n.matches("dialog"))))update();
+    });
+    dialogs.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["open"]});
+    const frame=requestAnimationFrame(()=>{if(!footer)hide(false);update()});
+    return ()=>{cancelAnimationFrame(frame);observer?.disconnect();dialogs.disconnect()};
   }, [pathname]);
-  return (
-    <a
+  const modalLink=useRef<HTMLAnchorElement>(null);
+  useEffect(()=>{
+    const a=modalLink.current;
+    if(a?.showPopover&&!a.matches(":popover-open"))a.showPopover();
+  },[overlay,atFooter]);
+  const icon=(
+    <img src={asset("/icons/whatsapp-floating.svg")} alt="" width="682" height="683" decoding="async"/>
+  );
+  return (<>
+    <a hidden={atFooter||!!overlay}
       ref={link}
       className="floating-whatsapp"
       href={WHATSAPP_URL}
@@ -71,14 +50,11 @@ export default function FloatingWhatsApp() {
       <span className="floating-whatsapp__label" aria-hidden="true">
         ¿Hablamos?
       </span>
-      <img
-        src={asset("/icons/whatsapp-floating.svg")}
-        alt=""
-        width="682"
-        height="683"
-        aria-hidden="true"
-        decoding="async"
-      />
+      {icon}
     </a>
+    {overlay&&!atFooter&&createPortal(
+      <a ref={modalLink} style={{position:"fixed",inset:"auto max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) auto",margin:0,padding:0,overflow:"visible",width:48,height:48,minWidth:0,minHeight:0,borderRadius:"50%",background:`#25d366 url(${asset("/icons/whatsapp-floating.svg")}) center/25px 25px no-repeat`,border:"2px solid white"}} className="floating-whatsapp" popover="manual" href={context}
+        target="_blank" rel="noreferrer" aria-label="Contactar a Ideamos por WhatsApp"/>,overlay)}
+    </>
   );
 }

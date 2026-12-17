@@ -243,6 +243,8 @@ export default function BlogView({
             </aside>
             <article className="blog-article" aria-label={title}>
               {!note && cover}
+              {id==="renovacion-de-sitio-web-2026-seo-conversiones"&&<p>¿Estás evaluando cambios en tu sitio? <a href={href("/rediseno-web/")}>Compará dos rediseños y revisá qué páginas conviene conservar.</a></p>}
+              {id==="que-necesitas-para-lanzar-tienda-online"&&<p><a href={href("/tiendas-online/#ejemplos")}>Mirá cómo se eligen joyas y muebles en dos tiendas que diseñamos.</a></p>}
               {id==="diseno-web-profesional"&&<details style={{marginBlock:24,paddingBlock:16,borderBlock:"1px solid #8886"}}>
                 <summary style={{cursor:"pointer",fontWeight:700}}>Compará dos propuestas de diseño web</summary>
                 <p>«Incluye posicionamiento» puede significar muchas cosas. Pedí que te indiquen qué páginas optimizan y cómo vas a comprobar los resultados.</p>

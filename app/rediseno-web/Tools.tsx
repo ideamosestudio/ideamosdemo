@@ -139,7 +139,10 @@ export function Guide(){
     <div><p className={s.label}>Cuándo conviene rediseñar</p><h2>Quizás no necesitás una web nueva.</h2>
       <div role="group" aria-label="Elegí una situación">{choices.map(([option],i)=><button key={option} aria-pressed={selected===i} onClick={()=>select(i)}>{option}</button>)}</div>
     </div>
-    <div className={s.answer}><div key={title} aria-live="polite" aria-atomic="true"><p className={s.label}>Por dónde empezar</p><h3>{title}</h3><p>{description}</p></div>
+    <div className={s.answer}><div className={s.change} key={selected}>
+      <span>Hoy</span><b>{["Foto desactualizada","Contacto al pie","Un PDF con todos los servicios","Cada cambio depende de un tercero"][selected]}</b>
+      <span>Qué probaríamos</span><b>{["Una portada con tu último trabajo","Pedir precio desde la ficha","Una página por especialidad","Un editor para tu equipo"][selected]}</b>
+    </div><div key={title} aria-live="polite" aria-atomic="true"><p className={s.label}>Por dónde empezar</p><h3>{title}</h3><p>{description}</p></div>
       <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Consultar por mi caso</a>
     </div>
   </div></section>

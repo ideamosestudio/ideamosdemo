@@ -43,9 +43,12 @@ test("analytics initializes promptly and only once across remounts", async () =>
     createElement: () => ({}),
     head: { appendChild: node => nodes.push(node) },
   };
-  const initialize = new Function("window", "document", "containerId", body);
-  initialize(window, document, "GTM-TEST");
-  initialize(window, document, "GTM-TEST");
+  const initialize = new Function("window", "document", "containerId", "attachMeasurement", "location", body);
+  const setup=(search="")=>initialize(window,document,"GTM-TEST",()=>()=>{},{search,hostname:"ideamos.com.ar"});
+  setup("?revision_interna=1");
+  assert.equal(scheduled.length,0);
+  setup();
+  setup();
   assert.equal(nodes.length, 0);
   for (const callback of scheduled) callback();
   assert.equal(nodes.length, 1);

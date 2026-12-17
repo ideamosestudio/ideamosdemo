@@ -32,6 +32,7 @@ export function Store() {
     [step, go] = useState(0),
     [ship, h] = useState(0),
     [pay, p] = useState(0);
+  const [promo,apply]=useState(false);
   const stock=[[4,8,5,3],[7,6,3,9]][variant][size];
   const ready=Number.isInteger(+price)&&+price>0&&+price<=100000000;
   return (
@@ -63,6 +64,7 @@ export function Store() {
           />
           <Tabs items={["Retiro", "Envío + $5.000"]} index={ship} onPick={h} label="Entrega" />
           <Tabs items={["Tarjeta", "Transferencia"]} index={pay} onPick={p} label="Pago" />
+          <button type="button" aria-pressed={promo} onClick={()=>apply(!promo)}>{promo?"Quitar descuento":"Probar cupón del 10 %"}</button>
         </>
       ) : (
         <span>
@@ -77,12 +79,14 @@ export function Store() {
       <button onClick={()=>credit(!paid)}>{paid?"Volver a pendiente":"Simular pago acreditado"}</button></div>}
       {!step&&<details className={s.inventory}><summary>Probar un cambio de precio</summary><label>Precio por par ($)<input type="number" min="1" step="1" max="100000000" value={price} onChange={e=>edit(e.target.value)}/></label>
       {!ready&&<span>Ingresá un precio entero entre $1 y $100.000.000.</span>}</details>}
+      {step>0&&<output aria-live="polite">{qty} × ${(+price).toLocaleString("es-AR")} · Descuento ${promo?Math.round(qty*(+price)/10).toLocaleString("es-AR"):0} · Envío ${ship?"5.000":"0"}</output>}
       <button disabled={!ready}
         onClick={() => {
           if(!ready)return;
           credit(false);
           go((step + 1) % 3);
           if (step === 2) {
+            apply(false);
             quantity(1);
             h(0);
             p(0);
@@ -90,7 +94,7 @@ export function Store() {
         }}
       >
         {["Agregar al carrito", "Finalizar demo", "Volver a probar"][step]} · $
-        {ready?(qty * +price + ship * 5000).toLocaleString("es-AR"):"—"}
+        {ready?(qty * +price + ship * 5000 - (promo?Math.round(qty*(+price)/10):0)).toLocaleString("es-AR"):"—"}
       </button>
     </div>
   );
@@ -138,6 +142,17 @@ export function Property() {
     [visit, set] = useState(false),
     [slot, time] = useState(0);
   const [listing,publish]=useState(0);
+  const [owner,sell]=useState(false),[zone,area]=useState("Palermo"),[surface,measure]=useState("75");
+  if(owner)return <div className={s.property}>
+    <div className={s.frame}><img src={src("living")} alt="Ambiente de ejemplo" loading="lazy"/></div>
+    <div className={s.listing}>
+      <small>Ejemplo para propietarios</small><strong>Quiero tasar mi departamento</strong>
+      <label>Barrio<select value={zone} onChange={e=>area(e.target.value)}><option>Palermo</option><option>Caballito</option><option>Belgrano</option></select></label>
+      <label>Superficie cubierta (m²)<input type="number" min="1" max="9999" value={surface} onChange={e=>measure(e.target.value)}/></label>
+      <output>{+surface>0&&+surface<=9999?"Quiero vender un departamento de "+surface+" m² en "+zone+". ¿Cuándo podrían venir a tasarlo?":"Ingresá una superficie entre 1 y 9999 m²."}</output>
+      <small>Vista previa para el asesor. No se envía nada.</small>
+      <button onClick={()=>sell(false)}>Volver a la ficha</button>
+    </div></div>
   const names = ["Fachada", "Living", "Comedor", "Plano"];
   return (
     <div className={s.property} data-gallery={pic}>
@@ -155,6 +170,7 @@ export function Property() {
       </div>
       <div className={s.listing}>
         <Tabs label="Galería ilustrativa" items={names} index={pic} onPick={pick} />
+        <button onClick={()=>sell(true)}>Probar una solicitud de tasación</button>
         <small>Propiedad ficticia · Imágenes ilustrativas</small>
         <strong>Casa con jardín</strong>
         <span>Palermo · 4 ambientes · 186 m²</span>
@@ -341,6 +357,7 @@ export function Curve({ values, label }: { values: number[]; label: string }) {
   );
 }
 export function Calendar() {
+  const [clinic,mode]=useState(1);
   const [type, pick] = useState(0),
     [day, date] = useState(0),
     [slot, set] = useState(""),
@@ -360,6 +377,8 @@ export function Calendar() {
   return (
     <div className={s.agenda}>
       <small>Agenda de prueba. No ingreses datos de pacientes.</small>
+      <Tabs items={["Consultorio","Clínica"]} label="Tipo de atención" index={clinic} onPick={i=>{mode(i);pick(0);filter(0);assign(0);chooseBranch(0);confirm(false);set("")}}/>
+      {clinic===0?<strong>Medicina familiar · Dra. Acosta · Belgrano · Abril de 2027</strong>:<>
       <label>
         Especialidad
         <select
@@ -402,6 +421,7 @@ export function Calendar() {
       <label>Sede<select value={branch} onChange={e=>{chooseBranch(+e.target.value);set("");confirm(false)}}><option value="0">{main}</option><option value="1">Recoleta</option></select></label>
       <b>{names[type][doctor]} · {name}</b>
       <span>{zone} · Abril 2027 · Agenda de ejemplo</span>
+       </>}
       <Tabs
         label="Día disponible"
         items={["Lun 05", "Mar 06", "Mié 07", "Jue 08", "Vie 09"]}

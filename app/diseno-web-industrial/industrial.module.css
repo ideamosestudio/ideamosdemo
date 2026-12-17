@@ -427,7 +427,6 @@
 
 .art picture, .assembly picture, .choices picture { display: contents; }
 @media (max-width: 960px) {
-  :global(body):has(.page) :global(.floating-whatsapp[data-obstructs]:not(:focus)) { visibility: hidden; }
   .page :is(a, button, input, select, summary) { scroll-margin-block: 84px; }
   .page .link, .page .button { min-height: 44px; }
   .page .button { text-align: center; justify-content: center; }

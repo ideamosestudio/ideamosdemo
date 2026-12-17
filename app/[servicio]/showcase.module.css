@@ -363,3 +363,6 @@
 .stage:is([data-scene=ads],[data-scene=seo]){background:radial-gradient(ellipse at 90% 0,#553524,#111114 64%);padding:clamp(18px,4vw,46px);display:flex;align-items:center;justify-content:center}
 .stage:is([data-scene=ads],[data-scene=seo]) .screen{position:static;max-width:100%;margin:0;transform:none;min-width:0;width:100%}
 .screen select.industry{display:block;min-height:44px;border-radius:6px;padding:10px;width:100%;background:#f9f6ee;color:#141414;margin:6px 0 16px;font-size:16px}
+.screen .stockRole{display:flex;flex-wrap:wrap;gap:6px}
+.screen .stockRole button{width:auto;font-size:15px;min-height:44px;padding:8px 12px;border:1px solid #888;background:transparent;color:inherit}
+.screen .stockRole button[aria-pressed=true]{background:#ff7326;color:#111}

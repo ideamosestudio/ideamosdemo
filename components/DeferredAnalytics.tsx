@@ -1,5 +1,6 @@
 "use client";
 
+import { attachMeasurement } from "../lib/measurement";
 import { useEffect } from "react";
 
 declare global {
@@ -16,6 +17,9 @@ export default function DeferredAnalytics({ containerId }: DeferredAnalyticsProp
   useEffect(() => {
     window.dataLayer = window.dataLayer ?? [];
 
+    const detach=attachMeasurement();
+    // Explicit QA sessions never feed the production container.
+    if (new URLSearchParams(location.search).get("revision_interna")==="1" || location.hostname==="localhost" || location.hostname==="127.0.0.1") return detach;
     const loadGTM = () => {
       if (document.getElementById("ideamos-gtm")) return;
 
@@ -39,6 +43,7 @@ export default function DeferredAnalytics({ containerId }: DeferredAnalyticsProp
     const fallback = window.setTimeout(loadGTM, 1500);
 
     return () => {
+      detach();
       if (idle !== undefined) window.cancelIdleCallback(idle);
       window.clearTimeout(fallback);
       window.removeEventListener("pointerdown", onInteraction);

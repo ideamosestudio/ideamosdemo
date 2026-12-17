@@ -16,3 +16,17 @@
 .index a b{display:flex;align-items:center;gap:clamp(14px,2vw,32px)}
 .index a b img{width:28%;height:auto;aspect-ratio:1.6;object-fit:cover}
 @media(prefers-reduced-motion:no-preference){.index a img{transition:transform .4s}.index a:hover img{transform:scale(1.06)}}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(26px,4vw,64px) 3vw}
+.grid article{position:relative;grid-column:span 5}
+.grid article:is(:nth-child(4n+1),:nth-child(4n)){grid-column:span 7}
+.grid article:only-child{grid-column:span 10}
+.grid a{display:block;border:0;padding:20px 0 0}
+.grid a::after{content:"";position:absolute;inset:0}
+.grid a small{display:block;margin-top:9px}
+.grid a small span{margin-top:6px}
+.preview{position:relative;background:#151515;aspect-ratio:1.65;overflow:hidden}
+.preview :is(img,video){position:absolute;width:100%;height:100%;object-fit:cover;object-position:center top;inset:0}
+.preview video{object-fit:contain}
+.preview button{position:absolute;z-index:1;bottom:12px;right:12px;padding:10px 18px;border-radius:40px;background:#090909ed;color:white;border:1px solid #fff6;min-height:44px;cursor:pointer;font:700 15px "Gilroy ExtraBold",Arial}
+@media(min-width:861px){.grid article:is(:nth-child(4n+2),:nth-child(4n+3)){padding-top:4vw}.grid article:is(:nth-child(4n+2),:nth-child(4n+3)) .preview{aspect-ratio:1.36}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.grid article:nth-child(n){grid-column:1}.grid a{padding:16px 0 4px}.grid a b{font-size:26px}.filters{flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 12px}.filters button{white-space:nowrap}}

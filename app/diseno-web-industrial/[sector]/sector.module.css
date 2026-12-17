@@ -155,7 +155,6 @@
   @keyframes rise {from{translate:0 22px}to{translate:0 0}}
  }
 }
-:global(body):has(.sector) :global(.floating-whatsapp[data-obstructs]:not(:focus)) {visibility:hidden}
 .sector[data-lite] *,.sector[data-lite] .hero::after {animation:none!important;transition:none!important}
 .sector .case h2 {font-size:clamp(29px,min(7.8vw,4.1vw + 15px),64px)}
 .sector .case h2,.sector .contact h2 {overflow-wrap:anywhere}
@@ -809,3 +808,8 @@
  .workInfo{margin-top:14px;padding-top:14px}
  .workPreview .caption{padding-top:4px}
 }
+.workPreview .progression{padding:0 0 12px;margin:0;color:#181818;background:#fff}
+.progression summary{cursor:pointer;font:700 17px/1.35 "Gilroy ExtraBold",Arial;padding:12px 0}
+.build svg{width:100%;max-height:220px;display:block;margin-block:12px}
+.build .tabs{display:flex!important;flex-wrap:wrap}
+.build p{min-height:3em}

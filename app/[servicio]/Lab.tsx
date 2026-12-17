@@ -1,4 +1,5 @@
 "use client";
+import {signal} from "../../lib/measurement";
 import Decision from "./Decision";
 import type {Channel} from "../herramientas/Instrument";
 import { useEffect, useState } from "react";
@@ -218,6 +219,24 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
             <p>
               {x>0?<>Para cubrir {money(a)} de pauta y {money(management)} de honorarios necesitás {Math.ceil((a+management) / x)} ventas con ese margen. {qualified*y*x/100<a+management?"Antes de ampliar la campaña, revisá qué búsquedas traen consultas que podés atender.":""}</>:"Ingresá un margen positivo para calcular el punto de equilibrio."}
             </p>
+            <details className={s.forecast}>
+              <summary>¿Qué pasa si cambia la inversión?</summary>
+              <p>Estimación con el mismo costo por clic, margen y tasa de cierre. Los honorarios se mantienen fijos.</p>
+              <svg className={s.chart} viewBox="0 0 320 116" role="img" aria-label="Saldo mensual estimado para cinco niveles de inversión">
+                {(()=>{
+                  const balances=[0,.5,1,1.5,2].map(f=>(sales*x-a)*f-management);
+                  const min=Math.min(0,...balances),max=Math.max(0,...balances);
+                  const height=(v:number)=>100-(v-min)*84/(max-min||1);
+                  return <>
+                    <path stroke="currentColor" strokeDasharray="4 6" opacity=".65" d={"M12 "+height(0)+"H308"}/>
+                    <polyline fill="none" stroke="#ff8038" strokeWidth="3" points={balances.map((v,i)=>(16+i*72)+","+height(v)).join(" ")}/>
+                    {balances.map((v,i)=><circle key={i} cx={16+i*72} cy={height(v)} r={i===2?6:4} fill={i===2?"#ff8038":"currentColor"}/>)}
+                  </>
+                })()}
+              </svg>
+              {[0,.5,1,1.5,2].map(f=><div key={f}><span>Pauta {money(a*f)}</span><b>{money((sales*x-a)*f-management)}</b></div>)}
+              <p>{sales*x>a?"Para cubrir también los honorarios necesitás una pauta de al menos "+money(management*a/(sales*x-a))+" con estos supuestos.":"Con este rendimiento, subir la pauta no mejora el saldo. Revisá el costo por clic y cuántas consultas se convierten en ventas."}</p>
+            </details>
             <details className={s.forecast}>
               <summary>Comparar escenarios de cierre</summary>
               <p>
@@ -816,8 +835,9 @@ export function Brief({ art, name }: { art: string; name: string }) {
    ia:["Tarea y frecuencia","Ej. 40 facturas por semana"],
    sistemas:["Proceso que querés mejorar","Ej. Reservar stock entre sucursales"]
   };
+  const [draft,editDraft]=useState<{source:string;text:string}>();
   const [caseSlug, caseName] = proof[art as Kind];
-  const message = [
+  const original = [
     "Hola, Ideamos. Me interesa una propuesta de " + name + ".",
     extraInfo.trim() && context[art][0]+" · "+extraInfo.trim(),
     business.trim() && "Rubro · " + business.trim(),
@@ -830,6 +850,7 @@ export function Brief({ art, name }: { art: string; name: string }) {
   ]
     .filter(Boolean)
     .join("\n");
+  const message=draft?.source===original ? draft.text : original;
   return (
     <section id="propuesta" className={s.brief}>
       <div className={p.wrap}>
@@ -911,9 +932,10 @@ export function Brief({ art, name }: { art: string; name: string }) {
           </div>
           <details className={s.message}>
             <summary>Ver mensaje antes de abrir WhatsApp</summary>
-            {message}
+            <label>Mensaje para Ideamos<textarea rows={6} maxLength={1400} value={message} onChange={e=>editDraft({source:original,text:e.target.value})}/></label>
+            <button type="button" onClick={()=>editDraft(undefined)}>Restaurar sugerencia</button>
           </details>
-          <p className={s.preview}>Podés editar el mensaje antes de enviarlo.</p>
+          <p className={s.preview}>Si cambiás tus respuestas, se vuelve a preparar el mensaje.</p>
           <a
             className={p.cta}
             href={"https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message)}
@@ -923,7 +945,7 @@ export function Brief({ art, name }: { art: string; name: string }) {
           <details className={s.email}>
             <summary>Prefiero consultar por email</summary>
             <p>Incluimos las opciones que elegiste. Podés sumar los detalles de tu proyecto abajo.</p>
-            <ContactLeadForm service={art} context={message} />
+            <ContactLeadForm service={art} context={original} />
           </details>
           {done.length === 4 && (
             <a
@@ -951,7 +973,7 @@ export function ServiceEvents({ art }: { art: string }) {
     const answered = new Set<Element>();
     let editing = false;
     function track(event: string) {
-      window.dataLayer?.push({ event, servicio: art, ubicacion: "propuesta" });
+      signal(event,{servicio:art,ubicacion:"propuesta"});
     }
     function abandon() {
       if (editing) track("servicio_formulario_abandono");

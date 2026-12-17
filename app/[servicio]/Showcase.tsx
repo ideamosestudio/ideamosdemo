@@ -51,15 +51,23 @@ const flow = {
       "Contenido a desarrollar",
       "¿Qué bomba necesito para 5 hectáreas?",
       "Sumá una guía de caudal por sector y enlazala a las fichas con curvas de rendimiento.",
+      "Ver la consulta",
+    ],
+    [
+      "Consulta simulada",
+      "¿Me cotizan el equipo?",
+      "Necesito regar cinco hectáreas por goteo. ¿Les paso el plano y los datos del pozo para dimensionar la bomba?",
       "Comparar de nuevo",
     ],
   ],
 };
 function Stock() {
   const [qty, setQty] = useState(0);
+  const [role,switchRole]=useState(0);
   const stock = 160 - qty * 40;
   return (
     <>
+      <div className={s.stockRole}>{["Ventas","Depósito","Compras"].map((v,i)=><button aria-pressed={role===i} key={v} onClick={()=>switchRole(i)}>{v}</button>)}</div>
       <div className={s.slide} key={qty}>
         <small>Depósito central · Lote 024</small>
         <Curve
@@ -74,7 +82,7 @@ function Stock() {
             <i key={i} data-on={i < stock / 10} />
           ))}
         </div>
-        <span>Reservadas por ventas · {qty * 40}</span>
+        <span aria-live="polite">{[qty*40+" unidades reservadas por ventas",qty?"Preparar "+qty+" lotes de 40 para despacho.":"No hay lotes para preparar.",stock<=80?"Reponer "+(160-stock)+" unidades para recuperar el stock inicial.":"Sin compras pendientes."][role]}</span>
         <span>
           {stock === 0
             ? "Sin stock disponible"
@@ -83,9 +91,9 @@ function Stock() {
               : "Stock por encima del mínimo"}
         </span>
       </div>
-      <button onClick={() => setQty((qty + 1) % 5)}>
+      {role===0&&<button onClick={() => setQty((qty + 1) % 5)}>
         {qty === 4 ? "Liberar reservas" : "Reservar 40 unidades"}
-      </button>
+      </button>}
     </>
   );
 }

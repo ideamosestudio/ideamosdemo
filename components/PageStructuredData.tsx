@@ -37,7 +37,7 @@ export default function PageStructuredData({
       description,
       ...(reviewed ? {lastReviewed:reviewed} : {}),
       author:{"@id":SITE_URL+"/#organization"},
-      ...(workImage?{mainEntity:{"@type":"CreativeWork",name,description,image:SITE_URL+workImage,creator:{"@id":SITE_URL+"/#organization"}}}:{}),
+      ...(workImage?{primaryImageOfPage:{"@type":"ImageObject",url:SITE_URL+workImage,caption:"Portada de "+name},mainEntity:{"@type":"CreativeWork",name,description,image:SITE_URL+workImage,creator:{"@id":SITE_URL+"/#organization"}}}:{}),
       ...(collection && pageType === "CollectionPage" ? {
         mainEntity: {
           "@type": "ItemList",

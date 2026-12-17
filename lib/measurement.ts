@@ -1,0 +1,56 @@
+import { WHATSAPP_NUMBER } from "./whatsapp";
+
+const destination = "G-PZH5K8NS3P";
+export function signal(event: string, fields: Record<string,string|number>) {
+  if (navigator.doNotTrack === "1") return;
+  function enqueue(...args: [string,string,Record<string,string|number>]) {
+    if (window.gtag) return window.gtag(...args);
+    // Google expects the command's arguments object.
+    // eslint-disable-next-line prefer-rest-params
+    (window.dataLayer ??= []).push(arguments);
+  }
+  enqueue("event",event,{...fields,send_to:destination});
+}
+
+// GTM measures native links. Only call this for button-driven navigation.
+export function buttonContact(area:string) {
+  signal("click_whatsapp",{contact_method:"whatsapp",ubicacion:area});
+}
+
+export function attachMeasurement() {
+  // GTM reads Click URL and GA4 enhanced measurement reads link_url.
+  // Keep the original text only for navigation, outside the tracking payload.
+  function protect(e: MouseEvent) {
+    if (e.defaultPrevented || !(e.target instanceof Element)) return;
+    const a=e.target.closest<HTMLAnchorElement>("a[href]");
+    if (!a || a.origin!=="https://wa.me" || a.pathname!=="/"+WHATSAPP_NUMBER || !a.search) return;
+    const original=a.href, clean=a.origin+a.pathname;
+    a.href=clean;
+    e.preventDefault();
+    if (a.target==="_blank" || e.ctrlKey || e.metaKey || e.shiftKey || e.button===1)
+      window.open(original,"_blank","noopener,noreferrer");
+    else window.location.assign(original);
+    window.setTimeout(()=>{if(a.href===clean)a.href=original},0);
+  }
+  const seen=new Set<string>();
+  function engage(e:Event) {
+    if(!(e.target instanceof Element)||!e.target.closest("a,button,input,select,summary,textarea"))return;
+    const zone=e.target.closest<HTMLElement>("main [data-project],main [data-case],main [data-tool-panel],main [data-scene],main [data-reading],main #practica,main #demo,main #catalogo,main #prueba,main #orientador,main #propuesta,main #cotizador,main #proyectos,main #propuesta-inicial,main #revision");
+    if(!zone)return;
+    const key=zone.id||zone.dataset.case||zone.dataset.scene||"herramienta";
+    const page=location.pathname;
+    if(seen.has(page+key))return;
+    seen.add(page+key);
+    signal("ideamos_interaccion",{seccion:key,ruta:page});
+  }
+  window.addEventListener("click",protect,true);
+  window.addEventListener("auxclick",protect,true);
+  document.addEventListener("click",engage,true);
+  document.addEventListener("change",engage,true);
+  return ()=>{
+    window.removeEventListener("click",protect,true);
+    window.removeEventListener("auxclick",protect,true);
+    document.removeEventListener("click",engage,true);
+    document.removeEventListener("change",engage,true);
+  };
+}

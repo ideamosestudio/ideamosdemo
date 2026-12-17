@@ -128,11 +128,15 @@ export function Save({
   feed?: Feed;
   restore: (values: string[]) => void;
 }) {
+  const [business,identify]=useState("");
   const [status, tell] = useState("");
   const [baseline, pin] = useState<Feed>();
   const key = "ideamos:lab:v1:" + id;
   return (
     <div className={s.save}>
+      <label>Nombre del proyecto para el informe (opcional)
+        <input type="text" maxLength={68} value={business} onChange={e=>identify(e.target.value)} placeholder="Ej. Tienda mayorista" style={{display:"block",background:"white",color:"#141414",border:"1px solid #888",width:"100%",padding:12,fontSize:16,borderRadius:6,marginTop:8}}/>
+      </label>
       <button
         type="button"
         disabled={!feed?.report}
@@ -142,6 +146,8 @@ export function Save({
             await saveSheet(
               title,
               [
+                business.trim()||undefined,
+                new Date().toLocaleDateString("es-AR"),
                 feed?.label,
                 feed?.value,
                 feed?.detail,

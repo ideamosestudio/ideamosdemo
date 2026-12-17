@@ -259,7 +259,7 @@ test("el formulario conserva las defensas antispam", async () => {
   assert.match(source, /SUBMISSION_COOLDOWN_MS/);
   assert.match(source, /DUPLICATE_WINDOW_MS/);
   assert.match(source, /AbortController/);
-  assert.match(source, /maxLength=\{context\?1600:2000\}/);
+  assert.ok(source.includes("maxLength={context?Math.min(1600,1998-context.length):2000}"));
   assert.match(source, /formData\.set\("g-recaptcha-response", await getRecaptchaToken\(\)\)/);
 });
 

@@ -174,7 +174,7 @@ export default function ContactLeadForm({service,context}:{service?:string;conte
       <label>Email<input required maxLength={254} type="email" name="email" placeholder="nombre@empresa.com" autoComplete="email"/></label>
       <label>Teléfono<input required minLength={8} maxLength={30} pattern="[0-9+() -]{8,30}" type="tel" name="telefono" placeholder="+54" autoComplete="tel" inputMode="tel"/></label>
     </div>
-    <label>Mensaje<textarea required minLength={20} maxLength={context?1600:2000} name="mensaje" rows={4} placeholder="Contanos brevemente sobre tu proyecto"/></label>
+    <label>Mensaje<textarea required minLength={20} maxLength={context?Math.min(1600,1998-context.length):2000} name="mensaje" rows={4} placeholder="Contanos brevemente sobre tu proyecto"/></label>
     <button className="contact-submit" type="submit" disabled={status === "sending"}>
       {status === "sending" ? "Enviando..." : "Enviar consulta"}
     </button>

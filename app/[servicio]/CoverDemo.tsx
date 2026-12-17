@@ -1,6 +1,6 @@
 "use client";
 import Trial from "./Trial";
-import {useRef} from "react";
+import {useRef,useEffect} from "react";
 import Showcase from "./Showcase";
 import s from "./cover.module.css";
 import type { ComponentProps } from "react";
@@ -8,6 +8,9 @@ import type { ComponentProps } from "react";
 const names:Record<string,string>={ads:"Seguir un anuncio",salud:"Probar la agenda",woocommerce:"Ver producto 360°",inmobiliarias:"Explorar una propiedad",seo:"Ver una búsqueda",ia:"Probar el asistente",sistemas:"Ver el sistema"};
 export default function CoverDemo({art}:ComponentProps<typeof Showcase>){
  const ref=useRef<HTMLDialogElement>(null);
+ useEffect(()=>{
+   if(art==="woocommerce"&&new URLSearchParams(location.search).get("demo")==="tienda")ref.current?.showModal();
+ },[art]);
  return <>
   <button type="button" aria-haspopup="dialog" className={s.open} onClick={()=>{ref.current?.showModal()}}>{names[art]} <span aria-hidden="true">＋</span></button>
   <dialog aria-label={names[art]} ref={ref} className={s.dialog} onClick={ev=>{if(ev.target===ev.currentTarget||(ev.target as Element).closest("a"))ref.current?.close()}}>

@@ -1,7 +1,7 @@
 .floating-whatsapp[hidden]{display:none!important}
 .floating-whatsapp{
   position:fixed;
-  z-index:90;
+  z-index:2147483646;
   right:max(22px,env(safe-area-inset-right));
   bottom:max(22px,env(safe-area-inset-bottom));
   display:grid;
@@ -92,3 +92,5 @@
   .floating-whatsapp::before{animation:none}
   .floating-whatsapp,.floating-whatsapp__label{transition:none}
 }
+
+@media(max-width:850px){main :is(button,input,select,summary,textarea,a){scroll-margin-bottom:86px}}
