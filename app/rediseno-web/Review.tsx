@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from "react";
 import {measure} from "../diseno-web-industrial/Journey";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
+import Check from "./Check";
 import ArrowIcon from "../../components/ArrowIcon";
 import s from "./page.module.css";
 
@@ -93,6 +94,7 @@ function readReport(r:Report,url:string){
  return {scores,lcp};
 }
 export function Contact(){
+ const [summary,setSummary]=useState("");
  const [url,set]=useState("");
  const [state,status]=useState("idle");
  const [report,result]=useState<ReturnType<typeof readReport>>();
@@ -100,13 +102,16 @@ export function Contact(){
  useEffect(()=>()=>request.current?.abort(),[]);
  let site="";
  try{site=clean(url)}catch{}
- const message="Hola, Ideamos. Quiero que revisen mi web"+(site?" en "+site:"")+"."+(report?" Mi prueba móvil dio "+metrics.map(([,name],i)=>name+" "+Math.round(report.scores[i]*100)).join(", ")+".":"");
+ const message="Hola, Ideamos. Quiero que revisen mi web"+(site?" en "+site:"")+"."+summary+(report?" Mi prueba móvil dio "+metrics.map(([,name],i)=>name+" "+Math.round(report.scores[i]*100)).join(", ")+".":"");
  function finish(data:Report){
    result(readReport(data,site));status("done");measure("review_complete",{device:"mobile"});
    document.querySelector<HTMLElement>("main[data-sector]")!.dataset.touch="diagnostico";
  }
  return <section className={s.close} id="revision"><div className={s.grid}>
- <div><p className={s.label}>Diagnóstico móvil</p><h2>¿Qué frena tu web?</h2><p>Medí cuánto tarda en aparecer el contenido principal y qué conviene revisar en accesibilidad y SEO.</p></div>
+ <div><p className={s.label}>Diagnóstico comercial</p><h2>Probá tu web como si fueras cliente.</h2><p>Elegí un producto o servicio. Respondé cinco preguntas y llevate una primera recomendación. Podés hacerlo sin dejar tus datos.</p>
+ <a className={s.textLink} href="#consulta-web">Ir a la prueba técnica o a WhatsApp <ArrowIcon direction="down"/></a></div>
+ <Check onResult={setSummary}/></div>
+ <div id="consulta-web" className={s.grid}><div><p className={s.label}>Diagnóstico móvil</p><h2>¿Qué frena tu web?</h2><p>Para medir la carga, la accesibilidad y el SEO técnico, probá tu página en Google o usá un informe de Lighthouse.</p></div>
  <form onSubmit={async e=>{
    e.preventDefault();
    if(!site){status("invalid");return}
@@ -134,7 +139,7 @@ export function Contact(){
  <div aria-live="polite">
  {state==="loading"&&<p>La prueba puede tardar hasta 45 segundos.</p>}
  {state==="fallback"&&<div className={s.report}><strong>Google no devolvió la medición.</strong><p>Podés correr la prueba móvil directamente en PageSpeed o pedirnos una revisión.</p>
- <a target="_blank" rel="noreferrer" href={"https://pagespeed.web.dev/analysis?url="+encodeURIComponent(site)+"&form_factor=mobile"}>Abrir PageSpeed ↗</a>
+ <a target="_blank" rel="noreferrer" href={"https://pagespeed.web.dev/analysis?url="+encodeURIComponent(site)+"&form_factor=mobile"}>Abrir PageSpeed <ArrowIcon/></a>
  <details><summary>Usar un informe de Lighthouse</summary><p>Importá el JSON móvil de esta URL. Se procesa en tu navegador.</p>
  <input aria-label="Informe móvil JSON" type="file" accept=".json" onChange={async e=>{
   const input=e.currentTarget;const file=input.files?.[0];if(!file)return;
@@ -149,6 +154,6 @@ export function Contact(){
  <p>{Math.min(...report.scores)>=.9?"Probá ahora si un cliente puede pedir precio desde el celular sin tener que buscar el contacto.":metrics[report.scores.indexOf(Math.min(...report.scores))][2]}</p></div>}
  </div>
  <button className={s.direct} type="button" onClick={()=>{if(url&&!site){status("invalid");return}measure("contact_intent",{area:"revision",method:"whatsapp",report:report?1:0});window.location.assign(wa(message))}}>Quiero que revisen mi web <ArrowIcon/></button>
- <small>Se abre WhatsApp. Vos decidís si enviás el mensaje.</small>
+ <small>Se abre WhatsApp{summary?" con tu autoevaluación":""}. Vos decidís si enviás el mensaje.</small>
  </form></div></section>
 }

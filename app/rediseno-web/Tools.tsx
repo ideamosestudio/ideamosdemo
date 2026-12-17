@@ -9,6 +9,7 @@ import s from "./page.module.css";
 
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
 export function Boot(){
+  const screen=useRef<HTMLDivElement>(null);
   const [ready,setReady]=useState(false);
   useEffect(()=>{
     if(conserveMotion()||!window.matchMedia("(prefers-reduced-motion: no-preference)").matches)return;
@@ -22,8 +23,25 @@ export function Boot(){
     Promise.all(frames).then(()=>{if(active)setReady(true)}).catch(()=>{ /* Keep the static monitor. */ });
     return ()=>{active=false};
   },[]);
+  useEffect(()=>{
+    const monitor=screen.current?.parentElement;
+    if(!ready||!monitor)return;
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame=0;
+    function draw(){
+      frame=0;
+      const progress=reduced.matches?0:Math.min(1,Math.max(0,(window.scrollY-10)/Math.min(220,innerHeight*.26)));
+      monitor?.style.setProperty("--progress",String(progress));
+    }
+    function request(){if(!frame)frame=requestAnimationFrame(draw)}
+    draw();
+    window.addEventListener("scroll",request,{passive:true});
+    reduced.addEventListener("change",draw);
+    return ()=>{window.removeEventListener("scroll",request);reduced.removeEventListener("change",draw);cancelAnimationFrame(frame);monitor.style.removeProperty("--progress")};
+  },[ready]);
   return ready?<><div className={s.display} aria-hidden="true"><div/><span/></div>
-    <div className={s.pointer} aria-hidden="true"/></>:null;
+    <div className={s.pointer} aria-hidden="true"/>
+    <div ref={screen} className={s.modern} aria-hidden="true"><div style={{backgroundImage:"url("+base+"/media/redmix-despues-640.webp)"}}/></div></>:null;
 }
 const redmixNotes=[
  ["Portada","El camión en obra muestra de entrada qué vende Redmix. En el celular, el título ahora entra completo."],
@@ -78,6 +96,7 @@ export function Compare(){
     <div className={s.compare}>{content}<dialog className={s.zoom} data-mobile={phone} ref={dialog} aria-label={project+" en pantalla completa"} onClose={()=>expand(false)}>{expanded&&content}</dialog></div></div></section>
 }
 const choices=[
+  ["La web funciona, pero se ve vieja","Conservá lo que trae pedidos","Si tus clientes encuentran lo que buscan, pueden pedir precio y tu equipo actualiza la web sin ayuda, empezaría por las fotos, la tipografía y la portada. Probá esos cambios en la página que más consultas recibe antes de rehacer el sitio."],
   ["Recibo visitas, pero pocas consultas","Ajustar el recorrido","Probá pedir un presupuesto desde el celular. ¿Podés hacerlo desde la página por la que entraste? Revisar el formulario y el lugar del botón puede alcanzar. Antes de cambiar todo, medimos dónde se corta la consulta."],
   ["Mi web muestra una empresa que ya cambió","Rediseñar la estructura","Anotá los tres trabajos que querés vender este año. Si para mostrarlos todavía tenés que mandar un PDF por WhatsApp, conviene reorganizar el menú y armar una página por servicio con ejemplos propios."],
   ["Actualizar el sitio se volvió imposible","Evaluar una migración","Elegí una tarea frecuente, como cambiar un precio. Revisamos si se resuelve con permisos o una mejora del editor. Si la plataforma quedó sin soporte, planificamos cómo trasladar los datos y conservar las direcciones."]
@@ -88,10 +107,10 @@ export function Guide(){
   const [symptom,title,description]=choices[selected];
   const msg="Hola, Ideamos. Quiero revisar mi web. "+symptom+". ¿Podemos evaluar por dónde empezar?";
   return <section className={s.guide} id="orientacion"><div className={s.grid}>
-    <div><p className={s.label}>Guía de decisión</p><h2>¿Qué te pasa con tu web?</h2>
+    <div><p className={s.label}>Cuándo conviene rediseñar</p><h2>Quizás no necesitás una web nueva.</h2>
       <div role="group" aria-label="Elegí una situación">{choices.map(([option],i)=><button key={option} aria-pressed={selected===i} onClick={()=>select(i)}>{option}<span aria-hidden="true"><ArrowIcon/></span></button>)}</div>
     </div>
-    <div className={s.answer}><div aria-live="polite" aria-atomic="true"><p className={s.label}>Por dónde empezar</p><h3>{title}</h3><p>{description}</p></div>
+    <div className={s.answer}><div key={title} aria-live="polite" aria-atomic="true"><p className={s.label}>Por dónde empezar</p><h3>{title}</h3><p>{description}</p></div>
       <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Consultar por mi caso <span aria-hidden="true"><ArrowIcon/></span></a>
     </div>
   </div></section>
@@ -101,6 +120,26 @@ const fields=[
  ["Visitas al mes",100000000],["Consultas al mes",100000000],["Ventas por cada 100 consultas",100],["Venta promedio en pesos",10000000000],["Consultas extra por mes",100000000]
 ] as const;
 const pesos=new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0});
+function Projection({amount}:{amount:number}){
+ const value=useRef<HTMLElement>(null);
+ const last=useRef(amount);
+ useEffect(()=>{
+   const el=value.current;
+   const from=last.current;
+   last.current=amount;
+   if(!el||from===amount||conserveMotion()||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+   const start=performance.now();
+   let frame=0;
+   function tick(time:number){
+     const t=Math.max(0,Math.min(1,(time-start)/420));
+     if(el)el.textContent=pesos.format(from+(amount-from)*(1-(1-t)**3));
+     if(t<1)frame=requestAnimationFrame(tick);
+   }
+   frame=requestAnimationFrame(tick);
+   return ()=>cancelAnimationFrame(frame);
+ },[amount]);
+ return <div className={s.annual}><b>En 12 meses</b><output aria-label={"Proyección anual "+pesos.format(amount)}><em ref={value} aria-hidden="true">{pesos.format(amount)}</em></output></div>
+}
 export function Estimate(){
  const used=useRef(false);
  const [data,update]=useState(["1000","30","20","150000","10"]);
@@ -112,7 +151,8 @@ export function Estimate(){
   <div className={s.inputs}>{fields.map(([label,max],i)=><label key={label}>{label}<input type="number" inputMode="numeric" min={i?0:1} max={max} value={data[i]} onChange={e=>{update(data.map((v,k)=>k===i?e.target.value:v));if(!used.current){used.current=true;measure("calculator_use",{});e.target.closest("main")!.dataset.touch="calculadora"}}}/></label>)}</div></div>
   <div className={s.total} aria-live="polite">{valid?<><p className={s.label}>Facturación adicional estimada</p><strong>{pesos.format(sales*order)}</strong><p>Por mes, si cerrás {sales.toLocaleString("es-AR")} ventas adicionales en promedio.</p>
   {["Hoy","Escenario"].map((label,i)=>{const count=leads+(i?extra:0);return <div key={label}>{label} · {count} consultas ({(count/visits).toLocaleString("es-AR",{style:"percent",maximumFractionDigits:2})} de las visitas)<div><span style={{width:100*count/Math.max(1,leads+extra)+"%"}}/></div></div>})}
-  <small>Multiplicamos las consultas extra por tu tasa de cierre y tu venta promedio. Es facturación bruta hipotética. El resultado real depende de la demanda y de tu equipo comercial.</small></>:<p>Completá los cinco campos con números enteros positivos o cero. Usá al menos una visita, una tasa de hasta 100 y un total de consultas que no supere las visitas.</p>}</div>
+  <Projection amount={sales*order*12}/>
+  <small>Consultas extra × tasa de cierre × venta promedio. La proyección supone 12 meses iguales, sin ajustar precios ni estacionalidad. Es facturación bruta hipotética.</small></>:<p>Completá los cinco campos con números enteros positivos o cero. Usá al menos una visita, una tasa de hasta 100 y un total de consultas que no supere las visitas.</p>}</div>
  </div></section>
 }
 
