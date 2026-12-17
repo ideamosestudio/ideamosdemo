@@ -172,7 +172,7 @@ export default async function Sector(props:Props){
             <p className={s.rubric}>Demostración interactiva</p>
             <h2>{copy.demo}</h2>
             <p>{copy.prompt}</p>
-            <small>Ejemplo ilustrativo. No se envían datos.</small>
+            {slug!=="fabricantes-de-maquinaria" && <small>Ejemplo ilustrativo. No se envían datos.</small>}
           </div>
           <Demo slug={slug}/>
         </div>

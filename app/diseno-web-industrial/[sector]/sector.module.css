@@ -663,3 +663,70 @@
 .weights meter::-webkit-meter-optimum-value{background:#ff7223}
 @media(min-width:920px){.sector[data-sector="constructoras"] .demo .split,.sector[data-sector="empresas-de-ingenieria"] .demo .split{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
 .sector[data-sector="constructoras"] .demo .split>div:first-child,.sector[data-sector="empresas-de-ingenieria"] .demo .split>div:first-child{order:2}}
+
+/* Industrial demos: leave breathing room between independent controls. */
+.demo .panel > :is(.tabs,output,.fields,details,label,.clear,p,[role=status]) + :is(label,p,.tabs,.fields,details,.clear,[role=status]) {margin-top:20px}
+.demo .panel > .viewer {margin-bottom:24px}
+.sector[data-sector="fabricantes-de-maquinaria"] .demo {
+ background:radial-gradient(ellipse at 75% 50%,#211d19 0%,transparent 47%),#0c0d0f;
+ padding-block:clamp(52px,6vw,106px);
+}
+.sector[data-sector="fabricantes-de-maquinaria"] .demo .split {
+ grid-template-columns:minmax(0, .92fr) minmax(0,1.08fr);
+ gap:30px 6%;align-items:start;
+}
+.sector[data-sector="fabricantes-de-maquinaria"] .demo .panel {display:contents}
+.engineStage {grid-area:1 / 2 / 3 / 3;align-self:center;position:relative;min-width:0}
+.engineStage .viewer {margin:0}
+.engineStage .viewer canvas {height:clamp(350px,38vw,565px)}
+.engineStage .fallback {mix-blend-mode:screen}
+.engineStage .fallback .motor {width:min(100%,38vw,565px)}
+.engineStage .motor i {box-shadow:0 0 0 6px #ff682433,0 0 26px #ff6824aa;width:10%;height:10%}
+.engineStage .assemble {position:absolute;top:0;right:0;font:600 13px Poppins,Arial,sans-serif;background:#161616d9;color:white;min-height:44px;border:1px solid #ffffff50;border-radius:24px;padding:0 18px}
+.engineStage .viewer>div:not(.fallback){border-top:1px solid #ffffff30;padding-top:8px;color:#ccc}
+.engineControls{min-width:0}
+.engineControls fieldset{border:0;min-width:0;padding:0;margin:0 0 24px}
+.engineControls legend {padding:0;margin-bottom:10px;font:600 14px/1.4 Poppins,Arial,sans-serif}
+.sector .engineControls .tabs {display:grid;grid-template-columns:1.32fr 1fr 1fr;gap:8px}
+.sector .engineControls .tabs button {padding:8px 4px;font-size:14px;transition:background .18s,border-color .18s}
+.engineControls .tabs button:hover,.engineStage .assemble:hover {border-color:var(--highlight)}
+.demo .engineControls output {border:none;border-top:1px solid #ffffff40;padding:22px 0 0;margin:0;color:#d0d0d0;line-height:1.5}
+.engineControls output strong {display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px;color:white;font:800 26px/1.15 var(--display)}
+.engineControls output span {color:var(--highlight);font:600 16px/1.4 Poppins,Arial,sans-serif}
+.sector[data-sector] .demo .engineControls small {font-size:13px;color:#aaa;margin-top:16px}
+.sector[data-sector="fabricantes-de-maquinaria"] .demo h2 {font-size:clamp(38px,3.6vw,57px);margin-bottom:16px}
+.sector[data-sector="fabricantes-de-maquinaria"] .demo .rubric {margin-bottom:18px}
+@media(min-width:920px) and (max-height:700px){
+ .sector[data-sector="fabricantes-de-maquinaria"] .demo{padding-block:34px}
+ .sector[data-sector="fabricantes-de-maquinaria"] .demo .split{row-gap:18px}
+ .engineControls fieldset{margin-bottom:16px}
+ .demo .engineControls output{padding-top:14px}
+ .engineStage .viewer canvas{height:390px}
+ .engineStage .fallback .motor{width:390px}
+}
+@media(max-width:919px){
+ .sector[data-sector="fabricantes-de-maquinaria"] .demo .split{grid-template-columns:100%;row-gap:24px}
+ .engineStage{grid-area:auto;width:100%}
+ .engineStage .viewer canvas{height:min(75vw,380px)}
+ .engineStage .fallback .motor{width:min(75vw,380px)}
+ .engineStage .assemble{font-size:12px;padding-inline:12px}
+ .engineStage .viewer>div:not(.fallback){justify-content:center;gap:0 18px}
+ .sector .engineControls .tabs button{font-size:clamp(12px,3.4vw,14px)}
+ .sector .engineControls .tabs{gap:5px}
+}
+.engineControls fieldset + fieldset button[aria-pressed=true]{background:#ff762015;color:#ff914d;border-color:var(--highlight)}
+.engineStage .viewer>div:not(.fallback){justify-content:center;column-gap:24px}
+@media(min-width:920px) and (max-height:700px){
+ .sector[data-sector="fabricantes-de-maquinaria"] .demo{padding-block:26px}
+ .sector[data-sector="fabricantes-de-maquinaria"] .demo :is(h2,.rubric){margin-bottom:12px}
+ .sector[data-sector] .demo .engineControls small{margin-top:12px}
+}
+@media(max-width:600px){
+ .sector[data-sector="fabricantes-de-maquinaria"] .demo{padding-block:36px}
+ .sector[data-sector="fabricantes-de-maquinaria"] .demo .split{row-gap:20px}
+ .engineStage .viewer canvas{height:min(65vw,300px)}
+ .engineStage .fallback .motor{width:min(65vw,300px)}
+ .engineStage .viewer>div:not(.fallback){column-gap:14px;padding-top:0}
+ .engineControls fieldset{margin-bottom:18px}
+ .demo .engineControls output{padding-top:18px}
+}

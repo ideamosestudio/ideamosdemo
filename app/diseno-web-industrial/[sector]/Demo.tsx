@@ -111,28 +111,45 @@ function Works(){
 }
 
 const parts=[
- ["Rodamiento","Posventa puede ubicar la referencia a partir del modelo y la serie del motor.",15,76],
- ["Rotor","Para consultar por el conjunto giratorio, indicá el código de equipo que figura en la placa.",45,48],
- ["Estator","La ficha del equipo reúne los datos del bobinado y la documentación del fabricante.",72,33],
+ ["Rodamiento","RD",15,76],
+ ["Rotor","RT",45,48],
+ ["Estator","ES",72,33],
 ] as const;
 function Motor(){
   const [serial,setSerial]=useState("R-210");
   const [index,show]=useState(0);
   const [open,setOpen]=useState(true);
+  const [name,code]=parts[index];
+  const missing=serial==="Sin placa";
   return <>
-    <Viewer onPart={show} model={{kind:"motor",part:index,open}}>
-      <div className={s.motor} data-open={open}>
-        <img src={media+"fabricantes-de-maquinaria.webp"} alt="Motor en despiece" width="510" height="510" loading="lazy"/>
-        {parts.map(([label,,x,y],i)=><i key={label} style={{left:x+"%",top:y+"%",opacity:index===i?1:0}}/>)}
-      </div>
-    </Viewer>
-    <div className={s.tabs}>
-      {parts.map(([label],i)=><button key={label} aria-pressed={index===i} onClick={()=>{show(i);setOpen(true)}}>{label}</button>)}
+    <div className={s.engineStage}>
+      <Viewer onPart={show} model={{kind:"motor",part:index,open}}>
+        <div className={s.motor}>
+          <img src={media+"fabricantes-de-maquinaria.webp"} alt="Motor en despiece" width="510" height="510" loading="lazy"/>
+          {parts.map(([label,,x,y],i)=><i key={label} style={{left:x+"%",top:y+"%",opacity:index===i?1:0}}/>)}
+        </div>
+      </Viewer>
       <button className={s.assemble} onClick={()=>setOpen(!open)}>{open?"Ensamblar":"Desarmar"}</button>
     </div>
-    <label>Serie de ejemplo<select value={serial} onChange={e=>setSerial(e.target.value)}><option>R-210</option><option>R-211</option><option>Sin placa</option></select></label>
-    <output><strong>{serial==="Sin placa"?"Solicitar foto y medidas a posventa":serial+" / "+["RD","RT","ES"][index]+" · "+parts[index][0]}</strong> · {parts[index][1]}</output>
-    <p aria-live="polite">{serial==="Sin placa"?"El equipo queda pendiente de identificación.":index===1?"Ejemplo de posventa · El rotor se comparte entre R-210 y R-211.":"Ejemplo de posventa · La pieza cambia según la serie. Confirmá la placa antes de pedirla."}</p>
+    <div className={s.engineControls}>
+      <fieldset>
+        <legend>Pieza</legend>
+        <div className={s.tabs}>
+          {parts.map(([label],i)=><button type="button" key={label} aria-pressed={index===i} onClick={()=>{show(i);setOpen(true)}}>{label}</button>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Serie del motor</legend>
+        <div className={s.tabs}>
+          {["R-210","R-211","Sin placa"].map(id=><button type="button" key={id} aria-pressed={serial===id} onClick={()=>setSerial(id)}>{id}</button>)}
+        </div>
+      </fieldset>
+      <output aria-live="polite" aria-atomic="true">
+        <strong>{name} <span>{missing?"Sin identificar":serial+" / "+code}</span></strong>
+        {missing?"Para identificar la pieza sin la placa, enviá una foto y las medidas a posventa.":index===1?"El mismo rotor sirve para las series R-210 y R-211.":"La pieza cambia según la serie. Verificá la placa del motor antes de pedirla."}
+      </output>
+      <small>Ejemplo ficticio. No se envían datos.</small>
+    </div>
   </>;
 }
 

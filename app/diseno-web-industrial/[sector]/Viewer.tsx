@@ -29,6 +29,6 @@ export default function Viewer({model,children,onPart}:{model:Model;children:Rea
   return <div className={s.viewer}>
     <canvas ref={canvas} tabIndex={ready?0:-1} aria-label="Modelo 3D. Girá con el dedo o las flechas del teclado." style={{visibility:ready?"visible":"hidden"}}/>
     {!ready&&<div className={s.fallback}>{children}</div>}
-    {ready&&<div><span>{onPart?"Tocá una pieza o girá el motor":"Arrastrá para girar"}</span><button onClick={()=>api.current?.reset()}>Restablecer vista</button></div>}
+    {ready&&<div><span>{onPart?"Tocá una pieza o arrastrá":"Arrastrá para girar"}</span><button onClick={()=>api.current?.reset()}>Restablecer vista</button></div>}
   </div>;
 }
