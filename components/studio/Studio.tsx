@@ -1,8 +1,9 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
 import { getProfile, timing } from "./profiles";
+import { advice } from "./advice";
 import projects from "./projects.json";
-import { selection, guides, offers, examples, type Kind } from "./catalog";
+import { selection, guides, offers, type Kind } from "./catalog";
 import { planPrices } from "../../lib/plan-prices";
 import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
 import s from "./studio.module.css";
@@ -14,8 +15,15 @@ const path = (id: string, large = true) =>
   id +
   ".webp";
 const isDemo = (id: string) =>
-  id.includes("demo") || ["aurea-propiedades", "ideamos-inmobiliarias-app"].includes(id);
-export default function Studio({ topic, context = topic }: { topic: string; context?: string }) {
+  id.includes("demo") ||
+  ["aurea-propiedades", "ideamos-inmobiliarias-app"].includes(id);
+export default function Studio({
+  topic,
+  context = topic,
+}: {
+  topic: string;
+  context?: string;
+}) {
   const [second, pick] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const [start, a, b] = selection(context);
@@ -24,12 +32,15 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
   const demo = isDemo(key);
   const [kind, choose] = useState<Kind>(start);
   const [scope, setScope] = useState(0);
-  const profile = kind === start ? getProfile(guides[context] ?? context) : null;
+  const profile =
+    kind === start ? getProfile(guides[context] ?? context) : null;
   const bespoke = !!profile?.scope;
   const fields = [...(profile?.fields ?? []), timing];
   const [answers, answer] = useState<Record<string, string>>({});
-  const selected = fields.map(([label, first]) => label + " · " + (answers[label] ?? first));
-
+  const values = Object.fromEntries(
+    fields.map(([name, first]) => [name, answers[name] ?? first]),
+  );
+  const deadline = values[timing[0]];
   const [connect, integration] = useState(false),
     [ready, result] = useState(false);
   const [title, question, options, details] = offers[kind];
@@ -41,26 +52,59 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
     (kind === "web" || kind === "store")
       ? planPrices[scope + (kind === "store" ? 2 : 0)]
       : null;
-  const price = plan
-    ? plan.price + " ARS · Precio orientativo, sujeto a confirmación."
-    : "A cotizar según el alcance.";
-  const solution = profile?.scope ? profile.title : (plan?.name ?? (kind === "web" ? "Web a medida" : title));
-  const detail =
-    (profile?.scope || details[scope] || details[0]) +
-    (connect ? " Revisamos la conexión con tu sistema y qué datos permite intercambiar." : "");
-  const ref =
-    profile?.example ??
-    (kind === "catalog"
-      ? ["vatten", "ideamos-inmobiliarias-app", "mr-ingenieria-estructural"][scope]
-      : kind === start
-        ? key
-        : examples[kind]);
-  const sample = projects[ref as keyof typeof projects];
-  const reference = (isDemo(ref) ? "Demo del estudio · " : "Referencia de diseño · ") + sample[0];
-  const choices = [...(!bespoke ? [options[scope]] : []), ...selected];
-  const message = [solution, ...choices, detail, price, reference].join("\n");
+  const solution = values.Posventa
+    ? "Catálogo con " +
+      {
+        Manuales: "manuales",
+        "Repuestos por serie": "buscador de repuestos",
+        "Asistencia técnica": "soporte técnico",
+      }[values.Posventa]
+    : profile?.scope
+      ? profile.title
+      : (plan?.name ?? (kind === "web" ? "Web a medida" : title));
+  const [detail, questionToQuote] = advice(
+    kind,
+    scope,
+    values,
+    details[scope] ?? details[0],
+  );
+  const price = plan ? "Desde " + plan.price + " ARS" : "Presupuesto a medida";
+  const next = values.Posventa && connect ? "Para darte un precio necesitamos saber cuántos modelos tenés y qué sistema querés conectar." :
+    questionToQuote +
+    (connect
+      ? " ¿Con qué sistema lo querés conectar?"
+      : "");
+  const choices = [
+    ...(!bespoke ? [options[scope]] : []),
+    ...fields
+      .filter(([label]) => label !== timing[0])
+      .map(([label]) => label + ": " + values[label]),
+    ...(connect ? ["Necesito conectarlo con mi sistema actual."] : []),
+    ...(deadline !== "A definir"
+      ? ["Plazo deseado: " + deadline.toLowerCase() + " (a confirmar)"]
+      : []),
+  ];
+  const message = [
+    "Hola, Ideamos. Quisiera pedir un presupuesto para este proyecto.",
+    solution,
+    ...choices,
+    plan ? price + " (orientativo)" : "",
+    "¿Me confirman el precio y el plazo?",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const report = [
+    solution,
+    detail,
+    price,
+    "Para cotizar",
+    next,
+    "Mis respuestas",
+    ...choices,
+  ].join("\n");
   const track = (event: string) => {
-    if (navigator.doNotTrack !== "1") window.dataLayer?.push({ event, servicio: kind, origen: topic });
+    if (navigator.doNotTrack !== "1")
+      window.dataLayer?.push({ event, servicio: kind, origen: topic });
   };
 
   useEffect(() => {
@@ -68,29 +112,53 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
     if (!target) return;
     let tried = false;
     let origin = "directo";
-    const emit = (event:string) => window.dataLayer?.push({event,pagina:topic,origen:origin});
+    const emit = (event: string) =>
+      window.dataLayer?.push({ event, pagina: topic, origen: origin });
     const mark = (event: Event) => {
       const el = event.target;
       if (!(el instanceof Element) || navigator.doNotTrack === "1") return;
       const click = event.type === "click";
       const control = el.closest("button,select,input,textarea,summary");
-      const source = el.closest("[data-practice],[data-compare],[data-review],#prueba,#demo,#catalogo,[data-tool-panel],.work-note,[data-reading],[data-focus]");
+      const source = el.closest(
+        "[data-practice],[data-compare],[data-review],#prueba,#demo,#catalogo,[data-tool-panel],.work-note,[data-reading],[data-focus]",
+      );
       if (source && control && !tried) {
-        tried=true;
-        origin=source.id || (source.hasAttribute("data-compare")?"comparador":"simulador");
+        tried = true;
+        origin =
+          source.id ||
+          (source.hasAttribute("data-compare") ? "comparador" : "simulador");
         emit("ideamos_prueba");
       }
-      if(click && el.closest("[data-portfolio] a,#proyectos article a,[data-studio] button[aria-pressed],a[href*='/casos-de-exito/']")){
-        const link=el.closest("a")?.getAttribute("href")?.split(/[?#]/)[0];
-        origin=link?.split("/").filter(Boolean).pop() || (el.closest("button")?.textContent??"proyecto").slice(0,50);
+      if (
+        click &&
+        el.closest(
+          "[data-portfolio] a,#proyectos article a,[data-studio] button[aria-pressed],a[href*='/casos-de-exito/']",
+        )
+      ) {
+        const link = el.closest("a")?.getAttribute("href")?.split(/[?#]/)[0];
+        origin =
+          link?.split("/").filter(Boolean).pop() ||
+          (el.closest("button")?.textContent ?? "proyecto").slice(0, 50);
         emit("ideamos_proyecto");
       }
-      if(click && el.closest('a[href*="wa.me/"],a[href^="mailto:"],#hero form button[type=submit]')){
-        if(el.closest("form:invalid")) return;
-        emit(el.closest('a[href^="mailto:"]')?"ideamos_intencion_email":"ideamos_intencion_whatsapp");
-        if(tried && el.closest('a[href*="wa.me/"]')) {
-          window.dataLayer?.push({ event: "simulacion_a_whatsapp", pagina: topic });
-          tried=false;
+      if (
+        click &&
+        el.closest(
+          'a[href*="wa.me/"],a[href^="mailto:"],#hero form button[type=submit]',
+        )
+      ) {
+        if (el.closest("form:invalid")) return;
+        emit(
+          el.closest('a[href^="mailto:"]')
+            ? "ideamos_intencion_email"
+            : "ideamos_intencion_whatsapp",
+        );
+        if (tried && el.closest('a[href*="wa.me/"]')) {
+          window.dataLayer?.push({
+            event: "simulacion_a_whatsapp",
+            pagina: topic,
+          });
+          tried = false;
         }
       }
     };
@@ -132,7 +200,12 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
           </div>
           <div className={s.tabs} role="group" aria-label="Ver otro ejemplo">
             {[a, b].map((x, i) => (
-              <button type="button" key={x} aria-pressed={key === x} onClick={() => pick(i === 1)}>
+              <button
+                type="button"
+                key={x}
+                aria-pressed={key === x}
+                onClick={() => pick(i === 1)}
+              >
                 {projects[x][0]}
               </button>
             ))}
@@ -160,14 +233,21 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
           />
         </div>
       </div>
-      <dialog data-lenis-prevent="" ref={dialog} className={s.box} aria-labelledby="propuesta-titulo">
+      <dialog
+        data-lenis-prevent=""
+        ref={dialog}
+        className={s.box}
+        aria-labelledby="propuesta-titulo"
+      >
         <div className={s.bar}>
-          <span className={s.label}>Ideamos</span>
+          <span className={s.label}>
+            {ready ? "Te recomendamos" : "Ideamos"}
+          </span>
           <button type="button" onClick={() => dialog.current?.close()}>
             Cerrar
           </button>
         </div>
-        <div className={s.body}>
+        <div className={s.body} data-result={ready}>
           <h2 id="propuesta-titulo" tabIndex={-1}>
             {ready ? solution : "¿Qué necesitás?"}
           </h2>
@@ -175,8 +255,8 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
             <>
               <p>
                 {bespoke
-                  ? "Definí el alcance antes de pedir un precio a medida."
-                  : "Consultá el alcance y los precios publicados sin dejar tus datos."}
+                  ? "Elegí las opciones que describen tu empresa. Te mostramos qué web te conviene y qué necesitamos para cotizarla."
+                  : "Te recomendamos por dónde empezar y, si hay un plan que encaja, te mostramos su precio de referencia."}
               </p>
               <label>
                 Servicio
@@ -199,7 +279,10 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
               {!bespoke && (
                 <label>
                   {question}
-                  <select value={scope} onChange={(e) => setScope(+e.target.value)}>
+                  <select
+                    value={scope}
+                    onChange={(e) => setScope(+e.target.value)}
+                  >
                     {options.map((x, i) => (
                       <option key={x} value={i}>
                         {x}
@@ -210,10 +293,19 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
               )}
               {fields.map(([label, ...choices]) => (
                 <label key={label}>
-                  {label}
+                  {(
+                    {
+                      Líneas: "¿Cuántas líneas de máquinas fabricás?",
+                      Posventa:
+                        "¿Qué necesitan tus clientes después de comprar?",
+                      "Plazo deseado": "¿Cuándo te gustaría tenerlo listo?",
+                    } as Record<string, string>
+                  )[label] ?? label}
                   <select
                     value={answers[label] ?? choices[0]}
-                    onChange={(e) => answer({ ...answers, [label]: e.target.value })}
+                    onChange={(e) =>
+                      answer({ ...answers, [label]: e.target.value })
+                    }
                   >
                     {choices.map((x) => (
                       <option key={x}>{x}</option>
@@ -222,49 +314,67 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
                 </label>
               ))}
               {(!profile ||
-                !["Sitio inmobiliario", "Google Ads", "Posicionamiento orgánico"].includes(profile.title)) && (
+                ![
+                  "Sitio inmobiliario",
+                  "Google Ads",
+                  "Posicionamiento orgánico",
+                ].includes(profile.title)) && (
                 <label className={s.check}>
-                  <input type="checkbox" checked={connect} onChange={(e) => integration(e.target.checked)} />
+                  <input
+                    type="checkbox"
+                    checked={connect}
+                    onChange={(e) => integration(e.target.checked)}
+                  />
                   Necesito conectarlo con un sistema que ya uso.
                 </label>
               )}
-              <button type="button" className={s.action} onClick={() => switchView(true)}>
-                Ver mi propuesta
+              <button
+                type="button"
+                className={s.action}
+                onClick={() => switchView(true)}
+              >
+                Ver recomendación
               </button>
             </>
           ) : (
             <>
-              <p style={{ whiteSpace: "pre-line" }}>{choices.join("\n")}</p>
-              <strong>{price}</strong>
               <p>{detail}</p>
-              <div className={s.ref}>
-                <b>{reference}</b>
-                <p>{sample[2]}</p>
+              <div className={s.quote}>
+                <strong>{price}</strong>
+                <p>{next}</p>
               </div>
+              <details className={s.answers}>
+                <summary>Ver mis respuestas</summary>
+                <ul>
+                  {choices.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </details>
               <a
                 className={s.action}
                 href={
                   "https://wa.me/" +
                   WHATSAPP_NUMBER +
                   "?text=" +
-                  encodeURIComponent("Hola, Ideamos. ¿Podemos revisar esta propuesta?\n" + message)
+                  encodeURIComponent(message)
                 }
                 onClick={() => track("clic_whatsapp_propuesta")}
                 target="_blank"
                 rel="noreferrer"
               >
-                Consultar por WhatsApp
+                Pedir precio por WhatsApp
               </a>
               <div className={s.bar}>
                 <button type="button" onClick={() => switchView(false)}>
-                  Editar
+                  Cambiar respuestas
                 </button>
                 <button
                   type="button"
                   onClick={async () => {
                     try {
                       const { saveSheet } = await import("../worksheet");
-                      await saveSheet("Propuesta inicial", message + "\n" + sample[2]);
+                      await saveSheet("Recomendación de Ideamos", report);
                       track("descarga_propuesta");
                     } catch {
                       error(true);
@@ -274,7 +384,9 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
                   Guardar PDF
                 </button>
               </div>
-              {failed && <p role="alert">No pudimos guardar el PDF. Probá de nuevo.</p>}
+              {failed && (
+                <p role="alert">No pudimos guardar el PDF. Probá de nuevo.</p>
+              )}
             </>
           )}
         </div>

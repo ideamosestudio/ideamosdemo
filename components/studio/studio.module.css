@@ -49,7 +49,12 @@
   color: var(--orange);
 }
 .studio .stage {
-  background: radial-gradient(ellipse at 60% 65%, #a14618, #34231b 50%, #171718 79%);
+  background: radial-gradient(
+    ellipse at 60% 65%,
+    #a14618,
+    #34231b 50%,
+    #171718 79%
+  );
   padding: 7%;
   perspective: 1250px;
   overflow: hidden;
@@ -249,9 +254,86 @@
     }
   }
 }
-@media(max-width:700px){
- .studio[data-studio] .spread{padding-block:38px;gap:20px}
- .studio[data-studio] .copy h2{font-size:clamp(28px,8vw,36px)!important;margin-block:12px}
- .studio[data-studio] .copy p{font-size:16px;line-height:1.45}
- .studio[data-studio] .stage img{max-height:210px;object-fit:contain}
+@media (max-width: 700px) {
+  .studio[data-studio] .spread {
+    padding-block: 38px;
+    gap: 20px;
+  }
+  .studio[data-studio] .copy h2 {
+    font-size: clamp(28px, 8vw, 36px) !important;
+    margin-block: 12px;
+  }
+  .studio[data-studio] .copy p {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .studio[data-studio] .stage img {
+    max-height: 210px;
+    object-fit: contain;
+  }
+}
+
+.studio .box {
+  width: min(94vw, 590px);
+  max-height: 94dvh;
+}
+.studio[data-studio] .body[data-result="true"] {
+  padding: clamp(16px, 3vw, 30px) 5% 10px;
+}
+.studio[data-studio] .body[data-result="true"] h2 {
+  font-size: clamp(27px, 3vw, 35px);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.studio[data-studio] .body[data-result="true"] p {
+  margin: 12px 0 16px;
+}
+.studio .quote {
+  border-left: 3px solid var(--orange);
+  padding: 12px 16px;
+  background: #f1eee8;
+}
+.studio[data-studio] .body .quote strong {
+  margin: 0;
+  font: 18px/1.15 var(--face);
+}
+.studio[data-studio] .body[data-result="true"] .quote p {
+  margin: 5px 0 0;
+  font-size: 15px;
+}
+.studio .answers {
+  font:
+    15px/1.4 Arial,
+    sans-serif;
+  margin-top: 4px;
+}
+.studio .answers summary {
+  padding: 12px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.studio .answers ul {
+  margin: 0 0 14px;
+  padding-left: 18px;
+}
+.studio[data-studio] .body[data-result="true"] .action {
+  margin: 4px 0 0;
+  padding: 15px 8px;
+  display: block;
+}
+.studio[data-studio] .body[data-result="true"] .bar {
+  gap: 6px;
+}
+.studio[data-studio] .body[data-result="true"] .bar button {
+  font-size: clamp(13px, 3.5vw, 15px);
+}
+@media (max-height: 650px) {
+  .studio[data-studio] .body[data-result="true"] {
+    padding-block: 16px 4px;
+  }
+}
+@media (max-height: 670px) and (max-width: 390px) {
+  .studio[data-studio] .body[data-result="true"] p {margin:8px 0 10px;line-height:1.35}
+  .studio[data-studio] .body[data-result="true"] .quote {padding:9px 12px}
+  .studio[data-studio] .body[data-result="true"] .answers summary {padding-block:9px}
 }
