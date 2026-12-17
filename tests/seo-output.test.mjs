@@ -625,7 +625,7 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
     const imgs=[...main.matchAll(/<img[^>]* src="([^"]+)"/g)];
     const cards=imgs.filter(([,url])=>url.includes("/portfolio/assets/thumbLarge-"));
     const store=file.startsWith("desarrollo-tiendas-woocommerce/");
-    assert.equal(cards.length,pyme?6:store?4:2,file);
+    assert.equal(cards.length,pyme?7:store?5:3,file);
     for(const [,url] of cards){
       const project=portfolio.find(item=>url==="/portfolio/"+item.thumbLarge);
       assert.ok(project,url);
@@ -769,4 +769,24 @@ test("fichas de trabajo, ejemplos rotulados y recorridos de contratación",async
     if(path==="posicionamiento-web/")assert.ok(html.includes('id="google-maps"')&&html.includes('/agencia-posicionamiento-seo/'));
   }
   assert.equal(sheets.size,18);
+});
+
+test("el estudio aparece solo en las páginas nuevas y sus imágenes están disponibles", async()=>{
+  const projects=JSON.parse(await readFile(new URL("components/studio/projects.json",root),"utf8"));
+  const sitemap=await readFile(new URL("sitemap.xml",out),"utf8");
+  const topics=new Set();
+  for(const [,url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)){
+    const path=new URL(url).pathname.slice(1);
+    const html=await readFile(new URL(path+"index.html",out),"utf8");
+    const topic=html.match(/ data-studio="([^"]+)"/)?.[1];
+    if(!topic)continue;
+    assert.ok(path && !topics.has(topic),path);
+    topics.add(topic);
+    assert.equal((html.match(/id="propuesta-inicial"/g)??[]).length,1,path);
+    assert.match(html,/Armar mi presupuesto/);
+  }
+  assert.equal(topics.size,45);
+  for(const [,id] of Object.values(projects)){
+    for(const size of ["thumb","thumbLarge"])await access(new URL("portfolio/assets/"+size+"-"+id+".webp",out));
+  }
 });

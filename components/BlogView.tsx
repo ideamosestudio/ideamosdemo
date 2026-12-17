@@ -20,11 +20,13 @@ const imageSet = (post: BlogPost) =>
   `${href(post.image.replace(".webp", "-640.webp"))} 640w, ${href(post.image)} 1200w`;
 export default function BlogView({
   FieldNote,
+  Studio,
   post,
   category,
 }: {
   post?: BlogPost;
   FieldNote?: React.ComponentType<{id:string;note:string[]}>;
+  Studio?: React.ComponentType<{topic:string}>;
   category?: (typeof blogCategories)[number];
 }) {
   const id = post?.slug.split("/").pop() ?? "";
@@ -332,6 +334,7 @@ export default function BlogView({
             </article>
           </div>
         )}
+        {note && Studio && <Studio topic={id}/> }
         <section className="blog-list" aria-labelledby="blog-list-title">
           <h2 id="blog-list-title">{post ? "Seguí leyendo" : "Guías para decidir con claridad"}</h2>
           <div className="blog-cards">

@@ -155,7 +155,7 @@ export function Contact(){
  }}/></details></div>
  <div aria-live="polite">
  {report&&<div className={s.report}><strong>Tu web en celular · Lighthouse</strong>
- {metrics.map(([key,name],i)=><div className={s.score} key={key}><span>{name}</span><b>{Math.round(report.scores[i]*100)}/100</b></div>)}
+ {metrics.map(([key,name],i)=><div className={s.score} key={key}><span>{name}</span><meter min={0} max={100} low={50} high={90} optimum={100} aria-label={name} value={Math.round(report.scores[i]*100)}/><b>{Math.round(report.scores[i]*100)}/100</b></div>)}
  <p>Contenido principal visible en {(report.lcp/1000).toLocaleString("es-AR",{maximumFractionDigits:2})} s en esta simulación.</p>
  <p>{Math.min(...report.scores)>=.9?"Probá ahora si un cliente puede pedir precio desde el celular sin tener que buscar el contacto.":metrics[report.scores.indexOf(Math.min(...report.scores))][2]}</p></div>}
  </div>

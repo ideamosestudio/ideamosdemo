@@ -1,0 +1,197 @@
+{
+  "almat": [
+    "ALMAT Cerramientos",
+    "almat",
+    "En vez de pedirle al visitante que elija un perfil de aluminio, arrancamos por el ambiente que quiere cerrar."
+  ],
+  "redmix": [
+    "Redmix Hormigonera",
+    "redmix",
+    "Pusimos al camión en obra en la portada y separamos el pedido de hormigón del alquiler de bomba."
+  ],
+  "cylsa": [
+    "CYL Neumáticos",
+    "cylsa",
+    "El tipo de vehículo ordena la búsqueda. La vista 3D deja ver el dibujo de la cubierta antes de consultar."
+  ],
+  "krk-latinoamericana": [
+    "KRK Latinoamericana",
+    "krk-latinoamericana",
+    "El menú distingue componentes y proyectos completos. En inglés mantuvimos esa misma división."
+  ],
+  "calltruck-web": [
+    "Calltruck",
+    "calltruck-web",
+    "Quien necesita un traslado y quien busca dónde guardar mercadería encuentran servicios separados."
+  ],
+  "vatten": [
+    "Vatten",
+    "vatten",
+    "Organizamos las soluciones por el problema que hay que resolver en la planta, desde el agua de proceso hasta los efluentes."
+  ],
+  "mr-ingenieria-estructural": [
+    "MR Ingeniería",
+    "mr-ingenieria-estructural",
+    "Junto a las obras mostramos qué documentación puede encargar el cliente al estudio de cálculo."
+  ],
+  "sabater-ingenieria-demo": [
+    "SABATER Ingeniería",
+    "sabater-ingenieria-demo",
+    "En esta propuesta de acústica, el visitante puede explorar una especialidad antes de entrar en las especificaciones."
+  ],
+  "maguimel": [
+    "Textil Maguimel",
+    "maguimel",
+    "Una escuela necesita ropa para un grupo entero. Por eso mostramos el proceso de producción junto a las líneas de indumentaria."
+  ],
+  "gama-seguridad": [
+    "GAMA Seguridad",
+    "gama-seguridad",
+    "Primero se elige el servicio de seguridad. Esa decisión ayuda a orientar el pedido de presupuesto."
+  ],
+  "3dfact": [
+    "3D Fact",
+    "3dfact",
+    "Las imágenes muestran qué tipo de objetos se pueden fabricar. Es una forma de explicar impresión 3D sin empezar por la jerga técnica."
+  ],
+  "sphere-design": [
+    "Sphere Design",
+    "sphere-design",
+    "Los ambientes terminados abren el portfolio. Desde ahí es más fácil explicar qué hace el estudio de visualización."
+  ],
+  "glix": [
+    "GLIX ERP",
+    "glix",
+    "Dividimos la presentación del software por módulos para que cada área de la empresa encuentre la función que necesita."
+  ],
+  "mayorista-2020": [
+    "Mayorista 2020",
+    "mayorista-2020",
+    "Para un comprador mayorista, encontrar una sucursal y pedir disponibilidad puede ser tan importante como ver el producto."
+  ],
+  "aquapuel": [
+    "Aquapuel",
+    "aquapuel",
+    "Separamos las consultas de hogares y empresas porque cambian el volumen y la frecuencia de entrega."
+  ],
+  "supercoffee": [
+    "Supercoffee",
+    "supercoffee",
+    "La carta convive con la historia del café. El visitante puede elegir un producto o conocer su origen."
+  ],
+  "psicoterapia-pyp": [
+    "Psicoterapia P&P",
+    "psicoterapia-pyp",
+    "La presentación del equipo y las dudas frecuentes ayudan a decidir con quién hablar antes de completar el formulario."
+  ],
+  "dra-vanesa-klimaszewski": [
+    "Dra. Vanesa Klimaszewski",
+    "dra-vanesa-klimaszewski",
+    "El nombre, la especialidad y la forma de pedir turno se encuentran en la primera pantalla."
+  ],
+  "ideamos-inmobiliarias-app": [
+    "Ideamos Inmobiliarias",
+    "ideamos-inmobiliarias-app",
+    "En esta demostración, la referencia permite asociar la consulta con la propiedad que eligió el visitante."
+  ],
+  "aurea-propiedades": [
+    "Ideamos Propiedades",
+    "aurea-propiedades",
+    "Una propuesta inmobiliaria que muestra primero el espacio y permite revisar los datos de cada propiedad."
+  ],
+  "bogan": [
+    "Bogan Sukaldeak",
+    "bogan",
+    "Mostramos la cocina completa antes de acercarnos a los frentes y las terminaciones."
+  ],
+  "byte-conectividad": [
+    "Byte Conectividad",
+    "byte-conectividad",
+    "Antes de contratar internet, el visitante necesita saber si el servicio llega a su zona. La cobertura guía la consulta."
+  ],
+  "stroma": [
+    "Stroma Services",
+    "stroma",
+    "La organización por servicios ayuda a identificar qué parte de una operación crítica puede asumir el proveedor."
+  ],
+  "hvac-prof-demo": [
+    "HVAC PROF",
+    "hvac-prof-demo",
+    "En climatización, la elección del equipo depende de la instalación. Presentamos las aplicaciones junto a las soluciones."
+  ],
+  "ivess-reggieri-pedidos-demo": [
+    "Ivess Reggieri",
+    "ivess-reggieri-pedidos-demo",
+    "El formulario distingue un alta de un pedido habitual. Así evitamos volver a pedirle al cliente datos que ya entregó."
+  ],
+  "29bis-cotizador": [
+    "29 Bis · Cotizador",
+    "29bis-cotizador",
+    "Papel, formato y cantidad definen el trabajo. El cotizador permite comparar tiradas antes de mandar el archivo."
+  ],
+  "29bis": [
+    "29 Bis",
+    "29bis",
+    "Diferenciamos los trabajos de impresión a pedido de los artículos de papelería listos para comprar."
+  ],
+  "app-form-ecommerce-ideamos": [
+    "Brief Ecommerce",
+    "app-form-ecommerce-ideamos",
+    "Antes de cotizar una tienda, el formulario reúne información sobre productos, medios de pago y envíos."
+  ],
+  "ideamos-google-ads-brief": [
+    "Brief Google Ads",
+    "ideamos-google-ads-brief",
+    "Antes de preparar los anuncios, el formulario recoge la oferta, las zonas de atención y el público de la campaña."
+  ],
+  "raisa-joya": [
+    "Raisa Joyas",
+    "raisa-joya-20261001",
+    "Elegimos mostrar el aro puesto. El retrato permite apreciar la escala de la pieza antes de recorrer la colección."
+  ],
+  "el-pampa-hogar": [
+    "El Pampa Hogar",
+    "el-pampa-hogar-20261001",
+    "El dormitorio da contexto al producto. La categoría de colchones queda al alcance de quien ya sabe qué busca."
+  ],
+  "editorial-argenta": [
+    "Editorial Argenta",
+    "editorial-argenta-20261001",
+    "Para encontrar un libro, algunos lectores recuerdan el título y otros el autor. Contemplamos las dos formas de buscar."
+  ],
+  "mirtatulaj": [
+    "Mirta Tulaj",
+    "mirtatulaj-20261001",
+    "El producto se ve en uso. La fotografía permite apreciar la caída y el volumen antes de consultar."
+  ],
+  "exelsia-sistema": [
+    "Exelsia",
+    "exelsia-sistema",
+    "La pantalla de acceso separa la información pública de los documentos de cada operación de comercio exterior."
+  ],
+  "grosz-training-web": [
+    "Grosz Training",
+    "grosz-training-web",
+    "La presentación del entrenamiento ayuda a identificar qué modalidad elegir antes de consultar."
+  ],
+  "oner-vfx": [
+    "ONER VFX",
+    "oner-vfx",
+    "La selección de trabajos muestra lo que puede hacer el estudio antes de explicar el proceso de producción."
+  ],
+  "gravedad-store": [
+    "Gravedad Store",
+    "gravedad-store",
+    "Quien colecciona cartas puede guardar sus favoritas mientras compara otras piezas del catálogo."
+  ],
+  "berenice-cura": [
+    "Berenice Cura",
+    "berenice-cura",
+    "Separamos las iniciativas de la comunidad sorda e hipoacúsica de Tandil de la presentación del libro de Berenice."
+  ],
+  "presupuestos-app": [
+    "Presupuestos de Ideamos",
+    "presupuestos-app",
+    "Nuestro equipo puede ajustar el alcance y los importes mientras revisa cómo va a leer la propuesta el cliente."
+  ]
+}

@@ -73,3 +73,8 @@
 @media(max-width:480px){.story[data-project] header h1{font-size:clamp(31px,9vw,42px)}.story[data-project] header{padding-bottom:56px}.story[data-project] article h3{font-size:22px}}
 .story:is([data-project=vanesa-klimaszewski],[data-project=almat],[data-project=el-pampa-hogar]) header:after{content:"";position:absolute;inset:0 0 auto;height:68px;background:#080809;z-index:-1}
 @media(max-width:850px){.story[data-project] header{padding-top:112px}}
+
+@media (min-width:960px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+ .story[data-project] .devices img+img{transition:translate .55s ease}
+ .story[data-project] .devices:hover img+img{translate:0 -3%}
+}

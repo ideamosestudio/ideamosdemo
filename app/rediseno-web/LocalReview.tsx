@@ -12,48 +12,42 @@ function review(html: string) {
   const links = [...root.querySelectorAll("a[href]")];
   const images = root.querySelectorAll("img");
   const missing = root.querySelectorAll("img:not([alt])").length;
-  const checks = [
-    ["Título", root.querySelector("title")?.textContent?.trim() ? "Detectado" : "Falta un título descriptivo"],
-    [
+  const hasContact =
+    root.querySelector("form") ||
+    links.some((a) => /^(tel:|mailto:|https?:\/\/(wa.me|api.whatsapp.com)\/)/i.test(a.getAttribute("href") || ""));
+  function check(name: string, ok: unknown, pass: string, fail: string) {
+    return { name, result: ok ? pass : fail, issue: !ok, applies: true };
+  }
+  return [
+    check("Título", root.querySelector("title")?.textContent?.trim(), "Detectado", "Falta un título descriptivo"),
+    check(
       "Descripción",
-      root.querySelector('meta[name="description" i]')?.getAttribute("content")?.trim()
-        ? "Detectada"
-        : "Revisá el resumen para buscadores",
-    ],
-    [
+      root.querySelector('meta[name="description" i]')?.getAttribute("content")?.trim(),
+      "Detectada",
+      "Revisá el resumen para buscadores",
+    ),
+    check(
       "Pantalla móvil",
-      root.querySelector('meta[name="viewport" i]')?.getAttribute("content")?.includes("device-width")
-        ? "Ancho adaptable declarado"
-        : "Revisá la configuración viewport",
-    ],
-    [
+      root.querySelector('meta[name="viewport" i]')?.getAttribute("content")?.includes("device-width"),
+      "Ancho adaptable declarado",
+      "Revisá la configuración viewport",
+    ),
+    check(
       "Título principal",
-      root.querySelectorAll("h1").length === 1 && root.querySelector("h1")?.textContent?.trim()
-        ? "Detectado"
-        : "Revisá el encabezado principal",
-    ],
-    [
-      "Imágenes",
-      !images.length
-        ? "Sin imágenes en el HTML"
-        : missing
-          ? missing + " sin atributo alt"
-          : "Todas declaran alt. Revisá su contenido",
-    ],
-    [
-      "Contacto",
-      root.querySelector("form") ||
-      links.some((a) =>
-        /^(tel:|mailto:|https?:\/\/(wa.me|api.whatsapp.com)\/)/i.test(a.getAttribute("href") || ""),
-      )
-        ? "Formulario o enlace directo detectado"
-        : "Comprobá cómo llegar al contacto",
-    ],
+      root.querySelectorAll("h1").length === 1 && root.querySelector("h1")?.textContent?.trim(),
+      "Detectado",
+      "Revisá el encabezado principal",
+    ),
+    images.length
+      ? check("Imágenes", !missing, "Todas declaran alt. Revisá su contenido", missing + " sin atributo alt")
+      : { name: "Imágenes", result: "Sin imágenes en el HTML", issue: false, applies: false },
+    check("Contacto", hasContact, "Formulario o enlace directo detectado", "Comprobá cómo llegar al contacto"),
   ];
-  return checks;
 }
 export default function LocalReview() {
-  const [checks, set] = useState<string[][]>();
+  const [checks, set] = useState<ReturnType<typeof review>>();
+  const total = checks?.filter((c) => c.applies).length ?? 0;
+  const count = checks?.filter((c) => c.issue).length ?? 0;
   const [error, fail] = useState(false);
   return (
     <details className={s.local}>
@@ -86,38 +80,61 @@ export default function LocalReview() {
       />
       {error && <p role="alert">Elegí una página HTML válida de hasta 5 MB.</p>}
       {checks && (
-        <dl aria-live="polite">
-          {checks.map(([name, result], i) => {
-            const issue = /Falta|Revis|sin atributo|No se/i.test(result) && !result.startsWith("Todas");
-            return (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd>
-                  {issue && (
-                    <strong style={{ color: "#a63d05" }}>
-                      {[0, 2, 3, 5].includes(i) ? "Prioritario · " : "Mejora · "}
-                    </strong>
-                  )}
-                  {result}
-                  {issue && (
-                    <p>
-                      {
-                        [
-                          "Nombrá el servicio y el negocio para identificar la pestaña.",
-                          "Resumí el beneficio de visitar esta página.",
-                          "Ajustá el viewport y probá la pantalla a 360 px.",
-                          "Usá un título principal que identifique la oferta.",
-                          "Describí las imágenes informativas. Las decorativas llevan alt vacío.",
-                          "Ofrecé un contacto directo y comprobá el destino.",
-                        ][i]
-                      }
-                    </p>
-                  )}
-                </dd>
-              </div>
-            );
-          })}
-        </dl>
+        <div aria-live="polite">
+          <strong>
+            {count
+              ? count + " de " + total + " puntos para revisar"
+              : "Sin alertas en los " + total + " puntos evaluados"}
+          </strong>
+          <progress
+            aria-label="Puntos sin alertas"
+            style={{ display: "block", width: "100%", accentColor: "#ff681d" }}
+            max={total}
+            value={total - count}
+          />
+          <dl>
+            {checks.map(({ name, result, issue }, i) => {
+              return (
+                <div key={name}>
+                  <dt>{name}</dt>
+                  <dd>
+                    {issue && (
+                      <strong style={{ color: "#a63d05" }}>
+                        {[0, 2, 3, 5].includes(i) ? "Prioritario · " : "Mejora · "}
+                      </strong>
+                    )}
+                    {result}
+                    {issue && (
+                      <p>
+                        {
+                          [
+                            "Nombrá el servicio y el negocio para identificar la pestaña.",
+                            "Resumí el beneficio de visitar esta página.",
+                            "Ajustá el viewport y probá la pantalla a 360 px.",
+                            "Usá un título principal que identifique la oferta.",
+                            "Describí las imágenes informativas. Las decorativas llevan alt vacío.",
+                            "Ofrecé un contacto directo y comprobá el destino.",
+                          ][i]
+                        }
+                      </p>
+                    )}
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+          <strong style={{ display: "block", marginTop: 28 }}>Probalo en el celular</strong>
+          <p>Estas dos pruebas requieren una persona. No se incluyen en el resultado automático.</p>
+          {[
+            "Puedo leer qué ofrece la empresa sin ampliar la pantalla.",
+            "El botón de contacto abre la conversación o el formulario correcto.",
+          ].map((item) => (
+            <label key={item} className={s.manual}>
+              <input type="checkbox" />
+              {item}
+            </label>
+          ))}
+        </div>
       )}
     </details>
   );

@@ -452,3 +452,7 @@
 .quick button{font:800 16px "Gilroy ExtraBold",Arial;flex:1 1 auto;cursor:pointer;background:#ff701f}
 .quick button:hover{background:#ff995f}
 .quick small{color:#ffb483}
+
+.local .manual{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer;margin:10px 0;font:400 16px/1.45 Arial,sans-serif}
+.local .manual input[type=checkbox]{width:20px;height:20px;min-height:0;appearance:auto;flex:none;margin:0;accent-color:#161616}
+.score meter{flex:1;min-width:24px;width:0;margin:0 12px}

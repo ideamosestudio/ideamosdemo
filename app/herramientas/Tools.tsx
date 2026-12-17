@@ -1,4 +1,5 @@
 "use client";
+import Studio from "../../components/studio/Studio";
 import Workshop from "../../components/Workshop";
 
 import { useEffect, useState } from "react";
@@ -171,6 +172,7 @@ export default function Tools() {
         <h1>
           Antes de invertir<em>.</em>
         </h1>
+        <a href="#propuesta-inicial" style={{display:"inline-block",color:"#ff853e",paddingBlock:12,fontWeight:700}}>Armar mi presupuesto</a>
         <nav aria-label="Elegir herramienta">
           {items.map(([key, name], n) => (
             <a key={key} id={key} href={"#" + key} aria-current={n === i ? "page" : undefined}>
@@ -262,6 +264,7 @@ export default function Tools() {
           ) : null}
         </div>
       </section>
+      <Studio topic="herramientas"/>
     </main>
   );
 }

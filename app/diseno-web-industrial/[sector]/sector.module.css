@@ -634,3 +634,8 @@
  .sector[data-sector]:not([data-lite]) .hero .art{animation:focusScene 1.5s cubic-bezier(.18,.66,.3,1) both}
  @keyframes focusScene{from{scale:1.035}to{scale:1}}
 }
+
+@media (min-width:960px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+ .sector[data-sector] .hero .art{transition:filter .6s ease}
+ .sector[data-sector] .hero:has(a:is(:hover,:focus-visible)) .art{filter:brightness(1.08) contrast(1.03)}
+}

@@ -1,3 +1,4 @@
+import Studio from "./studio/Studio";
 import { decisions } from "./decisions";
 import s from "./agreement.module.css";
 import ContextLink from "./ContextLink";
@@ -40,6 +41,8 @@ export default function Agreement({ kind }: { kind: string }) {
       } as Record<string, string>
     )[kind] ?? "brief";
   return (
+    <>
+    <Studio topic={kind}/>
     <aside className={s.guide} aria-label="Guía de contratación">
       <div>
         <div>
@@ -61,6 +64,6 @@ export default function Agreement({ kind }: { kind: string }) {
           <ContextLink kind={kind} />
         </div>
       </div>
-    </aside>
+    </aside></>
   );
 }

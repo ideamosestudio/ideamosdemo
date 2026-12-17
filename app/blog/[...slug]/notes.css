@@ -37,3 +37,9 @@
 .blog-article .work-note>details>summary{padding:18px 20px;background:#151515;color:white;font:800 19px/1.26 "Gilroy ExtraBold",Arial}
 .blog-article .work-note>details>summary::marker{color:#ff803c}
 @media(max-width:540px){.blog-article .work-note{margin-inline:-3vw;padding:16px}.blog-article .work-note>details>summary{font-size:17px;padding:15px 12px}.blog-article .work-note label{margin:6px 0}}
+
+.blog-heading[data-feature=true] h1{text-wrap:balance}
+@media (min-width:960px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+ .blog-heading[data-feature=true] .blog-cover img{transition:filter .6s ease}
+ .blog-heading[data-feature=true] .blog-cover:hover img{filter:contrast(1.06) brightness(1.06)}
+}

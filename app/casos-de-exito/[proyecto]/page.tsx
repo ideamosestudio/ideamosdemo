@@ -1,3 +1,4 @@
+import Studio from "../../../components/studio/Studio";
 import CaseReading from "../../../components/CaseReading";
 import CaseLens from "../../../components/CaseLens";
 import CaseGallery from "../../../components/CaseGallery";
@@ -168,6 +169,7 @@ export default async function Page(props: Props) {
           </article>
         )}
         <CaseReading slug={p.slug}/>
+        <Studio topic={p.slug}/>
         <nav aria-label="Próximos pasos">
           <div>
             {guide && <a href={asset("/blog/" + guide.slug + "/")}>{guide.title}</a>}

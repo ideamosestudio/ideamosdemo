@@ -364,3 +364,8 @@
 .page[data-service=pymes] .work .pair a h3{font-size:clamp(24px,2.25vw,38px)}
 .page[data-service=pymes] .work .pair a p{max-width:52ch}
 }
+
+@media (min-width:960px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+ .page[data-service] .hero .plate img{transition:scale 1.25s cubic-bezier(.22,.7,.25,1)}
+ .page[data-service] .hero:has(.actions a:is(:hover,:focus-visible)) .plate img{scale:1.025}
+}

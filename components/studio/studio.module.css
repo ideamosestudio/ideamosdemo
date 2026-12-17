@@ -1,0 +1,251 @@
+.studio[data-studio] {
+  --face: "Gilroy ExtraBold", Arial, sans-serif;
+  --orange: #ff721f;
+  background: #111112;
+  color: #faf9f7;
+  text-align: left;
+  width: 100%;
+  scroll-margin-top: 85px;
+  isolation: isolate;
+  font:
+    400 17px/1.55 Arial,
+    sans-serif;
+}
+.studio .spread {
+  display: grid;
+  grid-template-columns: 40% 55%;
+  gap: 5%;
+  align-items: center;
+  width: min(88%, 1190px);
+  margin: auto;
+  padding: clamp(52px, 6vw, 96px) 0;
+}
+.studio[data-studio] h2 {
+  font: 700 clamp(32px, 4vw, 65px) / 1 var(--face);
+  letter-spacing: -0.045em;
+  color: inherit;
+  text-wrap: balance;
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+}
+.studio[data-studio] p {
+  font:
+    400 17px/1.55 Arial,
+    sans-serif;
+  color: inherit;
+  margin: 12px 0 20px;
+  max-width: 46ch;
+}
+.studio .copy p {
+  opacity: 0.83;
+}
+.studio .label {
+  font:
+    700 11px/1.4 Poppins,
+    Arial,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--orange);
+}
+.studio .stage {
+  background: radial-gradient(ellipse at 60% 65%, #a14618, #34231b 50%, #171718 79%);
+  padding: 7%;
+  perspective: 1250px;
+  overflow: hidden;
+}
+.studio .stage img {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200/833;
+  object-fit: contain;
+  border-radius: 5px;
+  box-shadow:
+    0 22px 42px #0009,
+    0 0 0 1px #ffffff40;
+  max-width: none;
+}
+.studio[data-studio] button,
+.studio[data-studio] a.action {
+  font: 700 15px/1.2 var(--face);
+  min-height: 44px;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  color: inherit;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  text-decoration: none;
+  letter-spacing: normal;
+  padding: 8px 0;
+  text-align: left;
+}
+.studio .tabs,
+.studio .bar {
+  display: flex;
+  align-items: center;
+  gap: 4px 20px;
+  flex-wrap: wrap;
+}
+.studio[data-studio] .tabs button {
+  border-bottom: 2px solid #ffffff40;
+  color: #bbb;
+}
+.studio[data-studio] .tabs button:is([aria-pressed="true"], :hover) {
+  border-color: var(--orange);
+  color: white;
+}
+.studio[data-studio] :is(button, a).action {
+  padding: 16px 24px;
+  border-radius: 30px;
+  background: var(--orange);
+  color: #111;
+  margin: 24px 0 0;
+  text-align: center;
+}
+.studio[data-studio] :is(button, a).action:hover {
+  background: #ff994f;
+}
+.studio[data-studio] :focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
+.studio .box {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  width: min(94vw, 530px);
+  max-width: 94vw;
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  overflow: auto;
+  background: #faf9f6;
+  color: #151515;
+  box-shadow: 0 24px 90px #0006;
+}
+.box::backdrop {
+  background: #080809ce;
+}
+.studio .bar {
+  justify-content: space-between;
+}
+.studio .box > .bar {
+  position: sticky;
+  top: 0;
+  padding: 6px 6%;
+  background: #111;
+  color: white;
+  z-index: 1;
+}
+.studio .body {
+  padding: 6%;
+}
+.studio[data-studio] .body h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  margin: 0;
+  outline: 0;
+}
+.studio[data-studio] .body :is(p, label, select, strong) {
+  font:
+    400 16px/1.45 Arial,
+    sans-serif;
+  color: #262626;
+  text-wrap: pretty;
+}
+.studio[data-studio] .body :is(label, strong) {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+.studio[data-studio] .body select {
+  display: block;
+  appearance: auto;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  background: white;
+  padding: 10px 6px;
+  min-height: 46px;
+  margin-top: 6px;
+}
+.studio[data-studio] .body .check {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 400;
+}
+.studio .check input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: #161616;
+  appearance: auto;
+}
+.studio .body .ref {
+  border-left: 3px solid var(--orange);
+  padding-left: 14px;
+  font-size: 15px;
+}
+.studio[data-studio] .ref p {
+  font-size: 15px;
+  margin: 5px 0 0;
+}
+.studio[data-studio] .body .action {
+  width: 100%;
+}
+@media (max-width: 760px) {
+  .studio .spread {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 25px;
+    align-items: stretch;
+  }
+  .studio .stage {
+    padding: 4%;
+  }
+  .studio[data-studio] p {
+    font-size: 16px;
+  }
+  .studio .tabs {
+    gap: 0 14px;
+  }
+  .studio[data-studio] .tabs button {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio[data-studio] :is(button, a.action) {
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .studio .stage img {
+    animation: develop 0.5s ease-out;
+  }
+  @keyframes develop {
+    from {
+      opacity: 0.55;
+      transform: translateY(8px);
+    }
+  }
+  @media (min-width: 761px) and (hover: hover) {
+    .studio .stage img {
+      transform: rotateY(-8deg) rotateX(3deg);
+      transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+    }
+    .studio .stage:hover img {
+      transform: scale(1.045);
+    }
+  }
+}
