@@ -187,3 +187,8 @@
 .recap li{margin-top:6px}
 @media(max-width:850px),(max-height:690px){.recap{display:none}}
 .brief>div>div:first-child:has(.recap){top:86px}
+
+.costs,.optional{margin:16px 0;border-block:1px solid #8886}
+.costs summary,.optional summary{font:700 16px/1.4 var(--face);padding:15px 0;cursor:pointer}
+.costs[open],.optional[open]{padding-bottom:16px}
+@media(prefers-reduced-motion:no-preference){.funnel{transition:background-size .42s ease-out}}

@@ -2911,3 +2911,6 @@ html.lenis {
 /* Google permits hiding this badge when attribution stays visible in the form.
    Keep visibility (not display:none) and preserve token generation/verification. */
 .grecaptcha-badge{visibility:hidden!important}
+@media(prefers-reduced-motion:reduce){
+ .cta-glow:before,.orange-cta:before,.contact-main button:before,.cases-work:before,.cases-work:after{animation:none!important}
+}

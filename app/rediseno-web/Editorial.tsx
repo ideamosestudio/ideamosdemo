@@ -29,15 +29,15 @@ const safeguards=[
 export function Migration(){
  return <section id="migracion" className={s.migration}><div className={s.grid}>
  <div><p className={s.label}>Migración web</p><h2>¿Qué pasa con tu SEO cuando cambiás de web?</h2>
- <a href="#redmix" className={s.transfer} aria-label="Comparar las dos versiones de Redmix">
+ <a href={base+"/rediseno-web/?caso=almat#redmix"} className={s.transfer} aria-label="Comparar las dos versiones de ALMAT">
    <svg viewBox="0 0 520 260" fill="none" aria-hidden="true">
      <path d="M110 95V197Q110 226 139 226H286M256 35H406Q430 35 430 59V138" stroke="#ff732e" strokeDasharray="5 5" strokeWidth="2"/>
      <circle cx="166" cy="226" r="5" fill="#ff732e"/>
    </svg>
-   <img src={base+"/media/redmix-antes-640.webp"} alt="Web anterior de Redmix" loading="lazy" width="640" height="360"/>
-   <img src={base+"/media/redmix-despues-640.webp"} alt="Rediseño de Redmix" loading="lazy" width="640" height="360"/>
+   <img src={base+"/media/rediseno/almat-antes-640.webp"} alt="Web anterior de ALMAT" loading="lazy" width="640" height="360"/>
+   <img src={base+"/media/rediseno/almat-despues-640.webp"} alt="Rediseño de ALMAT" loading="lazy" width="640" height="360"/>
  </a>
- <dl className={s.paths}><div><dt>Se conserva</dt><dd>/servicios/</dd></div><div><dt>Se actualiza</dt><dd>/hormigon/ · Nueva ficha</dd></div><div><dt>Se redirige</dt><dd>/bomba/ · 301 a /bombeo/</dd></div></dl><small>Ejemplo de migración</small><p className={s.caption}>Redmix · <a href="#redmix">Compará las dos versiones</a></p></div>
+ <dl className={s.paths}><div><dt>Se conserva</dt><dd>/servicios/</dd></div><div><dt>Se actualiza</dt><dd>/aberturas/ · Nueva ficha</dd></div><div><dt>Se redirige</dt><dd>/pergola/ · 301 a /pergolas/</dd></div></dl><small>Ejemplo de migración</small><p className={s.caption}>ALMAT · <a href={base+"/rediseno-web/?caso=almat#redmix"}>Compará las dos versiones</a></p></div>
  <div>{safeguards.map(([title,text],i)=><details name="proteccion" key={title} open={i===0}><summary>{title}</summary><p>{text}</p></details>)}</div>
  </div></section>
 }

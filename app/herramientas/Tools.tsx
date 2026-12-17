@@ -251,12 +251,6 @@ export default function Tools() {
           Ideamos <em>Lab</em>
         </h1>
         <p className={s.prompt}>¿Qué querés resolver hoy?</p>
-        <a
-          href="#propuesta-inicial"
-          style={{ display: "inline-block", color: "#ff853e", paddingBlock: 12, fontWeight: 700 }}
-        >
-          Armar mi presupuesto
-        </a>
         <nav aria-label="Elegir herramienta">
           {items.map(([key, name], n) => (
             <a key={key} id={key} href={"#" + key} aria-current={n === i ? "page" : undefined}>
@@ -361,6 +355,7 @@ export default function Tools() {
           )}
         </div>
       </section>
+      <div style={{textAlign:"center",padding:"28px 6% 46px",background:"#111"}}><a href="#propuesta-inicial" style={{color:"#ff894e",fontWeight:700}}>Pedir una propuesta para mi empresa</a></div>
       <Studio key={i} topic="herramientas" context={["pymes", "rediseno", "ads", "woocommerce", "ia", "seo"][i]} />
     </main>
   );

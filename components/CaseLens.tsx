@@ -81,20 +81,21 @@ const headlines:Record<string,string>={
  bogan:"La cocina, de pared a pared.",exelsia:"El ingreso al área privada.","el-pampa-hogar":"Elegir desde el dormitorio."
 };
 export default function CaseLens({ slug, image, name }: { slug: string; image: string; name: string }) {
+  const [full,overview]=useState(false);
   const [n, set] = useState(0),
     list = cuts[slug];
   if (!list) return null;
   const [, x, y, text] = list[n];
   return (
     <section className={s.lens} data-case={slug}>
-      <div className={s.crop}>
+      <div className={s.crop} data-full={full}>
         <img
           alt={"Detalle de la portada de " + name}
           loading="lazy"
           width="1440"
           height="1000"
           src={image}
-          style={{ left: x + "%", top: y + "%", transform: "translate(-" + x + "%,-" + y + "%)" }}
+          style={full?undefined:{ left: x + "%", top: y + "%", transform: "translate(-" + x + "%,-" + y + "%)" }}
         />
       </div>
       <div className={s.comment}>
@@ -102,12 +103,13 @@ export default function CaseLens({ slug, image, name }: { slug: string; image: s
         <h2>{headlines[slug]}</h2>
         <div>
           {list.map(([label], i) => (
-            <button key={label} aria-pressed={n === i} onClick={() => set(i)}>
+            <button key={label} aria-pressed={!full && n === i} onClick={() => {overview(false);set(i)}}>
               {label}
             </button>
           ))}
+          <button aria-pressed={full} onClick={()=>overview(!full)}>Vista completa</button>
         </div>
-        <p aria-live="polite">{text}</p>
+        <p aria-live="polite">{full?"Elegí un detalle para verlo de cerca.":text}</p>
       </div>
     </section>
   );

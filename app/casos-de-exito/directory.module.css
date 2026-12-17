@@ -10,3 +10,9 @@
 .index a small{color:#9b3600;font:600 12px/1.4 Poppins,Arial;letter-spacing:.07em;text-transform:uppercase}
 .index a small span{display:block;color:#292929;font:17px/1.45 Roboto,Arial;letter-spacing:0;text-transform:none;margin-top:6px;text-wrap:pretty}
 @media(max-width:720px){.index a{grid-template-columns:100%;gap:9px}.index a small span{font-size:16px}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{font:700 15px "Gilroy ExtraBold",Arial;padding:10px 16px;border-radius:40px;border:1px solid #1116;color:#161616;min-height:44px;background:none;cursor:pointer}
+.filters button[aria-pressed=true]{background:#171717;color:white}
+.index a b{display:flex;align-items:center;gap:clamp(14px,2vw,32px)}
+.index a b img{width:28%;height:auto;aspect-ratio:1.6;object-fit:cover}
+@media(prefers-reduced-motion:no-preference){.index a img{transition:transform .4s}.index a:hover img{transform:scale(1.06)}}

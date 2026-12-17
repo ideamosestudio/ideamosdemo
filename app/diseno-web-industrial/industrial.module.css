@@ -797,3 +797,12 @@
 .page .example .wrap,.page .sectors .wrap{align-items:start}
 .process .link+.link{margin-left:24px}
 @media(max-width:780px){.process .link+.link{margin:4px 0 0;display:flex;width:fit-content}.page .process,.page .scope,.page .example,.page .sectors{padding-block:clamp(40px,11vw,60px)}}
+@media(min-width:1000px){
+ .page .sectors .wrap>div:last-child{grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+ .page .sectors a{grid-column:span 4}
+ .page .sectors a:is(:first-child,:last-child){grid-column:span 5}
+ .page .sectors a:is(:nth-child(3),:nth-child(4)){grid-column:span 3}
+ .page .sectors a img{transition:transform .85s cubic-bezier(.2,.6,.28,1)}
+}
+.page .hero .art:after{mask-image:radial-gradient(ellipse closest-side,#000 35%,transparent 100%)}
+.page .sample .magnify{display:block;margin:8px auto 0;border:1px solid currentColor;background:transparent;color:inherit;font:700 15px "Gilroy ExtraBold",Arial;padding:10px 17px;min-height:44px;cursor:pointer;border-radius:28px}

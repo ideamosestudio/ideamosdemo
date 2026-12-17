@@ -92,6 +92,7 @@ function Estimate({ id }: { id: string }) {
     compare = id === "woocommerce-vs-tiendanube";
   const [pick, select] = useState(0);
   const [inputs, change] = useState<string[]>([]);
+  const [priority,selectPriority]=useState(0);
   const [amount, save] = useState("500000");
   const base = Number(planPrices[2].price.replace(/\D/g, ""));
   const presets = ai
@@ -170,6 +171,7 @@ function Estimate({ id }: { id: string }) {
             ["Tiempo recuperado en pesos", a * b],
             ["Operación y supervisión", c + e],
             ["Ahorro neto mensual", net],
+              ["Saldo del primer año tras implementar", net*12-d],
           ]
         : industrial
           ? [
@@ -180,6 +182,7 @@ function Estimate({ id }: { id: string }) {
               ["Puesta en marcha", a],
               ["Gastos fijos por año", 12 * b],
               ["Comisiones por año", 12 * c],
+              ["Total del primer año",a+12*(b+c)],
             ];
   const largest = Math.max(1, ...breakdown.map(([, v]) => Math.abs(v)));
   const result = ai
@@ -272,7 +275,7 @@ function Estimate({ id }: { id: string }) {
               {name} · <b>{money(v)}</b>
               <div style={{ marginTop: 5, height: 6, background: "#8884" }}>
                 <div
-                  style={{
+                  className="guide-volume" style={{
                     height: 6,
                     width: (Math.abs(v) / largest) * 100 + "%",
                     background: v < 0 ? "#d33918" : "#f76a20",
@@ -283,12 +286,19 @@ function Estimate({ id }: { id: string }) {
           ))}
         </figure>
       )}
-      {compare && ok && (
-        <small>
-          Si necesitás reglas de venta propias, probá primero esos casos en WooCommerce. Si priorizás delegar el
-          mantenimiento, comprobá si Tiendanube cubre tus integraciones.
-        </small>
-      )}
+      {compare && ok && <label>¿Qué pesa más en tu decisión?
+        <select value={priority} onChange={ev=>selectPriority(+ev.target.value)}>
+         <option value="0">Costo del primer año</option>
+         <option value="1">Reglas comerciales a medida</option>
+         <option value="2">Delegar el mantenimiento</option>
+        </select>
+        <output>{priority===0?(a+12*b===c+12*d?"El costo anual coincide. Compará soporte e integraciones.":(a+12*b<c+12*d?"WooCommerce":"Tiendanube")+" cuesta menos el primer año con tus importes. Revisá también el segundo año."):priority===1?"Evaluá WooCommerce y probá tus reglas de precio con un pedido real antes de elegir.":"Evaluá Tiendanube. Confirmá si tu plan incluye las integraciones que necesitás."}</output>
+      </label>}
+      {ads&&ok&&b>0&&e>0&&<figure className="guide-rates">
+        <figcaption>Cuánto podrías pagar por clic si cambia la tasa de consulta</figcaption>
+        {[.5,1,1.5].map(n=><div key={n}>{Number(Math.min(100,c*n).toFixed(2))}%<meter min="0" max={Math.max(1,Math.min(100,c*1.5))} value={Math.min(100,c*n)} aria-label="Visitas que consultan"/><b>{money(limit*Math.min(100,c*n)/100/e)}</b></div>)}
+      </figure>}
+      {industrial&&<details><summary>Qué comparar en cada presupuesto</summary><p>Institucional · Servicios, trabajos y contacto.</p><p>Catálogo · Sumá las horas de preparación de fichas, filtros y planos.</p><p>Portal integrado · Incluí sincronización de stock, accesos por cliente y mantenimiento.</p></details>}
       {industrial && (
         <label>
           Extra por contratar la carga ($)
@@ -335,6 +345,7 @@ export default function GuidePractice({ id }: { id: string }) {
   }, []);
   return (
     <details id="practica" style={{scrollMarginTop:100}} data-practice="" className={s.practice} onToggle={(e) => toggle(e.currentTarget.open)}>
+      <link rel="stylesheet" precedence="guide" href={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/guide-practice.css"}/>
       <summary>{demo?.[1] ?? (steps ? "Ver un ejemplo paso a paso" : "Hacé la cuenta con tus datos")}</summary>
       <small>Ejemplo ilustrativo · Los datos quedan en tu navegador</small>
       {demo ? (
@@ -345,14 +356,15 @@ export default function GuidePractice({ id }: { id: string }) {
         )
       ) : steps ? (
         <>
-          <div>
+          <div className="guide-timeline" data-count={steps.length}>
             {steps.map(([label], i) => (
               <button key={label} type="button" aria-pressed={i === pick} onClick={() => set(i)}>
                 {label}
               </button>
             ))}
           </div>
-          <output>{steps[pick][1]}</output>
+          <output className="guide-readout" aria-live="polite">{steps[pick][1]}</output>
+          {id==="catalogo-tecnico-web-o-pdf"&&<details><summary>Comparar ambas versiones</summary>{steps.map(([label,copy])=><p key={label}><b>{label}</b> · {copy}</p>)}</details>}
         </>
       ) : (
         <Estimate id={id} />

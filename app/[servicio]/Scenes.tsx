@@ -32,6 +32,7 @@ export function Store() {
     [step, go] = useState(0),
     [ship, h] = useState(0),
     [pay, p] = useState(0);
+  const stock=[[4,8,5,3],[7,6,3,9]][variant][size];
   const ready=Number.isInteger(+price)&&+price>0&&+price<=100000000;
   return (
     <div className={s.store}>
@@ -50,6 +51,7 @@ export function Store() {
         <>
           <Tabs items={["Arena", "Coral"]} index={variant} onPick={v} label="Modelo" />
           <Tabs items={["38", "39", "40", "41"]} index={size} onPick={z} label="Talle" />
+          <output>{stock} pares disponibles · Depósito central</output>
         </>
       ) : step === 1 ? (
         <>
@@ -71,7 +73,7 @@ export function Store() {
       {step===2&&<div className={s.inventory}>
       <span>{paid?(ship?"Preparar envío a domicilio":"Preparar para retirar en tienda"):"Esperar el pago antes de entregar"}</span>
       <b>Vista de administración · Demo</b>
-      <output>{paid?"Pago acreditado · "+(8-qty)+" pares en depósito":"Pago pendiente · 8 pares en depósito"} · {paid?0:qty} reservados · {8-qty} disponibles</output>
+      <output>{paid?"Pago acreditado · "+(stock-qty)+" pares en depósito":"Pago pendiente · "+stock+" pares en depósito"} · {paid?0:qty} reservados · {stock-qty} disponibles</output>
       <button onClick={()=>credit(!paid)}>{paid?"Volver a pendiente":"Simular pago acreditado"}</button></div>}
       {!step&&<details className={s.inventory}><summary>Probar un cambio de precio</summary><label>Precio por par ($)<input type="number" min="1" step="1" max="100000000" value={price} onChange={e=>edit(e.target.value)}/></label>
       {!ready&&<span>Ingresá un precio entero entre $1 y $100.000.000.</span>}</details>}
@@ -135,6 +137,7 @@ export function Property() {
   const [pic, pick] = useState(0),
     [visit, set] = useState(false),
     [slot, time] = useState(0);
+  const [listing,publish]=useState(0);
   const names = ["Fachada", "Living", "Comedor", "Plano"];
   return (
     <div className={s.property} data-gallery={pic}>
@@ -155,7 +158,11 @@ export function Property() {
         <small>Propiedad ficticia · Imágenes ilustrativas</small>
         <strong>Casa con jardín</strong>
         <span>Palermo · 4 ambientes · 186 m²</span>
-        <span>Venta · USD 295.000 · Ref. P–106</span>
+        <span aria-live="polite">{["Venta · USD 295.000","Nuevo precio · USD 282.000","Reservada · Visitas suspendidas","Retirada del buscador · Enlace archivado"][listing]} · Ref. P–106</span>
+        <details className={s.inventory}><summary>Simular una actualización desde el CRM</summary>
+          <Tabs label="Estado en el CRM" items={["Publicada","Rebaja","Reserva","Baja"]} index={listing} onPick={i=>{publish(i);set(false)}}/>
+          <p>Ejemplo de sincronización. Las opciones dependen de los permisos de tu cuenta.</p>
+        </details>
         {visit && (
           <>
             <Tabs label="Horario de visita" items={["Mañana", "Tarde"]} index={slot} onPick={time} />
@@ -164,9 +171,9 @@ export function Property() {
             </span>
           </>
         )}
-        <button aria-expanded={visit} onClick={() => set(!visit)}>
+        {listing<2?<button aria-expanded={visit} onClick={() => set(!visit)}>
           {visit ? "Volver a la ficha" : "Simular una visita"}
-        </button>
+        </button>:<button onClick={()=>publish(0)}>Volver al ejemplo disponible</button>}
       </div>
     </div>
   );
@@ -187,6 +194,14 @@ const workflows = [
     "Factura 148 · $86.000",
     "Vencimiento 12/05. Falta validar el proveedor.",
     "Comparar con la orden de compra.",
+  ],
+  [
+    "Pedido incompleto",
+    "Mandame lo mismo del jueves.",
+    "WhatsApp",
+    "Faltan la referencia del pedido y la cantidad. La orden queda en espera.",
+    "Borrador · ¿Me pasás el número de pedido y me confirmás cuántas unidades necesitás?",
+    "Ventas comprueba la referencia con el cliente. Hasta entonces no se reserva mercadería.",
   ],
   [
     "Soporte",
@@ -344,6 +359,7 @@ export function Calendar() {
   const slots = branch ? (doctor?["16:00","18:30"]:["08:30","13:45"]):doctor ? ["15:15", "17:45"] : first;
   return (
     <div className={s.agenda}>
+      <small>Agenda de prueba. No ingreses datos de pacientes.</small>
       <label>
         Especialidad
         <select
@@ -491,6 +507,8 @@ export function SeoCheck() {
         <summary>Explorá dos escenarios de tráfico</summary>
         <Tabs label="Tráfico orgánico" index={mode} onPick={pick} items={["Crecimiento", "Caída"]} />
         <Curve label="Clics por mes" values={data} />
+        <p>Ejemplo de Search Console · «bombas de riego de 2 HP»</p>
+        <p>{mode?"Ahora aparece la portada. Revisá si se puede acceder a la ficha desde el catálogo y si Google la sigue indexando.":"Aparece la ficha del modelo. Filtrá la consulta por esa URL y compará clics, impresiones y posición en períodos iguales."}</p>
         <p>
           Ejemplo de seis meses · {data[0]} a {data[5]} clics mensuales.{" "}
           {mode

@@ -1,5 +1,5 @@
+import Directory from "./Directory";
 import {studies} from "../../lib/editions";
-import s from "./directory.module.css";
 import ManagedBackgroundVideo from "../components/ManagedBackgroundVideo";
 import { HeroChrome, HomeAdvisorySection, HomeClosingSections } from "../../components/SharedHomeSections";
 import LightGridFrame from "../../components/LightGridFrame";
@@ -73,7 +73,7 @@ export default function Page() {
     </section>
     </LightGridFrame>
 
-    <section id="proyectos" className={s.index}><h2>Proyectos por rubro<span>.</span></h2><div>{studies.map((p)=><a key={p.slug} href={asset("/casos-de-exito/"+p.slug+"/")}><b>{p.name}</b><small>{p.category}<span>{p.question}</span></small></a>)}</div></section>
+    <Directory items={studies.map(({slug,name,category,question,image})=>({slug,name,category,question,image}))}/>
     <PortfolioSection />
 
     <LightGridFrame className="cases-light-grid">

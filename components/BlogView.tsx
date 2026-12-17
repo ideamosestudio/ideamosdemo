@@ -222,6 +222,9 @@ export default function BlogView({
         {category?.slug === "diseno-web-profesional" && <nav className="service-paths" aria-label="Diseño web para empresas">
           <a href={href("/diseno-web-autoadministrable/")}>Diseño web para empresas</a>
           <a href={href("/diseno-web-para-pymes/")}>Planes para pymes</a>
+          <a href={href("/rediseno-web/")}>Renovar mi sitio</a>
+          <a href={href("/diseno-web-para-inmobiliarias/")}>Inmobiliarias</a>
+          <a href={href("/diseno-web-para-medicos-y-clinicas/")}>Médicos y clínicas</a>
           <a href={href("/casos-de-exito/")}>Casos de éxito</a>
         </nav>}
         {post && (
@@ -240,6 +243,11 @@ export default function BlogView({
             </aside>
             <article className="blog-article" aria-label={title}>
               {!note && cover}
+              {id==="diseno-web-profesional"&&<details style={{marginBlock:24,paddingBlock:16,borderBlock:"1px solid #8886"}}>
+                <summary style={{cursor:"pointer",fontWeight:700}}>Compará dos propuestas de diseño web</summary>
+                <p>«Incluye posicionamiento» puede significar muchas cosas. Pedí que te indiquen qué páginas optimizan y cómo vas a comprobar los resultados.</p>
+                {["Puedo actualizar precios o textos sin pedir un cambio.","Conozco el costo anual de alojamiento, licencias y soporte.","Puedo probar el formulario desde mi teléfono.","Sé quién conserva el dominio y los accesos.","Acordamos qué pasa con los enlaces de mi web actual."].map(q=><label key={q} style={{display:"flex",gap:12,paddingBlock:10}}><input type="checkbox"/>{q}</label>)}
+                <a href={href("/rediseno-web/#migracion")}>Cómo planificamos una migración</a></details>}
               {note && <GuidePractice id={id}/>}
               {post.sections.map((s, i) => (
                 <section key={s.title} id={`seccion-${i + 1}`}>

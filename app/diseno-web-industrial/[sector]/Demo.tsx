@@ -66,7 +66,7 @@ function Metal(){
     <label>Terminación<select value={finish} onChange={e=>finishAs(e.target.value)}><option>Sin tratamiento</option><option>Pintura en polvo</option><option>Pulido</option></select></label>
     <label>Unidades · {qty}<input type="range" min="10" max="500" step="10" value={qty} onChange={e=>setQty(+e.target.value)}/></label>
     <button aria-pressed={drawing} onClick={()=>attach(!drawing)}>{drawing?"Quitar plano de ejemplo":"Simular envío de un plano"}</button>
-    {drawing&&<p>Soporte · Revisión B · {mm} mm · Archivo de ejemplo. El taller debe confirmar tolerancias y radio de plegado.</p>}
+    {drawing&&<p>{material} · {qty} unidades. {mm==="6"?"Verificá la capacidad de plegado para este espesor. ":""}{qty>=100?"Pedí una primera pieza para aprobar antes de cortar el lote. ":""}Soporte · Revisión B · {mm} mm · Archivo de ejemplo. El taller debe confirmar tolerancias y radio de plegado.</p>}
     <small role="status">{drawing?tolerance?"Tolerancia informada. El taller debe validar si es viable.":"Antes de cotizar, confirmar tolerancias y fecha de entrega.":"Falta el plano con medidas y revisión para poder cotizar."}</small>
     <output>Necesito {qty} soportes de {material.toLowerCase()} de {mm} mm, cortados y plegados. Terminación · {finish}. Tolerancia · {tolerance||"a confirmar"}. {drawing?"Adjunto la revisión B para evaluar.":"¿A quién le envío el plano?"}</output>
   </>;
@@ -101,7 +101,7 @@ function Works(){
     <div className={s.workInfo}>
     <div className={s.tabs} role="group" aria-label="Destinatario de la ficha"><button aria-pressed={!bid} onClick={()=>mode(false)}>Particular</button><button aria-pressed={bid} onClick={()=>mode(true)}>Licitación</button></div>
     <p aria-live="polite">{bid?`Para presentar ${name} en una licitación, adjuntá el contrato y el certificado que acreditan el cálculo de los ${size}.`:"Para pedir presupuesto por una obra similar, indicá dónde se haría, qué superficie tendría y qué uso le darías."}</p>
-    <button className={s.clear} onClick={async()=>{const {saveSheet}=await import("../../../components/worksheet");await saveSheet("Antecedente de obra", [name,works[i][0]+" · "+size,"Ejemplo para preparar una licitación","• Material adjunto","Vista del proyecto y esquema estructural. Confirmar los derechos de uso.","• Alcance de ejemplo","Antecedente de cálculo estructural. Identificar por separado a quien ejecutó la obra.","• Datos que debe confirmar el responsable","Ubicación, fecha y comitente","Alcance contratado y tareas ejecutadas","Responsable técnico y matrícula","Certificado de recepción y permisos para publicar","• Registro para completar","Ubicación  __________________________________________","Comitente  __________________________________________","Responsable técnico  __________________________________","Referencia del certificado  ______________________________"].join("\n"))}}>Descargar ficha de ejemplo</button>
+    <button className={s.clear} onClick={async()=>{const {saveSheet}=await import("../../../components/worksheet");if(!bid){await saveSheet("Consulta por una obra similar",[name,works[i][0]+" · "+size,"Referencia de MR Ingeniería","Quiero evaluar una obra parecida.","Localidad __________________________________","Uso previsto _________________________________","Superficie estimada __________________________","¿Hay un plano o un terreno definido?","Fecha tentativa ______________________________","¿Qué restricciones de acceso o de trabajo hay en el lugar?","Ficha de ejemplo para preparar la primera charla."].join("\n"));return}await saveSheet("Antecedente de obra", [name,works[i][0]+" · "+size,"Ejemplo para preparar una licitación","• Material adjunto","Vista del proyecto y esquema estructural. Confirmar los derechos de uso.","• Alcance de ejemplo","Antecedente de cálculo estructural. Identificar por separado a quien ejecutó la obra.","• Datos que debe confirmar el responsable","Ubicación, fecha y comitente","Alcance contratado y tareas ejecutadas","Responsable técnico y matrícula","Certificado de recepción y permisos para publicar","• Registro para completar","Ubicación  __________________________________________","Comitente  __________________________________________","Responsable técnico  __________________________________","Referencia del certificado  ______________________________"].join("\n"))}}>{bid?"Descargar ficha de licitación":"Descargar guía para mi obra"}</button>
     </div>
     <dialog className={s.gallery} ref={gallery} aria-label="Galería de MR Ingeniería">
       <button onClick={()=>gallery.current?.close()}>Cerrar</button>
@@ -155,6 +155,7 @@ function Motor(){
         <strong>{name} <span>{missing?"Sin identificar":serial+" / "+code}</span></strong>
         {missing?"Para identificar la pieza sin la placa, enviá una foto y las medidas a posventa.":index===1?"El mismo rotor sirve para las series R-210 y R-211.":"Verificá la serie en la placa antes de pedir esta pieza."}
       </output>
+      <small>{missing?"Serie pendiente":index===1?"R-210 y R-211 · Pieza compartida":"R-210 y R-211 · Referencias distintas"}</small>
       <details className={s.request}>
         <summary>Ver pedido de ejemplo</summary>
         <label>Cantidad<select value={units} onChange={e=>quantity(Number(e.target.value))}>{[1,2,3,4,5,10].map(n=><option key={n}>{n}</option>)}</select></label>
@@ -185,6 +186,7 @@ function Structure(){
     </output>
     <details><summary>Ver ejemplo de memoria técnica</summary>
       <p>Nave industrial · Documentación del estudio</p>
+      <p>El estudio proyecta la estructura. La fabricación y el montaje se cotizan por separado en este ejemplo.</p>
       {["Fundaciones · Plano de replanteo y reacciones en apoyos.","Pórticos · Esquema de uniones y memoria de cálculo.","Cubierta · Disposición de correas y detalles de fijación."].map((line,i)=>layers[i]&&<p key={line}>{line}</p>)}
       {!layers.some(Boolean)&&<p>Activá una capa para ver su documentación.</p>}
       <small>Ejemplo de alcance. El cálculo definitivo requiere datos del terreno, cargas y revisión profesional.</small>
@@ -204,6 +206,11 @@ function Cart(){
   const subtotal=qty.reduce((a,b,i)=>a+b*prices[i],0);
   const discount=count>=10?10:count>=4?5:0;
   const clean=(v:string)=>v.toLowerCase().replace(/[-.\s]/g,"");
+  const query=clean(term);
+  const near=catalog.filter(label=>{
+    const code=clean(label);
+    return query.length>=4 && code.length===query.length && [...code].filter((char,i)=>char!==query[i]).length===1;
+  });
   function importRows(){
    const next=catalog.map(()=>0),missing:string[]=[];
    for(const item of batch.split(/[;,\n]/).map(v=>v.trim()).filter(Boolean)){
@@ -225,7 +232,7 @@ function Cart(){
     <label>Un código por línea. Si se repite, sumamos otra unidad.
     <textarea maxLength={460} rows={3} value={batch} onChange={e=>{fill(e.target.value);warn("")}} placeholder={"AR300\nGD-700 R2"}/></label>
     <button onClick={importRows}>Reemplazar pedido</button><p role="status">{warning}</p></details>
-    {!list.length && <p>{clean(term)==="ar30o"?"¿Quisiste escribir AR-300? Revisá el último cero.":"Sin coincidencias. Probá con «AR»."}</p>}
+    {!list.length && <div role="status">{near.length?<><p>¿Buscabas alguno de estos códigos? Verificá la referencia antes de agregarla.</p>{near.map(label=><button key={label} onClick={()=>search(label)}>{label}</button>)}</>:"Sin coincidencias. Probá con «AR»."}</div>}
     {list.map(({label,i})=><div key={label} className={s.row}><img src={media+"editorial/cyl"+i+".webp"} width="60" height="60" alt="" loading="lazy"/><span>{label}<br/><small className={s.unit}>{aliases[i]} · </small><small className={s.unit}>$ {prices[i].toLocaleString("es-AR")} c/u</small></span>
       <button aria-label={"Quitar "+label} disabled={!qty[i]} onClick={()=>setQty(qty.map((q,n)=>n===i?q-1:q))}>−</button>{qty[i]}
       <button aria-label={"Agregar "+label} onClick={()=>setQty(qty.map((q,n)=>n===i?q+1:q))}>+</button></div>)}
@@ -274,6 +281,7 @@ function Route(){
     <div className={s.fields}><label>Alto (cm)<input type="number" min="1" max="250" value={height} onChange={e=>{sequence.stop();setStage(0);measure(e.target.value)}}/></label><label>Peso (kg)<input type="number" min="1" max="3000" value={mass} onChange={e=>{sequence.stop();setStage(0);weigh(e.target.value)}}/></label></div>
     {valid&&<p>Volumétrico por pallet · {+volume.toFixed(2)} kg. Se factura el mayor entre peso real y volumétrico. Exceso sobre 300 kg por pallet a $40/kg.</p>}</details>
     {valid&&<div className={s.weights}>{[+mass,volume].map((v,i)=><div key={i}>{i?"Volumétrico":"Real"} · {+v.toFixed(1)} kg por pallet<meter min="0" max={Math.max(volume,+mass)} value={v} aria-label={i?"Peso volumétrico":"Peso real"}/></div>)}</div>}
+    <details><summary>¿Necesitás frío, seguro especial o descarga con grúa?</summary><p>La tarifa de ejemplo cubre carga general. Para estos casos confirmamos equipo, cobertura y horario antes de cotizar.</p></details>
     <button className={s.clear} onClick={()=>sequence.run([()=>setStage(1),()=>setStage(2)],2600)} disabled={stage===1||!valid}>Simular entrega</button>
     <div role="status">{["Listo para retirar","En tránsito a "+routes[to],"Entregado en "+routes[to]][stage]}</div>
     <output>{valid?<><strong>{money(base+load*12000+extra)} ARS</strong> · Tarifa ficticia<br/>{km} km aprox. · {+billable.toFixed(2)} kg facturables

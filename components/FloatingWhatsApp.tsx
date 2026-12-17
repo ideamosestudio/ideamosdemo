@@ -31,7 +31,7 @@ export default function FloatingWhatsApp() {
       )
       .forEach((section) => observer.observe(section));
     let collision: IntersectionObserver | undefined;
-    const targets = document.querySelectorAll("main :is(button, a, summary, input, textarea, select, video, h1, h2, h3, p, blockquote, output), main [data-reading], .work-note");
+    const targets = document.querySelectorAll("main :is(button, a, summary, input, textarea, select, video, h1, h2, h3, p, blockquote, output), main [data-reading], .work-note, main #catalogo fieldset, main #practica, main[data-sector] #demo, main #proyectos[aria-label], main #orientador, main #recupero");
     function resize() {
       collision?.disconnect();
       targets.forEach((el) => visible.delete(el));

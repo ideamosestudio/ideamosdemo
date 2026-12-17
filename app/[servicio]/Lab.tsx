@@ -102,6 +102,7 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
   const summary=ok?num(qualified)+" consultas útiles · "+num(qualified*y/100)+" ventas estimadas":"Revisá los importes"
   send({values:[...values,...extra,fees],label:"Consultas útiles",value:ok?num(qualified):"—",fraction:ok?c*d/10000:0,detail:ok?num(clicks)+" clics · "+num(contacts)+" consultas · "+num(qualified*y/100)+" ventas":summary,report:ok?[...config.fields.map((q,i)=>q+" · "+values[i]),"Margen por venta · "+money(x),"Cierre · "+y+"%",summary,"Honorarios · "+money(management),"Margen tras pauta y honorarios · "+money(qualified*y*x/100-a-management)].join("\n"):undefined})
   },[send,values,extra,valid,extraOk,qualified,clicks,contacts,c,d,y,x,a,config,fees,management])
+  const sales = qualified*y/100;
   const profit = a - b - (a * c) / 100 - d - x - y;
   const saved = (a * (b - c)) / 60 - d;
   return (
@@ -127,9 +128,10 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
           </label>
         ))}
       </div>
-      {kind==="ads"&&<><small>Costos y ventas</small><label>Honorarios mensuales ($)<input type="number" inputMode="decimal" min="0" step="any" value={fees} onChange={ev=>setFees(ev.target.value)}/></label></>}
+      {kind!=="ia"&&<details className={s.costs} open={kind!=="ads" || !extraOk}>
+        <summary>{kind==="ads"?"Ajustar costos y cierre":"Costos adicionales y descuentos"}</summary>
+      {kind==="ads"&&<><label>Honorarios mensuales ($)<input type="number" inputMode="decimal" min="0" step="any" value={fees} onChange={ev=>setFees(ev.target.value)}/></label></>}
       {kind==="woocommerce"&&<label>Descuento sobre el precio de lista (%)<input type="number" min="0" max="100" value={cut} onChange={e=>discount(e.target.value)}/></label>}
-      {kind !== "ia" && (
         <div className={s.fields}>
           {more.map((label, i) => (
             <label key={label}>
@@ -145,7 +147,8 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
             </label>
           ))}
         </div>
-      )}
+      </details>}
+      {kind==="ads"&&extraOk&&<small>Margen por venta {money(x)} · Cierre {y}% · Honorarios {money(management)}</small>}
       </div>
       <div className={s.balance}>
       <output aria-live="polite">
@@ -206,7 +209,7 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
             <div className={s.explanation}>
             <span>
               {qualified * y > 0
-                ? "Costo de pauta por venta · " + money(a / ((qualified * y) / 100))
+                ? "Costo por venta con honorarios · " + money((a+management)/sales)
                 : "Sin ventas estimadas para calcular el costo por venta"}
             </span>
 
@@ -270,13 +273,13 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
                 config.tag.toLowerCase() +
                 ". " +
                 config.fields.map((label, i) => label + " " + values[i]).join(" · ") +
-                (kind==="woocommerce"?" · Descuento "+cut+"%":kind==="ads"?" · Honorarios "+money(management):"") + (kind === "ia" ? "" : " · " + more.map((label, i) => label + " " + extra[i]).join(" · ")),
+                (kind==="woocommerce"?" · Descuento "+cut+"%":kind==="ads"?" · Honorarios "+money(management)+" · Ventas estimadas "+num(sales)+" · Saldo estimado "+money(sales*x-a-management):"") + (kind === "ia" ? "" : " · " + more.map((label, i) => label + " " + extra[i]).join(" · ")),
             )
           }
           target="_blank"
           rel="noreferrer"
         >
-          Consultar con estos valores
+          {kind==="ads"?"Compartir esta simulación por WhatsApp":"Consultar con estos valores"}
         </a>
       )}
       </div>
@@ -568,6 +571,8 @@ function Board() {
         ))}
       </div>
       <p aria-live="polite">{ledger[view]}</p>
+      <details className={s.costs}><summary>¿Qué cambia si hoy usás planillas?</summary>
+      <p>{["Ventas registra el pedido una sola vez. El depósito ve la misma orden cuando se aprueba.","Al aprobar la orden se reservan las unidades. El equipo evita ofrecerlas dos veces.","Cada persona puede consultar el historial sin buscar en cadenas de correos.","El informe se actualiza con cada entrega. No hace falta unir archivos al cierre."][view]}</p></details>
       <div className={s.steps}>
         {states.map(([name], i) => (
           <span key={name} data-active={i <= step}>
@@ -867,7 +872,7 @@ export function Brief({ art, name }: { art: string; name: string }) {
             value={done.includes(3) ? time : -1}
             set={answer(3, when)}
           />
-          <fieldset className={s.context}>
+          <details className={s.optional}><summary>Agregar datos del proyecto (opcional)</summary><fieldset className={s.context}>
             <legend>Datos opcionales</legend>
             <div className={s.fields}>
               <label>
@@ -890,7 +895,7 @@ export function Brief({ art, name }: { art: string; name: string }) {
               </label>
             </div>
             <label>{context[art][0]}<input value={extraInfo} maxLength={130} placeholder={context[art][1]} onChange={e=>setInfo(e.target.value)}/></label>
-          </fieldset>
+          </fieldset></details>
           <div className={s.advice} aria-live="polite">
             {art==="ads"&&done.includes(0)&&<p>{["Definamos una zona, el servicio a promocionar y cuánto te queda por cada trabajo.","Revisemos qué búsquedas consumen presupuesto y cuáles terminan en ventas.","Antes de reactivar la campaña, veamos qué resultados dejó y si sigue funcionando la medición."][today]}</p>}
             <b>Por dónde empezar</b>

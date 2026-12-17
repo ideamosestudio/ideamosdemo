@@ -79,6 +79,7 @@ export function Advisor(){
     <div aria-live="polite">{ready&&<div className={s.recommend}>
      {checkout&&<label>Familias de productos<select value={extended?"1":"0"} onChange={e=>{extend(e.target.value==="1");choose(null)}}><option value="0">Hasta 10 categorías</option><option value="1">Entre 11 y 40 categorías</option></select></label>}
      <h3>{label}</h3><p>{explanation}{note}</p>
+     <p>{catalog?"Después podés agregar precios por cliente y reposición de pedidos.":checkout?"Empezá con un grupo de productos. Cuando aumenten los pedidos, evaluá conectar el stock con tu sistema.":"Publicá primero tus trabajos y un contacto claro. Más adelante podés sumar un cotizador para los pedidos más frecuentes."}</p>
      <strong>{catalog?"Cotización a medida":"Desde "+plan.price}</strong>
      <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Pedir esta propuesta</a>
     </div>}</div>

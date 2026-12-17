@@ -1,0 +1,13 @@
+#practica .guide-timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:25px}
+#practica .guide-timeline[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#practica .guide-timeline button{position:relative;border:0;border-top:2px solid #aaa8;color:inherit;background:transparent;border-radius:0;margin:0;padding:15px 4px 12px;line-height:1.25;overflow-wrap:anywhere;font-size:clamp(14px,2vw,17px)}
+.guide-timeline button:before{position:absolute;content:"";width:10px;height:10px;top:-6px;left:calc(50% - 5px);background:#888;border-radius:50%}
+#practica .guide-timeline button[aria-pressed=true]{border-color:#ff6719;font-weight:800}
+.guide-timeline button[aria-pressed=true]:before{background:#ff6719;box-shadow:0 0 0 5px #ff67192a}
+#practica .guide-readout{padding:18px 20px;background:#8881;line-height:1.6}
+.guide-rates{margin:24px 0}
+.guide-rates div{display:grid;grid-template-columns:60px 1fr auto;gap:14px;align-items:center;margin-block:10px}
+.guide-rates meter{width:100%}
+.guide-rates meter::-webkit-meter-optimum-value{background:#ff681d}
+#practica select{display:block;width:100%;font:16px Arial;color:#161616;background:white;border:1px solid #999;border-radius:6px;min-height:46px;padding:8px;margin-top:8px}
+@media(prefers-reduced-motion:no-preference){.guide-volume{transition:width .4s}}

@@ -17,6 +17,7 @@ function Switches<T extends string | number>({label, name, values, value, change
 }
 
 export default function CatalogExample() {
+  const [detail,focus]=useState(false);
   const [length, setLength] = useState(600);
   const [finish, setFinish] = useState("Acero galvanizado");
   const [units, setUnits] = useState(12);
@@ -29,7 +30,7 @@ export default function CatalogExample() {
     <div className={s.drawing}>
       <p>Rodillo transportador <span>RT–{length}</span></p>
       <svg aria-hidden="true" viewBox="0 0 320 12" style={{width:"100%",display:"block"}}>{Array.from({length:65},(_,i)=><path key={i} stroke={i%8?"#777":"#ff853f"} d={`M${i*5} 0v${i%8?4:10}`}/>)}</svg>
-      <svg className={s.roller} viewBox="0 0 320 116" role="img" aria-label={`Rodillo de ${finish.toLowerCase()}, ${length} mm`}>
+      <svg className={s.roller} viewBox={detail?(x-48)+" 0 96 96":"0 0 320 116"} role="img" aria-label={`Rodillo de ${finish.toLowerCase()}, ${length} mm`}>
         <defs>
           <image id="roller-photo" href={image} width="1200" height="400" />
           <linearGradient id="inox" x2="0" y2="1">
@@ -57,6 +58,7 @@ export default function CatalogExample() {
         <path fill="#ff792f" d={`M${edge} 100l6-3v6z M${320-edge} 100l-6-3v6z`} />
         <text x="160" y="104" fill="#ff995c" fontSize="13" textAnchor="middle">{length} mm</text>
       </svg>
+      <button type="button" className={s.magnify} aria-pressed={detail} onClick={()=>focus(!detail)}>{detail?"Ver rodillo completo":"Ampliar el eje"}</button>
     </div>
     <div className={s.controls}>
       <Switches name="roller-length" label="Largo · mm" values={[400,600,800]} value={length} change={setLength} />

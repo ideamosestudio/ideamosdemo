@@ -422,3 +422,11 @@
 .page[data-service] .work .pair .caseLabel:after{content:"";height:1px;background:currentColor;flex:1;opacity:.28}
 .page[data-service] .work .pair a p{text-wrap:pretty}
 @media(max-width:760px){.page[data-service] .end .heading p{margin-top:14px}.page[data-service] .work .pair .caseLabel{margin-top:16px}}
+@media(prefers-reduced-motion:no-preference){
+ .page:is([data-service=inmobiliarias],[data-service=pymes],[data-service=woocommerce]) .hero .plate img{animation:arrive 1.4s cubic-bezier(.16,.78,.24,1)}
+ @keyframes arrive{from{scale:1.055;filter:brightness(.78)}to{scale:1;filter:brightness(1)}}
+}
+.page[data-service=salud] .hero h1{letter-spacing:-.035em;text-wrap:balance}
+.page[data-service=salud] .hero .wrap p:not(.label){font-size:clamp(17px,1.45vw,21px);line-height:1.55}
+.page[data-service=inmobiliarias] .hero .plate{overflow:hidden}
+@media(min-width:1000px){.page[data-service=inmobiliarias] .hero.hero .plate{left:36%;width:64%}}
