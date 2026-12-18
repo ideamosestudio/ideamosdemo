@@ -153,7 +153,7 @@ export default async function Landing(props:Props){
     <div className={s.wrap}>
      <div>
       <p className={s.label}>{story?({ia:"Operaciones · IA",salud:"Salud digital",woocommerce:"Comercio electrónico",inmobiliarias:"Sector inmobiliario",sistemas:"Software de gestión",ads:"Publicidad en buscadores",seo:"Búsqueda orgánica"})[d.art as Service]:"Ideamos · Diseño web en Argentina"}</p>
-      <h1>{d.title} <em>{pyme?<>para <i>pymes</i></>:d.accent}</em></h1>
+      <h1>{d.title} <em>{d.accent}</em></h1>
       {pyme&&<strong className={s.promise}>Tu próximo cliente ya te está buscando.</strong>}
       <p>{d.intro}</p>
       <div className={s.actions}><a className={s.cta} href={pyme?contact:"#propuesta-inicial"}>{pyme?"Quiero cotizar mi web":actions[d.art as Service]}</a><a href={d.art==="pymes"?"#presupuesto":"#prueba"}>{d.art==="pymes"?"Ver precios":story?.label}</a></div>
