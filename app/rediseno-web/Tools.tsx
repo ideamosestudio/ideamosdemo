@@ -40,54 +40,59 @@ export function Compare(){
     frameId.current=requestAnimationFrame(tick);
   }
   const [phone,setPhone]=useState(false);
-  const [both,syncViews]=useState(false);
+  const [original,showOriginal]=useState(false);
   const [note,setNote]=useState(0);
   const [expanded,expand]=useState(false);
   const dialog=useRef<HTMLDialogElement>(null);
   const content=<>
     <div className={s.bar}>
       <button aria-pressed={!phone} onClick={()=>setPhone(false)}>Escritorio</button>
-      <button aria-pressed={phone} onClick={()=>setPhone(true)}>Celular</button>
+      <button aria-pressed={phone} onClick={()=>{setPhone(true);measure("compare",{project,device:"mobile"})}}>Celular</button>
       <button onClick={()=>{if(expanded)dialog.current?.close();else {expand(true);dialog.current?.showModal()}}}>{expanded?"Cerrar ×":"Ampliar"}</button>
     </div>
+    {phone?<div className={s.phones}>
+      <div className={s.switcher} role="group" aria-label="Versión de la portada">
+        <button aria-pressed={original} onClick={()=>showOriginal(true)}>Antes</button>
+        <button aria-pressed={!original} onClick={()=>showOriginal(false)}>Después</button>
+      </div>
+      {["antes","despues"].map((v,i)=><figure key={v} data-visible={original===(i===0)}>
+        <figcaption>{i?"Después":"Antes"}</figcaption>
+        <img src={base+"/media/rediseno/"+v+".webp"} width="780" height="1620"
+          alt={i?"Redmix después del rediseño, con el botón Solicitar presupuesto":"Redmix antes del rediseño, con el botón Contactanos"}/>
+      </figure>)}
+    </div>:<>
     <figure className={s.figure}>
-      <div className={s.slider} data-phone={phone} data-mark={before===0?note:undefined}>
+      <div className={s.slider} data-mark={before===0?note:undefined}>
         {["despues","antes"].map((version,i)=>{
-          const url=base+(phone?"/media/rediseno/":"/media/redmix-")+version;
+          const url=base+"/media/redmix-"+version;
           return <picture key={url}>
-          {!phone&&!expanded&&<source media="(max-width:480px)" srcSet={url+"-640.webp"}/>}
-          <img src={url+".webp"} srcSet={phone?undefined:url+"-640.webp 640w, "+url+".webp 1366w"} sizes={phone?undefined:expanded?"96vw":"(max-width:850px) 88vw, 50vw"} width={phone?780:1366} height={phone?1620:768} alt={i?"Portada anterior de Redmix con foto de obra y botón Contactanos":"Portada renovada con camión en obra y acceso al presupuesto"} loading="lazy" style={i?{clipPath:"inset(0 "+(100-before)+"% 0 0)"}:undefined}/></picture>;
+          {!expanded&&<source media="(max-width:480px)" srcSet={url+"-640.webp"}/>}
+          <img src={url+".webp"} srcSet={url+"-640.webp 640w, "+url+".webp 1366w"} sizes={expanded?"96vw":"(max-width:850px) 88vw, 50vw"} width="1366" height="768" alt={i?"Portada anterior de Redmix con foto de obra y botón Contactanos":"Portada renovada con camión en obra y acceso al presupuesto"} loading="lazy" style={i?{clipPath:"inset(0 "+(100-before)+"% 0 0)"}:undefined}/></picture>;
         })}
         <span style={{left:before+"%"}} aria-hidden="true"><b><svg width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 2v14M15 2v14"/></svg></b></span>
-        <input type="range" aria-label={"Comparar las portadas de "+project} aria-valuetext={before+"% de la primera portada"} value={before} onChange={e=>{setBefore(+e.target.value);if(!moved.current){measure("compare",{project,device:phone?"mobile":"desktop"});moved.current=true}}}/>
+        <input type="range" aria-label={"Comparar las portadas de "+project} aria-valuetext={before+"% de la primera portada"} value={before} onChange={e=>{setBefore(+e.target.value);if(!moved.current){measure("compare",{project,device:"desktop"});moved.current=true}}}/>
       </div>
       <figcaption><button onClick={()=>setBefore(100)}>Antes</button><button onClick={play}>Ver cambio</button><button onClick={()=>setBefore(0)}>Después</button></figcaption>
     </figure>
     <div className={s.notes}>{notes.map(([name],i)=><button key={name} aria-pressed={i===note} onClick={()=>{setNote(i);setBefore(0)}}>{name}</button>)}</div>
     <p aria-live="polite">{notes[note][1]}</p>
-    {!expanded&&<details className={s.sync} onToggle={e=>syncViews(e.currentTarget.open)}>
-      <summary>Comparar al mismo tiempo en {phone?"escritorio":"celular"}</summary>
-      {both&&<div className={s.parallel} data-portrait={!phone}>{["despues","antes"].map((v,n)=>{
-        const url=v
-        return <img key={url} src={base+(phone?"/media/redmix-":"/media/rediseno/")+url+".webp"} alt={n?"Antes":"Después"} loading="lazy" style={n?{clipPath:"inset(0 "+(100-before)+"% 0 0)"}:undefined}/>
-      })}<input aria-label="Mover ambas comparaciones" type="range" value={before} onChange={e=>setBefore(+e.target.value)}/></div>}
-    </details>}
+    </>}
   </>;
   return <section id="redmix" className={s.redmix}><div className={s.grid}>
     <div>
       <p className={s.label}>Antes y después del rediseño web</p>
       <h2>¿Es fácil pedirte presupuesto?</h2>
-      <p>{intro[draft.problem]??"La diferencia entre una visita y una consulta puede estar en la primera pantalla. Mostramos qué ofrecés y cómo pedirte precio sin tener que buscar el contacto."}</p>
+      <p>{intro[draft.problem]??"Mostramos qué ofrecés y dejamos el botón para pedir precio a la vista desde el primer momento."}</p>
       <a className={s.textLink} href="#consulta-web">Quiero que revisen mi web</a>
       <div className={s.clientExample}>
         <p className={s.label}>Un ejemplo de Ideamos</p>
         <div className={s.story}>
-          <p>En Redmix, quien pide precio por WhatsApp ya lleva el producto elegido en el mensaje.</p>
+          <p>En Redmix, el cliente puede pedir presupuesto desde la portada. Si consulta desde una ficha, el mensaje de WhatsApp ya incluye el producto.</p>
           <a className={s.textLink} href={base+"/casos-de-exito/"+project.toLowerCase()+"/"}>Ver el caso de {project}</a>
         </div>
       </div>
     </div>
-    <div className={s.compare} onPointerDown={e=>{e.currentTarget.dataset.touched="true"}} onKeyDown={e=>{e.currentTarget.dataset.touched="true"}}>{content}<dialog className={s.zoom} data-mobile={phone} ref={dialog} aria-label={project+" en pantalla completa"} onClose={()=>expand(false)}>{expanded&&content}</dialog></div></div></section>
+    <div className={s.compare} onPointerDown={e=>{e.currentTarget.dataset.touched="true"}} onKeyDown={e=>{e.currentTarget.dataset.touched="true"}}>{content}<dialog className={s.zoom} ref={dialog} aria-label={project+" en pantalla completa"} onClose={()=>expand(false)}>{expanded&&content}</dialog></div></div></section>
 }
 const choices=[
   [problems[0],"Mostrá la calidad de tu trabajo","Renovamos la portada con tus mejores proyectos y contamos qué resolviste en cada uno. Así, quien llega por primera vez tiene motivos para elegirte.","imagen"],

@@ -39,6 +39,7 @@ test("Rediseño explica el beneficio y presenta los clientes como ejemplos",asyn
  const html=await page("rediseno-web");
  const section=html.split('id="redmix"')[1].split("</section>")[0];
  assert.match(section,/¿Es fácil pedirte presupuesto\?[\s\S]*Quiero que revisen mi web[\s\S]*Un ejemplo de Ideamos[\s\S]*Redmix/);
+ assert.doesNotMatch(section,/Comparar al mismo tiempo|Mover ambas comparaciones/);
  assert.doesNotMatch(section,/ALMAT|almat-antes|Boceto|H21|¿Dónde pido el hormigón/);
  assert.match(html,/¿Qué querés mejorar en tu web\?/);
 });
