@@ -224,3 +224,15 @@
   @keyframes focusIn{from{translate:0 24px;opacity:.6}to{translate:0 0;opacity:1}}
  }
 }
+
+.story[data-project] .director h2{margin-bottom:clamp(24px,2.5vw,42px)}
+.story[data-project] .direction summary{padding-block:21px}
+.story[data-project] .direction p{font-size:17px;line-height:1.58;margin-bottom:26px}
+@media(max-width:760px){
+ .story[data-project] .director{padding-block:64px}
+ .story[data-project] article>h2{margin-bottom:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .story[data-project] .direction[open] p{animation:unveil .36s ease-out}
+ @keyframes unveil{from{opacity:.4;translate:0 8px}}
+}

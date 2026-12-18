@@ -835,3 +835,6 @@
   @keyframes demoIn{from{translate:0 28px}to{translate:0 0}}
  }
 }
+
+.sector[data-sector] .solutions .inner>h2+.steps{margin-top:clamp(32px,4vw,68px)}
+.sector[data-sector] .insight h2+details{margin-top:30px}

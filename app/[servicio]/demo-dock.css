@@ -1,6 +1,6 @@
 /* Mantener libres los campos del simulador durante la edición. */
 @media(max-width:960px){
-  body[data-ads-calculator] .floating-whatsapp:not([popover]){
+  body[data-service-demo] .floating-whatsapp:not([popover]){
     inset:8px 80px auto auto;
     width:44px;height:44px;
   }

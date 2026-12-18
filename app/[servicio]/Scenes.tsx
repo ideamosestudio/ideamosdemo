@@ -2,6 +2,7 @@
 import ModelView from "../../components/ModelView";
 import { useState, useEffect } from "react";
 import s from "./scenes.module.css";
+import agenda from "./agenda.module.css";
 const src = (file: string) => (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/media/servicios/" + file + ".webp";
 export function Tabs({
   items,
@@ -356,8 +357,8 @@ export function Curve({ values, label }: { values: number[]; label: string }) {
     </svg>
   );
 }
-export function Calendar() {
-  const [clinic,mode]=useState(1);
+export function Calendar({single=false}:{single?:boolean}) {
+  const [clinic,mode]=useState(single?0:1);
   const [type, pick] = useState(0),
     [day, date] = useState(0),
     [slot, set] = useState(""),
@@ -375,10 +376,16 @@ export function Calendar() {
   const zone=branch?"Recoleta":main;
   const slots = branch ? (doctor?["16:00","18:30"]:["08:30","13:45"]):doctor ? ["15:15", "17:45"] : first;
   return (
-    <div className={s.agenda}>
-      <small>Agenda de prueba. No ingreses datos de pacientes.</small>
+    <div className={agenda.book}>
+      <div className={agenda.title}>
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <rect x="4" y="7" width="30" height="28" rx="5"/><path d="M4 16h30M12 4v7m14-7v7M11 22h2m5 0h2m-9 6h2"/>
+          <circle cx="30" cy="29" r="9" fill="#ff7828"/><path d="M26 29l3 3 5-6"/>
+        </svg>
+        <div><small>Agenda de ejemplo</small><strong>Elegí tu turno</strong></div>
+      </div>
       <Tabs items={["Consultorio","Clínica"]} label="Tipo de atención" index={clinic} onPick={i=>{mode(i);pick(0);filter(0);assign(0);chooseBranch(0);confirm(false);set("")}}/>
-      {clinic===0?<strong>Medicina familiar · Dra. Acosta · Belgrano · Abril de 2027</strong>:<>
+      {clinic===1&&<div className={agenda.filters}>
       <label>
         Especialidad
         <select
@@ -402,7 +409,7 @@ export function Calendar() {
         <select value={coverage} onChange={e=>{filter(+e.target.value);assign(+e.target.value===2?1:0);set("");confirm(false)}}>
           <option value="0">Particular</option><option value="1">Plan A · Ejemplo</option><option value="2">Plan B · Ejemplo</option>
         </select></label><label>
-        Profesional · Directorio ficticio
+        Profesional
         <select
           value={doctor}
           onChange={(e) => {
@@ -419,19 +426,19 @@ export function Calendar() {
         </select>
       </label>
       <label>Sede<select value={branch} onChange={e=>{chooseBranch(+e.target.value);set("");confirm(false)}}><option value="0">{main}</option><option value="1">Recoleta</option></select></label>
-      <b>{names[type][doctor]} · {name}</b>
-      <span>{zone} · Abril 2027 · Agenda de ejemplo</span>
-       </>}
-      <Tabs
-        label="Día disponible"
-        items={["Lun 05", "Mar 06", "Mié 07", "Jue 08", "Vie 09"]}
-        index={day}
-        onPick={(i) => {
-          confirm(false);
-          date(i);
-          set("");
-        }}
-      />
+      </div>}
+      <div className={agenda.profile}>
+        <div aria-hidden="true">{names[type][doctor].split(" ")[1][0]}</div>
+        <div><b>{names[type][doctor]}</b><span>{name} · {zone}</span></div>
+      </div>
+      <strong>Abril de 2027</strong>
+      <div className={agenda.week} role="group" aria-label="Día disponible">
+        {["Lun","Mar","Mié","Jue","Vie"].map((label,i)=>
+          <button type="button" key={label} aria-pressed={day===i} onClick={()=>{confirm(false);date(i);set("")}}>
+            {label}<b>{i+5}</b>
+          </button>)}
+      </div>
+      <strong>Horarios disponibles</strong>
       <Tabs
         label="Horario"
         items={slots}
@@ -441,17 +448,11 @@ export function Calendar() {
           set(slots[i]);
         }}
       />
-      <output>
-        {slot
-          ? names[type][doctor] + " · " + name +
-            " en " +
-            zone +
-            " · " +
-            (day + 5) +
-            " de abril a las " +
-            slot +
-            (confirmed ? ". Turno confirmado en la demo." : ". Pendiente de confirmación por recepción.")
-          : "Elegí un día y un horario para ver el próximo paso."}
+      <output className={agenda.ticket} data-ready={confirmed} aria-live="polite">
+        {slot?<><small>{confirmed?"Confirmado en la demo":"Solicitud para recepción"}</small>
+          <b>{day+5} de abril · {slot} h</b>
+          <span>{names[type][doctor]} · {zone} · {["Particular","Plan A","Plan B"][coverage]}</span>
+          {!confirmed&&<span>Recepción confirma la disponibilidad.</span>}</>:"Elegí un horario para ver qué recibe tu equipo."}
       </output>
       {slot && (
         <button
@@ -463,7 +464,7 @@ export function Calendar() {
           {confirmed ? "Elegir otro turno" : "Confirmar turno de prueba"}
         </button>
       )}
-      <p>Simulación sin reserva real ni datos personales.</p>
+      <p>Es una simulación. No se reserva un turno real.</p>
     </div>
   );
 }

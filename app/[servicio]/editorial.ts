@@ -37,8 +37,8 @@ export const editorial = {
   },
   salud: {
     label: "Simulá un turno",
-    hook: "Cómo pedir turno desde el celular.",
-    copy: "Elegí la especialidad, la sede y el horario. Vas a ver el pedido de turno tal como lo recibiría el equipo de recepción.",
+    hook: "De la búsqueda al turno.",
+    copy: "Probá la agenda como paciente. Elegí un horario y mirá qué información recibe tu equipo para confirmar el turno.",
     logos: ["logo-original", "logo-blanco", "uba", "ivess", "santillana", "macba"],
     voice: 4,
     today: ["Consultorio individual", "Centro con varias especialidades", "Clínica con varias sedes"],

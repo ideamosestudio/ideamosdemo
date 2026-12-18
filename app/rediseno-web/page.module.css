@@ -654,7 +654,7 @@
 .page .stories article>a{margin-top:22px}
 
 @media(max-width:850px){
- .storyHead{align-items:flex-start;flex-direction:column;gap:12px}
+ .storyHead{align-items:flex-start;flex-direction:column;gap:24px}
  .clientPicker{gap:20px;flex-wrap:wrap;row-gap:0}
  .clientPicker label{font-size:clamp(14px,4vw,17px)}
 }

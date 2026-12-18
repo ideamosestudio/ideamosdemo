@@ -325,3 +325,23 @@
 .lab[data-kind=ads] .balance .forecast meter{accent-color:#ff792e}
 .lab[data-kind=ads] .balance .forecast meter::-webkit-meter-optimum-value{background:#ff792e}
 .lab[data-kind=ads] .parameters .costs[open]+small{display:none}
+.lab[data-kind=salud]>div{align-items:start;gap:clamp(32px,5vw,92px)}
+.lab[data-kind=salud] details>summary{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding-block:22px;list-style:none;cursor:pointer;text-align:left
+}
+.lab[data-kind=salud] summary::-webkit-details-marker{display:none}
+.lab[data-kind=salud] details>summary:after{
+ content:"";width:30px;height:30px;border-radius:50%;flex:none;
+ background:linear-gradient(#a63a00 0 0) center/13px 2px no-repeat,linear-gradient(#a63a00 0 0) center/2px 13px no-repeat,#f6e6d9
+}
+.lab[data-kind=salud] details[open]>summary:after{background-size:13px 2px,0 0}
+.lab[data-kind=salud] details p{font:16px/1.55 Arial;margin:0 0 12px}
+.lab[data-kind=salud]>div>div:first-child>a{display:inline-flex;align-items:center;padding:15px 23px;background:#ff772b;color:#101010;border-radius:40px;font:16px var(--face)}
+@media(max-width:850px){
+ .lab[data-kind=salud]>div{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .lab[data-kind=salud]>div>div:first-child{display:contents}
+ .lab[data-kind=salud]>div>div:first-child>:is(a,details){order:2;align-self:stretch}
+ .lab[data-kind=salud]>div>div:first-child>a{align-self:start}
+ .lab[data-kind=salud]>div>div:last-child{margin-top:28px}
+}

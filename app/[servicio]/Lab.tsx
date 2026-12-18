@@ -10,7 +10,7 @@ import ContactLeadForm from "../../components/ContactLeadForm";
 import { Calendar, SeoCheck } from "./Scenes";
 import { editorial } from "./editorial";
 import s from "./lab.module.css";
-import "./ads-dock.css";
+import "./demo-dock.css";
 import p from "./page.module.css";
 
 const money = (n: number) => "$ " + n.toLocaleString("es-AR", { maximumFractionDigits: 2 });
@@ -764,14 +764,14 @@ export function Lab({ art }: { art: string }) {
   const tool = tools[kind];
   const story = editorial[kind];
   useEffect(()=>{
-    if(kind!=="ads" || !window.IntersectionObserver) return;
+    if(!window.IntersectionObserver) return;
     const lab=document.getElementById("prueba");
     if(!lab) return;
     const observer=new IntersectionObserver(([entry])=>{
-      document.body.toggleAttribute("data-ads-calculator",entry.isIntersecting);
+      document.body.toggleAttribute("data-service-demo",entry.isIntersecting);
     });
     observer.observe(lab);
-    return ()=>{observer.disconnect();document.body.removeAttribute("data-ads-calculator")};
+    return ()=>{observer.disconnect();document.body.removeAttribute("data-service-demo")};
   },[kind]);
   if (!tool) return null;
   if(kind==="ads") return (
@@ -806,9 +806,7 @@ export function Lab({ art }: { art: string }) {
         {kind === "inmobiliarias" ? (
           <Search />
         ) : kind === "salud" ? (
-          <div className={s.card}>
-            <Calendar />
-          </div>
+          <Calendar />
         ) : kind === "sistemas" ? (
           <Board />
         ) : kind === "seo" ? (

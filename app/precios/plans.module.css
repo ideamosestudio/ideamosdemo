@@ -192,3 +192,5 @@
 }
 .page .sheet details[open] li{padding:11px 0;line-height:1.5}
 .page .sheet details[open] li+li{border-top:1px solid #ffffff1c}
+
+.page .lineup article p{margin-block:clamp(12px,1vw,18px) clamp(16px,1.6vw,26px);line-height:1.4}

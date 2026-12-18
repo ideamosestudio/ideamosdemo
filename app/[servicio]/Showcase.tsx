@@ -1,9 +1,9 @@
 "use client";
 import { useState } from "react";
-import { Store, Property, Intelligence, Curve } from "./Scenes";
+import { Calendar, Store, Property, Intelligence, Curve } from "./Scenes";
 import s from "./showcase.module.css";
 
-const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const flow = {
   ads: [
     [
@@ -157,19 +157,7 @@ function Walk({ kind }: { kind: keyof typeof flow }) {
 }
 export default function Showcase({ art }: { art: string }) {
   if (art === "inmobiliarias") return <Property />;
-  if (art === "salud")
-    return (
-      <div className={s.photo} data-photo="1" style={{background:"url("+base+"/media/servicios/consulta.webp) center / cover"}}>
-        <div>
-          <small>Consultorio · Ejemplo</small>
-          <strong>Medicina familiar</strong>
-          <span>Belgrano · Atención presencial</span>
-          <a href="#prueba">
-            Ver horarios
-          </a>
-        </div>
-      </div>
-    );
+  if (art === "salud") return <Calendar single/>;
   return (
     <div className={s.stage} data-scene={art}>
       <div className={s.screen}>

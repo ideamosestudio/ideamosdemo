@@ -28,3 +28,8 @@
 @media(max-width:800px){
  [data-art] ~ .open.open{left:50%;translate:-50% 0;white-space:nowrap}
 }
+.content{display:contents}
+.dialog[data-demo=salud]>div{display:flex;flex-direction:column;max-height:89dvh;padding:12px}
+.dialog[data-demo=salud] .content{display:block;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 2px 66px}
+.dialog[data-demo=salud] .close{flex:none}
+@media(max-width:480px){.dialog[data-demo=salud]>div{padding-inline:8px}}

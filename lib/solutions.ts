@@ -68,7 +68,7 @@ export const solutions:Solution[]=[
 {
  slug:"diseno-web-para-medicos-y-clinicas",art:"salud",parent:"web",title:"Diseño web para",accent:"médicos y clínicas",
  description:"Diseño de sitios para médicos, consultorios y clínicas. Presentá profesionales, especialidades, sedes y formas de pedir turno desde el celular.",
- opening:"¿Qué necesita saber un paciente para pedir turno?",promise:"Menos llamadas para coordinar turnos.",intro:"Tus pacientes pueden consultar coberturas, elegir profesional y pedir turno desde el celular.",action:"Consultar por mi centro",
+ opening:"¿Qué necesita saber un paciente para pedir turno?",promise:"Que pedir turno sea fácil, incluso fuera de horario.",intro:"Diseñamos tu web para que te encuentren en Google, revisen su cobertura y pidan turno desde el celular. Tu equipo recibe la solicitud con los datos que necesita.",action:"Consultar por mi centro",
  demo:"Un acceso distinto para cada consulta.",prompt:"Elegí un recorrido de ejemplo. Esta demostración no reserva turnos ni pide información personal.",
  options:[
  ["Primera visita","Especialidad y profesional","La persona puede leer la presentación profesional, consultar las modalidades y acceder a la agenda correspondiente."],
@@ -81,7 +81,7 @@ export const solutions:Solution[]=[
  ["Qué datos pedir","En el contacto general evitamos solicitar diagnósticos, estudios o historias clínicas. Definimos con el centro el canal adecuado para información sensible."]
  ],
  cases:[["dra-vanesa-klimaszewski","Dra. Vanesa Klimaszewski","Trayectoria, atención en medicina familiar y diabetología, y acceso para coordinar una consulta.","https://doctoravanesaklima.com.ar/"],["psicoterapia-pyp","Psicoterapia P&P","El equipo explica cómo funciona la atención online en español y cómo dar el primer paso.","https://psicoterapiapyp.com/"]],
- context:"Un consultorio y un equipo de profesionales.",faq:[
+ context:"Dos formas de acercarte a tus pacientes.",faq:[
  ["¿Cómo me encuentran los pacientes de cada sede?", "Cada sede puede tener una página con dirección, mapa, especialidades y horarios reales. Contrastamos esos datos con el Perfil de Empresa de Google y vinculamos el canal de turnos correspondiente."],
  ["¿Qué datos conviene pedir para reservar?", "Para coordinar, priorizamos sede, horario y contacto. Evitamos pedir diagnósticos o estudios en formularios comerciales. Si hay que intercambiar documentación, definimos con el centro un canal adecuado."],
  ["¿Puedo seguir usando mi agenda actual?","Sí, si ofrece un enlace de reserva podemos dirigir a cada profesional a su agenda. Para mostrar disponibilidad en la web necesitamos verificar la integración con el proveedor."],

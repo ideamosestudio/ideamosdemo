@@ -82,3 +82,17 @@ details.fold[data-deeper][open]>summary:focus-visible{outline:3px solid #b53b00;
  .fold[open]>:is(aside,section,div){animation:unfold .36s ease-out}
 }
 @keyframes unfold{from{opacity:.45;translate:0 6px}}
+
+details.fold[data-deeper]>summary:after{
+ width:36px;height:36px;border-radius:50%;
+ background-size:14px 2px,2px 14px;background-color:#201b150a
+}
+details.fold[data-deeper][open]>summary:after{background-size:14px 2px,0 0;background-color:#fff0e7}
+@media(max-width:760px){
+ details.fold[data-deeper]>summary{padding:24px 6vw;gap:20px;line-height:1.33}
+}
+@media(prefers-reduced-motion:no-preference){
+ details.fold[data-deeper]>summary,details.fold[data-deeper]>summary:after{
+ transition:background-color .25s,background-size .25s
+ }
+}

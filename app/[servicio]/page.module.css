@@ -677,14 +677,29 @@
 @media(max-width:800px){.page .campaign .wrap{grid-template-columns:100%}}
 .page .campaign{scroll-margin-top:80px}
 @media(max-width:800px){
-  .page[data-service=inmobiliarias] .work{
+  .page:is([data-service=inmobiliarias],[data-service=salud]) .work{
     padding-block:clamp(68px,12vw,96px);
   }
-  .page[data-service=inmobiliarias] .work .pair[data-portfolio]{
+  .page:is([data-service=inmobiliarias],[data-service=salud]) .work .pair[data-portfolio]{
     display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(60px,10vw,80px);
     margin:clamp(36px,10vw,56px) 0 0;padding:0;overflow:visible;width:100%;
   }
-  .page[data-service=inmobiliarias] .work .pair[data-portfolio]>a[data-work]{
+  .page:is([data-service=inmobiliarias],[data-service=salud]) .work .pair[data-portfolio]>a[data-work]{
     grid-column:1;width:100%;min-width:0;padding-top:0;
   }
+}
+.page[data-service=salud] .work .studyLink{margin-top:40px}
+.page[data-service=salud] .hero.hero .wrap .promise{line-height:1.22;text-wrap:balance}
+.page[data-service=salud] .hero.hero .wrap .promise+p{max-width:48ch}
+.page[data-service=salud] .hero .plate{overflow:hidden}
+.page[data-service=salud] .decision .proposal{padding:clamp(26px,3.4vw,56px)}
+.page[data-service=salud] .decision .proposal p{margin-block:18px 30px;line-height:1.58}
+@media(max-width:800px){
+  .page[data-service=salud] .hero.hero .plate{margin-top:24px}
+  .page[data-service=salud] .hero.hero .wrap{padding-top:46px}
+  .page[data-service=salud] .decision.decision,.page[data-service=salud] section[data-kind=salud]{padding-block:68px}
+  .page[data-service=salud] .work .pair>a:nth-child(2){margin-top:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .page[data-service=salud] .hero .plate img{animation:arrive 1.6s cubic-bezier(.16,.7,.3,1) backwards}
 }
