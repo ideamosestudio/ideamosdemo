@@ -1,7 +1,8 @@
 "use client";
+import {resultArt} from "./results";
 import {signal} from "../../lib/measurement";
 import { Fragment, useRef, useState, useEffect } from "react";
-import { getProfile, timing, profileKey, serviceGroups, prompts } from "./profiles";
+import { projectBriefs, getProfile, timing, profileKey, serviceGroups, prompts } from "./profiles";
 import { advice } from "./advice";
 import projects from "./projects.json";
 import { selection, guides, offers } from "./catalog";
@@ -71,6 +72,16 @@ const artwork: Record<string,[string,string]> = {
   "presupuestos-app": ["presupuestos-app", "#d74b3a"],
 };
 const commercialCopy:Record<string,[string,string]>={
+  almat:["¿Tus clientes necesitan ver el resultado?","Contanos qué fabricás a medida y qué datos necesitás para cotizar una instalación."],
+  redmix:["¿Qué necesitás para cotizar una entrega?","Contanos qué materiales vendés y hasta dónde llegás. Definamos qué datos pedir al comprador."],
+  cylsa:["¿Cómo buscan tus productos?","Podemos ordenar tu catálogo por medida, aplicación o código para que te pidan la pieza correcta."],
+  "krk-latinoamericana":["¿Vendés productos y proyectos?","Contanos qué necesita cada comprador y a quién debería llegar su consulta."],
+  "mr-ingenieria-estructural":["¿Qué tipo de proyectos buscás?","Elegí qué experiencia mostrar para que un cliente pueda evaluar tu estudio y pedir una propuesta."],
+  "raisa-joyas":["¿Qué necesita ver quien te compra?","Definamos cómo mostrar las variantes de tu producto y resolver el pago y la entrega."],
+  "el-pampa-hogar":["¿Cómo eligen entre tus modelos?","Veamos qué necesita comparar tu cliente antes de sumar un producto al carrito."],
+  "vanesa-klimaszewski":["¿Cómo querés recibir los turnos?","Indicá cómo organizás las consultas y qué necesita saber el paciente antes de pedir una cita."],
+  exelsia:["¿Qué podrían resolver solos tus clientes?","Contanos qué información te piden a diario y dónde la guarda tu equipo."],
+  bogan:["¿Qué encargos querés conseguir?","Definamos cómo mostrar tus trabajos y qué preguntar para poder cotizar el siguiente."],
   rediseno:["¿Qué querés mejorar en tu web?","Contanos dónde se frenan tus clientes. Te proponemos qué cambiar primero y qué conviene conservar."],
   industrial:["¿Qué necesitás para cotizar?","Elegí qué datos querés recibir con cada pedido y cómo deberían llegar a ventas."],
   metalurgicas:["¿Qué trabajos querés recibir?","Definí qué procesos ofrecés y qué datos necesitás para evaluar un pedido."],
@@ -90,12 +101,14 @@ const commercialCopy:Record<string,[string,string]>={
 };
 const isDemo = (id: string) =>
   id.includes("demo") || ["aurea-propiedades", "ideamos-inmobiliarias-app"].includes(id);
-export default function Studio({ topic, context = topic, selectedPlan, onProposal }: {
+export default function Studio({ topic, context = topic, selectedPlan, onProposal, editorial=false }: {
+  editorial?:boolean;
   topic: string; context?: string; selectedPlan?: number|null;
   onProposal?: (index:number|null,summary:string)=>void;
 }) {
   const appliedPlan=useRef<number|null>(null);
   const guided=topic==="pymes"&&!!onProposal;
+  const styled=guided||editorial;
   const [second, pick] = useState(topic === "rediseno");
   const viewer = useRef<HTMLDialogElement>(null);
   const [view, setView] = useState<"web" | "mobile" | null>(null);
@@ -105,13 +118,14 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
   const [name, id, story] = projects[key];
   const [mobile, tint] = artwork[id] ?? [];
   const demo = isDemo(key);
-  const [service, choose] = useState(profileKey(guides[context] ?? context));
+  const customBrief = editorial ? projectBriefs[topic] : undefined;
+  const [service, choose] = useState(customBrief ? topic : profileKey(guides[context] ?? context));
   const [kind] = selection(service);
   const [scope, setScope] = useState(-1);
   const [step, move] = useState(0);
   const [note, write] = useState("");
   const unsure = "Todavía no lo sé";
-  const profile = getProfile(service)!;
+  const profile = (service===topic && customBrief) || getProfile(service)!;
   const bespoke = !!profile?.scope;
   const fields = [...(profile?.fields ?? []), timing];
   const [answers, answer] = useState<Record<string, string>>({});
@@ -189,11 +203,11 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
   ];
   const [edit,setEdit]=useState<{original:string;value:string}>();
   const [reference,include]=useState(false);
-  const referenceName = guided ? preview[0] : name;
+  const referenceName = styled ? preview[0] : name;
   const original = [
     "Hola, Ideamos. Quisiera pedir un presupuesto para este proyecto.",
     solution,
-    reference?"Me interesa "+(guided?"la web de ":demo?"la propuesta de ":"el proyecto de ")+referenceName+" como referencia.":"",
+    reference?"Me interesa "+(editorial?"":demo?"la propuesta de ":"el proyecto de ")+referenceName+" como referencia.":"",
     ...choices,
     plan ? price + " (orientativo)" : "",
     "¿Me confirman el precio y el plazo?",
@@ -204,6 +218,8 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
   const reason = !uncertain
     ? (
         {
+          almat:"Tu equipo puede preparar una propuesta con la referencia que eligió el cliente.",
+          redmix:"Ventas recibe el material solicitado y el lugar de la obra.",
           salud: "Así cada paciente sabe quién lo atiende y cómo confirmar su turno.",
           inmobiliarias: "El asesor recibe la referencia de la propiedad junto con el mensaje.",
           industrial: "Ventas recibe el producto y los datos que necesita para cotizar.",
@@ -286,7 +302,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
       target.removeEventListener("change", mark, true);
     };
   }, [topic]);
-  const Footer = guided ? ResultActions : Fragment;
+  const Footer = styled ? ResultActions : Fragment;
   const [failed, error] = useState(false);
   function switchView(next: boolean) {
     result(next);
@@ -307,7 +323,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
     });
   }
   return (
-    <div className={s.studio} data-studio={topic} id="propuesta-inicial">
+    <div className={s.studio} data-studio={topic} data-edition={editorial||undefined} id="propuesta-inicial">
       <div className={s.spread}>
         <div className={s.ambient} aria-hidden="true" style={{backgroundColor:tint}}/>
         <div className={s.copy}>
@@ -393,6 +409,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
         }}>
           <img
             key={id}
+            width="1200" height="833"
             src={path(id)}
             srcSet={path(id, false) + " 480w, " + path(id) + " 1200w"}
             sizes="(max-width:760px) 90vw, 52vw"
@@ -405,7 +422,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
       <dialog
         data-lenis-prevent=""
         ref={dialog}
-        className={s.box} data-recommendation={guided && ready || undefined}
+        className={s.box} data-recommendation={styled && ready || undefined}
         aria-labelledby="propuesta-titulo"
         onClose={() => {
           if (!ready && navigator.doNotTrack !== "1")
@@ -418,19 +435,19 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
         }}
       >
         <div className={s.bar}>
-          <span className={s.label}>{ready ? "Te recomendamos" : "Ideamos"}</span>
+          <span className={s.label}>{ready ? "Te recomendamos" : editorial ? "Tu propuesta" : "Ideamos"}</span>
           <button type="button" onClick={() => dialog.current?.close()}>
-            Cerrar{guided && ready && <ResultIcon name="close"/>}
+            Cerrar{styled && ready && <ResultIcon name="close"/>}
           </button>
         </div>
         <div className={s.body} data-result={ready} data-plan-name={plan?.name||"a medida"}>
-          {ready && guided ? (
+          {ready && styled ? (
             <div className={s.verdict} data-long={solution.length > 17}>
               <div>
                 <h2 id="propuesta-titulo" tabIndex={-1}>{solution}</h2>
                 {plan && <strong>{price}</strong>}
               </div>
-              <img width="432" height="432" alt="" src={(process.env.NEXT_PUBLIC_BASE_PATH ?? "")+"/media/portadas/brujula-pyme.webp"}/>
+              <img width="432" height="432" alt="" src={guided?resultArt("pymes"):resultArt(service)}/>
             </div>
           ) : <h2 id="propuesta-titulo" tabIndex={-1}>
             {ready ? solution : current.text}
@@ -451,6 +468,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                     integration(false);
                   }}
                 >
+                  {customBrief && <option value={topic}>{customBrief.title}</option>}
                   {Object.entries(serviceGroups).map(([group, ids]) => (
                     <optgroup label={group} key={group}>
                       {ids.map((id) => (
@@ -538,10 +556,10 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
             <>
               <p>{detail}</p>
               <div className={s.quote}>
-                <strong>{guided ? "Para definir el presupuesto" : price}</strong>
+                <strong>{styled ? "Para definir el presupuesto" : price}</strong>
                 <p>{next}</p>
                 <details>
-                  <summary>{note.trim() ? "Editar mi comentario" : guided ? "Agregar un dato (opcional)" : "Responder ahora (opcional)"}</summary>
+                  <summary>{note.trim() ? "Editar mi comentario" : styled ? "Agregar un dato (opcional)" : "Responder ahora (opcional)"}</summary>
                   <label>
                     Sumá un dato para cotizar. Evitá información privada.
                     <textarea maxLength={280} value={note} onChange={(e) => write(e.target.value)} rows={3} />
@@ -550,7 +568,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                 </details>
               </div>
               <details className={s.answers}>
-                <summary>{guided && <ResultIcon name="list"/>}Mis respuestas y ejemplo visual</summary>
+                <summary>{styled && <ResultIcon name="list"/>}Mis respuestas y ejemplo visual</summary>
                 {reason && <p>{reason}</p>}
                 <ul>
                   {choices.map((item) => (
@@ -567,7 +585,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                 </figure>}
               </details>
               <details className={s.answers}>
-                <summary>{guided ? <><ResultIcon name="chat"/>Editar mensaje de WhatsApp</> : "Personalizar el mensaje de WhatsApp"}</summary>
+                <summary>{styled ? <><ResultIcon name="chat"/>Editar mensaje de WhatsApp</> : "Personalizar el mensaje de WhatsApp"}</summary>
                 <label className={s.check}><input type="checkbox" checked={reference} onChange={e=>include(e.target.checked)}/>Mencionar {referenceName} como referencia</label>
                 <label>Tu consulta<textarea rows={6} maxLength={1500} style={{display:"block",width:"100%",padding:12,fontSize:16,color:"#171717",background:"#fff",border:"1px solid #999",borderRadius:8}} value={message} onChange={e=>setEdit({original,value:e.target.value})}/></label>
                 <small>Si cambiás la referencia o tus respuestas se vuelve a preparar la consulta. El PDF conserva las respuestas originales.</small>
@@ -586,7 +604,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
               </a>
               <div className={s.bar}>
                 <button type="button" onClick={() => switchView(false)}>
-                  {guided && <ResultIcon name="edit"/>}Cambiar respuestas
+                  {styled && <ResultIcon name="edit"/>}Cambiar respuestas
                 </button>
                 <button
                   type="button"
@@ -600,7 +618,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                     }
                   }}
                 >
-                  {guided && <ResultIcon name="save"/>}Guardar PDF
+                  {styled && <ResultIcon name="save"/>}Guardar PDF
                 </button>
               </div>
               </Footer>

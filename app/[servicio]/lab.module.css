@@ -223,3 +223,19 @@
 }
 .brief .email[open] form{display:grid;gap:16px}
 .brief .message[open]{line-height:1.65;white-space:pre-line}
+
+.lab[data-kind]{padding-block:clamp(76px,8vw,132px)}
+.lab[data-kind]>div>div:first-child h2{letter-spacing:-.04em;line-height:1.07;text-wrap:balance;margin:22px 0 20px}
+.lab[data-kind]>div>div:first-child h2+p{max-width:42ch;line-height:1.55;text-wrap:pretty}
+.lab[data-kind] .card :is(input:not([type=range],[type=checkbox],[type=radio]),select,textarea){font-size:16px}
+.lab[data-kind] .card select :is(option,optgroup){background:#fff;color:#151515;color-scheme:only light}
+@media(max-width:800px){
+ .lab[data-kind]{padding-block:56px}
+ .lab[data-kind]>div>div:first-child h2{margin:16px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .lab[data-kind]>div>div:nth-child(2){animation:labIn linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
+  @keyframes labIn{from{translate:0 26px}to{translate:0 0}}
+ }
+}

@@ -188,7 +188,11 @@ export default async function Sector(props:Props){
       <section id="demo" className={s.demo}>
         <div className={s.split}>
           <div>
-            <p className={s.rubric}>Demostración interactiva</p>
+            <p className={s.rubric}>{
+              {metalurgicas:"Pedido de corte",constructoras:"Portfolio de obra",logistica:"Cotizador de envíos",
+              "empresas-de-ingenieria":"Proyecto por etapas","proveedores-industriales":"Catálogo mayorista",
+              "fabricantes-de-maquinaria":"Repuestos en 3D"}[slug]
+            } · Demo</p>
             <h2>{copy.demo}</h2>
             <p>{copy.prompt}</p>
             {slug!=="fabricantes-de-maquinaria" && <small>Ejemplo ilustrativo. No se envían datos.</small>}

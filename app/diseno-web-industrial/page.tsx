@@ -99,7 +99,7 @@ export default function IndustrialPage() {
         <div className={s.wrap}>
           <div>
             <p className={s.label}>SEO para empresas industriales</p>
-            <h2>Tu cliente conoce la pieza. ¿Ya te conoce a vos?</h2>
+            <h2>¿Te encuentran por lo que fabricás?</h2>
             <p className={s.body}>Un comprador busca por medida, por material o por uso. Diseñamos cada ficha para que llegue a la pieza correcta.</p>
             <a className={s.link} href={asset("/agencia-posicionamiento-seo/")}>Cómo trabajamos el SEO</a> <a className={s.link} href="#proyectos">Ver proyectos industriales</a>
           </div>
@@ -116,7 +116,7 @@ export default function IndustrialPage() {
         <div className={s.wrap}>
           <div>
             <p className={s.label}>Catálogo técnico interactivo</p>
-            <h2>La diferencia entre “¿precio?” y un pedido que podés cotizar.</h2>
+            <h2>De «¿cuánto sale?» a un pedido completo.</h2>
             <p className={s.body}>Cambiá el largo, el material o la cantidad y leé el pedido que recibiría ventas.</p>
             <p className={s.note}>Producto ficticio. La consulta no se envía.</p>
           </div>
@@ -126,7 +126,7 @@ export default function IndustrialPage() {
       <More label="Comparar catálogo, tienda B2B y web de servicios"><section className={s.options} id="opciones">
         <div className={s.wrap}>
           <p className={s.label}>Cómo elegir</p>
-          <h2>¿Qué web va con tu negocio?</h2>
+          <h2>¿Qué necesita tu comprador?</h2>
           <div className={s.choices}>
             {options.map(option => <Surface key={option.kind} href={option.href}>
               <picture>

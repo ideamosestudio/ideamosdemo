@@ -13,6 +13,17 @@ function profile(
 ): Profile {
   return { title, example, scope, fields: rows.map((row) => row.split("|")) };
 }
+// Standalone briefs on project pages. Keep the main service menu unchanged.
+export const projectBriefs:Partial<Record<string, Profile>> = {
+  almat:profile("Web para productos a medida","almat",
+    "Mostrá trabajos instalados y pedí las medidas junto con la consulta.",
+    "Producto|Aberturas|Muebles|Revestimientos|Otros productos",
+    "Pedido|Medidas y cantidad|Fotos del espacio|Visita para medir"),
+  redmix:profile("Web para materiales de obra","redmix",
+    "Presentá cada material con su zona de entrega y una forma de pedir precio.",
+    "Suministro|Solo materiales|Materiales y entrega|Materiales y servicio en obra",
+    "Cobertura|Una ciudad|Varias localidades|Varias provincias"),
+};
 const deadline =
   "Plazo deseado|A definir|En un mes|En dos o tres meses|Este semestre";
 const profiles: Record<string, Profile> = {
@@ -189,6 +200,9 @@ export const serviceGroups = {
 };
 
 export const prompts: Record<string, string> = {
+  Producto:"¿Qué fabricás a medida?",
+  Pedido:"¿Qué necesitás para cotizar?",
+  Suministro:"¿Qué ofrecés para la obra?",
   Cartera: "¿Cuántas propiedades publicás?",
   Sucursales: "¿Cuántas oficinas atienden las consultas?",
   Gestión: "¿Dónde administrás las propiedades?",

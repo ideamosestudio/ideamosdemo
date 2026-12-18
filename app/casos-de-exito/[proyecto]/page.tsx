@@ -18,16 +18,16 @@ export const dynamicParams = false;
 export const generateStaticParams = () => studies.map((p) => ({ proyecto: p.slug }));
 type Props = { params: Promise<{ proyecto: string }> };
 const dossier: Record<string,string[]>={
- "krk-latinoamericana":["Dos entradas al catálogo","Industria y transporte de materiales","Clasificar la oferta en dos idiomas","Componentes, ingeniería y menú bilingüe"],
- almat:["Qué cambia al partir del ambiente","Aberturas a medida","Ayudar a elegir sin conocer los perfiles","Galería por ambiente y consulta de presupuesto"],
- redmix:["De la portada al pedido de obra","Hormigón elaborado","Distinguir suministro, traslado y bombeo","Rediseño y consultas por servicio"],
- cylsa:["Una búsqueda para cada vehículo","Neumáticos","Orientar la compra por uso y medida","Catálogo por aplicación y contacto comercial"],
- "mr-ingenieria-estructural":["Cómo documentar el trabajo del estudio","Ingeniería estructural","Explicar la intervención en cada obra","Portfolio técnico y fichas de proyectos"],
- "raisa-joyas":["Dos fotos para elegir una pieza","Joyería","Mostrar el tamaño real antes de comprar","Tienda WooCommerce, productos y carrito"],
- "vanesa-klimaszewski":["De la especialidad al contacto","Medicina familiar y diabetología","Ayudar al paciente a elegir profesional","Perfil, especialidades y solicitud de turno"],
- bogan:["Del espacio completo al acabado","Cocinas a medida","Convertir una referencia visual en un pedido","Galería de ambientes y detalles de fabricación"],
- exelsia:["El límite entre el sitio y la cuenta","Comercio exterior","Separar consultas públicas y operaciones privadas","Portal de clientes y acceso a documentación"],
- "el-pampa-hogar":["Cómo se elige una medida","Descanso y hogar","Ayudar a elegir el colchón según la cama","Tienda WooCommerce, categorías y compra online"]
+ "krk-latinoamericana":["Dos entradas al catálogo","Industria y transporte de materiales","Si alguien busca un repuesto, ¿por qué hacerlo recorrer una planta entera? Separamos las dos consultas desde el inicio.","Componentes, ingeniería y menú bilingüe"],
+ almat:["Qué cambia al partir del ambiente","Aberturas a medida","Mostramos las aberturas instaladas para que el cliente elija por ambiente y pida precio sin conocer los nombres técnicos.","Galería por ambiente y consulta de presupuesto"],
+ redmix:["De la portada al pedido de obra","Hormigón elaborado","Quien pide precio por WhatsApp ya lleva el producto elegido en el mensaje. Ventas puede empezar por la cantidad y la entrega.","Rediseño y consultas por servicio"],
+ cylsa:["Una búsqueda para cada vehículo","Neumáticos","El comprador elige el vehículo y la medida. Así puede consultar por un neumático concreto sin recorrer todo el catálogo.","Catálogo por aplicación y contacto comercial"],
+ "mr-ingenieria-estructural":["Cómo documentar el trabajo del estudio","Ingeniería estructural","Cada obra muestra qué resolvió el estudio. Quien evalúa contratarlo puede encontrar experiencia en un proyecto similar.","Portfolio técnico y fichas de proyectos"],
+ "raisa-joyas":["Dos fotos para elegir una pieza","Joyería","Una foto muestra el detalle y otra, cómo queda puesta la joya. Así el cliente puede comparar tamaños antes de comprar.","Tienda WooCommerce, productos y carrito"],
+ "vanesa-klimaszewski":["De la especialidad al contacto","Medicina familiar y diabetología","El paciente puede comprobar si la médica atiende su consulta y encontrar cómo pedir turno desde el celular.","Perfil, especialidades y solicitud de turno"],
+ bogan:["Del espacio completo al acabado","Cocinas a medida","Una cocina terminada sirve como punto de partida. El cliente puede señalar qué diseño le interesa para pedir una propuesta.","Galería de ambientes y detalles de fabricación"],
+ exelsia:["El límite entre el sitio y la cuenta","Comercio exterior","El cliente que ya opera con la empresa entra a sus documentos. Quien recién la conoce puede consultar por un servicio.","Portal de clientes y acceso a documentación"],
+ "el-pampa-hogar":["Cómo se elige una medida","Descanso y hogar","El comprador parte de la medida de su cama para elegir un colchón compatible y seguir con la compra.","Tienda WooCommerce, categorías y compra online"]
 };
 const prompts:Record<string,string>={
  "krk-latinoamericana":"¿Vendés en más de un idioma?",
@@ -202,7 +202,7 @@ export default async function Page(props: Props) {
           </article>
         )}
         <CaseReading slug={p.slug}/>
-        <Studio topic={p.slug}/>
+        <Studio topic={p.slug} editorial/>
         <nav aria-label="Próximos pasos">
           <h2>{prompts[p.slug]}</h2>
           <div>

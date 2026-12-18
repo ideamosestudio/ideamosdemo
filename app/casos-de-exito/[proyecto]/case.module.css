@@ -198,3 +198,29 @@
   line-height:1.65;
   text-wrap:pretty;
 }
+
+.story[data-project] header h1+p{
+ color:inherit;max-width:42ch;line-height:1.5;text-wrap:pretty;
+ font-size:clamp(17px,1.36vw,21px);margin:22px 0 28px
+}
+.story[data-project] .dossier{padding-block:clamp(32px,3.4vw,52px);background:#111113}
+.story[data-project] .dossier div{padding-left:20px;border-left:1px solid #ffffff38}
+.story[data-project] .dossier dt{margin-bottom:10px;letter-spacing:.13em}
+.story[data-project] .dossier dd{font:700 clamp(17px,1.5vw,23px)/1.26 "Gilroy ExtraBold",Arial;letter-spacing:-.015em}
+.story[data-project] article:first-of-type{padding-block:clamp(76px,8vw,138px)}
+.story[data-project] article:first-of-type p{max-width:52ch;line-height:1.57}
+@media(max-width:660px){
+ .story[data-project] header h1+p{font-size:16px;margin:16px 0 20px}
+ .story[data-project] .dossier{row-gap:20px}
+ .story[data-project] .dossier div{padding-left:14px}
+ .story[data-project] .dossier dt{margin-bottom:5px}
+ .story[data-project] article:first-of-type{padding-block:56px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .story[data-project] .director video,.story[data-project] article:first-of-type>div{
+    animation:focusIn linear both;animation-timeline:view();animation-range:entry 0% entry 65%
+  }
+  @keyframes focusIn{from{translate:0 24px;opacity:.6}to{translate:0 0;opacity:1}}
+ }
+}

@@ -43,7 +43,7 @@ export default function Agreement({ kind }: { kind: string }) {
     )[kind] ?? "brief";
   return (
     <>
-    {kind!=="pymes"&&<Studio topic={kind}/>}
+    {kind!=="pymes"&&<Studio topic={kind} editorial={kind!=="rediseno"}/>}
     <More label="Qué conviene preguntar antes de contratar"><aside className={s.guide} aria-label="Guía de contratación">
       <div>
         <div>

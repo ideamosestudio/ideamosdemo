@@ -6,6 +6,22 @@ export function advice(
   a: Record<string, string>,
   fallback: string,
 ): [string, string] {
+  if (a.Producto && a.Pedido) {
+    const request = a.Pedido === "Visita para medir"
+      ? "Dejá que pidan una visita con su zona y disponibilidad."
+      : a.Pedido === "Fotos del espacio"
+        ? "Invitá a enviar una foto del espacio junto con la referencia elegida."
+        : "Pedí medidas aproximadas y cantidad en la ficha de cada modelo.";
+    return ["Mostrá tus productos instalados para que el cliente pueda elegir por ambiente. "+request,
+      "¿Tenés fotos de trabajos terminados que podamos usar?"];
+  }
+  if (a.Suministro) {
+    const shipping = a.Suministro === "Solo materiales"
+      ? "Informá dónde retirar el pedido y en qué horarios."
+      : "Pedí la ubicación de la obra y la fecha de entrega para calcular el traslado.";
+    return ["Agrupá los materiales por uso y llevá el producto y la cantidad al mensaje de WhatsApp. "+shipping,
+      "¿Qué material y qué zona te interesa destacar?"];
+  }
   if (a.Posventa) {
     const list =
       a["Líneas"] === "Varias familias"

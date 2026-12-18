@@ -245,14 +245,19 @@ export default function Tools() {
     <main id="inicio" data-landing="herramientas" data-tool-name={items[i][0]} data-native-scroll className={s.page}>
       <LandingSignals url={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Estuve usando «"+label+"». ¿Podemos revisar mi caso?")}/>
       <header>
-        <svg className={s.spectrum} viewBox="0 0 640 400" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-          {Array.from({length:42},(_,n)=><path key={n} d={`M-40 ${190+n*3} C150 80 180 ${360-n*6} 352 ${172+n*2} S 539 ${20+n*(3+i)} 700 ${220-n*4}`} stroke={n%8===0?"#ff8848":"#fa6b28"} strokeOpacity={n%8===0?.95:.48} strokeWidth={n%8===0?1.8:.7}/>)}
-        </svg>
+        <img className={s.instrument} key={items[i][0]} width="432" height="432" alt="" src={base+"/media/portadas/ideamos-"+[3,1,0,7,2,5][i]+".webp"}/>
         <small>Herramientas gratuitas de Ideamos</small>
         <h1>
           Ideamos <em>Lab</em>
         </h1>
-        <p className={s.prompt}>¿Qué querés resolver hoy?</p>
+        <p className={s.prompt}>{[
+          "Definí qué debería lograr tu web.",
+          "Detectá qué frena las consultas.",
+          "Calculá cuánto invertir por venta.",
+          "Elegí dónde vender tus productos.",
+          "Medí el tiempo que podés recuperar.",
+          "Revisá si tus clientes te encuentran."
+        ][i]}</p>
         <nav aria-label="Elegir herramienta">
           {items.map(([key, name], n) => (
             <a key={key} id={key} href={"#" + key} aria-current={n === i ? "page" : undefined}>
@@ -358,7 +363,7 @@ export default function Tools() {
         </div>
       </section>
       <div style={{textAlign:"center",padding:"28px 6% 46px",background:"#111"}}><a href="#propuesta-inicial" style={{color:"#ff894e",fontWeight:700}}>Pedir una propuesta para mi empresa</a></div>
-      <Studio key={i} topic="herramientas" context={["pymes", "rediseno", "ads", "woocommerce", "ia", "seo"][i]} />
+      <Studio editorial key={i} topic="herramientas" context={["pymes", "rediseno", "ads", "woocommerce", "ia", "seo"][i]} />
     </main>
   );
 }

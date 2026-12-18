@@ -568,7 +568,7 @@ const examples = {
     ],
   ],
   ads: [
-    "Misma pauta, distinto resultado",
+    "Ejemplo con la misma inversión",
     ["Sin filtrar", "Con seguimiento", "Errores frecuentes"],
     [
       "De 20 mensajes, 12 llegan de zonas sin cobertura. Con $400.000 de pauta, los 8 contactos útiles cuestan $50.000 cada uno.",

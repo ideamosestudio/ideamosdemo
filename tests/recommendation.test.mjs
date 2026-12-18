@@ -69,3 +69,18 @@ test("una migración pide datos de la plataforma y una tienda nueva pide el volu
     /variantes/,
   );
 });
+
+test("las consultas por productos a medida y materiales de obra se adaptan a la empresa", async () => {
+  const { projectBriefs } = await import("../components/studio/profiles.ts");
+  for (const [id, expected] of [["almat", /medidas/i], ["redmix", /retiro|retirar/i]]) {
+    const brief = projectBriefs[id];
+    assert.equal(brief.example, id);
+    const values = Object.fromEntries(brief.fields.map(([key, first]) => {
+      assert.ok(prompts[key]?.endsWith("?"), key);
+      return [key, first];
+    }));
+    const [result, question] = advice(selection(id)[0], -1, values, brief.scope);
+    assert.match(result, expected);
+    assert.ok(question.endsWith("?"));
+  }
+});

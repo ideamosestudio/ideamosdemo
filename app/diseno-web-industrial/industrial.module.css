@@ -805,3 +805,21 @@
 }
 .page .hero .art:after{mask-image:radial-gradient(ellipse closest-side,#000 35%,transparent 100%)}
 .page .sample .magnify{display:block;margin:8px auto 0;border:1px solid currentColor;background:transparent;color:inherit;font:700 15px "Gilroy ExtraBold",Arial;padding:10px 17px;min-height:44px;cursor:pointer;border-radius:28px}
+
+.page .sectors,.page .scope{padding-block:clamp(80px,8vw,136px)}
+.page .sectors .wrap>div:last-child a{isolation:isolate;overflow:hidden}
+.page .sectors .wrap>div:last-child a span{display:block;text-wrap:balance;line-height:1.08}
+.page .sectors .wrap>div:last-child a:focus-visible{outline:3px solid #e74e00;outline-offset:4px}
+.page .intro .lead span{line-height:1.52;text-wrap:pretty}
+.page .scope details summary{padding-block:20px;line-height:1.25}
+.page .scope details[open] p{max-width:48ch;line-height:1.55;margin:0 0 24px}
+@media(max-width:780px){
+ .page .sectors,.page .scope{padding-block:56px}
+ .page .scope details summary{padding-block:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .page .sectors a img{animation:detailIn linear both;animation-timeline:view();animation-range:entry 0% entry 95%}
+  @keyframes detailIn{from{scale:1.105}to{scale:1}}
+ }
+}

@@ -815,3 +815,23 @@
 .sector .case .reference{border-top:1px solid #fff4;margin-top:26px;padding-top:8px}
 .sector .case .reference summary{font:17px/1.4 "Gilroy ExtraBold",Arial;cursor:pointer;min-height:46px;padding-block:14px}
 .sector .case .reference p{font-size:16px;line-height:1.55}
+
+.sector[data-sector] .demo{padding-block:clamp(76px,8vw,134px)}
+.sector[data-sector] .demo .split>div:first-child h2{line-height:1.065;letter-spacing:-.041em;text-wrap:balance;margin:22px 0}
+.sector[data-sector] .demo .split>div:first-child h2+p{line-height:1.53;max-width:44ch;text-wrap:pretty}
+.sector[data-sector] .demo .split>div:first-child small{margin-top:22px}
+.sector[data-sector] .contact{padding-block:clamp(84px,8vw,136px)}
+.sector[data-sector] .contact .split{align-items:start}
+@media(max-width:800px){
+ .sector[data-sector] :is(.demo,.contact){padding-block:58px}
+ .sector[data-sector] .demo .split>div:first-child h2{margin:16px 0}
+ .sector[data-sector] .demo .split>div:first-child small{margin-top:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .sector[data-sector] .demo .split>div:nth-child(2){
+    animation:demoIn linear both;animation-timeline:view();animation-range:entry 0% entry 55%
+  }
+  @keyframes demoIn{from{translate:0 28px}to{translate:0 0}}
+ }
+}

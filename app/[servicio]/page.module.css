@@ -614,3 +614,52 @@
  @keyframes dusk{from{opacity:0}to{opacity:1}}
  @keyframes delivery{from{opacity:0;transform:translateY(28px) scale(.92)}to{opacity:1;transform:none}}
 }
+
+.page:not([data-service=pymes]) .hero .wrap .promise{
+ display:block;margin:clamp(19px,2vw,31px) 0 10px;color:white;
+ font:800 clamp(21px,1.8vw,29px)/1.16 var(--face);letter-spacing:-.025em;
+ max-width:min(35ch,41vw);text-wrap:balance
+}
+.page:not([data-service=pymes]) .hero .wrap .promise+p{
+ margin:0;max-width:min(46ch,41vw);text-wrap:pretty;color:#e3e0dd;font:clamp(17px,1.35vw,20px)/1.52 Arial,sans-serif
+}
+.page:not([data-service=pymes]) .work{padding-block:clamp(68px,7vw,118px)}
+.page:not([data-service=pymes]) .work .pair a{transition:border-color .25s}
+.page:not([data-service=pymes]) .work .pair a h3{margin-top:22px;letter-spacing:-.025em}
+.page:not([data-service=pymes]) .end .heading{gap:clamp(25px,5vw,84px)}
+@media(max-width:800px){
+ .page:not([data-service=pymes]) .hero .wrap .promise{font-size:20px;margin:18px 0 8px;max-width:34ch}
+ .page:not([data-service=pymes]) .hero .wrap .promise+p{font-size:16px;max-width:47ch;line-height:1.46}
+ .page:not([data-service=pymes]) .work{padding-block:52px}
+}
+
+.page[data-service=salud] .hero .wrap .promise{color:#171513}
+.page[data-service=salud] .hero .wrap .promise+p{color:#302e2b}
+
+.page[data-service] .decision{padding-block:clamp(80px,8vw,132px)}
+.page .decision .wrap{column-gap:7%;align-items:start}
+.page .decision .wrap>div:first-child>h2{line-height:1.06;letter-spacing:-.04em;text-wrap:balance}
+.page[data-service] .decision .proposal{
+ background:radial-gradient(ellipse 76% 64% at 93% 0%,#582a13,transparent),#121213;
+ padding:clamp(24px,3vw,45px);color:#fff;border-radius:20px;
+ box-shadow:0 26px 58px -37px #3f230a8c
+}
+.page .proposal .proposalTitle{display:grid;grid-template-columns:minmax(0,1fr) 25%;align-items:center;gap:10px;margin-top:-12px}
+.proposalTitle img{width:100%;height:auto;max-width:130px;justify-self:end}
+.page .decision .proposal .proposalTitle h3{
+ font:800 clamp(28px,2.55vw,41px)/1.08 var(--face);letter-spacing:-.035em;margin:0;text-wrap:balance;color:white
+}
+.page .decision .proposal>h3{border-top:1px solid #ffffff38;padding-top:22px;margin:25px 0 12px;font:800 21px/1.2 var(--face);color:#ff9048}
+.page .decision .proposal p{margin:10px 0 0;font:clamp(16px,1.23vw,18px)/1.55 Arial,sans-serif;color:#ece8e4;text-wrap:pretty}
+.page .decision .proposalLinks{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;margin-top:26px}
+.page .decision .proposalLinks a{margin:0;min-height:44px}
+.page .decision .proposalLinks a.cta{background:#ff7426;color:#111;border:0}
+.page .decision .proposalLinks a.cta:hover{background:#ff985a}
+.page .decision .proposalLinks a:not(.cta){font-size:15px;color:white;border:0;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#ff8841}
+@media(max-width:800px){
+ .page[data-service] .decision{padding-block:56px}
+ .page[data-service] .decision .proposal{padding:25px 21px}
+ .page .decision .proposal .proposalTitle h3{font-size:clamp(24px,6.3vw,32px)}
+ .page .decision .proposalLinks{gap:6px}
+ .page .decision .proposalLinks a{justify-content:center;width:100%;text-align:center}
+}

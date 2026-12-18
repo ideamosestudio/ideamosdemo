@@ -47,7 +47,7 @@ export default function Front({ art }: { art: string }) {
         </div>
       ) : (
         <div className={s.search}>
-          <small>Lo que busca tu cliente</small>
+          <small>Ejemplo de búsqueda en Google</small>
           <div className={s.query}>
             <i />
             bombas de riego de 2 HP
