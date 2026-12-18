@@ -33,3 +33,27 @@
 .dialog[data-demo=salud] .content{display:block;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 2px 66px}
 .dialog[data-demo=salud] .close{flex:none}
 @media(max-width:480px){.dialog[data-demo=salud]>div{padding-inline:8px}}
+.appointment.appointment{
+ position:absolute;z-index:2;bottom:8%;right:max(7vw,(100vw - 1320px)/2);
+ display:flex;align-items:center;gap:18px;text-align:left;
+ padding:18px 22px;border:1px solid #ffffff62;border-radius:18px;
+ background:#10201bd9;color:white;backdrop-filter:blur(18px);
+ box-shadow:0 12px 40px #0003;font:20px var(--face);cursor:pointer
+}
+.appointment svg:first-child{color:#ff995f}
+.appointment svg:last-child{margin-left:18px}
+.appointment small{display:block;font:11px var(--face);color:#edede8;text-transform:uppercase;letter-spacing:.12em;margin-bottom:5px}
+@media(max-width:800px){
+ .appointment.appointment{left:5.5%;right:auto;bottom:26px;font-size:17px;padding:14px 16px;gap:12px}
+ .appointment svg:last-child{margin-left:2px}
+ .appointment small{font-size:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .appointment,.appointment svg{transition:translate .35s,background .35s}
+ .appointment:hover{translate:0 -4px;background:#10201b}
+ .appointment:hover svg:last-child{translate:3px -3px}
+ @supports(animation-timeline:view()){
+  .appointment{animation:depart linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+  @keyframes depart{to{translate:0 -20px}}
+ }
+}

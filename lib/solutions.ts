@@ -68,7 +68,7 @@ export const solutions:Solution[]=[
 {
  slug:"diseno-web-para-medicos-y-clinicas",art:"salud",parent:"web",title:"Diseño web para",accent:"médicos y clínicas",
  description:"Diseño de sitios para médicos, consultorios y clínicas. Presentá profesionales, especialidades, sedes y formas de pedir turno desde el celular.",
- opening:"¿Qué necesita saber un paciente para pedir turno?",promise:"Que pedir turno sea fácil, incluso fuera de horario.",intro:"Diseñamos tu web para que te encuentren en Google, revisen su cobertura y pidan turno desde el celular. Tu equipo recibe la solicitud con los datos que necesita.",action:"Consultar por mi centro",
+ opening:"¿Qué necesita saber un paciente para pedir turno?",promise:"Que puedan pedir turno aunque recepción ya haya cerrado.",intro:"Ayudamos a que tus pacientes te encuentren en Google, vean si aceptás su cobertura y elijan un horario desde el celular.",action:"Consultar por mi centro",
  demo:"Un acceso distinto para cada consulta.",prompt:"Elegí un recorrido de ejemplo. Esta demostración no reserva turnos ni pide información personal.",
  options:[
  ["Primera visita","Especialidad y profesional","La persona puede leer la presentación profesional, consultar las modalidades y acceder a la agenda correspondiente."],

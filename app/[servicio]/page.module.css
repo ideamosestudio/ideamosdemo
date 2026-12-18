@@ -703,3 +703,27 @@
 @media(prefers-reduced-motion:no-preference){
   .page[data-service=salud] .hero .plate img{animation:arrive 1.6s cubic-bezier(.16,.7,.3,1) backwards}
 }
+
+.page[data-service=salud] .hero.hero{background:#0b1612;color:#fff}
+.page[data-service=salud] .hero.hero .plate{inset:68px 0 0;overflow:hidden}
+.page[data-service=salud] .hero.hero .plate img{object-position:60% 28%}
+.page[data-service=salud] .hero.hero .plate:after{background:linear-gradient(90deg,#08140ff7 0%,#08140fb8 36%,transparent 67%),linear-gradient(0deg,#09120e88,transparent 34%)}
+.page[data-service=salud] .hero.hero .wrap :is(.label,h1,.promise,.actions a:not(.cta)){color:#fff}
+.page[data-service=salud] .hero.hero .wrap .promise+p{color:#eeefed;max-width:42ch}
+.page[data-service=salud] .hero.hero .wrap h1 em{display:block;color:#ff833c;font-style:normal}
+.page[data-service=salud] .hero.hero .wrap h1{letter-spacing:-.048em;line-height:1.01}
+.page[data-service=salud] .hero.hero .wrap .promise{max-width:30ch;margin-top:28px}
+@media(min-width:801px){
+ .page[data-service=salud] .hero.hero .wrap{min-height:clamp(610px,82svh,960px)}
+ .page[data-service=salud] .hero.hero .wrap h1{font-size:clamp(43px,5.1vw,86px)}
+ .page[data-service=salud] .hero.hero .wrap>div{width:52%}
+}
+@media(max-width:800px){
+ .page[data-service=salud] .hero.hero .plate{inset:auto;margin-top:0;height:clamp(298px,83vw,490px)}
+ .page[data-service=salud] .hero.hero .plate img{object-position:84% 26%}
+ .page[data-service=salud] .hero.hero .plate:after{background:linear-gradient(180deg,#0b1612,transparent 24%,transparent 60%,#06100cc9)}
+ .page[data-service=salud] .hero.hero .wrap{padding-block:38px 16px}
+ .page[data-service=salud] .hero.hero .wrap h1{font-size:clamp(35px,9.8vw,63px)}
+ .page[data-service=salud] .hero.hero .wrap .promise{margin-top:22px}
+ .page[data-service=salud] .hero.hero .wrap .actions{margin-top:24px}
+}

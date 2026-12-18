@@ -3,6 +3,7 @@ import Shop from "./Shop";
 import {planPrices} from "../../lib/plan-prices";
 import LandingSignals from "../../components/LandingSignals";
 import CampaignReview from "./CampaignReview";
+import Clinic from "./Clinic";
 import Front from "./Front";
 import More from "../../components/More";
 import Report from "./Report";
@@ -135,12 +136,12 @@ export default async function Landing(props:Props){
      <p><b>{voice.name}</b><br/>{voice.role}</p></div>
      <video preload="none" playsInline controls poster={base+voice.image} aria-label={"Testimonio de "+voice.name} src={base+voice.video}/>
     </div>
-   </section></More>,decision:story&&<aside className={s.decision} id="inversion"><div className={s.wrap}>
+   </section></More>,decision:d.art==="salud"?<Clinic/>:story&&<aside className={s.decision} id="inversion"><div className={s.wrap}>
     <div><p className={s.label}>Antes de invertir</p><h2>{story.scope}</h2><Compare kind={d.art as Service}/></div>
     <div className={s.proposal}>
      <div className={s.proposalTitle}>
-      <h3>{{ads:"Antes de subir la pauta",seo:"Auditoría o gestión mensual",salud:"Turnos y disponibilidad",
-        inmobiliarias:"Un solo lugar para publicar",woocommerce:"Cobrar o cotizar",ia:"Qué dejar en manos de la IA",sistemas:"Integrar o desarrollar"}[d.art as Service]}</h3>
+      <h3>{{ads:"Antes de subir la pauta",seo:"Auditoría o gestión mensual",
+        inmobiliarias:"Un solo lugar para publicar",woocommerce:"Cobrar o cotizar",ia:"Qué dejar en manos de la IA",sistemas:"Integrar o desarrollar"}[d.art as Exclude<Service,"salud">]}</h3>
       <img width="432" height="432" src={resultArt(d.art)} alt="" loading="lazy"/>
      </div>
      <p>{story.compare}</p>
@@ -162,16 +163,16 @@ export default async function Landing(props:Props){
    <header data-parallax-zone="" className={s.hero}><Depth/>
     <Front art={d.art}/>
     {!["ads","ia","seo","sistemas","pymes"].includes(d.art)&&<picture className={s.plate}>
-     <source media="(max-width:800px)" srcSet={d.art==="salud"?base+"/media/servicios/consulta.webp":base+"/media/portadas/"+d.art+"-720.webp"}/>
-     <img data-pan="" src={d.art==="salud"?base+"/media/servicios/atencion.webp":base+"/media/portadas/"+d.art+"-1440.webp"} width="1440" height="960" fetchPriority="high" alt=""/>
+     <source media="(max-width:800px)" srcSet={d.art==="salud"?base+"/media/servicios/atencion-900.webp":base+"/media/portadas/"+d.art+"-720.webp"}/>
+     <img data-pan="" src={d.art==="salud"?base+"/media/servicios/atencion-1536.webp":base+"/media/portadas/"+d.art+"-1440.webp"} width="1440" height="960" fetchPriority="high" alt=""/>
     </picture>}
     <div className={s.wrap}>
      <div>
-      <p className={s.label}>{story?({ia:"Operaciones · IA",salud:"Salud digital",woocommerce:"Comercio electrónico",inmobiliarias:"Sector inmobiliario",sistemas:"Software de gestión",ads:"Publicidad en buscadores",seo:"Búsqueda orgánica"})[d.art as Service]:"Ideamos · Diseño web en Argentina"}</p>
+      <p className={s.label}>{story?({ia:"Operaciones · IA",salud:"Consultorios y centros médicos",woocommerce:"Comercio electrónico",inmobiliarias:"Sector inmobiliario",sistemas:"Software de gestión",ads:"Publicidad en buscadores",seo:"Búsqueda orgánica"})[d.art as Service]:"Ideamos · Diseño web en Argentina"}</p>
       <h1>{d.title} <em>{d.accent}</em></h1>
       {(pyme||d.promise)&&<strong className={s.promise}>{pyme?"Tu próximo cliente ya te está buscando.":d.promise}</strong>}
       <p>{d.intro}</p>
-      <div className={s.actions}><a className={s.cta} href={pyme?contact:"#propuesta-inicial"}>{pyme?"Quiero cotizar mi web":actions[d.art as Service]}</a><a href={d.art==="pymes"?"#presupuesto":"#prueba"}>{d.art==="pymes"?"Ver precios":story?.label}</a></div>
+      <div className={s.actions}><a className={s.cta} href={pyme?contact:"#propuesta-inicial"}>{pyme?"Quiero cotizar mi web":actions[d.art as Service]}</a><a href={d.art==="pymes"?"#presupuesto":d.art==="salud"?"#inversion":"#prueba"}>{d.art==="pymes"?"Ver precios":d.art==="salud"?"Ver opciones":story?.label}</a></div>
      </div>
     </div>
     {pyme&&<Shop/>}
