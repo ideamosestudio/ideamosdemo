@@ -388,10 +388,25 @@
 }
 .studio[data-studio] .body label.service select {
   margin: 0;
-  background: transparent;
+  color-scheme: only light;
+  color: #191919;
+  background-color: #faf9f6;
   border: none;
   border-bottom: 1px solid #aaa;
   border-radius: 0;
+}
+.studio[data-studio] .service select :is(optgroup, option) {
+  color: #191919;
+  background-color: #fff;
+}
+.studio[data-studio] .service select optgroup {
+  color: #353535;
+  background-color: #eeeae5;
+  font-weight: 700;
+}
+.studio[data-studio] .service select option:checked {
+  color: #fff;
+  background-color: #222;
 }
 .picks {
   display: grid;
