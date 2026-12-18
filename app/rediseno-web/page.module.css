@@ -295,8 +295,8 @@
 .laptop{border:1px solid #ffffff50;border-radius:3% / 5%;background:linear-gradient(120deg,#555,#131313 24%,#222);position:relative;padding:2% 1.5% 1.5%;box-shadow:0 35px 28px -20px #000b;margin:0 5% 36px}
 .laptop:after{content:"";position:absolute;left:-6%;bottom:-3%;width:112%;height:4%;border-radius:2px 2px 40% 40%;background:linear-gradient(90deg,#737373,#ddd 4%,#999 44%,#555 45%,#666 55%,#999 56%,#ddd 97%,#666);box-shadow:inset 0 -3px 3px #0008}
 .laptop img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
-.switcher,.scope [role=group]{display:flex;gap:8px;flex-wrap:wrap}
-.switcher button,.scope button,.check .download{appearance:none;border:1px solid #ffffff60;background:none;border-radius:32px;color:inherit;font:800 15px var(--display);padding:10px 17px;min-height:45px}
+.switcher{display:flex;gap:8px;flex-wrap:wrap}
+.switcher button,.check .download{appearance:none;border:1px solid #ffffff60;background:none;border-radius:32px;color:inherit;font:800 15px var(--display);padding:10px 17px;min-height:45px}
 .switcher [aria-pressed=true],.switcher button:hover{background:white;color:#111}
 .page .examples .textLink{color:#ff914e;border:0;margin:24px 0 4px}
 .examples p{color:#ddd}
@@ -467,63 +467,49 @@
  .hero .print span{font-size:13px}
 }
 
-.page .investment{padding:clamp(48px,8svh,104px) 0;scroll-margin-top:68px}
-.quote{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:start}
-.quote .label{margin-bottom:16px}
-.quote h2{max-width:17ch}
-.quote p{font-size:16px;line-height:1.48;margin-top:14px}
-.rates{margin-top:28px}
-.rates>div{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #d5d1ca;padding:13px 0}
-.rates>div:first-child{font:700 11px/1.4 Arial;letter-spacing:.1em;text-transform:uppercase;color:#595650;padding:0 0 9px}
-.rates strong,.rates b,.scope h4{font:800 20px/1.1 var(--display);letter-spacing:-.025em}
-.rates small{display:block;font:14px/1.4 Arial;color:#575451;margin-top:3px}
-.rates b{font-size:clamp(22px,2vw,32px);white-space:nowrap}
-.quote .textLink{margin-top:8px}
-.quote .scope{padding:clamp(26px,3.2vw,54px);background:radial-gradient(ellipse at 100% 0%,#4b2b1b,transparent 58%),#141416;color:white;border-radius:18px}
-.scope p,.scope li{font:16px/1.5 Arial;color:#ddd;margin-top:9px}
-.scope [role=group]{margin:22px 0 0;padding-bottom:26px;border-bottom:1px solid #ffffff3b}
-.scope button{border-color:#ffffff70}
-.scope button:hover{border-color:var(--accent)}
-.scope button[aria-pressed=true]{color:#171717;background:#fff2e7;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.scope button:before{content:"";display:inline-block;width:10px;height:10px;border:1px solid currentColor;border-radius:50%;margin-right:9px}
-.scope button[aria-pressed=true]:before{background:var(--accent);border-color:var(--accent)}
-.scope h4{margin:24px 0 0}
-.scope ul{padding-left:17px}
-.scope li::marker{color:var(--accent)}
-.scope .cta{margin-top:26px;text-align:center;justify-content:center}
-.investment .sim{margin-top:28px;border-top:1px solid #ccc}
-@media(min-width:851px) and (max-height:740px){
- .page .investment{padding:30px 0}
- .quote h2{max-width:none}
- .quote .label{margin-bottom:10px}
- .quote p{margin-top:9px}
- .rates{margin-top:18px}
- .rates>div{padding:9px 0}
- .quote .scope{padding:28px 32px}
- .scope [role=group]{margin-top:16px;padding-bottom:18px}
- .scope h4,.scope .cta{margin-top:18px}
-}
-@media(max-width:1100px){
- .quote{gap:4%}
- .scope button{font-size:14px;padding-inline:12px}
-}
+:global(#site-root) .page .investment{padding-block:clamp(54px,6vw,104px)!important;scroll-margin-top:68px;background:#faf9f6;color:#161616}
+.quote{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:start}
+.quote .label{margin-bottom:20px}
+:global(#site-root) .page .quote h2{font-size:clamp(43px,4.25vw,68px)!important;line-height:1.02!important}
+.quote h2 span{display:block}
+.quote .budgetIntro,.scope>p{font:17px/1.52 Arial;color:#494744;margin:20px 0 0;max-width:48ch}
+.rates{width:100%;border-collapse:collapse;margin:32px 0 0;font-family:var(--display)}
+.rates caption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.rates th{text-align:left}
+.rates thead th{font:700 11px/1.4 Poppins,Arial;letter-spacing:.12em;text-transform:uppercase;color:#615d58;padding-bottom:12px;border-bottom:1px solid #222}
+.rates thead th:last-child,.rates td{text-align:right}
+.rates tbody tr{border-bottom:1px solid #d9d5ce}
+.rates tbody th{font:800 18px/1.2 var(--display);padding:13px 0}
+.rates td{font:800 clamp(21px,1.8vw,28px)/1.2 var(--display);letter-spacing:-.035em;white-space:nowrap}
+.quote .priceNote{font:14px/1.55 Arial;color:#605e59;margin-top:16px}
+.quote .priceNote a{color:#171717;text-decoration:underline;text-underline-offset:4px}
+.quote .scope{padding-left:clamp(28px,4.6vw,76px);border-left:1px solid #d9d5ce}
+:global(#site-root) .page .scope h3{font-size:clamp(31px,2.8vw,46px)!important;line-height:1.08!important}
+.scope>p:first-of-type{margin-top:12px}
+.optionsList{margin:22px 0 28px}
+.optionsList label{display:flex;align-items:center;gap:18px;cursor:pointer;border-bottom:1px solid #d9d5ce;padding:14px 0}
+.optionsList input{appearance:none;flex:none;width:22px;height:22px;border:1.5px solid #888580;border-radius:5px;background:transparent;margin:0;cursor:pointer;display:grid;place-content:center}
+.optionsList label:hover input{border-color:#c34b00}
+.optionsList input:checked{background:var(--accent);border-color:var(--accent)}
+.optionsList input:checked:before{content:"";width:10px;height:5px;transform:translateY(-1px) rotate(-45deg);border-left:2px solid #111;border-bottom:2px solid #111}
+.optionsList strong{display:block;font:800 19px/1.18 var(--display);letter-spacing:-.025em}
+.optionsList small{display:block;font:15px/1.4 Arial;color:#56534e;margin-top:3px}
+.scope .cta{justify-content:center;width:100%;text-align:center}
+.investment .sim{margin-top:clamp(34px,4vw,64px);border-top:1px solid #bab6af}
+@media(max-width:980px){.quote{gap:5%}}
 @media(max-width:850px){
- .quote{grid-template-columns:1fr;gap:24px}
- .investment .wrap{max-width:570px}
- .rates strong{font-size:18px}
- .rates small{font-size:13px}
- .quote .scope{padding:26px 20px}
- .scope .cta{width:100%;padding-inline:12px;font-size:15px}
+ .quote{grid-template-columns:1fr;gap:42px}
+ .investment .wrap{max-width:560px}
+ .quote .scope{padding:0;border:0}
+ :global(#site-root) .page .quote h2{font-size:clamp(32px,10vw,48px)!important}
+ .quote .budgetIntro,.scope>p:first-of-type{font-size:16px}
+ .rates{margin-top:26px}
+ .optionsList{margin:12px 0 24px}
+ .optionsList label{gap:14px;padding:12px 0}
+ .optionsList small{font-size:14px}
+ .scope .cta{font-size:16px;padding-inline:12px}
 }
-
-:global(#site-root) .page .scope h3{font-size:clamp(26px,2.5vw,38px)!important;line-height:1.1!important}
-:global(#site-root) .page .quote h2{font-size:clamp(34px,3.5vw,54px)!important;line-height:1.04!important}
-@media(min-width:851px) and (max-height:740px){
- :global(#site-root) .page .investment{padding-block:30px!important}
- :global(#site-root) .page .quote h2{font-size:clamp(32px,2.85vw,41px)!important}
- .quote .scope{padding:26px}
- .scope .cta{font-size:15px;padding-inline:14px}
-}
+@media(forced-colors:active){.optionsList input{appearance:auto}}
 .page .migration{
  background:radial-gradient(ellipse 38% 52% at 24% 67%,#60261088,transparent),linear-gradient(116deg,#171719,#09090a 68%);
  color:#fff;scroll-margin-top:68px;
@@ -617,3 +603,19 @@
 .page .guide .answer img[data-shot=imagen]{object-position:50% 0}
 .page .guide .answer img[data-shot=contacto]{object-position:50% 100%}
 .page .guide .answer img[data-shot=editor]{object-position:50% 64%}
+
+@media(min-width:1150px) and (max-height:780px){
+ :global(#site-root) .page .investment{padding-block:clamp(36px,6vh,54px)!important}
+ .quote .label{margin-bottom:14px}
+ :global(#site-root) .page .quote h2{font-size:clamp(44px,8vh,56px)!important}
+ .quote .budgetIntro{margin-top:14px;max-width:54ch}
+ .rates{margin-top:24px}
+ .rates tbody th{padding:10px 0}
+ .optionsList label{padding:clamp(14px,2.55vh,20px) 0;gap:14px}
+ .optionsList span{flex:1;display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+ .optionsList small{margin:0}
+ .optionsList{margin:14px 0 24px}
+}
+@media(max-width:480px){
+ .quote .scope>p{padding-right:46px}
+}

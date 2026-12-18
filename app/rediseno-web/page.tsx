@@ -61,20 +61,20 @@ export default function Redesign(){
         <div className={s.quote}>
           <div>
             <p className={s.label}>Inversión y plazos</p>
-            <h2>¿Cuánto cuesta renovar tu web?</h2>
-            <p>A veces alcanza con renovar la portada y simplificar el contacto. Si también hay que trasladar el catálogo o cambiar la tienda, te detallamos el costo y los plazos de cada etapa.</p>
-
-            <details><summary>Ver precios de sitios nuevos como referencia</summary><p>El rediseño se cotiza por separado según tu sitio actual.</p><div className={s.rates}>
-              <div><span>Plan de referencia</span><span>Desde · ARS</span></div>
-              {planPrices.map(({name,detail,price})=><div key={name}>
-                <div><strong>{name}</strong><small>{detail}</small></div><b>{price}</b>
-              </div>)}
-            </div>
-            <a className={s.textLink} href={base+"/precios/"}>Comparar los planes completos</a></details>
+            <h2>¿Cuánto cuesta <span>renovar tu web?</span></h2>
+            <p className={s.budgetIntro}>Revisamos qué conviene conservar y te pasamos un presupuesto con plazos para cada cambio.</p>
+            <table className={s.rates}>
+              <caption>Precios de referencia para sitios nuevos</caption>
+              <thead><tr><th scope="col">Sitios nuevos</th><th scope="col">Desde · ARS</th></tr></thead>
+              <tbody>{planPrices.map(({name,price})=><tr key={name}>
+                <th scope="row">{name}</th><td>{price}</td>
+              </tr>)}</tbody>
+            </table>
+            <p className={s.priceNote}>El rediseño se cotiza por separado. <a href={base+"/precios/"}>Ver qué incluye cada plan</a></p>
           </div>
           <Scope/>
         </div>
-        <details className={s.sim}><summary>Simulá cuánto podrían aportar más consultas</summary><Estimate/>
+        <details className={s.sim}><summary>Estimá cuánto podrías facturar con más consultas</summary><Estimate/>
           <a className={s.textLink} href={base+"/blog/seo/renovacion-de-sitio-web-2026-seo-conversiones/"}>Qué revisar antes de renovar tu web</a>
         </details>
       </div></section>

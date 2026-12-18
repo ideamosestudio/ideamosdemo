@@ -32,27 +32,26 @@ export function Projects(){
  <div className={s.examples}>{projects.map(project=><Case key={project.id} project={project}/>)}</div></div></section>
 }
 const needs=[
- ["Diseño","Cantidad de plantillas distintas para la portada, los servicios y las fichas."],
- ["Contenidos","Textos que hay que escribir, fotos que faltan y páginas que se pueden reutilizar."],
- ["SEO y migración","Cantidad de direcciones que cambian y enlaces que hay que redirigir."],
- ["Tienda online","Productos, variantes, medios de pago y métodos de envío que hay que probar."],
- ["Integraciones","Conexiones con stock, facturación o gestión de contactos y disponibilidad de sus API."]
+ ["Diseño","Portada y navegación en celular"],
+ ["Contenidos","Textos, fotos y servicios"],
+ ["SEO y migración","Visitas de Google y enlaces"],
+ ["Tienda online","Catálogo, pagos y envíos"],
+ ["Integraciones","Stock y facturación"]
 ];
 export function Scope(){
  const [picked,choose]=useState<number[]>([]);
  const msg="Hola, Ideamos. Quiero saber cuánto cuesta renovar mi web y cuándo podríamos publicarla."+(picked.length?" Me interesa trabajar en "+picked.map(i=>needs[i][0]).join(", ")+".":"");
  return <div className={s.scope}>
    <h3>¿Qué querés renovar?</h3>
-   <p>Marcá lo que te interesa y lo incluimos en tu consulta.</p>
-   <div role="group" aria-label="Alcance del rediseño">
-     {needs.map(([name],i)=><button key={name} type="button" aria-pressed={picked.includes(i)}
-       onClick={()=>choose(picked.includes(i)?picked.filter(j=>i!==j):[...picked,i])}>{name}</button>)}
+   <p>Marcá los cambios que querés cotizar.</p>
+   <div className={s.optionsList} role="group" aria-label="Alcance del rediseño">
+     {needs.map(([name,detail],i)=><label key={name}>
+       <input type="checkbox" checked={picked.includes(i)}
+         onChange={()=>choose(prev=>prev.includes(i)?prev.filter(j=>i!==j):[...prev,i])}/>
+       <span><strong>{name}</strong><small>{detail}</small></span>
+     </label>)}
    </div>
-   <div aria-live="polite">
-     {picked.length>0 && <><h4>Qué vamos a revisar</h4><ul>{picked.map(i=><li key={i}>{needs[i][1]}</li>)}</ul></>}
-   </div>
-   <h4>¿Cuándo se publica?</h4>
-   <p>Con tu web actual y los cambios que tenés en mente, podemos estimar el plazo y proponerte una fecha de publicación.</p>
-   <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Pedir precio y fecha por WhatsApp</a>
+   <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Cotizar por WhatsApp</a>
+   <p className={s.priceNote} aria-live="polite">{picked.length?"Tu selección se incluye en el mensaje.":"También podés consultarnos si todavía tenés dudas."}</p>
  </div>
 }
