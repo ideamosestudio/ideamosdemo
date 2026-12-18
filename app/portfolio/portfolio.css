@@ -419,7 +419,7 @@
 /* Shared desktop project dialog. A three-row viewport grid keeps the title,
    project and controls visible while the preview consumes the flexible row. */
 @media(min-width:1200px){
-  #project-dialog{
+  #project-dialog[open]{
     width:96vw;
     max-width:none;
     height:calc(100dvh - 88px);

@@ -41,3 +41,11 @@ test('El catálogo y las fichas del portfolio publican los mismos proyectos en e
   assert.ok(html.includes(ids.length+' proyectos para descubrir'));
   assert.equal(projects.find(p=>p.id==='liga-rugby-social')?.url,'');
 });
+
+test('El visor de escritorio solo usa la grilla cuando hay una ficha abierta', async () => {
+  const css = await readFile(new URL('../app/portfolio/portfolio.css', import.meta.url), 'utf8');
+  assert.match(css, /#project-dialog\[open\]\s*\{[^}]*display:\s*grid/);
+  assert.doesNotMatch(css, /#project-dialog\s*\{[^}]*display:\s*(?:grid|flex|block)/);
+  const html = await readFile(new URL('../out/portfolio/index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(html, /<dialog id="project-dialog"[^>]*\sopen\b/);
+});
