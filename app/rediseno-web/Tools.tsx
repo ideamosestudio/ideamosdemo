@@ -43,14 +43,14 @@ export function Boot(){
     <div ref={screen} className={s.modern} aria-hidden="true"><div style={{backgroundImage:"url("+base+"/media/redmix-despues-640.webp)"}}/></div></>:null;
 }
 const redmixNotes=[
- ["Portada","El camión en obra muestra de entrada qué vende Redmix. En el celular, el título ahora entra completo."],
- ["Servicios","El nuevo título distingue el hormigón elaborado del alquiler de bomba. El comprador puede reconocer su pedido sin abrir el menú."],
- ["Presupuesto","El botón principal invita a pedir un presupuesto. Quien todavía está evaluando al proveedor puede conocer la empresa."]
+ ["Portada","La foto muestra el servicio en acción. Quien llega por primera vez puede reconocer qué ofrece la empresa."],
+ ["Servicios","Las dos opciones se leen en el título. El visitante puede elegir cuál consultar sin abrir el menú."],
+ ["Presupuesto","El botón para pedir presupuesto aparece en la primera pantalla, también en el celular."]
 ] as const;
 const almatNotes=[
- ["Portada","El texto sube y gana contraste sobre la zona oscura de la foto. El ambiente terminado sigue a la vista."],
- ["Menú","En el celular, el ícono de menú queda a la derecha del logo. En escritorio se ven las secciones y el acceso al presupuesto."],
- ["Presupuesto","La consulta pasa al primer botón debajo del título. En el celular, WhatsApp queda a mano en la esquina inferior."]
+ ["Portada","El título se lee sobre la parte oscura de la foto y el producto sigue a la vista."],
+ ["Menú","Separar los productos del contacto ayuda tanto a quien quiere comparar como a quien ya eligió."],
+ ["Presupuesto","El botón de consulta quedó junto a la propuesta. WhatsApp sigue disponible mientras el visitante recorre la página."]
 ] as const;
 export function Compare(){
   const [almat,choose]=useState(false);
@@ -113,15 +113,20 @@ export function Compare(){
     </details>}
   </>;
   return <section id="redmix" className={s.redmix}><div className={s.grid}>
-    <div><p className={s.label}>Antes y después</p>
+    <div>
+      <p className={s.label}>Antes y después</p>
+      <h2>¿Es fácil pedirte presupuesto?</h2>
+      <p>Mostramos qué vendés y cómo pedir precio desde la primera pantalla. Cuando alguien te escribe por WhatsApp, tu equipo ya sabe qué le interesó y puede responder con una propuesta.</p>
+      <a className={s.textLink} href="#consulta-web">Quiero que revisen mi web</a>
+      <div className={s.clientExample}>
+        <p className={s.label}>Ejemplos de clientes de Ideamos</p>
     <div className={s.notes}>{["Redmix","ALMAT"].map((name,i)=><button key={name} aria-pressed={almat===!!i} onClick={()=>{choose(!!i);setNote(0);setBefore(44);moved.current=false}}>{name}</button>)}</div>
-    <div key={project} className={s.story} aria-live="polite">{almat?<><h2>¿Cómo pido una abertura a medida?</h2>
-    <p>En el primer boceto de ALMAT, el presupuesto quedaba al pie de la foto. En la versión final, aparece justo después de explicar qué fabrican.</p>
-    <p>Priorizamos la tarea de quien ya eligió una abertura. En el celular, el acceso a WhatsApp queda a mano aunque sigas leyendo.</p></>:<><h2>¿Dónde pido el hormigón?</h2>
-        <p>Para revisar la portada hicimos una prueba. ¿Podés reconocer el servicio y pedir precio sin bajar por la página? Reemplazamos el logo en 3D por el camión en obra y llevamos el presupuesto al frente.</p>
-        <p>Cuando alguien consulta desde la ficha del H21, el mensaje de WhatsApp ya identifica el hormigón que necesita.</p>
-</>}
-    <a className={s.textLink} href={base+"/casos-de-exito/"+project.toLowerCase()+"/"}>Ver el proyecto de {project}</a></div></div>
+        <div key={project} className={s.story} aria-live="polite">
+          <p>{almat?"Para ALMAT, fabricante de aberturas, acercamos el botón de presupuesto a la foto del producto. Así, quien ya eligió puede consultar sin recorrer toda la página.":"Redmix es cliente de Ideamos. En su web, el visitante elige un producto y WhatsApp prepara la consulta con el nombre de lo que quiere cotizar."}</p>
+          <a className={s.textLink} href={base+"/casos-de-exito/"+project.toLowerCase()+"/"}>Ver el caso de {project}</a>
+        </div>
+      </div>
+    </div>
     <div className={s.compare}>{content}<dialog className={s.zoom} data-mobile={phone} ref={dialog} aria-label={project+" en pantalla completa"} onClose={()=>expand(false)}>{expanded&&content}</dialog></div></div></section>
 }
 const choices=[

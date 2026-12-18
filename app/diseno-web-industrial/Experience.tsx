@@ -38,9 +38,9 @@ export function Comparison() {
   const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
   return <div id="comparador" className={s.compare}>
     <div>
-      <p className={s.label}>Redmix · Antes y después</p>
-      <h2>De la marca<br/>a la obra.</h2>
-      <p>En la nueva portada, el camión en obra toma el lugar del logo en 3D y el pedido de presupuesto pasa al frente. Deslizá para comparar dos etapas del proyecto.</p>
+      <p className={s.label}>Rediseño para un cliente de Ideamos</p>
+      <h2>Que pedir precio sea fácil.</h2>
+      <p>Para Redmix, proveedor de la construcción, pusimos el servicio y el botón de presupuesto a la vista. Compará las dos portadas y fijate dónde harías clic para consultar.</p>
       <a href={base+"/casos-de-exito/redmix/"} className={s.link}>Ver el caso completo</a>
     </div>
     <div className={s.wipe}>

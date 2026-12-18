@@ -49,8 +49,8 @@ export function Voices(){
    return <article key={slug}><Film person={p}/>
    <a className={s.project} href={base+"/casos-de-exito/"+slug+"/"}>
      <img loading="lazy" alt="" src={base+"/media/sectores/preview/"+slug+"-phone.webp"} width="108" height="200"/>
-     <div><h3>{cyl?"¿Para ruta o para obra?":"¿Ya hicieron una obra así?"}</h3>
-     <p>{cyl?"Para elegir una cubierta sin saber el modelo, el primer paso es contar para qué la usás. En CYL organizamos cuatro líneas y sumamos una vista 3D del dibujo.":"Antes de encargar un cálculo, el cliente busca una estructura parecida a la suya. Reunimos las obras de MR en una galería de hormigón y metal."}</p>
+     <div><h3>{cyl?"Elegir sin conocer los modelos":"Mostrar experiencia antes de cotizar"}</h3>
+     <p>{cyl?"Para CYL, una empresa de neumáticos, ordenamos el catálogo por uso. El cliente puede encontrar lo que necesita sin saber el nombre del producto.":"En la web de MR Ingeniería agrupamos los proyectos por tipo de obra. Antes de pedir una propuesta, el visitante puede ver si el equipo ya resolvió algo parecido."}</p>
      <b>Ver el caso de {cyl?"CYL":"MR"}</b></div>
    </a></article>
  })}</div></div></section>

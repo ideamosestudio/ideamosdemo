@@ -45,7 +45,7 @@ export default function Redesign(){
         </div>
         <div className={s.print}>
           <Reveal name="Redmix" before={base+"/media/redmix-antes-640.webp"} after={base+"/media/redmix-despues.webp"} priority/>
-          <a href="#redmix"><span>Redmix · Compará el antes y el después</span></a>
+          <a href="#redmix"><span>Ejemplo de rediseño para nuestro cliente Redmix</span></a>
         </div>
       </div></header>
       <BrandCarousel/>
@@ -55,7 +55,7 @@ export default function Redesign(){
       <Compare/>
       <Guide/>
       <More label="Señales de que tu web necesita cambios"><Signs/></More>
-      <More label="Cómo renovamos los sitios de ALMAT y KRK"><Projects/></More>
+      <More label="Cómo ayudar a tus clientes a elegir entre varios servicios"><Projects/></More>
       <Voices/>
       <section id="precios" className={s.investment}><div className={s.wrap}>
         <div className={s.quote}>

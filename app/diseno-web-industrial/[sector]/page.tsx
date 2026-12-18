@@ -121,10 +121,27 @@ export default async function Sector(props:Props){
       <section id="caso" className={s.case}>
         <div className={s.split}>
           <Showcase id={item.project} name={name}/>
-          <div><p className={s.rubric}>Decisiones de diseño · Ideamos</p><h2>{name}</h2>
-            <h3>{project?.question??"¿Una mudanza o una operación de distribución?"}</h3>
-            <p>{item.reference}</p>{slug==="constructoras"&&<p>Redmix provee hormigón. Para una constructora aplicaríamos la misma claridad a las obras terminadas, con alcance y superficie de cada proyecto.</p>}{slug==="metalurgicas"&&<p>ALMAT fabrica aberturas. En un taller metalúrgico, el equivalente a elegir un cerramiento sería elegir el proceso y enviar el plano para cotizar.</p>}
-            <a data-work={item.project} href={link}>Ver proyecto</a>
+          <div><p className={s.rubric}>Cómo te ayudamos a vender</p>
+            <h2>{({
+              metalurgicas:"Que te manden el plano correcto.",
+              constructoras:"Que tus obras te traigan consultas.",
+              "fabricantes-de-maquinaria":"Cada pedido al equipo indicado.",
+              "empresas-de-ingenieria":"Mostrá por qué elegir a tu equipo.",
+              "proveedores-industriales":"Que encuentren el producto correcto.",
+              logistica:"Recibí los datos para cotizar."
+            })[slug]}</h2>
+            <p>{({
+              metalurgicas:"Mostramos qué materiales y espesores trabajás. Al pedir precio, el comprador puede indicar el proceso, la cantidad y las medidas que necesitás para cotizar.",
+              constructoras:"Junto a cada obra mostramos qué hiciste, dónde y en qué escala. Quien busca algo parecido puede pedirte una propuesta con esa obra como referencia.",
+              "fabricantes-de-maquinaria":"Separamos la compra de equipos de los pedidos de repuestos. Ventas recibe la aplicación y la capacidad buscada. Posventa, el modelo y la serie.",
+              "empresas-de-ingenieria":"Explicamos qué parte de cada proyecto resolviste y qué documentación entregaste. Así, quien te evalúa puede comprobar si tu experiencia encaja con su obra.",
+              "proveedores-industriales":"Organizamos el catálogo por uso y por código. Tanto el comprador habitual como el que llega por primera vez pueden pedirte precio con la referencia y la cantidad.",
+              logistica:"Pedimos origen, destino y tipo de carga desde la web. Tu equipo puede evaluar el viaje sin tener que empezar cada conversación con las mismas preguntas."
+            })[slug]}</p>
+            <details className={s.reference}><summary>Ejemplo de nuestro portfolio · {name}</summary>
+              <p>{item.reference}</p>
+              <a data-work={item.project} href={link}>Ver proyecto de {name}</a>
+            </details>
           </div>
         </div>
         {voice && <div className={s.inner+" "+s.voice}>

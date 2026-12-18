@@ -528,3 +528,13 @@
 }
 :global(#site-root):has(.studio) :global(.editorial-footer .ef-intro){display:none}
 :global(#site-root):has(.studio) :global(.editorial-footer .ef-inner){padding-top:0;border-top:1px solid #ffffff23}
+
+.studio .copy .examples{margin-top:30px;padding-top:23px;border-top:1px solid #ffffff38}
+.studio .copy .examples .tabs{margin:14px 0 4px}
+.studio .copy .examples summary{font:16px/1.45 var(--face);cursor:pointer;padding-block:13px;min-height:46px}
+.studio .copy .examples details p{font-size:16px;line-height:1.55;margin:4px 0 0}
+@media(max-width:760px){
+ .studio[data-studio] .spread:has(.examples){flex-direction:column;gap:16px}
+ .studio[data-studio] .examples .label{display:block;padding-right:38px;line-height:1.55}
+ .studio[data-studio] .examples .tabs{flex-wrap:wrap}
+}

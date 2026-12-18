@@ -586,3 +586,10 @@
 .change span{grid-row:1;font:700 13px/1.5 Poppins,Arial;margin-bottom:8px}
 .change b{border-left:2px solid #8888;padding-left:12px}
 .change b:last-child{border-color:#ff701d}
+
+.page .redmix .clientExample{border-top:1px solid #fff3;margin-top:32px;padding-top:24px}
+.page .clientExample .label{margin-bottom:16px}
+.page .clientExample .story p{font:16px/1.55 Roboto,Arial,sans-serif;color:#ddd;margin:18px 0 12px;max-width:49ch}
+.page .clientExample .story a{margin-top:0;font-size:15px}
+.page .redmix h2{max-width:17ch;text-wrap:balance}
+@media(max-width:850px){.page .redmix .clientExample{margin-top:24px;padding-top:22px}}

@@ -57,10 +57,28 @@ const artwork: Record<string,[string,string]> = {
   "berenice-cura": ["berenice-cura", "#29323e"],
   "presupuestos-app": ["presupuestos-app", "#d74b3a"],
 };
+const commercialCopy:Record<string,[string,string]>={
+  rediseno:["¿Qué querés mejorar en tu web?","Contanos dónde se frenan tus clientes. Te proponemos qué cambiar primero y qué conviene conservar."],
+  industrial:["¿Qué necesitás para cotizar?","Elegí qué datos querés recibir con cada pedido y cómo deberían llegar a ventas."],
+  metalurgicas:["¿Qué trabajos querés recibir?","Definí qué procesos ofrecés y qué datos necesitás para evaluar un pedido."],
+  constructoras:["¿Qué obras querés conseguir?","Elegí qué proyectos mostrar y qué datos pedir para preparar una propuesta."],
+  "fabricantes-de-maquinaria":["¿Qué equipos querés vender?","Veamos cómo orientar al comprador y qué necesita saber tu equipo para recomendarle un modelo."],
+  "empresas-de-ingenieria":["¿Qué proyectos buscás?","Contanos qué servicios querés ofrecer y qué experiencia necesita ver quien va a contratarte."],
+  "proveedores-industriales":["¿Cómo te hacen un pedido?","Veamos qué filtros necesita tu catálogo para que el comprador encuentre la pieza y consulte por precio y stock."],
+  logistica:["¿Qué servicios querés cotizar?","Elegí qué tipos de envío atendés y cómo querés recibir las consultas."],
+  pymes:["¿Qué querés vender por internet?","Con unas pocas respuestas podemos orientarte sobre el tipo de web y la inversión inicial."],
+  inmobiliarias:["¿Buscás visitas o tasaciones?","Definamos cómo pasar de una ficha a una visita y cómo recibir consultas de propietarios."],
+  salud:["¿Cómo van a pedir turno?","Contanos cómo organizás la atención y qué debería poder resolver cada paciente desde el celular."],
+  woocommerce:["¿Cómo querés vender online?","Elegí el tamaño de tu catálogo y contanos cómo cobrás y entregás los pedidos."],
+  ads:["¿Cuánto te conviene invertir?","Contanos qué vendés y dónde. Con esos datos podemos plantear una campaña y acordar cómo medir las consultas."],
+  seo:["¿Qué servicio querés posicionar?","Elegí el servicio que más te interesa vender. Podemos revisar qué busca tu cliente y a qué página llega."],
+  sistemas:["¿Qué te demora una venta?","Identificá dónde se traba un pedido, desde el primer presupuesto hasta la entrega."],
+  ia:["¿Qué tarea te quita más tiempo?","Veamos qué parte puede resolver la IA y en qué momento hace falta que alguien revise el resultado."],
+};
 const isDemo = (id: string) =>
   id.includes("demo") || ["aurea-propiedades", "ideamos-inmobiliarias-app"].includes(id);
 export default function Studio({ topic, context = topic }: { topic: string; context?: string }) {
-  const [second, pick] = useState(false);
+  const [second, pick] = useState(topic === "rediseno");
   const viewer = useRef<HTMLDialogElement>(null);
   const [view, setView] = useState<"web" | "mobile" | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -268,6 +286,11 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
       <div className={s.spread}>
         <div className={s.ambient} aria-hidden="true" style={{backgroundColor:tint}}/>
         <div className={s.copy}>
+          {commercialCopy[context]?<>
+            <span className={s.label}>Tu presupuesto</span>
+            <h2>{commercialCopy[context][0]}</h2>
+            <p>{commercialCopy[context][1]}</p>
+          </>:<>
           <span className={s.label}>
             {typeof topic === "string" &&
             [
@@ -306,6 +329,7 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
               </button>
             ))}
           </div>
+          </>}
           <button
             type="button"
             className={s.action}
@@ -317,6 +341,17 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
           >
             Armar mi presupuesto
           </button>
+          {commercialCopy[context]&&<div className={s.examples}>
+            <span className={s.label}>{demo?"Demostración de Ideamos":"Ejemplo del portfolio de Ideamos"}</span>
+          <div className={s.tabs} role="group" aria-label="Ver otro ejemplo">
+            {[a, b].map((x, i) => (
+              <button type="button" key={x} aria-pressed={key === x} onClick={() => pick(i === 1)}>
+                {projects[x][0]}
+              </button>
+            ))}
+          </div>
+            <details key={key}><summary>Qué resolvimos en {name}</summary><p>{story}</p></details>
+          </div>}
         </div>
         <button type="button" className={s.stage} aria-label={"Ampliar vista de "+name} aria-haspopup="dialog" onClick={()=>{
           setView(mobile && window.matchMedia("(max-width:760px)").matches ? "mobile" : "web");
