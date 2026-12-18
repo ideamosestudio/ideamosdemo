@@ -96,3 +96,14 @@ details.fold[data-deeper][open]>summary:after{background-size:14px 2px,0 0;backg
  transition:background-color .25s,background-size .25s
  }
 }
+details.fold[data-deeper]>summary .iconLabel{
+  display:flex;align-items:center;gap:clamp(14px,1.6vw,26px);min-width:0;
+}
+@media(max-width:380px){
+ details.fold[data-deeper]>summary .iconLabel{gap:10px;font-size:16px}
+ details.fold[data-deeper]>summary .iconLabel svg{width:29px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .iconLabel svg{transition:translate .28s ease}
+ summary:is(:hover,:focus-visible) .iconLabel svg{translate:0 -2px}
+}

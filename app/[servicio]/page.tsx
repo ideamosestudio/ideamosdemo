@@ -5,6 +5,7 @@ import LandingSignals from "../../components/LandingSignals";
 import CampaignReview from "./CampaignReview";
 import Clinic from "./Clinic";
 import Front from "./Front";
+import MedicalIcon from "../../components/MedicalIcon";
 import More from "../../components/More";
 import Report from "./Report";
 import workshopStyle from "../../components/workshop-service.module.css";
@@ -151,7 +152,7 @@ export default async function Landing(props:Props){
       {d.art!=="seo"&&<a href={base+parent.href}>{parent.label}</a>}
      </div>
     </div>
-   </div></aside>,lab:<More label={story?.label || "Probar la herramienta"}><Lab art={d.art}/></More>,edition:<More label={{salud:"Qué recibe cada consultorio",ads:"Qué revisamos si ya tenés campañas",seo:"Qué incluye la gestión mensual",sistemas:"Cuándo conviene reemplazar Excel",inmobiliarias:"Cómo captar propietarios además de publicar avisos",ia:"Cómo controlamos los errores",woocommerce:"Qué probamos antes de abrir la tienda"}[d.art as Service]}><Edition kind={d.art as Service}/></More>};
+   </div></aside>,lab:<More icon={d.art==="salud"&&<MedicalIcon name="time" size={34}/>} label={story?.label || "Probar la herramienta"}><Lab art={d.art}/></More>,edition:<More label={{salud:"Qué recibe cada consultorio",ads:"Qué revisamos si ya tenés campañas",seo:"Qué incluye la gestión mensual",sistemas:"Cuándo conviene reemplazar Excel",inmobiliarias:"Cómo captar propietarios además de publicar avisos",ia:"Cómo controlamos los errores",woocommerce:"Qué probamos antes de abrir la tienda"}[d.art as Service]}><Edition kind={d.art as Service}/></More>};
  const order:(keyof typeof blocks)[]=["edition","example","voice","process"];
  return <>
   <SiteHeader solid/>
@@ -202,15 +203,15 @@ export default async function Landing(props:Props){
        </div>
      </section>}
      {blocks.decision}{blocks.lab}{d.art!=="ads"&&blocks.work}
-     <More label="Cómo trabajamos">
+     <More icon={d.art==="salud"&&<MedicalIcon name="list" size={34}/>} label="Cómo trabajamos">
        {order.map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
    {d.art==="ads"&&<CampaignReview/>}
    {(d.art==="seo"||d.art==="ads")&&<Report service={d.art}/>}
      </More></>}
-   <More hint={pyme?"Partí de tus fotos, redes o catálogo y descargá tu plan en PDF.":undefined} label={{pymes:"Qué necesitás para empezar",salud:"Cómo se confirma cada turno",woocommerce:"Cómo gestionar un pedido",ads:"Qué pasa después del clic",ia:"Cuándo interviene una persona",seo:"Qué página necesita cada búsqueda",inmobiliarias:"Cómo recibir pedidos de tasación",sistemas:"Probá una reserva de stock"}[d.art] || "Ver una situación real"}><Workshop layout={workshopStyle.sheet} id={d.art}/></More>
-   {!pyme&&<More label="Preparar mi consulta por WhatsApp"><Brief art={d.art} name={name}/></More>}
+   <More icon={d.art==="salud"&&<MedicalIcon name="appointment" size={34}/>} hint={pyme?"Partí de tus fotos, redes o catálogo y descargá tu plan en PDF.":undefined} label={{pymes:"Qué necesitás para empezar",salud:"Cómo se confirma cada turno",woocommerce:"Cómo gestionar un pedido",ads:"Qué pasa después del clic",ia:"Cuándo interviene una persona",seo:"Qué página necesita cada búsqueda",inmobiliarias:"Cómo recibir pedidos de tasación",sistemas:"Probá una reserva de stock"}[d.art] || "Ver una situación real"}><Workshop layout={workshopStyle.sheet} id={d.art}/></More>
+   {!pyme&&<More icon={d.art==="salud"&&<MedicalIcon name="chat" size={34}/>} label="Preparar mi consulta por WhatsApp"><Brief art={d.art} name={name}/></More>}
    <Agreement kind={d.art}/>
-      <More label="Preguntas frecuentes"><section data-faq-panel="" className={s.questions} id="preguntas"><div className={s.wrap}>
+      <More icon={d.art==="salud"&&<MedicalIcon name="help" size={34}/>} label="Preguntas frecuentes"><section data-faq-panel="" className={s.questions} id="preguntas"><div className={s.wrap}>
     <div><p className={s.label}>Preguntas frecuentes</p><h2>{{pymes:"Tu primera web",ads:"Inversión y resultados",seo:"Plazos y seguimiento",inmobiliarias:"Portales y sincronización",salud:"Turnos y privacidad",woocommerce:"Pagos, envíos y mantenimiento",sistemas:"Implementación y soporte",ia:"Costos y supervisión"}[d.art]}</h2>
      {story?<Reads slug={d.slug} fallback={reading[d.art]}/>:<a href={base+parent.href}>{parent.label}</a>}
     </div>

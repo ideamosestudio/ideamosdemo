@@ -1,4 +1,5 @@
 "use client";
+import MedicalIcon, {type IconName} from "../MedicalIcon";
 import {resultArt} from "./results";
 import {signal} from "../../lib/measurement";
 import { Fragment, useRef, useState, useEffect } from "react";
@@ -19,6 +20,12 @@ const symbols = {
   chat:"M21 11a9 9 0 0 1-13 8l-5 1 1-5A9 9 0 1 1 21 11ZM8 9h8m-8 4h5",
   close:"M6 6l12 12M6 18 18 6"
 };
+function medicalOption(label:string, index:number, option:string):IconName {
+  if(["Todavía no lo sé","A definir","No lo sé"].includes(option)) return "help";
+  if(label==="Atención") return (["office","doctors","clinic"] as const)[index];
+  if(label==="Turnos") return (["chat","link","sync"] as const)[index];
+  return (["help","time","appointment","list"] as const)[index] ?? "time";
+}
 function ResultIcon({name}:{name:keyof typeof symbols}){
   return <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none"><path d={symbols[name]}/></svg>
 }
@@ -491,7 +498,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                       else answer({ ...answers, [current.label]: option });
                     }}
                   >
-                    <svg
+                    {topic==="salud" && service==="salud" ? <MedicalIcon name={medicalOption(current.label,i,option)} size={34}/> : <svg
                       width="32"
                       height="26"
                       viewBox="0 0 36 28"
@@ -525,7 +532,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                           ))}
                         </>
                       )}
-                    </svg>
+                    </svg>}
                     {option}
                   </button>
                 ))}
@@ -568,7 +575,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                 </details>
               </div>
               <details className={s.answers}>
-                <summary>{styled && <ResultIcon name="list"/>}{topic==="ads"?"Mis respuestas":"Mis respuestas y ejemplo visual"}</summary>
+                <summary>{styled && (topic==="salud"?<MedicalIcon name="list" size={24}/>:<ResultIcon name="list"/>)}{topic==="ads"?"Mis respuestas":"Mis respuestas y ejemplo visual"}</summary>
                 {reason && <p>{reason}</p>}
                 <ul>
                   {choices.map((item) => (
@@ -585,7 +592,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                 </figure>}
               </details>
               <details className={s.answers}>
-                <summary>{styled ? <><ResultIcon name="chat"/>Editar mensaje de WhatsApp</> : "Personalizar el mensaje de WhatsApp"}</summary>
+                <summary>{styled ? <>{topic==="salud"?<MedicalIcon name="chat" size={24}/>:<ResultIcon name="chat"/>}Editar mensaje de WhatsApp</> : "Personalizar el mensaje de WhatsApp"}</summary>
                 {topic!=="ads"&&<label className={s.check}><input type="checkbox" checked={reference} onChange={e=>include(e.target.checked)}/>Mencionar {referenceName} como referencia</label>}
                 <label>Tu consulta<textarea rows={6} maxLength={1500} style={{display:"block",width:"100%",padding:12,fontSize:16,color:"#171717",background:"#fff",border:"1px solid #999",borderRadius:8}} value={message} onChange={e=>setEdit({original,value:e.target.value})}/></label>
                 <small>Si cambiás la referencia o tus respuestas se vuelve a preparar la consulta. El PDF conserva las respuestas originales.</small>
@@ -604,7 +611,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
               </a>
               <div className={s.bar}>
                 <button type="button" onClick={() => switchView(false)}>
-                  {styled && <ResultIcon name="edit"/>}Cambiar respuestas
+                  {styled && (topic==="salud"?<MedicalIcon name="edit" size={24}/>:<ResultIcon name="edit"/>)}Cambiar respuestas
                 </button>
                 <button
                   type="button"
@@ -618,7 +625,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                     }
                   }}
                 >
-                  {styled && <ResultIcon name="save"/>}Guardar PDF
+                  {styled && (topic==="salud"?<MedicalIcon name="save" size={24}/>:<ResultIcon name="save"/>)}Guardar PDF
                 </button>
               </div>
               </Footer>

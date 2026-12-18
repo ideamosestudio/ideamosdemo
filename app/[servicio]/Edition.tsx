@@ -1,3 +1,4 @@
+import MedicalIcon from "../../components/MedicalIcon";
 import type { Service } from "./editorial";
 import { serviceArticles } from "../../lib/service-articles";
 import s from "./page.module.css";
@@ -82,7 +83,7 @@ export function Edition({ kind }: { kind: Service }) {
           <ul>
             {lines.map((line, i) => (
               <li key={line}>
-                <svg
+                {kind==="salud"?<MedicalIcon name={(["directory","profile","mobile","privacy"] as const)[i]}/>:<svg
                   width="26"
                   height="26"
                   viewBox="0 0 24 24"
@@ -94,7 +95,7 @@ export function Edition({ kind }: { kind: Service }) {
                   aria-hidden="true"
                 >
                   <path d={strokes[i]} />
-                </svg>
+                </svg>}
                 <div>
                   {i > 1 && <b>{i === 2 ? "Prueba de entrega" : "Responsabilidades y soporte"}</b>}
                   {line}

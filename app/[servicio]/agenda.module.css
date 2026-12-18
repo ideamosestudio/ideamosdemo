@@ -43,3 +43,4 @@
 }
 .book.book .filters label{grid-template-columns:minmax(0,1fr);justify-content:stretch;text-align:left}
 .book.book .filters label select{max-width:none;justify-self:stretch}
+.book .hour{display:flex;align-items:center;gap:10px}

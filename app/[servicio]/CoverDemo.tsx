@@ -1,4 +1,5 @@
 "use client";
+import MedicalIcon from "../../components/MedicalIcon";
 import Trial from "./Trial";
 import {useRef,useEffect} from "react";
 import Showcase from "./Showcase";
@@ -13,9 +14,7 @@ export default function CoverDemo({art}:ComponentProps<typeof Showcase>){
  },[art]);
  return <>
   {art==="salud"?<button type="button" aria-label={names.salud} aria-haspopup="dialog" className={s.appointment} onClick={()=>ref.current?.showModal()}>
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
-      <rect x="3" y="5" width="22" height="20" rx="4"/><path d="M3 11H25M9 2v6m10-6v6M10 18l3 3 5-6"/>
-    </svg>
+    <MedicalIcon name="appointment" size={36}/>
     <span><small>Turnos online · Demo</small>Probar la agenda</span>
     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg>
   </button>:<button type="button" aria-haspopup="dialog" className={s.open} onClick={()=>{ref.current?.showModal()}}>{names[art]} <span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></span></button>}

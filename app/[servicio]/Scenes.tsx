@@ -1,4 +1,5 @@
 "use client";
+import MedicalIcon from "../../components/MedicalIcon";
 import ModelView from "../../components/ModelView";
 import { useState, useEffect } from "react";
 import s from "./scenes.module.css";
@@ -378,10 +379,7 @@ export function Calendar({single=false}:{single?:boolean}) {
   return (
     <div className={agenda.book}>
       <div className={agenda.title}>
-        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-          <rect x="4" y="7" width="30" height="28" rx="5"/><path d="M4 16h30M12 4v7m14-7v7M11 22h2m5 0h2m-9 6h2"/>
-          <circle cx="30" cy="29" r="9" fill="#ff7828"/><path d="M26 29l3 3 5-6"/>
-        </svg>
+        <MedicalIcon name="appointment" size={44}/>
         <div><small>Agenda de ejemplo</small><strong>Elegí tu turno</strong></div>
       </div>
       <Tabs items={["Consultorio","Clínica"]} label="Tipo de atención" index={clinic} onPick={i=>{mode(i);pick(0);filter(0);assign(0);chooseBranch(0);confirm(false);set("")}}/>
@@ -438,7 +436,7 @@ export function Calendar({single=false}:{single?:boolean}) {
             {label}<b>{i+5}</b>
           </button>)}
       </div>
-      <strong>Horarios disponibles</strong>
+      <strong className={agenda.hour}><MedicalIcon name="time" size={28}/>Horarios disponibles</strong>
       <Tabs
         label="Horario"
         items={slots}

@@ -57,3 +57,4 @@
   @keyframes depart{to{translate:0 -20px}}
  }
 }
+@media(max-width:370px){.appointment.appointment{gap:9px;padding:12px}.appointment svg:first-child{width:30px}}

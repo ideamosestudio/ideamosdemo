@@ -37,3 +37,15 @@
 .clinic .links a{margin:0}
 .clinic .links a:last-child{background:none;padding:14px 0;text-decoration:underline;text-underline-offset:5px}
 .clinic .links a:hover{color:#000;text-decoration:underline;text-underline-offset:5px}
+.copy button span{flex:1}
+.copy button svg:last-child{width:21px}
+.answer summary{gap:12px;justify-content:start}
+.answer summary:after{margin-left:auto}
+@media(max-width:480px){
+  .copy button{gap:12px}
+  .copy button svg:first-child{width:34px}
+  .answer summary{font-size:16px;gap:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .copy button:hover svg[data-medical-icon]{translate:0 -2px}
+}

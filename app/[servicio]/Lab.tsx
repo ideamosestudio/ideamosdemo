@@ -767,10 +767,18 @@ export function Lab({ art }: { art: string }) {
     if(!window.IntersectionObserver) return;
     const lab=document.getElementById("prueba");
     if(!lab) return;
-    const observer=new IntersectionObserver(([entry])=>{
-      document.body.toggleAttribute("data-service-demo",entry.isIntersecting);
+    const visible=new Set<Element>();
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(entry.isIntersecting)visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      document.body.toggleAttribute("data-service-demo",visible.size>0);
     });
     observer.observe(lab);
+    if(kind==="salud"){
+      document.querySelectorAll("main[data-service=salud] :is(#inversion,details[data-deeper])").forEach(el=>observer.observe(el));
+    }
     return ()=>{observer.disconnect();document.body.removeAttribute("data-service-demo")};
   },[kind]);
   if (!tool) return null;
