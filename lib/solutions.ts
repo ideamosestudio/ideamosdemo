@@ -10,7 +10,7 @@ export const solutions:Solution[]=[
 {
  slug:"diseno-web-para-pymes",art:"pymes",parent:"web",title:"Diseño web",accent:"para pymes",
  description:"Compará precios en pesos para una página web, un sitio de empresa o una tienda online. Mirá ejemplos y pedí presupuesto para tu pyme por WhatsApp.",
- opening:"¿Cuántos audios mandás para explicar lo que hacés?",intro:"Diseñamos tu web para que tus clientes vean tus trabajos, entiendan qué ofrecés y puedan pedirte precio o comprar desde el celular.",action:"Cotizar mi web",
+ opening:"¿Cuántos audios mandás para explicar lo que hacés?",intro:"Tu negocio cierra por hoy. Tu web sigue abierta. Diseñamos sitios para que tus clientes vean lo que hacés, pidan presupuesto o compren a cualquier hora.",action:"Cotizar mi web",
  demo:"¿Con qué web arranco?",prompt:"Elegí la pregunta que más se repite en tu WhatsApp.",
  options:[
  ["¿Llegan a mi zona?","Una página para el servicio principal","Publicá los barrios que cubrís y fotos de una instalación reciente. Pedile al cliente el tipo de equipo y el piso antes de coordinar la visita."],

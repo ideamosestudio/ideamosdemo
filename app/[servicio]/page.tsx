@@ -141,7 +141,16 @@ export default async function Landing(props:Props){
    <ServiceEvents art={d.art}/>
    <header className={s.hero}>
     <Front art={d.art}/>
-    {!["ia","seo","sistemas"].includes(d.art)&&<picture className={s.plate}>
+    {pyme&&<div className={s.shop} aria-hidden="true">
+     <div>
+      <img alt="" width="1200" height="1200" fetchPriority="high"
+       src={base+"/media/portadas/vidriera-1200.webp"}
+       srcSet={base+"/media/portadas/vidriera-640.webp 640w, "+base+"/media/portadas/vidriera-1200.webp 1200w"}
+       sizes="(max-width:800px) 88vw, (min-width:1450px) 660px, 46vw"/>
+      <i style={{backgroundImage:"url("+base+"/media/portadas/vidriera-noche.webp)"}}/><b/>
+     </div>
+    </div>}
+    {!["ia","seo","sistemas","pymes"].includes(d.art)&&<picture className={s.plate}>
      <source media="(max-width:800px)" srcSet={d.art==="salud"?base+"/media/servicios/consulta.webp":base+"/media/portadas/"+d.art+"-720.webp"}/>
      <img src={d.art==="salud"?base+"/media/servicios/atencion.webp":base+"/media/portadas/"+d.art+"-1440.webp"} width="1440" height="960" fetchPriority="high" alt=""/>
     </picture>}

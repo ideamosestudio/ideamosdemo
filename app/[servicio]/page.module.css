@@ -453,16 +453,39 @@
 .caseLinks{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px;font:800 17px var(--face);text-decoration:underline;text-underline-offset:6px;text-decoration-color:#f60}
 .page[data-service=pymes] .end{padding-block:clamp(72px,8vw,136px)}
 .page[data-service=pymes] .hero h1+p{line-height:1.55;max-width:45ch}
-@media(prefers-reduced-motion:no-preference) and (min-width:801px){
- @supports (animation-timeline:view()){
-  .page[data-service=pymes] .hero .plate img{animation:pymeFocus linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
-  @keyframes pymeFocus{to{scale:1.09;filter:brightness(.62)}}
- }
-}
 .page[data-service=pymes] .end .heading{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
 .page[data-service=pymes] .end{background:radial-gradient(ellipse at 5% 85%,#482411,transparent 60%),#0c0c0d}
 .page[data-service=pymes] .work .moreCases[open] .pair>a>div img{opacity:1;visibility:visible}
 @media(max-width:800px){
  .page[data-service=pymes] .end .heading{grid-template-columns:1fr;gap:32px}
  .page[data-service=pymes] :is(.work,.end,section[id=presupuesto],section[id=clientes]) :is(h2,p,small,.label){text-align:left!important;justify-content:start;margin-inline:0!important}
+}
+
+/* The sign lights first, then the lamps and the surrounding pool of light. */
+.page[data-service=pymes] .hero.hero{background:#080809;overflow:hidden}
+.page[data-service=pymes] .hero.hero .wrap h1 em{display:block}
+.shop{mix-blend-mode:screen;position:absolute;top:68px;bottom:0;left:51%;width:min(47vw,680px);display:grid;place-items:center;pointer-events:none}
+.shop:before{content:"";position:absolute;inset:-24% -45%;background:radial-gradient(ellipse closest-side at 54% 58%,#9a421640,#6c290d24 54%,transparent);z-index:-1}
+.shop>div{position:relative;aspect-ratio:1;width:min(100%,max(470px,74svh));mix-blend-mode:screen;mask-image:linear-gradient(transparent,#000 6% 93%,transparent),linear-gradient(90deg,transparent,#000 2.5% 97.5%,transparent);mask-composite:intersect}
+.page[data-service=pymes] .hero .shop img{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;object-fit:contain;mix-blend-mode:normal;mask-image:none;animation:none;max-width:none;max-height:none}
+.shop i,.shop b{display:none}
+@media(min-width:1450px){.shop{left:calc(50% + 16px);width:min(45vw,650px)}}
+@media(max-width:800px){
+ .shop{position:relative;inset:auto;order:2;width:min(88vw,420px);margin:8px auto 20px}
+ .page[data-service=pymes] .hero.hero .wrap h1+p{max-width:490px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .shop i,.shop b{position:absolute;display:block;inset:0;background-size:contain;background-repeat:no-repeat;opacity:0}
+ .shop i{animation:lights 1.9s ease-out both}
+ .shop b{background:radial-gradient(ellipse 23% 9% at 39% 19%,#ff9f3f77,transparent);mix-blend-mode:screen;animation:sign 1.9s ease-out both}
+ .shop:before{animation:warmth 2.1s ease-out both}
+ .shop>div{animation:shopEnter 1.7s cubic-bezier(.16,.8,.27,1) both}
+ @keyframes shopEnter{from{transform:translateY(16px) scale(.965)}to{transform:none}}
+ @keyframes lights{0%,26%{opacity:1}60%{opacity:.1}100%{opacity:0}}
+ @keyframes sign{0%,22%{opacity:0}35%{opacity:1}100%{opacity:.18}}
+ @keyframes warmth{0%,24%{opacity:0}100%{opacity:1}}
+ @supports (animation-timeline:view()){
+  .shop{animation:storeExit linear both;animation-timeline:view();animation-range:exit 0% exit 95%}
+  @keyframes storeExit{to{translate:0 7%;opacity:.35}}
+ }
 }

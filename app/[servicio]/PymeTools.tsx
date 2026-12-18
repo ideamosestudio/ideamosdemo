@@ -1,6 +1,6 @@
 "use client";
 
-import {useState,useEffect,type ReactNode} from "react";
+import {useState,useEffect,useRef,type ReactNode} from "react";
 import {planPrices} from "../../lib/plan-prices";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import s from "./pyme.module.css";
@@ -9,6 +9,30 @@ const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
 
 export function Comparison(){
  const [split,setSplit]=useState(46);
+ const pane=useRef<HTMLDivElement>(null);
+ const manual=useRef(false);
+ const move=(v:number)=>{manual.current=true;setSplit(v)};
+ useEffect(()=>{
+  const el=pane.current;
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  if(!el||reduced.matches||!("IntersectionObserver" in window))return;
+  let frame=0;
+  const observer=new IntersectionObserver(([entry])=>{
+   if(!entry.isIntersecting||manual.current)return;
+   observer.disconnect();
+   const start=performance.now();
+   const sweep=(now:number)=>{
+    if(manual.current||reduced.matches)return;
+    const t=Math.min(1,(now-start)/1850);
+    // Reveal the finished page and leave both versions available for comparison.
+    setSplit(Math.round(46-35*Math.sin(t*Math.PI)**2));
+    if(t<1)frame=requestAnimationFrame(sweep);
+   };
+   frame=requestAnimationFrame(sweep);
+  },{threshold:.6});
+  observer.observe(el);
+  return ()=>{observer.disconnect();cancelAnimationFrame(frame)};
+ },[]);
  return <div className={s.compare}>
   <div>
    <small>Supercoffee · Cafetería</small>
@@ -17,7 +41,7 @@ export function Comparison(){
    <a href="https://estudioideamos.github.io/supercoffee/">Visitar Supercoffee</a>
   </div>
   <div>
-   <div className={s.wipe}>
+   <div className={s.wipe} ref={pane} onPointerDown={()=>{manual.current=true}} onFocus={()=>{manual.current=true}}>
     <img src={base+"/portfolio/assets/cover-supercoffee.webp"} width="1100" height="764" loading="lazy" alt="Portada de Supercoffee con el café servido"/>
     <svg viewBox="0 0 550 382" aria-hidden="true" style={{clipPath:"inset(0 "+(100-split)+"% 0 0)"}}>
      <path fill="#f4f0e8" d="M0 0h550v382H0z"/>
@@ -28,10 +52,10 @@ export function Comparison(){
      <g stroke="#97918a" fill="none"><path d="M0 53H550M268 80H518V341H268ZM268 80L518 341M518 80L268 341"/></g>
     </svg>
     <i aria-hidden="true" style={{left:split+"%"}}/>
-    <input type="range" value={split} min="0" max="100" onChange={e=>setSplit(+e.target.value)}
+    <input type="range" value={split} min="0" max="100" onChange={e=>move(+e.target.value)}
      aria-label="Comparar boceto y web de Supercoffee" aria-valuetext={split+"% del boceto ilustrativo"}/>
    </div>
-   <div className={s.legend}><button onClick={()=>setSplit(100)}>Boceto</button><span>Deslizá para comparar</span><button onClick={()=>setSplit(0)}>Web final</button></div>
+   <div className={s.legend}><button onClick={()=>move(100)}>Boceto</button><span>Deslizá para comparar</span><button onClick={()=>move(0)}>Web final</button></div>
   </div>
  </div>
 }
