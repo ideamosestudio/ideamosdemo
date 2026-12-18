@@ -49,8 +49,8 @@
 .page details{border-top:1px solid #c5c5c5}
 .page summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;font:800 clamp(20px,1.7vw,27px)/1.2 var(--display);padding:23px 0;letter-spacing:-.025em}
 .page summary::-webkit-details-marker{display:none}
-.page summary:after{content:"+";color:#b94100;font-size:26px}
-.page details[open] summary:after{content:"−"}
+.page details:where(:not([data-deeper]))>summary:after{content:"+";color:#b94100;font-size:26px}
+.page details[open]:where(:not([data-deeper]))>summary:after{content:"−"}
 .page details p{margin:0 0 24px}
 .page .close{background:var(--accent);color:#090909}
 .close .cta{background:#101010;color:white}
