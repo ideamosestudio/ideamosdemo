@@ -8,6 +8,7 @@ import ContactLeadForm from "../../components/ContactLeadForm";
 import { Calendar, SeoCheck } from "./Scenes";
 import { editorial } from "./editorial";
 import s from "./lab.module.css";
+import "./ads-dock.css";
 import p from "./page.module.css";
 
 const money = (n: number) => "$ " + n.toLocaleString("es-AR", { maximumFractionDigits: 2 });
@@ -68,7 +69,7 @@ const scenarios = {
     note: "Estimación semanal. Incluí el tiempo de espera en el que el equipo queda ocupado. Para decidir la inversión también hay que sumar implementación, licencias y consumo.",
   },
 };
-export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios } & Channel) {
+export function Calculator({ kind,send,initial, campaign=false }: { campaign?:boolean; kind: keyof typeof scenarios } & Channel) {
   const config = scenarios[kind];
   const [values, set] = useState(() => initial?.slice(0,4)??config.initial.map(String));
   const [list,b,c,d]=values.map(Number);
@@ -104,18 +105,41 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
   send({values:[...values,...extra,fees],label:"Consultas útiles",value:ok?num(qualified):"—",fraction:ok?c*d/10000:0,detail:ok?num(clicks)+" clics · "+num(contacts)+" consultas · "+num(qualified*y/100)+" ventas":summary,report:ok?[...config.fields.map((q,i)=>q+" · "+values[i]),"Margen por venta · "+money(x),"Cierre · "+y+"%",summary,"Honorarios · "+money(management),"Margen tras pauta y honorarios · "+money(qualified*y*x/100-a-management)].join("\n"):undefined})
   },[send,values,extra,valid,extraOk,qualified,clicks,contacts,c,d,y,x,a,config,fees,management])
   const sales = qualified*y/100;
+  const coverage = valid && extraOk && a+management>0 ? sales*x/(a+management) : 0;
+  const coverageLabel = a+management>0 && valid && extraOk
+    ? (coverage>=10 ? "999%+" : Math.round(coverage*100)+"%") : "—";
   const profit = a - b - (a * c) / 100 - d - x - y;
   const saved = (a * (b - c)) / 60 - d;
   return (
     <div className={s.card} data-valid={valid&&extraOk}>
+      {campaign && <div className={s.readout} role="status">
+        <div>
+          <span>Costo por venta estimado</span>
+          <b>{valid && extraOk && sales>0 ? money(Math.round((a+management)/sales)) : "—"}</b>
+          <p>{!valid || !extraOk ? "Revisá los valores ingresados." : !sales ? "Sin ventas para calcular el costo." :
+            <>Necesitás <strong>{Math.ceil((a+management)/x)} ventas</strong> para cubrir pauta y honorarios.</>}</p>
+        </div>
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          {Array.from({length:48},(_,i)=>{
+            const filled=i<Math.round(48*Math.min(1,coverage));
+            return <path key={i} transform={"rotate("+(225+i*270/47)+" 60 60)"} d={i%4===0?"M60 4V21":"M60 4V15"} stroke={filled?"#ff792e":"#ffffff45"} strokeWidth="2.8"/>;
+          })}
+          <text x="60" y="65" textAnchor="middle">{coverageLabel}</text>
+          <text x="60" y="83" textAnchor="middle">cubierto</text>
+        </svg>
+      </div>}
       <div className={s.parameters}>
-      <small>{kind === "ads" ? "Inversión y consultas" : "Ejemplo editable"}</small>
+      {campaign&&<div className={s.entryTitle}><h3>Tu campaña</h3><button type="button" onClick={()=>{set(config.initial.map(String));change(["80000","25"]);setFees("0")}}>Restablecer</button></div>}
+      <small>{campaign?"Ejemplo editable · ARS":kind === "ads" ? "Inversión y consultas" : "Ejemplo editable"}</small>
       <div className={s.fields}>
         {config.fields.map((label, i) => (
           <label key={label}>
-            {label}
+            {campaign?["Pauta mensual","Costo por clic","Clics que consultan","Consultas útiles"][i]:label}
+            <span className={campaign?s.amount:undefined} data-percent={campaign&&i>=2||undefined}>
+            {campaign&&<i>{i<2?"$":"%"}</i>}
             <input
               type="number"
+              max={campaign&&i>=2?100:undefined}
               step="any"
               min={kind === "ads" && i === 1 ? "0.01" : "0"}
               value={values[i]}
@@ -125,7 +149,7 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
                 next[i] = e.target.value;
                 set(next);
               }}
-            />
+            /></span>
           </label>
         ))}
       </div>
@@ -152,6 +176,7 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
       {kind==="ads"&&extraOk&&<small>Margen por venta {money(x)} · Cierre {y}% · Honorarios {money(management)}</small>}
       </div>
       <div className={s.balance}>
+      {campaign&&<h3>Del clic a la venta</h3>}
       <output aria-live="polite">
         {!extraOk ? (
           kind === "ads" ? (
@@ -208,16 +233,18 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
             ))}
             </div>
             <div className={s.explanation}>
-            <span>
+            {!campaign&&<span>
               {qualified * y > 0
                 ? "Costo por venta con honorarios · " + money((a+management)/sales)
                 : "Sin ventas estimadas para calcular el costo por venta"}
-            </span>
+            </span>}
 
             {qualified*y>0&&!Number.isInteger(qualified*y/100)&&<small>Es un promedio. En dos meses equivaldría a unas {Math.round(qualified*y/50)} ventas si se mantienen las mismas condiciones.</small>}
 
             <p>
-              {x>0?<>Para cubrir {money(a)} de pauta y {money(management)} de honorarios necesitás {Math.ceil((a+management) / x)} ventas con ese margen. {qualified*y*x/100<a+management?"Antes de ampliar la campaña, revisá qué búsquedas traen consultas que podés atender.":""}</>:"Ingresá un margen positivo para calcular el punto de equilibrio."}
+              {campaign ? (!sales ? "Revisá cuántas consultas se convierten en ventas." : sales*x<a+management
+                ? "El margen de las ventas cubre el "+coverageLabel+" de la inversión. Antes de aumentar la pauta, revisá qué búsquedas traen clientes."
+                : "Las ventas estimadas cubren la pauta y los honorarios. Revisá el margen restante antes de aumentar la inversión.") : x>0?<>Para cubrir {money(a)} de pauta y {money(management)} de honorarios necesitás {Math.ceil((a+management) / x)} ventas con ese margen. {qualified*y*x/100<a+management?"Antes de ampliar la campaña, revisá qué búsquedas traen consultas que podés atender.":""}</>:"Ingresá un margen positivo para calcular el punto de equilibrio."}
             </p>
             <details className={s.forecast}>
               <summary>¿Qué pasa si cambia la inversión?</summary>
@@ -298,7 +325,7 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
           target="_blank"
           rel="noreferrer"
         >
-          {kind==="ads"?"Compartir esta simulación por WhatsApp":"Consultar con estos valores"}
+          {campaign?"Consultar por WhatsApp":kind==="ads"?"Compartir esta simulación por WhatsApp":"Consultar con estos valores"}
         </a>
       )}
       </div>
@@ -714,7 +741,40 @@ export function Lab({ art }: { art: string }) {
   const kind = art as Kind;
   const tool = tools[kind];
   const story = editorial[kind];
+  useEffect(()=>{
+    if(kind!=="ads" || !window.IntersectionObserver) return;
+    const lab=document.getElementById("prueba");
+    if(!lab) return;
+    const observer=new IntersectionObserver(([entry])=>{
+      document.body.toggleAttribute("data-ads-calculator",entry.isIntersecting);
+    });
+    observer.observe(lab);
+    return ()=>{observer.disconnect();document.body.removeAttribute("data-ads-calculator")};
+  },[kind]);
   if (!tool) return null;
+  if(kind==="ads") return (
+    <section id="prueba" className={s.lab} data-kind="ads">
+      <div className={p.wrap}>
+        <div className={s.introAds}>
+          <p className={p.label}>{tool.tag}</p>
+          <h2>¿Cuánto te cuesta <em>cada venta?</em></h2>
+          <p>Ajustá los valores para ver si lo que te deja cada venta alcanza para pagar la campaña.</p>
+        </div>
+        <Calculator kind="ads" campaign/>
+        <div className={s.resources}>
+          <details className={s.help}>
+            <summary>¿Qué datos necesito?</summary>
+            <dl>{[
+              ["Pauta y costo por clic","En Google Ads, elegí un mes y buscá el costo total y el CPC promedio."],
+              ["Consultas","Si de 100 clics te escriben 5 personas, ingresá 5%. Si 3 de esas 5 piden algo que vendés, el 60% son consultas útiles."],
+              ["Margen y cierre","Ingresá lo que te queda por venta antes de publicidad. Si vendés a 1 de cada 4 contactos útiles, tu cierre es del 25%."]
+            ].map(([term,body])=><div key={term}><dt>{term}</dt><dd>{body}</dd></div>)}</dl>
+          </details>
+          <Decision kind="ads"/>
+        </div>
+      </div>
+    </section>
+  );
   return (
     <section id="prueba" className={s.lab} data-kind={kind}>
       <div className={p.wrap}>
