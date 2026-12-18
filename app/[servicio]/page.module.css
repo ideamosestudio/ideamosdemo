@@ -677,9 +677,12 @@
 @media(max-width:800px){.page .campaign .wrap{grid-template-columns:100%}}
 .page .campaign{scroll-margin-top:80px}
 @media(max-width:800px){
+  .page[data-service=inmobiliarias] .work{
+    padding-block:clamp(68px,12vw,96px);
+  }
   .page[data-service=inmobiliarias] .work .pair[data-portfolio]{
-    display:grid;grid-template-columns:minmax(0,1fr);gap:44px;
-    margin:0;padding:0;overflow:visible;width:100%;
+    display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(60px,10vw,80px);
+    margin:clamp(36px,10vw,56px) 0 0;padding:0;overflow:visible;width:100%;
   }
   .page[data-service=inmobiliarias] .work .pair[data-portfolio]>a[data-work]{
     grid-column:1;width:100%;min-width:0;padding-top:0;
