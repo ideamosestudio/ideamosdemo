@@ -57,12 +57,14 @@ export default function Redesign(){
       <Compare/>
       <Voices/>
       <details className={s.portfolio} data-deeper="">
-        <summary className={s.wrap}>
-          <span>Ver otros proyectos</span>
-          <span className={s.marks}>
-            <img src={base+"/media/industrial/almat.webp"} width="380" height="54" alt="ALMAT"/>
-            <img src={base+"/media/industrial/krk.webp"} width="380" height="116" alt="KRK"/>
+        <summary>
+          <span className={s.portTitle}>Otros proyectos
+            <span><b>Ver detalles</b><b>Cerrar detalles</b></span>
           </span>
+          {["almat","krk"].map((brand,index)=><span key={brand} className={s.projectScene}>
+            <img loading="lazy" src={base+"/media/rediseno/"+(index?"terminal":"cerramientos")+".webp"} alt=""/>
+            <img loading="lazy" src={base+"/media/industrial/"+brand+".webp"} alt={brand.toUpperCase()}/>
+          </span>)}
         </summary>
         <Projects/>
       </details>

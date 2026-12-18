@@ -691,20 +691,86 @@
 .voices:has([value="cylsa"]:checked) article:last-child,
 .voices:has([value="mr-ingenieria-estructural"]:checked) article:first-child{display:none}
 .page .stories article>a{margin-top:12px}
-.page details.portfolio{background:#101011;color:white;border:0}
-.page .portfolio>summary{padding:clamp(28px,3vw,50px) 0;gap:clamp(24px,5vw,84px);font-size:clamp(31px,3.15vw,54px);line-height:1.08;letter-spacing:-.04em}
-.page .portfolio>summary:after{display:grid;place-content:center;background:#ff701f;color:#101011;font:400 34px/1 Arial;width:54px;height:54px;border-radius:50%;flex:none}
-.marks{display:flex;align-items:center;gap:clamp(36px,5vw,96px);margin-left:auto}
-.marks img{width:clamp(104px,10vw,158px);height:auto;filter:grayscale(1)}
-.marks img+img{width:clamp(78px,7vw,116px)}
-@media(hover:hover){.page .portfolio>summary:hover:after{background:#fff}}
+
 @media(max-width:850px){
  .storyHead{align-items:flex-start;flex-direction:column;gap:12px}
  .clientPicker{gap:20px;flex-wrap:wrap;row-gap:0}
  .clientPicker label{font-size:clamp(14px,4vw,17px)}
- .page .portfolio>summary{display:grid;grid-template-columns:1fr auto;gap:22px 12px;font-size:clamp(24px,6.3vw,36px)}
- .page .portfolio>summary:after{grid-column:2;grid-row:1/3;width:44px;height:44px;font-size:28px}
- .marks{margin:0;gap:26px}
- .marks img{width:88px}
- .marks img+img{width:62px}
 }
+@media(min-width:851px){
+ .page .stories article{display:grid;grid-template-columns:1fr 1fr;column-gap:6%;align-items:end}
+ .page .stories article figure{display:contents}
+ .page .stories article figure>a{grid-column:2;grid-row:1/3;align-self:center}
+ .page .stories article>a{grid-column:1;justify-self:start;align-self:start;margin:0;border-color:var(--accent)}
+}
+.page details.portfolio{background:#101011;color:white;border:0}
+.page .portfolio>summary{display:grid;grid-template-columns:36% 32% 32%;gap:0;padding:0}
+.page .portfolio>summary:after{display:none}
+.portTitle{padding:30px 12px 30px max(7vw,(100vw - 1280px)/2);font-size:clamp(28px,3vw,50px);line-height:1.04;letter-spacing:-.045em}
+.portTitle>span{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:16px;letter-spacing:0}
+.portTitle>span:before{content:"+";display:grid;place-items:center;background:var(--accent);color:#121212;width:32px;height:32px;border-radius:50%;font:24px/1 Arial}
+.portfolio[open] .portTitle>span:before{content:"−"}
+.portfolio[open] b:first-child,.portfolio:not([open]) b+b{display:none}
+.projectScene{position:relative;isolation:isolate;display:flex;align-items:end;overflow:hidden;height:100%;min-height:clamp(166px,14vw,252px);padding:clamp(18px,2vw,38px)}
+.projectScene img:first-child,.projectScene:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.projectScene:before{content:"";z-index:-1;background:linear-gradient(20deg,#080809de,transparent 70%)}
+.projectScene img+img{width:clamp(100px,10vw,171px);height:auto;filter:brightness(0) invert(1)}
+.projectScene:last-child img+img{width:clamp(72px,7vw,125px)}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .projectScene img:first-child{transition:scale .85s cubic-bezier(.2,.7,.25,1)}
+ .portfolio summary:hover img:first-child{scale:1.055}
+ .portfolio summary:hover .portTitle>span:before{background:white}
+}
+:global(#site-root) .page .investment{background:#f5f3ee;padding-block:clamp(46px,5.5vw,96px)!important}
+.page .quote{gap:6%;grid-template-columns:.92fr 1.08fr}
+.page .quote>div:first-child{padding-top:18px}
+.page .quote .scope{background:#fff;padding:clamp(24px,2.8vw,50px);border:none;box-shadow:0 12px 54px #3e29110a}
+.page .scope>p:first-of-type{margin-top:8px}
+.page .scope .optionsList{margin:20px 0}
+.page .scope .optionsList label{padding:13px 4px;gap:18px}
+.page .optionsList label:first-child{border-top:1px solid #d9d5ce}
+.page .optionsList label span{display:flex;flex-direction:column;align-items:start;gap:2px}
+.page .optionsList label small{margin:0}
+.page .optionsList label svg{flex:none;color:#c34708}
+.page .optionsList label input{order:1;margin-left:auto;border-radius:50%;width:25px;height:25px}
+.page .optionsList label:has(:checked){background:#fff4ec}
+.page .quote .sizing label{min-width:0}
+.page .quote .sizing :is(input,select){border-radius:0;background:transparent;border:none;border-bottom:1px solid #89857e;padding-inline:0}
+.page .quote .reference{border:none;padding:0}
+.page .reference strong{color:#ae3800}
+.page .reference p{margin-bottom:8px}
+@media(max-width:850px){
+ .page .quote{grid-template-columns:1fr;gap:30px}
+ .page .quote>div:first-child{padding:0}
+ .page .portfolio>summary{grid-template-columns:1fr 1fr}
+ .portTitle{grid-column:span 2;display:flex;align-items:center;justify-content:space-between;padding:24px 7%}
+ .portTitle>span{margin:0;font-size:14px;gap:7px}
+ .projectScene{min-height:clamp(120px,32vw,200px)}
+ .projectScene img+img{width:86px}
+ .projectScene:last-child img+img{width:63px}
+ .page .quote .scope{margin-inline:-4vw;padding:26px 5vw}
+ .page .scope .optionsList label{gap:12px}
+ .page .scope .optionsList label span{flex:1}
+ .page .quote .scope>p{padding:0}
+ .page .scope .timeline{padding-right:44px!important}
+}
+@media(max-width:520px){
+ .portTitle{font-size:clamp(21px,5.7vw,28px)}
+ .portTitle>span{flex-direction:row-reverse}
+ .portTitle>span:before{width:26px;height:26px;font-size:21px}
+ .page .quote .scope .cta{width:calc(100% - 50px);font-size:15px}
+}
+@media(min-width:1100px) and (max-height:780px){
+ :global(#site-root) .page .investment{padding-block:38px!important}
+ .page .quote .scope{padding:26px 32px}
+ .page .scope .optionsList{margin:14px 0}
+ .page .scope .optionsList label{padding-block:10px}
+ .page .optionsList label span{flex:1;flex-direction:row;justify-content:space-between;align-items:baseline;gap:6px}
+ .page .optionsList label small{font-size:14px}
+}
+@media(max-width:600px){
+ .page .scope .optionsList label{padding-right:clamp(30px,calc(84px - 8vw),60px)}
+ .page .scope .optionsList label svg{width:21px}
+ .page .scope .optionsList label input{width:22px;height:22px}
+}
+.page .scope .cta:is(:hover,:focus-visible){background:#151515;color:white}
