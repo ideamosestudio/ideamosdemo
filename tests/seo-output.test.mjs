@@ -631,24 +631,26 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
       continue;
     }
     if(file.includes("para-medicos")){
-      assert.doesNotMatch(main,/portfolio\/assets\/|vanesa\.webp|logo-original|logo-blanco/);
-      const cases=[...main.matchAll(/data-work="([^"]+)"/g)].map(m=>m[1]);
-      assert.deepEqual(cases,["dra-vanesa-klimaszewski","psicoterapia-pyp"]);
-      for(const id of cases){
-        const project=portfolio.find(item=>item.thumbLarge==="assets/thumbLarge-"+id+".webp");
-        assert.ok(project && !seen.has(project.id),id);
-        seen.add(project.id);
+      const [before,tail]=main.split('data-portfolio=""');
+      const [gallery,...after]=tail.split("</section>");
+      assert.doesNotMatch(before+after.join(""),/portfolio\/assets\//);
+      assert.doesNotMatch(main,/vanesa\.webp|logo-original|logo-blanco/);
+      for(const id of ["dra-vanesa-klimaszewski","psicoterapia-pyp"]){
+        const card=gallery.split('data-work="'+id+'"')[1].split("</a>")[0];
+        for(const prefix of ["thumb","thumbLarge"]){
+          const path="portfolio/assets/"+prefix+"-"+id+".webp";
+          assert.ok(card.includes("/"+path),path);
+          await access(new URL(path,out));
+        }
       }
-      for(const key of ["medicina","terapia","recepcion","escucha","consulta"]){
+      for(const key of ["recepcion","escucha","consulta"]){
         assert.ok(main.includes("/media/servicios/"+key+".webp"),key);
       }
-      for(const [,src] of imgs) await access(new URL(src.slice(1),out));
-      continue;
     }
     const cards=[...main.split('data-portfolio=""')[1].split("</section>")[0].matchAll(/<img[^>]* src="([^"]+)"[^>]*>/g)].filter(([,url])=>url.includes("/portfolio/assets/thumbLarge-"));
     const store=file.startsWith("desarrollo-tiendas-woocommerce/");
     const portfolioImages=imgs.filter(([,url])=>url.includes("/portfolio/assets/thumbLarge-"));
-    assert.equal(portfolioImages.length,pyme?7:store?5:file.includes("para-inmobiliarias")?2:3,file);
+    assert.equal(portfolioImages.length,pyme?7:store?5:/para-(inmobiliarias|medicos)/.test(file)?2:3,file);
     const featured=store?"raisa-joya-20261001":file.includes("para-inmobiliarias")?"ideamos-inmobiliarias-app":null;
     if(featured) assert.equal(portfolioImages.at(-1)[1],"/portfolio/assets/thumbLarge-"+featured+".webp",file);
     assert.equal(cards.length,pyme?6:store?4:2,file);

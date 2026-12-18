@@ -100,11 +100,9 @@ export default async function Landing(props:Props){
    </section>;
  const cards=<div className={s.pair} data-portfolio="" aria-label="Proyectos del sector" role="region" tabIndex={0}>
       {d.cases.map(([key,project,text,url],n)=><a data-work={key} key={key} href={url.startsWith("/")?base+url:url} target="_blank" rel="noopener noreferrer">
-       <div>{d.art==="salud"?
-        <img width="764" height="508" src={base+"/media/servicios/"+(key==="psicoterapia-pyp"?"terapia":"medicina")+".webp"} loading="lazy" decoding="async" alt=""/>:
-        <img width="1100" height="620" src={base+"/portfolio/assets/thumbLarge-"+key+".webp"}
+       <div><img width="1100" height="620" src={base+"/portfolio/assets/thumbLarge-"+key+".webp"}
         srcSet={base+"/portfolio/assets/thumb-"+key+".webp 480w, "+base+"/portfolio/assets/thumbLarge-"+key+".webp 1100w"}
-        sizes="(max-width:800px) 86vw, (min-width:1400px) 600px, 42vw" loading="lazy" decoding="async" alt={"Portada de "+project}/>}</div>
+        sizes="(max-width:800px) 86vw, (min-width:1400px) 600px, 42vw" loading="lazy" decoding="async" alt={"Portada de "+project}/></div>
        {pyme&&<h3 className={s.outcome}>{["Encontrar la línea correcta","Pedir un diseño a medida","Elegir el formato de entrega","Comparar planes","Organizar el retiro","Elegir un servicio"][n]}</h3>}
        {story&&<small className={s.caseLabel}>{key.includes("brief")||key.includes("app-form")?"Herramienta de Ideamos":d.art==="inmobiliarias"?(key==="aurea-propiedades"?"Ejemplo de web inmobiliaria":"Guía del sistema para inmobiliarias"):d.art==="salud"?(n===0?"Consultorio médico":"Equipo de psicoterapia"):d.art==="ia"?"Proceso para evaluar":d.art==="ads"?"Página de destino":d.art==="seo"?"Arquitectura de contenidos":"Proyecto web"}</small>}
        {pyme?<small className={s.caseLabel}>{project}</small>:<h3>{project}</h3>}<p>{text}</p>
