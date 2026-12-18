@@ -1,0 +1,22 @@
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  [data-parallax-zone] [data-relief] {
+    translate:calc(18px * var(--studio-x,0)) calc(14px * var(--studio-y,0));
+    rotate:calc(3deg * var(--studio-x,0));
+    transition:translate .65s ease-out,rotate .65s ease-out;
+  }
+  [data-parallax-zone] [data-pan] {
+    transform-origin:calc(50% + 48% * var(--studio-x,0)) calc(50% + 48% * var(--studio-y,0));
+    transition:transform-origin .85s ease,scale .85s ease;
+  }
+  [data-parallax-zone]:hover [data-pan]{scale:1.045}
+}
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    [data-parallax-zone] [data-relief="still"] {
+      animation:studio-float linear both;
+      animation-timeline:view();
+      animation-range:exit 0% exit 95%;
+    }
+    @keyframes studio-float {to{scale:.91;opacity:.62}}
+  }
+}

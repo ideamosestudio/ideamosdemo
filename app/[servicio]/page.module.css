@@ -663,3 +663,25 @@
  .page .decision .proposalLinks{gap:6px}
  .page .decision .proposalLinks a{justify-content:center;width:100%;text-align:center}
 }
+
+.page .campaign{background:#f7f5ef;color:#131313;padding-block:clamp(62px,8vw,132px)}
+.page .campaign .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(36px,7vw,128px)}
+.page .campaign h2{max-width:17ch;text-wrap:balance}
+.page .campaign h2~p{font:clamp(17px,1.26vw,20px)/1.55 Arial;max-width:51ch;margin:20px 0}
+.page .campaign dl{margin:0;padding:clamp(23px,3.6vw,66px);background:radial-gradient(ellipse at bottom right,#512512,transparent 70%),#111;color:white;border-radius:20px}
+.page .campaign dl div{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:clamp(20px,2vw,32px) 0}
+.page .campaign dl div+div{border-top:1px solid #ffffff42}
+.page .campaign dt{font:clamp(17px,1.5vw,24px)/1.24 "Gilroy ExtraBold",Arial;max-width:12ch}
+.page .campaign dd{margin:0;font:clamp(48px,5.6vw,100px)/1 "Gilroy ExtraBold",Arial;letter-spacing:-.05em}
+.page .campaign dl div:last-child dd{color:#ff803e}
+@media(max-width:800px){.page .campaign .wrap{grid-template-columns:100%}}
+.page .campaign{scroll-margin-top:80px}
+@media(max-width:800px){
+  .page[data-service=inmobiliarias] .work .pair[data-portfolio]{
+    display:grid;grid-template-columns:minmax(0,1fr);gap:44px;
+    margin:0;padding:0;overflow:visible;width:100%;
+  }
+  .page[data-service=inmobiliarias] .work .pair[data-portfolio]>a[data-work]{
+    grid-column:1;width:100%;min-width:0;padding-top:0;
+  }
+}

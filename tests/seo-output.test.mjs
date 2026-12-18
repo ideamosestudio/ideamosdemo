@@ -623,10 +623,17 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
       unique.add(q.acceptedAnswer.text);
     }
     const imgs=[...main.matchAll(/<img[^>]* src="([^"]+)"/g)];
+    if(file.startsWith("agencia-google-ads/")){
+      assert.doesNotMatch(main,/data-portfolio|thumbLarge-|Testimonio de |Ver portfolio|href="#proyectos"/);
+      assert.match(main,/Simulación de campaña/);
+      assert.match(main,/15.000 de pauta/);
+      for(const [,src] of imgs) await access(new URL(src.slice(1),out));
+      continue;
+    }
     const cards=[...main.split('data-portfolio=""')[1].split("</section>")[0].matchAll(/<img[^>]* src="([^"]+)"[^>]*>/g)].filter(([,url])=>url.includes("/portfolio/assets/thumbLarge-"));
     const store=file.startsWith("desarrollo-tiendas-woocommerce/");
     const portfolioImages=imgs.filter(([,url])=>url.includes("/portfolio/assets/thumbLarge-"));
-    assert.equal(portfolioImages.length,pyme?7:store?5:3,file);
+    assert.equal(portfolioImages.length,pyme?7:store?5:file.includes("para-inmobiliarias")?2:3,file);
     const featured=store?"raisa-joya-20261001":file.includes("para-medicos")?"dra-vanesa-klimaszewski":file.includes("para-inmobiliarias")?"ideamos-inmobiliarias-app":null;
     if(featured) assert.equal(portfolioImages.at(-1)[1],"/portfolio/assets/thumbLarge-"+featured+".webp",file);
     assert.equal(cards.length,pyme?6:store?4:2,file);
@@ -656,8 +663,8 @@ test("las siete demos ofrecen una propuesta, una comparación y evidencia accesi
     assert.equal((brief.match(/<select/g)??[]).length,4,file);
     assert.match(brief,/Ver mensaje antes de abrir WhatsApp/);
     assert.match(main,/Inversión y plazos/);
-    assert.match(main,/carrusel de logos/);
-    if(!/^(agencia-posicionamiento-seo|automatizacion-de-procesos-con-ia)/.test(file))assert.match(main,/Testimonio de /);
+    if(!file.startsWith("agencia-google-ads/")) assert.match(main,/carrusel de logos/);
+    if(!/^(agencia-google-ads|agencia-posicionamiento-seo|automatizacion-de-procesos-con-ia)/.test(file))assert.match(main,/Testimonio de /);
     assert.match(brief,/Prefiero consultar por email/);
     assert.match(main,/href="\/blog\//);
     assert.match(brief,/name="mensaje"/);

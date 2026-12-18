@@ -7,7 +7,7 @@ export default function Shop(){
  const [night,setNight]=useState(false);
  return (
     <div className={s.shop} data-night={night}>
-     <div aria-hidden="true">
+     <div data-relief="" aria-hidden="true">
       <img alt="" width="1200" height="1200" fetchPriority="high"
        src={base+"/media/portadas/vidriera-1200.webp"}
        srcSet={base+"/media/portadas/vidriera-640.webp 640w, "+base+"/media/portadas/vidriera-1200.webp 1200w"}

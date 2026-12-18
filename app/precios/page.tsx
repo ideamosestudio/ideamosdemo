@@ -1,5 +1,6 @@
 "use client";
 
+import Depth from "../../components/Depth";
 import PlanIcon from "./PlanIcon";
 import {useState} from "react";
 import {plans,shared} from "./catalog";
@@ -30,9 +31,9 @@ export default function PricesPage(){
          <h1>¿Cuánto cuesta <em>una web?</em></h1></div>
          <p>Precios finales en pesos argentinos (ARS). Elegí un plan para ver qué incluye.</p>
        </div>
-       <div className={s.lineup}>
-         {plans.map((plan,i)=><article id={plan.art} key={plan.art}>
-           <div className={s.art}>
+       <div className={s.lineup}><Depth/>
+         {plans.map((plan,i)=><article data-parallax-zone="" id={plan.art} key={plan.art}>
+           <div data-relief="" className={s.art}>
              <img src={base+"/media/precios/"+plan.art+".webp"} width="700" height="540" alt="" decoding="async"/>
            </div>
            <h2>{plan.name}</h2>

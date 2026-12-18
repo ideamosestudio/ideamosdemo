@@ -554,10 +554,10 @@
  .studio[data-studio] .examples .tabs{flex-wrap:wrap}
 }
 
-.studio[data-studio="rediseno"] .spread{display:block;max-width:850px;text-align:center}
-.studio[data-studio="rediseno"] .copy .label{justify-content:center}
-.studio[data-studio="rediseno"] .copy .label:before{display:none}
-.studio[data-studio="rediseno"] .copy p{max-width:52ch;margin-inline:auto;text-wrap:balance}
+.studio:is([data-studio="rediseno"],[data-studio="ads"],[data-studio="inmobiliarias"]) .spread{display:block;max-width:850px;text-align:center}
+.studio:is([data-studio="rediseno"],[data-studio="ads"],[data-studio="inmobiliarias"]) .copy .label{justify-content:center}
+.studio:is([data-studio="rediseno"],[data-studio="ads"],[data-studio="inmobiliarias"]) .copy .label:before{display:none}
+.studio:is([data-studio="rediseno"],[data-studio="ads"],[data-studio="inmobiliarias"]) .copy p{max-width:52ch;margin-inline:auto;text-wrap:balance}
 
 .studio[data-studio=pymes] .spread{width:min(86%,1160px);padding-block:clamp(68px,8vw,136px)}
 .studio[data-studio=pymes] .stage{border-radius:14px;overflow:hidden;border:1px solid #ffffff26}

@@ -133,7 +133,7 @@ export default async function Page(props: Props) {
               height="844"
               alt="Versión para celular"
             />
-            <CaseGallery cue={cue} name={p.name} desktop={asset(image)} mobile={asset("/portfolio/assets/mobile-"+mobile+".webp")} before={before?asset(before):""}/>
+            <CaseGallery film={asset("/media/recorridos/" + p.image + ".mp4")} cue={cue} name={p.name} desktop={asset(image)} mobile={asset("/portfolio/assets/mobile-"+mobile+".webp")} before={before?asset(before):""}/>
           </div>
         </header>
         <dl className={s.dossier}>{[["Sector",sector],["Proyecto",p.category],["Trabajo de Ideamos",work]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>

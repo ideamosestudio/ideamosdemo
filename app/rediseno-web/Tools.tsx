@@ -1,5 +1,6 @@
 "use client";
 
+import Depth from "../../components/Depth";
 import {useEffect,useRef,useState} from "react";
 import {measure} from "../diseno-web-industrial/Journey";
 import {conserveMotion} from "../diseno-web-industrial/motion";
@@ -122,8 +123,8 @@ export function Guide(){
         <button key={option} aria-controls="recomendacion" aria-pressed={selected===i} onClick={()=>choose(i)}>{option}</button>
       )}</div>
     </div>
-    <div className={s.answer} id="recomendacion">
-      <img key={photo} src={base+"/media/edicion/"+photo+".webp"} alt="" loading="lazy" width="621" height="621" data-shot={photo}/>
+    <div data-parallax-zone="" className={s.answer} id="recomendacion"><Depth/>
+      <img data-pan="" key={photo} src={base+"/media/edicion/"+photo+".webp"} alt="" loading="lazy" width="621" height="621" data-shot={photo}/>
       <div aria-live="polite" aria-atomic="true"><div key={title}><h3>{title}</h3><p>{description}</p></div></div>
       <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Hablar de mi web</a>
     </div>

@@ -391,7 +391,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
           >
             Armar mi presupuesto
           </button>
-          {!guided && topic !== "rediseno" && commercialCopy[context]&&<div className={s.examples}>
+          {!guided && !["ads","inmobiliarias","rediseno"].includes(topic) && commercialCopy[context]&&<div className={s.examples}>
             <span className={s.label}>{demo?"Demostración de Ideamos":"Ejemplo del portfolio de Ideamos"}</span>
           <div className={s.tabs} role="group" aria-label="Ver otro ejemplo">
             {[a, b].map((x, i) => (
@@ -403,7 +403,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
             <details key={key}><summary>Qué resolvimos en {name}</summary><p>{story}</p></details>
           </div>}
         </div>
-        {!guided && topic !== "rediseno" && <button type="button" className={s.stage} aria-label={"Ampliar vista de "+name} aria-haspopup="dialog" onClick={()=>{
+        {!guided && !["ads","inmobiliarias","rediseno"].includes(topic) && <button type="button" className={s.stage} aria-label={"Ampliar vista de "+name} aria-haspopup="dialog" onClick={()=>{
           setView(mobile && window.matchMedia("(max-width:760px)").matches ? "mobile" : "web");
           viewer.current?.showModal();
         }}>
@@ -568,14 +568,14 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                 </details>
               </div>
               <details className={s.answers}>
-                <summary>{styled && <ResultIcon name="list"/>}Mis respuestas y ejemplo visual</summary>
+                <summary>{styled && <ResultIcon name="list"/>}{topic==="ads"?"Mis respuestas":"Mis respuestas y ejemplo visual"}</summary>
                 {reason && <p>{reason}</p>}
                 <ul>
                   {choices.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-                {topic !== "rediseno" && <figure>
+                {topic !== "rediseno" && topic !== "ads" && <figure>
                   <img loading="lazy" src={path(preview[1], false)} alt={preview[0]} />
                   <figcaption>
                     Referencia visual · {preview[0]}
@@ -586,7 +586,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
               </details>
               <details className={s.answers}>
                 <summary>{styled ? <><ResultIcon name="chat"/>Editar mensaje de WhatsApp</> : "Personalizar el mensaje de WhatsApp"}</summary>
-                <label className={s.check}><input type="checkbox" checked={reference} onChange={e=>include(e.target.checked)}/>Mencionar {referenceName} como referencia</label>
+                {topic!=="ads"&&<label className={s.check}><input type="checkbox" checked={reference} onChange={e=>include(e.target.checked)}/>Mencionar {referenceName} como referencia</label>}
                 <label>Tu consulta<textarea rows={6} maxLength={1500} style={{display:"block",width:"100%",padding:12,fontSize:16,color:"#171717",background:"#fff",border:"1px solid #999",borderRadius:8}} value={message} onChange={e=>setEdit({original,value:e.target.value})}/></label>
                 <small>Si cambiás la referencia o tus respuestas se vuelve a preparar la consulta. El PDF conserva las respuestas originales.</small>
               </details>

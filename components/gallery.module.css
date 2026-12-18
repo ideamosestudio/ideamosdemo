@@ -1,5 +1,4 @@
 .open,.light button{background:#121212;color:white;border:1px solid #fff6;min-height:44px;border-radius:40px;padding:0 16px;font:800 15px "Gilroy ExtraBold",sans-serif;cursor:pointer}
-.open{position:absolute;left:4%;bottom:4%}
 .light{background:#111;margin:auto;border:0;padding:0;border-radius:15px;max-width:97vw;max-height:96dvh}
 .light::backdrop{background:#080808ed}
 .light>div>div{display:flex;gap:6px;padding:12px}
@@ -11,3 +10,24 @@
 .light .cue{margin:0 auto;padding:6px 20px 16px;max-width:68ch;text-align:center;font:16px/1.45 Roboto,Arial;color:#eee}
 .light.light>div>img{height:calc(90dvh - 150px)}
 @media(max-width:440px){.light .cue{font-size:14px;padding-inline:12px}}
+.controls {
+  position:absolute;
+  left:4%;
+  bottom:4%;
+  display:flex;
+  gap:6px;
+  padding:5px;
+  background:#101010e8;
+  border:1px solid #ffffff42;
+  border-radius:40px;
+  box-shadow:0 9px 25px #0004;
+}
+.controls .open{display:flex;align-items:center;gap:7px;padding-inline:clamp(9px,1.2vw,18px);border:0;background:transparent}
+.controls .open:first-child{background:#ff762e;color:#111}
+.controls .open:hover{background:white;color:#111}
+.light.light>div>video{display:block;position:static;width:94vw;height:auto;max-height:calc(90dvh - 150px);object-fit:contain;background:black}
+.light>div>div{flex-wrap:wrap}
+@media(max-width:600px){
+  .controls{left:50%;translate:-50% 0;white-space:nowrap}
+  .light button{padding-inline:7px;font-size:13px}
+}

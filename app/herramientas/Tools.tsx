@@ -1,4 +1,5 @@
 "use client";
+import Depth from "../../components/Depth";
 import LandingSignals from "../../components/LandingSignals";
 import Instrument, { Save, type Feed, type Channel } from "./Instrument";
 import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
@@ -244,8 +245,8 @@ export default function Tools() {
   return (
     <main id="inicio" data-landing="herramientas" data-tool-name={items[i][0]} data-native-scroll className={s.page}>
       <LandingSignals url={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Estuve usando «"+label+"». ¿Podemos revisar mi caso?")}/>
-      <header>
-        <img className={s.instrument} key={items[i][0]} width="432" height="432" alt="" src={base+"/media/portadas/ideamos-"+[3,1,0,7,2,5][i]+".webp"}/>
+      <header data-parallax-zone=""><Depth/>
+        <img data-relief="" className={s.instrument} key={items[i][0]} width="432" height="432" alt="" src={base+"/media/portadas/ideamos-"+[3,1,0,7,2,5][i]+".webp"}/>
         <small>Herramientas gratuitas de Ideamos</small>
         <h1>
           Ideamos <em>Lab</em>

@@ -145,7 +145,16 @@ export default function IndustrialPage() {
           <div><p className={s.label}>Diseño web por sector</p>
             <h2 id="rubro">¿En qué industria trabajás?</h2>
           </div>
-          <div>{sectors.map((item)=><a key={item.slug} href={asset(sectorPath(item.slug))}><img loading="lazy" width="130" height="88" alt="" src={asset("/media/edicion/"+item.slug+".webp")}/><span>{item.name}</span></a>)}</div>
+          <div>{sectors.map((item)=><a key={item.slug} href={asset(sectorPath(item.slug))}><img loading="lazy" width="130" height="88" alt="" src={asset("/media/edicion/"+item.slug+".webp")}/><span>{item.name}
+            <small>{({
+              metalurgicas:"Pedidos con medidas y material",
+              constructoras:"Obras de principio a fin",
+              "empresas-de-ingenieria":"Proyectos por etapas",
+              "fabricantes-de-maquinaria":"Repuestos en 3D",
+              "proveedores-industriales":"Búsqueda por código",
+              logistica:"Cotización de envíos"
+            } as Record<string,string>)[item.slug]}</small>
+          </span></a>)}</div>
         </div>
       </section>
       <section className={s.scope} id="alcance">

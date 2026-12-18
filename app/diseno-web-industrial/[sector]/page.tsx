@@ -1,3 +1,4 @@
+import Depth from "../../../components/Depth";
 import LandingSignals from "../../../components/LandingSignals";
 import More from "../../../components/More";
 import workshopStyle from "../../../components/workshop-service.module.css";
@@ -157,10 +158,10 @@ export default async function Sector(props:Props){
     <main id="inicio" data-landing={slug} className={s.sector} data-native-scroll data-sector={slug}>
       <LandingSignals url={chat}/>
       <Journey message={message} company={item.name} goal="web_sectorial"/>
-      <header className={s.hero} id="hero">
+      <header data-parallax-zone="" className={s.hero} id="hero"><Depth/>
         <picture style={{display:"contents"}}>
           <source type="image/avif" media="(max-width: 480px)" srcSet={asset("/media/sectores/"+(scene||art)+"-mobile.avif")}/>
-          <img className={s.art} src={picture} alt="" width="623" height="623" fetchPriority="high" />
+          <img data-pan="" className={s.art} src={picture} alt="" width="623" height="623" fetchPriority="high" />
         </picture>
         {slug==="empresas-de-ingenieria"&&<svg className={s.blueprint} viewBox="0 0 480 320" fill="none" stroke="white" aria-hidden="true">
           <path d="M20 254H460M40 254V113L240 46 440 113V254M40 136L240 69 440 136M240 46V69"/>

@@ -823,3 +823,20 @@
   @keyframes detailIn{from{scale:1.105}to{scale:1}}
  }
 }
+
+.page .sectors a small {
+  display:block;
+  color:#ffaf81;
+  font:500 clamp(14px,1.12vw,17px)/1.35 Arial,sans-serif;
+  letter-spacing:0;
+  margin-top:9px;
+}
+.page .sectors a::before{background:linear-gradient(0deg,#070707fa,#0909098c 47%,transparent 88%)}
+@media(min-width:901px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+  .page .sectors a small{transition:max-height .5s,opacity .4s,margin .5s;overflow:hidden;max-height:4em}
+  .page .sectors a:not(:hover,:focus-visible) small{max-height:0;opacity:0;margin:0}
+}
+@media(max-width:600px){
+  .page .sectors .wrap>div:last-child a{min-height:166px;padding:14px 10px}
+  .page .sectors a small{font-size:13px;color:#fff;margin-top:6px}
+}

@@ -55,8 +55,8 @@ export const solutions:Solution[]=[
  ["Una ficha para compartir","Fotos, plano, expensas y condiciones viajan en un solo enlace. Vos elegís si se ve la dirección exacta o la zona aproximada."],
  ["Una consulta con contexto","El asesor recibe el código de la propiedad y sabe por cuál le escriben. Si usás un CRM, revisamos qué datos podemos enviarle automáticamente."]
  ],
- cases:[["aurea-propiedades","Ideamos Propiedades","Demo de navegación por operación y zona, con un recorrido separado para propietarios.","https://estudioideamos.github.io/aurea-propiedades/"],["ideamos-inmobiliarias-app","Ideamos Inmobiliarias","Nuestra propuesta de gestión de propiedades y consultas, con opciones para Tokko Broker.","https://propiedades.ideamos.ar/"]],
- context:"Explorá nuestras dos propuestas inmobiliarias.",faq:[
+ cases:[["aurea-propiedades","Ideamos Propiedades","Recorré el sitio como lo haría un comprador. Elegí una zona, abrí una propiedad y fijate cómo pedir una visita.","https://estudioideamos.github.io/aurea-propiedades/"],["ideamos-inmobiliarias-app","Ideamos Inmobiliarias","En esta web te explicamos cómo funciona el sistema para tu equipo, desde la carga de propiedades hasta la gestión de consultas.","https://propiedades.ideamos.ar/"]],
+ context:"Lo que ve tu cliente y cómo lo gestionás vos.",faq:[
  ["¿Cómo capto propiedades además de recibir consultas por avisos?", "Separamos la tasación del buscador. Al propietario le pedimos tipo de inmueble, barrio y un medio de contacto. El asesor acuerda la visita sin publicar la dirección exacta."],
  ["¿Qué pasa si cambia el precio en Tokko?", "Antes de lanzar, probamos una actualización de punta a punta. Acordamos cada cuánto se sincroniza, cómo se avisa un error y quién puede corregir un aviso desactualizado."],
  ["¿Se puede conectar la web a Tokko Broker?","Primero verificamos el plan, los permisos y los campos disponibles. Probamos una publicación, un cambio de precio y una baja antes de sincronizar la cartera."],
@@ -123,7 +123,7 @@ export const solutions:Solution[]=[
 {
  slug:"agencia-google-ads",art:"ads",parent:"marketing",title:"Agencia de",accent:"Google Ads",
  description:"Gestión de campañas de Google Ads en Argentina. Revisamos búsquedas, anuncios, páginas de destino y costo por consulta calificada junto con ventas.",
- opening:"¿Cuánto te cuesta conseguir una consulta?",promise:"¿Pagás clics que no terminan en ventas?",intro:"Revisamos qué búsquedas generan pedidos de presupuesto y ajustamos tu inversión para atraer más de esos clientes.",action:"Revisar mis campañas",
+ opening:"¿Cuánto te cuesta conseguir una consulta?",promise:"¿Quién pasa por la puerta de tu negocio?",intro:"Podés tener una gran web y que nadie la encuentre. Hacemos que tu anuncio aparezca cuando alguien busca lo que vendés en tu zona y medimos qué consultas terminan en ventas.",action:"Revisar mis campañas",
  demo:"¿Pagarías por este clic?",prompt:"Imaginá que instalás aberturas a medida en Rosario. Probá tres búsquedas antes de definir una campaña.",
  options:[
  ["Pedir precio","“cotizar ventanas de aluminio Rosario”","La búsqueda coincide con la oferta y la zona. Llevaríamos el anuncio a una página que explique instalación, medidas y cómo pedir presupuesto."],

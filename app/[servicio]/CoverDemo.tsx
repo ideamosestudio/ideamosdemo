@@ -12,7 +12,7 @@ export default function CoverDemo({art}:ComponentProps<typeof Showcase>){
    if(art==="woocommerce"&&new URLSearchParams(location.search).get("demo")==="tienda")ref.current?.showModal();
  },[art]);
  return <>
-  <button type="button" aria-haspopup="dialog" className={s.open} onClick={()=>{ref.current?.showModal()}}>{names[art]} <span aria-hidden="true">＋</span></button>
+  <button type="button" aria-haspopup="dialog" className={s.open} onClick={()=>{ref.current?.showModal()}}>{names[art]} <span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></span></button>
   <dialog aria-label={names[art]} ref={ref} className={s.dialog} onClick={ev=>{if(ev.target===ev.currentTarget||(ev.target as Element).closest("a"))ref.current?.close()}}>
    <div><button className={s.close} type="button" onClick={()=>ref.current?.close()}>Cerrar ×</button>
     {art==="ia"&&<Trial/>}
