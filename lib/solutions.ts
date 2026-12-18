@@ -9,7 +9,7 @@ export type Solution={
 export const solutions:Solution[]=[
 {
  slug:"diseno-web-para-pymes",art:"pymes",parent:"web",title:"Diseño web",accent:"para pymes",
- description:"Diseño de páginas web para pymes en Argentina. Organizamos tus servicios, trabajos y consultas por WhatsApp para que cada pedido llegue con contexto.",
+ description:"Diseño web profesional para pymes en Argentina. Compará precios, mirá proyectos de empresas reales y pedí un presupuesto por WhatsApp.",
  opening:"¿Cuántos audios mandás para explicar lo que hacés?",intro:"Tu empresa creció. Que se note también en tu web. Mostrá tus trabajos y recibí pedidos de presupuesto por WhatsApp.",action:"Cotizar mi web",
  demo:"¿Con qué web arranco?",prompt:"Elegí la pregunta que más se repite en tu WhatsApp.",
  options:[
@@ -67,7 +67,7 @@ export const solutions:Solution[]=[
 {
  slug:"diseno-web-para-medicos-y-clinicas",art:"salud",parent:"web",title:"Diseño web para",accent:"médicos y clínicas",
  description:"Diseño de sitios para médicos, consultorios y clínicas. Presentá profesionales, especialidades, sedes y formas de pedir turno desde el celular.",
- opening:"¿Qué necesita saber un paciente para pedir turno?",intro:"Antes de pedir turno, tu paciente ya te buscó. Mostrale qué atendés, con qué coberturas trabajás y cómo reservar.",action:"Consultar por mi centro",
+ opening:"¿Qué necesita saber un paciente para pedir turno?",intro:"Ayudá a tus pacientes a elegir profesional, consultar coberturas y pedir turno desde el celular.",action:"Consultar por mi centro",
  demo:"Un acceso distinto para cada consulta.",prompt:"Elegí un recorrido de ejemplo. Esta demostración no reserva turnos ni pide información personal.",
  options:[
  ["Primera visita","Especialidad y profesional","La persona puede leer la presentación profesional, consultar las modalidades y acceder a la agenda correspondiente."],
@@ -122,7 +122,7 @@ export const solutions:Solution[]=[
 {
  slug:"agencia-google-ads",art:"ads",parent:"marketing",title:"Agencia de",accent:"Google Ads",
  description:"Gestión de campañas de Google Ads en Argentina. Revisamos búsquedas, anuncios, páginas de destino y costo por consulta calificada junto con ventas.",
- opening:"¿Cuánto te cuesta conseguir una consulta?",intro:"Google te cobra por el clic. A vos te interesa la venta. Revisamos con tu equipo qué consultas se convierten en clientes.",action:"Revisar mis campañas",
+ opening:"¿Cuánto te cuesta conseguir una consulta?",intro:"Revisamos qué búsquedas generan consultas, cuánto cuesta cada una y cuáles terminan en ventas.",action:"Revisar mis campañas",
  demo:"¿Pagarías por este clic?",prompt:"Imaginá que instalás aberturas a medida en Rosario. Probá tres búsquedas antes de definir una campaña.",
  options:[
  ["Pedir precio","“cotizar ventanas de aluminio Rosario”","La búsqueda coincide con la oferta y la zona. Llevaríamos el anuncio a una página que explique instalación, medidas y cómo pedir presupuesto."],
@@ -203,7 +203,7 @@ export const solutions:Solution[]=[
 {
  slug:"automatizacion-de-procesos-con-ia",art:"ia",parent:"marketing",title:"Automatización de",accent:"procesos con IA",
  description:"Automatización de procesos con inteligencia artificial para empresas. Evaluamos consultas, extracción de datos y borradores con revisión humana y pruebas piloto.",
- opening:"De un mensaje suelto a un pedido que se puede revisar.",intro:"Un pedido entra por correo. Tu equipo recibe un borrador con cantidades, destino y datos por confirmar antes de responder.",action:"Proponer una tarea",
+ opening:"De un mensaje suelto a un pedido que se puede revisar.",intro:"Automatizá la carga de pedidos desde el correo. Tu equipo revisa cantidades, destino y datos faltantes antes de confirmar.",action:"Proponer una tarea",
  demo:"¿Qué datos faltan para cotizar el pedido?",prompt:"“Necesito 80 cajas para el viernes. ¿Llegan a Tigre?” Recorré un ejemplo preparado, sin conexión a un modelo de IA.",
  options:[
  ["Extraer","80 cajas · Tigre · Entrega el viernes","El borrador separa cantidad, producto y destino. La fecha exacta queda pendiente porque el mensaje solo dice viernes."],

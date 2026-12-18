@@ -1,4 +1,5 @@
 "use client";
+import {signal} from "../../lib/measurement";
 import { useRef, useState, useEffect } from "react";
 import { getProfile, timing, profileKey, serviceGroups, prompts } from "./profiles";
 import { advice } from "./advice";
@@ -253,7 +254,10 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
     result(next);
     if (!next) move(0);
     error(false);
-    if (next) track("propuesta_inicial");
+    if (next) {
+      track("propuesta_inicial");
+      if(dialog.current?.closest("main[data-landing]"))signal("propuesta_vista",{pagina:topic,plan:plan?.name||"a medida"});
+    }
     requestAnimationFrame(() => {
       dialog.current?.scrollTo(0, 0);
       dialog.current?.querySelector<HTMLElement>("h2")?.focus();
@@ -350,7 +354,7 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
             Cerrar
           </button>
         </div>
-        <div className={s.body} data-result={ready}>
+        <div className={s.body} data-result={ready} data-plan-name={plan?.name||"a medida"}>
           <h2 id="propuesta-titulo" tabIndex={-1}>
             {ready ? solution : current.text}
           </h2>

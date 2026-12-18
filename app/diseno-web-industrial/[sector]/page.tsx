@@ -1,3 +1,4 @@
+import LandingSignals from "../../../components/LandingSignals";
 import More from "../../../components/More";
 import workshopStyle from "../../../components/workshop-service.module.css";
 import Workshop from "../../../components/Workshop";
@@ -44,7 +45,7 @@ async function info({params}:Props){
 }
 export async function generateMetadata(props:Props){
   const {item,path,title,image}=await info(props);
-  return {...createPageMetadata({title:title+" | Ideamos",description:item.lead,path,image,imageAlt:"Diseño de Ideamos para "+(projects.find(p=>p.image===item.project)?.name??"Calltruck")}),icons:{icon:asset("/media/industrial/icon.jpg"),apple:asset("/favicon.jpg")}};
+  return {...createPageMetadata({title:title+(({"metalurgicas":" · Pedidos con plano",constructoras:" · Portfolio de obras",logistica:" · Cotización de fletes"} as Record<string,string>)[item.slug]??"")+" | Ideamos",description:item.lead,path,image,imageAlt:"Diseño de Ideamos para "+(projects.find(p=>p.image===item.project)?.name??"Calltruck")}),icons:{icon:asset("/media/industrial/icon.jpg"),apple:asset("/favicon.jpg")}};
 }
 export default async function Sector(props:Props){
   const {item,path,title}=await info(props);
@@ -123,7 +124,7 @@ export default async function Sector(props:Props){
           <div><p className={s.rubric}>Decisiones de diseño · Ideamos</p><h2>{name}</h2>
             <h3>{project?.question??"¿Una mudanza o una operación de distribución?"}</h3>
             <p>{item.reference}</p>{slug==="constructoras"&&<p>Redmix provee hormigón. Para una constructora aplicaríamos la misma claridad a las obras terminadas, con alcance y superficie de cada proyecto.</p>}{slug==="metalurgicas"&&<p>ALMAT fabrica aberturas. En un taller metalúrgico, el equivalente a elegir un cerramiento sería elegir el proceso y enviar el plano para cotizar.</p>}
-            <a href={link}>Ver proyecto</a>
+            <a data-work={item.project} href={link}>Ver proyecto</a>
           </div>
         </div>
         {voice && <div className={s.inner+" "+s.voice}>
@@ -136,7 +137,8 @@ export default async function Sector(props:Props){
     <link rel="preload" as="image" type="image/avif" fetchPriority="high" media="(max-width: 480px)" href={asset("/media/sectores/"+(scene||art)+"-mobile.avif")}/>
     <SiteHeader solid/>
     <PageStructuredData name={title} description={item.lead} path={path} serviceType={title} audience={item.title} parent={{name:"Diseño web industrial",path:"/diseno-web-industrial/"}} reviewed="2026-12-16"/>
-    <main id="inicio" className={s.sector} data-native-scroll data-sector={slug}>
+    <main id="inicio" data-landing={slug} className={s.sector} data-native-scroll data-sector={slug}>
+      <LandingSignals url={chat}/>
       <Journey message={message} company={item.name} goal="web_sectorial"/>
       <header className={s.hero} id="hero">
         <picture style={{display:"contents"}}>

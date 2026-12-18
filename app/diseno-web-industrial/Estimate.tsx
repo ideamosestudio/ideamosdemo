@@ -11,7 +11,7 @@ export default function Estimate({plan,choose,features}:{plan:number;choose:(val
  const level=features.length>1||features.some(f=>/gestión|distribuidores|simulador|por cliente|portal|privados|interactivo/i.test(f))?3:features.length||plan>1?2:1;
  return <div className={s.estimate}>
    <label>Base para tu presupuesto
-    <select value={plan} onChange={e=>choose(+e.target.value)}>
+    <select data-plan="industrial" value={plan} onChange={e=>choose(+e.target.value)}>
       {planPrices.map((p,i)=><option value={i} key={p.name}>{["Página única","Web · hasta 4 páginas","Tienda · hasta 10 categorías","Tienda · hasta 40 categorías"][i]}</option>)}
     </select>
    </label>

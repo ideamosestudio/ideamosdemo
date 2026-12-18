@@ -1,3 +1,4 @@
+import LandingSignals from "../../components/LandingSignals";
 import Reveal from "../../components/Reveal";
 import More from "../../components/More";
 import workshopStyle from "../../components/workshop-service.module.css";
@@ -17,7 +18,7 @@ import s from "./page.module.css";
 
 const path="/rediseno-web/";
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
-const title="Rediseño de páginas web en Argentina | Ideamos";
+const title="Rediseño de páginas web · Precios y casos | Ideamos";
 const description="Rediseño web en Argentina para empresas con un sitio activo. Compará el antes y después, consultá precios y descargá un diagnóstico según tu tipo de web.";
 export const metadata=createPageMetadata({title,description,path,image:"/media/rediseno/social.jpg",imageAlt:"Rediseño web de Ideamos"});
 const faq=[
@@ -34,11 +35,12 @@ export default function Redesign(){
     <SiteHeader solid/>
     <PageStructuredData name="Rediseño de páginas web" path={path} description={description} serviceType="Rediseño y migración de sitios web"/>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:faq.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))})}}/>
-    <main id="inicio" className={s.page} data-native-scroll data-sector="rediseno">
+    <main id="inicio" data-landing="rediseno" className={s.page} data-native-scroll data-sector="rediseno">
+      <LandingSignals />
       <header id="hero" className={s.hero}><div className={s.grid}>
         <div><h1 className={s.label}>Rediseño de páginas web</h1>
           <p className={s.headline}>Tu empresa creció.<br/><em>¿Y tu web?</em></p>
-          <p>Pasanos tu web. Revisamos qué cambiar para facilitar las consultas y qué páginas conviene conservar.</p>
+          <p>Pasanos tu web. Revisamos cómo facilitar las consultas y qué páginas conservar para cuidar tu posición en Google.</p>
           <QuickReview/>
         </div>
         <div className={s.print}>
@@ -82,7 +84,7 @@ export default function Redesign(){
       <Agreement kind={"rediseno"}/>
       <section><div className={s.grid}><div><p className={s.label}>Preguntas frecuentes</p><h2>Qué revisar antes de cambiar tu web.</h2>
       <p>Si todavía no tenés una web, conocé nuestro servicio de <a className={s.inline} href={base+"/diseno-web-autoadministrable/"}>diseño web para empresas</a>.</p>
-      <a className={s.textLink} href={base+"/posicionamiento-web/"}>Cómo trabajamos el SEO</a></div>
+      <a className={s.textLink} href={base+"/agencia-posicionamiento-seo/#prueba"}>Revisá qué páginas atraen consultas</a></div>
       <div>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
       <Contact/><Follow/>
     </main>

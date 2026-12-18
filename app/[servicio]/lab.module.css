@@ -199,3 +199,17 @@
  .forecast[open] .chart polyline{stroke-dasharray:400;animation:draw .7s ease-out}
  @keyframes draw{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
 }
+
+.brief .progress{line-height:1.5;text-wrap:pretty}
+.brief .email form>div:has(>input[name=empresa]){grid-template-columns:1fr}
+.brief .email form>div:has(>input[name=empresa]) label{width:100%}
+@media(max-width:700px){
+ .brief .email form>div{grid-template-columns:minmax(0,1fr);gap:18px}
+ .brief .email form button,.brief .message button{min-height:48px}
+ .brief .message textarea{font-size:16px;line-height:1.55}
+ .brief .email form button{max-width:calc(100% - 52px)}
+ .brief .optional summary,.brief .message summary,.brief .email summary{padding-block:15px;line-height:1.4}
+}
+.brief .resume{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:underline;text-decoration-color:#ff721e;text-underline-offset:5px;margin-bottom:12px}
+.brief .progress{margin-bottom:4px}
+.brief .message{scroll-margin-top:130px}

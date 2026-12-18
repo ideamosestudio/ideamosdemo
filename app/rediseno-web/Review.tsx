@@ -137,7 +137,7 @@ export function Contact(){
  <label htmlFor="web">Dirección de tu web</label>
  <input id="web" placeholder="tuempresa.com.ar" type="text" autoComplete="url" inputMode="url" maxLength={400} value={url} aria-invalid={state==="invalid"} onChange={e=>{request.current++;set(e.target.value);status("idle");result(undefined)}} required/>
  {state==="invalid"&&<p role="alert">Revisá la dirección. Por ejemplo, ideamos.com.ar</p>}
- <button className={s.cta} type="button" onClick={()=>{if(url&&!site){status("invalid");return}measure("contact_intent",{area:"revision",method:"whatsapp",report:report?1:0});buttonContact("rediseno");window.location.assign(wa(message))}}>Quiero que revisen mi web</button>
+ <button className={s.cta} type="button" onClick={e=>{if(url&&!site){status("invalid");return}e.currentTarget.form?.dispatchEvent(new Event("ideamos-contacto",{bubbles:true}));measure("contact_intent",{area:"revision",method:"whatsapp",report:report?1:0});e.currentTarget.dispatchEvent(new Event("ideamos-contacto",{bubbles:true}));buttonContact("rediseno");window.location.assign(wa(message))}}>Quiero que revisen mi web</button>
  <small>Se abre WhatsApp{summary?" con tu autoevaluación":""}. Vos decidís si enviás el mensaje.</small>
  <details className={s.advanced}><summary>Opciones avanzadas</summary>
  <p className={s.label}>Diagnóstico móvil</p>

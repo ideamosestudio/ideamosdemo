@@ -10,6 +10,7 @@ type PageStructuredDataProps = {
   collection?: {name:string; path:string}[];
   serviceType?: string;
   workImage?:string;
+  servicePath?:string;
   reviewed?: string;
   audience?: string;
   parent?: {name:string;path:`/${string}`};
@@ -17,6 +18,7 @@ type PageStructuredDataProps = {
 
 export default function PageStructuredData({
   name,
+  servicePath,
   description,
   path,
   pageType = "WebPage",
@@ -37,7 +39,7 @@ export default function PageStructuredData({
       description,
       ...(reviewed ? {lastReviewed:reviewed} : {}),
       author:{"@id":SITE_URL+"/#organization"},
-      ...(workImage?{primaryImageOfPage:{"@type":"ImageObject",url:SITE_URL+workImage,caption:"Portada de "+name},mainEntity:{"@type":"CreativeWork",name,description,image:SITE_URL+workImage,creator:{"@id":SITE_URL+"/#organization"}}}:{}),
+      ...(workImage?{primaryImageOfPage:{"@type":"ImageObject",url:SITE_URL+workImage,caption:"Portada de "+name},mainEntity:{"@type":"CreativeWork",name,description,image:SITE_URL+workImage,...(servicePath?{about:{"@id":SITE_URL+servicePath+"#service"}}:{}),creator:{"@id":SITE_URL+"/#organization"}}}:{}),
       ...(collection && pageType === "CollectionPage" ? {
         mainEntity: {
           "@type": "ItemList",

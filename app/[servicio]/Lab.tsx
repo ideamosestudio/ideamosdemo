@@ -107,7 +107,7 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
   const profit = a - b - (a * c) / 100 - d - x - y;
   const saved = (a * (b - c)) / 60 - d;
   return (
-    <div className={s.card}>
+    <div className={s.card} data-valid={valid&&extraOk}>
       <div className={s.parameters}>
       <small>{kind === "ads" ? "Inversión y consultas" : "Ejemplo editable"}</small>
       <div className={s.fields}>
@@ -866,9 +866,10 @@ export function Brief({ art, name }: { art: string; name: string }) {
         </div>
         <div>
           <div className={s.progress}>
-            Tu consulta · {done.length} de 4 respuestas{" "}
+            {done.length===0?"Elegí lo que ya sabés. Podés consultar en cualquier momento.":done.length===4?"Tu consulta está lista.":"Podés consultar ahora o sumar más detalles."}{" "}
             <progress value={done.length} max="4" aria-label="Respuestas elegidas" />
           </div>
+          <a className={s.resume} href="#revisar-consulta" onClick={()=>{const panel=document.querySelector<HTMLDetailsElement>("#revisar-consulta");if(panel)panel.open=true}}>{done.length?"Revisar mi consulta":"Prefiero escribir mi consulta"}</a>
           <Options
             label="Punto de partida"
             items={story.today}
@@ -893,6 +894,7 @@ export function Brief({ art, name }: { art: string; name: string }) {
             value={done.includes(3) ? time : -1}
             set={answer(3, when)}
           />
+
           <details className={s.optional}><summary>Agregar datos del proyecto (opcional)</summary><fieldset className={s.context}>
             <legend>Datos opcionales</legend>
             <div className={s.fields}>
@@ -930,7 +932,7 @@ export function Brief({ art, name }: { art: string; name: string }) {
                 ? "Contanos la fecha para revisar la viabilidad antes de comprometernos."
                 : ""}
           </div>
-          <details className={s.message}>
+          <details id="revisar-consulta" className={s.message}>
             <summary>Ver mensaje antes de abrir WhatsApp</summary>
             <label>Mensaje para Ideamos<textarea rows={6} maxLength={1400} value={message} onChange={e=>editDraft({source:original,text:e.target.value})}/></label>
             <button type="button" onClick={()=>editDraft(undefined)}>Restaurar sugerencia</button>
@@ -944,8 +946,8 @@ export function Brief({ art, name }: { art: string; name: string }) {
           </a>
           <details className={s.email}>
             <summary>Prefiero consultar por email</summary>
-            <p>Incluimos las opciones que elegiste. Podés sumar los detalles de tu proyecto abajo.</p>
-            <ContactLeadForm service={art} context={original} />
+            <p>{done.length?"Incluimos las opciones que elegiste.":"Contanos qué querés resolver."}</p>
+            <ContactLeadForm service={art} context={done.length||business.trim()||extraInfo.trim()||budget.trim()?original:undefined} />
           </details>
           {done.length === 4 && (
             <a

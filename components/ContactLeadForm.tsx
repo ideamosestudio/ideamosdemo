@@ -168,13 +168,13 @@ export default function ContactLeadForm({service,context}:{service?:string;conte
     </label>
     <div>
       <label>Nombre<input required minLength={2} maxLength={80} type="text" name="nombre" placeholder="Tu nombre" autoComplete="name"/></label>
-      <label>Empresa<input maxLength={120} type="text" name="empresa" placeholder="Nombre de tu empresa" autoComplete="organization"/></label>
+      {service ? <input type="hidden" name="empresa" value=""/> : <label>Empresa<input maxLength={120} type="text" name="empresa" placeholder="Nombre de tu empresa" autoComplete="organization"/></label>}
     </div>
     <div>
       <label>Email<input required maxLength={254} type="email" name="email" placeholder="nombre@empresa.com" autoComplete="email"/></label>
       <label>Teléfono<input required minLength={8} maxLength={30} pattern="[0-9+() -]{8,30}" type="tel" name="telefono" placeholder="+54" autoComplete="tel" inputMode="tel"/></label>
     </div>
-    <label>Mensaje<textarea required minLength={20} maxLength={context?Math.min(1600,1998-context.length):2000} name="mensaje" rows={4} placeholder="Contanos brevemente sobre tu proyecto"/></label>
+    <label>{service&&context?"¿Algo más que quieras sumar? (opcional)":"Mensaje"}<textarea required={!service||!context} minLength={service&&context?0:20} maxLength={context?Math.min(1600,1998-context.length):2000} name="mensaje" rows={4} placeholder={service&&context?"Ya incluimos las opciones que elegiste":"Contanos brevemente sobre tu proyecto"}/></label>
     <button className="contact-submit" type="submit" disabled={status === "sending"}>
       {status === "sending" ? "Enviando..." : "Enviar consulta"}
     </button>

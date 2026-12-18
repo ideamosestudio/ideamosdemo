@@ -765,34 +765,36 @@
 
 /* El comparador de obras comparte la columna de lectura con el selector de público. */
 .workPreview,.workInfo{min-width:0}
-.workPreview .workCompare{margin:14px 0 0}
+.workPreview .workCompare{margin:22px 0 0}
 .workCompare i{pointer-events:none}
 .workCompare i::after{content:"";width:38px;height:38px;box-shadow:0 2px 12px #0003;background:linear-gradient(#151515,#151515) 45% center/2px 14px no-repeat,linear-gradient(#151515,#151515) 56% center/2px 14px no-repeat,#ff781f}
 .workPreview .caption output span{display:inline-block;margin-left:8px;padding-left:12px;border-left:1px solid #999;line-height:1.1}
-.workPreview .phases{margin:0;padding:3px 0;border-bottom:1px solid #8886}
-.workPreview .caption{padding-top:10px}
+.workPreview .phases{margin:0;padding:10px 0;border-bottom:1px solid #8886}
+@media(max-width:919px){.workPreview .caption{padding-right:56px}}
 .panel .workPreview .caption output{margin:0;border:none;padding:0;font-size:16px}
 .workPreview .caption strong{font:21px/1.2 "Gilroy ExtraBold",Arial}
-.workInfo{margin-top:22px;padding-top:20px;border-top:1px solid #8886}
-.panel .workInfo p{font:16px/1.48 Roboto,Arial,sans-serif;margin:14px 0 0;text-wrap:pretty}
+.workInfo{margin-top:clamp(24px,2.2vw,36px);padding-top:clamp(22px,2vw,32px);border-top:1px solid #8886}
+.panel .workInfo p{font:16px/1.55 Roboto,Arial,sans-serif;margin:20px 0 8px;text-wrap:pretty}
 .workInfo .clear,.workPreview .caption button{text-decoration-color:#ff681d;text-underline-offset:5px}
+.sector[data-sector=constructoras] .demo{padding-block:clamp(44px,6vw,104px)}
+.sector[data-sector=constructoras] .demo .tabs{gap:12px}
 .sector[data-sector=constructoras] .demo .panel{display:contents}
 .sector[data-sector=constructoras] .demo .split{display:flex;flex-direction:column;align-items:stretch;gap:0}
 .sector[data-sector=constructoras] .demo .split>div:first-child{position:static;order:0}
-.sector[data-sector=constructoras] .demo .workPreview{margin-top:24px}
-.sector[data-sector=constructoras] .demo .rubric{margin-bottom:16px}
-.sector[data-sector=constructoras] .demo h2{font-size:clamp(34px,3.9vw,64px);margin-bottom:16px;text-wrap:balance}
-.sector[data-sector=constructoras] .demo small{margin-top:8px}
-.sector[data-sector=constructoras] .demo .fromDemo{margin:14px 0 0;padding:14px 23px;align-self:start;width:fit-content;max-width:100%;background:#ff721e;color:#111;border:0;border-radius:40px;text-decoration:none;font:16px/1.3 "Gilroy ExtraBold",Arial}
+.sector[data-sector=constructoras] .demo .workPreview{margin-top:32px}
+.sector[data-sector=constructoras] .demo .rubric{margin-bottom:20px}
+.sector[data-sector=constructoras] .demo h2{font-size:clamp(34px,3.9vw,64px);margin-bottom:20px;text-wrap:balance}
+.sector[data-sector=constructoras] .demo small{margin-top:14px}
+.sector[data-sector=constructoras] .demo .fromDemo{margin:22px 0 0;padding:14px 23px;align-self:start;width:fit-content;max-width:100%;background:#ff721e;color:#111;border:0;border-radius:40px;text-decoration:none;font:16px/1.3 "Gilroy ExtraBold",Arial}
 .sector[data-sector=constructoras] .demo .fromDemo:hover{background:#171717;color:white}
 .sector[data-sector=constructoras] .demo .panel :focus-visible{outline:3px solid #b44204;outline-offset:3px}
 @media(min-width:920px){
  .sector[data-sector=constructoras] .demo .split{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);column-gap:7%;grid-template-rows:auto auto 1fr}
- .sector[data-sector=constructoras] .demo .workPreview{grid-column:1;grid-row:1/4;margin:0;align-self:center}
+ .sector[data-sector=constructoras] .demo .workPreview{grid-column:1;grid-row:1/4;margin:0;align-self:start}
  .sector[data-sector=constructoras] .demo .split>div:first-child,.sector[data-sector=constructoras] .workInfo,.sector[data-sector=constructoras] .demo .fromDemo{grid-column:2}
 }
 @media(max-width:480px){
- .sector[data-sector=constructoras] .workPreview .tabs{display:grid;grid-template-columns:auto auto auto;gap:4px}
+ .sector[data-sector=constructoras] .demo .workPreview .tabs{display:grid;grid-template-columns:auto auto auto;gap:7px}
  .sector[data-sector=constructoras] .workPreview .tabs button{padding:6px 3px;font-size:clamp(12px,3.3vw,14px)}
  .workPreview .caption strong{display:block;font-size:19px}
  .workPreview .caption output span{padding:0;border:none;margin:4px 0 0}
@@ -800,13 +802,10 @@
  .workPreview .phases button{padding:0;font-size:12px}
 }
 @media(min-width:1100px) and (max-height:680px){
- .sector[data-sector=constructoras] .demo{padding-block:28px}
  .sector[data-sector=constructoras] .demo .split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
- .sector[data-sector=constructoras] .demo h2{font-size:46px;margin-bottom:12px}
+ .sector[data-sector=constructoras] .demo h2{font-size:46px}
  .sector[data-sector=constructoras] .demo .workCompare{max-height:320px;width:100%;aspect-ratio:auto;height:52svh}
  .workCompare img{height:100%;object-fit:contain}
- .workInfo{margin-top:14px;padding-top:14px}
- .workPreview .caption{padding-top:4px}
 }
 .workPreview .progression{padding:0 0 12px;margin:0;color:#181818;background:#fff}
 .progression summary{cursor:pointer;font:700 17px/1.35 "Gilroy ExtraBold",Arial;padding:12px 0}

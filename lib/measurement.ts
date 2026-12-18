@@ -14,6 +14,8 @@ export function signal(event: string, fields: Record<string,string|number>) {
 
 // GTM measures native links. Only call this for button-driven navigation.
 export function buttonContact(area:string) {
+  const page=document.querySelector<HTMLElement>("main[data-landing]")?.dataset.landing;
+  if(page)signal("contacto_ubicacion",{pagina:page,ubicacion:area,detalle:"boton"});
   signal("click_whatsapp",{contact_method:"whatsapp",ubicacion:area});
 }
 

@@ -1,3 +1,4 @@
+import LandingSignals from "../../components/LandingSignals";
 import More from "../../components/More";
 import workshopStyle from "../../components/workshop-service.module.css";
 import Workshop from "../../components/Workshop";
@@ -33,7 +34,7 @@ const contact = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURICompone
   "Hola, Ideamos. Quiero conseguir más consultas comerciales con la web de mi empresa industrial. ¿Cómo podemos empezar?"
 );
 const path = serviceLinks.industrial.href;
-const description = "Diseñamos páginas web para empresas industriales en Argentina. Elegí el tipo de sitio y probá cómo un catálogo técnico facilita la cotización B2B.";
+const description = "Diseño web para empresas industriales en Argentina. Probá un catálogo con fichas técnicas, explorá proyectos reales y pedí presupuesto para tu web B2B.";
 export const metadata = {...createPageMetadata({
   title: "Diseño web industrial B2B en Argentina | Ideamos",
   description, path, image: "/media/industrial-social.jpg", imageAlt: "Ideamos · Diseño web industrial en Argentina",
@@ -56,7 +57,8 @@ export default function IndustrialPage() {
     <PageStructuredData reviewed="2026-12-16" name="Diseño web industrial" description={description} path={path} serviceType="Diseño web para fabricantes y proveedores industriales B2B" audience="Empresas industriales" />
     <link rel="preload" as="image" type="image/avif" fetchPriority="high" media="(max-width: 480px)" href={asset("/media/industrial-800-mobile.avif")}/>
     <SiteHeader />
-    <Personalize><main id="inicio" className={s.page} data-native-scroll>
+    <Personalize><main id="inicio" data-landing="industrial" className={s.page} data-native-scroll>
+      <LandingSignals url={contact}/>
       <div className={s.progress} aria-hidden="true" />
       <section className={s.hero} id="hero">
         <div className={s.wrap}>

@@ -1,4 +1,5 @@
 "use client";
+import LandingSignals from "../../components/LandingSignals";
 import Instrument, { Save, type Feed, type Channel } from "./Instrument";
 import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
 import Studio from "../../components/studio/Studio";
@@ -241,7 +242,8 @@ export default function Tools() {
       : stats;
   const [, label, title, path, cta] = items[i];
   return (
-    <main id="inicio" data-native-scroll className={s.page}>
+    <main id="inicio" data-landing="herramientas" data-tool-name={items[i][0]} data-native-scroll className={s.page}>
+      <LandingSignals url={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Estuve usando «"+label+"». ¿Podemos revisar mi caso?")}/>
       <header>
         <svg className={s.spectrum} viewBox="0 0 640 400" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
           {Array.from({length:42},(_,n)=><path key={n} d={`M-40 ${190+n*3} C150 80 180 ${360-n*6} 352 ${172+n*2} S 539 ${20+n*(3+i)} 700 ${220-n*4}`} stroke={n%8===0?"#ff8848":"#fa6b28"} strokeOpacity={n%8===0?.95:.48} strokeWidth={n%8===0?1.8:.7}/>)}

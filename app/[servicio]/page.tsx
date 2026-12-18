@@ -1,3 +1,4 @@
+import LandingSignals from "../../components/LandingSignals";
 import CampaignReview from "./CampaignReview";
 import Front from "./Front";
 import More from "../../components/More";
@@ -41,7 +42,7 @@ async function getService({params}:Props){
 }
 export async function generateMetadata(props:Props){
  const {data,name,path}=await getService(props);
- return createPageMetadata({title:(({pymes:"Diseño web para pymes en Argentina · Precios",salud:"Diseño web para médicos y clínicas · Turnos online",inmobiliarias:"Diseño web para inmobiliarias · Buscador y Tokko",sistemas:"Sistemas a medida para empresas en Argentina",ia:"Automatización de procesos con IA para empresas",seo:"Agencia SEO en Argentina · Auditoría y gestión",ads:"Agencia de Google Ads en Argentina",woocommerce:"Desarrollo de tiendas WooCommerce en Argentina"} as Record<string,string>)[data.art]??name)+" | Ideamos",description:data.description,path,image:"/media/servicios/"+data.art+".jpg",imageAlt:name+" · Ideamos"});
+ return createPageMetadata({title:(({pymes:"Diseño web para pymes en Argentina · Precios",salud:"Diseño web para médicos y clínicas · Turnos online",inmobiliarias:"Diseño web para inmobiliarias · Buscador y Tokko",sistemas:"Sistemas a medida para empresas en Argentina",ia:"Automatización de procesos con IA para empresas",seo:"Agencia SEO en Argentina · Auditoría y gestión",ads:"Agencia de Google Ads en Argentina · Simulador",woocommerce:"Desarrollo de tiendas WooCommerce en Argentina"} as Record<string,string>)[data.art]??name)+" | Ideamos",description:data.description,path,image:"/media/servicios/"+data.art+".jpg",imageAlt:name+" · Ideamos"});
 }
 export default async function Landing(props:Props){
  const {data:d,name,path}=await getService(props);
@@ -68,11 +69,20 @@ export default async function Landing(props:Props){
    sistemas:"Elegí un pedido típico y contanos por qué planillas o sistemas pasa hasta que lo facturás.",
    ia:"Describí la tarea con un ejemplo ficticio. Te ayudamos a separar lo que se puede automatizar de lo que necesita revisión."
  }[d.art as Service | "pymes"];
- const contact="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Quiero consultar por el servicio de "+name+". ¿Qué necesitan para preparar una propuesta?");
+ const contact="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. "+({
+   pymes:"Quiero una web para mi pyme. ¿Qué plan me conviene y cuánto cuesta?",
+   salud:"Quiero que mis pacientes encuentren al profesional indicado y puedan pedir turno desde el celular. ¿Cómo lo podemos organizar?",
+   inmobiliarias:"Quiero publicar propiedades y recibir consultas con la ficha elegida. ¿Podemos revisar cómo conectarlo con mi sistema?",
+   woocommerce:"Me interesa una tienda WooCommerce. ¿Qué datos del catálogo, los envíos y los pagos necesitan para cotizarla?",
+   ads:"Quiero saber cuánto invertir en Google Ads para conseguir consultas en mi zona. ¿Podemos estimarlo?",
+   seo:"¿Podemos revisar si mi web aparece cuando buscan los servicios que ofrezco?",
+   ia:"Tengo una tarea repetitiva que quisiera automatizar. ¿Podemos evaluar un ejemplo y estimar el ahorro?",
+   sistemas:"Quiero dejar de cargar los mismos datos en varias planillas. ¿Podemos evaluar un sistema a medida?"
+ }[d.art as Service|"pymes"]));
  const faq={"@context":"https://schema.org","@type":"FAQPage","@id":SITE_URL+path+"#preguntas",inLanguage:"es-AR",mainEntity:d.faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))};
  const related=solutions.filter(item=>d.related.includes(item.art));
  const relatedStudies=studies.filter(st=>d.cases.some(([key])=>key===st.image));
- const actions:Record<Service,string>={seo:"Pedir una auditoría SEO",ads:"Evaluar mi campaña",woocommerce:"Cotizar mi tienda",ia:"Automatizar una tarea",sistemas:"Evaluar mi proceso",inmobiliarias:"Cotizar mi sitio inmobiliario",salud:"Organizar mis turnos"};
+ const actions:Record<Service,string>={seo:"Pedir una auditoría SEO",ads:"Evaluar mi campaña",woocommerce:"Cotizar mi tienda",ia:"Automatizar una tarea",sistemas:"Evaluar mi proceso",inmobiliarias:"Cotizar mi sitio inmobiliario",salud:"Cotizar mi web médica"};
  const example=<section id="ejemplo" className={s.demo}>
     <div className={s.wrap}>
      <div><p className={s.label}>En la práctica</p><h2>{d.opening}</h2><p>{d.prompt}</p></div>
@@ -85,7 +95,7 @@ export default async function Landing(props:Props){
      {relatedStudies.map(study=><a key={study.slug} className={s.studyLink} href={base+"/casos-de-exito/"+study.slug+"/"}>Ver el caso de {study.name}</a>)}
      {pyme&&<Comparison/>}
      <div className={s.pair} data-portfolio="" aria-label="Proyectos del sector" role="region" tabIndex={0}>
-      {d.cases.map(([key,project,text,url],n)=><a key={key} href={url.startsWith("/")?base+url:url} target="_blank" rel="noopener noreferrer">
+      {d.cases.map(([key,project,text,url],n)=><a data-work={key} key={key} href={url.startsWith("/")?base+url:url} target="_blank" rel="noopener noreferrer">
        <div><img width="1100" height="620" src={base+"/portfolio/assets/thumbLarge-"+key+".webp"}
         srcSet={base+"/portfolio/assets/thumb-"+key+".webp 480w, "+base+"/portfolio/assets/thumbLarge-"+key+".webp 1100w"}
         sizes="(max-width:800px) 86vw, (min-width:1400px) 600px, 42vw" loading="lazy" decoding="async" alt={"Portada de "+project}/></div>
@@ -128,15 +138,16 @@ export default async function Landing(props:Props){
  woocommerce:["work","lab","edition","example","voice","decision","process"],
  inmobiliarias:["lab","work","edition","decision","voice","example","process"],
  salud:["work","lab","decision","edition","example","process","voice"],
- ads:["lab","edition","example","work","voice","process","decision"],
- seo:["lab","decision","example","edition","work","process"],
+ ads:["lab","work","edition","example","voice","process","decision"],
+ seo:["lab","work","decision","example","edition","process"],
  sistemas:["lab","work","example","edition","process","voice","decision"],
- ia:["example","lab","edition","decision","work","process"]};
+ ia:["lab","work","example","edition","decision","process"]};
  return <>
   <SiteHeader solid/>
   <PageStructuredData name={name} path={path} description={d.description} serviceType={name} parent={{name:parent.label,path:parent.href}}/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faq).replace(/</g,"\\u003c")}}/>
-  <main id="inicio" data-native-scroll data-service={d.art} className={s.page}>
+  <main id="inicio" data-landing={d.slug} data-native-scroll data-service={d.art} className={s.page}>
+      <LandingSignals url={contact}/>
    <ServiceEvents art={d.art}/>
    <header className={s.hero}>
     <Front art={d.art}/>

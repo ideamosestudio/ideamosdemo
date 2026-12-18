@@ -1,3 +1,5 @@
+import LandingSignals from "../../../components/LandingSignals";
+import {WHATSAPP_NUMBER} from "../../../lib/whatsapp";
 import Reveal from "../../../components/Reveal";
 import {CaseAngle,CaseInvite} from "../../../components/CaseAngle";
 import Studio from "../../../components/studio/Studio";
@@ -100,12 +102,13 @@ export default async function Page(props: Props) {
   return (
     <>
       <SiteHeader solid />
-      <PageStructuredData name={p.name} path={path} description={description} parent={{name:"Casos de éxito",path:"/casos-de-exito/"}} workImage={image} />
-      <main id="inicio"
+      <PageStructuredData name={p.name} path={path} description={description} parent={{name:"Casos de éxito",path:"/casos-de-exito/"}} workImage={image} servicePath={"/"+p.service+"/"} />
+      <main id="inicio" data-landing={p.slug}
         className={s.story} data-project={p.slug}
         data-native-scroll
         style={{ "--ink": ink, "--accent": accent } as React.CSSProperties}
       >
+      <LandingSignals url={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Vi el proyecto de "+p.name+". ¿Qué necesitarían para cotizar algo similar para mi empresa?")}/>
         <header>
           <div className={s.backdrop} aria-hidden="true" style={{backgroundImage:"url("+asset(image)+")"}}/>
           <div>
@@ -145,7 +148,7 @@ export default async function Page(props: Props) {
             <p>{p.problem}</p>
             <h3>{focus}</h3>
             <p>{p.decision}</p>
-            <a href={p.url} target="_blank" rel="noopener noreferrer">
+            <a data-work={p.slug} href={p.url} target="_blank" rel="noopener noreferrer">
               Explorá el sitio de {p.name}
             </a>
           </div>
@@ -209,6 +212,13 @@ export default async function Page(props: Props) {
           <h2>{prompts[p.slug]}</h2>
           <div>
             {guide && <a href={asset("/blog/" + guide.slug + "/")}>{guide.title}</a>}
+            <a href={asset("/"+p.service+"/")}>{({
+              "diseno-web-industrial":"Diseño web para empresas industriales",
+              "diseno-web-para-pymes":"Diseño web profesional para pymes",
+              "diseno-web-para-medicos-y-clinicas":"Diseño web para médicos y clínicas",
+              "desarrollo-tiendas-woocommerce":"Tiendas online con WooCommerce",
+              "desarrollo-de-sistemas-a-medida":"Sistemas de gestión a medida",
+            } as Record<string,string>)[p.service]||"Conocé el servicio"}</a>
             <a href={asset("/casos-de-exito/" + next.slug + "/")}>
               Siguiente proyecto · {next.name}
             </a>

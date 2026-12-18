@@ -132,6 +132,7 @@ export default function Planner({profiles, goals, company, selected}: Props) {
           event.preventDefault();
           const site = publicSite(address.current?.value ?? "");
           setError(!site);
+          if (site) event.currentTarget.dispatchEvent(new Event("ideamos-contacto",{bubbles:true}));
           if (site) measure("diagnosis_request",{placement:source.current});
           if (site) consult("diagnostico","Hola, Ideamos. Quiero un diagnóstico gratuito de mi web industrial. ¿Qué tres cambios harían para generar más consultas?\n" + site);
         }}>

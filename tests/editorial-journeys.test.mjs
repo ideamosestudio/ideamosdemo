@@ -17,3 +17,20 @@ test("El simulador de pauta tiene una sola consulta con sus resultados",async()=
  assert.match(decodeURIComponent(lab.match(/href="(https:\/\/wa.me[^"]+)"/)[1]),/Ventas estimadas/);
  assert.match(lab,/Ajustar costos y cierre/);
 });
+
+test("Los recorridos comerciales se limitan a las nuevas páginas",async()=>{
+  for(const route of ["blog","contacto","casos-de-exito","tiendas-online","portfolio","precios","marketing-digital","posicionamiento-web","diseno-web-autoadministrable"]){
+    assert.doesNotMatch(await page(route),/<main[^>]+data-landing=/);
+  }
+  for(const route of ["agencia-google-ads","diseno-web-industrial/constructoras","casos-de-exito/raisa-joyas","rediseno-web","herramientas","diseno-web-industrial"]){
+    assert.match(await page(route),/<main[^>]+data-landing=/);
+  }
+});
+test("El acceso rápido permite editar la consulta sin completar el cuestionario",async()=>{
+  for(const route of ["agencia-google-ads","agencia-posicionamiento-seo","diseno-web-para-medicos-y-clinicas","diseno-web-para-inmobiliarias","desarrollo-tiendas-woocommerce","desarrollo-de-sistemas-a-medida","automatizacion-de-procesos-con-ia"]){
+    const html=(await page(route)).split('id="propuesta"')[1].split("</section>")[0];
+    assert.ok(html.includes('href="#revisar-consulta"')&&html.indexOf('href="#revisar-consulta"')<html.indexOf("<select"));
+    assert.match(html,/<details id="revisar-consulta"/);
+    assert.match(html,/type="hidden" name="empresa"/);
+  }
+});
