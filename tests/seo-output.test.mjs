@@ -569,7 +569,7 @@ test("Rediseño web vincula el comparador, las preguntas y los casos publicados"
   assert.match(html, /data-industrial-start/);
   assert.match(main, /type="range"/);
   for(const id of ["calculadora","revision","web","precios","migracion","consulta-web"]) assert.ok(main.includes('id="'+id+'"'));
-  for(const label of ["¿Qué querés renovar?","Revisar un archivo HTML sin Google","Abrir Google PageSpeed","Tu próxima web debería ser"]) assert.ok(main.includes(label));
+  for(const label of ["¿Qué querés renovar?","Revisar un archivo HTML sin Google","Abrir Google PageSpeed","¿Qué te gustaría ","¿Voy a perder visitas de Google?","¿Puedo seguir recibiendo pedidos?"]) assert.ok(main.includes(label));
   for(const label of ["Institucional","Tienda online","Catálogo de productos","Web de servicios"]) assert.ok(main.includes(label));
   assert.match(main,/Opciones avanzadas[\s\S]*Usar un informe de Lighthouse[\s\S]*Revisar un archivo HTML/);
   const order=["hero","orientacion","redmix","casos","precios","migracion","revision"].map(id=>main.indexOf('id="'+id+'"'));

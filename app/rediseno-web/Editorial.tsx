@@ -18,18 +18,18 @@ export function Signs(){
  <div className={s.signs}>{signs.map(([id,title,text])=><article key={id}><div><h3>{title}</h3><p>{text}</p></div></article>)}</div></div></section>
 }
 const safeguards=[
- ["Enlaces y posicionamiento","Si alguien guardó el enlace al servicio de bombeo, tiene que llegar a ese servicio, aunque cambie la dirección. Para eso configuramos una redirección permanente y probamos el enlace anterior."],
- ["Continuidad del sitio","Tu web sigue publicada mientras trabajamos en una copia. Antes del cambio guardamos un respaldo y acordamos cuándo volver atrás si falla una función clave."],
- ["Dominio y correos","Verificamos titularidad y accesos. Antes de cambiar el servidor guardamos los registros DNS y después probamos el envío y la recepción."],
- ["Textos, fotos y archivos","Revisamos páginas, fotos, documentos y enlaces que tu equipo ya comparte. Decidimos con vos qué conservar y qué actualizar."],
- ["Analytics y Search Console","Comprobamos el acceso a Analytics y Search Console. Conservamos las propiedades disponibles y probamos los eventos de contacto."],
- ["Productos y datos","Si hay una tienda, acordamos qué se exporta. Comparamos cantidades, variantes y precios en una copia de prueba antes de la migración."],
- ["Integraciones","Listamos formularios, pagos, envíos y sistemas de gestión. Probamos un recorrido completo en cada conexión incluida en el proyecto."]
+ ["¿Voy a perder visitas de Google?","Las posiciones pueden cambiar. Antes del rediseño revisamos qué páginas te traen visitas y consultas. Si una dirección cambia, dejamos el enlace anterior apuntando a la página nueva y comprobamos que funcione."],
+ ["¿Puedo seguir recibiendo pedidos?","Tu web actual sigue publicada mientras preparamos la nueva. Antes de cambiar de versión, probamos los formularios y WhatsApp desde el celular. Si vendés online, también hacemos una compra de prueba."],
+ ["¿Qué pasa con mi dominio y mis correos?","Podés conservar tu dirección web y tus casillas. Si cambiamos de servidor, revisamos la configuración del correo y probamos el envío y la recepción."],
+ ["¿Tengo que volver a cargar todo?","Revisamos juntos qué textos, fotos y productos siguen vigentes. Antes de cotizar te explicamos qué podemos trasladar y qué habría que actualizar."],
+ ["¿Cómo sé si el cambio funcionó?","Comparamos las consultas que recibías antes y después del rediseño. Con tus datos de ventas podemos ver cuántas terminaron en presupuestos y cuántas se concretaron."]
 ];
 export function Migration(){
  return <section id="migracion" className={s.migration}><div className={s.grid}>
- <div><p className={s.label}>Migración web</p><h2>¿Qué pasa con tu SEO cuando cambiás de web?</h2>
- <a href={base+"/rediseno-web/?caso=almat#redmix"} className={s.transfer} aria-label="Comparar las dos versiones de ALMAT">
+ <div><p className={s.label}>Migración y posicionamiento</p>
+ <h2>¿Qué pasa con lo que ya funciona?</h2>
+ <p className={s.continuity}>Si una página ya te trae clientes, empezamos por entender por qué. Así podemos renovar tu web y cuidar las búsquedas y los enlaces que generan consultas.</p>
+ <a href={base+"/rediseno-web/?caso=almat#redmix"} className={s.transfer} aria-label="Ver el antes y después de un cliente de Ideamos, ALMAT">
    <svg viewBox="0 0 520 260" fill="none" aria-hidden="true">
      <path d="M110 95V197Q110 226 139 226H286M256 35H406Q430 35 430 59V138" stroke="#ff732e" strokeDasharray="5 5" strokeWidth="2"/>
      <circle cx="166" cy="226" r="5" fill="#ff732e"/>
@@ -37,7 +37,7 @@ export function Migration(){
    <img src={base+"/media/rediseno/almat-antes-640.webp"} alt="Web anterior de ALMAT" loading="lazy" width="640" height="360"/>
    <img src={base+"/media/rediseno/almat-despues-640.webp"} alt="Rediseño de ALMAT" loading="lazy" width="640" height="360"/>
  </a>
- <dl className={s.paths}><div><dt>Se conserva</dt><dd>/servicios/</dd></div><div><dt>Se actualiza</dt><dd>/aberturas/ · Nueva ficha</dd></div><div><dt>Se redirige</dt><dd>/pergola/ · 301 a /pergolas/</dd></div></dl><small>Ejemplo de migración</small><p className={s.caption}>ALMAT · <a href={base+"/rediseno-web/?caso=almat#redmix"}>Compará las dos versiones</a></p></div>
+ <p className={s.caption}>Rediseño para ALMAT · <a href={base+"/rediseno-web/?caso=almat#redmix"}>Ver el antes y el después</a></p></div>
  <div>{safeguards.map(([title,text],i)=><details name="proteccion" key={title} open={i===0}><summary>{title}</summary><p>{text}</p></details>)}</div>
  </div></section>
 }

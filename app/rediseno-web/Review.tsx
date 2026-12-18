@@ -132,7 +132,7 @@ export function Contact(){
  <a className={s.textLink} href="#consulta-web">Prefiero hablar con Ideamos</a></div>
  <Check onResult={setSummary}/></div>
  <div id="consulta-web" className={s.finale}><div className={s.wrap}>
- <div><h2>Tu próxima web debería ser <em>tu mejor argumento de venta.</em></h2><p>Mostranos tu web y contanos qué pedido te gustaría recibir más seguido. Te decimos por dónde empezaríamos.</p></div>
+ <div><h2>¿Qué te gustaría <em>vender más?</em></h2><p>Pasanos tu web y contanos qué servicio o producto querés impulsar. Te orientamos sobre qué cambiar, qué conservar y cuánto puede costar.</p></div>
  <form onSubmit={e=>e.preventDefault()}>
  <label htmlFor="web">Dirección de tu web</label>
  <input id="web" placeholder="tuempresa.com.ar" type="text" autoComplete="url" inputMode="url" maxLength={400} value={url} aria-invalid={state==="invalid"} onChange={e=>{request.current++;set(e.target.value);status("idle");result(undefined)}} required/>

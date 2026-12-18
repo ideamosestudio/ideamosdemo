@@ -39,8 +39,8 @@ export default function Redesign(){
       <LandingSignals />
       <header id="hero" className={s.hero}><div className={s.grid}>
         <div><h1 className={s.label}>Rediseño de páginas web</h1>
-          <p className={s.headline}>Tu empresa creció.<br/><em>¿Y tu web?</em></p>
-          <p>Pasanos tu web. Revisamos cómo facilitar las consultas y qué páginas conservar para cuidar tu posición en Google.</p>
+          <p className={s.headline}>¿Tu web te trae<br/><em>clientes?</em></p>
+          <p>Rediseñamos tu web para que quien entra entienda qué ofrecés, vea por qué elegirte y pueda pedirte precio desde el celular.</p>
           <QuickReview/>
         </div>
         <div className={s.print}>
@@ -62,7 +62,7 @@ export default function Redesign(){
           <div>
             <p className={s.label}>Inversión y plazos</p>
             <h2>¿Cuánto cuesta renovar tu web?</h2>
-            <p>Para darte un precio revisamos qué conviene conservar, qué hay que rehacer y qué conexiones tenemos que probar.</p>
+            <p>A veces alcanza con renovar la portada y simplificar el contacto. Si también hay que trasladar el catálogo o cambiar la tienda, te detallamos el costo y los plazos de cada etapa.</p>
             <dl className={s.renovate}>{[["Diseño","Pantallas distintas, navegación en celular y formularios."],["Migración","Cantidad de páginas, productos, imágenes y enlaces que cambian."],["Servicios conectados","Pruebas de cobros, envíos, correo y sistemas de gestión."]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
             <details><summary>Ver precios de sitios nuevos como referencia</summary><p>El rediseño se cotiza por separado según tu sitio actual.</p><div className={s.rates}>
               <div><span>Plan de referencia</span><span>Desde · ARS</span></div>

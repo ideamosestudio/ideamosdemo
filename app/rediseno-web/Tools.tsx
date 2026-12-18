@@ -130,10 +130,10 @@ export function Compare(){
     <div className={s.compare}>{content}<dialog className={s.zoom} data-mobile={phone} ref={dialog} aria-label={project+" en pantalla completa"} onClose={()=>expand(false)}>{expanded&&content}</dialog></div></div></section>
 }
 const choices=[
-  ["La web funciona, pero se ve vieja","Conservá lo que trae pedidos","Si tus clientes encuentran lo que buscan, pueden pedir precio y tu equipo actualiza la web sin ayuda, empezaría por las fotos, la tipografía y la portada. Probá esos cambios en la página que más consultas recibe antes de rehacer el sitio."],
-  ["Recibo visitas, pero pocas consultas","Ajustar el recorrido","Probá pedir un presupuesto desde el celular. ¿Podés hacerlo desde la página por la que entraste? Revisar el formulario y el lugar del botón puede alcanzar. Antes de cambiar todo, medimos dónde se corta la consulta."],
-  ["Mi web muestra una empresa que ya cambió","Rediseñar la estructura","Anotá los tres trabajos que querés vender este año. Si para mostrarlos todavía tenés que mandar un PDF por WhatsApp, conviene reorganizar el menú y armar una página por servicio con ejemplos propios."],
-  ["Actualizar el sitio se volvió imposible","Evaluar una migración","Elegí una tarea frecuente, como cambiar un precio. Revisamos si se resuelve con permisos o una mejora del editor. Si la plataforma quedó sin soporte, planificamos cómo trasladar los datos y conservar las direcciones."]
+  ["Mi web se ve vieja","Mostrá cómo trabajás hoy","Si tu web ya te trae pedidos, podemos conservar esas páginas y renovar la presentación. Una foto reciente y un trabajo bien explicado ayudan a que el cliente confíe en vos antes de escribirte."],
+  ["Tengo visitas, pero pocas consultas","Facilitá el pedido de presupuesto","Miramos qué ve alguien que llega desde Google con el celular. Si tiene que recorrer varias páginas para preguntar el precio, acercamos el contacto al servicio que le interesó y acortamos el formulario."],
+  ["Ahora vendo otros servicios","Dale lugar a lo que querés vender","Si tu mejor servicio sigue escondido en un PDF, cuesta encontrarlo en Google. Le damos una página propia con ejemplos, las dudas que más escuchás y una forma directa de pedirte precio."],
+  ["Dependo de alguien para cada cambio","Actualizá tu web cuando lo necesites","Si cambiar un precio o publicar un trabajo lleva días, podés perder oportunidades. Revisamos si alcanza con mejorar el editor que ya usás o si te conviene cambiar de plataforma."]
 ];
 
 export function Guide(){
@@ -141,12 +141,12 @@ export function Guide(){
   const [symptom,title,description]=choices[selected];
   const msg="Hola, Ideamos. Quiero revisar mi web. "+symptom+". ¿Podemos evaluar por dónde empezar?";
   return <section className={s.guide} id="orientacion"><div className={s.grid}>
-    <div><p className={s.label}>Cuándo conviene rediseñar</p><h2>Quizás no necesitás una web nueva.</h2>
+    <div><p className={s.label}>Cuándo conviene rediseñar</p><h2>Quizás no necesitás una web nueva.</h2><p className={s.chooseIssue}>Elegí qué te pasa y mirá qué cambiaríamos primero.</p>
       <div role="group" aria-label="Elegí una situación">{choices.map(([option],i)=><button key={option} aria-pressed={selected===i} onClick={()=>select(i)}>{option}</button>)}</div>
     </div>
     <div className={s.answer}><div className={s.change} key={selected}>
-      <span>Hoy</span><b>{["Foto desactualizada","Contacto al pie","Un PDF con todos los servicios","Cada cambio depende de un tercero"][selected]}</b>
-      <span>Qué probaríamos</span><b>{["Una portada con tu último trabajo","Pedir precio desde la ficha","Una página por especialidad","Un editor para tu equipo"][selected]}</b>
+      <span>Hoy</span><b>{["Fotos de hace años","Contacto al pie de la web","Servicios en un PDF","Cambios por encargo"][selected]}</b>
+      <span>Qué cambiaríamos</span><b>{["Tu último trabajo en portada","Consultar desde cada servicio","Una página por servicio","Un editor para tu equipo"][selected]}</b>
     </div><div key={title} aria-live="polite" aria-atomic="true"><p className={s.label}>Por dónde empezar</p><h3>{title}</h3><p>{description}</p></div>
       <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Consultar por mi caso</a>
     </div>

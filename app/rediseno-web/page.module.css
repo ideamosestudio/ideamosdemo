@@ -554,18 +554,24 @@
 .migration summary{font-size:clamp(18px,1.55vw,24px);padding:14px 0}
 .migration summary:after,.migration details[open] summary,.migration summary:hover{color:#ff813e}
 .migration details p{color:#ddd;margin:0 0 22px;max-width:56ch;line-height:1.5}
+ :global(#site-root) .page .migration{padding-block:clamp(76px,7vw,122px)!important}
+.page .migration .grid{align-items:start;column-gap:8%}
+.page .migration .label{margin:0 0 24px}
+.page .migration .continuity{max-width:46ch;line-height:1.6;margin:22px 0 0}
+.page .migration .transfer{max-width:440px;margin:30px 0 18px}
+.page .migration .caption{font-size:15px;line-height:1.6}
+.page .migration details summary{padding:24px 0;gap:20px;line-height:1.32;text-wrap:pretty}
+.page .migration details p{margin:0 0 30px;max-width:48ch;line-height:1.65}
+.page .guide .chooseIssue{margin:22px 0 18px;line-height:1.55}
 @media(min-width:851px) and (max-height:740px){
- :global(#site-root) .page .migration{padding-block:36px!important}
- .migration summary{padding:8px 0}
- .migration details p{margin-bottom:14px}
- .migration .label{margin-bottom:14px}
- .transfer{margin:14px 0 10px;max-width:min(100%,76svh)}
- :global(#site-root) .page .migration h2{font-size:clamp(32px,3.3vw,7.4svh)!important}
+ :global(#site-root) .page .migration h2{font-size:clamp(36px,3.5vw,49px)!important}
 }
 @media(max-width:850px){
  .migration .grid{grid-template-columns:1fr;gap:32px;max-width:570px}
- .migration summary{padding:12px 0}
- .transfer{max-width:460px}
+ :global(#site-root) .page .migration{padding-block:52px!important}
+ .page .migration details summary{padding:20px 0;font-size:19px}
+ .page .migration .transfer{max-width:365px;margin-top:24px}
+ .page .migration .grid{row-gap:38px}
 }
 @media(max-width:760px){
  .page .films{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:12px;scrollbar-color:#ff681d transparent}
