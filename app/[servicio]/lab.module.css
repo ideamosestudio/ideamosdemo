@@ -213,3 +213,13 @@
 .brief .resume{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:underline;text-decoration-color:#ff721e;text-underline-offset:5px;margin-bottom:12px}
 .brief .progress{margin-bottom:4px}
 .brief .message{scroll-margin-top:130px}
+
+.brief :is(.email,.message,.optional)[open]{
+  margin-block:20px;
+  padding:5px clamp(14px,2vw,24px) 16px;
+  border:1px solid #ffffff30;
+  border-radius:14px;
+  background:#ffffff0a;
+}
+.brief .email[open] form{display:grid;gap:16px}
+.brief .message[open]{line-height:1.65;white-space:pre-line}

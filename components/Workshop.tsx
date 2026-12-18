@@ -138,9 +138,9 @@ const samples: Record<string, Sample> = {
     ["Trae pedidos", "Cambió de dirección", "Dejamos de ofrecerlo"],
     ["Mantener la dirección", "Redirigir al equivalente", "Revisar enlaces"],
     [
-      "Anotá cuántos clics y consultas recibe la página hoy. Cuando publiques la nueva versión, probá el formulario y compará los resultados.",
-      "Configurá una redirección permanente directa. Actualizá enlaces internos, URL canónica y sitemap. Probá la dirección anterior.",
-      "Si no hay reemplazo real, devolvé 404 o 410 y quitá la URL del sitemap. Evitá mandar todo a la portada.",
+      "Conservá el enlace y anotá cuántas consultas recibís. Después del cambio, probá el formulario y compará los resultados.",
+      "Hacé que el enlace anterior lleve al visitante a la página nueva. Actualizá el menú y probá que ambos enlaces lleguen al mismo lugar.",
+      "Si hay un servicio equivalente, enlazalo. Si ya no ofrecés nada parecido, quitá los enlaces viejos y explicá cómo contactarte.",
     ],
   ],
   constructoras: [
@@ -480,7 +480,16 @@ export default function Workshop({
   const [result, note] = sample ? [sample[4][pick], sample[5][pick]] : calculate(kind, values);
   const context = sample ? sample[3][pick] : fields.map(([label], n) => label + " · " + values[n]).join("\n");
   const report = [tag + " · Ejemplo ilustrativo", context, result, note].join("\n\n");
-  const plate = <Plate kind={kind} values={values} pick={pick} result={result} />;
+  const plate = kind==="rediseno" ? (
+    <div className={s.exampleLink} key={pick}>
+      <span>Ejemplo de un enlace guardado</span>
+      <code>/servicios/instalacion</code>
+      <dl>
+        <dt>Al abrirlo después del rediseño</dt>
+        <dd>{["Se abre la página renovada en la misma dirección.","Se abre la nueva página de instalación, aunque el cliente use el enlace anterior.","El cliente ve que el servicio ya no está disponible y encuentra cómo consultarte."][pick]}</dd>
+      </dl>
+    </div>
+  ) : <Plate kind={kind} values={values} pick={pick} result={result} />;
   const worksheet = journal
     ? journal
         .slice(1)

@@ -48,6 +48,7 @@ details.fold[data-deeper] > summary:after {
   transform: none;
 }
 details.fold[data-deeper][open] > summary:after {
+  content: "";
   background-size:
     100% 3px,
     0 0;
@@ -60,3 +61,24 @@ details.fold[data-deeper] > summary:is(:hover, :focus-visible) {
     padding-block: 18px;
   }
 }
+
+/* Each drawer owns its indicator, even when a child is expanded. */
+details.fold[data-deeper] {scroll-margin-top:88px}
+details.fold[data-deeper]>summary{scroll-margin-top:88px;scroll-margin-bottom:80px}
+details.fold[data-deeper][open]>summary {
+  color:#171614;
+  background:#fff;
+  border-bottom:1px solid #211b131c;
+  box-shadow:inset 5px 0 #ff681d;
+}
+details.fold[data-deeper][open]>summary:focus-visible{outline:3px solid #b53b00;outline-offset:-4px}
+.fold[data-deeper]>.fold[data-deeper]>summary{padding-block:20px;font-size:clamp(17px,1.5vw,22px)}
+.fold[data-deeper]>.fold[data-deeper][open]>summary{background:#f6f3ed;box-shadow:inset 5px 0 #1b1917}
+@media(max-width:760px){
+ details.fold[data-deeper]>summary{padding-inline:6vw 67px;gap:14px;font-size:17px}
+ .fold[data-deeper]>.fold[data-deeper]>summary{padding-block:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .fold[open]>:is(aside,section,div){animation:unfold .36s ease-out}
+}
+@keyframes unfold{from{opacity:.45;translate:0 6px}}

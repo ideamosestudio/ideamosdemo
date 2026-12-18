@@ -49,7 +49,7 @@
 .questions summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:23px 0;font:800 clamp(20px,1.6vw,26px)/1.2 var(--face);letter-spacing:-.02em;list-style:none}
 .questions summary::-webkit-details-marker{display:none}
 .questions summary:after{content:"+";font-size:26px;color:#b53e00}
-.questions details[open] summary:after{content:"−"}
+.questions details[open]>summary:after{content:"−"}
 .questions p{font-size:17px;margin:0 0 24px}
 .end{background:radial-gradient(ellipse at 100% 0%,#45210f,transparent 60%),#080808}
 .end .heading{align-items:center}

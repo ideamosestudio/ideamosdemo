@@ -189,3 +189,12 @@
   @keyframes filmReveal{from{clip-path:inset(8% 0 2% 0);scale:.97}to{clip-path:inset(0);scale:1}}
  }
 }
+
+.story[data-project] .direction[open] p{
+  max-width:60ch;
+  margin:6px 0 24px;
+  padding:4px 0 4px clamp(16px,2vw,28px);
+  border-inline-start:3px solid #fa6b20;
+  line-height:1.65;
+  text-wrap:pretty;
+}

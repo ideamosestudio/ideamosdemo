@@ -239,3 +239,29 @@
     order: -1;
   }
 }
+
+.work .console, :global(main[data-landing]) .short .console{border:1px solid #17130d17;border-radius:18px;background:white;box-shadow:0 22px 54px -30px #17120e55}
+.work .console{padding:clamp(24px,2.6vw,42px)}
+.work .console fieldset{display:flex;gap:8px;flex-wrap:wrap}
+.work .console legend{font-size:clamp(21px,1.75vw,27px);letter-spacing:-.025em}
+.work .console fieldset button{margin:0;padding:11px 16px;border-color:#c9c4bc}
+.work .console fieldset button[aria-pressed=true]{background:#191817;color:white;border-color:#191817;box-shadow:inset 0 -3px #ff731d}
+.work .console .result, :global(main[data-landing]) .short .console .result{border:0;border-left:3px solid #ff6f19;background:#f6f4f0;margin:22px 0;padding:22px 24px;border-radius:0 12px 12px 0}
+.work .console .result strong:before, :global(main[data-landing]) .short .console .result strong:before{display:none}
+.work .console .result strong{font-size:clamp(22px,1.9vw,30px)}
+.work .console .result p{font:16px/1.55 Arial;margin:10px 0 0;color:#383632}
+.work .actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.work .console .actions :is(button,a){margin:0;padding:14px 19px}
+.work .console .journal[open]{border-bottom:1px solid #ccc;padding-bottom:14px}
+.work .console .journal textarea{border-radius:8px;margin-block:8px 18px;min-height:90px}
+.exampleLink{border-block:1px solid #fff4;padding:22px 0 24px;font:16px/1.5 Arial;text-align:left}
+.exampleLink span,.exampleLink dt{font:700 14px/1.4 Arial;color:#ccc}
+.exampleLink code{display:block;font:500 clamp(18px,1.65vw,26px)/1.3 monospace;color:#ff914f;margin-top:9px;letter-spacing:-.03em;overflow-wrap:anywhere}
+.exampleLink dl{margin:22px 0 0;padding-left:20px;border-left:2px solid #ff732b}
+.exampleLink dd{max-width:40ch;margin:7px 0 0;color:white;font-size:18px}
+@media(max-width:600px){
+ .work .console .result, :global(main[data-landing]) .short .console .result{padding:17px}
+ .work .console fieldset button{padding:11px 13px}
+ .work .console .actions :is(button,a){padding:13px 16px}
+ .exampleLink dd{font-size:16px}
+}

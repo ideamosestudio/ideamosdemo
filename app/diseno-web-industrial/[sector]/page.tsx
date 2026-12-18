@@ -220,7 +220,7 @@ export default async function Sector(props:Props){
       <More label="Evaluar mi web y estimar el valor de las consultas"><Tools checks={note.checks} title={item.title} slug={slug}/></More>
       <More label="Qué pasa después de escribirnos"><Approach example={example}/></More>
       <Agreement kind={slug}/>
-      <More label="Preguntas frecuentes"><section id="preguntas" className={s.questions}><div className={s.split}>
+      <More label="Preguntas frecuentes"><section data-faq-panel="" id="preguntas" className={s.questions}><div className={s.split}>
         <div><p className={s.rubric}>Preguntas frecuentes</p><h2>{{metalurgicas:"Antes de enviar un plano",constructoras:"Obras y antecedentes",logistica:"Cobertura y tarifas","fabricantes-de-maquinaria":"Equipos y posventa","empresas-de-ingenieria":"Planos y autoría","proveedores-industriales":"Precios, códigos y stock"}[slug]}</h2>
           <Topics target="temas"/>
           <small>Por Ideamos · Revisión del <time dateTime="2026-12-16">16 de diciembre de 2026</time></small></div>

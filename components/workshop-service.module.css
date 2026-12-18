@@ -11,3 +11,13 @@
 :global(#site-root) .sheet p{text-align:left!important}
 @media(min-width:900px){.sheet:is([data-focus=ads],[data-focus=salud],[data-focus=constructoras],[data-focus=industrial],[data-focus=rediseno]) >div{grid-template-columns:48% 44%}.sheet:is([data-focus=ads],[data-focus=salud],[data-focus=constructoras],[data-focus=industrial],[data-focus=rediseno]) >div>div:first-child{order:2}}
 @media(max-width:800px){.sheet.sheet{padding-inline:6vw}.sheet >div>div:first-child img{max-width:100%!important}.sheet >div>div:last-child{padding:21px}.sheet >div>div:first-child h2{margin-bottom:18px}}
+.sheet.sheet[data-tool-panel]{padding-block:clamp(44px,5vw,84px)}
+.sheet.sheet>div{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:6%}
+.sheet.sheet>div>div:first-child h2{line-height:1.06;font-size:clamp(36px,3.6vw,56px);margin:18px 0 28px}
+.sheet [data-plate]{border-radius:12px;box-shadow:0 20px 38px -24px #0006}
+@media(max-width:850px){
+ .sheet.sheet>div{grid-template-columns:minmax(0,1fr);gap:26px}
+ .sheet.sheet>div>div:first-child{order:0}
+ .sheet.sheet>div>div:first-child h2{font-size:clamp(30px,8.2vw,42px);margin:12px 0 20px}
+ :global(#site-root) .sheet.sheet :is(h2,small,legend){text-align:left!important;margin-inline:0!important}
+}

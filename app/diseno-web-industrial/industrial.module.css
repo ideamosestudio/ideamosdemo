@@ -180,7 +180,7 @@
 .scope summary { display: flex; gap: 22px; align-items: center; padding: 25px 0; font: 800 clamp(20px,1.6vw,25px)/1.2 var(--display); cursor: pointer; text-align: left; }
 .scope summary span { font: 14px monospace; color: #ff8547; }
 .scope summary::after { content: "+"; margin-left: auto; color: #ff8547; font: 28px/1 Arial; }
-.scope details[open] summary::after { content: "−"; }
+.scope details[open]>summary::after { content: "−"; }
 .scope details p { margin: 0 0 28px 0; text-align: left; color: #ddd; max-width: 27em; }
 @media (max-width: 980px) {
   .choices { gap: 16px; }
@@ -210,7 +210,7 @@
 .scope:has(details:nth-of-type(1)[open]) .assembly svg > g:nth-of-type(1),
 .scope:has(details:nth-of-type(2)[open]) .assembly svg > g:nth-of-type(2),
 .scope:has(details:nth-of-type(3)[open]) .assembly svg > g:nth-of-type(3) { opacity: 1; stroke-width: 1.6; filter: drop-shadow(0 0 5px #ff5900); }
-.scope details[open] summary { color: #ff8547; }
+.scope details[open]>summary { color: #ff8547; }
 @media (max-width: 980px) {
   .scope summary { padding-right: 38px; }
   .scope details p { margin-right: 38px; }
@@ -381,7 +381,7 @@
   .page .button:active { transform: scale(.98); }
   .page .link:hover { border-color: var(--accent); }
   .scope summary::after, .faq :global(.service-faq__toggle)::after { transition: transform var(--feedback); }
-  .scope details[open] summary::after { content: "+"; transform: rotate(45deg); }
+  .scope details[open]>summary::after { content: "+"; transform: rotate(45deg); }
   .scope details[open] p, .faq :global(.service-faq__item[open] .service-faq__answer) { animation: reveal var(--feedback); }
   @keyframes reveal { from { opacity: 0; transform: translateY(-5px); } }
 }

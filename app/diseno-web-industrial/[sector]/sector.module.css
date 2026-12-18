@@ -82,7 +82,7 @@
 .sector summary {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;list-style:none;font:800 22px/1.18 var(--display);letter-spacing:-.02em}
 .sector summary::-webkit-details-marker {display:none}
 .sector summary::after {content:"+";font:26px Poppins,Arial,sans-serif;color:var(--accent)}
-.sector details[open] summary::after {content:"−"}
+.sector details[open]>summary::after {content:"−"}
 .sector details p {margin:0 0 24px}
 .solutions blockquote {margin-inline:0;max-width:58ch;color:#ddd}
 .discovery {background:var(--paper)}

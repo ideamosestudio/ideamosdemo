@@ -166,7 +166,7 @@ export default async function Landing(props:Props){
    <More label={{pymes:"Qué preparar para tu primera web",salud:"Cómo se confirma cada turno",woocommerce:"Cómo gestionar un pedido",ads:"Qué pasa después del clic",ia:"Cuándo interviene una persona",seo:"Qué página necesita cada búsqueda",inmobiliarias:"Cómo recibir pedidos de tasación",sistemas:"Probá una reserva de stock"}[d.art] || "Ver una situación real"}><Workshop layout={workshopStyle.sheet} id={d.art}/></More>
    {!pyme&&<More label="Preparar mi consulta por WhatsApp"><Brief art={d.art} name={name}/></More>}
    <Agreement kind={d.art}/>
-      <More label="Preguntas frecuentes"><section className={s.questions} id="preguntas"><div className={s.wrap}>
+      <More label="Preguntas frecuentes"><section data-faq-panel="" className={s.questions} id="preguntas"><div className={s.wrap}>
     <div><p className={s.label}>Preguntas frecuentes</p><h2>{{pymes:"Tu primera web",ads:"Inversión y resultados",seo:"Plazos y seguimiento",inmobiliarias:"Portales y sincronización",salud:"Turnos y privacidad",woocommerce:"Pagos, envíos y mantenimiento",sistemas:"Implementación y soporte",ia:"Costos y supervisión"}[d.art]}</h2>
      {story?<Reads slug={d.slug} fallback={reading[d.art]}/>:<a href={base+parent.href}>{parent.label}</a>}
     </div>

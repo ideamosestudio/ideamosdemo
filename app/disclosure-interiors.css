@@ -1,0 +1,79 @@
+/* Only the service, project and tool templates carry data-landing. */
+main[data-landing] details {scroll-margin-block:92px 72px}
+main[data-landing] details>summary {scroll-margin-block:92px 78px;overflow-wrap:anywhere}
+main[data-landing] details>summary:focus-visible{outline:3px solid #d9560b;outline-offset:3px}
+main[data-landing] details[open]>:where(div,section,aside,form,fieldset,article){min-width:0}
+main[data-landing] details[open]>:where(p,ol,ul,dl){overflow-wrap:anywhere;text-wrap:pretty}
+main[data-landing] details[open]>summary+p:not(:empty){
+  border-inline-start:2px solid #ff7125;
+  padding-inline-start:clamp(14px,1.35vw,22px);
+  line-height:1.58;
+  margin-block:4px 22px;
+  max-width:65ch;
+}
+main[data-landing] details[open]>summary+p[role=status]{border:0;padding:0}
+main[data-landing] details[open]>:is(ol,ul):not([class]){padding-inline-start:22px;line-height:1.55;margin-block:14px 24px}
+main[data-landing] details[open]>:is(ol,ul):not([class]) li+li{margin-top:12px}
+main[data-landing] details[open]>:is(ol,ul):not([class]) li::marker{color:#d9560b}
+main[data-landing] details[open]>:is(label,fieldset,form){min-width:0;margin-block:10px 18px}
+main[data-landing] details[open] :is(textarea,select,input:not([type=checkbox],[type=radio],[type=range])):focus-visible{outline:3px solid #e26922;outline-offset:3px}
+main[data-landing] details[data-deeper][open]>:is(section,aside):not([data-faq-panel]){
+  padding-block:clamp(48px,5vw,84px)
+}
+main[data-landing] details[data-deeper][open]>section>div>div{min-width:0}
+main[data-landing] details[data-deeper][open]>section>div>div>h2{line-height:1.065;text-wrap:balance}
+main[data-landing] details[data-deeper][open]>section>div>div>h2+p{margin-block:20px;text-wrap:pretty}
+main[data-landing] details[data-deeper]>details[data-deeper]:last-child{border-bottom:0}
+
+/* Questions sit on paper, with the active answer directly under its label. */
+#site-root main[data-landing] [data-faq-panel]{
+  background:#f5f3ee;color:#181715;padding-block:clamp(48px,5.5vw,92px);
+}
+#site-root main[data-landing] [data-faq-panel]>div:first-child{
+  align-items:start;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);column-gap:7%;
+}
+#site-root main[data-landing] [data-faq-panel]>div:first-child>div:first-child{padding-top:14px}
+#site-root main[data-landing] [data-faq-panel] h2{
+  font:800 clamp(36px,3.55vw,58px)/1.06 "Gilroy ExtraBold",Arial,sans-serif;
+  letter-spacing:-.04em;margin:16px 0 22px;text-wrap:balance;
+}
+#site-root main[data-landing] [data-faq-panel]>div:first-child>div:last-child{
+  border-radius:16px;background:white;padding:6px clamp(24px,2.6vw,42px);box-shadow:0 20px 48px -32px #46321d55;
+}
+#site-root main[data-landing] [data-faq-panel]>div:first-child>div:last-child>details{
+  margin:0;border:0;padding:0;border-bottom:1px solid #ddd9d1;
+}
+#site-root main[data-landing] [data-faq-panel]>div:first-child>div:last-child>details:last-child{border-bottom:0}
+#site-root main[data-landing] [data-faq-panel]>div:first-child details>summary{
+  display:flex;justify-content:space-between;align-items:center;gap:18px;
+  padding:21px 0;letter-spacing:-.018em;font:800 clamp(18px,1.52vw,24px)/1.27 "Gilroy ExtraBold",Arial,sans-serif;
+}
+#site-root main[data-landing] [data-faq-panel]>div:first-child details>summary:after {
+  content:"+";display:grid;place-items:center;width:30px;height:30px;flex:none;background:#f5f2eb;color:#201e1b;border-radius:50%;font:22px/1 Arial
+}
+#site-root main[data-landing] [data-faq-panel]>div:first-child details[open]>summary{color:#a93700;padding-bottom:14px}
+#site-root main[data-landing] [data-faq-panel]>div:first-child details[open]>summary:after{content:"−";background:#ff791f}
+#site-root main[data-landing] [data-faq-panel]>div:first-child details>p{
+  margin:0 0 24px;max-width:56ch;color:#3a3937;font:400 17px/1.58 Arial;
+}
+main[data-landing=industrial] .service-faq__item[open] .service-faq__answer p{
+  border-left:2px solid #ff752b;padding-left:18px;line-height:1.6;max-width:60ch
+}
+@media(min-width:901px) and (min-height:640px){
+ #site-root main[data-landing] [data-faq-panel]>div:first-child>div:first-child{position:sticky;top:92px}
+}
+@media(max-width:900px){
+ #site-root main[data-landing] [data-faq-panel]>div:first-child{grid-template-columns:minmax(0,1fr);gap:24px}
+ #site-root main[data-landing] [data-faq-panel]>div:first-child>div:first-child{padding:0}
+ #site-root main[data-landing] [data-faq-panel]>div:first-child>div:last-child{padding:4px 18px}
+ #site-root main[data-landing] [data-faq-panel] h2{font-size:clamp(32px,8vw,44px)}
+ #site-root main[data-landing] [data-faq-panel]>div:first-child details>summary{padding:18px 0;gap:12px}
+ #site-root main[data-landing] [data-faq-panel]>div:first-child details>p{font-size:16px}
+ #site-root main[data-landing] details[open]>summary+p{margin-inline:0!important;text-align:left!important}
+ #site-root main[data-landing] [data-faq-panel] :is(p,h2,summary,small){text-align:left!important;margin-inline:0!important}
+ main[data-landing] details[data-deeper][open]>:is(section,aside){padding-block:40px}
+}
+@media(prefers-reduced-motion:no-preference){
+ main[data-landing] details[open]>summary+p{animation:answerIn .25s ease-out}
+ @keyframes answerIn{from{opacity:.4;translate:0 4px}}
+}

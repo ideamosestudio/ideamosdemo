@@ -183,3 +183,12 @@
  .page .explore>div{display:block}
  .page .target{margin:30px auto}
 }
+
+.sheet details[open]>ul{
+  padding:12px clamp(14px,2vw,24px);
+  background:#ffffff0a;
+  border-radius:12px;
+  color:#f4f0eb;
+}
+.page .sheet details[open] li{padding:11px 0;line-height:1.5}
+.page .sheet details[open] li+li{border-top:1px solid #ffffff1c}

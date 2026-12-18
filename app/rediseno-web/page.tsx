@@ -65,7 +65,7 @@ export default function Redesign(){
       </div></section>
       <Migration/>
       <More label="Preparar una consulta detallada"><Agreement kind={"rediseno"}/><More label="Decidí qué conservar y guardá tu plan"><Workshop layout={workshopStyle.sheet} id="rediseno"/></More></More>
-      <More label="Preguntas frecuentes sobre rediseño web"><section><div className={s.grid}><div><p className={s.label}>Preguntas frecuentes</p><h2>Antes de contratar un rediseño web</h2>
+      <More label="Preguntas frecuentes sobre rediseño web"><section data-faq-panel=""><div className={s.grid}><div><p className={s.label}>Preguntas frecuentes</p><h2>Antes de contratar un rediseño web</h2>
       <p>Si todavía no tenés sitio, conocé nuestro servicio de <a className={s.inline} href={base+"/diseno-web-autoadministrable/"}>diseño web para empresas</a>. Si vendés por internet, mirá cómo trabajamos con <a className={s.inline} href={base+"/desarrollo-tiendas-woocommerce/"}>tiendas WooCommerce</a>.</p>
       <a className={s.textLink} href={base+"/agencia-posicionamiento-seo/#prueba"}>Revisá qué páginas atraen consultas</a></div>
       <div>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section></More>

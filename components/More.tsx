@@ -1,3 +1,4 @@
+import "../app/disclosure-interiors.css";
 import s from "./more.module.css";
 import type { ReactNode } from "react";
 export default function More({ label, children }: { label: string; children: ReactNode }) {

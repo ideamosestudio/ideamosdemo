@@ -86,3 +86,13 @@
  .liveResult strong{color:#ff9857;font-size:20px;overflow-wrap:anywhere}
  .page .panel :is(input,button,select){scroll-margin-top:150px}
 }
+
+.page :is(.draft,.share,details.save,.save details)[open]{
+  background:#fff;
+  color:#191815;
+  border:1px solid #24201925;
+  padding:6px clamp(16px,2vw,28px) 18px;
+  border-radius:14px;
+  box-shadow:0 16px 30px -24px #261d1244;
+}
+.page :is(.draft,.share,.save)[open]>summary{color:#983600}
