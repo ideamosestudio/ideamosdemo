@@ -29,3 +29,15 @@ test('portfolio keeps dark text on light surfaces and removes obsolete hero CSS'
   const catalogue = await readFile(new URL('../app/portfolio/catalogue.css', import.meta.url), 'utf8');
   assert.doesNotMatch(catalogue, /\.portfolio-cover\{/);
 });
+
+test('El catálogo y las fichas del portfolio publican los mismos proyectos en el mismo orden', async () => {
+  const portfolio = new URL('../out/portfolio/', import.meta.url);
+  const source = await readFile(new URL('projects.js',portfolio),'utf8');
+  const projects = JSON.parse(source.replace(/^window.PROJECTS = /,'').trim().replace(/;$/,''));
+  const html = await readFile(new URL('index.html',portfolio),'utf8');
+  const ids = Array.from(html.matchAll(/data-card="([^"]+)"/g), m=>m[1]);
+  assert.deepEqual(ids, projects.map(p=>p.id));
+  assert.equal(new Set(ids).size,ids.length);
+  assert.ok(html.includes(ids.length+' proyectos para descubrir'));
+  assert.equal(projects.find(p=>p.id==='liga-rugby-social')?.url,'');
+});

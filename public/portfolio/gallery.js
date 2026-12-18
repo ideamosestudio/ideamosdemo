@@ -45,7 +45,7 @@
     contact.href = `https://wa.me/5491168758285?text=${encodeURIComponent(`Hola Ideamos, vi el trabajo de ${project.name} en su portfolio y quiero consultar por un proyecto similar.`)}`;
     const link = document.querySelector("#dialog-link");
     link.hidden = !project.url;
-    if (project.url) link.href = project.url;
+    if (project.url) link.href = project.url; else link.removeAttribute("href");
     document.body.classList.add("modal-open");
     const index = visibleProjects.findIndex(item => item.id === id);
     document.querySelector("#project-position").textContent = `${index + 1} / ${visibleProjects.length}`;
