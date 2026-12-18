@@ -41,5 +41,6 @@ export default function Directory({items}:{items:Project[]}){
  const visible=items.filter(p=>!filter||groups[filter].includes(p.slug));
  return <section id="proyectos" className={s.index}><h2>Proyectos por rubro<span>.</span></h2>
  <div role="group" aria-label="Filtrar proyectos" className={s.filters}>{groups.map(([label],i)=><button key={label} aria-pressed={i===filter} onClick={()=>{select(i);show("")}}>{label}</button>)}</div>
- <div className={s.grid} aria-live="polite">{visible.map(p=><Preview key={p.slug} item={p} active={active===p.slug} show={show}/>)}</div></section>
+ <div className={s.count} role="status">{visible.length} de {items.length} proyectos</div>
+ <div className={s.grid} key={filter}>{visible.map(p=><Preview key={p.slug} item={p} active={active===p.slug} show={show}/>)}</div></section>
 }

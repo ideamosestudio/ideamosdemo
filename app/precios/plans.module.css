@@ -194,3 +194,16 @@
 .page .sheet details[open] li+li{border-top:1px solid #ffffff1c}
 
 .page .lineup article p{margin-block:clamp(12px,1vw,18px) clamp(16px,1.6vw,26px);line-height:1.4}
+.page .helper{margin-top:28px;border:1px solid #ccc7be;background:#fffcf6;border-radius:14px;padding:0 22px;color:#1d1b18}
+.helper summary:after{content:"+";font-size:24px;color:#b53d00}
+.helper[open] summary:after{content:"−"}
+.helper summary{display:flex;align-items:center;justify-content:space-between;list-style:none;font:800 18px var(--face);cursor:pointer;padding:20px 0}
+.helper label{display:grid;gap:12px;font:16px/1.45 Arial}
+.helper input{min-width:0;width:100%;border-radius:8px;border:1px solid #93908c;background:white;color:#141414;font:18px Arial;padding:12px}
+.helper div{padding:16px 0;font:16px/1.4 Arial}
+.helper button,.page .helper a{cursor:pointer;background:none;border:0;text-align:left;color:#972f00;font:800 17px/1.4 var(--face);padding:0;min-height:44px}
+@media(prefers-reduced-motion:no-preference){
+ .page .sheet .content[data-selected=true] :is(p,ul){animation:planText .36s .08s both}
+ .page .sheet .content[data-selected=true] ul{animation-delay:.16s}
+ @keyframes planText{from{opacity:0;transform:translateY(10px)}}
+}

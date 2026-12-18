@@ -31,3 +31,15 @@
   .controls{left:50%;translate:-50% 0;white-space:nowrap}
   .light button{padding-inline:7px;font-size:13px}
 }
+.light .bar{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:8px 16px 20px}
+.light .bar .cue{padding:0;margin:0;text-align:left;line-height:1.45}
+.light .bar button:last-child{font-size:14px;white-space:nowrap;flex:none;padding-inline:14px}
+.light .canvas{width:94vw;height:clamp(230px,calc(90dvh - 170px),80vh);overflow:auto;overscroll-behavior:contain;background:#080808}
+.light.light .canvas img:only-child{display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:top center;border-radius:0;box-shadow:none;transform:none}
+.light.light .canvas[data-zoom=true] img:only-child{width:max(140%,800px);height:auto;margin:auto;animation:none}
+.light.light .canvas[data-zoom=true] img[src*="mobile-"]:only-child{width:min(100%,620px)}
+@media(max-width:600px){
+ .light .bar{gap:8px;flex-wrap:wrap;padding:8px 12px 12px}
+ .light .bar button:last-child{margin:0;padding-inline:12px}
+ .light .canvas{height:max(220px,calc(90dvh - 238px))}
+}

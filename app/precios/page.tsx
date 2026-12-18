@@ -2,7 +2,7 @@
 
 import Depth from "../../components/Depth";
 import PlanIcon from "./PlanIcon";
-import {useState} from "react";
+import {useState,useEffect} from "react";
 import {plans,shared} from "./catalog";
 import {HomeClosingSections} from "../../components/SharedHomeSections";
 import SiteHeader from "../../components/SiteHeader";
@@ -22,6 +22,18 @@ function Engraving({variant}:{variant:number}){
 export default function PricesPage(){
  const [choice,choose]=useState(0);
  const selected=plans[choice];
+ const [amount,enter]=useState("");
+ useEffect(()=>{
+  const plan=new URLSearchParams(location.search).get("plan");
+  const i=plans.findIndex(p=>p.art===plan);
+  if(i<0)return;
+  const frame=requestAnimationFrame(()=>choose(i));
+  return ()=>cancelAnimationFrame(frame);
+ },[]);
+ const shop=choice>=2;
+ const valid=Number.isInteger(+amount)&&+amount>0&&+amount<=100000;
+ const recommended=shop?(+amount<=10?2:+amount<=40?3:-1):(+amount===1?0:+amount<=4?1:-1);
+ const size=valid?amount+(shop?(+amount===1?" categoría":" categorías"):(+amount===1?" página":" páginas")):"";
  return <main className={s.page}>
    <SiteHeader solid/>
    <section id="inicio" className={s.hero}>
@@ -39,7 +51,7 @@ export default function PricesPage(){
            <h2>{plan.name}</h2>
            <p>{plan.scope}</p>
            <div className={s.amount}><small>Desde</small> {plan.price}</div>
-           <a href="#alcance" onClick={()=>choose(i)} aria-label={"Ver qué incluye el plan "+plan.name}>Ver <span>qué incluye</span><b>plan</b></a>
+           <a href="#alcance" onClick={()=>{choose(i);enter("")}} aria-label={"Ver qué incluye el plan "+plan.name}>Ver <span>qué incluye</span><b>plan</b></a>
          </article>)}
        </div>
      </div>
@@ -50,12 +62,21 @@ export default function PricesPage(){
          <p className={s.label}>Compará los planes</p>
          <h2>¿Qué querés lograr?</h2>
          <div className={s.goals} role="group" aria-label="Elegí tu objetivo">
-           {plans.map((plan,i)=><button key={plan.name} aria-pressed={choice===i} aria-controls="alcance" onClick={()=>choose(i)}>
+           {plans.map((plan,i)=><button key={plan.name} aria-pressed={choice===i} aria-controls="alcance" onClick={()=>{choose(i);enter("")}}>
              <PlanIcon art={plan.art}/>
              {plan.goal}
              <span aria-hidden="true"/>
            </button>)}
          </div>
+         <details className={s.helper}>
+           <summary>¿Qué plan me alcanza?</summary>
+           <label>{shop?"Cantidad de categorías de productos":"Cantidad de páginas, incluida la portada"}
+             <input type="number" inputMode="numeric" value={amount} min={1} max={100000} placeholder={shop?"Ej. 15":"Ej. 3"} onChange={e=>enter(e.target.value)}/>
+           </label>
+           <div aria-live="polite">{!amount?null:!valid?"Ingresá una cantidad entera entre 1 y 100.000.":recommended<0?
+             <a href={chat("Hola, Ideamos. Necesito cotizar un proyecto a medida con "+size+".")}>Pedir una propuesta a medida</a>:
+             recommended===choice?"El plan seleccionado cubre esa cantidad.":<button type="button" onClick={()=>choose(recommended)}>Ver {plans[recommended].name} · Desde {plans[recommended].price}</button>}</div>
+         </details>
        </div>
        <div id="alcance" className={s.target} tabIndex={-1} aria-live="polite" aria-atomic="true">
          <div className={s.sheet}>
@@ -72,7 +93,7 @@ export default function PricesPage(){
              <summary>Incluido en todos los planes</summary>
              <ul>{shared.map(text=><li key={text}>{text}</li>)}</ul>
            </details>
-           <a href={chat("Hola, Ideamos. Me interesa el plan "+selected.name+" para "+selected.goal.toLowerCase()+". ¿Me pasan un presupuesto y el plazo de entrega?")}>Cotizar por WhatsApp</a>
+           <a href={chat("Hola, Ideamos. Me interesa el plan "+selected.name+" para "+selected.goal.toLowerCase()+(size&&recommended===choice?". Necesito "+size:"")+". ¿Me pasan un presupuesto y el plazo de entrega?")}>Cotizar por WhatsApp</a>
          </div>
        </div>
      </div>

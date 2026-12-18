@@ -152,3 +152,10 @@
 .needs .answer a{color:#ff9c5a;font:800 17px var(--face);text-decoration:underline;text-underline-offset:6px;min-height:44px}
 @media(max-width:800px){.needs>div{grid-template-columns:1fr;gap:26px}.needs .answer{min-height:385px}.needs .challenges button{padding:15px 0}}
 @media(prefers-reduced-motion:no-preference){.needs .answer img{animation:focusArt .65s ease-out}@keyframes focusArt{from{opacity:.1;transform:scale(1.05)}}}
+.plans article[aria-hidden=false],.plans article:not([hidden]){text-wrap:pretty}
+@media(prefers-reduced-motion:no-preference){
+ .plans article:not([hidden]) :is(h3,.price),.needs .answer h3{animation:planReveal .42s ease-out}
+ .plans article:not([hidden])>img{animation:assetIn .6s ease-out}
+ @keyframes planReveal{from{transform:translateY(10px);opacity:.2}}
+ @keyframes assetIn{from{transform:translateY(10px) rotate(-6deg);opacity:.3}}
+}

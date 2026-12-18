@@ -30,3 +30,18 @@
 .preview button{position:absolute;z-index:1;bottom:12px;right:12px;padding:10px 18px;border-radius:40px;background:#090909ed;color:white;border:1px solid #fff6;min-height:44px;cursor:pointer;font:700 15px "Gilroy ExtraBold",Arial}
 @media(min-width:861px){.grid article:is(:nth-child(4n+2),:nth-child(4n+3)){padding-top:4vw}.grid article:is(:nth-child(4n+2),:nth-child(4n+3)) .preview{aspect-ratio:1.36}}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.grid article:nth-child(n){grid-column:1}.grid a{padding:16px 0 4px}.grid a b{font-size:26px}.filters{flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 12px}.filters button{white-space:nowrap}}
+.count{font:700 12px/1.4 Arial;letter-spacing:.12em;text-transform:uppercase;color:#55504c;margin:0 0 26px;display:flex;gap:20px;align-items:center}
+.count:after{content:"";height:1px;flex:1;background:#d1ccc5}
+.index .preview{border-radius:12px;box-shadow:0 20px 43px -30px #170b04a6}
+.index .grid a b{display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media(prefers-reduced-motion:no-preference){
+ .grid article{animation:enterCase .5s ease-out both}
+ .grid article:nth-child(even){animation-delay:.09s}
+ @keyframes enterCase{from{opacity:0;transform:translateY(14px)}}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .grid .preview img{animation:caseFrame linear both;animation-timeline:view();animation-range:entry 0% entry 100%;transform-origin:50% 0}
+  @keyframes caseFrame{from{scale:1.085;filter:saturate(.65)}to{scale:1;filter:saturate(1)}}
+ }
+}

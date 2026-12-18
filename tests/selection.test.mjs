@@ -1,0 +1,42 @@
+import assert from "node:assert/strict";
+import {readFile,stat,readdir} from "node:fs/promises";
+import test from "node:test";
+
+const out = new URL("../out/",import.meta.url);
+const read = slug=>readFile(new URL(slug+"/index.html",out),"utf8");
+
+test("las comparaciones llevan a una demo del servicio y una propuesta propia",async()=>{
+ const services={
+   seo:"agencia-posicionamiento-seo",
+   woocommerce:"desarrollo-tiendas-woocommerce",
+   sistemas:"desarrollo-de-sistemas-a-medida",
+   ia:"automatizacion-de-procesos-con-ia",
+   inmobiliarias:"diseno-web-para-inmobiliarias",
+   ads:"agencia-google-ads"
+ };
+ for(const [kind,slug] of Object.entries(services)){
+  const main=(await read(slug)).split("<main")[1].split("</main>")[0];
+  assert.equal(main.split('aria-controls="respuesta-inversion"').length-1,3,slug);
+  assert.equal(main.split('id="respuesta-inversion"').length-1,1,slug);
+  assert.ok(main.includes('data-demo="'+kind+'"'),slug);
+  const panel=main.split('id="respuesta-inversion"')[1].split("</aside>")[0];
+  assert.match(panel,/aria-haspopup="dialog"/);
+  assert.match(panel,/href="#propuesta-inicial"/);
+  assert.ok(panel.includes("/media/seleccion/"+kind+".webp"),slug);
+ }
+});
+
+test("cada sector muestra dos estados de una consulta y una escena local optimizada",async()=>{
+ const folder=new URL("diseno-web-industrial/",out);
+ const sectors=(await readdir(folder,{withFileTypes:true})).filter(d=>d.isDirectory()&&!d.name.startsWith("_"));
+ assert.ok(sectors.length>=6);
+ for(const {name} of sectors){
+  const html=await read("diseno-web-industrial/"+name);
+  const demo=html.split('id="demo"')[1].split("</section>")[0];
+  assert.match(demo,/Comparar mensajes de ejemplo/);
+  assert.match(demo,/Sin datos/);
+  assert.match(demo,/Con tu web/);
+  assert.ok(demo.includes("/media/seleccion/"+name+".webp"),name);
+  assert.ok((await stat(new URL("media/seleccion/"+name+".webp",out))).size<150000);
+ }
+});

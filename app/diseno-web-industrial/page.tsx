@@ -1,3 +1,4 @@
+import ServiceIcon from "../../components/ServiceIcon";
 import LandingSignals from "../../components/LandingSignals";
 import More from "../../components/More";
 import workshopStyle from "../../components/workshop-service.module.css";
@@ -95,7 +96,7 @@ export default function IndustrialPage() {
           <a href="#diagnostico">Diagnóstico gratis</a>
         </div>
       </nav>
-      <More label="Cómo te encuentran en Google"><section className={s.process} id="seo-industrial">
+      <More icon={<ServiceIcon name="search"/>} label="Cómo te encuentran en Google"><section className={s.process} id="seo-industrial">
         <div className={s.wrap}>
           <div>
             <p className={s.label}>SEO para empresas industriales</p>
@@ -112,7 +113,7 @@ export default function IndustrialPage() {
           </div>
         </div>
       </section></More>
-      <More label="Probar el catálogo interactivo"><section className={s.example} id="catalogo">
+      <More icon={<ServiceIcon name="shop"/>} label="Probar el catálogo interactivo"><section className={s.example} id="catalogo">
         <div className={s.wrap}>
           <div>
             <p className={s.label}>Catálogo técnico interactivo</p>
@@ -123,7 +124,7 @@ export default function IndustrialPage() {
           <CatalogExample />
         </div>
       </section></More>
-      <More label="Comparar catálogo, tienda B2B y web de servicios"><section className={s.options} id="opciones">
+      <More icon={<ServiceIcon name="layers"/>} label="Comparar catálogo, tienda B2B y web de servicios"><section className={s.options} id="opciones">
         <div className={s.wrap}>
           <p className={s.label}>Cómo elegir</p>
           <h2>¿Qué necesita tu comprador?</h2>
@@ -140,7 +141,8 @@ export default function IndustrialPage() {
           </div>
         </div>
       </section>
-      </More><section className={s.sectors} id="sectores" aria-labelledby="rubro">
+      </More>
+      <section className={s.sectors} id="sectores" aria-labelledby="rubro">
         <div className={s.wrap}>
           <div><p className={s.label}>Diseño web por sector</p>
             <h2 id="rubro">¿En qué industria trabajás?</h2>
@@ -170,11 +172,11 @@ export default function IndustrialPage() {
           </div>
         </div>
       </section>
-      <More label="Probá cómo armar una consulta técnica"><Workshop layout={workshopStyle.sheet} id="industrial"/></More>
+      <More icon={<ServiceIcon name="brief"/>} label="Probá cómo armar una consulta técnica"><Workshop layout={workshopStyle.sheet} id="industrial"/></More>
       <Agreement kind={"industrial"}/>
-      <More label="Preguntas frecuentes"><div className={s.faq} id="preguntas-industria"><ServiceGuide service="industrial" topics={<Topics target="preguntas-frecuentes"/>}/><Checklist/></div></More>
+      <More icon={<ServiceIcon name="search"/>} label="Preguntas frecuentes"><div className={s.faq} id="preguntas-industria"><ServiceGuide service="industrial" topics={<Topics target="preguntas-frecuentes"/>}/><Checklist/></div></More>
       <IndustrialProjects />
-      <More label="Ver el cambio y escuchar a nuestros clientes"><section className={s.voices} id="clientes" aria-labelledby="voces">
+      <More icon={<ServiceIcon name="chart"/>} label="Ver el cambio y escuchar a nuestros clientes"><section className={s.voices} id="clientes" aria-labelledby="voces">
         <div className={s.wrap}>
           <Comparison />
           <p className={s.label}>Más de 10 años de experiencia en diseño web</p>
@@ -189,9 +191,9 @@ export default function IndustrialPage() {
           </details>
         </div>
       </section></More>
-      <More label="Revisar cómo llegan las consultas a ventas"><Review/></More>
-      <More label="Cómo preparamos tu proyecto"><Approach example="una consulta que haya recibido ventas"/></More>
-      <More label="Armar una consulta detallada"><ProjectBrief /></More>
+      <More icon={<ServiceIcon name="chart"/>} label="Revisar cómo llegan las consultas a ventas"><Review/></More>
+      <More icon={<ServiceIcon name="flow"/>} label="Cómo preparamos tu proyecto"><Approach example="una consulta que haya recibido ventas"/></More>
+      <More icon={<ServiceIcon name="brief"/>} label="Armar una consulta detallada"><ProjectBrief /></More>
       <section className={s.invite} id="cierre">
         <img className={s.cnc} src={asset("/media/industrial-cnc-1920.webp")}
           srcSet={asset("/media/industrial-cnc-960.webp") + " 960w, " + asset("/media/industrial-cnc-1920.webp") + " 1920w"}

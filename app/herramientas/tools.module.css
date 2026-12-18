@@ -123,3 +123,13 @@
 
 .page [data-tool-panel] h2{margin-bottom:clamp(22px,2vw,36px)}
 @media(max-width:760px){.page [data-tool-panel]{padding-block:60px}}
+.page header nav a svg{width:34px;height:34px;flex:none}
+.page header nav a{position:relative;min-height:60px;gap:14px;line-height:1.2}
+.page header nav a[aria-current=page] svg{filter:drop-shadow(0 0 10px #ff852d66)}
+@media(max-width:560px){.page header nav a svg{width:27px;height:27px}.page header nav a{gap:7px;font-size:14px;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:no-preference){
+ .page header nav a svg{transition:transform .25s ease}
+ .page header nav a:is(:hover,:focus-visible) svg{transform:translateY(-4px)}
+ .page header .prompt{animation:toolChange .4s ease-out}
+ @keyframes toolChange{from{opacity:.2;transform:translateX(-9px)}}
+}

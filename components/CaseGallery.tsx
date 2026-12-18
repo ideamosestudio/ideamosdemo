@@ -21,12 +21,15 @@ export default function CaseGallery({
     dialog = useRef<HTMLDialogElement>(null),
     start = useRef(0);
   const [playing, showFilm] = useState(false);
+  const [zoom, enlarge]=useState(false);
   function open(video: boolean) {
+    enlarge(false);
     showFilm(video);
     set(0);
     dialog.current?.showModal();
   }
   function move(delta: number) {
+    enlarge(false);
     set((n) => (n + delta + slides.length) % slides.length);
   }
   return (
@@ -56,7 +59,7 @@ export default function CaseGallery({
           <div>
             <button aria-pressed={playing} onClick={() => showFilm(true)}>Video</button>
             {slides.map(([title], n) => (
-              <button key={title} aria-pressed={!playing && i === n} onClick={() => { showFilm(false); set(n); }}>
+              <button key={title} aria-pressed={!playing && i === n} onClick={() => { showFilm(false); enlarge(false); set(n); }}>
                 {title}
               </button>
             ))}
@@ -64,20 +67,23 @@ export default function CaseGallery({
               ×
             </button>
           </div>
-          <p className={s.cue}>{cue}</p>
+          <section className={s.bar}>
+            <span className={s.cue}>{cue}</span>
+            {!playing&&<button type="button" aria-pressed={zoom} onClick={()=>enlarge(!zoom)}>{zoom?"Ajustar a pantalla":"Ver detalle"}</button>}
+          </section>
           {playing ? (
             <video aria-label={"Recorrido de " + name} src={film} controls playsInline muted autoPlay/>
-          ) : <img
-            key={i}
+          ) : <section className={s.canvas} key={String(i)+zoom} data-zoom={zoom} tabIndex={zoom?0:undefined} aria-label={"Vista de "+name} data-lenis-prevent="">
+          <img
             alt={name + " · " + slides[i][0]}
             loading="lazy"
             src={slides[i][1]}
             onTouchStart={(e) => (start.current = e.touches[0].clientX)}
             onTouchEnd={(e) => {
               const dx = start.current - e.changedTouches[0].clientX;
-              if (Math.abs(dx) > 50) move(Math.sign(dx));
+              if (!zoom && Math.abs(dx) > 50) move(Math.sign(dx));
             }}
-          />}
+          /></section>}
         </div>
       </dialog>
     </>

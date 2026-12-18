@@ -58,6 +58,7 @@ export default function CatalogExample() {
         <path fill="#ff792f" d={`M${edge} 100l6-3v6z M${320-edge} 100l-6-3v6z`} />
         <text x="160" y="104" fill="#ff995c" fontSize="13" textAnchor="middle">{length} mm</text>
       </svg>
+      {!detail&&<div className={s.dimension} aria-hidden="true" style={{width:length/800*86+"%"}}><span>{length} mm</span></div>}
       <button type="button" className={s.magnify} aria-pressed={detail} onClick={()=>focus(!detail)}>{detail?"Ver rodillo completo":"Ampliar el eje"}</button>
     </div>
     <div className={s.controls}>

@@ -42,7 +42,7 @@ export const plates: Record<string, [string, string, ...string[]]> = {
     "Trabajos terminados",
   ],
   inmobiliarias: [
-    "servicios/living",
+    "seleccion/edificio",
     "Ficha de captación",
     "Venta · valor de mercado",
     "Alquiler · valor mensual",
@@ -73,7 +73,7 @@ export const plates: Record<string, [string, string, ...string[]]> = {
   industrial: ["industrial-cnc-960", "Pedido RT-600", "Solo rodillos", "Con montaje", "Con mantenimiento"],
   "fabricantes-de-maquinaria": ["sectores/fabricantes-de-maquinaria", "Posventa", "Repuesto"],
   "proveedores-industriales": ["sectores/editorial/piezas", "Depósito", "Lista de materiales"],
-  tokko: ["servicios/casa", "Propiedad P-304", "Precio publicado", "Fuera del listado", "Última copia disponible"],
+  tokko: ["seleccion/frente", "Propiedad P-304", "Precio publicado", "Fuera del listado", "Última copia disponible"],
   ficha: ["industrial-cnc-960", "Plano de producto", "Cota verificada", "Carga pendiente de ensayo"],
   pdf: ["blog/catalogo-pdf-640", "RT-600", "Ficha en línea", "Copia para imprimir"],
   sistema: ["portadas/sistemas-720", "Gestión", "Primera decisión"],

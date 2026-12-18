@@ -9,17 +9,17 @@
 .story article {background:#faf9f6;color:#181818;align-items:start}
 .story a {font:600 16px/1.5 Poppins,Arial,sans-serif;color:#ff965a;text-decoration:underline;text-underline-offset:5px;display:inline-block;padding:12px 0}
 .story article a {color:#a53800;margin-top:18px}
-.story nav a:last-child {justify-self:end;background:#ff7025;color:#111;border-radius:40px;padding:16px 22px;text-decoration:none}
+.story nav > a:not(.follow) {justify-self:end;background:#ff7025;color:#111;border-radius:40px;padding:16px 22px;text-decoration:none}
 @media(max-width:850px){
 .story :is(header,article,nav){grid-template-columns:100%;gap:26px}
-.story nav a:last-child {justify-self:center}
+.story nav > a:not(.follow) {justify-self:center}
 }
 .story header{background:radial-gradient(ellipse at 95% 90%,color-mix(in srgb,var(--accent) 40%,var(--ink)),transparent 57%),linear-gradient(120deg,#090909,var(--ink));padding-bottom:clamp(88px,9vw,155px)}
 .story small{display:block;font:600 12px/1.6 Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-block:14px}
 .story h1{font-size:clamp(34px,4.3vw,78px);text-wrap:balance}
 .devices{position:relative;margin-right:7%;perspective:1100px}
-.devices img:first-child{transform:rotateY(-7deg);border:1px solid #fff4}
-.devices img+img{width:24%;position:absolute;bottom:-9%;right:-8%;border:4px solid #191919;outline:1px solid #ffffff47;border-radius:9% / 5%}
+.devices>img:first-child{transform:rotateY(-7deg);border:1px solid #fff4}
+.devices>img+img{width:24%;position:absolute;bottom:-9%;right:-8%;border:4px solid #191919;outline:1px solid #ffffff47;border-radius:9% / 5%}
 .story .director{display:grid;grid-template-columns:33% 60%;gap:7%;align-items:center;padding:clamp(48px,6vw,100px) max(7vw,(100vw - 1280px)/2);background:linear-gradient(125deg,#090909 35%,var(--ink));scroll-margin-top:66px}
 .director video,.story article video{width:100%;aspect-ratio:16/9;background:#050505;object-fit:contain;border-radius:8px}
 .story ol{list-style:none;padding:0;font:800 18px "Gilroy ExtraBold",Arial}
@@ -28,8 +28,8 @@
 .palette,.palette span{display:flex;align-items:center;gap:12px;font:13px monospace}
 .palette i{width:30px;height:30px;border-radius:50%;border:1px solid #fff6}
 .story nav div a{display:block}
-@media(max-width:850px){.story .director{grid-template-columns:100%;gap:20px}.story{font-size:16px}.story header{padding-top:96px}.devices img+img{border-width:2px}.story h1{font-size:clamp(31px,8.7vw,52px)}}
-@media(prefers-reduced-motion:no-preference){.devices img+img{animation:lift .9s ease-out}@keyframes lift{from{transform:translateY(12%);opacity:.4}}}
+@media(max-width:850px){.story .director{grid-template-columns:100%;gap:20px}.story{font-size:16px}.story header{padding-top:96px}.devices>img+img{border-width:2px}.story h1{font-size:clamp(31px,8.7vw,52px)}}
+@media(prefers-reduced-motion:no-preference){.devices>img+img{animation:lift .9s ease-out}@keyframes lift{from{transform:translateY(12%);opacity:.4}}}
 
 
 .story header{background:radial-gradient(ellipse at 82% 46%,color-mix(in srgb,var(--accent),#080808 77%),transparent 59%),#0b0b0c;overflow:hidden}
@@ -38,7 +38,7 @@
 .story header a:first-child{display:inline-flex;align-items:center;gap:13px;color:white;text-decoration:none;text-transform:uppercase;font:700 12px Poppins;letter-spacing:.12em}
 .story header a:first-child:before{content:"";width:30px;height:3px;background:#ff681d}
 .story header a:last-child{color:white;text-decoration-color:#ff681d}
-.story .devices img:first-child{transform:none;box-shadow:0 22px 50px #0007;border-radius:7px}
+.story .devices>img:first-child{transform:none;box-shadow:0 22px 50px #0007;border-radius:7px}
 @media(min-width:851px){.story header{grid-template-columns:36% 59%;gap:5%;padding-block:clamp(138px,11vw,190px) clamp(82px,8vw,133px)}.story header h1{font-size:clamp(36px,4.2vw,77px)}}
 @media(max-width:850px){.story header{padding-bottom:62px;gap:34px}.story header h1{margin:12px 0}.story header p{margin-bottom:6px}}
 
@@ -46,8 +46,8 @@
 .story[data-project] header{isolation:isolate;position:relative;background:linear-gradient(117deg,#090a0b 15%,var(--ink))}
 .story[data-project] header::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 85% 68%,color-mix(in srgb,var(--accent),transparent 65%),transparent 50%)}
 .story[data-project] header h1{letter-spacing:-.055em;line-height:1.01}
-.story[data-project] .devices img:first-child{border-radius:2px;box-shadow:0 30px 54px #0007}
-.story[data-project] .devices img+img{box-shadow:-9px 13px 44px #0008}
+.story[data-project] .devices>img:first-child{border-radius:2px;box-shadow:0 30px 54px #0007}
+.story[data-project] .devices>img+img{box-shadow:-9px 13px 44px #0008}
 .story[data-project] article h2{text-wrap:balance}
 .story[data-project] article p{max-width:56ch;text-wrap:pretty}
 .story[data-project] article h3{margin:28px 0 10px}
@@ -62,8 +62,8 @@
 .story:is([data-project=krk-latinoamericana],[data-project=bogan],[data-project=redmix]) header p{margin:0;justify-self:end}
 .story:is([data-project=krk-latinoamericana],[data-project=bogan],[data-project=redmix]) header a:last-child{justify-self:end}
 .story:is([data-project=krk-latinoamericana],[data-project=bogan],[data-project=redmix]) .devices{margin:0;aspect-ratio:2.55}
-.story:is([data-project=krk-latinoamericana],[data-project=bogan],[data-project=redmix]) .devices img:first-child{position:absolute;inset:0;height:100%;object-fit:cover;object-position:center 42%}
-.story:is([data-project=krk-latinoamericana],[data-project=bogan],[data-project=redmix]) .devices img+img{right:4%;bottom:-15%;width:17%}
+.story:is([data-project=krk-latinoamericana],[data-project=bogan],[data-project=redmix]) .devices>img:first-child{position:absolute;inset:0;height:100%;object-fit:cover;object-position:center 42%}
+.story:is([data-project=krk-latinoamericana],[data-project=bogan],[data-project=redmix]) .devices>img+img{right:4%;bottom:-15%;width:17%}
 .story:is([data-project=almat],[data-project=raisa-joyas],[data-project=el-pampa-hogar]) header{grid-template-columns:55% 39%;gap:6%}
 .story:is([data-project=almat],[data-project=raisa-joyas],[data-project=el-pampa-hogar]) .devices{order:-1}
 .story[data-project=vanesa-klimaszewski] header h1{font-size:clamp(32px,3.9vw,66px)}
@@ -75,8 +75,8 @@
 @media(max-width:850px){.story[data-project] header{padding-top:112px}}
 
 @media (min-width:960px) and (hover:hover) and (prefers-reduced-motion:no-preference){
- .story[data-project] .devices img+img{transition:translate .55s ease}
- .story[data-project] .devices:hover img+img{translate:0 -3%}
+ .story[data-project] .devices>img+img{transition:translate .55s ease}
+ .story[data-project] .devices:hover>img+img{translate:0 -3%}
 }
 
 .story[data-project] .director{background:linear-gradient(115deg,#fff,color-mix(in srgb,var(--accent) 9%,white));color:#161616}
@@ -122,20 +122,20 @@
 @media(max-width:660px){.story .dossier{grid-template-columns:1fr;gap:14px}.dossier dd{font-size:15px}.dossier dt{margin-bottom:3px}}
 .story[data-project] header a:last-child{max-width:100%;line-height:1.3}
 .story[data-project] .director{scroll-margin-top:68px}
-.story[data-project] header .devices img:first-child{box-shadow:0 24px 60px #0004}
-.story:is([data-project=krk-latinoamericana],[data-project=redmix],[data-project=bogan]) .devices img:first-child{transform:none;border-radius:3px}
+.story[data-project] header .devices>img:first-child{box-shadow:0 24px 60px #0004}
+.story:is([data-project=krk-latinoamericana],[data-project=redmix],[data-project=bogan]) .devices>img:first-child{transform:none;border-radius:3px}
 .story[data-project=raisa-joyas] header{background:radial-gradient(ellipse at 70% 40%,#613f32,#160e0d 65%)}
 .story[data-project=cylsa] header{background:linear-gradient(128deg,#110b0c 32%,#61151a 70%,#121212)}
 .story[data-project=bogan] header{background:linear-gradient(120deg,#13110e,#4f3b2b)}
 .story[data-project=exelsia] header{background:radial-gradient(ellipse at right,#193542,#09131a 68%)}
 @media(max-width:850px){
  .story:is([data-project=krk-latinoamericana],[data-project=redmix],[data-project=bogan]) .devices{margin:0 -7vw 0;aspect-ratio:16/9}
- .story:is([data-project=krk-latinoamericana],[data-project=redmix],[data-project=bogan]) .devices img:first-child{height:100%;object-fit:cover;object-position:top;border:0}
- .story:is([data-project=krk-latinoamericana],[data-project=redmix],[data-project=bogan]) .devices img+img{display:none}
+ .story:is([data-project=krk-latinoamericana],[data-project=redmix],[data-project=bogan]) .devices>img:first-child{height:100%;object-fit:cover;object-position:top;border:0}
+ .story:is([data-project=krk-latinoamericana],[data-project=redmix],[data-project=bogan]) .devices>img+img{display:none}
  .story:is([data-project=raisa-joyas],[data-project=el-pampa-hogar],[data-project=vanesa-klimaszewski]) .devices{margin:0 0 0 13%}
- .story:is([data-project=raisa-joyas],[data-project=el-pampa-hogar],[data-project=vanesa-klimaszewski]) .devices img+img{left:-15%;right:auto;width:32%;bottom:-5%}
+ .story:is([data-project=raisa-joyas],[data-project=el-pampa-hogar],[data-project=vanesa-klimaszewski]) .devices>img+img{left:-15%;right:auto;width:32%;bottom:-5%}
  .story:is([data-project=raisa-joyas],[data-project=el-pampa-hogar],[data-project=vanesa-klimaszewski]) .devices button{left:auto;right:3%}
- .story:is([data-project=mr-ingenieria-estructural],[data-project=exelsia]) .devices img:first-child{transform:rotateY(-9deg) rotateX(4deg)}
+ .story:is([data-project=mr-ingenieria-estructural],[data-project=exelsia]) .devices>img:first-child{transform:rotateY(-9deg) rotateX(4deg)}
 }
 /* Keep lettering in the live title and device, outside the ambient backdrop. */
 .story[data-project] header .backdrop{filter:blur(12px);mask-image:linear-gradient(100deg,transparent 42%,#000 106%);opacity:.5}
@@ -151,16 +151,16 @@
 @media(min-width:901px){
  .story[data-project=redmix] header{grid-template-columns:minmax(0,37fr) minmax(0,57fr);gap:6%;padding-bottom:clamp(60px,10svh,115px)}
  .story[data-project=redmix] .devices{aspect-ratio:1.8;margin-right:6%}
- .story[data-project=redmix] .devices img+img{width:24%;right:-6%;bottom:-8%}
+ .story[data-project=redmix] .devices>img+img{width:24%;right:-6%;bottom:-8%}
 }
 .story header a.request{display:flex;width:fit-content;max-width:100%;border-radius:30px;background:#ff7326;color:#111;padding:14px 22px;text-decoration:none;font:16px/1.3 "Gilroy ExtraBold",Arial;align-items:center;min-height:46px}
 .story header a.request:hover{background:#fff}
 .story header .request+a{font:16px/1.35 "Gilroy ExtraBold",Arial;min-height:44px}
 @media(prefers-reduced-motion:no-preference){
  .story header .request{transition:background .2s}
- .story .devices img{transition:scale .55s cubic-bezier(.22,.7,.2,1)}
+ .story .devices>img{transition:scale .55s cubic-bezier(.22,.7,.2,1)}
 }
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.story .devices:hover img:first-child{scale:1.018}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.story .devices:hover>img:first-child{scale:1.018}}
 @media(max-width:600px){.story header a.request,.story header .request+a{font-size:15px}.story header h1{margin:20px 0 14px}.story header{row-gap:15px}}
 
 .story[data-project] header h1{margin-bottom:12px}
@@ -235,4 +235,18 @@
 @media(prefers-reduced-motion:no-preference){
  .story[data-project] .direction[open] p{animation:unveil .36s ease-out}
  @keyframes unveil{from{opacity:.4;translate:0 8px}}
+}
+.story[data-project] nav .follow{display:flex;align-items:center;gap:clamp(18px,4vw,64px);border-top:1px solid #ffffff40;padding:clamp(24px,4vw,60px) 0 0;margin:16px 0 0;grid-column:1/-1;color:white;text-decoration:none;font:800 clamp(28px,4vw,64px)/1.05 "Gilroy ExtraBold",Arial;letter-spacing:-.04em}
+.follow img{width:26%;aspect-ratio:1.85;height:auto;object-fit:cover;object-position:top;border-radius:9px}
+.story .follow small{display:block;font:800 12px/1.3 "Gilroy ExtraBold",Arial;color:#ff904c;letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px}
+.follow span:last-child{margin-left:auto;color:#ff802b;font-family:Arial}
+@media(max-width:660px){
+ .story[data-project] nav .follow{flex-wrap:wrap}
+ .follow img{width:100%;aspect-ratio:2.2}
+ .follow span:nth-child(2){max-width:80%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .follow img,.follow span:last-child{transition:transform .4s}
+ .follow:hover img{transform:scale(1.035)}
+ .follow:hover span:last-child{transform:translate(4px,-4px)}
 }

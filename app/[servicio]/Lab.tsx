@@ -776,9 +776,7 @@ export function Lab({ art }: { art: string }) {
       document.body.toggleAttribute("data-service-demo",visible.size>0);
     });
     observer.observe(lab);
-    if(kind==="salud"){
-      document.querySelectorAll("main[data-service=salud] :is(#inversion,details[data-deeper])").forEach(el=>observer.observe(el));
-    }
+    document.querySelectorAll("main[data-service] :is(#inversion,details[data-deeper])").forEach(el=>observer.observe(el));
     return ()=>{observer.disconnect();document.body.removeAttribute("data-service-demo")};
   },[kind]);
   if (!tool) return null;

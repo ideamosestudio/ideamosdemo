@@ -1,9 +1,13 @@
 "use client";
+import a from "./comparison.module.css";
+import Opportunity from "./Opportunity";
+import ServiceIcon from "../../components/ServiceIcon";
 import MedicalIcon from "../../components/MedicalIcon";
 import ModelView from "../../components/ModelView";
 import { useState, useEffect } from "react";
 import s from "./scenes.module.css";
 import agenda from "./agenda.module.css";
+const propertyPhoto=(name:string)=>(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/seleccion/"+name+".webp";
 const src = (file: string) => (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/media/servicios/" + file + ".webp";
 export function Tabs({
   items,
@@ -146,7 +150,7 @@ export function Property() {
   const [listing,publish]=useState(0);
   const [owner,sell]=useState(false),[zone,area]=useState("Palermo"),[surface,measure]=useState("75");
   if(owner)return <div className={s.property}>
-    <div className={s.frame}><img src={src("living")} alt="Ambiente de ejemplo" loading="lazy"/></div>
+    <div className={s.frame}><img src={propertyPhoto("edificio")} alt="Fachada de un edificio de ejemplo" loading="lazy"/></div>
     <div className={s.listing}>
       <small>Ejemplo para propietarios</small><strong>Quiero tasar mi departamento</strong>
       <label>Barrio<select value={zone} onChange={e=>area(e.target.value)}><option>Palermo</option><option>Caballito</option><option>Belgrano</option></select></label>
@@ -164,7 +168,7 @@ export function Property() {
         ) : (
           <img
             key={pic}
-            src={src(["casa", "living", "comedor"][pic])}
+            src={propertyPhoto(["frente", "sala", "comedor"][pic])}
             alt={names[pic] + " de referencia"}
             loading="lazy"
           />
@@ -538,70 +542,37 @@ export function SeoCheck() {
     </div>
   );
 }
-const examples = {
-  inmobiliarias: [
-    "Portal o web propia",
-    ["Portal", "Web propia", "Tasación"],
-    [
-      "Una persona descubre el aviso y compara propiedades de distintas inmobiliarias. Mantené precio y disponibilidad al día.",
-      "En tu sitio puede guardar una búsqueda y consultar por la referencia. Si usás Tokko Broker, validamos acceso, actualización de precio y baja antes de conectar.",
-      "El propietario indica barrio, superficie y tipo de inmueble. Tu asesor coordina la visita en privado sin exponer la dirección.",
-    ],
-  ],
-  salud: [
-    "¿Cómo se organiza tu recepción?",
-    ["Consultorio", "Centro médico", "Clínica"],
-    [
-      "En la ficha de Google Maps y en tu web, mantené los mismos horarios y un acceso directo al turno. Respondé reseñas sin revelar datos del paciente.",
-      "Mostrá coberturas y profesionales por especialidad. Cada solicitud llega con sede y horario para evitar otra llamada.",
-      "Separá las agendas por sede. Derivá los estudios y datos de salud a un canal clínico con acceso restringido.",
-    ],
-  ],
-  woocommerce: [
-    "WooCommerce o Tiendanube",
-    ["Catálogo simple", "Venta mayorista", "Mantenimiento"],
-    [
-      "Si una plantilla y las opciones de envío disponibles cubren tu operación, Tiendanube permite empezar con el alojamiento resuelto.",
-      "Para precios por cliente, mínimos por caja y reglas propias, probá un pedido de punta a punta. En WooCommerce podés adaptar el circuito con extensiones o desarrollo.",
-      "Compará plan, comisiones y aplicaciones de Tiendanube con alojamiento, licencias, actualizaciones y soporte de WooCommerce.",
-    ],
-  ],
-  ads: [
-    "Ejemplo con la misma inversión",
-    ["Sin filtrar", "Con seguimiento", "Errores frecuentes"],
-    [
-      "De 20 mensajes, 12 llegan de zonas sin cobertura. Con $400.000 de pauta, los 8 contactos útiles cuestan $50.000 cada uno.",
-      "Si con la misma inversión 16 de 20 consultas están dentro de tu zona y cumplen los requisitos, el costo baja a $25.000. Ejemplo hipotético.",
-      "Contar dos veces un formulario, comprar búsquedas sin intención comercial y enviar todos los anuncios a la portada distorsiona la evaluación.",
-    ],
-  ],
-  seo: [
-    "Cómo te encuentran",
-    ["SEO", "Google Ads", "IA y búsqueda"],
-    [
-      "Para captar demanda sostenida, publicá una respuesta útil por intención y medí consultas por página en Search Console y Analytics.",
-      "Para probar una oferta puntual, usá anuncios y una página específica. Los términos que traen clientes pueden orientar el contenido orgánico.",
-      "Para ChatGPT, Gemini y las respuestas con IA de Google, mantené datos coherentes, páginas rastreables y fuentes identificables. Contrastá respuestas con tu web. Ningún cambio garantiza una mención.",
-    ],
-  ],
-  sistemas: [
-    "¿Quién puede cambiar una orden?",
-    ["Planillas", "Sistema", "Respaldo"],
-    [
-      "Una corrección en la copia de ventas puede no llegar al taller. Antes de imprimir, alguien tiene que verificar el último archivo.",
-      "Ventas aprueba, producción consulta la versión vigente y despacho registra la entrega. Cada modificación queda asociada a un usuario.",
-      "Definí permisos por rol, frecuencia de copias y plazo de recuperación. Una prueba de restauración confirma si el equipo puede volver a operar.",
-    ],
-  ],
-  ia: [
-    "Del pedido a la oportunidad",
-    ["Proceso manual", "Con asistencia", "Privacidad"],
-    [
-      "Una persona lee el mensaje, busca al cliente, copia los datos al sistema y pregunta por lo que falta.",
-      "El asistente extrae campos, marca dudas y prepara la respuesta. Una persona valida precio y disponibilidad antes de registrar la oportunidad en el CRM.",
-      "Probá con datos anónimos. Acordá quién accede al historial, cuánto se conserva y qué tareas requieren revisión humana.",
-    ],
-  ],
+const scenarios = {
+ seo:[
+  ["En mi zona","Cerrajero en Caballito","Coordinamos tu ficha de Google y tu web para que quien busca en tu barrio vea horarios, cobertura y cómo llamarte.","Búsqueda local"],
+  ["Por servicio","Cambio de cerradura blindada","Creamos una página para cada servicio con demanda. El cliente llega a lo que necesita y puede pedir precio sin recorrer todo el sitio.","Búsqueda específica"],
+  ["Ya recibo visitas","¿Qué búsqueda trae consultas?","Cruzamos las páginas que ganan clics en Search Console con los contactos registrados en Analytics. Priorizamos las que atraen posibles clientes.","Medición mensual"]
+ ],
+ woocommerce:[
+  ["Cobrar online","Del talle al pago","Mostramos stock por variante, envío y total antes de pagar. El cliente puede completar la compra desde el celular.","Venta directa"],
+  ["Vender al por mayor","Un pedido por caja","Configuramos cantidades mínimas y precios por cliente. Si el flete depende del destino, tu equipo recibe el pedido para cotizar.","Venta mayorista"],
+  ["Conectar mi stock","Un solo inventario","Revisamos cómo se actualizan las existencias en tu sistema y probamos una venta, una cancelación y una devolución antes de publicar.","Integración"]
+ ],
+ ia:[
+  ["Leer pedidos","12 cajas para el viernes","El asistente identifica producto, cantidad y fecha en el mensaje. Si falta el destino, prepara una pregunta en vez de inventarlo.","Ejemplo de pedido"],
+  ["Preparar respuestas","Falta la dirección","Tu equipo recibe un borrador para completar el pedido. Una persona valida precio y disponibilidad antes de enviarlo.","Revisión humana"],
+  ["Cargar al sistema","Listo para registrar","Con los datos confirmados, conectamos el pedido con tu sistema si admite la integración. Los casos ambiguos quedan para revisión.","Registro del pedido"]
+ ],
+ sistemas:[
+  ["Trabajo en planillas","¿Cuál es la última versión?","Reunimos el pedido, su precio y el estado de entrega en una ficha. Ventas y depósito consultan la misma información.","Orden de venta"],
+  ["Ya tengo un sistema","Stock sin doble carga","Primero probamos si se puede consultar el stock desde tu sistema actual. Así evitás reemplazar lo que ya funciona.","Conexión con depósito"],
+  ["Tengo varios equipos","Un pedido, tres responsables","Ventas confirma, depósito prepara y despacho registra la entrega. Cada persona ve qué tiene pendiente y quién hizo el último cambio.","Seguimiento"]
+ ],
+ inmobiliarias:[
+  ["Solo uso portales","De la publicación a la visita","Armamos una ficha por propiedad con fotos, precio y ubicación aproximada. Cada consulta llega con la referencia del aviso.","Captación de compradores"],
+  ["Tengo web propia","Una sola carga","Revisamos cómo actualizar precio, fotos y disponibilidad desde tu sistema para evitar que te consulten por propiedades ya reservadas.","Cartera actualizada"],
+  ["Quiero captar dueños","La primera tasación","El propietario indica barrio, superficie y tipo de inmueble. Tu asesor coordina la visita sin publicar la dirección.","Captación de propietarios"]
+ ],
+ ads:[
+  ["Sin filtrar","$50.000 por consulta útil","Con $400.000 de pauta recibís 20 mensajes, pero 12 llegan de zonas que no atendés. Solo 8 son oportunidades.","Simulación · 8 de 20"],
+  ["Filtrar por zona","$25.000 por consulta útil","Si con la misma inversión conseguís 16 contactos útiles, el costo por oportunidad baja a la mitad. Verificamos la zona de cada pedido.","Simulación · 16 de 20"],
+  ["Medir ventas","$100.000 por venta","Si 4 de esos 16 contactos compran, dividí los $400.000 de pauta por 4. Compará ese costo con tu margen y sumá los honorarios.","Simulación · 4 ventas"]
+ ]
 } as const;
 function Appraisal() {
   const [zone, choose] = useState(0),
@@ -620,49 +591,48 @@ function Appraisal() {
     </div>
   );
 }
-export function Compare({ kind }: { kind: keyof typeof examples }) {
-  const [i, set] = useState(0);
-  const [title, options, copy] = examples[kind];
-  return (
-    <div className={s.compare}>
-      {kind === "salud" && (
-        <img src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/edicion/turnos.webp"} loading="lazy" alt="Agenda de turnos del consultorio" />
-      )}
-      {kind === "woocommerce" && (
-        <div className={s.marks}>
-          {["woocommerce-icon", "woocommerce-mercadopago-icon", "andreani"].map((icon, n) => (
-            <img
-              key={icon}
-              src={src(icon)}
-              loading="lazy"
-              alt={["WooCommerce", "Mercado Pago", "Andreani"][n]}
-            />
-          ))}
-        </div>
-      )}
-      <h3>{title}</h3>
-      <Tabs label={title} items={options} index={i} onPick={set} />
-      <p aria-live="polite" key={i}>
-        {copy[i]}
-      </p>
-      {kind === "inmobiliarias" && (
-        <>
-          {i === 2 && <Appraisal />}
-          <details className={s.tokko}>
-            <summary>¿Ya publicás en Tokko Broker?</summary>
-            <p>
-              Con una propiedad de prueba verificamos si tu plan permite leer la ficha, qué pasa al actualizar
-              el precio y cuánto tarda en desaparecer un aviso dado de baja. Después comprobamos que la consulta
-              llegue al asesor con la referencia correcta.
-            </p>
-          </details>
-        </>
-      )}
-      {kind === "ads" && (
-        <a href="#propuesta">
-          Pedir una revisión de mis campañas
-        </a>
-      )}
+export function Compare({kind,scope,cost,compare,action,extra}:{kind:keyof typeof scenarios;scope:string;cost:string;compare:string;action:string;extra:React.ReactNode}) {
+ const [i,pick]=useState(0);
+ const options=scenarios[kind];
+ const [,title,detail,caption]=options[i];
+ const symbols={seo:"search",woocommerce:"shop",ia:"flow",sistemas:"layers",inmobiliarias:"home",ads:"chart"} as const;
+ return <div className={a.layout}>
+   <div className={a.pick}>
+    <small><ServiceIcon name={symbols[kind]}/>Antes de invertir</small>
+    <h2>{scope}</h2>
+    <div role="group" aria-label={scope}>
+     {options.map(([label],j)=><button type="button" key={label} aria-controls="respuesta-inversion" aria-pressed={i===j} onClick={()=>pick(j)}>
+       {label}<span aria-hidden="true">{i===j&&<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m3 10 5 5 9-10"/></svg>}</span>
+     </button>)}
     </div>
-  );
+    {kind==="seo"&&<Opportunity/>}
+   </div>
+   <div className={a.panel} id="respuesta-inversion">
+    <div className={a.visual} data-parallax-zone="">
+      <button className={a.launch} type="button" aria-haspopup="dialog" onClick={()=>{
+        const demo=document.querySelector<HTMLDialogElement>("header dialog[data-demo="+kind+"]");
+        if(demo&&!demo.open)demo.showModal();
+      }}>
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5M2 13v5h5m6 0h5v-5"/></svg>
+        {{seo:"Probar búsqueda",ia:"Simular pedido",sistemas:"Probar sistema",woocommerce:"Probar compra",inmobiliarias:"Recorrer propiedad",ads:"Explorar anuncio"}[kind]}
+      </button>
+      <img data-pan="" loading="lazy" alt="" width="554" height="458" src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/seleccion/"+kind+".webp"}/>
+      <span>{caption}</span>
+      <div className={a.meter} aria-hidden="true">{options.map(([label],j)=><i key={label} data-on={i===j}/>)}</div>
+    </div>
+    <div className={a.info}>
+     <div aria-live="polite" aria-atomic="true"><div key={i} className={a.answer}>
+       <h3>{title}</h3><p>{detail}</p>
+       {kind==="ads"&&<div className={a.dots} aria-hidden="true">{Array.from({length:20},(_,j)=><i key={j} data-on={j<[8,16,4][i]}/>)}</div>}
+     </div></div>
+     {kind==="inmobiliarias"&&i===2&&<Appraisal/>}
+     <details><summary>Inversión y plazos</summary><p>{compare}</p><p>{cost}</p>
+      {kind==="woocommerce"&&<p>Si estás entre WooCommerce y Tiendanube, comparamos comisiones, alojamiento y soporte según tu volumen de ventas.</p>}
+      {kind==="inmobiliarias"&&<p>Si usás Tokko Broker, verificamos el acceso y probamos cómo se refleja una baja antes de sincronizar tu cartera.</p>}
+      {extra}
+     </details>
+     <a className={a.action} href="#propuesta-inicial">{action}</a>
+    </div>
+   </div>
+ </div>
 }

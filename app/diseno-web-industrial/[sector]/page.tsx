@@ -1,3 +1,5 @@
+import ServiceIcon from "../../../components/ServiceIcon";
+import Inquiry from "./Inquiry";
 import Depth from "../../../components/Depth";
 import LandingSignals from "../../../components/LandingSignals";
 import More from "../../../components/More";
@@ -196,12 +198,13 @@ export default async function Sector(props:Props){
             } · Demo</p>
             <h2>{copy.demo}</h2>
             <p>{copy.prompt}</p>
+            <Inquiry slug={slug}/>
             {slug!=="fabricantes-de-maquinaria" && <small>Ejemplo ilustrativo. No se envían datos.</small>}
           </div>
           <Demo slug={slug} offer={copy.options[1]}/>
         </div>
       </section>
-      <More label="Qué información ayuda a cotizar"><section id="criterio" className={s.editorial}>
+      <More icon={<ServiceIcon name="brief"/>} label="Qué información ayuda a cotizar"><section id="criterio" className={s.editorial}>
         <div className={s.split}>
           <div className={s.insight}>
             <p className={s.rubric}>{item.name} · Diseño web</p>
@@ -214,18 +217,18 @@ export default async function Sector(props:Props){
           </div>
         </div>
       </section></More>
-      <More label="Cómo te encuentran y qué datos te envían">{solutions}{discovery}</More>
+      <More icon={<ServiceIcon name="search"/>} label="Cómo te encuentran y qué datos te envían">{solutions}{discovery}</More>
       {projectView}
-      {slug==="constructoras"&&<More label="Ver otro ejemplo de rediseño"><section className={s.comparison} aria-label="Antes y después del sitio de Redmix"><div className={s.inner}><Comparison/></div></section></More>}
-      <More label="Guía y ejemplo del sector"><aside className={s.reading} aria-label="Guía del sector">
+      {slug==="constructoras"&&<More icon={<ServiceIcon name="layers"/>} label="Ver otro ejemplo de rediseño"><section className={s.comparison} aria-label="Antes y después del sitio de Redmix"><div className={s.inner}><Comparison/></div></section></More>}
+      <More icon={<ServiceIcon name="shop"/>} label="Guía y ejemplo del sector"><aside className={s.reading} aria-label="Guía del sector">
         <div className={s.inner}><span>Guía práctica · Incluye lista de control</span>
           <a href={asset("/blog/"+guide.slug+"/")}>{guide.title}</a></div>
       </aside>
-      <More label={({"metalurgicas":"Cómo cotizar el lote","logistica":"Calcular el peso facturable","fabricantes-de-maquinaria":"Comparar dos modelos","constructoras":"Cómo presentar una obra","empresas-de-ingenieria":"Detallar el alcance del cálculo","proveedores-industriales":"Probar referencias equivalentes"} as Record<string,string>)[slug]}><Workshop layout={workshopStyle.sheet} id={slug}/></More></More>
-      <More label="Evaluar mi web y estimar el valor de las consultas"><Tools checks={note.checks} title={item.title} slug={slug}/></More>
-      <More label="Qué pasa después de escribirnos"><Approach example={example}/></More>
+      <More icon={<ServiceIcon name="brief"/>} label={({"metalurgicas":"Cómo cotizar el lote","logistica":"Calcular el peso facturable","fabricantes-de-maquinaria":"Comparar dos modelos","constructoras":"Cómo presentar una obra","empresas-de-ingenieria":"Detallar el alcance del cálculo","proveedores-industriales":"Probar referencias equivalentes"} as Record<string,string>)[slug]}><Workshop layout={workshopStyle.sheet} id={slug}/></More></More>
+      <More icon={<ServiceIcon name="chart"/>} label="Evaluar mi web y estimar el valor de las consultas"><Tools checks={note.checks} title={item.title} slug={slug}/></More>
+      <More icon={<ServiceIcon name="flow"/>} label="Qué pasa después de escribirnos"><Approach example={example}/></More>
       <Agreement kind={slug}/>
-      <More label="Preguntas frecuentes"><section data-faq-panel="" id="preguntas" className={s.questions}><div className={s.split}>
+      <More icon={<ServiceIcon name="search"/>} label="Preguntas frecuentes"><section data-faq-panel="" id="preguntas" className={s.questions}><div className={s.split}>
         <div><p className={s.rubric}>Preguntas frecuentes</p><h2>{{metalurgicas:"Antes de enviar un plano",constructoras:"Obras y antecedentes",logistica:"Cobertura y tarifas","fabricantes-de-maquinaria":"Equipos y posventa","empresas-de-ingenieria":"Planos y autoría","proveedores-industriales":"Precios, códigos y stock"}[slug]}</h2>
           <Topics target="temas"/>
           <small>Por Ideamos · Revisión del <time dateTime="2026-12-16">16 de diciembre de 2026</time></small></div>

@@ -358,3 +358,6 @@
 .listing :is(input,select){width:100%;display:block;min-height:44px;font-size:16px;background:#fff;color:#181818;border-radius:6px;padding:8px;border:1px solid #999}
 .listing label{display:block;margin-block:16px}
 .store output{display:block;padding:9px 0;font:16px/1.5 Arial}
+.appraise.appraise{border-color:#ffffff45;padding:24px 0 0;color:#fff}
+.appraise .tabs.tabs.tabs button[aria-pressed=true]{background:#ff8034;border-color:#ff8034;color:#121212!important}
+.appraise output{display:block;padding:18px 20px;color:#f8f6f3;background:#ffffff0d;border-left:3px solid #ff8034;line-height:1.55}

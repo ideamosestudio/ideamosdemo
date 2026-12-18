@@ -840,3 +840,16 @@
   .page .sectors .wrap>div:last-child a{min-height:166px;padding:14px 10px}
   .page .sectors a small{font-size:13px;color:#fff;margin-top:6px}
 }
+.page .sample .dimension{position:relative;display:flex;align-items:center;justify-content:center;margin:-6px auto 20px;height:14px;border-inline:1px solid #ff984e}
+.dimension:before{content:"";position:absolute;top:50%;height:1px;width:100%;background:#ff984e}
+.dimension span{position:relative;background:#191919;padding:4px 10px;white-space:nowrap;font:700 13px monospace}
+.page .sectors .wrap>div:last-child a{border-radius:12px;box-shadow:0 14px 24px -22px #18100b}
+@media(max-width:540px){
+ .page .sectors .wrap>div:last-child{grid-template-columns:1fr;gap:16px}
+ .page .sectors .wrap>div:last-child a{min-height:142px;padding:19px 56px 19px 19px;font-size:22px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .dimension{transition:width .32s ease-out}
+ .page .sample .roller{animation:appearRoller .55s ease-out}
+ @keyframes appearRoller{from{opacity:0;transform:translateX(-14px)}}
+}

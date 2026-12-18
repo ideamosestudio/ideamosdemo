@@ -214,11 +214,14 @@ export default async function Page(props: Props) {
               "desarrollo-tiendas-woocommerce":"Tiendas online con WooCommerce",
               "desarrollo-de-sistemas-a-medida":"Sistemas de gestión a medida",
             } as Record<string,string>)[p.service]||"Conocé el servicio"}</a>
-            <a href={asset("/casos-de-exito/" + next.slug + "/")}>
-              Siguiente proyecto · {next.name}
-            </a>
+            <a href={asset("/casos-de-exito/#proyectos")}>Ver proyectos por rubro</a>
           </div>
           <a href={contact}>{request}</a>
+          <a className={s.follow} href={asset("/casos-de-exito/" + next.slug + "/")}>
+            <img loading="lazy" width="480" height="333" alt="" src={asset("/portfolio/assets/thumb-"+next.image+".webp")}/>
+            <span><small>Siguiente proyecto</small>{next.name}</span>
+            <span aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m8 4 8 8-8 8"/></svg></span>
+          </a>
         </nav>
       </main>
       <SharedFooter />

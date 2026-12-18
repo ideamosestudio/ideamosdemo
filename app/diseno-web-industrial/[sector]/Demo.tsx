@@ -259,7 +259,7 @@ function Cart(){
     <textarea maxLength={460} rows={3} value={batch} onChange={e=>{fill(e.target.value);warn("")}} placeholder={"AR300\nGD-700 R2"}/></label>
     <button onClick={importRows}>Reemplazar pedido</button><p role="status">{warning}</p></details>
     {!list.length && <div role="status">{near.length?<><p>¿Buscabas alguno de estos códigos? Verificá la referencia antes de agregarla.</p>{near.map(label=><button key={label} onClick={()=>search(label)}>{label}</button>)}</>:"Sin coincidencias. Probá con «AR»."}</div>}
-    {list.map(({label,i})=><div key={label} className={s.row}><img src={media+"editorial/cyl"+i+".webp"} width="60" height="60" alt="" loading="lazy"/><span>{label}<br/><small className={s.unit}>{aliases[i]} · </small><small className={s.unit}>$ {prices[i].toLocaleString("es-AR")} c/u</small></span>
+    {list.map(({label,i})=><div key={label} className={s.row}><img src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/seleccion/neumatico-"+i+".webp"} width="60" height="60" alt="" loading="lazy"/><span>{label}<br/><small className={s.unit}>{aliases[i]} · </small><small className={s.unit}>$ {prices[i].toLocaleString("es-AR")} c/u</small></span>
       <button aria-label={"Quitar "+label} disabled={!qty[i]} onClick={()=>setQty(qty.map((q,n)=>n===i?q-1:q))}>−</button>{qty[i]}
       <button aria-label={"Agregar "+label} onClick={()=>setQty(qty.map((q,n)=>n===i?q+1:q))}>+</button></div>)}
     {count>0&&count<10&&<p role="status">{count<4?`Con ${4-count} más accedés al 5 % de descuento.`:`Con ${10-count} más accedés al 10 % de descuento.`}</p>}

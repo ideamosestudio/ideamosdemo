@@ -37,7 +37,7 @@ export const content = {
   },
   "proveedores-industriales":{
     headline:"Del código de pieza",accent:"al presupuesto.",
-    demo:"Varias piezas, un solo pedido.",prompt:"Buscá AR-300 y elegí cuatro unidades para probar el descuento. Es una demostración con productos de CYL.",
+    demo:"Varias piezas, un solo pedido.",prompt:"Buscá AR-300 y elegí cuatro unidades para probar el descuento. Los precios y las imágenes son ilustrativos.",
     search:"Proveedor de rodamientos 6204 con entrega en planta",
     signal:"Publicamos referencias, dimensiones y equivalencias validadas en fichas enlazadas por familia. Compras puede identificar el producto aun cuando cambia la forma de escribir el código.",
     feature:"Catálogo de referencias",options:["Buscador por código","Pedido múltiple","Precios por cliente"],

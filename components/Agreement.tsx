@@ -45,7 +45,7 @@ export default function Agreement({ kind }: { kind: string }) {
   return (
     <>
     {kind!=="pymes"&&<Studio topic={kind} editorial={kind!=="rediseno"}/>}
-    <More icon={kind==="salud"&&<MedicalIcon name="quote" size={34}/>} label="Qué conviene preguntar antes de contratar"><aside className={s.guide} aria-label="Guía de contratación">
+    <More icon={<MedicalIcon name="quote" size={34}/>} label="Qué conviene preguntar antes de contratar"><aside className={s.guide} aria-label="Guía de contratación">
       <div>
         <div>
           <small>Guía de contratación · Ideamos</small>

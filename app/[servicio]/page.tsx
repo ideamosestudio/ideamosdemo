@@ -25,7 +25,7 @@ import {Lab,Brief,ServiceEvents} from "./Lab";
 import {Compare} from "./Scenes";
 import {Edition,Reads} from "./Edition";
 import CoverDemo from "./CoverDemo";
-import {resultArt} from "../../components/studio/results";
+import ServiceIcon from "../../components/ServiceIcon";
 import {editorial,type Service} from "./editorial";
 import {testimonials} from "../../lib/testimonials";
 import Example from "./Example";
@@ -130,7 +130,7 @@ export default async function Landing(props:Props){
      {d.steps.map(([title,body])=><div key={title}><h3>{title}</h3><p>{body}</p></div>)}
    </div>
  </section>;
- const blocks={work,example:<More label={d.art==="woocommerce"?"Probar una compra de principio a fin":d.art==="salud"?"Cómo organizar la agenda":"Ver un ejemplo paso a paso"}>{example}</More>,process:<More label={d.method}>{method}</More>,voice:story&&voice&&<More label="Escuchá a quienes trabajaron con Ideamos"><section className={s.voice}>
+ const blocks={work,example:<More icon={<ServiceIcon name="flow"/>} label={d.art==="woocommerce"?"Probar una compra de principio a fin":d.art==="salud"?"Cómo organizar la agenda":"Ver un ejemplo paso a paso"}>{example}</More>,process:<More icon={<ServiceIcon name="layers"/>} label={d.method}>{method}</More>,voice:story&&voice&&<More icon={<ServiceIcon name="brief"/>} label="Escuchá a quienes trabajaron con Ideamos"><section className={s.voice}>
     <div className={s.wrap}>
      <div><p className={s.label}>Trabajar con Ideamos</p>
      <blockquote>“{voice.quote}”</blockquote>
@@ -138,21 +138,8 @@ export default async function Landing(props:Props){
      <video preload="none" playsInline controls poster={base+voice.image} aria-label={"Testimonio de "+voice.name} src={base+voice.video}/>
     </div>
    </section></More>,decision:d.art==="salud"?<Clinic/>:story&&<aside className={s.decision} id="inversion"><div className={s.wrap}>
-    <div><p className={s.label}>Antes de invertir</p><h2>{story.scope}</h2><Compare kind={d.art as Service}/></div>
-    <div className={s.proposal}>
-     <div className={s.proposalTitle}>
-      <h3>{{ads:"Antes de subir la pauta",seo:"Auditoría o gestión mensual",
-        inmobiliarias:"Un solo lugar para publicar",woocommerce:"Cobrar o cotizar",ia:"Qué dejar en manos de la IA",sistemas:"Integrar o desarrollar"}[d.art as Exclude<Service,"salud">]}</h3>
-      <img width="432" height="432" src={resultArt(d.art)} alt="" loading="lazy"/>
-     </div>
-     <p>{story.compare}</p>
-     <h3>Inversión y plazos</h3><p>{story.cost}</p>
-     <div className={s.proposalLinks}>
-      <a className={s.cta} href="#propuesta-inicial">{actions[d.art as Service]}</a>
-      {d.art!=="seo"&&<a href={base+parent.href}>{parent.label}</a>}
-     </div>
-    </div>
-   </div></aside>,lab:<More icon={d.art==="salud"&&<MedicalIcon name="time" size={34}/>} label={story?.label || "Probar la herramienta"}><Lab art={d.art}/></More>,edition:<More label={{salud:"Qué recibe cada consultorio",ads:"Qué revisamos si ya tenés campañas",seo:"Qué incluye la gestión mensual",sistemas:"Cuándo conviene reemplazar Excel",inmobiliarias:"Cómo captar propietarios además de publicar avisos",ia:"Cómo controlamos los errores",woocommerce:"Qué probamos antes de abrir la tienda"}[d.art as Service]}><Edition kind={d.art as Service}/></More>};
+    <Compare kind={d.art as Exclude<Service,"salud">} scope={story.scope} compare={story.compare} cost={story.cost} action={actions[d.art as Service]} extra={d.art!=="seo"&&<a href={base+parent.href}>{parent.label}</a>}/>
+   </div></aside>,lab:<More icon={d.art==="salud"?<MedicalIcon name="time" size={34}/>:<ServiceIcon name="chart"/>} label={story?.label || "Probar la herramienta"}><Lab art={d.art}/></More>,edition:<More icon={<ServiceIcon name="brief"/>} label={{salud:"Qué recibe cada consultorio",ads:"Qué revisamos si ya tenés campañas",seo:"Qué incluye la gestión mensual",sistemas:"Cuándo conviene reemplazar Excel",inmobiliarias:"Cómo captar propietarios además de publicar avisos",ia:"Cómo controlamos los errores",woocommerce:"Qué probamos antes de abrir la tienda"}[d.art as Service]}><Edition kind={d.art as Service}/></More>};
  const order:(keyof typeof blocks)[]=["edition","example","voice","process"];
  return <>
   <SiteHeader solid/>
@@ -183,9 +170,9 @@ export default async function Landing(props:Props){
    <nav className={s.toc} aria-label="Accesos de la página">{pyme?<><a href="#presupuesto">Precios</a><a href="#proyectos">Ejemplos</a><a href="#clientes">Clientes</a><a href="#contacto-servicio">Cotizar</a></>:<>{d.art==="ads"?<a href="#campana">Simulación</a>:<a href="#proyectos">{d.art==="inmobiliarias"?"Web y sistema":"Proyectos"}</a>}<a href="#inversion">Inversión</a><a href="#propuesta">Mi propuesta</a></>}</nav>
 
    {story&&story.logos.length>0&&d.art!=="ads"&&<Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>}
-   {pyme?<><PymePlans/><GuidedBudget/><More label="Calculá cuántas ventas cubren la inversión"><Advisor/></More>{work}<Voices/>
-     <More label="Cómo convertir visitas en consultas" hint="Probá cómo llegaría un pedido de presupuesto a tu WhatsApp."><Needs/>
-     <More label="De una pregunta a un pedido de presupuesto">{example}</More><More label="Cómo te encuentran en Google"><Discovery/></More></More><More label="Cómo diseñamos y actualizamos tu web" hint="Conocé el proceso y probá editar un servicio en vivo."><More label="Cómo armamos tu web">{method}</More><More label="Probá cómo actualizarías tu web"><PreviewEditor/></More></More></>:<>
+   {pyme?<><PymePlans/><GuidedBudget/><More icon={<ServiceIcon name="chart"/>} label="Calculá cuántas ventas cubren la inversión"><Advisor/></More>{work}<Voices/>
+     <More icon={<ServiceIcon name="flow"/>} label="Cómo convertir visitas en consultas" hint="Probá cómo llegaría un pedido de presupuesto a tu WhatsApp."><Needs/>
+     <More icon={<ServiceIcon name="brief"/>} label="De una pregunta a un pedido de presupuesto">{example}</More><More icon={<ServiceIcon name="search"/>} label="Cómo te encuentran en Google"><Discovery/></More></More><More icon={<ServiceIcon name="layers"/>} label="Cómo diseñamos y actualizamos tu web" hint="Conocé el proceso y probá editar un servicio en vivo."><More label="Cómo armamos tu web">{method}</More><More label="Probá cómo actualizarías tu web"><PreviewEditor/></More></More></>:<>
      {d.art==="ads"&&<section id="campana" className={s.campaign}>
        <div className={s.wrap}>
          <div>
@@ -203,15 +190,15 @@ export default async function Landing(props:Props){
        </div>
      </section>}
      {blocks.decision}{blocks.lab}{d.art!=="ads"&&blocks.work}
-     <More icon={d.art==="salud"&&<MedicalIcon name="list" size={34}/>} label="Cómo trabajamos">
+     <More icon={<MedicalIcon name="list" size={34}/>} label="Cómo trabajamos">
        {order.map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
    {d.art==="ads"&&<CampaignReview/>}
    {(d.art==="seo"||d.art==="ads")&&<Report service={d.art}/>}
      </More></>}
-   <More icon={d.art==="salud"&&<MedicalIcon name="appointment" size={34}/>} hint={pyme?"Partí de tus fotos, redes o catálogo y descargá tu plan en PDF.":undefined} label={{pymes:"Qué necesitás para empezar",salud:"Cómo se confirma cada turno",woocommerce:"Cómo gestionar un pedido",ads:"Qué pasa después del clic",ia:"Cuándo interviene una persona",seo:"Qué página necesita cada búsqueda",inmobiliarias:"Cómo recibir pedidos de tasación",sistemas:"Probá una reserva de stock"}[d.art] || "Ver una situación real"}><Workshop layout={workshopStyle.sheet} id={d.art}/></More>
-   {!pyme&&<More icon={d.art==="salud"&&<MedicalIcon name="chat" size={34}/>} label="Preparar mi consulta por WhatsApp"><Brief art={d.art} name={name}/></More>}
+   <More icon={d.art==="salud"?<MedicalIcon name="appointment" size={34}/>:<ServiceIcon name="flow"/>} hint={pyme?"Partí de tus fotos, redes o catálogo y descargá tu plan en PDF.":undefined} label={{pymes:"Qué necesitás para empezar",salud:"Cómo se confirma cada turno",woocommerce:"Cómo gestionar un pedido",ads:"Qué pasa después del clic",ia:"Cuándo interviene una persona",seo:"Qué página necesita cada búsqueda",inmobiliarias:"Cómo recibir pedidos de tasación",sistemas:"Probá una reserva de stock"}[d.art] || "Ver una situación real"}><Workshop layout={workshopStyle.sheet} id={d.art}/></More>
+   {!pyme&&<More icon={<MedicalIcon name="chat" size={34}/>} label="Preparar mi consulta por WhatsApp"><Brief art={d.art} name={name}/></More>}
    <Agreement kind={d.art}/>
-      <More icon={d.art==="salud"&&<MedicalIcon name="help" size={34}/>} label="Preguntas frecuentes"><section data-faq-panel="" className={s.questions} id="preguntas"><div className={s.wrap}>
+      <More icon={<MedicalIcon name="help" size={34}/>} label="Preguntas frecuentes"><section data-faq-panel="" className={s.questions} id="preguntas"><div className={s.wrap}>
     <div><p className={s.label}>Preguntas frecuentes</p><h2>{{pymes:"Tu primera web",ads:"Inversión y resultados",seo:"Plazos y seguimiento",inmobiliarias:"Portales y sincronización",salud:"Turnos y privacidad",woocommerce:"Pagos, envíos y mantenimiento",sistemas:"Implementación y soporte",ia:"Costos y supervisión"}[d.art]}</h2>
      {story?<Reads slug={d.slug} fallback={reading[d.art]}/>:<a href={base+parent.href}>{parent.label}</a>}
     </div>

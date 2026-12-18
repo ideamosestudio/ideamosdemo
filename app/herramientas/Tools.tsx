@@ -1,4 +1,5 @@
 "use client";
+import ServiceIcon from "../../components/ServiceIcon";
 import Depth from "../../components/Depth";
 import LandingSignals from "../../components/LandingSignals";
 import Instrument, { Save, type Feed, type Channel } from "./Instrument";
@@ -251,7 +252,7 @@ export default function Tools() {
         <h1>
           Ideamos <em>Lab</em>
         </h1>
-        <p className={s.prompt}>{[
+        <p key={label} aria-live="polite" className={s.prompt}>{[
           "Definí qué debería lograr tu web.",
           "Detectá qué frena las consultas.",
           "Calculá cuánto invertir por venta.",
@@ -262,16 +263,7 @@ export default function Tools() {
         <nav aria-label="Elegir herramienta">
           {items.map(([key, name], n) => (
             <a key={key} id={key} href={"#" + key} aria-current={n === i ? "page" : undefined}>
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d={[
-                  "M5 2h10l4 4v16H5z M14 2v6h5 M8 12h8m-8 5h5",
-                  "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6 M7 10l2 2 4-4",
-                  "M3 20V9h4v11z M10 20V4h4v16z M17 20v-7h4v7z",
-                  "M3 6h7v14H3z M14 3h7v17h-7z M5 10h3m8-3h3",
-                  "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v6l4 2",
-                  "M2 12Q12-3 22 12 12 27 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
-                ][n]}/>
-              </svg>
+              <ServiceIcon name={(["brief","search","chart","shop","flow","layers"] as const)[n]} size={36}/>
               {name}
             </a>
           ))}

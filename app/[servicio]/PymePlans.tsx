@@ -87,7 +87,7 @@ export default function PymePlans(){
    <div className={p.notes}>
     <p><b>Inversión inicial</b> Diseño y desarrollo en pesos argentinos.</p>
     <p><b>Gastos aparte</b> Dominio, alojamiento y soporte. En tiendas, comisiones por cobro.</p>
-    <a href={base+"/precios/"}>Comparar todos los planes</a>
+    <a href={base+"/precios/"+(choice.index==null?"":"?plan="+["cursor","capas","bolsa","carrito"][choice.index]+"#planes")}>Comparar todos los planes</a>
     <a href={base+"/rediseno-web/#orientacion"}>Ya tengo web y quiero renovarla</a>
    </div>
   </div>

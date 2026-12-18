@@ -1,4 +1,5 @@
 "use client";
+import ServiceIcon from "../ServiceIcon";
 import MedicalIcon, {type IconName} from "../MedicalIcon";
 import {resultArt} from "./results";
 import {signal} from "../../lib/measurement";
@@ -20,6 +21,15 @@ const symbols = {
   chat:"M21 11a9 9 0 0 1-13 8l-5 1 1-5A9 9 0 1 1 21 11ZM8 9h8m-8 4h5",
   close:"M6 6l12 12M6 18 18 6"
 };
+function optionArt(text:string){
+  if(/tienda|carrito|vender|cobrar|producto|catálogo|compra/i.test(text))return "shop";
+  if(/google|visita|busca|seo|posiciona/i.test(text))return "search";
+  if(/inmueble|propiedad|inmobiliaria|sede|local/i.test(text))return "home";
+  if(/sistema|integr|automat|conectar|proceso/i.test(text))return "flow";
+  if(/campaña|pauta|medir|costo|aumentar|presupuesto/i.test(text))return "chart";
+  if(/web|página|sección|diseño/i.test(text))return "layers";
+  return "brief";
+}
 function medicalOption(label:string, index:number, option:string):IconName {
   if(["Todavía no lo sé","A definir","No lo sé"].includes(option)) return "help";
   if(label==="Atención") return (["office","doctors","clinic"] as const)[index];
@@ -498,7 +508,11 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                       else answer({ ...answers, [current.label]: option });
                     }}
                   >
-                    {topic==="salud" && service==="salud" ? <MedicalIcon name={medicalOption(current.label,i,option)} size={34}/> : <svg
+                    {topic==="salud" && service==="salud" ? <MedicalIcon name={medicalOption(current.label,i,option)} size={34}/> :
+                     (editorial||guided||commercialCopy[context]) ?
+                       option===unsure||option==="A definir"||option==="No lo sé"? <MedicalIcon name="help" size={32}/>:
+                       current.label===timing[0]? <MedicalIcon name="time" size={32}/>:<ServiceIcon name={optionArt(option)} size={32}/>
+                     : <svg
                       width="32"
                       height="26"
                       viewBox="0 0 36 28"
