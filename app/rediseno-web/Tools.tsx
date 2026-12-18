@@ -43,9 +43,9 @@ export function Boot(){
     <div ref={screen} className={s.modern} aria-hidden="true"><div style={{backgroundImage:"url("+base+"/media/redmix-despues-640.webp)"}}/></div></>:null;
 }
 const redmixNotes=[
- ["Portada","La foto muestra el servicio en acción. Quien llega por primera vez puede reconocer qué ofrece la empresa."],
+ ["Portada","Antes, la foto quedaba detrás del texto. Ahora se ven el equipo en obra y los servicios que ofrece la empresa."],
  ["Servicios","Las dos opciones se leen en el título. El visitante puede elegir cuál consultar sin abrir el menú."],
- ["Presupuesto","El botón para pedir presupuesto aparece en la primera pantalla, también en el celular."]
+ ["Presupuesto","Cambiamos «Contactanos» por «Solicitar presupuesto». El cliente sabe qué puede pedir antes de tocar el botón."]
 ] as const;
 const almatNotes=[
  ["Portada","El título se lee sobre la parte oscura de la foto y el producto sigue a la vista."],
@@ -95,7 +95,7 @@ export function Compare(){
           const url=almat?base+"/media/rediseno/almat-"+version+(phone?"-movil":""):base+(phone?"/media/rediseno/":"/media/redmix-")+version;
           return <picture key={url}>
           {!phone&&!expanded&&<source media="(max-width:480px)" srcSet={url+"-640.webp"}/>}
-          <img src={url+".webp"} srcSet={phone?undefined:url+"-640.webp 640w, "+url+".webp 1366w"} sizes={phone?undefined:expanded?"96vw":"(max-width:850px) 88vw, 50vw"} width={phone?780:1366} height={phone?1620:768} alt={almat?(i?"Primera versión de ALMAT con enlaces al pie":"ALMAT con el acceso a presupuesto bajo el título"):i?"Primera portada con el logo de Redmix en 3D":"Portada renovada con camión en obra y acceso al presupuesto"} loading="lazy" style={i?{clipPath:"inset(0 "+(100-before)+"% 0 0)"}:undefined}/></picture>;
+          <img src={url+".webp"} srcSet={phone?undefined:url+"-640.webp 640w, "+url+".webp 1366w"} sizes={phone?undefined:expanded?"96vw":"(max-width:850px) 88vw, 50vw"} width={phone?780:1366} height={phone?1620:768} alt={almat?(i?"Primera versión de ALMAT con enlaces al pie":"ALMAT con el acceso a presupuesto bajo el título"):i?"Portada anterior de Redmix con foto de obra y botón Contactanos":"Portada renovada con camión en obra y acceso al presupuesto"} loading="lazy" style={i?{clipPath:"inset(0 "+(100-before)+"% 0 0)"}:undefined}/></picture>;
         })}
         <span style={{left:before+"%"}} aria-hidden="true"><b><svg width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 4 4 9m0 0 5 5m6-10 5 5-5 5"/></svg></b></span>
         <input type="range" aria-label={"Comparar las portadas de "+project} aria-valuetext={before+"% de la primera portada"} value={before} onChange={e=>{setBefore(+e.target.value);if(!moved.current){measure("compare",{project,device:phone?"mobile":"desktop"});moved.current=true}}}/>
@@ -122,7 +122,7 @@ export function Compare(){
         <p className={s.label}>Ejemplos de clientes de Ideamos</p>
     <div className={s.notes}>{["Redmix","ALMAT"].map((name,i)=><button key={name} aria-pressed={almat===!!i} onClick={()=>{choose(!!i);setNote(0);setBefore(44);moved.current=false}}>{name}</button>)}</div>
         <div key={project} className={s.story} aria-live="polite">
-          <p>{almat?"Para ALMAT, fabricante de aberturas, acercamos el botón de presupuesto a la foto del producto. Así, quien ya eligió puede consultar sin recorrer toda la página.":"Redmix es cliente de Ideamos. En su web, el visitante elige un producto y WhatsApp prepara la consulta con el nombre de lo que quiere cotizar."}</p>
+          <p>{almat?"Para ALMAT, fabricante de aberturas, acercamos el botón de presupuesto a la foto del producto. Así, quien ya eligió puede consultar sin recorrer toda la página.":"Para Redmix, proveedor de la construcción, cambiamos «Contactanos» por «Solicitar presupuesto». Si el cliente elige un producto, WhatsApp ya incluye el nombre en la consulta."}</p>
           <a className={s.textLink} href={base+"/casos-de-exito/"+project.toLowerCase()+"/"}>Ver el caso de {project}</a>
         </div>
       </div>
@@ -130,10 +130,10 @@ export function Compare(){
     <div className={s.compare}>{content}<dialog className={s.zoom} data-mobile={phone} ref={dialog} aria-label={project+" en pantalla completa"} onClose={()=>expand(false)}>{expanded&&content}</dialog></div></div></section>
 }
 const choices=[
-  ["Mi web se ve vieja","Mostrá la calidad de tu trabajo","Renovamos la portada con tus mejores proyectos y contamos qué resolviste en cada uno. Así, quien llega por primera vez tiene motivos para elegirte.","pymes"],
-  ["Me visitan, pero no me escriben","Que pedirte precio sea fácil","Revisamos el recorrido desde el celular. Dejamos el contacto junto a cada servicio para que te escriban con el pedido claro, sin completar un formulario largo.","ads"],
-  ["Hoy vendo otros servicios","Dale lugar a lo que querés vender","Reorganizamos la web alrededor de tus servicios actuales. Cada uno tiene su página para que puedan encontrarlo en Google y pedirte una propuesta.","taller"],
-  ["No puedo actualizar mi web","Publicá a tu ritmo","Dejamos tu web lista para que tu equipo actualice precios, fotos y productos. Te enseñamos a hacerlo con un cambio real de tu catálogo.","sistemas"]
+  ["Mi web se ve vieja","Mostrá la calidad de tu trabajo","Renovamos la portada con tus mejores proyectos y contamos qué resolviste en cada uno. Así, quien llega por primera vez tiene motivos para elegirte.","imagen"],
+  ["Me visitan, pero no me escriben","Que pedirte precio sea fácil","Revisamos el recorrido desde el celular. Dejamos el contacto junto a cada servicio para que te escriban con el pedido claro, sin completar un formulario largo.","contacto"],
+  ["Hoy vendo otros servicios","Dale lugar a lo que querés vender","Reorganizamos la web alrededor de tus servicios actuales. Cada uno tiene su página para que puedan encontrarlo en Google y pedirte una propuesta.","oferta"],
+  ["No puedo actualizar mi web","Publicá a tu ritmo","Dejamos tu web lista para que tu equipo actualice precios, fotos y productos. Te enseñamos a hacerlo con un cambio real de tu catálogo.","editor"]
 ];
 
 export function Guide(){
@@ -157,7 +157,7 @@ export function Guide(){
       )}</div>
     </div>
     <div className={s.answer} id="recomendacion">
-      <img key={photo} src={base+"/media/portadas/"+photo+"-720.webp"} alt="" loading="lazy" width="720" height="480"/>
+      <img key={photo} src={base+"/media/edicion/"+photo+".webp"} alt="" loading="lazy" width="621" height="621" data-shot={photo}/>
       <div aria-live="polite" aria-atomic="true"><div key={title}><h3>{title}</h3><p>{description}</p></div></div>
       <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Hablar de mi web</a>
     </div>

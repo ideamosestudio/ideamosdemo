@@ -145,7 +145,7 @@ export default function IndustrialPage() {
           <div><p className={s.label}>Diseño web por sector</p>
             <h2 id="rubro">¿En qué industria trabajás?</h2>
           </div>
-          <div>{sectors.map((item)=><a key={item.slug} href={asset(sectorPath(item.slug))}><img loading="lazy" width="130" height="88" alt="" src={asset("/media/sectores/editorial/"+item.slug+".webp")}/><span>{item.name}</span></a>)}</div>
+          <div>{sectors.map((item)=><a key={item.slug} href={asset(sectorPath(item.slug))}><img loading="lazy" width="130" height="88" alt="" src={asset("/media/edicion/"+item.slug+".webp")}/><span>{item.name}</span></a>)}</div>
         </div>
       </section>
       <section className={s.scope} id="alcance">

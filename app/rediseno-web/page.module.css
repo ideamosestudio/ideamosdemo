@@ -625,3 +625,6 @@
  .page .guide .choiceList button{min-height:54px;padding-block:14px}
  .page .guide .answer{min-height:425px;padding-block:120px 32px}
 }
+.page .guide .answer img[data-shot=imagen]{object-position:50% 0}
+.page .guide .answer img[data-shot=contacto]{object-position:50% 100%}
+.page .guide .answer img[data-shot=editor]{object-position:50% 64%}

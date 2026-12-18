@@ -108,14 +108,9 @@ export default async function Landing(props:Props){
      </div>
     </div>
    </section>;
- const visual:Record<string,string>={
-   inmobiliarias:"servicios/casa",salud:"servicios/atencion",pymes:"blog/materiales",
-   woocommerce:"blog/fichas-de-producto",seo:"blog/busqueda-ia",ads:"blog/pauta",
-   ia:"blog/automatizar",sistemas:"blog/clientes-industriales"
- };
  const method=<section className={s.spread} aria-labelledby="metodo">
    <header>
-     <img src={base+"/media/"+visual[d.art]+".webp"} loading="lazy" alt=""/>
+     <img src={base+"/media/edicion/"+d.art+".webp"} loading="lazy" alt=""/>
      <div><p className={s.label}>Cómo trabajamos</p>
      <h2 id="metodo">{d.method.replace(/\.$/,"")}{d.method.endsWith(".")&&<span>.</span>}</h2></div>
    </header>

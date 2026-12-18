@@ -44,7 +44,7 @@ export function Comparison() {
       <a href={base+"/casos-de-exito/redmix/"} className={s.link}>Ver el caso completo</a>
     </div>
     <div className={s.wipe}>
-      {["despues","antes"].map((key,i)=><img key={key} srcSet={base+"/media/redmix-"+key+"-640.webp 640w, "+base+"/media/redmix-"+key+".webp 1366w"} sizes="(max-width:850px) 90vw, 50vw" loading="lazy" decoding="async" width="1366" height="768" src={base+"/media/redmix-"+key+".webp"} alt={i?"Primera portada de Redmix con el logo en 3D":"Nueva portada de Redmix con camión y acceso a presupuesto"} style={i?{clipPath:"inset(0 "+(100-split)+"% 0 0)"}:undefined}/>)}
+      {["despues","antes"].map((key,i)=><img key={key} srcSet={base+"/media/redmix-"+key+"-640.webp 640w, "+base+"/media/redmix-"+key+".webp 1366w"} sizes="(max-width:850px) 90vw, 50vw" loading="lazy" decoding="async" width="1366" height="768" src={base+"/media/redmix-"+key+".webp"} alt={i?"Portada anterior de Redmix con el botón Contactanos":"Nueva portada de Redmix con camión y acceso a presupuesto"} style={i?{clipPath:"inset(0 "+(100-split)+"% 0 0)"}:undefined}/>)}
       <span aria-hidden="true" className={s.legend}><b>Antes</b><b>Después</b></span>
       <i style={{left:split+"%"}} aria-hidden="true"/>
       <input type="range" min="0" max="100" aria-label="Comparar versiones de Redmix" aria-valuetext={split+"% de la primera versión"} value={split}

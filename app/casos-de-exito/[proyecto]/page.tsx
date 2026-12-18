@@ -74,7 +74,7 @@ export default async function Page(props: Props) {
   const tour: Record<string,[string,string]> = {
     "krk-latinoamericana":["Ver el catálogo bilingüe","El menú separa componentes y proyectos de planta en los dos idiomas."],
     almat:["Explorar los ambientes","Las aberturas se ven instaladas. Compará la portada anterior con la actual."],
-    redmix:["Ver cómo se pide hormigón","Compará el protagonismo del camión y del pedido de presupuesto en las dos portadas."],
+    redmix:["Ver cómo se pide hormigón","Compará cómo se presentan los servicios y dónde se pide presupuesto en cada versión."],
     cylsa:["Explorar las líneas de neumáticos","La aplicación del neumático orienta la elección antes de consultar por medidas."],
     "mr-ingenieria-estructural":["Ver los proyectos de cálculo","Fijate cómo se presenta el trabajo del estudio dentro de la obra completa."],
     "raisa-joyas":["Recorrer la tienda","La joya sobre la piel permite entender su escala. En celular, mirá cuánto espacio ocupa la foto."],
@@ -185,7 +185,7 @@ export default async function Page(props: Props) {
             </div>
             <div>
               <h2>
-                {p.slug === "almat" ? "Cómo pedir un presupuesto desde la portada." : "Del logo al camión en obra."}
+                {p.slug === "almat" ? "Cómo pedir un presupuesto desde la portada." : "De «Contactanos» a «Solicitar presupuesto»."}
               </h2>
               <a href={asset("/rediseno-web/?caso=" + p.slug + "#redmix")}>
                 Ver también la versión móvil

@@ -117,7 +117,7 @@ export function Logos({children}:{children:ReactNode}){
 }
 
 export function PreviewEditor(){
- const [title,setTitle]=useState("Mesas de madera a medida");
+ const [title,setTitle]=useState("Lámparas a medida");
  const [time,setTime]=useState("Entregas en 20 días");
  return <div className={s.editor}>
   <div>
@@ -126,7 +126,7 @@ export function PreviewEditor(){
     <label>Servicio<input value={title} maxLength={65} onChange={e=>setTitle(e.target.value)}/></label>
     <label>Disponibilidad<input value={time} maxLength={56} onChange={e=>setTime(e.target.value)}/></label>
   </div>
-  <div style={{backgroundImage:"linear-gradient(0deg,#000e,transparent),url("+base+"/media/portadas/pymes-720.webp)"}}>
+  <div style={{backgroundImage:"linear-gradient(0deg,#000e,transparent),url("+base+"/media/edicion/vidriera.webp)"}}>
     <small>Vista previa</small><strong>{title.trim()||"Tu servicio"}</strong><span>{time.trim()||"Consultar disponibilidad"}</span>
   </div>
  </div>

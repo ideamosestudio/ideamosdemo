@@ -62,7 +62,7 @@ export default function Review({slug="industrial",title="empresas industriales",
    buttonContact("diagnostico");window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. ¿Qué cambiarían primero?\n"+report),"_blank","noopener,noreferrer");
    if(navigator.doNotTrack!=="1") measure("contact_intent",{placement:"autoevaluacion",sector:slug});
  }
- const image=slug==="industrial"?"industrial-cnc-960":"sectores/"+slug;
+ const image=slug==="industrial"?"edicion/torno":slug==="proveedores-industriales"?"edicion/repuestos":"sectores/"+slug;
  return <div className={s.review} data-rubro={slug}>
    <div className={s.opportunities}>
      <div className={s.photo}>

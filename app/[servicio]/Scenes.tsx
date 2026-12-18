@@ -627,7 +627,7 @@ export function Compare({ kind }: { kind: keyof typeof examples }) {
   return (
     <div className={s.compare}>
       {kind === "salud" && (
-        <img src={src("atencion")} loading="lazy" alt="Escritorio preparado para una videoconsulta" />
+        <img src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/edicion/turnos.webp"} loading="lazy" alt="Agenda de turnos del consultorio" />
       )}
       {kind === "woocommerce" && (
         <div className={s.marks}>
