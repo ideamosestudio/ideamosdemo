@@ -592,12 +592,9 @@
  .quote .scope>p{padding-right:46px}
 }
 .renew:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.thread{display:block;width:100%;margin-top:34px;mask-image:linear-gradient(90deg,transparent,#000 17% 83%,transparent)}
 .page .examples .textLink{font-size:24px;margin:0 0 16px}
 .examples h3{margin-top:26px}
-@media(max-width:850px){
- .thread{margin-top:16px}
-}
+
 
 /* La luz sigue a la tecla. El texto y el área de contacto permanecen fijos. */
 .page .guide .choiceList button:after{
@@ -618,26 +615,14 @@
 @media(prefers-reduced-motion:no-preference){
  .motion .guide .answer img{transform:scale(1.12) translateY(calc(var(--drift,0)*4%));animation:develop .65s ease-out}
  .motion .choiceList button:after{transition:transform .42s ease}
- .motion .thread{transform:skewY(calc(var(--drift,0)*9deg))}
- .motion .thread[data-seen] path{animation:trace 1.55s cubic-bezier(.25,.6,.25,1);stroke-dasharray:100}
- .motion .thread[data-seen] path:nth-child(3n){animation-duration:1.95s}
- .motion .thread[data-seen] path:nth-child(3n+1){animation-duration:1.25s}
- .motion .migration:has(details:hover) .thread path:nth-child(4n){stroke:#fff2d8;stroke-width:1.5}
  .motion .finale:before{transform:translateY(calc(var(--drift,0)*100px)) rotate(22deg)}
  .motion :is(h2,.compare,.rates)[data-seen]{animation:typeset .65s cubic-bezier(.18,.7,.26,1)}
  .motion .optionsList label span{transition:transform .3s}
  .motion .optionsList label:has(:checked) span{transform:translateX(4px)}
 }
 @keyframes develop{from{opacity:.3;clip-path:inset(0 0 18% 0)}to{opacity:1;clip-path:inset(0)}}
-@keyframes trace{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @keyframes typeset{from{opacity:.45;translate:0 17px}to{opacity:1;translate:0 0}}
-@media(prefers-reduced-motion:no-preference){
- .motion .thread path{transform-origin:center;transition:transform .7s cubic-bezier(.2,.7,.25,1),stroke .25s}
- .motion .migration:has(details:nth-child(2)[open]) .thread path{transform:scaleY(.62) skewX(24deg)}
- .motion .migration:has(details:nth-child(3)[open]) .thread path:nth-child(odd){transform:scaleY(-.72)}
- .motion .migration:has(details:nth-child(4)[open]) .thread path{transform:skewX(-28deg) scaleY(.83)}
- .motion .migration:has(details:nth-child(5)[open]) .thread path{transform:scaleY(-1)}
-}
+
 
 .page .hero{position:relative;isolation:isolate;background:#070707}
 .page .hero .grid>div:first-child{position:relative;z-index:1}
@@ -673,3 +658,10 @@
 }
 @keyframes unveil{from{clip-path:inset(0 9% 0 0)}}
 @keyframes glide{from{left:91%}}
+@media(min-width:1100px) and (max-height:740px){
+ :global(#site-root) .page .migration{padding-block:40px!important}
+ .page .migration details summary{padding-block:16px}
+ .page .migration details p{margin-bottom:22px;line-height:1.52}
+ .page .migration .label{margin-bottom:16px}
+ .page .migration .continuity{margin-top:16px}
+}

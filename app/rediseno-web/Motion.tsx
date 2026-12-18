@@ -2,6 +2,7 @@
 import {useEffect} from "react";
 import {conserveMotion} from "../diseno-web-industrial/motion";
 import s from "./page.module.css";
+import paper from "./paper.module.css";
 
 export default function Motion(){
   useEffect(()=>{
@@ -25,7 +26,7 @@ export default function Motion(){
       key.style.setProperty("--turn",(19*x)+"deg");
       key.style.setProperty("--shine",50+x*64+"%");
     };
-    const layers=Array.from(root.querySelectorAll<HTMLElement>("."+s.renew+",."+s.answer+",."+s.thread+",."+s.finale));
+    const layers=Array.from(root.querySelectorAll<HTMLElement>("."+s.renew+",."+s.answer+",."+s.finale));
     const active=new Set<HTMLElement>();
     function paint(){
       frame=0;
@@ -50,7 +51,7 @@ export default function Motion(){
       }
       schedule();
     },{threshold:.08});
-    const elements=[...layers,...root.querySelectorAll<HTMLElement>("section h2,."+s.compare+",."+s.rates)];
+    const elements=[...layers,...root.querySelectorAll<HTMLElement>("section h2,."+s.compare+",."+s.rates+",."+paper.stage)];
     elements.forEach(el=>observer.observe(el));
     const change=()=>{
       root.classList.toggle(s.motion,!reduced.matches);

@@ -1,4 +1,5 @@
 
+import paper from "./paper.module.css";
 import Film from "../diseno-web-industrial/Film";
 import {testimonials} from "../../lib/testimonials";
 import s from "./page.module.css";
@@ -24,16 +25,40 @@ const safeguards=[
  ["¿Tengo que volver a cargar todo?","Revisamos juntos qué textos, fotos y productos siguen vigentes. Antes de cotizar te explicamos qué podemos trasladar y qué habría que actualizar."],
  ["¿Cómo sé si el cambio funcionó?","Comparamos las consultas que recibías antes y después del rediseño. Con tus datos de ventas podemos ver cuántas terminaron en presupuestos y cuántas se concretaron."]
 ];
+const proofs=[
+ <div key="enlace" className={paper.redirect}>
+   <div className={paper.bookmark}><small>Enlace guardado</small><strong>/servicios/envios</strong></div>
+   <div className={paper.label}><small>Nuevo destino</small><strong>/envios</strong></div>
+ </div>,
+ <div key="pedido" className={paper.receipt}>
+   <small>Tienda online · Pedido de prueba</small>
+   <strong>Compra aprobada</strong>
+   <div className={paper.code}/><b>Recibido</b>
+ </div>,
+ <div key="correo" className={paper.mail}>
+   <div><small>Mensaje de prueba</small><strong>ventas@tuempresa.com</strong></div>
+   <b>Entregado</b>
+ </div>,
+ <div key="archivos" className={paper.folder}>
+   <span>Fotos</span><span>Productos</span><strong>Tu catálogo</strong>
+ </div>,
+ <div key="ventas" className={paper.sales}>
+   <small>Ejemplo de seguimiento</small>
+   <strong>Consulta por WhatsApp</strong>
+   <span>Presupuesto enviado</span><b>Venta cerrada</b>
+ </div>
+];
+
 export function Migration(){
- return <section id="migracion" className={s.migration}><div className={s.grid}>
+ return <section id="migracion" className={s.migration}><div className={s.grid+" "+paper.layout}>
  <div><p className={s.label}>Migración y posicionamiento</p>
  <h2>¿Qué pasa con lo que ya funciona?</h2>
- <p className={s.continuity}>Si una página ya te trae clientes, empezamos por entender por qué. Así podemos renovar tu web y cuidar las búsquedas y los enlaces que generan consultas.</p>
- <svg className={s.thread} aria-hidden="true" viewBox="0 0 560 180" fill="none">
-   {Array.from({length:38},(_,i)=><path key={i} pathLength="100" stroke={i%5===0?"#ffb078":"#ff6515"} strokeWidth=".95"
-     d={`M0 ${80+i*.65} C135 ${80+i*.65} 135 ${-96+i*7} 280 ${50+i*2} S425 ${95+i*2} 560 ${80+i*.65}`}/>)}
- </svg></div>
- <div>{safeguards.map(([title,text],i)=><details name="proteccion" key={title} open={i===0}><summary>{title}</summary><p>{text}</p></details>)}</div>
+ <p className={s.continuity}>Identificamos qué páginas te traen consultas y probamos que tus clientes puedan seguir escribiéndote y comprando en la nueva web.</p>
+ </div>
+ <div>{safeguards.map(([title,text],i)=><details name="proteccion" key={title} open={i===0}>
+   <summary>{title}</summary><p>{text}</p>
+   <div className={paper.stage}><div className={paper.art}>{proofs[i]}</div></div>
+ </details>)}</div>
  </div></section>
 }
 export function Voices(){
