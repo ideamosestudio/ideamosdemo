@@ -66,3 +66,6 @@
 }
 .layout .pick p.position{margin:-14px 0 22px;line-height:1.55;color:#383531;font:clamp(16px,1.22vw,19px)/1.55 Arial,sans-serif;max-width:48ch}
 @media(max-width:850px){.layout .pick p.position{margin:0 0 16px}}
+.contrast{border-left:2px solid #ff792e;padding-left:18px;margin-top:22px}
+.contrast strong{display:block;color:#ff995c;font:800 12px/1.4 var(--face);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.layout .panel .contrast p{color:#d6d3cf;font-size:16px}

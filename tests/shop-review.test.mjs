@@ -34,6 +34,8 @@ test('ecommerce review preserves original sections and stays outside indexing', 
   const woo = await read("desarrollo-tiendas-woocommerce/index.html");
   assert.match(woo, /En Ideamos no trabajamos con Tiendanube/);
   assert.match(woo, /¿Tiendanube o WooCommerce/);
+  assert.match(woo, /Con Pago Nube se bonifica/);
+  assert.match(live, /desarrollo-tiendas-woocommerce\/#inversion/);
   for (const path of ['index.html','sitemap.xml','blog/index.html','llms.txt','llms-full.txt']) {
     assert.doesNotMatch(await read(path), /\/revision\/tiendas-online\//);
   }

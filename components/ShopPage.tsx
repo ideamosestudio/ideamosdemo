@@ -14,14 +14,14 @@ import { WHATSAPP_URL } from "../lib/whatsapp";
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
 const ecommerceBenefits = [
-  ["Cobrás online sin vueltas", "Aceptá tarjetas, transferencias y billeteras en un checkout rápido y seguro."],
-  ["Opciones de envío", "Mostrá tarifas y tiempos en vivo. Seguimiento para el cliente, sin complicaciones."],
-  ["No nos pagás comisiones", "Ideamos no cobra por venta. Las plataformas y los medios de pago pueden cobrar sus propias tarifas."],
-  ["Transmití confianza", "Pagos seguros y envíos integrados le dan a tu marca el respaldo que necesita."],
-  ["Gestión de catálogo y stock", "Cargá productos, variantes y precios en minutos. Sincronizá inventario y alertas."],
-  ["Diseño estratégico a medida", "Cada elemento guía al usuario, simplifica la compra y aumenta la conversión."],
-  ["Tomá decisiones informadas", "Mirá ventas, conversión y ticket promedio para invertir donde más rinde."],
-  ["Mejor atención en menos tiempo", "Tus clientes ven precios, stock, tiempos y medios de pago sin preguntarte nada."],
+  ["Elegí cómo cobrar", "WooCommerce e Ideamos no cobran comisión por venta. El medio de pago sí puede cobrarte."],
+  ["Envíos según tu operación", "Podemos combinar retiros, zonas de reparto y tarifas por peso o monto del pedido."],
+  ["Precios para cada cliente", "Vendé por unidad al público y por caja a distribuidores, con listas y mínimos propios."],
+  ["Tu marca hasta el pago", "Diseñamos desde la ficha del producto hasta el último paso de la compra."],
+  ["Un solo stock", "Si tu sistema lo permite, conectamos el local con la tienda para evitar vender dos veces la última unidad."],
+  ["Libertad de alojamiento", "Elegís dónde alojar tu tienda y podés mudarla a otro servidor sin cambiar de plataforma."],
+  ["Una web, una tienda", "Si ya usás WordPress, evaluamos cómo sumar la tienda y conservar las páginas que te traen visitas."],
+  ["Costos a la vista", "Podés presupuestar por separado el desarrollo, el alojamiento, el mantenimiento y las licencias."],
 ];
 
 const problems = [
@@ -92,7 +92,7 @@ export default function ShopPage() {
       <header className="shops-heading shops-ecommerce-heading">
         <p>DESARROLLO EN WOOCOMMERCE</p>
         <h2>¿Estás pensando en Tiendanube?</h2>
-        <span>En Ideamos no armamos tiendas en Tiendanube. Elegimos WooCommerce para adaptar<br/> el diseño, los precios por cliente y las entregas a tu forma de vender.</span>
+        <span>En Ideamos no armamos tiendas en Tiendanube. Con WooCommerce elegís dónde alojar tu tienda,<br/> cómo cobrar y qué reglas aplicar a cada pedido.</span>
       </header>
       <div className="shops-ecommerce-layout">
         <div>{ecommerceBenefits.slice(0, 4).map(([title, copy]) => <article key={title}><i/><h3>{title}</h3><p>{copy}</p></article>)}</div>
@@ -101,7 +101,7 @@ export default function ShopPage() {
       </div>
       <div className="shops-ecommerce-actions">
         <a className="orange-cta" href={WHATSAPP_URL}>QUIERO UNA TIENDA ONLINE</a>
-        <a className="orange-cta" href={asset("/desarrollo-tiendas-woocommerce/")}>CONOCER WOOCOMMERCE</a>
+        <a className="shops-compare" href={asset("/desarrollo-tiendas-woocommerce/#inversion")}>Comparar con Tiendanube</a>
       </div>
     </section>
 

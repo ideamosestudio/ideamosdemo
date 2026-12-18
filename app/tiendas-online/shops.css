@@ -72,3 +72,8 @@
   .shops-ecommerce-visual{height:590px}
   .shops-ecommerce-layout article{min-height:145px}
 }
+#site-root .shops-page .shops-ecommerce-actions > a.shops-compare{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  color:#161616;min-height:48px;font-size:16px;font-weight:800;
+  text-decoration:underline;text-decoration-color:#e95500;text-underline-offset:7px;
+}
