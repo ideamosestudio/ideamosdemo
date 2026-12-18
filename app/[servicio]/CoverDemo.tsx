@@ -6,7 +6,7 @@ import Showcase from "./Showcase";
 import s from "./cover.module.css";
 import type { ComponentProps } from "react";
 
-const names:Record<string,string>={ads:"Seguir un anuncio",salud:"Probar la agenda",woocommerce:"Ver producto 360°",inmobiliarias:"Explorar una propiedad",seo:"Ver una búsqueda",ia:"Probar el asistente",sistemas:"Ver el sistema"};
+const names:Record<string,string>={ads:"Seguir un anuncio",salud:"Probar la agenda",woocommerce:"Ver producto 360°",inmobiliarias:"Explorar una propiedad",seo:"Ver un ejemplo de SEO",ia:"Probar el asistente",sistemas:"Ver el sistema"};
 export default function CoverDemo({art}:ComponentProps<typeof Showcase>){
  const ref=useRef<HTMLDialogElement>(null);
  useEffect(()=>{

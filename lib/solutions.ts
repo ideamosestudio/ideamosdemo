@@ -151,7 +151,7 @@ export const solutions:Solution[]=[
 {
  slug:"agencia-posicionamiento-seo",art:"seo",parent:"seo",title:"Agencia de",accent:"posicionamiento SEO",
  description:"¿Te encuentran cuando buscan lo que vendés? Revisamos tu posicionamiento web en Google. Elegí una auditoría SEO o un plan mensual para tu empresa.",
- opening:"¿Qué escribe tu cliente antes de saber tu nombre?",promise:"Que te encuentren antes de conocer tu marca.",intro:"Trabajamos las búsquedas de quienes ya necesitan tu servicio y les facilitamos pedirte un presupuesto.",action:"Pedir una revisión SEO",
+ opening:"¿Qué escribe tu cliente antes de saber tu nombre?",promise:"Que te encuentren antes de conocer tu marca.",intro:"El SEO consiste en mejorar tu web para que aparezca más arriba en Google cuando alguien busca lo que ofrecés, sin pagar por cada clic.",action:"Pedir una revisión SEO",
  demo:"Tres búsquedas, tres destinos.",prompt:"Elegí qué está buscando el comprador de una fábrica. Mirá qué página conviene mostrarle.",
  options:[
  ["Un proveedor","“fabricante de rodillos transportadores”","Una página de categoría puede explicar qué líneas fabrica la empresa, qué aplicaciones cubre y cómo elegir entre ellas."],
