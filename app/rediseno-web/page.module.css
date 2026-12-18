@@ -651,14 +651,10 @@
 .reference strong{display:block;font:800 clamp(30px,3.1vw,54px)/1.15 var(--display);letter-spacing:-.04em;margin:8px 0 14px}
 .page .reference p,.page .scope .timeline{margin:0 0 18px;color:#484542;font:16px/1.5 Arial}
 .page .reference a{margin:0}
-.page .voices .voiceTitle{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .page .stories figure{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;border-radius:0;background:none;box-shadow:none;overflow:visible}
 .page .stories figure>div{padding:0;grid-row:1}
 :global(#site-root) .page .stories figure blockquote{font:800 clamp(32px,3.55vw,64px)/1.05 var(--display);letter-spacing:-.04em;text-wrap:balance}
 :global(#site-root) .page .stories figure>div>a[target]{display:none!important}
-.page .stories details{margin-top:30px}
-.page .stories details figure{margin:24px 0}
-.page .stories details summary{font-size:18px;padding:22px 0}
 @media(max-width:850px){
  .page .hero .headline{font-size:clamp(31px,9.6vw,61px)}
  .page .stories figure{display:flex;gap:24px}
@@ -683,3 +679,32 @@
  .motion .cta:active{translate:0 2px}
 }
 @keyframes printReveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -4% 0 0)}}
+
+:global(#site-root) .page .voices{padding-block:clamp(38px,4vw,68px) clamp(32px,3.2vw,56px)!important}
+.storyHead,.clientPicker{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.storyHead{margin-bottom:clamp(22px,2vw,36px)}
+:global(#site-root) .page .storyHead h2.label{margin:0;font-size:12px!important;letter-spacing:.13em;line-height:1.4}
+.clientPicker label{position:relative;cursor:pointer;padding:12px 0;font:800 17px/1.25 var(--display);color:#626262;border-bottom:2px solid transparent}
+.clientPicker label:has(:checked){color:#121212;border-color:var(--accent)}
+.clientPicker label:has(:focus-visible){outline:3px solid #2983ea;outline-offset:4px}
+.clientPicker input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.voices:has([value="cylsa"]:checked) article:last-child,
+.voices:has([value="mr-ingenieria-estructural"]:checked) article:first-child{display:none}
+.page .stories article>a{margin-top:12px}
+.page details.portfolio{background:#101011;color:white;border:0}
+.page .portfolio>summary{padding:clamp(28px,3vw,50px) 0;gap:clamp(24px,5vw,84px);font-size:clamp(31px,3.15vw,54px);line-height:1.08;letter-spacing:-.04em}
+.page .portfolio>summary:after{display:grid;place-content:center;background:#ff701f;color:#101011;font:400 34px/1 Arial;width:54px;height:54px;border-radius:50%;flex:none}
+.marks{display:flex;align-items:center;gap:clamp(36px,5vw,96px);margin-left:auto}
+.marks img{width:clamp(104px,10vw,158px);height:auto;filter:grayscale(1)}
+.marks img+img{width:clamp(78px,7vw,116px)}
+@media(hover:hover){.page .portfolio>summary:hover:after{background:#fff}}
+@media(max-width:850px){
+ .storyHead{align-items:flex-start;flex-direction:column;gap:12px}
+ .clientPicker{gap:20px;flex-wrap:wrap;row-gap:0}
+ .clientPicker label{font-size:clamp(14px,4vw,17px)}
+ .page .portfolio>summary{display:grid;grid-template-columns:1fr auto;gap:22px 12px;font-size:clamp(24px,6.3vw,36px)}
+ .page .portfolio>summary:after{grid-column:2;grid-row:1/3;width:44px;height:44px;font-size:28px}
+ .marks{margin:0;gap:26px}
+ .marks img{width:88px}
+ .marks img+img{width:62px}
+}

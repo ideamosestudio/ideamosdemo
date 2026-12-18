@@ -56,7 +56,16 @@ export default function Redesign(){
       <Guide/>
       <Compare/>
       <Voices/>
-      <More label="Ver otros proyectos de Ideamos"><Projects/></More>
+      <details className={s.portfolio} data-deeper="">
+        <summary className={s.wrap}>
+          <span>Ver otros proyectos</span>
+          <span className={s.marks}>
+            <img src={base+"/media/industrial/almat.webp"} width="380" height="54" alt="ALMAT"/>
+            <img src={base+"/media/industrial/krk.webp"} width="380" height="116" alt="KRK"/>
+          </span>
+        </summary>
+        <Projects/>
+      </details>
       <section id="precios" className={s.investment}><div className={s.wrap}>
         <Scope/>
         <details className={s.sim}><summary>Estimá cuánto podrías facturar con más consultas</summary><Estimate/>

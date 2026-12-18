@@ -33,12 +33,25 @@ export function Migration(){
  </section>
 }
 export function Voices(){
- return <section className={s.voices}><div className={s.wrap}><p className={s.label}>Clientes de Ideamos</p><h2 className={s.voiceTitle}>Lo cuentan ellos.</h2>
- <div className={s.stories}>{["Pablo Avila","Rodolfo Merino"].map(name=>{
-   const p=testimonials.find(item=>item.name===name)!;
-   const cyl=p.video.endsWith("cylsa.mp4");
-   const slug=cyl?"cylsa":"mr-ingenieria-estructural";
-   const film=<><Film person={p}/><a className={s.textLink} href={base+"/casos-de-exito/"+slug+"/"}>Ver el caso de {cyl?"CYL Neumáticos":"MR Ingeniería"}</a></>;
-   return cyl?<article key={slug}>{film}</article>:<details key={slug}><summary>Escuchá a Rodolfo Merino, de MR Ingeniería</summary>{film}</details>
- })}</div></div></section>
+ const clients=[
+   {name:"Pablo Avila",label:"CYL Neumáticos",slug:"cylsa"},
+   {name:"Rodolfo Merino",label:"MR Ingeniería",slug:"mr-ingenieria-estructural"}
+ ];
+ return <section className={s.voices} id="testimonios"><div className={s.wrap}>
+   <div className={s.storyHead}>
+     <h2 className={s.label}>Clientes de Ideamos</h2>
+     <div className={s.clientPicker} role="radiogroup" aria-label="Elegí un testimonio">
+       {clients.map(({slug,label},i)=><label key={slug}>
+         <input type="radio" name="testimonio" value={slug} defaultChecked={!i} aria-controls={"voz-"+slug}/>
+         {label}
+       </label>)}
+     </div>
+   </div>
+   <div className={s.stories} aria-live="polite">{clients.map(({slug,label,name})=>
+     <article key={slug} id={"voz-"+slug}>
+       <Film person={testimonials.find(item=>item.name===name)!}/>
+       <a className={s.textLink} href={base+"/casos-de-exito/"+slug+"/"}>Ver el caso de {label}</a>
+     </article>
+   )}</div>
+ </div></section>
 }
