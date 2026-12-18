@@ -465,7 +465,6 @@
 .page[data-service=pymes] .hero.hero{background:#080809;overflow:hidden}
 .page[data-service=pymes] .hero.hero .wrap h1 em{display:block}
 .shop{mix-blend-mode:screen;position:absolute;top:68px;bottom:0;left:51%;width:min(47vw,680px);display:grid;place-items:center;pointer-events:none}
-.shop:before{content:"";position:absolute;inset:-24% -45%;background:radial-gradient(ellipse closest-side at 54% 58%,#9a421640,#6c290d24 54%,transparent);z-index:-1}
 .shop>div{position:relative;aspect-ratio:1;width:min(100%,max(470px,74svh));mix-blend-mode:screen;mask-image:linear-gradient(transparent,#000 6% 93%,transparent),linear-gradient(90deg,transparent,#000 2.5% 97.5%,transparent);mask-composite:intersect}
 .page[data-service=pymes] .hero .shop img{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;object-fit:contain;mix-blend-mode:normal;mask-image:none;animation:none;max-width:none;max-height:none}
 .shop i,.shop b{display:none}
@@ -478,12 +477,10 @@
  .shop i,.shop b{position:absolute;display:block;inset:0;background-size:contain;background-repeat:no-repeat;opacity:0}
  .shop i{animation:lights 1.9s ease-out both}
  .shop b{background:radial-gradient(ellipse 23% 9% at 39% 19%,#ff9f3f77,transparent);mix-blend-mode:screen;animation:sign 1.9s ease-out both}
- .shop:before{animation:warmth 2.1s ease-out both}
  .shop>div{animation:shopEnter 1.7s cubic-bezier(.16,.8,.27,1) both}
  @keyframes shopEnter{from{transform:translateY(16px) scale(.965)}to{transform:none}}
  @keyframes lights{0%,26%{opacity:1}60%{opacity:.1}100%{opacity:0}}
  @keyframes sign{0%,22%{opacity:0}35%{opacity:1}100%{opacity:.18}}
- @keyframes warmth{0%,24%{opacity:0}100%{opacity:1}}
  @supports (animation-timeline:view()){
   .shop{animation:storeExit linear both;animation-timeline:view();animation-range:exit 0% exit 95%}
   @keyframes storeExit{to{translate:0 7%;opacity:.35}}
@@ -584,4 +581,38 @@
   .page[data-service=pymes] .hero .wrap>div{animation:storyExit linear both;animation-timeline:view();animation-range:exit 0% exit 95%}
   @keyframes storyExit{to{translate:0 -6%;opacity:.58}}
  }
+}
+
+@font-face{font-family:Fraunces;src:url("../../public/fonts/Fraunces-500i.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap}
+.page[data-service=pymes] .hero .wrap h1 i{font:italic 500 1.03em/.97 Fraunces,Georgia,serif;letter-spacing:-.064em}
+.page[data-service=pymes] .hero.hero{background:radial-gradient(ellipse 46% 80% at 76% 65%,#26150c,transparent),#080809}
+.page[data-service=pymes] .hero.hero:has([data-night=true]){background:radial-gradient(ellipse 48% 87% at 76% 55%,#102031,transparent),#080809}
+.hero .shop[data-night=true]{mix-blend-mode:lighten}
+.hero .shop>div{width:min(100%,max(445px,69svh));margin-bottom:36px}
+.shop i{display:block;position:absolute;inset:0;background-size:contain;opacity:0}
+.shop[data-night=true] i{animation:none;opacity:1}
+.shop[data-night=true] b,.shop[data-night=true]>div:after,.page[data-service=pymes] .hero:has([data-night=true]):before{display:none}
+.clock{position:absolute;bottom:4%;z-index:2;display:inline-flex;align-items:center;gap:10px;pointer-events:auto;border:1px solid #ffffff54;border-radius:30px;padding:11px 18px;color:white;background:#101011e8;font:700 14px var(--face);cursor:pointer}
+.clock svg{color:#ff944b}
+.clock:hover,.clock:focus-visible{border-color:#ff812a}
+.shop aside{position:absolute;width:min(82%,340px);top:48%;transform:translateY(-50%)}
+.order{background:#12161cf5;border:1px solid #c1dcfc6e;padding:clamp(16px,2vw,26px);border-radius:18px;box-shadow:0 22px 48px #0009;color:white}
+.order small{display:flex;align-items:center;gap:8px;color:#ffa268;font:700 11px Arial;letter-spacing:.09em;text-transform:uppercase}
+.order time{margin-left:auto;color:#ddd}
+.page .hero .order p{font:700 clamp(17px,1.55vw,22px)/1.27 var(--face);margin:16px 0;color:#fff;text-align:left}
+.order span{display:block;border-top:1px solid #ffffff45;padding-top:12px;color:#dee7f1;font:15px/1.4 Arial}
+@media(max-width:800px){
+ .page[data-service=pymes] .hero.hero{background:radial-gradient(ellipse 75% 36% at 55% 76%,#2d160a,transparent),#080809}
+ .hero .shop>div{width:100%;margin-bottom:32px}
+ .clock{bottom:1%;font-size:13px}
+ .page[data-service=pymes] .hero.hero:has([data-night=true]){background:radial-gradient(ellipse 72% 35% at 55% 76%,#102134,transparent),#080809}
+ .shop aside{width:min(94%,340px);top:44%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .shop[data-night=true] i{animation:dusk .75s both}
+ .order{animation:delivery .58s .26s cubic-bezier(.18,.8,.21,1) both}
+ .clock svg{transition:transform .5s}
+ .clock:hover svg{transform:rotate(-25deg)}
+ @keyframes dusk{from{opacity:0}to{opacity:1}}
+ @keyframes delivery{from{opacity:0;transform:translateY(28px) scale(.92)}to{opacity:1;transform:none}}
 }

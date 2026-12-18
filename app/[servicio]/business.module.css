@@ -156,3 +156,32 @@
 
 .visit{display:flex;align-items:center;gap:14px;margin-top:24px;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ff701b;width:fit-content}
 .visit img{object-fit:cover;border-radius:4px}
+
+.plans .grid h2 i,.voices .grid blockquote i{font:italic 500 1.085em/1 Fraunces,Georgia,serif;color:#ae3d08;letter-spacing:-.055em}
+.plans .grid .options button:before{display:none}
+.planIcon{flex:none;color:#241e18;filter:grayscale(1);opacity:.76}
+.options button[aria-pressed=true] .planIcon{filter:none;opacity:1}
+.plans .grid .options button[aria-pressed=true]{background:linear-gradient(90deg,#ff732012,transparent)}
+.voices .grid{border-top:1px solid #20180d44;padding-top:22px}
+.voices .grid blockquote{line-height:1.09;max-width:20ch;text-wrap:balance}
+.voices .film{border-radius:3px;box-shadow:0 25px 58px -36px #30170899}
+.voices .film video{border-radius:0}
+.voices .film button svg{outline:1px solid #ffffff90;outline-offset:6px}
+.voices{background:linear-gradient(105deg,#f8f6f0,#fff)}
+@media(prefers-reduced-motion:no-preference){
+ .options button .planIcon{transition:transform .32s}
+ .options button[aria-pressed=true] .planIcon{transform:translateX(4px)}
+ .voices figure:not([hidden]) .film{animation:unfold .65s cubic-bezier(.22,.7,.21,1)}
+ @keyframes unfold{from{clip-path:inset(0 60% 0 0)}to{clip-path:inset(0)}}
+ @supports(animation-timeline:view()){
+  .plans .grid article:not([hidden]),.voices .grid figure:not([hidden]) figcaption{
+   animation:intoView linear both;animation-timeline:view();animation-range:entry 0% entry 65%
+  }
+  @keyframes intoView{from{translate:0 36px}to{translate:0 0}}
+ }
+}
+@media(max-width:800px){
+ .plans .grid .options button{gap:10px}
+ .planIcon{width:32px}
+ .voices .film button{padding:7%}
+}

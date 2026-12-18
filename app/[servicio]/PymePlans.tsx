@@ -33,6 +33,23 @@ const formats=[
  }
 ];
 
+function PlanIcon({index}:{index:number}){
+ return <svg className={p.planIcon} width="38" height="38" viewBox="0 0 36 36" aria-hidden="true" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" fill="none">
+  {index===0&&<>
+   <path fill="#ff762a" d="M13 22v3q0 3 3 3h8l6 4v-4q3 0 3-3v-9q0-3-3-3h-4v6q0 3-4 3Z"/>
+   <path d="M7 5h15q4 0 4 4v9q0 4-4 4H12l-6 4v-4q-3 0-3-4V9q0-4 4-4ZM9 11h11M9 16h7"/>
+  </>}
+  {index===1&&<>
+   <path d="M5 23V5h25v10M5 11h25M9 8h1m3 0h1M5 23h7M10 15v4m4-4v4"/>
+   <circle cx="22" cy="22" r="7" fill="#ff762a"/><path d="m27 27 5 5m-13-9 2 2 4-5"/>
+  </>}
+  {index===2&&<>
+   <path d="M5 16v14h25V16M11 30v-9h6v9m4-10h5v5h-5z"/>
+   <path fill="#ff762a" d="M3 13 7 5h22l4 8a5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-10 0ZM13 13l1-8m9 8-1-8"/>
+  </>}
+ </svg>
+}
+
 export default function PymePlans(){
  const {choice,update}=useChoice();
  const active=Math.min(choice.index??0,2);
@@ -41,9 +58,9 @@ export default function PymePlans(){
   <div className={p.grid}>
    <div>
     <p className={s.label}>Planes y precios en Argentina</p>
-    <h2>¿Qué te frena al vender?</h2>
+    <h2>¿Qué te frena al <i>vender?</i></h2>
     <div className={p.options} role="group" aria-label="Elegí qué te pasa para ver una propuesta">
-     {formats.map(({problem,goal},i)=><button key={goal} type="button" aria-pressed={active===i} aria-controls={"plan-"+i} onClick={()=>select(i===2&&choice.index===3?3:i)}><span>{problem}<small>{planPrices[i===2&&choice.index===3?3:i].name} · Desde {planPrices[i===2&&choice.index===3?3:i].price}</small></span></button>)}
+     {formats.map(({problem,goal},i)=><button key={goal} type="button" aria-pressed={active===i} aria-controls={"plan-"+i} onClick={()=>select(i===2&&choice.index===3?3:i)}><PlanIcon index={i}/><span>{problem}<small>{planPrices[i===2&&choice.index===3?3:i].name} · Desde {planPrices[i===2&&choice.index===3?3:i].price}</small></span></button>)}
     </div>
    </div>
    <div aria-live="polite">
@@ -99,12 +116,12 @@ export function Voices(){
  const [active,select]=useState(0);
  return <section className={p.voices} id="clientes" aria-label="Clientes de Ideamos">
   <div className={p.grid}>
-   <p className={s.label}>Clientes de Ideamos</p>
+   <p className={s.label}>En primera persona</p>
    <div role="group" aria-label="Testimonios" className={p.tabs}>
     {clients.map((t,i)=><button key={t.name} aria-pressed={i===active} onClick={e=>{e.currentTarget.closest("section")?.querySelectorAll("video").forEach(v=>v.pause());select(i)}}>{t.role.split(" de ")[1]}</button>)}
    </div>
    {clients.map((t,i)=><figure key={t.name} hidden={i!==active}>
-    <figcaption aria-live="polite"><blockquote>{t.name==="Helvio Frieiro"?"…más visitas, más consultas y más oportunidades comerciales.":"Siento que han hecho un trabajo excepcional."}</blockquote><strong>{t.name}</strong> · {t.role}
+    <figcaption aria-live="polite"><blockquote>{t.name==="Helvio Frieiro"?<>Más visitas, más consultas y más <i>oportunidades comerciales.</i></>:<>Siento que han hecho un <i>trabajo excepcional.</i></>}</blockquote><strong>{t.name}</strong> · {t.role}
      <a className={p.visit} target="_blank" rel="noopener noreferrer" href={t.site}>
       {t.name==="Helvio Frieiro"&&<img alt="" width="64" height="40" src={base+"/portfolio/assets/thumbLarge-stroma.webp"} loading="lazy"/>}
       Ver la web de {t.role.split(" de ")[1]}

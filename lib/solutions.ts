@@ -11,7 +11,7 @@ export const solutions:Solution[]=[
 {
  slug:"diseno-web-para-pymes",art:"pymes",parent:"web",title:"Diseño web",accent:"para pymes",
  description:"Diseño de páginas web para pymes en Argentina. Compará planes en pesos, mirá trabajos reales y pedí un presupuesto para tu empresa o tienda online.",
- opening:"¿Cuántos audios mandás para explicar lo que hacés?",intro:"Creamos páginas web que muestran por qué elegirte. Quien llega desde Google o Instagram puede ver tus trabajos, pedir presupuesto o comprar a cualquier hora.",action:"Cotizar mi web",
+ opening:"¿Cuántos audios mandás para explicar lo que hacés?",intro:"Mostrá lo que hacés y recibí pedidos de presupuesto o compras desde el celular, incluso cuando tu negocio está cerrado.",action:"Cotizar mi web",
  demo:"¿Qué te preguntan seguido?",prompt:"Mirá cómo podemos convertir una pregunta suelta en un pedido que ya podés cotizar.",
  options:[
  ["¿Llegan a mi zona?","Una página para el servicio principal","Mostramos dónde trabajás y pedimos los datos que necesitás para cotizar. Así podés responder con un presupuesto desde el primer contacto."],
