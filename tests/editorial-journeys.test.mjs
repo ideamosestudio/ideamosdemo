@@ -42,3 +42,20 @@ test("Rediseño explica el beneficio y presenta los clientes como ejemplos",asyn
  assert.doesNotMatch(section,/ALMAT|almat-antes|Boceto|H21|¿Dónde pido el hormigón/);
  assert.match(html,/¿Qué querés mejorar en tu web\?/);
 });
+
+test("Los videos de Rediseño tienen archivos, transcripción visible y metadatos coherentes",async()=>{
+ const html=await page("rediseno-web");
+ const videos=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)]
+   .flatMap(m=>JSON.parse(m[1])).filter(item=>item["@type"]==="VideoObject");
+ assert.equal(videos.length,2);
+ for(const video of videos){
+   assert.match(video.duration,/^PT\d+S$/);
+   assert.ok(Number.isFinite(Date.parse(video.uploadDate)));
+   assert.ok(video.transcript.length>100 && html.includes("<p>"+video.transcript+"</p>"));
+   for(const url of [video.thumbnailUrl,video.contentUrl]){
+     assert.equal(new URL(url).origin,"https://ideamos.com.ar");
+     await access(new URL("../out"+new URL(url).pathname,import.meta.url));
+   }
+ }
+ assert.match(await page("casos-de-exito/redmix"),/href="[^"]*\/rediseno-web\/#redmix"/);
+});

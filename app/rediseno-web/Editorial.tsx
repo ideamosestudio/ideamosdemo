@@ -1,4 +1,6 @@
 
+import {readFileSync} from "node:fs";
+import {SITE_URL} from "../../lib/seo";
 import m from "./migration.module.css";
 import Film from "../diseno-web-industrial/Film";
 import {testimonials} from "../../lib/testimonials";
@@ -17,7 +19,7 @@ export function Migration(){
  return <section id="migracion" className={m.section}>
    <div className={s.wrap+" "+m.layout}>
      <div className={m.intro}>
-       <p className={s.label}>Migración y posicionamiento</p>
+       <p className={s.label}>Migración web y SEO</p>
        <h2>Renová tu web.<br/>Conservá lo que <em>funciona.</em></h2>
      </div>
      <div className={m.questions}>{safeguards.map(([image,title,text],i)=>
@@ -37,7 +39,23 @@ export function Voices(){
    {name:"Pablo Avila",label:"CYL Neumáticos",slug:"cylsa"},
    {name:"Rodolfo Merino",label:"MR Ingeniería",slug:"mr-ingenieria-estructural"}
  ];
+ const videos=clients.map(({name,label,slug},i)=>{
+   const person=testimonials.find(item=>item.name===name)!;
+   const transcript=readFileSync("public"+person.video.replace(".mp4",".vtt"),"utf8")
+     .split(/\r?\n/).filter(line=>line && !line.includes("-->") && line!=="WEBVTT").join(" ");
+   return {
+     "@context":"https://schema.org","@type":"VideoObject",
+     "@id":SITE_URL+"/rediseno-web/#voz-"+slug,
+     name:"Testimonio de "+name+" de "+label,
+     description:i?"Rodolfo Merino explica cómo presenta sus proyectos de ingeniería en la web de MR.":"Pablo Avila cuenta cómo cambió la forma de vender de CYL Neumáticos con su sitio web.",
+     contentUrl:SITE_URL+person.video,
+     thumbnailUrl:SITE_URL+person.video.replace("/testimonials/","/industrial/").replace(".mp4","-video.webp"),
+     // Primera incorporación de ambos archivos al sitio, según el historial del repositorio.
+     uploadDate:"2026-12-15T13:08:49-03:00",duration:i?"PT27S":"PT38S",inLanguage:"es-AR",transcript
+   };
+ });
  return <section className={s.voices} id="testimonios"><div className={s.wrap}>
+   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(videos).replace(/</g,"\\u003c")}}/>
    <div className={s.storyHead}>
      <h2 className={s.label}>Clientes de Ideamos</h2>
      <div className={s.clientPicker} role="radiogroup" aria-label="Elegí un testimonio">
@@ -47,10 +65,14 @@ export function Voices(){
        </label>)}
      </div>
    </div>
-   <div className={s.stories} aria-live="polite">{clients.map(({slug,label,name})=>
+   <div className={s.stories} aria-live="polite">{clients.map(({slug,label,name},i)=>
      <article key={slug} id={"voz-"+slug}>
        <Film person={testimonials.find(item=>item.name===name)!}/>
        <a className={s.textLink} href={base+"/casos-de-exito/"+slug+"/"}>Ver el caso de {label}</a>
+       <details className={s.transcript}>
+         <summary>Leer el testimonio de {name}</summary>
+         <p>{videos[i].transcript}</p>
+       </details>
      </article>
    )}</div>
  </div></section>

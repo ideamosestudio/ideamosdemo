@@ -716,7 +716,7 @@
 .page .optionsList label:first-child{border-top:1px solid #d9d5ce}
 .page .optionsList label span{display:flex;flex-direction:column;align-items:start;gap:2px}
 .page .optionsList label small{margin:0}
-.page .optionsList label svg{flex:none;color:#c34708}
+.page .optionsList label svg{flex:none;color:#211e1b}
 .page .optionsList label input{order:1;margin-left:auto;border-radius:50%;width:25px;height:25px}
 .page .optionsList label:has(:checked){background:#fff4ec}
 .page .quote .sizing label{min-width:0}
@@ -754,7 +754,7 @@
 }
 @media(max-width:600px){
  .page .scope .optionsList label{padding-right:clamp(30px,calc(84px - 8vw),60px)}
- .page .scope .optionsList label svg{width:21px}
+ .page .scope .optionsList label svg{width:34px;height:34px}
  .page .scope .optionsList label input{width:22px;height:22px}
 }
 .page .scope .cta:is(:hover,:focus-visible){background:#151515;color:white}
@@ -803,4 +803,20 @@
 @media(max-width:850px){
  .page{--section-space:clamp(44px,12vw,74px)}
  .page>section>.grid,.page .quote,.page .finale .wrap{row-gap:clamp(28px,7vw,38px)}
+}
+
+.page .stories .transcript{grid-column:1/-1;border-top:0;margin-top:18px}
+.page .scopeInfo{margin-top:22px;border-block:1px solid #cfcac1}
+.page .stories .transcript summary,.page .scopeInfo summary{width:fit-content;gap:16px;font-size:17px;line-height:1.4;padding:12px 0;letter-spacing:-.01em}
+.page .stories .transcript summary:after,.page .scopeInfo summary:after{font-size:20px}
+.page .stories .transcript p,.page .scopeInfo :is(dd,p){font:16px/1.6 Arial,sans-serif;margin:0 0 18px;max-width:66ch;color:#353432}
+.page .scopeInfo dt{font:800 18px/1.4 var(--display);margin-bottom:4px}
+
+@media(min-width:901px) and (max-height:740px){
+ .page .scope .optionsList label{padding-block:7px}
+ .page .scope .optionsList label svg{width:34px;height:34px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .page .scope .optionsList label svg{transition:transform .28s ease}
+ .page .scope .optionsList label:has(:checked) svg{transform:translateY(-2px) scale(1.06)}
 }

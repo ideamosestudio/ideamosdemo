@@ -75,7 +75,7 @@ export function Compare(){
   </>;
   return <section id="redmix" className={s.redmix}><div className={s.grid}>
     <div>
-      <p className={s.label}>Antes y después</p>
+      <p className={s.label}>Antes y después del rediseño web</p>
       <h2>¿Es fácil pedirte presupuesto?</h2>
       <p>{intro[draft.problem]??"La diferencia entre una visita y una consulta puede estar en la primera pantalla. Mostramos qué ofrecés y cómo pedirte precio sin tener que buscar el contacto."}</p>
       <a className={s.textLink} href="#consulta-web">Quiero que revisen mi web</a>
@@ -111,8 +111,8 @@ export function Guide(){
   const msg="Hola, Ideamos. Quiero revisar mi web."+brief+(draft.problem<0?" "+problems[0]+".":"")+" ¿Por dónde empezamos?";
   return <section className={s.guide} id="orientacion"><div className={s.grid}>
     <div className={s.choiceList}>
-      <p className={s.label}>Tu rediseño</p>
-      <h2>¿Qué querés mejorar de tu web?</h2>
+      <p className={s.label}>¿Cuándo conviene rediseñar?</p>
+      <h2>¿Qué cambiarías de tu web?</h2>
       <div role="group" aria-label="Elegí una situación">{choices.map(([option],i)=>
         <button key={option} aria-controls="recomendacion" aria-pressed={selected===i} onClick={()=>choose(i)}>{option}</button>
       )}</div>

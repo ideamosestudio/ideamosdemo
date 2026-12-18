@@ -19,16 +19,16 @@ import s from "./page.module.css";
 
 const path="/rediseno-web/";
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
-const title="Rediseño de páginas web en Argentina | Ideamos";
-const description="Renová tu web para recibir más consultas. Compará un antes y después, evaluá qué cambiar y pedí un presupuesto de rediseño web con migración y SEO.";
+const title="Rediseño de Páginas Web en Argentina | Ideamos";
+const description="¿Tu web quedó desactualizada o recibe pocas consultas? Rediseñamos tu sitio para ayudarte a vender más y cuidar tu posición en Google. Pedí presupuesto.";
 export const metadata=createPageMetadata({title,description,path,image:"/media/rediseno/social.jpg",imageAlt:"Rediseño web de Ideamos"});
 const faq=[
- ["¿Cuánto cuesta rediseñar una página web?","El precio de un sitio nuevo sirve como referencia. Para renovar uno existente también contamos las páginas que hay que migrar, las direcciones que cambian y las integraciones que tenemos que probar. Para cotizar, pasanos la URL, qué querés cambiar y qué sistemas tienen que seguir conectados. La propuesta separa diseño, contenido, desarrollo y migración según corresponda."],
- ["¿Cuánto tarda el rediseño y qué pasa mientras tanto?","Definimos el plazo al revisar las plantillas, el volumen de contenido y quién aprueba cada etapa. Trabajamos en una versión de prueba mientras tu sitio sigue publicado. Antes del cambio acordamos una ventana de publicación y cómo volver atrás si algo falla."],
- ["¿Cómo rediseñar mi web sin perder posicionamiento en Google?","Nadie puede garantizar que los puestos se mantengan. Antes de mover una página, revisamos sus búsquedas, enlaces y visitas. Mantenemos su dirección cuando se puede. Si cambia, preparamos una redirección permanente a la página equivalente y controlamos la indexación en Search Console."],
- ["¿Puedo conservar mi dominio y mis correos?","Sí. Cambiar la web no exige cambiar de dominio. Si también se muda el hosting, hay que identificar quién gestiona el correo y preservar sus registros DNS antes de apuntar el sitio al nuevo servidor."],
- ["¿Se puede modernizar una web antigua sin cambiar WordPress o WooCommerce?","Primero revisamos el tema, las extensiones y los accesos disponibles. En una tienda probamos el recorrido desde la ficha hasta el pago, los envíos y los avisos de compra antes de decidir qué reemplazar."],
- ["¿Cómo sabemos si el cambio funcionó?","Acordamos qué cuenta como una buena consulta. Después comparamos períodos similares y cruzamos los formularios y clics en WhatsApp con las conversaciones que ventas pudo presupuestar. Un clic por sí solo no confirma una venta."]
+ ["¿Cuánto cuesta rediseñar una página web en Argentina?","Depende de qué se pueda conservar. Para darte un precio en pesos, revisamos tu web, cuántas páginas hay que cambiar y qué funciones necesitás. El presupuesto detalla qué incluye cada etapa y cuánto cuesta."],
+ ["¿Conviene actualizar mi página web o hacerla de nuevo?","Si tus clientes encuentran lo que buscan y pueden contactarte, quizás alcance con renovar la portada o los textos. Si el sitio falla en el celular o ya no te permite publicar productos, evaluamos un rediseño integral."],
+ ["¿Cuánto tarda el rediseño y qué pasa mientras tanto?","Tu sitio sigue publicado mientras trabajamos en una versión de prueba. Antes de arrancar acordamos las entregas y la fecha de publicación según las secciones, los contenidos y las conexiones que haya que probar."],
+ ["¿Cómo cuidan mi posicionamiento en Google al cambiar de web?","Revisamos qué páginas reciben visitas y consultas. Conservamos sus direcciones cuando es posible. Si cambian, redirigimos cada enlace a su página nueva y verificamos en Search Console que Google pueda encontrarla. Las posiciones pueden variar."],
+ ["¿Puedo renovar mi web sin dejar WordPress?","Sí, si el tema y los complementos permiten hacer los cambios y mantener el sitio actualizado. Revisamos tu instalación antes de recomendar una migración."],
+ ["¿Qué incluye el rediseño de una tienda online?","Revisamos cómo se buscan los productos, cómo se eligen las variantes y dónde se abandona la compra. En WooCommerce también probamos los pagos, los envíos y los avisos de pedido. Si cambiás de plataforma, acordamos qué datos trasladar."]
 ];
 export default function Redesign(){
   return <>
@@ -41,12 +41,12 @@ export default function Redesign(){
       <header id="hero" className={s.hero}><div className={s.grid}>
         <div><h1 className={s.label}>Rediseño de páginas web</h1>
           <p className={s.headline}>Tu empresa<br/>evolucionó.<br/><em>¿Tu web también?</em></p>
-          <p>Rediseñamos tu web para que tus clientes vean la calidad de tu trabajo y puedan pedirte presupuesto desde el celular.</p>
+          <p>Te ayudamos a renovar tu sitio web para que tus clientes vean la calidad de tu trabajo y puedan pedirte presupuesto desde el celular.</p>
           <QuickReview/>
         </div>
         <a className={s.renew} href="#orientacion" aria-label="Renovar mi web. Elegir qué mejorar">
-          <img src={base+"/media/rediseno/tecla-base.webp"} width="1280" height="1024" alt="" fetchPriority="high"/>
-          <img src={base+"/media/rediseno/tecla-cap.webp"} width="1280" height="1024" alt="" fetchPriority="high"/>
+          <img src={base+"/media/rediseno/tecla-base.webp"} srcSet={base+"/media/rediseno/tecla-base-960.webp 960w, "+base+"/media/rediseno/tecla-base-1080.webp 1080w, "+base+"/media/rediseno/tecla-base.webp 1280w"} sizes="(max-width:850px) min(135vw,710px), min(75vw,1240px)" width="1280" height="1024" alt="" fetchPriority="high" decoding="async"/>
+          <img src={base+"/media/rediseno/tecla-cap.webp"} srcSet={base+"/media/rediseno/tecla-cap-960.webp 960w, "+base+"/media/rediseno/tecla-cap-1080.webp 1080w, "+base+"/media/rediseno/tecla-cap.webp 1280w"} sizes="(max-width:850px) min(135vw,710px), min(75vw,1240px)" width="1280" height="1024" alt="" fetchPriority="high" decoding="async"/>
         </a>
       </div></header>
       <BrandCarousel/>
@@ -65,8 +65,8 @@ export default function Redesign(){
       </div></section>
       <Migration/>
       <More label="Preparar una consulta detallada"><Agreement kind={"rediseno"}/><More label="Decidí qué conservar y guardá tu plan"><Workshop layout={workshopStyle.sheet} id="rediseno"/></More></More>
-      <More label="Más dudas sobre el rediseño"><section><div className={s.grid}><div><p className={s.label}>Preguntas frecuentes</p><h2>Qué revisar antes de cambiar tu web.</h2>
-      <p>Para tu primera web, conocé el servicio de <a className={s.inline} href={base+"/diseno-web-autoadministrable/"}>diseño web para empresas</a> o compará <a className={s.inline} href={base+"/diseno-web-para-pymes/#presupuesto"}>precios de diseño web para pymes</a>.</p>
+      <More label="Preguntas frecuentes sobre rediseño web"><section><div className={s.grid}><div><p className={s.label}>Preguntas frecuentes</p><h2>Antes de contratar un rediseño web</h2>
+      <p>Si todavía no tenés sitio, conocé nuestro servicio de <a className={s.inline} href={base+"/diseno-web-autoadministrable/"}>diseño web para empresas</a>. Si vendés por internet, mirá cómo trabajamos con <a className={s.inline} href={base+"/desarrollo-tiendas-woocommerce/"}>tiendas WooCommerce</a>.</p>
       <a className={s.textLink} href={base+"/agencia-posicionamiento-seo/#prueba"}>Revisá qué páginas atraen consultas</a></div>
       <div>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section></More>
       <Contact/><Follow/></Intent>

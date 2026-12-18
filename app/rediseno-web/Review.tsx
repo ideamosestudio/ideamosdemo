@@ -1,4 +1,5 @@
 "use client";
+import {useReportWebVitals} from "next/web-vitals";
 import {buttonContact,contactDestination} from "../../lib/measurement";
 import {useEffect,useRef,useState} from "react";
 import {measure} from "../diseno-web-industrial/Journey";
@@ -17,7 +18,13 @@ const subjects:Record<string,string>={
  ia:"Me interesa que mis servicios se entiendan en Google y las búsquedas con IA.",
  casos:"Vi los proyectos de Ideamos y quiero cotizar un rediseño."
 };
+const reportVitals:Parameters<typeof useReportWebVitals>[0]=({name,value,rating})=>{
+ if(["LCP","CLS","INP"].includes(name)){
+   measure("vital",{metric_name:name,metric_value:Number(value.toFixed(4)),rating});
+ }
+};
 export function Follow(){
+ useReportWebVitals(reportVitals);
  const [section,set]=useState("");
  const {brief}=useIntent();
  useEffect(()=>{
@@ -132,11 +139,22 @@ export function Contact(){
  <Check key={draft.revision} onResult={report=>edit({report})}/></div>
  <div id="consulta-web" className={s.finale}><div className={s.wrap}>
  <div><h2>¿Qué te gustaría <em>vender más?</em></h2><p>Pasanos tu web y contanos qué servicio o producto querés impulsar. Te orientamos sobre qué cambiar, qué conservar y cuánto puede costar.</p></div>
- <form onSubmit={e=>e.preventDefault()}>
- <label htmlFor="web">Dirección de tu web</label>
- <input id="web" placeholder="tuempresa.com.ar" type="text" autoComplete="url" inputMode="url" maxLength={400} value={url} aria-invalid={state==="invalid"} onChange={e=>{try{edit({raw:e.target.value,url:clean(e.target.value)})}catch{edit({raw:e.target.value,url:""})}status("idle");result(undefined)}} required/>
- {state==="invalid"&&<p role="alert">Revisá la dirección. Por ejemplo, ideamos.com.ar</p>}
- <button className={s.cta} type="button" onClick={e=>{if(url&&!site){status("invalid");return}e.currentTarget.form?.dispatchEvent(new Event("ideamos-contacto",{bubbles:true}));measure("contact_intent",{area:"revision",method:"whatsapp",report:report?1:0});e.currentTarget.dispatchEvent(new Event("ideamos-contacto",{bubbles:true}));buttonContact("rediseno");window.location.assign(contactDestination(wa(message)))}}>Quiero que revisen mi web</button>
+ <form noValidate onSubmit={e=>{
+   e.preventDefault();
+   if(url&&!site){
+     status("invalid");
+     e.currentTarget.querySelector<HTMLInputElement>("#web")?.focus();
+     return;
+   }
+   e.currentTarget.dispatchEvent(new Event("ideamos-contacto",{bubbles:true}));
+   measure("contact_intent",{area:"revision",method:"whatsapp",report:report?1:0});
+   buttonContact("rediseno");
+   window.location.assign(contactDestination(wa(message)));
+ }}>
+ <label htmlFor="web">Dirección de tu web (opcional)</label>
+ <input id="web" placeholder="tuempresa.com.ar" type="text" autoComplete="url" inputMode="url" maxLength={400} value={url} aria-invalid={state==="invalid"} onChange={e=>{try{edit({raw:e.target.value,url:clean(e.target.value)})}catch{edit({raw:e.target.value,url:""})}status("idle");result(undefined)}} aria-describedby={state==="invalid"?"web-error":undefined}/>
+ {state==="invalid"&&<p id="web-error" role="alert">Revisá la dirección. Por ejemplo, ideamos.com.ar</p>}
+ <button className={s.cta} type="submit">Quiero que revisen mi web</button>
  <small>Se abre WhatsApp{draft.report?" con tu autoevaluación":""}. Vos decidís si enviás el mensaje.</small>
  <details className={s.advanced}><summary>Opciones avanzadas</summary>
  <p className={s.label}>Diagnóstico móvil</p>
@@ -175,12 +193,13 @@ export function QuickReview(){
  e.preventDefault();
  let url;
  try{url=clean(String(new FormData(e.currentTarget).get("site")))}catch{show(true);return}
+ e.currentTarget.dispatchEvent(new Event("ideamos-contacto",{bubbles:true}));
  measure("contact_intent",{area:"portada",method:"whatsapp"});
  buttonContact("rediseno");window.location.assign(contactDestination(wa("Hola, Ideamos. Quiero rediseñar "+url+". ¿Podemos revisar qué conviene cambiar y qué mantener?"+brief.replace(" Mi web es "+draft.url+"\n",""))))
  }}>
  <label htmlFor="site">¿Qué web te gustaría renovar?</label>
- <div><input type="text" name="site" id="site" value={draft.raw} autoComplete="url" inputMode="url" required maxLength={400} placeholder="tuempresa.com.ar" aria-invalid={error&& !draft.url} onChange={e=>{show(false);try{edit({raw:e.target.value,url:clean(e.target.value)})}catch{edit({raw:e.target.value,url:""})}}}/><button type="submit" aria-label="Quiero renovar mi web por WhatsApp">Quiero renovar mi web</button></div>
- {error&&!draft.url&&<small role="alert">Revisá el dominio. Por ejemplo, ideamos.com.ar</small>}
+ <div><input type="text" name="site" id="site" value={draft.raw} autoComplete="url" inputMode="url" required maxLength={400} placeholder="tuempresa.com.ar" aria-describedby={error&&!draft.url?"site-error":undefined} aria-invalid={error&& !draft.url} onChange={e=>{show(false);try{edit({raw:e.target.value,url:clean(e.target.value)})}catch{edit({raw:e.target.value,url:""})}}}/><button type="submit" aria-label="Quiero renovar mi web por WhatsApp">Quiero renovar mi web</button></div>
+ {error&&!draft.url&&<small id="site-error" role="alert">Revisá el dominio. Por ejemplo, ideamos.com.ar</small>}
  <a href="#revision">Hacer la autoevaluación</a>
  </form>
 }

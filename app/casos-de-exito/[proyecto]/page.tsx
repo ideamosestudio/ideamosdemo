@@ -182,8 +182,8 @@ export default async function Page(props: Props) {
               <h2>
                 De «Contactanos» a «Solicitar presupuesto».
               </h2>
-              <a href={asset("/rediseno-web/?caso=" + p.slug + "#redmix")}>
-                Ver también la versión móvil
+              <a href={asset("/rediseno-web/#redmix")}>
+                Ver el antes y después del rediseño web
               </a>
             </div>
           </article>
