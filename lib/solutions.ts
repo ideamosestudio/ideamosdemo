@@ -10,8 +10,8 @@ export type Solution={
 export const solutions:Solution[]=[
 {
  slug:"diseno-web-para-pymes",art:"pymes",parent:"web",title:"Diseño web",accent:"para pymes",
- description:"Compará precios en pesos para una página web, un sitio de empresa o una tienda online. Mirá ejemplos y pedí presupuesto para tu pyme por WhatsApp.",
- opening:"¿Cuántos audios mandás para explicar lo que hacés?",intro:"Diseñamos tu web para que quien llega desde Google o Instagram vea tus trabajos, pida presupuesto o compre, incluso cuando tu negocio está cerrado.",action:"Cotizar mi web",
+ description:"Diseño de páginas web para pymes en Argentina. Compará planes en pesos, mirá trabajos reales y pedí un presupuesto para tu empresa o tienda online.",
+ opening:"¿Cuántos audios mandás para explicar lo que hacés?",intro:"Creamos páginas web que muestran por qué elegirte. Quien llega desde Google o Instagram puede ver tus trabajos, pedir presupuesto o comprar a cualquier hora.",action:"Cotizar mi web",
  demo:"¿Qué te preguntan seguido?",prompt:"Mirá cómo podemos convertir una pregunta suelta en un pedido que ya podés cotizar.",
  options:[
  ["¿Llegan a mi zona?","Una página para el servicio principal","Mostramos dónde trabajás y pedimos los datos que necesitás para cotizar. Así podés responder con un presupuesto desde el primer contacto."],
@@ -24,18 +24,18 @@ export const solutions:Solution[]=[
  ["Una prueba con tu equipo","Antes de publicar, hacé un pedido desde el celular. Revisamos juntos si quien lo recibe tiene los datos para cotizar."]
  ],
  cases:[
-  ["maguimel","Textil Maguimel","Un colegio necesita uniformes. Una fábrica, ropa de trabajo. Cada uno encuentra su línea y cómo pedir prendas a medida.","https://textilmaguimel.com.ar/"],
-  ["bogan","Bogan Sukaldeak","Antes de hablar de materiales, el visitante recorre cocinas ya instaladas y puede pedir una propuesta para su espacio.","https://ideamos.ar/bogan/"],
-  ["aquapuel","Aquapuel","Una familia y una oficina consumen cantidades distintas de agua. Los formatos de bidón ayudan a elegir qué pedir.","https://ideamosestudio.github.io/aquapuel/"],
+  ["maguimel","Textil Maguimel","Separamos uniformes escolares y ropa de trabajo para que cada comprador llegue a las prendas que necesita y consulte por su pedido.","https://textilmaguimel.com.ar/"],
+  ["bogan","Bogan Sukaldeak","Mostramos cocinas instaladas para que el cliente pueda señalar qué estilo le gusta al pedir una propuesta para su casa.","https://ideamos.ar/bogan/"],
+  ["aquapuel","Aquapuel","Ordenamos los formatos de bidón para que tanto una familia como una oficina puedan elegir qué pedir.","https://ideamosestudio.github.io/aquapuel/"],
   ["grosz-training-web","Grosz Training","Quien busca entrenamiento puede comparar planes y entender el método antes de escribirle al entrenador.","https://estudioideamos.github.io/grosz-training-web/"],
-  ["mayorista-2020","Mayorista 2020","¿Cómo compro y dónde retiro? Las modalidades de compra y las sucursales orientan la consulta por WhatsApp.","https://estudioideamos.github.io/mayorista-2020/"],
+  ["mayorista-2020","Mayorista 2020","Reunimos condiciones de compra y sucursales para que el cliente sepa dónde retirar antes de escribir por WhatsApp.","https://estudioideamos.github.io/mayorista-2020/"],
   ["sphere-design","Sphere Design","Un estudio de arquitectura puede comparar un render, una película y una experiencia inmersiva antes de pedir una cotización.","https://estudioideamos.github.io/sphere-design/"]
  ],
  context:"Seis negocios. Seis maneras de vender.",faq:[
  ["¿Cuánto cuesta una web para una pyme?",`En Ideamos, una página para un servicio cuesta desde ${planPrices[0].price}, una web de hasta cuatro páginas desde ${planPrices[1].price} y una tienda online desde ${planPrices[2].price}. Los precios son en pesos argentinos. Cotizamos aparte el dominio, el alojamiento y el soporte.`],
  ["¿Cuánto tarda y qué puede demorar la publicación?","El plazo depende de cuántas páginas haya que preparar y de si hay que cargar productos o conectar pagos. Antes de empezar acordamos las fechas de entrega y quién aprueba los contenidos."],
  ["¿Voy a poder cambiar precios y fotos?","Las tiendas incluyen un panel para editar productos. Si querés hacer cambios frecuentes en una web de servicios, pedinos que incluyamos la edición de esas secciones en la propuesta."],
- ["¿Puedo empezar con una sola página?","Sí. Si ofrecés un servicio claro, podemos concentrar presentación, ejemplos y contacto en una página. Dejamos previstas las direcciones de futuras secciones."],
+ ["¿Me alcanza con una página para empezar?","Sí. Si ofrecés un servicio claro, podemos concentrar presentación, ejemplos y contacto en una página. Dejamos previstas las direcciones de futuras secciones."],
  ["¿Sirve si ya vendo por Instagram?","Sí. Podés compartir un enlace estable con condiciones, zonas y ejemplos, y mantener la conversación en WhatsApp o Instagram."],
  ["¿Qué pasa si ya tengo una web?","Revisamos qué páginas reciben visitas y qué consultas generan. A veces alcanza con mejorar una ficha o el formulario. Si hace falta migrar, definimos las redirecciones."]
  ],close:"¿Qué trabajo querés mostrar?",related:["seo","sistemas"]

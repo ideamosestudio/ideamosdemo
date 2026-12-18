@@ -1,3 +1,4 @@
+import {planPrices} from "../../lib/plan-prices";
 import LandingSignals from "../../components/LandingSignals";
 import CampaignReview from "./CampaignReview";
 import Front from "./Front";
@@ -25,6 +26,7 @@ import {testimonials} from "../../lib/testimonials";
 import Example from "./Example";
 import {Logos,Comparison,Advisor,PreviewEditor} from "./PymeTools";
 import {Needs,Discovery} from "./PymeStory";
+import {PymeSelection,GuidedBudget} from "./PymeSelection";
 import PymeGallery from "./PymeGallery";
 import PymePlans,{Voices,PymeContact} from "./PymePlans";
 import s from "./page.module.css";
@@ -43,11 +45,12 @@ async function getService({params}:Props){
 }
 export async function generateMetadata(props:Props){
  const {data,name,path}=await getService(props);
- return createPageMetadata({title:(({pymes:"Diseño web para pymes y empresas · Precios",salud:"Diseño web para médicos y clínicas · Turnos online",inmobiliarias:"Diseño web para inmobiliarias · Buscador y Tokko",sistemas:"Software a medida para empresas en Argentina",ia:"Automatización de procesos con IA para empresas",seo:"Agencia de posicionamiento web SEO en Argentina",ads:"Agencia de Google Ads en Argentina · Simulador",woocommerce:"Desarrollo de tiendas WooCommerce en Argentina"} as Record<string,string>)[data.art]??name)+" | Ideamos",description:data.description,path,image:"/media/servicios/"+data.art+".jpg",imageAlt:name+" · Ideamos"});
+ return createPageMetadata({title:(({pymes:"Diseño web para pymes en Argentina · Precios",salud:"Diseño web para médicos y clínicas · Turnos online",inmobiliarias:"Diseño web para inmobiliarias · Buscador y Tokko",sistemas:"Software a medida para empresas en Argentina",ia:"Automatización de procesos con IA para empresas",seo:"Agencia de posicionamiento web SEO en Argentina",ads:"Agencia de Google Ads en Argentina · Simulador",woocommerce:"Desarrollo de tiendas WooCommerce en Argentina"} as Record<string,string>)[data.art]??name)+" | Ideamos",description:data.description,path,image:"/media/servicios/"+data.art+".jpg",imageAlt:name+" · Ideamos"});
 }
 export default async function Landing(props:Props){
  const {data:d,name,path}=await getService(props);
  const pyme=d.art==="pymes";
+ const Provider=pyme?PymeSelection:Fragment;
  const story=pyme?null:editorial[d.art as Service];
  const voice=story&&!["seo","ia"].includes(d.art)?testimonials[story.voice]:null;
  const reading:Record<string,string[]> = {
@@ -61,7 +64,7 @@ export default async function Landing(props:Props){
  };
  const parent=serviceLinks[d.parent];
  const nextStep = {
-   pymes:"Contanos qué vendés y en qué zona. Te recomendamos un plan y te detallamos el precio, los plazos y los gastos mensuales.",
+   pymes:"Contanos qué vendés y dónde trabajás. Te proponemos cómo empezar, cuánto invertir y cuándo podrías publicar.",
    inmobiliarias:"Contanos qué sistema usás y dónde publicás. Revisamos si podés mantener las fichas al día desde un solo lugar.",
    salud:"Contanos si usás una agenda online, teléfono o WhatsApp. Te proponemos un recorrido para elegir especialidad y reservar. No incluyas datos de pacientes.",
    woocommerce:"Pasá el enlace a un producto y contanos qué pasa al elegir una variante, pagar o calcular el envío.",
@@ -95,9 +98,9 @@ export default async function Landing(props:Props){
        <div><img width="1100" height="620" src={base+"/portfolio/assets/thumbLarge-"+key+".webp"}
         srcSet={base+"/portfolio/assets/thumb-"+key+".webp 480w, "+base+"/portfolio/assets/thumbLarge-"+key+".webp 1100w"}
         sizes="(max-width:800px) 86vw, (min-width:1400px) 600px, 42vw" loading="lazy" decoding="async" alt={"Portada de "+project}/></div>
-       {pyme&&<small className={s.caseLabel}>{["Uniformes por rubro","Proyectos a medida","Pedidos recurrentes","Comparar planes","Compra mayorista","Servicios visuales"][n]}</small>}
+       {pyme&&<h3 className={s.outcome}>{["Encontrar la línea correcta","Pedir un diseño a medida","Elegir el formato de entrega","Comparar planes","Organizar el retiro","Elegir un servicio"][n]}</h3>}
        {story&&<small className={s.caseLabel}>{key.includes("brief")||key.includes("app-form")?"Herramienta de Ideamos":d.art==="inmobiliarias"?"Propuesta de Ideamos":d.art==="ia"?"Proceso para evaluar":d.art==="ads"?"Página de destino":d.art==="seo"?"Arquitectura de contenidos":"Proyecto web"}</small>}
-       <h3>{key==="dra-vanesa-klimaszewski"&&<img className={s.doctor} loading="lazy" src={base+"/media/servicios/vanesa.webp"} width="60" height="60" alt=""/>}{project}</h3><p>{text}</p>
+       {pyme?<small className={s.caseLabel}>{project}</small>:<h3>{key==="dra-vanesa-klimaszewski"&&<img className={s.doctor} loading="lazy" src={base+"/media/servicios/vanesa.webp"} width="60" height="60" alt=""/>}{project}</h3>}<p>{text}</p>
        {key==="exelsia-sistema"&&<p className={s.caseNote}><b>Qué mirar</b> · Cómo se relaciona la documentación de cada operación con su cliente y qué información debe quedar detrás del acceso privado.</p>}
        {key==="29bis-cotizador"&&<p className={s.caseNote}><b>Probá el cotizador</b> · Mantené el papel y el formato, cambiá la tirada y compará el total antes de adjuntar un archivo.</p>}
       </a>)}
@@ -135,9 +138,9 @@ export default async function Landing(props:Props){
  const order:(keyof typeof blocks)[]=["edition","example","voice","process"];
  return <>
   <SiteHeader solid/>
-  <PageStructuredData name={name} path={path} description={d.description} serviceType={name} parent={{name:parent.label,path:parent.href}}/>
+  <PageStructuredData name={name} path={path} description={d.description} serviceType={name} audience={pyme?"Pequeñas y medianas empresas en Argentina":undefined} plans={pyme?planPrices:undefined} parent={{name:parent.label,path:parent.href}}/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faq).replace(/</g,"\\u003c")}}/>
-  <main id="inicio" data-landing={d.slug} data-native-scroll data-service={d.art} className={s.page}>
+  <Provider><main id="inicio" data-landing={d.slug} data-native-scroll data-service={d.art} className={s.page}>
       <LandingSignals url={contact}/>
    <ServiceEvents art={d.art}/>
    <header className={s.hero}>
@@ -159,8 +162,9 @@ export default async function Landing(props:Props){
      <div>
       <p className={s.label}>{story?({ia:"Operaciones · IA",salud:"Salud digital",woocommerce:"Comercio electrónico",inmobiliarias:"Sector inmobiliario",sistemas:"Software de gestión",ads:"Publicidad en buscadores",seo:"Búsqueda orgánica"})[d.art as Service]:"Ideamos · Diseño web en Argentina"}</p>
       <h1>{d.title} <em>{d.accent}</em></h1>
+      {pyme&&<strong className={s.promise}>Tu próximo cliente ya te está buscando.</strong>}
       <p>{d.intro}</p>
-      <div className={s.actions}><a className={s.cta} href={pyme?contact:"#propuesta-inicial"}>{pyme?"Cotizar por WhatsApp":actions[d.art as Service]}</a><a href={d.art==="pymes"?"#presupuesto":"#prueba"}>{d.art==="pymes"?"Ver precios":story?.label}</a></div>
+      <div className={s.actions}><a className={s.cta} href={pyme?contact:"#propuesta-inicial"}>{pyme?"Quiero cotizar mi web":actions[d.art as Service]}</a><a href={d.art==="pymes"?"#presupuesto":"#prueba"}>{d.art==="pymes"?"Ver precios":story?.label}</a></div>
      </div>
     </div>
     {story&&<CoverDemo art={d.art}/>}
@@ -169,8 +173,8 @@ export default async function Landing(props:Props){
    <nav className={s.toc} aria-label="Accesos de la página">{pyme?<><a href="#presupuesto">Precios</a><a href="#proyectos">Ejemplos</a><a href="#clientes">Clientes</a><a href="#contacto-servicio">Cotizar</a></>:<><a href="#proyectos">Proyectos</a><a href="#inversion">Inversión</a><a href="#propuesta">Mi propuesta</a></>}</nav>
 
    {story&&<Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>}
-   {pyme?<><PymePlans/><More label="¿Qué plan me conviene?" hint="Respondé tres preguntas y calculá cuántas ventas cubrirían la inversión."><Advisor/></More>{work}<Voices/>
-     <More label="Cómo convertir visitas en consultas" hint="Probá cómo llegaría un pedido de presupuesto a tu WhatsApp."><More label="Cuándo conviene invertir en una web"><Needs/></More>
+   {pyme?<><PymePlans/><GuidedBudget/><More label="Calculá cuántas ventas cubren la inversión"><Advisor/></More>{work}<Voices/>
+     <More label="Cómo convertir visitas en consultas" hint="Probá cómo llegaría un pedido de presupuesto a tu WhatsApp."><Needs/>
      <More label="De una pregunta a un pedido de presupuesto">{example}</More><More label="Cómo te encuentran en Google"><Discovery/></More></More><More label="Cómo diseñamos y actualizamos tu web" hint="Conocé el proceso y probá editar un servicio en vivo."><More label="Cómo armamos tu web">{method}</More><More label="Probá cómo actualizarías tu web"><PreviewEditor/></More></More></>:<>
      {blocks.decision}{blocks.lab}{blocks.work}
      <More label="Cómo trabajamos">
@@ -192,10 +196,10 @@ export default async function Landing(props:Props){
      srcSet={base+"/media/portadas/pedido-pyme-950.webp 950w, "+base+"/media/portadas/pedido-pyme.webp 1750w"}
      sizes="100vw" alt="" width="1750" height="700" loading="lazy" decoding="async"/>}
     <div className={s.wrap}>
-    <div className={s.heading}><div><h2>{pyme?<>¿Hablamos de <em>tu negocio?</em></>:d.close}</h2><p>{nextStep}</p></div>{pyme?<PymeContact/>:<a className={s.cta} href={contact}>Consultar por WhatsApp</a>}</div>
+    <div className={s.heading}><div><h2>{pyme?<>Vos ocupate de tu negocio. <em>Nosotros, de que te conozcan.</em></>:d.close}</h2><p>{nextStep}</p></div>{pyme?<PymeContact/>:<a className={s.cta} href={contact}>Consultar por WhatsApp</a>}</div>
     <nav aria-label="Servicios relacionados">{related.map(item=><a key={item.slug} href={base+"/"+item.slug+"/"}>{item.title} {item.accent}</a>)}</nav>
    </div></section>
-  </main>
+  </main></Provider>
   <SharedFooter/>
  </>;
 }

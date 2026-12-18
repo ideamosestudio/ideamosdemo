@@ -140,3 +140,15 @@
  .tools .quiz select,.tools .receipt select{padding-inline:8px}
  .editor :is(h3,p,span,small),.tools :is(h2,p,small){text-align:left!important;margin-inline:0!important}
 }
+.needs>div{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:7%}
+.needs .challenges{margin-top:24px}
+.needs .challenges button{display:flex;width:100%;text-align:left;align-items:center;background:none;color:#d1cdca;border:0;border-bottom:1px solid #ffffff38;padding:19px 0;font:800 clamp(18px,1.5vw,24px)/1.25 var(--face);cursor:pointer}
+.needs .challenges button[aria-pressed=true]{border-color:#ff7b2a;color:#ff9656}
+.needs .answer{position:relative;isolation:isolate;overflow:hidden;padding:clamp(25px,3vw,50px);min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;align-items:start;border-radius:16px;background:#0a0908}
+.needs .answer img,.needs .answer:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.needs .answer:before{content:"";z-index:-1;background:linear-gradient(transparent,#000b 43%,#060504f5)}
+.needs .answer h3{font:800 clamp(28px,2.5vw,44px)/1.1 var(--face);letter-spacing:-.024em;color:#fff}
+.needs .answer p{margin:14px 0;color:#eee;font:17px/1.5 Arial}
+.needs .answer a{color:#ff9c5a;font:800 17px var(--face);text-decoration:underline;text-underline-offset:6px;min-height:44px}
+@media(max-width:800px){.needs>div{grid-template-columns:1fr;gap:26px}.needs .answer{min-height:385px}.needs .challenges button{padding:15px 0}}
+@media(prefers-reduced-motion:no-preference){.needs .answer img{animation:focusArt .65s ease-out}@keyframes focusArt{from{opacity:.1;transform:scale(1.05)}}}

@@ -563,3 +563,25 @@
  .page[data-service=pymes]>details[data-deeper]>summary:after{width:34px;height:34px;font-size:23px}
  .page[data-service=pymes]>details[data-deeper] details[data-deeper]>summary{padding-block:18px}
 }
+.page[data-service=pymes] .hero .wrap .promise{margin-top:26px;color:white;font:800 clamp(21px,1.8vw,29px)/1.2 var(--face);letter-spacing:-.026em;text-wrap:balance}
+.page[data-service=pymes] .hero .wrap .promise+p{margin-top:12px;color:#dfdcda;max-width:45ch;font:clamp(17px,1.32vw,21px)/1.5 Arial}
+.page[data-service=pymes] .hero .wrap .actions{margin-top:26px}
+.page[data-service=pymes] .moreCases .pair a h3.outcome{margin-top:24px}
+.page[data-service=pymes] .moreCases .pair a small.caseLabel{margin-top:12px;color:#ff975a}
+.page[data-service=pymes] .end .heading h2{font-size:clamp(34px,3.45vw,58px);line-height:1.08}
+.page[data-service=pymes] .end .heading p{font-size:17px}
+.page[data-service=pymes] .end .heading>div:last-child{padding:clamp(20px,2vw,32px);background:#100e0cdb;border:1px solid #ffffff30;border-radius:18px}
+@media(max-width:800px){
+ .page[data-service=pymes] .hero .wrap .promise+p{font-size:16px}
+ .page[data-service=pymes] .hero .wrap .promise{margin-top:18px}
+ .page[data-service=pymes] .end .heading>div:last-child{padding:20px 16px}
+ .page[data-service=pymes] .end .heading .cta{padding-inline:10px;font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .shop>div:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 63% 59%,#ffa14450,transparent 29%),radial-gradient(ellipse at 33% 73%,#fff5a735,transparent 20%);mix-blend-mode:screen;animation:storeLight 2.8s ease-out both}
+ @keyframes storeLight{0%,28%{opacity:0}46%{opacity:1}100%{opacity:.09}}
+ @supports (animation-timeline:view()){
+  .page[data-service=pymes] .hero .wrap>div{animation:storyExit linear both;animation-timeline:view();animation-range:exit 0% exit 95%}
+  @keyframes storyExit{to{translate:0 -6%;opacity:.58}}
+ }
+}

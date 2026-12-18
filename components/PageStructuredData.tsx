@@ -13,6 +13,7 @@ type PageStructuredDataProps = {
   servicePath?:string;
   reviewed?: string;
   audience?: string;
+  plans?: readonly {name:string;detail:string;price:string}[];
   parent?: {name:string;path:`/${string}`};
 };
 
@@ -27,6 +28,7 @@ export default function PageStructuredData({
   workImage,
   reviewed,
   audience,
+  plans,
   parent,
 }: PageStructuredDataProps) {
   const url = `${SITE_URL}${path}`;
@@ -83,6 +85,14 @@ export default function PageStructuredData({
       "@id": `${url}#service`,
       name,
       serviceType,
+      ...(plans ? {hasOfferCatalog:{
+        "@type":"OfferCatalog", name:"Planes de diseño web para pymes",
+        itemListElement:plans.map(plan=>({
+          "@type":"Offer",
+          itemOffered:{"@type":"Service",name:plan.name,description:plan.detail},
+          priceSpecification:{"@type":"PriceSpecification",minPrice:Number(plan.price.replace(/[^0-9]/g,"")),priceCurrency:"ARS"}
+        }))
+      }} : {}),
       ...(audience ? {audience:{"@type":"BusinessAudience",audienceType:audience}} : {}),
       description,
       url,

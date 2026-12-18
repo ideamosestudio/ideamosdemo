@@ -565,3 +565,14 @@
 .studio[data-studio=pymes] .examples summary{padding-block:16px;line-height:1.4}
 .studio[data-studio=pymes] .tabs button{min-height:44px}
 .studio[data-studio=pymes] .copy h2{letter-spacing:-.04em;line-height:1.055}
+.studio[data-studio=pymes]{background:#141312}
+.studio[data-studio=pymes] .spread{display:block;padding-block:clamp(42px,5vw,80px)}
+.studio[data-studio=pymes] .copy{display:grid;grid-template-columns:1fr auto;gap:12px 48px;align-items:center;max-width:none;width:100%}
+.studio[data-studio=pymes] .copy :is(h2,p,.label){margin:0;grid-column:1}
+.studio[data-studio=pymes] .copy h2{font-size:clamp(32px,3vw,48px)}
+.studio[data-studio=pymes] .copy p{max-width:52ch}
+.studio[data-studio=pymes] .copy button.action{grid-column:2;grid-row:1/4;margin:0}
+@media(max-width:800px){
+ .studio[data-studio=pymes] .copy{grid-template-columns:1fr}
+ .studio[data-studio=pymes] .copy button.action{grid-column:1;grid-row:auto;margin-top:12px;justify-self:start}
+}

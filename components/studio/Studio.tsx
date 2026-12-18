@@ -66,7 +66,7 @@ const commercialCopy:Record<string,[string,string]>={
   "empresas-de-ingenieria":["¿Qué proyectos buscás?","Contanos qué servicios querés ofrecer y qué experiencia necesita ver quien va a contratarte."],
   "proveedores-industriales":["¿Cómo te hacen un pedido?","Veamos qué filtros necesita tu catálogo para que el comprador encuentre la pieza y consulte por precio y stock."],
   logistica:["¿Qué servicios querés cotizar?","Elegí qué tipos de envío atendés y cómo querés recibir las consultas."],
-  pymes:["¿Cuánto cuesta una web para tu pyme?","Contanos qué tenés hoy y qué necesitás publicar. Te orientamos sobre el tipo de web y la inversión inicial."],
+  pymes:["¿Qué plan te conviene?","Contanos cómo vendés. Te sugerimos una opción y preparamos tu consulta para que la revises antes de enviarla."],
   inmobiliarias:["¿Buscás visitas o tasaciones?","Definamos cómo pasar de una ficha a una visita y cómo recibir consultas de propietarios."],
   salud:["¿Cómo van a pedir turno?","Contanos cómo organizás la atención y qué debería poder resolver cada paciente desde el celular."],
   woocommerce:["¿Cómo querés vender online?","Elegí el tamaño de tu catálogo y contanos cómo cobrás y entregás los pedidos."],
@@ -77,7 +77,12 @@ const commercialCopy:Record<string,[string,string]>={
 };
 const isDemo = (id: string) =>
   id.includes("demo") || ["aurea-propiedades", "ideamos-inmobiliarias-app"].includes(id);
-export default function Studio({ topic, context = topic }: { topic: string; context?: string }) {
+export default function Studio({ topic, context = topic, selectedPlan, onProposal }: {
+  topic: string; context?: string; selectedPlan?: number|null;
+  onProposal?: (index:number|null,summary:string)=>void;
+}) {
+  const appliedPlan=useRef<number|null>(null);
+  const guided=topic==="pymes"&&!!onProposal;
   const [second, pick] = useState(topic === "rediseno");
   const viewer = useRef<HTMLDialogElement>(null);
   const [view, setView] = useState<"web" | "mobile" | null>(null);
@@ -274,6 +279,11 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
     error(false);
     if (next) {
       track("propuesta_inicial");
+      if(onProposal){
+        const index=plan?planPrices.findIndex(p=>p.name===plan.name):-1;
+        appliedPlan.current=index>=0?index:null;
+        onProposal(appliedPlan.current,[solution,...choices].join("\n"));
+      }
       if(dialog.current?.closest("main[data-landing]"))signal("propuesta_vista",{pagina:topic,plan:plan?.name||"a medida"});
     }
     requestAnimationFrame(() => {
@@ -287,7 +297,7 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
         <div className={s.ambient} aria-hidden="true" style={{backgroundColor:tint}}/>
         <div className={s.copy}>
           {commercialCopy[context]?<>
-            <span className={s.label}>Tu presupuesto</span>
+            <span className={s.label}>{guided?"Propuesta personalizada":"Tu presupuesto"}</span>
             <h2>{commercialCopy[context][0]}</h2>
             <p>{commercialCopy[context][1]}</p>
           </>:<>
@@ -335,13 +345,22 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
             className={s.action}
             aria-haspopup="dialog"
             onClick={() => {
+              if(guided && selectedPlan!==undefined && appliedPlan.current!==selectedPlan){
+                appliedPlan.current=selectedPlan;
+                choose((selectedPlan??0)>=2?"woocommerce":"pymes");
+                setScope((selectedPlan??0)%2);
+                result(false);
+                move(0);
+                include(false);
+                setEdit(undefined);
+              }
               track("abrir_propuesta");
               dialog.current?.showModal();
             }}
           >
             Armar mi presupuesto
           </button>
-          {topic !== "rediseno" && commercialCopy[context]&&<div className={s.examples}>
+          {!guided && topic !== "rediseno" && commercialCopy[context]&&<div className={s.examples}>
             <span className={s.label}>{demo?"Demostración de Ideamos":"Ejemplo del portfolio de Ideamos"}</span>
           <div className={s.tabs} role="group" aria-label="Ver otro ejemplo">
             {[a, b].map((x, i) => (
@@ -353,7 +372,7 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
             <details key={key}><summary>Qué resolvimos en {name}</summary><p>{story}</p></details>
           </div>}
         </div>
-        {topic !== "rediseno" && <button type="button" className={s.stage} aria-label={"Ampliar vista de "+name} aria-haspopup="dialog" onClick={()=>{
+        {!guided && topic !== "rediseno" && <button type="button" className={s.stage} aria-label={"Ampliar vista de "+name} aria-haspopup="dialog" onClick={()=>{
           setView(mobile && window.matchMedia("(max-width:760px)").matches ? "mobile" : "web");
           viewer.current?.showModal();
         }}>
