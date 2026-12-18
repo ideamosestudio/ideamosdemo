@@ -19,5 +19,5 @@ test('fichas de producto amplía variantes sin cambiar URL ni publicación', asy
   const xml = await readFile(new URL('../out/sitemap.xml', import.meta.url), 'utf8');
   const entry = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => m[1]).find(e => e.includes('/' + slug + '</loc>'));
   assert.match(entry, /<lastmod>2026-12-09<\/lastmod>/);
-  assert.doesNotMatch(xml, /\/precios\//);
+  assert.match(xml, /\/precios\//);
 });

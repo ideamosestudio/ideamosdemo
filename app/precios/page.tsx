@@ -1,38 +1,28 @@
 "use client";
 
 import {useState} from "react";
-import {planPrices} from "../../lib/plan-prices";
+import {plans,shared} from "./catalog";
 import {HomeClosingSections} from "../../components/SharedHomeSections";
 import SiteHeader from "../../components/SiteHeader";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import s from "./plans.module.css";
 
 const base=process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const plans=[
-  {
-    art:"cursor", goal:"Promocionar un servicio", scope:"Una sola página",
-    pitch:"Si hacés una campaña, llevá a tus clientes a una página que explique la oferta y les permita pedir precio en el momento.",
-    features:["Una página con diseño basado en una plantilla premium","Hasta 5 imágenes"]
-  },
-  {
-    art:"capas", goal:"Presentar mi empresa", scope:"Hasta 4 páginas",
-    pitch:"Dale a cada servicio su propio espacio. Así podés mostrar trabajos, responder dudas y recibir consultas más concretas.",
-    features:["Hasta 4 páginas con diseño a medida","Hasta 20 imágenes"]
-  },
-  {
-    art:"bolsa", goal:"Empezar a vender online", scope:"Hasta 10 categorías",
-    pitch:"Si tu catálogo tiene pocas categorías, podés vender online sin limitar la cantidad de productos que cargás en cada una.",
-    features:["Hasta 10 categorías con diseño a medida","Carrito y múltiples medios de pago","Administrá tu tienda y cargá productos sin límite"]
-  },
-  {
-    art:"carrito", goal:"Organizar un catálogo amplio", scope:"Hasta 40 categorías",
-    pitch:"Cuando vendés muchas líneas de productos, separarlas en categorías ayuda a tus clientes a encontrar lo que buscan y completar la compra.",
-    features:["Hasta 40 categorías con diseño a medida","Carrito y múltiples medios de pago","Administrá tu tienda y cargá productos sin límite"]
-  }
-].map((item,i)=>({...item,...planPrices[i]}));
-
-const shared=["Diseño adaptable a celulares y computadoras","Formulario de contacto y WhatsApp","Enlaces a redes sociales y Google Maps","Animaciones de textos e imágenes y optimización de velocidad"];
 const chat=(text:string)=>"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text);
+
+const symbols=[
+  <path key="service" d="M5 13h5L24 6v19l-14-6H5a3 3 0 0 1 0-6ZM10 13v6m-4 0 3 8h5l-3-7M27 12q4 3 0 7"/>,
+  <path key="company" d="M3 28h26M6 28V8l13-4v24m0-16 7 2v14M10 12h1m3 0h1m-5 5h1m3 0h1m-5 5h1m3 0h1"/>,
+  <path key="store" d="M6 11h20l2 17H4Zm5 3V9a5 5 0 0 1 10 0v5M13 21l2 2 5-5"/>,
+  <path key="catalog" d="m3 10 13-6 13 6-13 6Zm0 6 13 6 13-6M3 22l13 6 13-6"/>
+];
+
+function Engraving({variant}:{variant:number}){
+  return <svg className={s.engraving} viewBox="0 0 260 180" aria-hidden="true" fill="none" stroke="currentColor">
+    {Array.from({length:38},(_,i)=><rect key={i} x="60" y="-42" width="190" height="164" rx={18+variant*11}
+      transform={`translate(${i*1.45} ${i*1.9}) rotate(${-42+i*(1.8+variant*.42)} 155 40)`}/>)}
+  </svg>;
+}
 
 export default function PricesPage(){
  const [choice,choose]=useState(0);
@@ -44,10 +34,10 @@ export default function PricesPage(){
        <div className={s.intro}>
          <div><p className={s.label}>Diseño web y tiendas online</p>
          <h1>¿Cuánto cuesta <em>una web?</em></h1></div>
-         <p>Precios finales en pesos argentinos. Elegí un plan para ver qué incluye.</p>
+         <p>Precios finales en pesos argentinos (ARS). Elegí un plan para ver qué incluye.</p>
        </div>
        <div className={s.lineup}>
-         {plans.map((plan,i)=><article key={plan.art}>
+         {plans.map((plan,i)=><article id={plan.art} key={plan.art}>
            <div className={s.art}>
              <img src={base+"/media/precios/"+plan.art+".webp"} width="700" height="540" alt="" decoding="async"/>
            </div>
@@ -65,14 +55,28 @@ export default function PricesPage(){
          <p className={s.label}>Compará los planes</p>
          <h2>¿Qué querés lograr?</h2>
          <div className={s.goals} role="group" aria-label="Elegí tu objetivo">
-           {plans.map((plan,i)=><button key={plan.name} aria-pressed={choice===i} aria-controls="alcance" onClick={()=>choose(i)}>{plan.goal}</button>)}
+           {plans.map((plan,i)=><button key={plan.name} aria-pressed={choice===i} aria-controls="alcance" onClick={()=>choose(i)}>
+             <svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" fill="none">{symbols[i]}</svg>
+             {plan.goal}
+             <span aria-hidden="true"/>
+           </button>)}
          </div>
        </div>
        <div id="alcance" className={s.target} tabIndex={-1} aria-live="polite" aria-atomic="true">
-         <div key={choice} className={s.sheet}>
-           <div><h3>{selected.name}</h3><strong>Desde {selected.price}</strong></div>
-           <p>{selected.pitch}</p>
-           <ul>{[...selected.features,...shared].map(text=><li key={text}>{text}</li>)}</ul>
+         <div className={s.sheet}>
+           {plans.map((plan,i)=><div key={plan.art} data-selected={i===choice} className={s.content}>
+           <div className={s.mast}>
+             <Engraving variant={i}/>
+             <h3>{plan.name}</h3>
+             <div className={s.rate}>Desde <strong>{plan.price}</strong> ARS</div>
+           </div>
+           <p>{plan.pitch}</p>
+           <ul>{plan.features.map(text=><li key={text}>{text}</li>)}</ul>
+           </div>)}
+           <details>
+             <summary>Incluido en todos los planes</summary>
+             <ul>{shared.map(text=><li key={text}>{text}</li>)}</ul>
+           </details>
            <a href={chat("Hola, Ideamos. Me interesa el plan "+selected.name+" para "+selected.goal.toLowerCase()+". ¿Me pasan un presupuesto y el plazo de entrega?")}>Cotizar por WhatsApp</a>
          </div>
        </div>

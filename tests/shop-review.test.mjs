@@ -33,7 +33,7 @@ test('ecommerce review preserves original sections and stays outside indexing', 
   for (const path of ['index.html','sitemap.xml','blog/index.html','llms.txt','llms-full.txt']) {
     assert.doesNotMatch(await read(path), /\/revision\/tiendas-online\//);
   }
-  assert.doesNotMatch(await read('sitemap.xml'), /\/precios\//);
+  assert.match(await read('sitemap.xml'), /\/precios\//);
 });
 
 test('design review has its own sharing metadata, not inherited home metadata', async () => {
