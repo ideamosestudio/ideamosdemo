@@ -219,12 +219,6 @@
 }
 
 .page .story h2{margin-top:26px}
-.slider[data-almat=true][data-mark="0"]::after{inset:28% 58% 38% 6%}
-.slider[data-almat=true][data-mark="1"]::after{inset:1% 31% 91% 32%}
-.slider[data-almat=true][data-mark="2"]::after{inset:73% 75% 17% 6%}
-.slider[data-almat=true][data-phone=true][data-mark="0"]::after{inset:26% 8% 52% 6%}
-.slider[data-almat=true][data-phone=true][data-mark="1"]::after{inset:2% 5% 92% 81%}
-.slider[data-almat=true][data-phone=true][data-mark="2"]::after{inset:64% 32% 26% 6%}
 .page .compare>figure .slider[data-phone=true]{transform:perspective(1000px) rotateY(-9deg) rotateX(3deg);box-shadow:4px 1px #555,7px 2px #252525,9px 3px #777,22px 30px 35px #000a;outline:1px solid #aaa}
 @media(prefers-reduced-motion:no-preference){
  .story,.slider img:first-child{animation:lift .42s ease-out}
@@ -536,16 +530,11 @@
 }
 .migration .grid{grid-template-columns:1fr 1fr;gap:8%}
 :global(#site-root) .migration h2{font-size:clamp(34px,3.65vw,58px)!important;line-height:1.03!important}
-.transfer{display:block;position:relative;aspect-ratio:2;margin:24px 0 16px;perspective:950px;isolation:isolate}
-.transfer svg{position:absolute;width:100%;inset:0}
-.transfer img{position:absolute;width:58%;height:auto;box-shadow:0 15px 28px #0009;border:1px solid #ffffff4d;border-radius:7px;transform:rotateY(15deg) rotateZ(-3deg);top:4%;left:1%;filter:saturate(.45) brightness(.84)}
-.transfer img:last-child{width:62%;inset:auto 1% 3% auto;transform:rotateY(-13deg) rotateZ(2deg);filter:none}
+.transfer{display:block;overflow:hidden;border:1px solid #ffffff36;border-radius:7px}
+.transfer img{display:block;width:100%;height:auto}
 @media(prefers-reduced-motion:no-preference){
- .transfer img{transition:transform .55s ease}
- .transfer:hover img:first-of-type{transform:rotateY(7deg) translateY(-4%)}
- .transfer:hover img:last-child{transform:rotateY(-5deg) translateY(3%)}
- .transfer path{animation:route 2.5s linear 2}
- @keyframes route{to{stroke-dashoffset:-80}}
+ .transfer img{transition:transform .4s ease}
+ .transfer:hover img{transform:scale(1.025)}
 }
 .migration .caption{font:14px/1.5 Arial;color:#ccc;margin:0}
 .caption a{text-decoration:underline;text-underline-offset:4px;color:white}

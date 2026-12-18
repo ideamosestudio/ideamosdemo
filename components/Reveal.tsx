@@ -7,13 +7,11 @@ export default function Reveal({
   after,
   name,
   priority = false,
-  sketch = false,
 }: {
   before: string;
   after: string;
   name: string;
   priority?: boolean;
-  sketch?: boolean;
 }) {
   const [cut, setCut] = useState(35);
   const touched = useRef(false);
@@ -30,7 +28,7 @@ export default function Reveal({
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [priority]);
-  const left = sketch ? "Boceto" : "Antes";
+  const left = "Antes";
   return (
     <><div className={s.compare} data-compare="">
       <img
@@ -46,11 +44,11 @@ export default function Reveal({
         style={{ clipPath: "inset(0 " + (100 - cut) + "% 0 0)" }}
       />
       {cut > 29 && <b>{left}</b>}
-      {cut < 67 && <b className={s.after}>{sketch?"Final":"Después"}</b>}
+      {cut < 67 && <b className={s.after}>Después</b>}
       <i style={{ left: cut + "%" }} aria-hidden="true" />
       <input
         aria-label={"Comparar las portadas de " + name}
-        aria-valuetext={cut + (sketch?"% del boceto":"% de la versión anterior")}
+        aria-valuetext={cut + "% de la versión anterior"}
         type="range"
         min="0"
         max="100"

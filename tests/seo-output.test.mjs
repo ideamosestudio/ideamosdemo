@@ -578,7 +578,7 @@ test("Rediseño web vincula el comparador, las preguntas y los casos publicados"
   assert.ok((await readFile(new URL("media/rediseno/firma.png",out))).length);
   for(const project of ["almat","krk"]) for(const i of [0,1,2]) assert.ok((await readFile(new URL("media/rediseno/"+project+i+".webp",out))).length);
   assert.equal((main.match(/data-client="/g) ?? []).length,2);
-  for(const version of ["antes","despues","almat-antes","almat-despues","almat-antes-movil","almat-despues-movil"]) assert.ok((await readFile(new URL("media/rediseno/"+version+".webp",out))).length);
+  for(const version of ["antes","despues","almat-despues-640"]) assert.ok((await readFile(new URL("media/rediseno/"+version+".webp",out))).length);
   assert.match(main, /https:\/\/wa.me\//);
   for (const id of ["almat","krk-latinoamericana","redmix","cylsa","mr-ingenieria-estructural"]) assert.ok(main.includes("/casos-de-exito/"+id+"/"));
   const faq = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m=>JSON.parse(m[1])).find(v=>v["@type"]==="FAQPage");
@@ -839,4 +839,13 @@ test("Las guías de presupuesto abren con fotografías y Tokko enlaza la demo in
     if(path.includes("tokko"))assert.ok(html.includes("/diseno-web-para-inmobiliarias/#prueba"));
   }
   assert.equal(n,18);
+});
+
+test("ALMAT conserva su ficha y sus vistas sin un antes simulado",async()=>{
+ const almat=await readFile(new URL("casos-de-exito/almat/index.html",out),"utf8");
+ const redesign=await readFile(new URL("rediseno-web/index.html",out),"utf8");
+ assert.match(almat,/thumbLarge-almat.webp/);
+ assert.match(almat,/mobile-almat.webp/);
+ assert.doesNotMatch(almat+redesign,/almat-antes|caso=almat|Comparar las portadas de ALMAT|Primer boceto/);
+ assert.match(redesign,/Comparar las portadas de Redmix/);
 });

@@ -47,21 +47,9 @@ const redmixNotes=[
  ["Servicios","Las dos opciones se leen en el título. El visitante puede elegir cuál consultar sin abrir el menú."],
  ["Presupuesto","Cambiamos «Contactanos» por «Solicitar presupuesto». El cliente sabe qué puede pedir antes de tocar el botón."]
 ] as const;
-const almatNotes=[
- ["Portada","El título se lee sobre la parte oscura de la foto y el producto sigue a la vista."],
- ["Menú","Separar los productos del contacto ayuda tanto a quien quiere comparar como a quien ya eligió."],
- ["Presupuesto","El botón de consulta quedó junto a la propuesta. WhatsApp sigue disponible mientras el visitante recorre la página."]
-] as const;
 export function Compare(){
-  const [almat,choose]=useState(false);
-  useEffect(()=>{
-   function syncCase(){ choose(new URLSearchParams(location.search).get("caso")==="almat"); }
-   const frame=requestAnimationFrame(syncCase);
-   window.addEventListener("popstate",syncCase);
-   return ()=>{cancelAnimationFrame(frame);window.removeEventListener("popstate",syncCase)};
-  },[]);
-  const project=almat?"ALMAT":"Redmix";
-  const notes=almat?almatNotes:redmixNotes;
+  const project="Redmix";
+  const notes=redmixNotes;
   const moved=useRef(false);
   const [before,position]=useState(44);
   const frameId=useRef(0);
@@ -90,39 +78,38 @@ export function Compare(){
       <button onClick={()=>{if(expanded)dialog.current?.close();else {expand(true);dialog.current?.showModal()}}}>{expanded?"Cerrar ×":"Ampliar"}</button>
     </div>
     <figure className={s.figure}>
-      <div className={s.slider} data-almat={almat} data-phone={phone} data-mark={before===0?note:undefined}>
+      <div className={s.slider} data-phone={phone} data-mark={before===0?note:undefined}>
         {["despues","antes"].map((version,i)=>{
-          const url=almat?base+"/media/rediseno/almat-"+version+(phone?"-movil":""):base+(phone?"/media/rediseno/":"/media/redmix-")+version;
+          const url=base+(phone?"/media/rediseno/":"/media/redmix-")+version;
           return <picture key={url}>
           {!phone&&!expanded&&<source media="(max-width:480px)" srcSet={url+"-640.webp"}/>}
-          <img src={url+".webp"} srcSet={phone?undefined:url+"-640.webp 640w, "+url+".webp 1366w"} sizes={phone?undefined:expanded?"96vw":"(max-width:850px) 88vw, 50vw"} width={phone?780:1366} height={phone?1620:768} alt={almat?(i?"Boceto de ALMAT con enlaces al pie":"ALMAT con el acceso a presupuesto bajo el título"):i?"Portada anterior de Redmix con foto de obra y botón Contactanos":"Portada renovada con camión en obra y acceso al presupuesto"} loading="lazy" style={i?{clipPath:"inset(0 "+(100-before)+"% 0 0)"}:undefined}/></picture>;
+          <img src={url+".webp"} srcSet={phone?undefined:url+"-640.webp 640w, "+url+".webp 1366w"} sizes={phone?undefined:expanded?"96vw":"(max-width:850px) 88vw, 50vw"} width={phone?780:1366} height={phone?1620:768} alt={i?"Portada anterior de Redmix con foto de obra y botón Contactanos":"Portada renovada con camión en obra y acceso al presupuesto"} loading="lazy" style={i?{clipPath:"inset(0 "+(100-before)+"% 0 0)"}:undefined}/></picture>;
         })}
         <span style={{left:before+"%"}} aria-hidden="true"><b><svg width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 4 4 9m0 0 5 5m6-10 5 5-5 5"/></svg></b></span>
-        <input type="range" aria-label={"Comparar las portadas de "+project} aria-valuetext={before+(almat?"% del boceto":"% de la primera portada")} value={before} onChange={e=>{setBefore(+e.target.value);if(!moved.current){measure("compare",{project,device:phone?"mobile":"desktop"});moved.current=true}}}/>
+        <input type="range" aria-label={"Comparar las portadas de "+project} aria-valuetext={before+"% de la primera portada"} value={before} onChange={e=>{setBefore(+e.target.value);if(!moved.current){measure("compare",{project,device:phone?"mobile":"desktop"});moved.current=true}}}/>
       </div>
-      <figcaption><button onClick={()=>setBefore(100)}>{almat?"Boceto":"Antes"}</button><button onClick={play}>Ver cambio</button><button onClick={()=>setBefore(0)}>{almat?"Final":"Después"}</button></figcaption>
+      <figcaption><button onClick={()=>setBefore(100)}>Antes</button><button onClick={play}>Ver cambio</button><button onClick={()=>setBefore(0)}>Después</button></figcaption>
     </figure>
     <div className={s.notes}>{notes.map(([name],i)=><button key={name} aria-pressed={i===note} onClick={()=>{setNote(i);setBefore(0)}}>{name}</button>)}</div>
     <p aria-live="polite">{notes[note][1]}</p>
     {!expanded&&<details className={s.sync} onToggle={e=>syncViews(e.currentTarget.open)}>
       <summary>Comparar al mismo tiempo en {phone?"escritorio":"celular"}</summary>
       {both&&<div className={s.parallel} data-portrait={!phone}>{["despues","antes"].map((v,n)=>{
-        const url=almat?"almat-"+v+(!phone?"-movil":""):v
-        return <img key={url} src={base+(phone&&!almat?"/media/redmix-":"/media/rediseno/")+url+".webp"} alt={almat?(n?"Boceto":"Diseño final"):(n?"Antes":"Después")} loading="lazy" style={n?{clipPath:"inset(0 "+(100-before)+"% 0 0)"}:undefined}/>
+        const url=v
+        return <img key={url} src={base+(phone?"/media/redmix-":"/media/rediseno/")+url+".webp"} alt={n?"Antes":"Después"} loading="lazy" style={n?{clipPath:"inset(0 "+(100-before)+"% 0 0)"}:undefined}/>
       })}<input aria-label="Mover ambas comparaciones" type="range" value={before} onChange={e=>setBefore(+e.target.value)}/></div>}
     </details>}
   </>;
   return <section id="redmix" className={s.redmix}><div className={s.grid}>
     <div>
-      <p className={s.label}>{almat?"Del boceto al diseño final":"Antes y después"}</p>
+      <p className={s.label}>Antes y después</p>
       <h2>¿Es fácil pedirte presupuesto?</h2>
       <p>Mostramos qué vendés y cómo pedir precio desde la primera pantalla. Cuando alguien te escribe por WhatsApp, tu equipo ya sabe qué le interesó y puede responder con una propuesta.</p>
       <a className={s.textLink} href="#consulta-web">Quiero que revisen mi web</a>
       <div className={s.clientExample}>
-        <p className={s.label}>Ejemplos de clientes de Ideamos</p>
-    <div className={s.notes}>{["Redmix","ALMAT"].map((name,i)=><button key={name} aria-pressed={almat===!!i} onClick={()=>{choose(!!i);setNote(0);setBefore(44);moved.current=false}}>{name}</button>)}</div>
-        <div key={project} className={s.story} aria-live="polite">
-          <p>{almat?"Compará el boceto de Ideamos para ALMAT con el diseño que publicamos. Al lado del producto, el cliente encuentra cómo pedir presupuesto.":"Para Redmix, proveedor de la construcción, cambiamos «Contactanos» por «Solicitar presupuesto». Si el cliente elige un producto, WhatsApp ya incluye el nombre en la consulta."}</p>
+        <p className={s.label}>Un ejemplo de Ideamos</p>
+        <div className={s.story}>
+          <p>En la web de Redmix, cambiamos «Contactanos» por «Solicitar presupuesto». Cuando el cliente elige un producto, WhatsApp ya incluye el nombre en la consulta.</p>
           <a className={s.textLink} href={base+"/casos-de-exito/"+project.toLowerCase()+"/"}>Ver el caso de {project}</a>
         </div>
       </div>

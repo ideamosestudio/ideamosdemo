@@ -44,24 +44,24 @@ export default function ProjectView({id,onClose}:{id:string;onClose:()=>void}){
        <>
          <div className={s.frame} data-real={real}>
            <img src={real?base+"/media/redmix-despues.webp":assets+"thumbLarge-"+id+".webp"} alt={"Portada de "+project.name}/>
-           <div className={s.before} style={{clipPath:"inset(0 0 0 "+(100-split)+"%)"}} aria-hidden="true">
+           {id!=="almat"&&<div className={s.before} style={{clipPath:"inset(0 0 0 "+(100-split)+"%)"}} aria-hidden="true">
              {real?<img src={base+"/media/redmix-antes.webp"} alt=""/>:<div className={s.mock}>
                <b>{project.name}</b><span>Inicio　 Empresa　 Contacto</span>
                <strong>Bienvenidos a<br/> nuestra empresa</strong>
                <span>Calidad y compromiso desde el primer día.</span>
                <b>Conocé más</b>
              </div>}
-           </div>
-           {split>0&&split<100&&<i style={{left:(100-split)+"%"}}/>}
+           </div>}
+           {id!=="almat"&&split>0&&split<100&&<i style={{left:(100-split)+"%"}}/>}
          </div>
-         <div className={s.range}>
+         {id!=="almat"&&<><div className={s.range}>
            <button onClick={()=>setSplit(100)}>{real?"Antes":"Ejemplo"}</button>
            <input type="range" min={0} max={100} value={100-split}
              aria-label={"Comparar portadas de "+project.name} aria-valuetext={(100-split)+"% del diseño de Ideamos"}
              onChange={e=>setSplit(100-Number(e.target.value))}/>
            <button onClick={()=>setSplit(0)}>Ideamos</button>
          </div>
-         <small>{real?"Deslizá para comparar dos etapas de Redmix.":"Deslizá para comparar con una maqueta genérica ficticia. La maqueta no es el sitio anterior."}</small>
+         <small>{real?"Deslizá para comparar dos etapas de Redmix.":"Deslizá para comparar con una maqueta genérica ficticia. La maqueta no es el sitio anterior."}</small></>}
        </>}
      </div>
      <div className={s.story}>

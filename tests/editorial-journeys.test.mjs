@@ -38,7 +38,7 @@ test("El acceso rápido permite editar la consulta sin completar el cuestionario
 test("Rediseño explica el beneficio y presenta los clientes como ejemplos",async()=>{
  const html=await page("rediseno-web");
  const section=html.split('id="redmix"')[1].split("</section>")[0];
- assert.match(section,/¿Es fácil pedirte presupuesto\?[\s\S]*Quiero que revisen mi web[\s\S]*Ejemplos de clientes de Ideamos[\s\S]*Redmix/);
- assert.doesNotMatch(section,/H21|¿Dónde pido el hormigón/);
+ assert.match(section,/¿Es fácil pedirte presupuesto\?[\s\S]*Quiero que revisen mi web[\s\S]*Un ejemplo de Ideamos[\s\S]*Redmix/);
+ assert.doesNotMatch(section,/ALMAT|almat-antes|Boceto|H21|¿Dónde pido el hormigón/);
  assert.match(html,/¿Qué querés mejorar en tu web\?/);
 });

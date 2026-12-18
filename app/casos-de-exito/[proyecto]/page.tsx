@@ -73,7 +73,7 @@ export default async function Page(props: Props) {
     next = studies[(number + 1) % studies.length];
   const tour: Record<string,[string,string]> = {
     "krk-latinoamericana":["Ver el catálogo bilingüe","El menú separa componentes y proyectos de planta en los dos idiomas."],
-    almat:["Explorar los ambientes","Las aberturas se ven instaladas. Compará nuestro boceto con el diseño final."],
+    almat:["Explorar los ambientes","Mirá cómo presentamos las aberturas instaladas en distintos ambientes."],
     redmix:["Ver cómo se pide hormigón","Compará cómo se presentan los servicios y dónde se pide presupuesto en cada versión."],
     cylsa:["Explorar las líneas de neumáticos","La aplicación del neumático orienta la elección antes de consultar por medidas."],
     "mr-ingenieria-estructural":["Ver los proyectos de cálculo","Fijate cómo se presenta el trabajo del estudio dentro de la obra completa."],
@@ -93,12 +93,7 @@ export default async function Page(props: Props) {
         ? "-20261001"
         : "");
   const person = p.slug === "cylsa" ? "cylsa" : p.slug.startsWith("mr-") ? "mr" : "";
-  const before =
-    p.slug === "almat"
-      ? "/media/rediseno/almat-antes.webp"
-      : p.slug === "redmix"
-        ? "/media/redmix-antes.webp"
-        : "";
+  const before = p.slug === "redmix" ? "/media/redmix-antes.webp" : "";
   return (
     <>
       <SiteHeader solid />
@@ -180,12 +175,12 @@ export default async function Page(props: Props) {
         {before && (
           <article>
             <div>
-              <small>{p.slug === "almat" ? "Primer boceto" : "Portada anterior"}</small>
-              <Reveal before={asset(before)} after={asset(image)} name={p.name} sketch={p.slug==="almat"}/>
+              <small>Portada anterior</small>
+              <Reveal before={asset(before)} after={asset(image)} name={p.name}/>
             </div>
             <div>
               <h2>
-                {p.slug === "almat" ? "Cómo pedir un presupuesto desde la portada." : "De «Contactanos» a «Solicitar presupuesto»."}
+                De «Contactanos» a «Solicitar presupuesto».
               </h2>
               <a href={asset("/rediseno-web/?caso=" + p.slug + "#redmix")}>
                 Ver también la versión móvil
