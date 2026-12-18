@@ -783,11 +783,9 @@
 }
 
 .page .stories .transcript{grid-column:1/-1;border-top:0;margin-top:18px}
-.page .scopeInfo{margin-top:22px;border-block:1px solid #cfcac1}
-.page .stories .transcript summary,.page .scopeInfo summary{width:fit-content;gap:16px;font-size:17px;line-height:1.4;padding:12px 0;letter-spacing:-.01em}
-.page .stories .transcript summary:after,.page .scopeInfo summary:after{font-size:20px}
-.page .stories .transcript p,.page .scopeInfo :is(dd,p){font:16px/1.6 Arial,sans-serif;margin:0 0 18px;max-width:66ch;color:#353432}
-.page .scopeInfo dt{font:800 18px/1.4 var(--display);margin-bottom:4px}
+.page .stories .transcript summary{width:fit-content;gap:16px;font-size:17px;line-height:1.4;padding:12px 0;letter-spacing:-.01em}
+.page .stories .transcript summary:after{font-size:20px}
+.page .stories .transcript p{font:16px/1.6 Arial,sans-serif;margin:0 0 18px;max-width:66ch;color:#353432}
 
 @media(min-width:901px) and (max-height:740px){
  .page .scope .optionsList label{padding-block:7px}
@@ -825,7 +823,6 @@
 .page .quote .sizing :is(input,select):focus-visible{outline:2px solid #a94005;outline-offset:3px}
 .page .quote .reference p{margin-bottom:3px;font-size:15px}
 .page .quote .reference:has(strong){border-left:3px solid var(--accent);padding-left:18px;margin-top:24px}
-.page .quote .scopeInfo summary{width:100%;justify-content:space-between;display:flex;align-items:center}
 .page .quote .scope{background:radial-gradient(ellipse 75% 52% at 100% 0%,#572b15,transparent),#141414;color:#fff;border-radius:20px;box-shadow:0 20px 48px -24px #3d251766;overflow:hidden;position:relative;isolation:isolate}
 .page .quote .scope:before{content:"";position:absolute;inset:0 0 auto auto;width:40%;height:126px;background:repeating-radial-gradient(ellipse 95% 103% at 115% -13%,transparent 0 6px,#ff893d77 6.4px 7px);mask-image:linear-gradient(225deg,#000 5%,transparent 64%);pointer-events:none;z-index:-1}
 .page .quote .scope>p{color:#d5d1cc;font:16px/1.45 Arial;margin:8px 0 0}
@@ -848,7 +845,6 @@
  .page .investment{--section-space:42px}
  .page .quote .scope .optionsList label{padding-block:7px}
  .page .quote .scope .optionsList{margin:16px 0 20px}
- .page .quote .scopeInfo{margin-top:16px}
 }
 @media(max-width:1150px){
  .page .quote .scope .optionsList label span{flex-direction:column;gap:2px}
@@ -860,4 +856,42 @@
  :global(#site-root) .page .quote .scope .optionsList :is(strong,small){text-align:left!important}
  .page .quote .scope .optionsList strong{font-size:17px}
  .page .quote .scope .optionsList small{font-size:14px}
+}
+
+/* Alcance de la propuesta */
+.page .scopeInfo{margin-top:clamp(36px,4vw,68px);border-top:1px solid #bab6af;scroll-margin-top:96px}
+.page .scopeInfo+.sim{margin-top:0}
+.page .investment :is(.scopeInfo,.sim)>summary{font:800 clamp(20px,1.65vw,26px)/1.2 var(--display);letter-spacing:-.025em;padding:22px 0;scroll-margin-top:96px}
+.page .investment :is(.scopeInfo,.sim)>summary:after{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;font:400 24px Arial;color:#161616;background:#e8e4dc}
+.page .investment :is(.scopeInfo,.sim):is([open],:hover)>summary:after{background:var(--accent)}
+.page .scopeInfo[open] summary{font-size:clamp(28px,3.15vw,50px);letter-spacing:-.04em;padding:30px 0 10px}
+.page .scopeInfo p{max-width:none;font:18px/1.5 Arial;margin:0;color:#44413e}
+.scopeInfo dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:34px 0 48px;gap:0}
+.scopeInfo dl>div{padding-inline:clamp(18px,2vw,36px);border-left:1px solid #cbc6be}
+.scopeInfo dl>div:first-child{padding-left:0;border:0}
+.scopeInfo dl>div:last-child{padding-right:0}
+.scopeInfo dt{font:800 clamp(22px,1.85vw,31px)/1.12 var(--display);letter-spacing:-.03em}
+.scopeInfo svg{display:block;margin:0 0 20px -4px;width:104px;height:auto}
+.scopeInfo dd{margin:12px 0 0;color:#494541;font:16px/1.55 Arial;text-wrap:pretty}
+@media(prefers-reduced-motion:no-preference){
+ .scopeInfo[open] dl>div{animation:budgetAppear .5s ease-out backwards}
+ .scopeInfo[open] dl>div:nth-child(2){animation-delay:65ms}
+ .scopeInfo[open] dl>div:nth-child(3){animation-delay:130ms}
+ .scopeInfo[open] dl>div:nth-child(4){animation-delay:195ms}
+}
+@keyframes budgetAppear{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:1050px){
+ .scopeInfo dl{grid-template-columns:1fr 1fr;row-gap:32px}
+ .scopeInfo dl>div:nth-child(odd){border:0;padding-left:0}
+ .scopeInfo svg{width:78px;margin-bottom:12px}
+}
+@media(max-width:720px){
+ .page .investment :is(.scopeInfo,.sim)>summary{padding-right:44px;gap:12px}
+ :global(#site-root) .page .scopeInfo :is(p,dt,dd,summary){text-align:left!important;margin-inline:0!important}
+ .page .scopeInfo p{font-size:16px}
+ .scopeInfo dl{display:block;margin:24px 0}
+ .scopeInfo dl>div:nth-child(n){position:relative;padding:20px 0 20px 74px;border:0;border-top:1px solid #d9d4cd}
+ .scopeInfo svg{position:absolute;width:60px;left:0;top:20px;margin:0}
+ .scopeInfo dt{font-size:21px}
+ .scopeInfo dd{margin-top:7px;font-size:15px}
 }

@@ -2,6 +2,7 @@
 import {changes,types,useIntent} from "./Intent";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import {measure} from "../diseno-web-industrial/Journey";
+import BudgetDetail from "./BudgetDetail";
 import s from "./page.module.css";
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
 const orange="#ff711c", paper="#fffaf4", shade="#ffdcc0";
@@ -58,7 +59,7 @@ export function Scope(){
   "Revisamos qué servicios necesitan página propia y qué textos se pueden aprovechar.",
   "Evaluamos si podés editar tu sitio actual o si conviene cambiar el administrador."
  ];
- return <div className={s.quote}>
+ return <><div className={s.quote}>
   <div>
    <p className={s.label}>Inversión y plazos</p>
    <h2>¿Cuánto cuesta <span>rediseñar tu web?</span></h2>
@@ -74,16 +75,6 @@ export function Scope(){
     {plan?<><small>{plan.name} · sitio nuevo desde</small><strong>{plan.price} ARS</strong><p>Este precio es por un sitio nuevo. Cotizamos el rediseño de tu web por separado.</p></>:<p>{pages?"Para ese tamaño necesitamos revisar tu sitio antes de estimar el costo.":"Completá los dos campos para comparar con el precio de un sitio nuevo."}</p>}
     <a className={s.textLink} href={base+"/precios/"}>Ver planes de sitios nuevos</a>
    </div>
-   <details className={s.scopeInfo}>
-    <summary>¿Qué incluye el presupuesto?</summary>
-    <dl>
-     <dt>Rediseño parcial</dt><dd>Renovamos las páginas que elijas, por ejemplo la portada y el formulario de consulta.</dd>
-     <dt>Rediseño integral</dt><dd>Reorganizamos el menú, diseñamos las páginas para celular y escritorio y probamos cada vía de contacto.</dd>
-     <dt>Tienda online</dt><dd>Revisamos el catálogo, el carrito y el pago para que tus clientes puedan completar la compra.</dd>
-     <dt>Migración</dt><dd>Si cambiás de plataforma, detallamos qué contenidos, enlaces y datos vamos a trasladar.</dd>
-    </dl>
-    <p>La propuesta indica el precio y el plazo de cada etapa que necesites.</p>
-   </details>
   </div>
   <div className={s.scope}>
    <h3>¿Qué querés renovar?</h3>
@@ -99,4 +90,6 @@ export function Scope(){
    <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Cotizar por WhatsApp</a>
   </div>
  </div>
+ <BudgetDetail/>
+ </>
 }
