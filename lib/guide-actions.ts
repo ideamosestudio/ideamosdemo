@@ -9,7 +9,7 @@ export const nextSteps: Record<string, [string, string]> = {
   ],
   "woocommerce-vs-tiendanube": [
     "¿WooCommerce o Tiendanube para tu tienda?",
-    "Contanos qué pedido te cuesta más resolver en tu tienda. Revisamos juntos descuentos, envío y medios de pago antes de recomendar una plataforma.",
+    "En Ideamos desarrollamos tiendas en WooCommerce. Contanos qué pedido te cuesta resolver hoy y vemos cómo simplificar el cobro y la entrega.",
   ],
   "como-aparecer-en-chatgpt": [
     "¿Cómo describe ChatGPT a tu empresa?",

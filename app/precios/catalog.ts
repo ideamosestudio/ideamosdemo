@@ -13,12 +13,12 @@ export const plans=([
   },
   {
     art:"bolsa", goal:"Empezar a vender online", scope:"Hasta 10 categorías",
-    pitch:"Tus clientes eligen productos, arman el carrito y pagan desde el celular, sin esperar una respuesta por WhatsApp.",
+    pitch:"Tu tienda profesional en WooCommerce permite elegir productos, calcular el envío y pagar desde el celular.",
     features:["Hasta 10 categorías con diseño a medida","Carrito y múltiples medios de pago","Administrá tu tienda y cargá productos sin límite"]
   },
   {
     art:"carrito", goal:"Organizar un catálogo amplio", scope:"Hasta 40 categorías",
-    pitch:"Ordená tus líneas de productos para que tus clientes encuentren lo que buscan y compren en tu tienda.",
+    pitch:"Organizamos tu catálogo en WooCommerce para que tus clientes encuentren lo que buscan y compren sin pedirte una lista de precios.",
     features:["Hasta 40 categorías con diseño a medida","Carrito y múltiples medios de pago","Administrá tu tienda y cargá productos sin límite"]
   }
 ] as const).map((item,i)=>({...item,...planPrices[i]}));

@@ -64,3 +64,5 @@
   @keyframes printIn{from{clip-path:inset(0 0 10%);filter:saturate(.5)}to{clip-path:inset(0);filter:saturate(1)}}
  }
 }
+.layout .pick p.position{margin:-14px 0 22px;line-height:1.55;color:#383531;font:clamp(16px,1.22vw,19px)/1.55 Arial,sans-serif;max-width:48ch}
+@media(max-width:850px){.layout .pick p.position{margin:0 0 16px}}

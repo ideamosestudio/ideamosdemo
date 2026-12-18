@@ -92,8 +92,8 @@ export const solutions:Solution[]=[
 },
 {
  slug:"desarrollo-tiendas-woocommerce",art:"woocommerce",parent:"shop",title:"Tiendas online con",accent:"WooCommerce",
- description:"Desarrollo de tiendas WooCommerce en Argentina. Configuración de WordPress, catálogo, pagos, envíos y migración de productos con pruebas de compra.",
- opening:"¿Cómo se calcula el total de la compra?",promise:"Que el envío no frene la compra.",intro:"Creamos tu tienda para que el cliente conozca el total antes de pagar. Probamos el recorrido hasta la confirmación del pedido.",action:"Cotizar WooCommerce",
+ description:"Tiendas online profesionales en WooCommerce. Diseño a medida, precios mayoristas, pagos y envíos en Argentina. Evaluamos la migración desde Tiendanube.",
+ opening:"¿Cómo se calcula el total de la compra?",promise:"Tu tienda, con tus reglas de venta.",intro:"Diseñamos la tienda con tu identidad y configuramos cómo cobrás y entregás. Antes de abrir, probamos una compra completa desde el celular.",action:"Cotizar WooCommerce",
  demo:"Probá el pedido difícil.",prompt:"Elegí una condición de venta para ver qué revisaríamos antes de publicar.",
  options:[
  ["Talles y colores","Remera negra · M · Última unidad","Probamos que vender la última unidad descuente solo esa combinación. Si el pago se cancela, verificamos cuándo vuelve a estar disponible."],
@@ -115,7 +115,7 @@ export const solutions:Solution[]=[
  ["¿Cómo prueban un pago que queda pendiente?", "Armamos un pedido de prueba y revisamos el estado en WooCommerce, la reserva de stock y el correo que recibe el comprador. También comprobamos que una confirmación repetida no duplique el pedido."],
  ["¿Puedo ofrecer retiro y envío en la misma tienda?", "Sí. Definimos sucursales, códigos postales y condiciones para el envío gratis. Si el despacho depende del peso o el volumen, necesitamos esos datos en cada ficha para calcular la tarifa."],
  ["¿Cuánto cuesta mantener WooCommerce?","El presupuesto distingue desarrollo, hosting, dominio, licencias y mantenimiento. Los cargos de pasarelas y operadores dependen de los proveedores que elijas."],
- ["¿Puedo migrar desde otra plataforma?","Revisamos qué permite exportar, cómo trasladar variantes e imágenes y qué URLs necesitan redirección. Pedidos históricos y cuentas se evalúan aparte."],
+ ["¿Puedo pasar de Tiendanube a WooCommerce?","Sí. Revisamos qué podés exportar y probamos la migración con una muestra de productos, variantes y fotos. Planificamos las redirecciones para conservar los enlaces. Evaluamos cuentas e historial de pedidos por separado."],
  ["¿Puedo facturar desde mi sistema actual?","Depende del conector o la API. Verificamos cómo se informa un pago, qué ocurre con las devoluciones y quién mantiene la integración."],
  ["¿Voy a poder cargar productos?","Sí. Acordamos los permisos y practicamos con un producto real, desde las fotos y los atributos hasta la publicación."]
  ],close:"¿Qué pedido te cuesta resolver online?",related:["sistemas","ads"]

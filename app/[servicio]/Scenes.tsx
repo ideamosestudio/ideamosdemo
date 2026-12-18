@@ -549,9 +549,9 @@ const scenarios = {
   ["Ya recibo visitas","¿Qué búsqueda trae consultas?","Cruzamos las páginas que ganan clics en Search Console con los contactos registrados en Analytics. Priorizamos las que atraen posibles clientes.","Medición mensual"]
  ],
  woocommerce:[
-  ["Cobrar online","Del talle al pago","Mostramos stock por variante, envío y total antes de pagar. El cliente puede completar la compra desde el celular.","Venta directa"],
-  ["Vender al por mayor","Un pedido por caja","Configuramos cantidades mínimas y precios por cliente. Si el flete depende del destino, tu equipo recibe el pedido para cotizar.","Venta mayorista"],
-  ["Conectar mi stock","Un solo inventario","Revisamos cómo se actualizan las existencias en tu sistema y probamos una venta, una cancelación y una devolución antes de publicar.","Integración"]
+  ["Vendo al público","Del talle al pago","Si el cliente elige un talle, ve si queda stock y cuánto cuesta el envío a su domicilio. Puede pagar sin esperar una respuesta por WhatsApp.","Venta directa"],
+  ["Vendo al por mayor","Dos precios, una tienda","El público compra por unidad. Cuando entra un distribuidor aprobado, ve su lista de precios y puede pedir por caja. Tu equipo evita recalcular cada pedido.","Venta mayorista"],
+  ["Tengo local y tienda","Un solo inventario","Revisamos cómo se actualizan las existencias en tu sistema y probamos una venta, una cancelación y una devolución antes de publicar.","Integración"]
  ],
  ia:[
   ["Leer pedidos","12 cajas para el viernes","El asistente identifica producto, cantidad y fecha en el mensaje. Si falta el destino, prepara una pregunta en vez de inventarlo.","Ejemplo de pedido"],
@@ -600,6 +600,7 @@ export function Compare({kind,scope,cost,compare,action,extra}:{kind:keyof typeo
    <div className={a.pick}>
     <small><ServiceIcon name={symbols[kind]}/>Antes de invertir</small>
     <h2>{scope}</h2>
+    {kind==="woocommerce"&&<p className={a.position}>En Ideamos no trabajamos con Tiendanube. Con WooCommerce podemos diseñar una compra distinta para cada tipo de cliente. Elegí cómo vendés y mirá qué cambia.</p>}
     <div role="group" aria-label={scope}>
      {options.map(([label],j)=><button type="button" key={label} aria-controls="respuesta-inversion" aria-pressed={i===j} onClick={()=>pick(j)}>
        {label}<span aria-hidden="true">{i===j&&<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m3 10 5 5 9-10"/></svg>}</span>
@@ -627,7 +628,7 @@ export function Compare({kind,scope,cost,compare,action,extra}:{kind:keyof typeo
      </div></div>
      {kind==="inmobiliarias"&&i===2&&<Appraisal/>}
      <details><summary>Inversión y plazos</summary><p>{compare}</p><p>{cost}</p>
-      {kind==="woocommerce"&&<p>Si estás entre WooCommerce y Tiendanube, comparamos comisiones, alojamiento y soporte según tu volumen de ventas.</p>}
+      {kind==="woocommerce"&&<p>Ideamos no cobra comisión por venta. Al comparar con Tiendanube, sumá el plan, las aplicaciones y los cargos por operación que correspondan. En ambos casos, revisá las tarifas del medio de pago.</p>}
       {kind==="inmobiliarias"&&<p>Si usás Tokko Broker, verificamos el acceso y probamos cómo se refleja una baja antes de sincronizar tu cartera.</p>}
       {extra}
      </details>

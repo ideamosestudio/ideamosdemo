@@ -323,7 +323,7 @@ function calculate(kind: string, v: string[]) {
     case "tiendas":
       return [
         v[5] === "Poco mantenimiento"
-          ? "Evaluá Tiendanube y confirmá las aplicaciones incluidas"
+          ? "Pedí el costo de soporte y actualizaciones de WooCommerce"
           : v[5] === "Reglas de venta propias"
             ? "Probá tus reglas en WooCommerce antes de elegir"
             : a + 24 * b === c + 24 * (d + e)

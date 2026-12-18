@@ -12,7 +12,7 @@ export const editorial = {
       "Reconstruyamos un pedido fallido y revisemos el paso donde se pierde.",
       "Armemos un pedido mayorista con precio por cuenta y mínimo de compra.",
     ],
-    scope: "¿Querés cobrar online o recibir pedidos de presupuesto?",
+    scope: "¿Tiendanube o WooCommerce?",
     compare:
       "Si precio, stock y envío están definidos, probá una compra completa. Si cada pedido depende de un plano, empezá por un catálogo que prepare la cotización.",
     cost: "Cotizamos por separado el armado de la tienda, las licencias y el mantenimiento. Para definir la fecha de apertura revisamos tu catálogo y los medios de pago.",

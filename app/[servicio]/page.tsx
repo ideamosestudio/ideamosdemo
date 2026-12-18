@@ -50,7 +50,7 @@ async function getService({params}:Props){
 }
 export async function generateMetadata(props:Props){
  const {data,name,path}=await getService(props);
- return createPageMetadata({title:(({pymes:"Diseño web para pymes en Argentina · Precios",salud:"Diseño web para médicos y clínicas · Turnos online",inmobiliarias:"Diseño web para inmobiliarias · Buscador y Tokko",sistemas:"Software a medida para empresas en Argentina",ia:"Automatización de procesos con IA para empresas",seo:"Agencia de posicionamiento web SEO en Argentina",ads:"Agencia de Google Ads en Argentina · Simulador",woocommerce:"Desarrollo de tiendas WooCommerce en Argentina"} as Record<string,string>)[data.art]??name)+" | Ideamos",description:data.description,path,image:"/media/servicios/"+data.art+".jpg",imageAlt:name+" · Ideamos"});
+ return createPageMetadata({title:(({pymes:"Diseño web para pymes en Argentina · Precios",salud:"Diseño web para médicos y clínicas · Turnos online",inmobiliarias:"Diseño web para inmobiliarias · Buscador y Tokko",sistemas:"Software a medida para empresas en Argentina",ia:"Automatización de procesos con IA para empresas",seo:"Agencia de posicionamiento web SEO en Argentina",ads:"Agencia de Google Ads en Argentina · Simulador",woocommerce:"Tiendas online profesionales con WooCommerce"} as Record<string,string>)[data.art]??name)+" | Ideamos",description:data.description,path,image:"/media/servicios/"+data.art+".jpg",imageAlt:name+" · Ideamos"});
 }
 export default async function Landing(props:Props){
  const {data:d,name,path}=await getService(props);
@@ -91,7 +91,7 @@ export default async function Landing(props:Props){
  const faq={"@context":"https://schema.org","@type":"FAQPage","@id":SITE_URL+path+"#preguntas",inLanguage:"es-AR",mainEntity:d.faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))};
  const related=solutions.filter(item=>d.related.includes(item.art));
  const relatedStudies=studies.filter(st=>d.cases.some(([key])=>key===st.image));
- const actions:Record<Service,string>={seo:"Pedir una auditoría SEO",ads:"Planificar mi campaña",woocommerce:"Cotizar mi tienda",ia:"Automatizar una tarea",sistemas:"Evaluar mi proceso",inmobiliarias:"Cotizar mi sitio inmobiliario",salud:"Cotizar mi web médica"};
+ const actions:Record<Service,string>={seo:"Pedir una auditoría SEO",ads:"Planificar mi campaña",woocommerce:"Cotizar mi tienda profesional",ia:"Automatizar una tarea",sistemas:"Evaluar mi proceso",inmobiliarias:"Cotizar mi sitio inmobiliario",salud:"Cotizar mi web médica"};
  const example=<section id="ejemplo" className={s.demo}>
     <div className={s.wrap}>
      <div><p className={s.label}>En la práctica</p><h2>{d.opening}</h2><p>{d.prompt}</p></div>
@@ -156,7 +156,7 @@ export default async function Landing(props:Props){
     </picture>}
     <div className={s.wrap}>
      <div>
-      <p className={s.label}>{story?({ia:"Operaciones · IA",salud:"Consultorios y centros médicos",woocommerce:"Comercio electrónico",inmobiliarias:"Sector inmobiliario",sistemas:"Software de gestión",ads:"Publicidad en buscadores",seo:"Búsqueda orgánica"})[d.art as Service]:"Ideamos · Diseño web en Argentina"}</p>
+      <p className={s.label}>{story?({ia:"Operaciones · IA",salud:"Consultorios y centros médicos",woocommerce:"Tiendas profesionales en Argentina",inmobiliarias:"Sector inmobiliario",sistemas:"Software de gestión",ads:"Publicidad en buscadores",seo:"Búsqueda orgánica"})[d.art as Service]:"Ideamos · Diseño web en Argentina"}</p>
       <h1>{d.title} <em>{d.accent}</em></h1>
       {(pyme||d.promise)&&<strong className={s.promise}>{pyme?"Tu próximo cliente ya te está buscando.":d.promise}</strong>}
       <p>{d.intro}</p>

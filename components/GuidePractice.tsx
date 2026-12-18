@@ -292,7 +292,7 @@ function Estimate({ id }: { id: string }) {
          <option value="1">Reglas comerciales a medida</option>
          <option value="2">Delegar el mantenimiento</option>
         </select>
-        <output>{priority===0?(a+12*b===c+12*d?"El costo anual coincide. Compará soporte e integraciones.":(a+12*b<c+12*d?"WooCommerce":"Tiendanube")+" cuesta menos el primer año con tus importes. Revisá también el segundo año."):priority===1?"Evaluá WooCommerce y probá tus reglas de precio con un pedido real antes de elegir.":"Evaluá Tiendanube. Confirmá si tu plan incluye las integraciones que necesitás."}</output>
+        <output>{priority===0?(a+12*b===c+12*d?"El costo anual coincide. Compará soporte e integraciones.":(a+12*b<c+12*d?"WooCommerce":"Tiendanube")+" cuesta menos el primer año con tus importes. Revisá también el segundo año."):priority===1?"Evaluá WooCommerce y probá tus reglas de precio con un pedido real antes de elegir.":"Pedí una propuesta de mantenimiento de WooCommerce que detalle actualizaciones, copias y pruebas de pago."}</output>
       </label>}
       {ads&&ok&&b>0&&e>0&&<figure className="guide-rates">
         <figcaption>Cuánto podrías pagar por clic si cambia la tasa de consulta</figcaption>

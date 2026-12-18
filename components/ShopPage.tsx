@@ -26,7 +26,7 @@ const ecommerceBenefits = [
 
 const problems = [
   ["“Quiero vender online sin depender de un marketplace”", "Con tu propio dominio podés llevar a tus clientes directamente al catálogo. Revisamos qué productos conviene publicar primero y cómo vas a mantener el stock si también vendés por otros canales."],
-  ["“No sé cómo arrancar con e-commerce”", "Elegí un producto, su precio y las opciones de entrega. Con ese ejemplo podemos definir qué plataforma te conviene y qué información necesitamos para cargar el resto."],
+  ["“No sé cómo arrancar con e-commerce”", "Elegí un producto, su precio y las opciones de entrega. Con ese ejemplo te mostramos cómo comprarían tus clientes en WooCommerce y qué hace falta para cargar el resto."],
   ["“Cargo cada pedido dos veces”", "Revisamos qué permite tu sistema de gestión. Si admite la conexión, definimos qué datos puede recibir de la tienda y cómo detectar un pedido que quedó sin registrar."],
   ["“Ya tengo una tienda, pero no convierte”", "Revisamos dónde se interrumpe la compra. Puede faltar una medida en la ficha, aparecer el costo de envío demasiado tarde o fallar un medio de pago."],
 ];
@@ -55,8 +55,8 @@ export default function ShopPage() {
       <HeroChrome />
       <div className="hero-center">
         <p className="availability"><i/> DISEÑO DE TIENDAS ONLINE EN ARGENTINA</p>
-        <h1><span>Vendé con tu tienda online.</span><span>Gestioná cada pedido.</span></h1>
-        <p className="hero-copy shop-hero-copy">Diseñamos el catálogo y configuramos pagos y envíos.<br/>Podés actualizar precios y stock desde tu panel.</p>
+        <h1><span>Tiendas online profesionales.</span><span>Diseñadas para vender.</span></h1>
+        <p className="hero-copy shop-hero-copy">Desarrollamos tu tienda en WooCommerce con el diseño de tu marca.<br/>Tus clientes ven el stock, calculan el envío y pagan desde el celular.</p>
         <Actions />
       </div>
     </section>
@@ -90,9 +90,9 @@ export default function ShopPage() {
 
     <section className="shops-ecommerce shops-grid-bg">
       <header className="shops-heading shops-ecommerce-heading">
-        <p>ECOMMERCE ESTRATÉGICO</p>
-        <h2>¿Necesitás una tienda online para<br/>automatizar tus ventas?</h2>
-        <span>Desde el cobro hasta el despacho, definimos qué tareas se pueden automatizar<br/> según tu plataforma y los sistemas que ya usás.</span>
+        <p>DESARROLLO EN WOOCOMMERCE</p>
+        <h2>¿Estás pensando en Tiendanube?</h2>
+        <span>En Ideamos no armamos tiendas en Tiendanube. Elegimos WooCommerce para adaptar<br/> el diseño, los precios por cliente y las entregas a tu forma de vender.</span>
       </header>
       <div className="shops-ecommerce-layout">
         <div>{ecommerceBenefits.slice(0, 4).map(([title, copy]) => <article key={title}><i/><h3>{title}</h3><p>{copy}</p></article>)}</div>

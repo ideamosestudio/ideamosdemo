@@ -29,7 +29,11 @@ test('ecommerce review preserves original sections and stays outside indexing', 
   }
   const live = await read('tiendas-online/index.html');
   assert.doesNotMatch(live, /shop-scope-title|shop-questions-title|PROPUESTA EN REVISIÓN/);
-  assert.match(live, /Vendé con tu tienda online/);
+  assert.match(live, /<h1><span>Tiendas online profesionales/);
+  assert.match(live, /En Ideamos no armamos tiendas en Tiendanube/);
+  const woo = await read("desarrollo-tiendas-woocommerce/index.html");
+  assert.match(woo, /En Ideamos no trabajamos con Tiendanube/);
+  assert.match(woo, /¿Tiendanube o WooCommerce/);
   for (const path of ['index.html','sitemap.xml','blog/index.html','llms.txt','llms-full.txt']) {
     assert.doesNotMatch(await read(path), /\/revision\/tiendas-online\//);
   }

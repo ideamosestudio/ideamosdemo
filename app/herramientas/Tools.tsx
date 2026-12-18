@@ -163,24 +163,28 @@ const options = [
 function Compare({ send, initial }: Channel) {
   const [a, choose] = useState(initial ?? ["", "", ""]);
   const total = a.filter(Boolean).length;
+  const result = a[2]==="1" ? "WooCommerce a medida" : a[0]==="1" ? "WooCommerce en tu WordPress" : "WooCommerce con funciones estándar";
+  const advice = [
+    a[2]==="1" ? "Probemos un pedido con tu regla de precio o de envío más difícil." : "Empezá con el catálogo, los cobros y los envíos que usás hoy.",
+    a[0]==="1" ? "Revisamos si tu sitio actual admite la tienda." : "Podemos preparar una instalación nueva.",
+    a[1]==="1" ? "Coordinamos las actualizaciones con tu equipo." : "Pedí el alojamiento y el mantenimiento en la propuesta."
+  ].join(" ");
   useEffect(() => {
-    const count = a.filter((v) => v === "1").length;
     send?.({
       values: a,
       label: "Criterios resueltos",
       value: total + " de 3",
       fraction: total / 3,
-      detail: total === 3 ? (count >= 2 ? "Evaluá WooCommerce" : "Evaluá Tiendanube") : "Respondé para comparar",
+      detail: total === 3 ? result : "Respondé para comparar",
       report:
         total === 3
           ? [
               ...options.map(([q, ...opts], i) => q + " · " + opts[+a[i] - 1]),
-              count >= 2 ? "Evaluá WooCommerce" : "Evaluá Tiendanube",
+              result, advice,
             ].join("\n")
           : undefined,
     });
-  }, [send, a, total]);
-  const woo = a.filter((v) => v === "1").length >= 2;
+  }, [send, a, total, result, advice]);
   return (
     <>
       {options.map(([q, ...opts], i) => (
@@ -199,14 +203,10 @@ function Compare({ send, initial }: Channel) {
       <output>
         {a.every(Boolean) ? (
           <>
-            Evaluá primero <b>{woo ? "WooCommerce" : "Tiendanube"}</b>.{" "}
-            {woo
-              ? "Podés controlar el código y las integraciones. Incluí mantenimiento y hosting."
-              : "El alojamiento está incluido. Revisá los costos del plan y las aplicaciones."}{" "}
-            {a[2] === "1" && "Probá la regla más compleja antes de migrar."}
+            <b>{result}</b>{" "}{advice}
           </>
         ) : (
-          "Cada respuesta suma un punto para una plataforma. Es una orientación inicial."
+          "Respondé las tres preguntas para ver qué tipo de tienda podemos desarrollar para vos."
         )}
       </output>
       <a href={base + "/blog/tiendas-online/woocommerce-vs-tiendanube/"}>Comparar costos y responsabilidades</a>
@@ -256,7 +256,7 @@ export default function Tools() {
           "Definí qué debería lograr tu web.",
           "Detectá qué frena las consultas.",
           "Calculá cuánto invertir por venta.",
-          "Elegí dónde vender tus productos.",
+          "Definí cómo querés vender online.",
           "Medí el tiempo que podés recuperar.",
           "Revisá si tus clientes te encuentran."
         ][i]}</p>
@@ -281,7 +281,7 @@ export default function Tools() {
                   "Respondé las preguntas y descargá un PDF con el resumen del proyecto.",
                   "Elegí un archivo HTML guardado en tu equipo. El análisis se hace en tu navegador.",
                   "Calculá cuántas ventas necesitás para cubrir lo que gastás en anuncios. Ingresá cuánto te queda por venta antes de descontar la publicidad.",
-                  "Compará el mantenimiento, las reglas de venta y los costos a uno y dos años.",
+                  "En Ideamos trabajamos con WooCommerce. Si estás evaluando Tiendanube, compará cuánto te cuesta resolver un pedido con tus propias reglas.",
                   "Estimá cuánto tiempo podés recuperar y en qué plazo se compensaría la inversión.",
                   "Separá lo que ya verificaste de lo que falta probar en Google y en los asistentes de IA.",
                 ][i]

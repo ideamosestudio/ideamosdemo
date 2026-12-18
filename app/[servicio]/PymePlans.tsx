@@ -28,7 +28,7 @@ const formats=[
   problem:"Pierdo ventas cuando no respondo",
   goal:"Vender y cobrar online",scope:"Hasta 10 categorías",
   title:"Seguí vendiendo cuando cerrás.",
-  text:"Armamos tu tienda con productos, precios y medios de pago. Tus clientes pueden elegir, pagar y dejar sus datos de entrega sin esperar una respuesta.",
+  text:"Desarrollamos tu tienda profesional en WooCommerce con productos, precios y medios de pago. Tus clientes pueden elegir, pagar y dejar sus datos de entrega sin esperar una respuesta.",
   edit:"Podés gestionar productos, precios, stock y pedidos desde el panel de la tienda."
  }
 ];
