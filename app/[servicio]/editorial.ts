@@ -39,7 +39,7 @@ export const editorial = {
     label: "Simulá un turno",
     hook: "De la búsqueda al turno.",
     copy: "Probá la agenda como paciente. Elegí un horario y mirá qué información recibe tu equipo para confirmar el turno.",
-    logos: ["logo-original", "logo-blanco", "uba", "ivess", "santillana", "macba"],
+    logos: [],
     voice: 4,
     today: ["Consultorio individual", "Centro con varias especialidades", "Clínica con varias sedes"],
     goals: ["Ordenar turnos", "Explicar coberturas", "Distribuir consultas"],

@@ -242,7 +242,7 @@
 }
 .page[data-service=sistemas] .hero:before{background-image:radial-gradient(#ff90423d 1px,transparent 1px);background-size:20px 20px}
 .page[data-service=ia] .hero{background:radial-gradient(ellipse at 82% 65%,#53210d 0%,#170e0a 27%,#070707 60%)}
-.pair h3 img.doctor{width:clamp(44px,5vw,62px);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 28%;flex:none;border-radius:50%}
+.page[data-service=salud] .pair img{object-position:center}
 .page .edition{background:#fff;border-block:1px solid #16161615}
 .edition .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10%;align-items:start}
 .edition h2{max-width:17ch}

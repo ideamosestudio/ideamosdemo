@@ -100,12 +100,14 @@ export default async function Landing(props:Props){
    </section>;
  const cards=<div className={s.pair} data-portfolio="" aria-label="Proyectos del sector" role="region" tabIndex={0}>
       {d.cases.map(([key,project,text,url],n)=><a data-work={key} key={key} href={url.startsWith("/")?base+url:url} target="_blank" rel="noopener noreferrer">
-       <div><img width="1100" height="620" src={base+"/portfolio/assets/thumbLarge-"+key+".webp"}
+       <div>{d.art==="salud"?
+        <img width="764" height="508" src={base+"/media/servicios/"+(key==="psicoterapia-pyp"?"terapia":"medicina")+".webp"} loading="lazy" decoding="async" alt=""/>:
+        <img width="1100" height="620" src={base+"/portfolio/assets/thumbLarge-"+key+".webp"}
         srcSet={base+"/portfolio/assets/thumb-"+key+".webp 480w, "+base+"/portfolio/assets/thumbLarge-"+key+".webp 1100w"}
-        sizes="(max-width:800px) 86vw, (min-width:1400px) 600px, 42vw" loading="lazy" decoding="async" alt={"Portada de "+project}/></div>
+        sizes="(max-width:800px) 86vw, (min-width:1400px) 600px, 42vw" loading="lazy" decoding="async" alt={"Portada de "+project}/>}</div>
        {pyme&&<h3 className={s.outcome}>{["Encontrar la línea correcta","Pedir un diseño a medida","Elegir el formato de entrega","Comparar planes","Organizar el retiro","Elegir un servicio"][n]}</h3>}
        {story&&<small className={s.caseLabel}>{key.includes("brief")||key.includes("app-form")?"Herramienta de Ideamos":d.art==="inmobiliarias"?(key==="aurea-propiedades"?"Ejemplo de web inmobiliaria":"Guía del sistema para inmobiliarias"):d.art==="salud"?(n===0?"Consultorio médico":"Equipo de psicoterapia"):d.art==="ia"?"Proceso para evaluar":d.art==="ads"?"Página de destino":d.art==="seo"?"Arquitectura de contenidos":"Proyecto web"}</small>}
-       {pyme?<small className={s.caseLabel}>{project}</small>:<h3>{key==="dra-vanesa-klimaszewski"&&<img className={s.doctor} loading="lazy" src={base+"/media/servicios/vanesa.webp"} width="60" height="60" alt=""/>}{project}</h3>}<p>{text}</p>
+       {pyme?<small className={s.caseLabel}>{project}</small>:<h3>{project}</h3>}<p>{text}</p>
        {key==="exelsia-sistema"&&<p className={s.caseNote}><b>Qué mirar</b> · Cómo se relaciona la documentación de cada operación con su cliente y qué información debe quedar detrás del acceso privado.</p>}
        {key==="29bis-cotizador"&&<p className={s.caseNote}><b>Probá el cotizador</b> · Mantené el papel y el formato, cambiá la tirada y compará el total antes de adjuntar un archivo.</p>}
       </a>)}
@@ -122,7 +124,7 @@ export default async function Landing(props:Props){
    </section>;
  const method=<section className={s.spread} aria-labelledby="metodo">
    <header>
-     <img src={base+"/media/edicion/"+d.art+".webp"} loading="lazy" alt=""/>
+     <img src={base+(d.art==="salud"?"/media/servicios/escucha.webp":"/media/edicion/"+d.art+".webp")} loading="lazy" alt=""/>
      <div><p className={s.label}>Cómo trabajamos</p>
      <h2 id="metodo">{d.method.replace(/\.$/,"")}{d.method.endsWith(".")&&<span>.</span>}</h2></div>
    </header>
@@ -182,7 +184,7 @@ export default async function Landing(props:Props){
    {pyme&&<Logos><HeroLogoTrack/></Logos>}
    <nav className={s.toc} aria-label="Accesos de la página">{pyme?<><a href="#presupuesto">Precios</a><a href="#proyectos">Ejemplos</a><a href="#clientes">Clientes</a><a href="#contacto-servicio">Cotizar</a></>:<>{d.art==="ads"?<a href="#campana">Simulación</a>:<a href="#proyectos">{d.art==="inmobiliarias"?"Web y sistema":"Proyectos"}</a>}<a href="#inversion">Inversión</a><a href="#propuesta">Mi propuesta</a></>}</nav>
 
-   {story&&d.art!=="ads"&&<Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>}
+   {story&&story.logos.length>0&&d.art!=="ads"&&<Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>}
    {pyme?<><PymePlans/><GuidedBudget/><More label="Calculá cuántas ventas cubren la inversión"><Advisor/></More>{work}<Voices/>
      <More label="Cómo convertir visitas en consultas" hint="Probá cómo llegaría un pedido de presupuesto a tu WhatsApp."><Needs/>
      <More label="De una pregunta a un pedido de presupuesto">{example}</More><More label="Cómo te encuentran en Google"><Discovery/></More></More><More label="Cómo diseñamos y actualizamos tu web" hint="Conocé el proceso y probá editar un servicio en vivo."><More label="Cómo armamos tu web">{method}</More><More label="Probá cómo actualizarías tu web"><PreviewEditor/></More></More></>:<>

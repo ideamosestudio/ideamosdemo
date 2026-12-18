@@ -48,7 +48,7 @@ export const plates: Record<string, [string, string, ...string[]]> = {
     "Alquiler · valor mensual",
     "Primera entrevista",
   ],
-  salud: ["servicios/consultorio", "Recepción", "Un profesional", "Equipo médico", "Varias sedes"],
+  salud: ["servicios/recepcion", "Recepción", "Un profesional", "Equipo médico", "Varias sedes"],
   woocommerce: [
     "portadas/woocommerce-720",
     "Pedido de ejemplo",

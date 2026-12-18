@@ -398,7 +398,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
           >
             Armar mi presupuesto
           </button>
-          {!guided && !["ads","inmobiliarias","rediseno"].includes(topic) && commercialCopy[context]&&<div className={s.examples}>
+          {!guided && !["ads","inmobiliarias","rediseno","salud"].includes(topic) && commercialCopy[context]&&<div className={s.examples}>
             <span className={s.label}>{demo?"Demostración de Ideamos":"Ejemplo del portfolio de Ideamos"}</span>
           <div className={s.tabs} role="group" aria-label="Ver otro ejemplo">
             {[a, b].map((x, i) => (
@@ -410,7 +410,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
             <details key={key}><summary>Qué resolvimos en {name}</summary><p>{story}</p></details>
           </div>}
         </div>
-        {!guided && !["ads","inmobiliarias","rediseno"].includes(topic) && <button type="button" className={s.stage} aria-label={"Ampliar vista de "+name} aria-haspopup="dialog" onClick={()=>{
+        {!guided && !["ads","inmobiliarias","rediseno","salud"].includes(topic) && <button type="button" className={s.stage} aria-label={"Ampliar vista de "+name} aria-haspopup="dialog" onClick={()=>{
           setView(mobile && window.matchMedia("(max-width:760px)").matches ? "mobile" : "web");
           viewer.current?.showModal();
         }}>
@@ -575,14 +575,14 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                 </details>
               </div>
               <details className={s.answers}>
-                <summary>{styled && (topic==="salud"?<MedicalIcon name="list" size={24}/>:<ResultIcon name="list"/>)}{topic==="ads"?"Mis respuestas":"Mis respuestas y ejemplo visual"}</summary>
+                <summary>{styled && (topic==="salud"?<MedicalIcon name="list" size={24}/>:<ResultIcon name="list"/>)}{(topic==="ads"||topic==="salud")?"Mis respuestas":"Mis respuestas y ejemplo visual"}</summary>
                 {reason && <p>{reason}</p>}
                 <ul>
                   {choices.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-                {topic !== "rediseno" && topic !== "ads" && <figure>
+                {topic !== "rediseno" && topic !== "ads" && topic !== "salud" && <figure>
                   <img loading="lazy" src={path(preview[1], false)} alt={preview[0]} />
                   <figcaption>
                     Referencia visual · {preview[0]}
