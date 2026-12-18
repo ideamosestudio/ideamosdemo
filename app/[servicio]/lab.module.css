@@ -324,3 +324,4 @@
 .lab[data-kind=ads] .balance .explanation>p{margin-block:12px 22px}
 .lab[data-kind=ads] .balance .forecast meter{accent-color:#ff792e}
 .lab[data-kind=ads] .balance .forecast meter::-webkit-meter-optimum-value{background:#ff792e}
+.lab[data-kind=ads] .parameters .costs[open]+small{display:none}
