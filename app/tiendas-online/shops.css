@@ -69,11 +69,21 @@
 }
 
 @media(max-width:600px){
-  .shops-ecommerce-visual{height:590px}
   .shops-ecommerce-layout article{min-height:145px}
 }
 #site-root .shops-page .shops-ecommerce-actions > a.shops-compare{
   display:inline-flex!important;align-items:center;justify-content:center;
   color:#161616;min-height:48px;font-size:16px;font-weight:800;
   text-decoration:underline;text-decoration-color:#e95500;text-underline-offset:7px;
+}
+@media(max-width:767px){
+  .shops-page .shops-ecommerce-visual{display:none}
+  .shops-page .shops-ecommerce-heading{margin-bottom:32px}
+  .shops-page .shops-ecommerce-layout{gap:0}
+  .shops-page .shops-ecommerce-layout>div:not(.shops-ecommerce-visual){grid-template-rows:none}
+  .shops-page .shops-ecommerce-layout article{position:relative;display:block;min-height:0;padding:24px 0 24px 25px;border-top:1px solid #19191928;text-align:left}
+  .shops-page .shops-ecommerce-layout article i{position:absolute;left:0;top:31px;width:10px;height:10px;border:0;background:var(--orange)}
+  .shops-page .shops-ecommerce-layout article h3{margin-bottom:8px}
+  .shops-page .shops-ecommerce-layout article p{max-width:none;font-size:16px}
+  .shops-page .shops-ecommerce-actions{margin-top:24px}
 }
