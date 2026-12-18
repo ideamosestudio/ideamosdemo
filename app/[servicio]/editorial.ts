@@ -12,10 +12,10 @@ export const editorial = {
       "Reconstruyamos un pedido fallido y revisemos el paso donde se pierde.",
       "Armemos un pedido mayorista con precio por cuenta y mínimo de compra.",
     ],
-    scope: "WooCommerce o catálogo con consulta",
+    scope: "¿Querés cobrar online o recibir pedidos de presupuesto?",
     compare:
       "Si precio, stock y envío están definidos, probá una compra completa. Si cada pedido depende de un plano, empezá por un catálogo que prepare la cotización.",
-    cost: "Pedí que separen la configuración inicial del mantenimiento y las licencias. La fecha de apertura depende de tener variantes, fotos y medios de cobro listos para probar.",
+    cost: "Cotizamos por separado el armado de la tienda, las licencias y el mantenimiento. Para definir la fecha de apertura revisamos tu catálogo y los medios de pago.",
   },
   inmobiliarias: {
     label: "Filtrá propiedades",
@@ -30,10 +30,10 @@ export const editorial = {
       "Diseñemos un recorrido para propietarios con barrio, tipo de inmueble y pedido de tasación.",
       "Comprobemos cómo se publica, actualiza y retira una unidad desde tu sistema.",
     ],
-    scope: "Carga manual o sincronización con el CRM",
+    scope: "¿Cómo publicás tus propiedades hoy?",
     compare:
       "Para una cartera chica y estable puede alcanzar un panel simple. Si cambiás precios a diario en varios canales, conviene centralizar la carga.",
-    cost: "Para estimar inversión y fecha, revisamos el volumen de avisos y el acceso al CRM. La prueba clave antes de publicar es dar de baja una propiedad en todos los canales.",
+    cost: "Para cotizar revisamos cuántas propiedades tenés y qué sistema usás. Antes de publicar, probamos qué pasa cuando se vende o se alquila una propiedad.",
   },
   salud: {
     label: "Simulá un turno",
@@ -48,10 +48,10 @@ export const editorial = {
       "Organicemos una ficha por profesional con sede, cobertura y modalidad.",
       "Definamos qué sede recibe cada solicitud y quién la confirma.",
     ],
-    scope: "Agenda integrada o pedido de turno",
+    scope: "¿Tus pacientes pueden reservar un turno en el momento?",
     compare:
       "Si recepción valida la cobertura, conviene mostrar el turno como solicitado. Para ofrecer reserva inmediata, la agenda debe bloquear el horario al confirmar.",
-    cost: "La cantidad de profesionales y sedes define la carga inicial. Podemos publicar el directorio primero y habilitar las reservas después de validar la agenda.",
+    cost: "El presupuesto depende de cuántos profesionales y sedes tengas. Podemos publicar primero los perfiles y sumar las reservas cuando la agenda esté lista.",
   },
   ads: {
     label: "Estimá el costo",
@@ -66,10 +66,10 @@ export const editorial = {
       "Revisemos términos de búsqueda y clasifiquemos consultas con ventas antes de cambiar la pauta.",
       "Vinculemos las consultas con los presupuestos aceptados y revisemos la atribución.",
     ],
-    scope: "Más presupuesto o una mejor página de destino",
+    scope: "¿Por qué recibís clics y pocas consultas?",
     compare:
       "Si llegan búsquedas equivocadas, revisá palabras y zonas. Si llegan compradores pero abandonan al ver la oferta, probá cambiar la página antes de subir la inversión.",
-    cost: "La pauta se paga a Google. Pedí por separado honorarios, medición y diseño. Acordá la fecha de activación después de probar una conversión de punta a punta.",
+    cost: "Te detallamos cuánto cuesta gestionar la campaña y cuánto invertir en Google. Antes de activarla probamos que podamos medir las consultas.",
   },
   seo: {
     label: "Evaluá tu web",
@@ -84,10 +84,10 @@ export const editorial = {
       "Comparemos las páginas que perdieron clics con sus versiones anteriores y revisemos redirecciones.",
       "Sigamos una búsqueda comercial hasta el pedido de precio y midamos el recorrido.",
     ],
-    scope: "Auditoría puntual o gestión mensual de SEO",
+    scope: "¿Qué necesita tu web para aparecer en Google?",
     compare:
       "Una auditoría sirve si tu equipo puede ejecutar las correcciones. La gestión mensual suma implementación, contenido y revisión de consultas con ventas.",
-    cost: "Primero relevamos las páginas y búsquedas actuales. Después corregimos los problemas prioritarios y comparamos clics y consultas mes a mes. Acordamos fechas para las entregas y medimos la evolución sin prometer una fecha de posicionamiento.",
+    cost: "Revisamos dónde aparecés hoy y te proponemos qué páginas mejorar primero. Si elegís el seguimiento mensual, comparamos las consultas que recibe cada página.",
   },
   ia: {
     label: "Calculá el ahorro",
@@ -102,10 +102,10 @@ export const editorial = {
       "Comparemos los datos extraídos con una muestra validada y derivemos excepciones a una persona.",
       "Probemos borradores con una fuente aprobada y revisión antes del envío.",
     ],
-    scope: "Reglas simples o inteligencia artificial",
+    scope: "¿Qué parte del trabajo conviene automatizar?",
     compare:
       "Para repetir un cálculo usá una regla. Para interpretar pedidos escritos de mil maneras, probá un modelo con ejemplos anónimos y revisión humana.",
-    cost: "Separá el piloto del costo mensual por uso. Antes de fijar una fecha de integración, medí correcciones y tiempo por pedido sobre una muestra representativa.",
+    cost: "Probamos con una muestra de pedidos y medimos cuánto tiempo ahorra tu equipo. Te detallamos el costo de la prueba y el gasto mensual por uso.",
   },
   sistemas: {
     label: "Seguí una orden",
@@ -120,10 +120,10 @@ export const editorial = {
       "Modelemos una aprobación con permisos y registro de cambios.",
       "Probemos el recorrido de una orden desde despacho hasta la conformidad del cliente.",
     ],
-    scope: "Integrar el sistema actual o desarrollar uno propio",
+    scope: "¿Podés aprovechar el sistema que ya usás?",
     compare:
       "Si tu ERP resuelve la operación y solo falta pasar datos, evaluá una integración. Si los permisos y aprobaciones viven fuera del sistema, probá un módulo propio.",
-    cost: "Cotizamos el primer circuito por separado. Antes de empezar dejamos por escrito quién recibe el código, quién administra los permisos y qué incluyen los respaldos y el mantenimiento.",
+    cost: "Empezamos por el proceso que más demora a tu equipo. Te pasamos el precio y el plazo de esa primera etapa antes de avanzar con el resto.",
   },
 };
 export type Service = keyof typeof editorial;

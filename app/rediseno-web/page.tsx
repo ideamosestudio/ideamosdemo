@@ -54,16 +54,16 @@ export default function Redesign(){
       </div></nav>
       <Guide/>
       <Compare/>
-      <More label="Señales de que tu web necesita cambios"><Signs/></More>
+      <More label="Más ejemplos y opiniones de clientes"><More label="Señales de que tu web necesita cambios"><Signs/></More>
       <More label="Cómo ayudar a tus clientes a elegir entre varios servicios"><Projects/></More>
-      <Voices/>
+      <More label="Escuchá a nuestros clientes"><Voices/></More></More>
       <section id="precios" className={s.investment}><div className={s.wrap}>
         <div className={s.quote}>
           <div>
             <p className={s.label}>Inversión y plazos</p>
             <h2>¿Cuánto cuesta renovar tu web?</h2>
             <p>A veces alcanza con renovar la portada y simplificar el contacto. Si también hay que trasladar el catálogo o cambiar la tienda, te detallamos el costo y los plazos de cada etapa.</p>
-            <dl className={s.renovate}>{[["Diseño","Pantallas distintas, navegación en celular y formularios."],["Migración","Cantidad de páginas, productos, imágenes y enlaces que cambian."],["Servicios conectados","Pruebas de cobros, envíos, correo y sistemas de gestión."]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+
             <details><summary>Ver precios de sitios nuevos como referencia</summary><p>El rediseño se cotiza por separado según tu sitio actual.</p><div className={s.rates}>
               <div><span>Plan de referencia</span><span>Desde · ARS</span></div>
               {planPrices.map(({name,detail,price})=><div key={name}>
@@ -79,13 +79,13 @@ export default function Redesign(){
         </details>
       </div></section>
       <Migration/>
-      <More label="Cómo leen tu web los asistentes de IA"><SearchDemo/></More>
-      <More label="Decidí qué conservar de tu web"><Workshop layout={workshopStyle.sheet} id="rediseno"/></More>
+      <More label="Herramientas para evaluar tu web"><More label="Cómo leen tu web los asistentes de IA"><SearchDemo/></More>
+      <More label="Decidí qué conservar de tu web"><Workshop layout={workshopStyle.sheet} id="rediseno"/></More></More>
       <Agreement kind={"rediseno"}/>
-      <section><div className={s.grid}><div><p className={s.label}>Preguntas frecuentes</p><h2>Qué revisar antes de cambiar tu web.</h2>
+      <More label="Más dudas sobre el rediseño"><section><div className={s.grid}><div><p className={s.label}>Preguntas frecuentes</p><h2>Qué revisar antes de cambiar tu web.</h2>
       <p>Si todavía no tenés una web, conocé nuestro servicio de <a className={s.inline} href={base+"/diseno-web-autoadministrable/"}>diseño web para empresas</a>.</p>
       <a className={s.textLink} href={base+"/agencia-posicionamiento-seo/#prueba"}>Revisá qué páginas atraen consultas</a></div>
-      <div>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+      <div>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section></More>
       <Contact/><Follow/>
     </main>
     <SharedFooter/>

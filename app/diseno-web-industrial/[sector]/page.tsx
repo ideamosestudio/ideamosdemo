@@ -196,7 +196,7 @@ export default async function Sector(props:Props){
           <Demo slug={slug} offer={copy.options[1]}/>
         </div>
       </section>
-      <section id="criterio" className={s.editorial}>
+      <More label="Qué información ayuda a cotizar"><section id="criterio" className={s.editorial}>
         <div className={s.split}>
           <div className={s.insight}>
             <p className={s.rubric}>{item.name} · Diseño web</p>
@@ -208,25 +208,24 @@ export default async function Sector(props:Props){
             <img src={asset("/media/sectores/editorial/"+slug+".webp")} width="504" height="504" alt="" loading="lazy" fetchPriority="low" decoding="async"/>
           </div>
         </div>
-      </section>
-      {slug==="constructoras" || slug==="empresas-de-ingenieria"
-        ? <>{projectView}{solutions}<More label="Cómo te buscan en Google">{discovery}</More></>
-        : <>{solutions}<More label="Cómo te buscan en Google">{discovery}</More>{projectView}</>}
-      {slug==="constructoras"&&<section className={s.comparison} aria-label="Antes y después del sitio de Redmix"><div className={s.inner}><Comparison/></div></section>}
-      <aside className={s.reading} aria-label="Guía del sector">
+      </section></More>
+      <More label="Cómo te encuentran y qué datos te envían">{solutions}{discovery}</More>
+      {projectView}
+      {slug==="constructoras"&&<More label="Ver otro ejemplo de rediseño"><section className={s.comparison} aria-label="Antes y después del sitio de Redmix"><div className={s.inner}><Comparison/></div></section></More>}
+      <More label="Guía y ejemplo del sector"><aside className={s.reading} aria-label="Guía del sector">
         <div className={s.inner}><span>Guía práctica · Incluye lista de control</span>
           <a href={asset("/blog/"+guide.slug+"/")}>{guide.title}</a></div>
       </aside>
-      <More label={({"metalurgicas":"Cómo cotizar el lote","logistica":"Calcular el peso facturable","fabricantes-de-maquinaria":"Comparar dos modelos","constructoras":"Cómo presentar una obra","empresas-de-ingenieria":"Detallar el alcance del cálculo","proveedores-industriales":"Probar referencias equivalentes"} as Record<string,string>)[slug]}><Workshop layout={workshopStyle.sheet} id={slug}/></More>
+      <More label={({"metalurgicas":"Cómo cotizar el lote","logistica":"Calcular el peso facturable","fabricantes-de-maquinaria":"Comparar dos modelos","constructoras":"Cómo presentar una obra","empresas-de-ingenieria":"Detallar el alcance del cálculo","proveedores-industriales":"Probar referencias equivalentes"} as Record<string,string>)[slug]}><Workshop layout={workshopStyle.sheet} id={slug}/></More></More>
       <More label="Evaluar mi web y estimar el valor de las consultas"><Tools checks={note.checks} title={item.title} slug={slug}/></More>
       <More label="Qué pasa después de escribirnos"><Approach example={example}/></More>
       <Agreement kind={slug}/>
-      <section id="preguntas" className={s.questions}><div className={s.split}>
+      <More label="Preguntas frecuentes"><section id="preguntas" className={s.questions}><div className={s.split}>
         <div><p className={s.rubric}>Preguntas frecuentes</p><h2>{{metalurgicas:"Antes de enviar un plano",constructoras:"Obras y antecedentes",logistica:"Cobertura y tarifas","fabricantes-de-maquinaria":"Equipos y posventa","empresas-de-ingenieria":"Planos y autoría","proveedores-industriales":"Precios, códigos y stock"}[slug]}</h2>
           <Topics target="temas"/>
           <small>Por Ideamos · Revisión del <time dateTime="2026-12-16">16 de diciembre de 2026</time></small></div>
         <div id="temas">{faq.map(([q,a],i)=><details key={q} name="consultas" data-topic={i<5?1:i===5||i===8?2:3}><summary>{q}</summary><p>{a}</p></details>)}</div>
-      </div><Checklist/></section>
+      </div><Checklist/></section></More>
       <section id="cotizador" className={s.contact}><div className={s.split}>
         <div><p className={s.rubric}>Hablá con el equipo de Ideamos</p><h2>{copy.close}</h2><p>{copy.invite}</p>
           <a href={chat}>Consultar por WhatsApp</a>

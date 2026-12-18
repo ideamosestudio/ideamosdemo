@@ -118,7 +118,7 @@ export default async function Page(props: Props) {
               {p.name}
               <em>.</em>
             </h1>
-            <p>{p.category}</p>
+            <p>{goal}</p>
             <a className={s.request} href={contact}>{request}</a>
             <a href="#recorrido">
               {tourLabel}
@@ -141,7 +141,7 @@ export default async function Page(props: Props) {
             <CaseGallery cue={cue} name={p.name} desktop={asset(image)} mobile={asset("/portfolio/assets/mobile-"+mobile+".webp")} before={before?asset(before):""}/>
           </div>
         </header>
-        <dl className={s.dossier}>{[["Sector",sector],["Objetivo",goal],["Trabajo de Ideamos",work]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <dl className={s.dossier}>{[["Sector",sector],["Proyecto",p.category],["Trabajo de Ideamos",work]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <article>
           <h2>{p.question}</h2>
           <div>

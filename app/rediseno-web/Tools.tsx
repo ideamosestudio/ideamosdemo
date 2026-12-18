@@ -130,25 +130,36 @@ export function Compare(){
     <div className={s.compare}>{content}<dialog className={s.zoom} data-mobile={phone} ref={dialog} aria-label={project+" en pantalla completa"} onClose={()=>expand(false)}>{expanded&&content}</dialog></div></div></section>
 }
 const choices=[
-  ["Mi web se ve vieja","Mostrá cómo trabajás hoy","Si tu web ya te trae pedidos, podemos conservar esas páginas y renovar la presentación. Una foto reciente y un trabajo bien explicado ayudan a que el cliente confíe en vos antes de escribirte."],
-  ["Tengo visitas, pero pocas consultas","Facilitá el pedido de presupuesto","Miramos qué ve alguien que llega desde Google con el celular. Si tiene que recorrer varias páginas para preguntar el precio, acercamos el contacto al servicio que le interesó y acortamos el formulario."],
-  ["Ahora vendo otros servicios","Dale lugar a lo que querés vender","Si tu mejor servicio sigue escondido en un PDF, cuesta encontrarlo en Google. Le damos una página propia con ejemplos, las dudas que más escuchás y una forma directa de pedirte precio."],
-  ["Dependo de alguien para cada cambio","Actualizá tu web cuando lo necesites","Si cambiar un precio o publicar un trabajo lleva días, podés perder oportunidades. Revisamos si alcanza con mejorar el editor que ya usás o si te conviene cambiar de plataforma."]
+  ["Mi web se ve vieja","Mostrá la calidad de tu trabajo","Renovamos la portada con tus mejores proyectos y contamos qué resolviste en cada uno. Así, quien llega por primera vez tiene motivos para elegirte.","pymes"],
+  ["Me visitan, pero no me escriben","Que pedirte precio sea fácil","Revisamos el recorrido desde el celular. Dejamos el contacto junto a cada servicio para que te escriban con el pedido claro, sin completar un formulario largo.","ads"],
+  ["Hoy vendo otros servicios","Dale lugar a lo que querés vender","Reorganizamos la web alrededor de tus servicios actuales. Cada uno tiene su página para que puedan encontrarlo en Google y pedirte una propuesta.","taller"],
+  ["No puedo actualizar mi web","Publicá a tu ritmo","Dejamos tu web lista para que tu equipo actualice precios, fotos y productos. Te enseñamos a hacerlo con un cambio real de tu catálogo.","sistemas"]
 ];
 
 export function Guide(){
   const [selected,select]=useState(0);
-  const [symptom,title,description]=choices[selected];
+  function choose(index:number){
+    select(index);
+    if(window.matchMedia("(max-width:900px)").matches) requestAnimationFrame(()=>{
+      const panel=document.getElementById("recomendacion");
+      if(panel && panel.getBoundingClientRect().bottom>window.innerHeight-28)
+        panel.scrollIntoView({block:"center",behavior:conserveMotion()||window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+    });
+  }
+  const [symptom,title,description,photo]=choices[selected];
   const msg="Hola, Ideamos. Quiero revisar mi web. "+symptom+". ¿Podemos evaluar por dónde empezar?";
   return <section className={s.guide} id="orientacion"><div className={s.grid}>
-    <div><p className={s.label}>Cuándo conviene rediseñar</p><h2>Quizás no necesitás una web nueva.</h2><p className={s.chooseIssue}>Elegí qué te pasa y mirá qué cambiaríamos primero.</p>
-      <div role="group" aria-label="Elegí una situación">{choices.map(([option],i)=><button key={option} aria-pressed={selected===i} onClick={()=>select(i)}>{option}</button>)}</div>
+    <div className={s.choiceList}>
+      <p className={s.label}>Tu rediseño</p>
+      <h2>¿Qué querés mejorar de tu web?</h2>
+      <div role="group" aria-label="Elegí una situación">{choices.map(([option],i)=>
+        <button key={option} aria-controls="recomendacion" aria-pressed={selected===i} onClick={()=>choose(i)}>{option}</button>
+      )}</div>
     </div>
-    <div className={s.answer}><div className={s.change} key={selected}>
-      <span>Hoy</span><b>{["Fotos de hace años","Contacto al pie de la web","Servicios en un PDF","Cambios por encargo"][selected]}</b>
-      <span>Qué cambiaríamos</span><b>{["Tu último trabajo en portada","Consultar desde cada servicio","Una página por servicio","Un editor para tu equipo"][selected]}</b>
-    </div><div key={title} aria-live="polite" aria-atomic="true"><p className={s.label}>Por dónde empezar</p><h3>{title}</h3><p>{description}</p></div>
-      <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Consultar por mi caso</a>
+    <div className={s.answer} id="recomendacion">
+      <img key={photo} src={base+"/media/portadas/"+photo+"-720.webp"} alt="" loading="lazy" width="720" height="480"/>
+      <div aria-live="polite" aria-atomic="true"><div key={title}><h3>{title}</h3><p>{description}</p></div></div>
+      <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Hablar de mi web</a>
     </div>
   </div></section>
 }

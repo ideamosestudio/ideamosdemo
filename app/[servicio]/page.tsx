@@ -133,15 +133,8 @@ export default async function Landing(props:Props){
    </section></More>,decision:story&&<aside className={s.decision} id="inversion"><div className={s.wrap}>
     <div><p className={s.label}>Antes de invertir</p><h2>{story.scope}</h2><Compare kind={d.art as Service}/></div>
     <div><p>{story.compare}</p><h3>Inversión y plazos</h3><p>{story.cost}</p><a href={base+parent.href}>{d.art==="seo"?"Guía de posicionamiento web":parent.label}</a></div>
-   </div></aside>,lab:<Lab art={d.art}/>,edition:<More label={{salud:"Qué recibe cada consultorio",ads:"Qué revisamos si ya tenés campañas",seo:"Qué incluye la gestión mensual",sistemas:"Cuándo conviene reemplazar Excel",inmobiliarias:"Cómo captar propietarios además de publicar avisos",ia:"Cómo controlamos los errores",woocommerce:"Qué probamos antes de abrir la tienda"}[d.art as Service]}><Edition kind={d.art as Service}/></More>};
- const order:Record<Service,(keyof typeof blocks)[]>={
- woocommerce:["work","lab","edition","example","voice","decision","process"],
- inmobiliarias:["lab","work","edition","decision","voice","example","process"],
- salud:["work","lab","decision","edition","example","process","voice"],
- ads:["lab","work","edition","example","voice","process","decision"],
- seo:["lab","work","decision","example","edition","process"],
- sistemas:["lab","work","example","edition","process","voice","decision"],
- ia:["lab","work","example","edition","decision","process"]};
+   </div></aside>,lab:<More label={story?.label || "Probar la herramienta"}><Lab art={d.art}/></More>,edition:<More label={{salud:"Qué recibe cada consultorio",ads:"Qué revisamos si ya tenés campañas",seo:"Qué incluye la gestión mensual",sistemas:"Cuándo conviene reemplazar Excel",inmobiliarias:"Cómo captar propietarios además de publicar avisos",ia:"Cómo controlamos los errores",woocommerce:"Qué probamos antes de abrir la tienda"}[d.art as Service]}><Edition kind={d.art as Service}/></More>};
+ const order:(keyof typeof blocks)[]=["edition","example","voice","process"];
  return <>
   <SiteHeader solid/>
   <PageStructuredData name={name} path={path} description={d.description} serviceType={name} parent={{name:parent.label,path:parent.href}}/>
@@ -160,7 +153,7 @@ export default async function Landing(props:Props){
       <p className={s.label}>{story?({ia:"Operaciones · IA",salud:"Salud digital",woocommerce:"Comercio electrónico",inmobiliarias:"Sector inmobiliario",sistemas:"Software de gestión",ads:"Publicidad en buscadores",seo:"Búsqueda orgánica"})[d.art as Service]:"Ideamos · Argentina"}</p>
       <h1>{d.title} <em>{d.accent}</em></h1>
       <p>{d.intro}</p>
-      <div className={s.actions}><a className={s.cta} href={pyme?"#orientador":"#propuesta"}>{pyme?"Elegir mi web":actions[d.art as Service]}</a><a href={d.art==="pymes"?"#presupuesto":"#prueba"}>{d.art==="pymes"?"Ver precios":story?.label}</a></div>
+      <div className={s.actions}><a className={s.cta} href={pyme?"#orientador":"#propuesta-inicial"}>{pyme?"Elegir mi web":actions[d.art as Service]}</a><a href={d.art==="pymes"?"#presupuesto":"#prueba"}>{d.art==="pymes"?"Ver precios":story?.label}</a></div>
      </div>
     </div>
     {story&&<CoverDemo art={d.art}/>}
@@ -168,18 +161,22 @@ export default async function Landing(props:Props){
    <nav className={s.toc} aria-label="Accesos de la página"><a href="#proyectos">Proyectos</a><a href={pyme?"#presupuesto":"#inversion"}>Inversión</a><a href={pyme?"#orientador":"#propuesta"}>Mi propuesta</a></nav>
    {pyme&&<><Logos><HeroLogoTrack/></Logos><More label="Cuándo conviene invertir en una web"><Needs/></More></>}
    {story&&<Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>}
-   {pyme?<>{example}{work}<More label="Cómo te buscan tus próximos clientes"><Discovery/></More><More label="Cómo armamos tu web">{method}</More><PymePlans/><More label="Probá cómo actualizarías tu web"><PreviewEditor/></More><Advisor/><Voices/></>:order[d.art as Service].map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
+   {pyme?<><PymePlans/><More label="Cómo explicar lo que hacés en tu web">{example}</More>{work}<More label="Cómo te buscan tus próximos clientes"><Discovery/></More><More label="Cómo armamos tu web">{method}</More><More label="Probá cómo actualizarías tu web"><PreviewEditor/></More><More label="Elegir mi web en tres preguntas"><Advisor/></More><More label="Qué dicen nuestros clientes"><Voices/></More></>:<>
+     {blocks.decision}{blocks.lab}{blocks.work}
+     <More label="Cómo trabajamos">
+       {order.map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
    {d.art==="ads"&&<CampaignReview/>}
    {(d.art==="seo"||d.art==="ads")&&<Report service={d.art}/>}
+     </More></>}
    <More label={{pymes:"Qué preparar para tu primera web",salud:"Cómo se confirma cada turno",woocommerce:"Cómo gestionar un pedido",ads:"Qué pasa después del clic",ia:"Cuándo interviene una persona",seo:"Qué página necesita cada búsqueda",inmobiliarias:"Cómo recibir pedidos de tasación",sistemas:"Probá una reserva de stock"}[d.art] || "Ver una situación real"}><Workshop layout={workshopStyle.sheet} id={d.art}/></More>
-   {!pyme&&<Brief art={d.art} name={name}/>}
+   {!pyme&&<More label="Preparar mi consulta por WhatsApp"><Brief art={d.art} name={name}/></More>}
    <Agreement kind={d.art}/>
-      <section className={s.questions} id="preguntas"><div className={s.wrap}>
+      <More label="Preguntas frecuentes"><section className={s.questions} id="preguntas"><div className={s.wrap}>
     <div><p className={s.label}>Preguntas frecuentes</p><h2>{{pymes:"Tu primera web",ads:"Inversión y resultados",seo:"Plazos y seguimiento",inmobiliarias:"Portales y sincronización",salud:"Turnos y privacidad",woocommerce:"Pagos, envíos y mantenimiento",sistemas:"Implementación y soporte",ia:"Costos y supervisión"}[d.art]}</h2>
      {story?<Reads slug={d.slug} fallback={reading[d.art]}/>:<a href={base+parent.href}>{parent.label}</a>}
     </div>
     <div>{d.faq.map(([q,a])=><details key={q} name="dudas"><summary>{q}</summary><p>{a}</p></details>)}</div>
-   </div></section>
+   </div></section></More>
    <section id="contacto-servicio" className={s.end}><div className={s.wrap}>
     <div className={s.heading}><div><h2>{d.close}{pyme&&<em> Contanos.</em>}</h2><p>{nextStep}</p></div><a className={s.cta} href={contact}>{pyme?"Quiero recibir una propuesta":"Consultar por WhatsApp"}</a></div>
     <nav aria-label="Servicios relacionados">{related.map(item=><a key={item.slug} href={base+"/"+item.slug+"/"}>{item.title} {item.accent}</a>)}</nav>

@@ -588,14 +588,40 @@
 @media(max-width:500px){.renovate>div{display:block}.renovate dd{margin-top:5px}}
 .hero .print [role=group]+a{display:block;text-align:center}
 @media(max-height:740px){.hero .print [role=group]+a{display:none}}
-.guide .answer .change{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;margin:0 0 28px;border-bottom:1px solid #8886;padding-bottom:22px;font-size:16px;line-height:1.4}
-.change span{grid-row:1;font:700 13px/1.5 Poppins,Arial;margin-bottom:8px}
-.change b{border-left:2px solid #8888;padding-left:12px}
-.change b:last-child{border-color:#ff701d}
-
 .page .redmix .clientExample{border-top:1px solid #fff3;margin-top:32px;padding-top:24px}
 .page .clientExample .label{margin-bottom:16px}
 .page .clientExample .story p{font:16px/1.55 Roboto,Arial,sans-serif;color:#ddd;margin:18px 0 12px;max-width:49ch}
 .page .clientExample .story a{margin-top:0;font-size:15px}
 .page .redmix h2{max-width:17ch;text-wrap:balance}
 @media(max-width:850px){.page .redmix .clientExample{margin-top:24px;padding-top:22px}}
+
+:global(#site-root) .page .guide{background:#f6f5f1;padding-block:clamp(52px,6vw,106px)!important}
+.page .guide .grid{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:7%}
+.page .guide .choiceList h2{max-width:16ch;margin-bottom:32px;text-wrap:balance}
+.page .guide .choiceList button{position:relative;justify-content:flex-start;min-height:60px;border-bottom:1px solid #cdcac4;color:#4b4945;font-size:clamp(17px,1.5vw,22px);padding:17px 0 17px 28px}
+.page .guide .choiceList button:before{content:"";position:absolute;left:0;width:12px;height:12px;border:1px solid #99958f;border-radius:50%}
+.page .guide .choiceList button:hover{color:#111}
+.page .guide .choiceList button[aria-pressed=true]{color:#101010;border-color:#ff681d}
+.page .guide .choiceList button[aria-pressed=true]:before{background:#ff681d;border-color:#ff681d}
+.page .guide .answer{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-height:clamp(445px,36vw,560px);background:#101010;color:#fff;border-radius:0;box-shadow:none;padding:clamp(145px,12vw,220px) clamp(30px,3.3vw,56px) clamp(32px,3vw,52px)}
+.page .guide .answer img,.page .guide .answer:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;z-index:-2}
+.page .guide .answer:before{content:"";z-index:-1;background:linear-gradient(0deg,#080808 1%,#080808ee 32%,#080808b8 58%,transparent 92%)}
+.page .guide .answer p{font-size:17px;line-height:1.5;color:#f5f4f1;margin-top:15px;max-width:46ch}
+.page .guide .answer h3{color:white;max-width:21ch}
+.page .guide .answer a{margin-top:24px}
+@media(prefers-reduced-motion:no-preference){.guide .answer [aria-live]>div{animation:lift .32s ease-out}}
+@media(max-width:900px){
+ .page .guide .grid{grid-template-columns:1fr;gap:26px;max-width:560px}
+ .page .guide .choiceList button{padding-block:13px;min-height:50px}
+ .page .guide .choiceList h2{margin-bottom:18px}
+ .page .guide .answer{min-height:380px;padding:125px 24px 26px}
+ .page .guide .answer p{font-size:16px}
+ .page .guide .answer:before{background:linear-gradient(0deg,#080808 0%,#080808ed 49%,transparent 100%)}
+}
+
+@media(min-width:901px) and (max-height:690px){
+ :global(#site-root) .page .guide{padding-block:46px!important}
+ :global(#site-root) .page .guide .choiceList h2{font-size:clamp(40px,3.6vw,52px)!important;margin-bottom:24px}
+ .page .guide .choiceList button{min-height:54px;padding-block:14px}
+ .page .guide .answer{min-height:425px;padding-block:120px 32px}
+}

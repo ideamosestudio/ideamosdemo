@@ -95,7 +95,7 @@ export default function IndustrialPage() {
           <a href="#diagnostico">Diagnóstico gratis</a>
         </div>
       </nav>
-      <section className={s.process} id="seo-industrial">
+      <More label="Cómo te encuentran en Google"><section className={s.process} id="seo-industrial">
         <div className={s.wrap}>
           <div>
             <p className={s.label}>SEO para empresas industriales</p>
@@ -111,8 +111,8 @@ export default function IndustrialPage() {
           </div><details className={s.expand}><summary>Si le preguntan a una IA a quién comprarle, ¿aparece tu empresa?</summary><div>“¿Quién fabrica rodillos de acero de 600 mm para cintas?”<Visibility sector="industrial"/></div></details>
           </div>
         </div>
-      </section>
-      <section className={s.example} id="catalogo">
+      </section></More>
+      <More label="Probar el catálogo interactivo"><section className={s.example} id="catalogo">
         <div className={s.wrap}>
           <div>
             <p className={s.label}>Catálogo técnico interactivo</p>
@@ -122,7 +122,7 @@ export default function IndustrialPage() {
           </div>
           <CatalogExample />
         </div>
-      </section>
+      </section></More>
       <More label="Comparar catálogo, tienda B2B y web de servicios"><section className={s.options} id="opciones">
         <div className={s.wrap}>
           <p className={s.label}>Cómo elegir</p>
@@ -163,9 +163,9 @@ export default function IndustrialPage() {
       </section>
       <More label="Probá cómo armar una consulta técnica"><Workshop layout={workshopStyle.sheet} id="industrial"/></More>
       <Agreement kind={"industrial"}/>
-      <div className={s.faq} id="preguntas-industria"><ServiceGuide service="industrial" topics={<Topics target="preguntas-frecuentes"/>}/><Checklist/></div>
+      <More label="Preguntas frecuentes"><div className={s.faq} id="preguntas-industria"><ServiceGuide service="industrial" topics={<Topics target="preguntas-frecuentes"/>}/><Checklist/></div></More>
       <IndustrialProjects />
-      <section className={s.voices} id="clientes" aria-labelledby="voces">
+      <More label="Ver el cambio y escuchar a nuestros clientes"><section className={s.voices} id="clientes" aria-labelledby="voces">
         <div className={s.wrap}>
           <Comparison />
           <p className={s.label}>Más de 10 años de experiencia en diseño web</p>
@@ -179,10 +179,10 @@ export default function IndustrialPage() {
             {industrialPosts.map(post => <a key={post.slug} href={asset("/blog/" + post.slug + "/")}>{post.title}</a>)}
           </details>
         </div>
-      </section>
+      </section></More>
       <More label="Revisar cómo llegan las consultas a ventas"><Review/></More>
       <More label="Cómo preparamos tu proyecto"><Approach example="una consulta que haya recibido ventas"/></More>
-      <ProjectBrief />
+      <More label="Armar una consulta detallada"><ProjectBrief /></More>
       <section className={s.invite} id="cierre">
         <img className={s.cnc} src={asset("/media/industrial-cnc-1920.webp")}
           srcSet={asset("/media/industrial-cnc-960.webp") + " 960w, " + asset("/media/industrial-cnc-1920.webp") + " 1920w"}

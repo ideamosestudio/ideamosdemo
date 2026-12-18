@@ -1,6 +1,6 @@
 export const content = {
   metalurgicas: {
-    headline:"Tu taller trabaja al milímetro.",accent:"¿Y tu web?",
+    headline:"Recibí pedidos",accent:"listos para cotizar.",
     demo:"Del plano al pedido.",prompt:"Simulá el corte y elegí material, espesor y cantidad. Así recibe ventas el pedido de tu cliente.",
     search:"Corte láser de acero inoxidable por lote en Buenos Aires",
     signal:"Creamos una página por proceso con materiales, espesores y zona de entrega. Esos datos ayudan a interpretar qué pedidos acepta tu taller.",
@@ -9,7 +9,7 @@ export const content = {
     close:"¿Qué pieza te piden más seguido?",invite:"Contanos qué datos te faltan cuando llega un pedido. Con eso diseñamos la primera consulta de tu web."
   },
   constructoras:{
-    headline:"Tu próxima obra",accent:"se decide mirando la anterior.",
+    headline:"Mostrá tus obras.",accent:"Conseguí nuevas consultas.",
     demo:"Una obra, dos miradas.",prompt:"Elegí una obra de MR Ingeniería y deslizá el control para comparar la estructura con el proyecto terminado.",
     search:"Constructoras de naves industriales con experiencia en plantas activas",
     signal:"Una ficha por obra explica ubicación, superficie, alcance y condiciones de ejecución. Así se puede distinguir una ampliación de una obra desde cero.",
@@ -18,7 +18,7 @@ export const content = {
     close:"¿Qué obra mostrarías primero?",invite:"Con unas fotos y el alcance de tu trabajo podemos pensar cómo presentarla a quien está por licitar."
   },
   "fabricantes-de-maquinaria":{
-    headline:"Vendiste la máquina.",accent:"Empieza la posventa.",
+    headline:"Vendé equipos",accent:"y repuestos.",
     demo:"Explorá el despiece.",prompt:"Elegí la pieza y la serie para armar el pedido.",
     search:"Fabricantes de cintas transportadoras para cereal con servicio de repuestos",
     signal:"Vinculamos cada equipo con sus aplicaciones, su documentación y el servicio de posventa. Los códigos de repuestos también se pueden buscar como texto.",
@@ -27,7 +27,7 @@ export const content = {
     close:"Empecemos por un modelo.",invite:"Mostranos la ficha que usa tu vendedor. Veamos qué conviene explicar en la web y qué dejar para la charla técnica."
   },
   "empresas-de-ingenieria":{
-    headline:"La obra se ve.",accent:"El cálculo también debería.",
+    headline:"Que te elijan",accent:"por tu experiencia.",
     demo:"La estructura, por capas.",prompt:"Construí la nave por etapas. Después, ocultá la cubierta para ver cómo se sostiene.",
     search:"Estudio de cálculo de estructuras metálicas para naves industriales",
     signal:"Separamos disciplinas y entregables. Una memoria de cálculo, un modelo y la documentación ejecutiva aparecen vinculados a proyectos que muestran cada especialidad.",
@@ -36,7 +36,7 @@ export const content = {
     close:"¿Qué resolvieron en su última obra?",invite:"Contanos una decisión que haya cambiado el proyecto. Ahí suele estar la mejor historia para explicar el trabajo del estudio."
   },
   "proveedores-industriales":{
-    headline:"Compras tiene el código.",accent:"¿Tu web tiene la pieza?",
+    headline:"Del código de pieza",accent:"al presupuesto.",
     demo:"Probá armar un pedido.",prompt:"Buscá AR-300 y sumá cuatro unidades para ver el descuento. Los productos son de CYL. Los precios y descuentos son ficticios.",
     search:"Proveedor de rodamientos 6204 con entrega en planta",
     signal:"Publicamos referencias, dimensiones y equivalencias validadas en fichas enlazadas por familia. Compras puede identificar el producto aun cuando cambia la forma de escribir el código.",
@@ -45,7 +45,7 @@ export const content = {
     close:"Traé una lista de códigos.",invite:"Con una muestra de tu catálogo podemos probar cómo buscaría una pieza alguien de compras."
   },
   logistica:{
-    headline:"Antes de mover la carga,",accent:"hay que cotizar el viaje.",
+    headline:"Cotizá cada viaje",accent:"con los datos que necesitás.",
     demo:"De origen a destino.",prompt:"Elegí un trayecto y la cantidad de pallets. Simulá la entrega y seguí el envío en el mapa. Los precios son ilustrativos.",
     search:"Operador logístico para distribución semanal entre Rosario y Buenos Aires",
     signal:"Detallamos cobertura, frecuencia, tipo de carga y condiciones por corredor. Así diferenciamos un servicio regular de un traslado a coordinar.",

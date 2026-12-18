@@ -7,6 +7,35 @@ import { WHATSAPP_URL } from "../lib/whatsapp";
 // Only mounted on the new service, tool and case pages.
 // Do not read user-entered values, campaign IDs or message text.
 export default function LandingSignals({ url }: { url?: string }) {
+  // Keep shared links and shortcuts usable when their target is inside a disclosure.
+  useEffect(() => {
+    function reveal(hash: string) {
+      const target = document.getElementById(hash.slice(1));
+      if (!target?.closest("main[data-landing]")) return;
+      let changed = false;
+      for (let el = target.parentElement; el; el = el.parentElement) {
+        if (el instanceof HTMLDetailsElement && !el.open) {
+          el.open = true;
+          changed = true;
+        }
+      }
+      if (changed) requestAnimationFrame(() => target.scrollIntoView({block:"start",behavior:"instant"}));
+    }
+    function onHash() { reveal(location.hash); }
+    function onClick(event: MouseEvent) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (link && link.hash) reveal(link.hash);
+    }
+    onHash();
+    window.addEventListener("hashchange", onHash);
+    document.addEventListener("click", onClick, true);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      document.removeEventListener("click", onClick, true);
+    };
+  }, []);
+
   useEffect(() => {
     if (!url) return;
     const a = document.querySelector<HTMLAnchorElement>("a.floating-whatsapp");
