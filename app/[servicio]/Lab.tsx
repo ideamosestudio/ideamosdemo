@@ -491,57 +491,39 @@ function Search() {
   );
 }
 const checks = [
-  [
-    "¿Encontrás la página correcta al buscar en Google tu marca y el servicio?",
-    "Buscá el título en Google. Si no aparece, pedí que revisen la dirección en Search Console para comprobar si está indexada.",
-  ],
-  [
-    "¿El título menciona el servicio que vendés y la zona que atendés?",
-    "Reescribí el título con el servicio concreto y la zona, si corresponde.",
-  ],
-  [
-    "¿Se puede leer la respuesta clave sin descargar un PDF?",
-    "Publicá las condiciones en el cuerpo de la página, cerca del servicio.",
-  ],
-  [
-    "¿Podés identificar qué consultas terminan en un presupuesto?",
-    "Vinculá cada consulta con su página de origen y su resultado comercial.",
-  ],
-];
+  ["¿Aparece tu página al buscar tu marca y el servicio?", "Buscá tu marca junto con el servicio. Si la página no aparece, revisá en Google Search Console si Google la conoce.", "Visibilidad", "search"],
+  ["¿El título dice qué ofrecés y en qué zona?", "Usá las palabras de tu cliente en el título. Si atendés en una zona, nombrala. Por ejemplo, «Reparación de bombas en Pilar».", "Título", "brief"],
+  ["¿Se entiende qué incluye el servicio sin abrir un PDF?", "Explicá en la página qué incluye el servicio y cómo pedir precio. Dejá el PDF para los detalles.", "Contenido", "layers"],
+  ["¿Sabés qué consultas terminan en un presupuesto?", "Anotá de qué página llegó cada consulta y si enviaste un presupuesto. Así podés ver qué servicios generan oportunidades.", "Consultas", "chart"],
+] as const;
 export function Audit({send,initial}:Channel={}) {
   const [marked, set] = useState<boolean[]>(checks.map((_,i) => initial?.[i]==="1"));
   const count = marked.filter(Boolean).length;
   useEffect(()=>send?.({values:marked.map(v=>v?"1":"0"),label:"Comprobaciones",value:count+" de 4",fraction:count/4,detail:"Verificadas por vos",report:checks.map(([q,action],i)=>q+" · "+(marked[i]?"Verificado":action)).join("\n")}),[marked,count,send])
+  const next = checks.find((_,i)=>!marked[i]);
   return (
-    <div className={s.card}>
-      <small>Autoevaluación · {count} de 4</small>
-      {checks.map(([q], i) => (
-        <label key={q} className={s.check}>
-          <input
-            type="checkbox"
-            checked={marked[i]}
-            onChange={() => set(marked.map((v, n) => (n === i ? !v : v)))}
-          />
-          {q}
-        </label>
-      ))}
-      <SeoCheck />
-      <output>
-        <b>Por revisar</b>
-        {checks
-          .filter((_, i) => !marked[i])
-          .map(([q, action]) => (
-            <p key={q}>{action}</p>
-          ))}
-        {count === checks.length && (
-          <p>Revisá cada mes si las fuentes que citan los asistentes siguen vigentes.</p>
-        )}
-        <b>Próximo paso</b>
-        <br />
-        {count < checks.length
-          ? "Elegí una página y repetí esta prueba después de los cambios."
-          : "Compará búsquedas, clics y presupuestos del último mes con el período anterior."}
-      </output>
+    <div className={s.audit}>
+      <div className={s.score}>
+        <div><span>Autoevaluación SEO</span><b aria-live="polite">{count} de {checks.length}</b></div>
+        <div aria-hidden="true">{checks.map(([q],i)=><i key={q} data-on={i<count}/>)}</div>
+        <p>Marcá lo que ya comprobaste en tu web.</p>
+      </div>
+      <div className={s.auditBody}>
+        {checks.map(([q,,name,icon],i)=>(
+          <label key={q}>
+            <ServiceIcon name={icon} size={31}/>
+            <span><b>{name}</b>{q}</span>
+            <input type="checkbox" checked={marked[i]}
+              onChange={()=>set(prev=>prev.map((v,n)=>n===i?!v:v))}/>
+          </label>
+        ))}
+        <div className={s.priority} role="status">
+          <b>{next ? "Por dónde empezar" : "Completaste la revisión"}</b>
+          <p>{next?.[1] ?? "Compará los clics desde Google con los presupuestos del mes. Si subieron las visitas y no las consultas, probá pedir precio desde tu celular."}</p>
+        </div>
+        {!send && <a className={p.cta} href="#propuesta">Quiero que revisen mi web</a>}
+        <SeoCheck />
+      </div>
     </div>
   );
 }
@@ -692,7 +674,7 @@ const tools = {
   },
   seo: {
     tag: "Diagnóstico SEO",
-    title: "Poné a prueba una página de tu web.",
+    title: "¿Cómo hago la revisión?",
     body: "Abrí la página que debería traerte más consultas y marcá solo lo que puedas comprobar. Vas a ver por dónde empezar. Es una guía manual, sin rastreo automático.",
   },
   sistemas: {
@@ -806,9 +788,7 @@ export function Lab({ art }: { art: string }) {
           </details>
           <Decision kind={kind}/>
           {kind === "sistemas" && <Manual />}
-          <a href="#propuesta">
-            Preparar mi consulta
-          </a>
+          {kind!=="seo" && <a href="#propuesta">Preparar mi consulta</a>}
         </div>
         {kind === "inmobiliarias" ? (
           <Search />

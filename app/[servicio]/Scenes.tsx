@@ -493,8 +493,10 @@ export function SeoCheck() {
   ][mode];
   return (
     <div className={s.seo}>
+      <details>
+        <summary>Probar la velocidad de mi web</summary>
       <label>
-        URL pública para revisar
+        Dirección pública de la página
         <input
           type="url"
           placeholder="https://tuempresa.com.ar"
@@ -526,18 +528,13 @@ export function SeoCheck() {
           </p>
         </>
       )}
+      </details>
       <details>
-        <summary>Explorá dos escenarios de tráfico</summary>
+        <summary>¿Qué pasa si cambian las visitas?</summary>
         <Tabs label="Tráfico orgánico" index={mode} onPick={pick} items={["Crecimiento", "Caída"]} />
         <Curve label="Clics por mes" values={data} />
-        <p>Ejemplo de Search Console · «bombas de riego de 2 HP»</p>
-        <p>{mode?"Ahora aparece la portada. Revisá si se puede acceder a la ficha desde el catálogo y si Google la sigue indexando.":"Aparece la ficha del modelo. Filtrá la consulta por esa URL y compará clics, impresiones y posición en períodos iguales."}</p>
-        <p>
-          Ejemplo de seis meses · {data[0]} a {data[5]} clics mensuales.{" "}
-          {mode
-            ? "Revisá en qué consultas cayó la página y si cambió la URL que aparece."
-            : "Compará cuántos de esos clics terminaron en un pedido de precio."}
-        </p>
+        <p><b>Ejemplo de seis meses · {data[0]} a {data[5]} clics por mes</b></p>
+        <p>{mode ? "Los clics bajaron desde el tercer mes. Revisá en Search Console qué búsquedas perdieron visitas y si Google muestra otra página." : "Los clics se duplicaron. Compará cuántos pedidos de presupuesto recibiste en esos meses para saber si el crecimiento te trajo clientes potenciales."}</p>
       </details>
     </div>
   );
