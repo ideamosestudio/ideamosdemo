@@ -558,3 +558,10 @@
 .studio[data-studio="rediseno"] .copy .label{justify-content:center}
 .studio[data-studio="rediseno"] .copy .label:before{display:none}
 .studio[data-studio="rediseno"] .copy p{max-width:52ch;margin-inline:auto;text-wrap:balance}
+
+.studio[data-studio=pymes] .spread{width:min(86%,1160px);padding-block:clamp(68px,8vw,136px)}
+.studio[data-studio=pymes] .stage{border-radius:14px;overflow:hidden;border:1px solid #ffffff26}
+.studio[data-studio=pymes] .examples{padding-top:24px;margin-top:30px}
+.studio[data-studio=pymes] .examples summary{padding-block:16px;line-height:1.4}
+.studio[data-studio=pymes] .tabs button{min-height:44px}
+.studio[data-studio=pymes] .copy h2{letter-spacing:-.04em;line-height:1.055}

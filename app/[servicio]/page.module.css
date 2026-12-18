@@ -510,3 +510,56 @@
   @keyframes deliveryFocus{from{scale:1.09;opacity:.55}to{scale:1;opacity:1}}
  }
 }
+
+/* Pymes — navigation, gallery and chapters */
+.page[data-service=pymes] .hero .actions a:not(.cta){border-bottom:1px solid #ffffff75;min-height:40px}
+.page[data-service=pymes] .hero .actions a:not(.cta):hover{border-color:#ff7728}
+.page[data-service=pymes] .toc{gap:clamp(20px,5vw,82px);background:#181818}
+.page[data-service=pymes] .toc a{position:relative;min-height:58px}
+.page[data-service=pymes] .toc a:is(:hover,:focus-visible){box-shadow:inset 0 -2px #ff7025}
+.page[data-service=pymes] .work .moreCases>summary{padding:30px 0}
+.page[data-service=pymes] .work .moreCases>summary:after,
+.page[data-service=pymes]>details[data-deeper]>summary:after{
+ width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;
+ color:#17120e;background:#ff7725;content:"+";font:400 28px/1 Arial
+}
+.page[data-service=pymes] .work .moreCases[open]>summary:after,
+.page[data-service=pymes]>details[data-deeper][open]>summary:after{content:"−";background:#fff1e5;color:#993500}
+.page[data-service=pymes] .work .moreCases .pair{
+ display:flex;align-items:start;gap:4%;width:100%;margin:0;padding:0 0 24px;
+ scroll-snap-type:x mandatory;overflow-x:auto;overscroll-behavior-x:contain;
+ scrollbar-width:thin;scrollbar-color:#ff7628 #ffffff20
+}
+.page[data-service=pymes] .work .moreCases .pair>a[data-work]{
+ flex:0 0 48%;padding:0;margin:0;width:auto;min-width:0;scroll-snap-align:start
+}
+.page[data-service=pymes] .work .moreCases .pair a>div{border-radius:12px;box-shadow:none}
+.page[data-service=pymes] .work .moreCases .pair h3{margin-top:12px}
+.page[data-service=pymes] .work .moreCases .pair p{font-size:16px;line-height:1.55;margin-top:10px}
+.page[data-service=pymes] .work .caseLinks a{min-height:44px}
+.page[data-service=pymes]>details[data-deeper]{background:#f5f3ee;border-color:#20160725}
+.page[data-service=pymes]>details[data-deeper]>summary{
+ color:#171615;gap:20px;padding:30px max(7%, (100% - 1160px)/2);
+ font:800 clamp(21px,2.05vw,31px)/1.18 var(--face);letter-spacing:-.028em
+}
+.page[data-service=pymes]>details[data-deeper]>summary small{
+ display:block;margin-top:9px;font:400 16px/1.45 Arial;letter-spacing:normal;color:#55514b
+}
+.page[data-service=pymes]>details[data-deeper]>summary:is(:hover,:focus-visible){background:#fffaf6}
+.page[data-service=pymes]>details[data-deeper] details[data-deeper]>summary{padding-block:22px}
+.page[data-service=pymes] .demo .panel{box-shadow:0 24px 58px -36px #39271068;border:1px solid #31241617}
+.page[data-service=pymes] .demo .sample{border-radius:0 12px 12px 12px;padding:20px}
+.page[data-service=pymes] .spread .notes h3{letter-spacing:-.025em}
+.page[data-service=pymes] .end nav a{min-height:44px}
+.page[data-service=pymes] .end .heading p{max-width:34ch;line-height:1.55}
+@media(max-width:800px){
+ .page[data-service=pymes] .toc{gap:clamp(12px,5vw,32px)}
+ .page[data-service=pymes] .toc a{min-height:50px}
+ .page[data-service=pymes] .work .moreCases .pair>a[data-work]{flex-basis:92%}
+ .page[data-service=pymes] .work .moreCases .pair a>:is(p,h3,small){text-align:left!important;margin-inline:0!important}
+ .page[data-service=pymes]>details[data-deeper]>summary{padding:23px 6%;gap:12px;font-size:19px}
+ .page[data-service=pymes]>details[data-deeper]>summary small{font-size:15px;margin-top:6px}
+ .page[data-service=pymes] .work .moreCases>summary:after,
+ .page[data-service=pymes]>details[data-deeper]>summary:after{width:34px;height:34px;font-size:23px}
+ .page[data-service=pymes]>details[data-deeper] details[data-deeper]>summary{padding-block:18px}
+}

@@ -25,6 +25,7 @@ import {testimonials} from "../../lib/testimonials";
 import Example from "./Example";
 import {Logos,Comparison,Advisor,PreviewEditor} from "./PymeTools";
 import {Needs,Discovery} from "./PymeStory";
+import PymeGallery from "./PymeGallery";
 import PymePlans,{Voices,PymeContact} from "./PymePlans";
 import s from "./page.module.css";
 
@@ -107,7 +108,7 @@ export default async function Landing(props:Props){
      {relatedStudies.map(study=><a key={study.slug} className={s.studyLink} href={base+"/casos-de-exito/"+study.slug+"/"}>Ver el caso de {study.name}</a>)}
      </>}
      {pyme&&<Comparison/>}
-     {pyme?<details className={s.moreCases}><summary>Ver seis proyectos de pymes</summary>{cards}<div className={s.caseLinks}>{relatedStudies.map(study=><a key={study.slug} href={base+"/casos-de-exito/"+study.slug+"/"}>Ver el caso de {study.name}</a>)}<a href={base+"/portfolio/"}>Ver portfolio</a></div></details>:cards}
+     {pyme?<details className={s.moreCases}><summary>Ver seis proyectos de pymes</summary><PymeGallery>{cards}</PymeGallery><div className={s.caseLinks}>{relatedStudies.map(study=><a key={study.slug} href={base+"/casos-de-exito/"+study.slug+"/"}>Ver el caso de {study.name}</a>)}<a href={base+"/portfolio/"}>Ver portfolio</a></div></details>:cards}
     </div>
    </section>;
  const method=<section className={s.spread} aria-labelledby="metodo">
@@ -168,16 +169,16 @@ export default async function Landing(props:Props){
    <nav className={s.toc} aria-label="Accesos de la página">{pyme?<><a href="#presupuesto">Precios</a><a href="#proyectos">Ejemplos</a><a href="#clientes">Clientes</a><a href="#contacto-servicio">Cotizar</a></>:<><a href="#proyectos">Proyectos</a><a href="#inversion">Inversión</a><a href="#propuesta">Mi propuesta</a></>}</nav>
 
    {story&&<Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>}
-   {pyme?<><PymePlans/><More label="Elegir mi web en tres preguntas"><Advisor/></More>{work}<Voices/>
-     <More label="Cómo atraer consultas desde Google y tus redes"><More label="Cuándo conviene invertir en una web"><Needs/></More>
-     <More label="Cómo explicar lo que hacés en tu web">{example}</More><More label="Cómo te buscan tus próximos clientes"><Discovery/></More></More><More label="Diseño, publicación y actualización de tu web"><More label="Cómo armamos tu web">{method}</More><More label="Probá cómo actualizarías tu web"><PreviewEditor/></More></More></>:<>
+   {pyme?<><PymePlans/><More label="¿Qué plan me conviene?" hint="Respondé tres preguntas y calculá cuántas ventas cubrirían la inversión."><Advisor/></More>{work}<Voices/>
+     <More label="Cómo convertir visitas en consultas" hint="Probá cómo llegaría un pedido de presupuesto a tu WhatsApp."><More label="Cuándo conviene invertir en una web"><Needs/></More>
+     <More label="De una pregunta a un pedido de presupuesto">{example}</More><More label="Cómo te encuentran en Google"><Discovery/></More></More><More label="Cómo diseñamos y actualizamos tu web" hint="Conocé el proceso y probá editar un servicio en vivo."><More label="Cómo armamos tu web">{method}</More><More label="Probá cómo actualizarías tu web"><PreviewEditor/></More></More></>:<>
      {blocks.decision}{blocks.lab}{blocks.work}
      <More label="Cómo trabajamos">
        {order.map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
    {d.art==="ads"&&<CampaignReview/>}
    {(d.art==="seo"||d.art==="ads")&&<Report service={d.art}/>}
      </More></>}
-   <More label={{pymes:"Qué preparar para tu primera web",salud:"Cómo se confirma cada turno",woocommerce:"Cómo gestionar un pedido",ads:"Qué pasa después del clic",ia:"Cuándo interviene una persona",seo:"Qué página necesita cada búsqueda",inmobiliarias:"Cómo recibir pedidos de tasación",sistemas:"Probá una reserva de stock"}[d.art] || "Ver una situación real"}><Workshop layout={workshopStyle.sheet} id={d.art}/></More>
+   <More hint={pyme?"Partí de tus fotos, redes o catálogo y descargá tu plan en PDF.":undefined} label={{pymes:"Qué necesitás para empezar",salud:"Cómo se confirma cada turno",woocommerce:"Cómo gestionar un pedido",ads:"Qué pasa después del clic",ia:"Cuándo interviene una persona",seo:"Qué página necesita cada búsqueda",inmobiliarias:"Cómo recibir pedidos de tasación",sistemas:"Probá una reserva de stock"}[d.art] || "Ver una situación real"}><Workshop layout={workshopStyle.sheet} id={d.art}/></More>
    {!pyme&&<More label="Preparar mi consulta por WhatsApp"><Brief art={d.art} name={name}/></More>}
    <Agreement kind={d.art}/>
       <More label="Preguntas frecuentes"><section data-faq-panel="" className={s.questions} id="preguntas"><div className={s.wrap}>

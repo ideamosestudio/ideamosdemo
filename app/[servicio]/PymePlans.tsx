@@ -1,6 +1,6 @@
 "use client";
 
-import {useState} from "react";
+import {useRef,useState} from "react";
 import {planPrices} from "../../lib/plan-prices";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import {testimonials} from "../../lib/testimonials";
@@ -68,6 +68,21 @@ export default function PymePlans(){
 }
 
 const clients=testimonials.filter(t=>["Vanesa Vila","Helvio Frieiro"].includes(t.name)).reverse();
+function ClientFilm({client}:{client:typeof clients[number]}){
+ const video=useRef<HTMLVideoElement>(null);
+ const duration=client.name==="Vanesa Vila"?"0:53":"0:33";
+ const [started,watch]=useState(false);
+ return <div className={p.film}>
+  <video ref={video} controls={started} playsInline preload="none" poster={base+client.video.replace(".mp4","-pyme.webp")} src={base+client.video} aria-label={"Testimonio de "+client.name} onEnded={e=>{e.currentTarget.load();watch(false)}}/>
+  {!started&&<button type="button" aria-label={"Reproducir testimonio de "+client.name} onClick={()=>{
+   watch(true);
+   video.current?.play().catch(()=>watch(false));
+   video.current?.focus();
+  }}><span>Ver testimonio · {duration}</span>
+  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z"/></svg></button>}
+ </div>
+}
+
 export function Voices(){
  const [active,select]=useState(0);
  return <section className={p.voices} id="clientes" aria-label="Clientes de Ideamos">
@@ -78,7 +93,7 @@ export function Voices(){
    </div>
    {clients.map((t,i)=><figure key={t.name} hidden={i!==active}>
     <figcaption aria-live="polite"><blockquote>{t.quote}</blockquote><strong>{t.name}</strong> · {t.role}</figcaption>
-    <video controls playsInline preload="none" poster={base+t.image} src={base+t.video} aria-label={"Testimonio de "+t.name}/>
+    <ClientFilm client={t}/>
    </figure>)}
   </div>
  </section>

@@ -105,3 +105,38 @@
 .compare .wipe i:after{content:"";background:#ff761f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22' fill='none' stroke='%23151210' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6-5 5 5 5M19 6l5 5-5 5'/%3E%3C/svg%3E") center/28px 22px no-repeat;box-shadow:0 4px 18px #150a0059}
 .compare .legend button{min-height:44px}
 .logos{padding-right:max(7%,96px)} @media(max-width:800px){.logos{padding-right:76px}}
+
+/* Interactive examples */
+.tools .quiz,.tools .calculator,.editor{width:min(86%,1160px);margin:auto;gap:8%;align-items:center}
+.tools .quiz,.tools .calculator{padding-block:clamp(60px,7vw,108px)}
+.quiz>div:last-child,.tools .receipt{padding:clamp(22px,3.2vw,45px);background:#f6f4ef;border-radius:18px;border:1px solid #2c1b0e17}
+.tools .quiz label:last-of-type{margin-bottom:0}
+.tools .quiz h2,.tools .calculator h2,.editor h3{font:800 clamp(34px,3.5vw,54px)/1.07 var(--face);letter-spacing:-.035em;text-wrap:balance}
+.tools .quiz .steps i{height:5px;width:60px;border-radius:3px}
+.tools .quiz label,.tools .calculator label,.editor label{font:800 17px/1.35 var(--face)}
+.tools .quiz select,.tools .receipt :is(input,select),.editor label input{
+ border:1px solid #29201540;background:#fff;color:#171717;border-radius:9px;min-height:52px;
+ margin-top:10px;padding:10px 14px;font:400 16px Arial;color-scheme:light
+}
+.tools .quiz .recommend{margin-top:24px}
+.tools .calculator .receipt{background:#121212;color:white;box-shadow:0 30px 54px -36px #1c0c0460}
+.tools .calculator .receipt p{color:#dedad6;font:15px/1.5 Arial}
+.tools .calculator .receipt b{color:#ff883f}
+.tools .calculator .receipt output{border-top:1px solid #ffffff47;padding:24px 0 12px;line-height:1.35}
+.editor{padding-block:clamp(52px,6vw,98px);grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:#f8f7f4}
+.editor h3{margin:14px 0 18px}
+.editor small{font:700 12px/1.4 Poppins,Arial;text-transform:uppercase;letter-spacing:.12em;color:#9f3600}
+.editor p{font:16px/1.55 Arial;color:#474441;margin-bottom:26px}
+.editor>div:last-child{min-height:405px;padding:clamp(24px,3vw,46px);border-radius:16px;overflow-wrap:anywhere}
+.editor>div:last-child small{color:#ffab77}
+.editor>div:last-child strong{color:white}
+.needs .tiles a img{border-radius:10px}
+.needs .tiles a h3{line-height:1.16;letter-spacing:-.018em}
+.search .chat{box-shadow:0 22px 48px -30px #311f1555;border-radius:18px}
+@media(max-width:800px){
+ .tools .quiz,.tools .calculator,.editor{width:88%;grid-template-columns:minmax(0,1fr);gap:30px}
+ .editor>div:last-child{min-height:290px}
+ .tools .quiz>div:last-child,.tools .calculator .receipt{padding:20px 16px}
+ .tools .quiz select,.tools .receipt select{padding-inline:8px}
+ .editor :is(h3,p,span,small),.tools :is(h2,p,small){text-align:left!important;margin-inline:0!important}
+}

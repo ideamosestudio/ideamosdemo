@@ -94,3 +94,42 @@
  :global(#site-root) .plans .grid article h3{max-width:77%!important}
  .plans .grid .options button{justify-content:flex-start}
 }
+
+/* Keep the speaker and the quotation in the same spread. */
+.voices .film{position:relative;overflow:hidden;border-radius:14px;background:#151311;box-shadow:0 24px 48px -30px #1d110b80}
+.voices .film button{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:flex-end;width:100%;padding:5%;color:white;background:linear-gradient(transparent 40%,#090707c9);font:800 18px/1.2 var(--face)}
+.voices .film button span{padding-bottom:12px}
+.voices .film button svg,.pager button{border-radius:50%;background:#ff762a;color:#14100d}
+.voices .film button svg{width:54px;height:54px;padding:15px}
+.voices .film button:focus-visible{outline:3px solid #ff8131;outline-offset:-5px}
+.voices .tabs button{min-height:46px;letter-spacing:-.02em}
+.voices .grid blockquote{text-wrap:pretty}
+.plans .grid article{border:1px solid #381d0c;box-shadow:0 30px 60px -36px #3f230a91}
+.plans .grid article img{filter:drop-shadow(0 15px 12px #0005)}
+.plans .grid article .price{border-top:1px solid #ffffff38;padding-top:18px;letter-spacing:.02em}
+.plans .grid article .price strong{font-variant-numeric:tabular-nums}
+.plans .grid article details{border-top:none;margin-top:0}
+.plans .grid .options button{transition:color .22s,border-color .22s}
+.plans .grid .options button:before{transition:box-shadow .25s,background .25s}
+.contact label input{border:1px solid #ffffff5c;border-radius:10px;padding:16px;background:#fffdf9;font-size:16px;color:#191614}
+.contact label input::placeholder{color:#67625d}
+.contact a{gap:12px}
+.gallery{min-width:0}
+.pager{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:6px 0 22px}
+.pager span{font:600 15px/1.4 Arial;font-variant-numeric:tabular-nums;margin-right:auto;color:#dbd6cf}
+.pager button{border:1px solid #ffffff5e;color:#fff;background:transparent;width:48px;height:48px;display:grid;place-items:center;cursor:pointer}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager button:enabled:hover,.pager button:focus-visible{background:#ff762a;color:#121212;border-color:#ff762a}
+@media(prefers-reduced-motion:no-preference){
+ .voices .film svg{transition:transform .35s}
+ .voices .film:hover svg{transform:scale(1.1)}
+ .plans .grid article:not([hidden]) :is(h3,p,.price){animation:show .35s ease-out}
+}
+@media(max-width:650px){
+ .voices .film button{font-size:16px}
+ .voices .film button svg{width:46px;height:46px;padding:12px}
+ .voices .grid blockquote{font-size:clamp(29px,8.2vw,36px);line-height:1.1}
+ .contact a{width:100%;justify-content:center}
+}
+.voices .film video:not([controls]){object-fit:cover}
+.voices .film video[controls]{object-fit:contain}

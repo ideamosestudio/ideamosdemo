@@ -91,8 +91,8 @@ export function Advisor(){
  const sales=valid?Math.ceil(amount/profit):0;
  return <div className={s.tools}>
   <div id="orientador" className={s.quiz}>
-   <div><small>Tu propuesta · 3 preguntas</small><h2>¿Por dónde arranco?</h2>
-    <p>Contanos cómo vendés. Te sugerimos una primera etapa y te dejamos la consulta lista para revisar en WhatsApp.</p>
+   <div><small>Tu propuesta · 3 preguntas</small><h2>¿Cómo vendés hoy?</h2>
+    <p>Con tus respuestas te sugerimos un plan y preparamos la consulta para que puedas revisarla antes de enviarla.</p>
     <div className={s.steps} aria-hidden="true">{answers.map((answer,i)=><i key={i} data-done={!!answer}/>)}</div>
    </div>
    <div>{questions.map(([question,...options],i)=><label key={question}>{question}
@@ -110,8 +110,8 @@ export function Advisor(){
    </div>
   </div>
   <div className={s.calculator} id="recupero">
-   <div><small>Simulador de inversión</small><h2>¿Cuántas ventas más necesitás para recuperar la inversión?</h2>
-    <p>Elegí un plan e ingresá cuánto te queda después de cubrir los costos de cada venta. Si vendés a $100.000 y tus costos son $60.000, escribí 40000. Estos datos quedan en tu dispositivo.</p></div>
+   <div><small>Simulador de inversión</small><h2>¿Con cuántas ventas recuperás la inversión?</h2>
+    <p>Si vendés a $100.000 y tus costos son $60.000, te quedan $40.000 por venta. Probá con tu margen real. Los datos quedan en tu dispositivo.</p></div>
    <div className={s.receipt}>
     <label>Inversión inicial<select value={selected} onChange={e=>choose(+e.target.value)}>{planPrices.map((p,i)=><option key={p.name} value={i}>{p.name} · {p.price}</option>)}</select></label>
     <label>¿Cuánto te queda por venta? (ARS)<input type="text" inputMode="numeric" maxLength={12} value={margin} placeholder="Ej. 40000" onChange={e=>setMargin(e.target.value)} aria-invalid={!!margin&&!valid}/></label>
@@ -145,12 +145,12 @@ export function PreviewEditor(){
  const [time,setTime]=useState("Entregas en 20 días");
  return <div className={s.editor}>
   <div>
-    <h3>Actualizá un servicio</h3>
-    <p>Probá cambiar el título o el plazo de entrega. Es una vista previa local. Los campos editables se definen al armar tu sitio.</p>
+    <small>Edición en vivo</small><h3>Tu web, al día.</h3>
+    <p>Probá cambiar el servicio o el plazo y mirá cómo lo verían tus clientes. Acordamos con vos qué vas a poder editar.</p>
     <label>Servicio<input value={title} maxLength={65} onChange={e=>setTitle(e.target.value)}/></label>
     <label>Disponibilidad<input value={time} maxLength={56} onChange={e=>setTime(e.target.value)}/></label>
   </div>
-  <div style={{backgroundImage:"linear-gradient(0deg,#000e,transparent),url("+base+"/media/edicion/vidriera.webp)"}}>
+  <div aria-live="polite" style={{backgroundImage:"linear-gradient(0deg,#050301fa,#10090270 52%,transparent),url("+base+"/media/edicion/vidriera.webp)"}}>
     <small>Vista previa</small><strong>{title.trim()||"Tu servicio"}</strong><span>{time.trim()||"Consultar disponibilidad"}</span>
   </div>
  </div>
