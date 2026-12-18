@@ -58,7 +58,7 @@ export default function PymePlans(){
   <div className={p.grid}>
    <div>
     <p className={s.label}>Planes y precios en Argentina</p>
-    <h2>¿Qué te frena al <i>vender?</i></h2>
+    <h2>¿Qué te frena al <span className={p.accent}>vender?</span></h2>
     <div className={p.options} role="group" aria-label="Elegí qué te pasa para ver una propuesta">
      {formats.map(({problem,goal},i)=><button key={goal} type="button" aria-pressed={active===i} aria-controls={"plan-"+i} onClick={()=>select(i===2&&choice.index===3?3:i)}><PlanIcon index={i}/><span>{problem}<small>{planPrices[i===2&&choice.index===3?3:i].name} · Desde {planPrices[i===2&&choice.index===3?3:i].price}</small></span></button>)}
     </div>
@@ -121,7 +121,7 @@ export function Voices(){
     {clients.map((t,i)=><button key={t.name} aria-pressed={i===active} onClick={e=>{e.currentTarget.closest("section")?.querySelectorAll("video").forEach(v=>v.pause());select(i)}}>{t.role.split(" de ")[1]}</button>)}
    </div>
    {clients.map((t,i)=><figure key={t.name} hidden={i!==active}>
-    <figcaption aria-live="polite"><blockquote>{t.name==="Helvio Frieiro"?<>Más visitas, más consultas y más <i>oportunidades comerciales.</i></>:<>Siento que han hecho un <i>trabajo excepcional.</i></>}</blockquote><strong>{t.name}</strong> · {t.role}
+    <figcaption aria-live="polite"><blockquote>{t.name==="Helvio Frieiro"?<>Más visitas, más consultas y más <span className={p.accent}>oportunidades comerciales.</span></>:<>Siento que han hecho un <span className={p.accent}>trabajo excepcional.</span></>}</blockquote><strong>{t.name}</strong> · {t.role}
      <a className={p.visit} target="_blank" rel="noopener noreferrer" href={t.site}>
       {t.name==="Helvio Frieiro"&&<img alt="" width="64" height="40" src={base+"/portfolio/assets/thumbLarge-stroma.webp"} loading="lazy"/>}
       Ver la web de {t.role.split(" de ")[1]}

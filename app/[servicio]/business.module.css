@@ -157,7 +157,7 @@
 .visit{display:flex;align-items:center;gap:14px;margin-top:24px;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ff701b;width:fit-content}
 .visit img{object-fit:cover;border-radius:4px}
 
-.plans .grid h2 i,.voices .grid blockquote i{font:italic 500 1.085em/1 Fraunces,Georgia,serif;color:#ae3d08;letter-spacing:-.055em}
+.accent{color:#ae3d08}
 .plans .grid .options button:before{display:none}
 .planIcon{flex:none;color:#241e18;filter:grayscale(1);opacity:.76}
 .options button[aria-pressed=true] .planIcon{filter:none;opacity:1}
