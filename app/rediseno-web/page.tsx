@@ -10,10 +10,10 @@ import {SharedFooter} from "../../components/SharedHomeSections";
 import PageStructuredData from "../../components/PageStructuredData";
 import {createPageMetadata} from "../../lib/seo";
 import BrandCarousel from "../diseno-web-industrial/BrandCarousel";
-import {Migration,Voices} from "./Editorial";
+import {Migration,Voices,Projects} from "./Editorial";
 import {Compare,Guide,Estimate} from "./Tools";
 import {Contact,Follow,QuickReview} from "./Review";
-import {Projects,Scope} from "./Projects";
+import {Scope} from "./Projects";
 
 import s from "./page.module.css";
 
@@ -56,18 +56,7 @@ export default function Redesign(){
       <Guide/>
       <Compare/>
       <Voices/>
-      <details className={s.portfolio} data-deeper="">
-        <summary>
-          <span className={s.portTitle}>Otros proyectos
-            <span><b>Ver detalles</b><b>Cerrar detalles</b></span>
-          </span>
-          {["almat","krk"].map((brand,index)=><span key={brand} className={s.projectScene}>
-            <img loading="lazy" src={base+"/media/rediseno/"+(index?"terminal":"cerramientos")+".webp"} alt=""/>
-            <img loading="lazy" src={base+"/media/industrial/"+brand+".webp"} alt={brand.toUpperCase()}/>
-          </span>)}
-        </summary>
-        <Projects/>
-      </details>
+      <Projects/>
       <section id="precios" className={s.investment}><div className={s.wrap}>
         <Scope/>
         <details className={s.sim}><summary>Estimá cuánto podrías facturar con más consultas</summary><Estimate/>

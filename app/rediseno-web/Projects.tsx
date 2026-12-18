@@ -1,36 +1,9 @@
 "use client";
 import {changes,types,useIntent} from "./Intent";
-import {useState} from "react";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import {measure} from "../diseno-web-industrial/Journey";
 import s from "./page.module.css";
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
-const projects=[
- {id:"almat",slug:"almat",name:"ALMAT",views:[
-  ["Inicio","¿Cómo queda en mi casa?","La foto muestra la abertura instalada. El comprador puede imaginar el ambiente antes de elegir un perfil."],
-  ["Servicios","¿Qué solución necesito?","La página agrupa aberturas, cerramientos y pérgolas para comparar opciones y pedir asesoramiento."],
-  ["Empresa","¿A quién le encargo la obra?","La historia de la fábrica y su experiencia le dan contexto a la decisión de pedir un presupuesto."]
- ]},
- {id:"krk",slug:"krk-latinoamericana",name:"KRK Latinoamericana",views:[
-  ["Inicio","¿Un repuesto o una planta?","Una terminal portuaria y una pieza de recambio requieren conversaciones distintas. El menú abre ambos caminos."],
-  ["Servicios","¿Por dónde empiezo?","El índice separa los equipos, los componentes y los servicios de ingeniería para ubicar el tipo de proyecto."],
-  ["Componentes","¿Quién me asesora?","El visitante que ya sabe qué pieza necesita puede contactar al equipo desde la propia línea de componentes."]
- ]}
-];
-function Case({project}:{project:typeof projects[number]}){
- const [index,set]=useState(0);
- const [,heading,copy]=project.views[index];
- return <article>
-  <a className={s.textLink} href={base+"/casos-de-exito/"+project.slug+"/"}>{project.name}</a>
-  <div className={s.switcher} role="group" aria-label={"Secciones de "+project.name}>{project.views.map(([name],i)=><button key={name} aria-pressed={i===index} onClick={()=>{set(i);measure("portfolio_view",{project:project.id,screen:i})}}>{name}</button>)}</div>
-  <div aria-live="polite"><h3>{heading}</h3><p>{copy}</p></div>
- </article>
-}
-export function Projects(){
- return <section id="casos" className={s.cases}><div className={s.wrap}>
- <p className={s.label}>Portfolio</p><h2>¿Cómo ayudamos a tus clientes a elegir?</h2>
- <div className={s.examples}>{projects.map(project=><Case key={project.id} project={project}/>)}</div></div></section>
-}
 const drawings=[
  "M3 4h18v16H3z M3 9h18 M10 9v11 M6 6.5h.1 M8 6.5h.1",
  "M4 20l4.5-1 12-12-3.5-3.5-12 12L4 20z M14 6.5l3.5 3.5 M12 20h8",

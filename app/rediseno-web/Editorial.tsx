@@ -55,3 +55,37 @@ export function Voices(){
    )}</div>
  </div></section>
 }
+
+const cases=[
+  {brand:"almat",slug:"almat",name:"ALMAT",photo:"cerramientos",
+   title:"Mostrar el resultado",
+   text:"Para ALMAT, mostramos las aberturas en casas terminadas. Así, quien está por construir puede comparar estilos y pedir precio por el que le gusta."},
+  {brand:"krk",slug:"krk-latinoamericana",name:"KRK Latinoamericana",photo:"terminal",
+   title:"Simplificar la consulta",
+   text:"En KRK separamos los productos de los proyectos a medida. Cada cliente encuentra dónde consultar sin tener que recorrer todo el catálogo."}
+];
+
+export function Projects(){
+ return <details className={s.portfolio} data-deeper="">
+   <summary>
+     <span className={s.portTitle}>Otros proyectos
+       <span><b>Ver detalles</b><b>Cerrar</b></span>
+     </span>
+     {cases.map(({brand,photo})=><span key={brand} className={s.projectScene}>
+       <img loading="lazy" src={base+"/media/rediseno/"+photo+".webp"} alt=""/>
+       <img loading="lazy" src={base+"/media/industrial/"+brand+".webp"} alt={brand.toUpperCase()}/>
+     </span>)}
+   </summary>
+   <section id="casos" className={s.spread} aria-label="Rediseños de Ideamos">
+     {cases.map(({brand,photo,slug,name,title,text})=>
+       <a key={slug} href={base+"/casos-de-exito/"+slug+"/"} className={s.feature}>
+         <img className={s.scene} loading="lazy" src={base+"/media/rediseno/"+photo+".webp"} alt=""/>
+         <img className={s.wordmark} loading="lazy" src={base+"/media/industrial/"+brand+".webp"} alt={name}/>
+         <h2>{title}</h2>
+         <p>{text}</p>
+         <span>Ver el caso de {brand.toUpperCase()}</span>
+       </a>
+     )}
+   </section>
+ </details>
+}
