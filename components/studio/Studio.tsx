@@ -341,7 +341,7 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
           >
             Armar mi presupuesto
           </button>
-          {commercialCopy[context]&&<div className={s.examples}>
+          {topic !== "rediseno" && commercialCopy[context]&&<div className={s.examples}>
             <span className={s.label}>{demo?"Demostración de Ideamos":"Ejemplo del portfolio de Ideamos"}</span>
           <div className={s.tabs} role="group" aria-label="Ver otro ejemplo">
             {[a, b].map((x, i) => (
@@ -353,7 +353,7 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
             <details key={key}><summary>Qué resolvimos en {name}</summary><p>{story}</p></details>
           </div>}
         </div>
-        <button type="button" className={s.stage} aria-label={"Ampliar vista de "+name} aria-haspopup="dialog" onClick={()=>{
+        {topic !== "rediseno" && <button type="button" className={s.stage} aria-label={"Ampliar vista de "+name} aria-haspopup="dialog" onClick={()=>{
           setView(mobile && window.matchMedia("(max-width:760px)").matches ? "mobile" : "web");
           viewer.current?.showModal();
         }}>
@@ -366,7 +366,7 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
             alt={"Vista del sitio de " + name}
           />
           <span>Ampliar</span>
-        </button>
+        </button>}
       </div>
       <dialog
         data-lenis-prevent=""
@@ -515,14 +515,14 @@ export default function Studio({ topic, context = topic }: { topic: string; cont
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-                <figure>
+                {topic !== "rediseno" && <figure>
                   <img loading="lazy" src={path(preview[1], false)} alt={preview[0]} />
                   <figcaption>
                     Referencia visual · {preview[0]}
                     <br />
                     {preview[2]}
                   </figcaption>
-                </figure>
+                </figure>}
               </details>
               <details className={s.answers}>
                 <summary>Personalizar el mensaje de WhatsApp</summary>

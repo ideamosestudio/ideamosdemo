@@ -849,3 +849,15 @@ test("ALMAT conserva su ficha y sus vistas sin un antes simulado",async()=>{
  assert.doesNotMatch(almat+redesign,/almat-antes|caso=almat|Comparar las portadas de ALMAT|Primer boceto/);
  assert.match(redesign,/Comparar las portadas de Redmix/);
 });
+
+test("Rediseño reserva las capturas de escritorio para el comparador",async()=>{
+  const html=await readFile(new URL("rediseno-web/index.html",out),"utf8");
+  const main=html.split("<main")[1].split("</main>")[0];
+  assert.match(main,/href="#orientacion"[^>]*aria-label="Renovar mi web/);
+  for(const key of ["renovar","renovar-pulso"]){
+    await access(new URL("media/rediseno/"+key+".webp",out));
+  }
+  const outside=main.replace(/<section id="redmix"[\s\S]*?<\/section>/,"");
+  assert.doesNotMatch(outside,/media\/(?:redmix-|rediseno\/(?:almat|krk|antes|despues)|edicion\/editor\.webp)/);
+  assert.doesNotMatch(outside,/portfolio\/assets\/thumbLarge-/);
+});

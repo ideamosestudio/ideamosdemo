@@ -7,41 +7,6 @@ import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import s from "./page.module.css";
 
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
-export function Boot(){
-  const screen=useRef<HTMLDivElement>(null);
-  const [ready,setReady]=useState(false);
-  useEffect(()=>{
-    if(conserveMotion()||!window.matchMedia("(prefers-reduced-motion: no-preference)").matches)return;
-    let active=true;
-    const frames=["antes","despues"].map(version=>{
-      const image=new Image();
-      image.fetchPriority="low";
-      image.src=base+"/media/redmix-"+version+"-640.webp";
-      return image.decode();
-    });
-    Promise.all(frames).then(()=>{if(active)setReady(true)}).catch(()=>{ /* Keep the static monitor. */ });
-    return ()=>{active=false};
-  },[]);
-  useEffect(()=>{
-    const monitor=screen.current?.parentElement;
-    if(!ready||!monitor)return;
-    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame=0;
-    function draw(){
-      frame=0;
-      const progress=reduced.matches?0:Math.min(1,Math.max(0,(window.scrollY-10)/Math.min(220,innerHeight*.26)));
-      monitor?.style.setProperty("--progress",String(progress));
-    }
-    function request(){if(!frame)frame=requestAnimationFrame(draw)}
-    draw();
-    window.addEventListener("scroll",request,{passive:true});
-    reduced.addEventListener("change",draw);
-    return ()=>{window.removeEventListener("scroll",request);reduced.removeEventListener("change",draw);cancelAnimationFrame(frame);monitor.style.removeProperty("--progress")};
-  },[ready]);
-  return ready?<><div className={s.display} aria-hidden="true"><div/><span/></div>
-    <div className={s.pointer} aria-hidden="true"/>
-    <div ref={screen} className={s.modern} aria-hidden="true"><div style={{backgroundImage:"url("+base+"/media/redmix-despues-640.webp)"}}/></div></>:null;
-}
 const redmixNotes=[
  ["Portada","Antes, la foto quedaba detrás del texto. Ahora se ven el equipo en obra y los servicios que ofrece la empresa."],
  ["Servicios","Las dos opciones se leen en el título. El visitante puede elegir cuál consultar sin abrir el menú."],
@@ -120,7 +85,7 @@ const choices=[
   ["Mi web se ve vieja","Mostrá la calidad de tu trabajo","Renovamos la portada con tus mejores proyectos y contamos qué resolviste en cada uno. Así, quien llega por primera vez tiene motivos para elegirte.","imagen"],
   ["Me visitan, pero no me escriben","Que pedirte precio sea fácil","Revisamos el recorrido desde el celular. Dejamos el contacto junto a cada servicio para que te escriban con el pedido claro, sin completar un formulario largo.","contacto"],
   ["Hoy vendo otros servicios","Dale lugar a lo que querés vender","Reorganizamos la web alrededor de tus servicios actuales. Cada uno tiene su página para que puedan encontrarlo en Google y pedirte una propuesta.","oferta"],
-  ["No puedo actualizar mi web","Publicá a tu ritmo","Dejamos tu web lista para que tu equipo actualice precios, fotos y productos. Te enseñamos a hacerlo con un cambio real de tu catálogo.","editor"]
+  ["No puedo actualizar mi web","Publicá a tu ritmo","Dejamos tu web lista para que tu equipo actualice precios, fotos y productos. Te enseñamos a hacerlo con un cambio real de tu catálogo.","woocommerce"]
 ];
 
 export function Guide(){

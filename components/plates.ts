@@ -57,7 +57,7 @@ export const plates: Record<string, [string, string, ...string[]]> = {
     "Autorización comercial",
     "Revisión del reintegro",
   ],
-  rediseno: ["redmix-despues-640", "Mapa de URLs", "Conservar", "Redirección permanente", "Sin reemplazo directo"],
+  rediseno: ["sectores/editorial/ruta-720", "Mapa de URLs", "Conservar", "Redirección permanente", "Sin reemplazo directo"],
   constructoras: [
     "sectores/editorial/obra-720",
     "Nave industrial",

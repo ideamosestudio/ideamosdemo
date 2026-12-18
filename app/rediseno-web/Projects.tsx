@@ -18,11 +18,10 @@ const projects=[
 ];
 function Case({project}:{project:typeof projects[number]}){
  const [index,set]=useState(0);
- const [label,heading,copy]=project.views[index];
+ const [,heading,copy]=project.views[index];
  return <article>
-  <div className={s.laptop}><img key={index} src={base+"/media/rediseno/"+project.id+index+".webp"} alt={project.name+" · "+label} width="1024" height="576" loading="lazy" decoding="async"/></div>
-  <div className={s.switcher} role="group" aria-label={"Pantallas de "+project.name}>{project.views.map(([name],i)=><button key={name} aria-pressed={i===index} onClick={()=>{set(i);measure("portfolio_view",{project:project.id,screen:i})}}>{name}</button>)}</div>
   <a className={s.textLink} href={base+"/casos-de-exito/"+project.slug+"/"}>{project.name}</a>
+  <div className={s.switcher} role="group" aria-label={"Secciones de "+project.name}>{project.views.map(([name],i)=><button key={name} aria-pressed={i===index} onClick={()=>{set(i);measure("portfolio_view",{project:project.id,screen:i})}}>{name}</button>)}</div>
   <div aria-live="polite"><h3>{heading}</h3><p>{copy}</p></div>
  </article>
 }

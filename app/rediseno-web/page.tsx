@@ -1,5 +1,4 @@
 import LandingSignals from "../../components/LandingSignals";
-import Reveal from "../../components/Reveal";
 import More from "../../components/More";
 import workshopStyle from "../../components/workshop-service.module.css";
 import Workshop from "../../components/Workshop";
@@ -43,10 +42,10 @@ export default function Redesign(){
           <p>Rediseñamos tu web para que quien entra entienda qué ofrecés, vea por qué elegirte y pueda pedirte precio desde el celular.</p>
           <QuickReview/>
         </div>
-        <div className={s.print}>
-          <Reveal name="Redmix" before={base+"/media/redmix-antes-640.webp"} after={base+"/media/redmix-despues.webp"} priority/>
-          <a href="#redmix"><span>Ejemplo de rediseño para nuestro cliente Redmix</span></a>
-        </div>
+        <a className={s.renew} href="#orientacion" aria-label="Renovar mi web. Elegir qué mejorar">
+          <img src={base+"/media/rediseno/renovar.webp"} width="1200" height="960" alt="" fetchPriority="high"/>
+          <img src={base+"/media/rediseno/renovar-pulso.webp"} width="1200" height="960" alt="" fetchPriority="low"/>
+        </a>
       </div></header>
       <BrandCarousel/>
       <nav className={s.jump} aria-label="En esta página"><div className={s.wrap}>
