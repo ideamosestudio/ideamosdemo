@@ -12,7 +12,7 @@
 .line [data-logo="cyl"] {--mark:113px}
 .line img {height:48px;width:var(--mark);object-fit:contain;filter:grayscale(1)}
 .line [data-logo="mr"] img {filter:invert(1);width:28px;margin-right:8px}
-.line span {white-space:nowrap;font:700 15px/1.2 Poppins,Arial,sans-serif;letter-spacing:-.03em}
+.line span {color:#fff;white-space:nowrap;font:700 15px/1.2 Poppins,Arial,sans-serif;letter-spacing:-.03em}
 .line small {display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 .frame button {order:1;display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff65;background:#ffffff07;color:white;cursor:pointer;padding:0}
 .frame button:hover,.frame button:focus-visible {border-color:#ff7830;color:#ff7830}

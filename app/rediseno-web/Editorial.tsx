@@ -1,5 +1,5 @@
 
-import paper from "./paper.module.css";
+import m from "./migration.module.css";
 import Film from "../diseno-web-industrial/Film";
 import {testimonials} from "../../lib/testimonials";
 import s from "./page.module.css";
@@ -19,47 +19,31 @@ export function Signs(){
  <div className={s.signs}>{signs.map(([id,title,text])=><article key={id}><div><h3>{title}</h3><p>{text}</p></div></article>)}</div></div></section>
 }
 const safeguards=[
- ["¿Voy a perder visitas de Google?","Las posiciones pueden cambiar. Antes del rediseño revisamos qué páginas te traen visitas y consultas. Si una dirección cambia, dejamos el enlace anterior apuntando a la página nueva y comprobamos que funcione."],
- ["¿Puedo seguir recibiendo pedidos?","Tu web actual sigue publicada mientras preparamos la nueva. Antes de cambiar de versión, probamos los formularios y WhatsApp desde el celular. Si vendés online, también hacemos una compra de prueba."],
- ["¿Qué pasa con mi dominio y mis correos?","Podés conservar tu dirección web y tus casillas. Si cambiamos de servidor, revisamos la configuración del correo y probamos el envío y la recepción."],
- ["¿Tengo que volver a cargar todo?","Revisamos juntos qué textos, fotos y productos siguen vigentes. Antes de cotizar te explicamos qué podemos trasladar y qué habría que actualizar."],
- ["¿Cómo sé si el cambio funcionó?","Comparamos las consultas que recibías antes y después del rediseño. Con tus datos de ventas podemos ver cuántas terminaron en presupuestos y cuántas se concretaron."]
-];
-const proofs=[
- <div key="enlace" className={paper.redirect}>
-   <div className={paper.bookmark}><small>Enlace guardado</small><strong>/servicios/envios</strong></div>
-   <div className={paper.label}><small>Nuevo destino</small><strong>/envios</strong></div>
- </div>,
- <div key="pedido" className={paper.receipt}>
-   <small>Tienda online · Pedido de prueba</small>
-   <strong>Compra aprobada</strong>
-   <div className={paper.code}/><b>Recibido</b>
- </div>,
- <div key="correo" className={paper.mail}>
-   <div><small>Mensaje de prueba</small><strong>ventas@tuempresa.com</strong></div>
-   <b>Entregado</b>
- </div>,
- <div key="archivos" className={paper.folder}>
-   <span>Fotos</span><span>Productos</span><strong>Tu catálogo</strong>
- </div>,
- <div key="ventas" className={paper.sales}>
-   <small>Ejemplo de seguimiento</small>
-   <strong>Consulta por WhatsApp</strong>
-   <span>Presupuesto enviado</span><b>Venta cerrada</b>
- </div>
+ ["enlaces","¿Voy a perder visitas de Google?","Las posiciones pueden cambiar. Revisamos qué páginas te traen consultas y, si cambia una dirección, redirigimos el enlace anterior. Así, quien lo guardó llega al mismo servicio en tu web nueva."],
+ ["pedidos","¿Puedo seguir recibiendo pedidos?","Tu web sigue activa mientras preparamos la nueva. Antes de publicarla, probamos los formularios y WhatsApp. Si tenés una tienda, hacemos una compra de prueba."],
+ ["correo","¿Qué pasa con mi dominio y mis correos?","Podés mantener tu dominio y tus casillas. Si cambiamos de servidor, revisamos la configuración y probamos que puedas enviar y recibir mensajes."],
+ ["catalogo","¿Tengo que volver a cargar todo?","Revisamos qué fotos, textos y productos siguen vigentes. Antes de cotizar, te contamos qué podemos trasladar y qué conviene actualizar."],
+ ["ventas","¿Cómo sé si el cambio funcionó?","Comparamos las consultas de antes y después del rediseño. Con los registros de tu equipo también podemos ver cuántas terminaron en presupuestos y ventas."]
 ];
 
 export function Migration(){
- return <section id="migracion" className={s.migration}><div className={s.grid+" "+paper.layout}>
- <div><p className={s.label}>Migración y posicionamiento</p>
- <h2>¿Qué pasa con lo que ya funciona?</h2>
- <p className={s.continuity}>Identificamos qué páginas te traen consultas y probamos que tus clientes puedan seguir escribiéndote y comprando en la nueva web.</p>
- </div>
- <div>{safeguards.map(([title,text],i)=><details name="proteccion" key={title} open={i===0}>
-   <summary>{title}</summary><p>{text}</p>
-   <div className={paper.stage}><div className={paper.art}>{proofs[i]}</div></div>
- </details>)}</div>
- </div></section>
+ return <section id="migracion" className={m.section}>
+   <div className={s.wrap+" "+m.layout}>
+     <div className={m.intro}>
+       <p className={s.label}>Migración y posicionamiento</p>
+       <h2>Renová tu web.<br/>Conservá lo que <em>funciona.</em></h2>
+     </div>
+     <div className={m.questions}>{safeguards.map(([image,title,text],i)=>
+       <details name="proteccion" key={image} open={i===0}>
+         <summary>{title}</summary>
+         <p>{text}</p>
+         <div className={m.stage} aria-hidden="true"><div className={m.art} style={{maskImage:"url("+base+"/media/rediseno/migracion-"+image+".webp)"}}>
+           <img src={base+"/media/rediseno/migracion-"+image+".webp"} width="1120" height="560" alt="" loading="lazy" decoding="async"/>
+         </div></div>
+       </details>
+     )}</div>
+   </div>
+ </section>
 }
 export function Voices(){
  return <section className={s.voices}><div className={s.wrap}><p className={s.label}>Más de 10 años diseñando sitios web</p><h2>Cómo fue trabajar con Ideamos.</h2>

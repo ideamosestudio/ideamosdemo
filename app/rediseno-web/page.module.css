@@ -116,7 +116,7 @@
  .display{animation:boot 4.35s ease .25s}
  .display span{animation:reveal 4.35s ease .25s}
  .pointer{animation:mouse 4.35s ease .25s}
- .example>div+div,.migration details[open] p{animation:lift .32s ease}
+ .example>div+div{animation:lift .32s ease}
  .total span{transition:width .45s ease}
  .page :is(button,a) svg{transition:transform .25s ease}
  .page :is(button,a):hover svg{transform:translate(2px,-2px)}
@@ -127,7 +127,7 @@
 .signs{display:grid;grid-template-columns:repeat(5,1fr);gap:2.6%;margin-top:42px}
 .signs img{width:min(75%,170px);mix-blend-mode:multiply;display:block;margin:0 auto 28px}
 :global(#site-root) .page .signs h3{font-size:clamp(21px,1.72vw,27px)!important;line-height:1.1!important}
-.signs p,.compare p,.example p,.migration details p{font-size:16px;margin-top:12px}
+.signs p,.compare p,.example p{font-size:16px;margin-top:12px}
 .page .redmix{background:radial-gradient(ellipse at 80% 42%,#40251c,transparent 47%),#111;color:white}
 .compare{min-width:0}
 .bar,.notes{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -168,8 +168,6 @@
 .example .notes button[aria-pressed=true]{background:#ff701e}
 :global(#site-root) .page .example h3{margin:30px 0;font-size:clamp(24px,2.3vw,37px)!important;line-height:1.14!important}
 .example .label{margin:0;border-top:1px solid #ccc;padding-top:24px}
-.migration summary b{color:#af4000;font:600 14px monospace}
-.migration summary:after{margin-left:auto}
 .page .voices{background:#fff}
 .films{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:45px}
 .page .close form{display:flex;flex-direction:column;align-items:flex-start;max-width:510px}
@@ -495,35 +493,7 @@
  .scope .cta{font-size:16px;padding-inline:12px}
 }
 @media(forced-colors:active){.optionsList input{appearance:auto}}
-.page .migration{
- background:radial-gradient(ellipse 38% 52% at 24% 67%,#60261088,transparent),linear-gradient(116deg,#171719,#09090a 68%);
- color:#fff;scroll-margin-top:68px;
-}
-.migration .grid{grid-template-columns:1fr 1fr;gap:8%}
-:global(#site-root) .migration h2{font-size:clamp(34px,3.65vw,58px)!important;line-height:1.03!important}
-
-.caption a{text-decoration:underline;text-underline-offset:4px;color:white}
-.migration details{border-color:#ffffff38}
-.migration details:last-child{border-bottom:1px solid #ffffff38}
-.migration summary{font-size:clamp(18px,1.55vw,24px);padding:14px 0}
-.migration summary:after,.migration details[open] summary,.migration summary:hover{color:#ff813e}
-.migration details p{color:#ddd;margin:0 0 22px;max-width:56ch;line-height:1.5}
- :global(#site-root) .page .migration{padding-block:clamp(76px,7vw,122px)!important}
-.page .migration .grid{align-items:start;column-gap:8%}
-.page .migration .label{margin:0 0 24px}
-.page .migration .continuity{max-width:46ch;line-height:1.6;margin:22px 0 0}
-.page .migration details summary{padding:24px 0;gap:20px;line-height:1.32;text-wrap:pretty}
-.page .migration details p{margin:0 0 30px;max-width:48ch;line-height:1.65}
 .page .guide .chooseIssue{margin:22px 0 18px;line-height:1.55}
-@media(min-width:851px) and (max-height:740px){
- :global(#site-root) .page .migration h2{font-size:clamp(36px,3.5vw,49px)!important}
-}
-@media(max-width:850px){
- .migration .grid{grid-template-columns:1fr;gap:32px;max-width:570px}
- :global(#site-root) .page .migration{padding-block:52px!important}
- .page .migration details summary{padding:20px 0;font-size:19px}
- .page .migration .grid{row-gap:38px}
-}
 @media(max-width:760px){
  .page .films{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:12px;scrollbar-color:#ff681d transparent}
  .page .films article{flex:0 0 90%;scroll-snap-align:start}
@@ -613,14 +583,14 @@
  mask-image:linear-gradient(90deg,black 22%,transparent 69%);
 }
 @media(prefers-reduced-motion:no-preference){
- .motion .guide .answer img{transform:scale(1.12) translateY(calc(var(--drift,0)*4%));animation:develop .65s ease-out}
+ .motion .guide .answer img{transform:scale(1.12) translateY(calc(var(--drift,0)*4%));animation:develop .85s cubic-bezier(.19,.74,.19,1)}
  .motion .choiceList button:after{transition:transform .42s ease}
  .motion .finale:before{transform:translateY(calc(var(--drift,0)*100px)) rotate(22deg)}
  .motion :is(h2,.compare,.rates)[data-seen]{animation:typeset .65s cubic-bezier(.18,.7,.26,1)}
  .motion .optionsList label span{transition:transform .3s}
  .motion .optionsList label:has(:checked) span{transform:translateX(4px)}
 }
-@keyframes develop{from{opacity:.3;clip-path:inset(0 0 18% 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes develop{from{scale:1.12;opacity:.6;clip-path:polygon(0 0,68% 0,42% 100%,0 100%)}to{scale:1;opacity:1;clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}}
 @keyframes typeset{from{opacity:.45;translate:0 17px}to{opacity:1;translate:0 0}}
 
 
@@ -658,10 +628,14 @@
 }
 @keyframes unveil{from{clip-path:inset(0 9% 0 0)}}
 @keyframes glide{from{left:91%}}
-@media(min-width:1100px) and (max-height:740px){
- :global(#site-root) .page .migration{padding-block:40px!important}
- .page .migration details summary{padding-block:16px}
- .page .migration details p{margin-bottom:22px;line-height:1.52}
- .page .migration .label{margin-bottom:16px}
- .page .migration .continuity{margin-top:16px}
+
+@media(prefers-reduced-motion:no-preference){
+ .motion .optionsList[data-seen] label{animation:lineIn .5s cubic-bezier(.2,.7,.25,1) backwards}
+ .motion .optionsList label:nth-child(2){animation-delay:60ms}
+ .motion .optionsList label:nth-child(3){animation-delay:120ms}
+ .motion .optionsList label:nth-child(4){animation-delay:180ms}
+ .motion .optionsList label:nth-child(5){animation-delay:240ms}
+ .motion .finale[data-seen] h2 em{display:inline-block;animation:ink .82s ease-out}
 }
+@keyframes lineIn{from{opacity:.25;translate:15px 0}}
+@keyframes ink{from{color:white;clip-path:inset(0 99% 0 0)}to{clip-path:inset(0)}}
