@@ -51,19 +51,26 @@ export default function Motion(){
       }
       schedule();
     },{threshold:.08});
-    const elements=[...layers,...root.querySelectorAll<HTMLElement>("section h2,."+s.compare+",."+s.rates+",."+s.optionsList)];
+    const elements=[...layers,...root.querySelectorAll<HTMLElement>("section h2,."+s.compare+",."+s.stories+",."+s.optionsList)];
     elements.forEach(el=>observer.observe(el));
     const change=()=>{
       root.classList.toggle(s.motion,!reduced.matches);
       if(reduced.matches)reset();
       schedule();
     };
+    function press(){
+      if(reduced.matches)return;
+      key?.animate([{scale:"1"},{scale:".94",offset:.2},{scale:"1.08"},{scale:"1"}],{duration:740,easing:"ease-out"});
+      hero?.querySelector("em")?.animate([{color:"#ff691c"},{color:"#fff",textShadow:"0 0 28px #ff853e"},{color:"#ff691c"}],{duration:660});
+    }
+    key.addEventListener("click",press);
     change();
     hero.addEventListener("pointermove",aim);
     hero.addEventListener("pointerleave",reset);
     window.addEventListener("scroll",schedule,{passive:true});
     reduced.addEventListener("change",change);
     return ()=>{
+      key.removeEventListener("click",press);
       observer.disconnect();
       cancelAnimationFrame(frame);
       root.classList.remove(s.motion);

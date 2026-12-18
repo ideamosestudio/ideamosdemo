@@ -4,15 +4,23 @@ import {useEffect,useRef,useState} from "react";
 import {measure} from "../diseno-web-industrial/Journey";
 import {conserveMotion} from "../diseno-web-industrial/motion";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
+import {useIntent,problems} from "./Intent";
 import s from "./page.module.css";
 
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
 const redmixNotes=[
- ["Portada","Antes, la foto quedaba detrás del texto. Ahora se ven el equipo en obra y los servicios que ofrece la empresa."],
+ ["Portada","La portada muestra el trabajo en contexto y deja el pedido de presupuesto a la vista."],
  ["Servicios","Las dos opciones se leen en el título. El visitante puede elegir cuál consultar sin abrir el menú."],
  ["Presupuesto","Cambiamos «Contactanos» por «Solicitar presupuesto». El cliente sabe qué puede pedir antes de tocar el botón."]
 ] as const;
 export function Compare(){
+  const {draft}=useIntent();
+  const intro=[
+   "Una foto de tu trabajo y una propuesta clara ayudan a que el cliente confíe en vos desde la portada.",
+   "Si ya te visitan, probá pedir precio desde tu celular. En el rediseño dejamos el contacto al lado de cada servicio.",
+   "Le damos a cada servicio su propio espacio. Así, tus clientes saben qué ofrecés hoy y dónde consultar.",
+   "Dejamos la portada y los servicios listos para que tu equipo pueda actualizar fotos y textos sin pedir ayuda."
+  ];
   const project="Redmix";
   const notes=redmixNotes;
   const moved=useRef(false);
@@ -69,12 +77,12 @@ export function Compare(){
     <div>
       <p className={s.label}>Antes y después</p>
       <h2>¿Es fácil pedirte presupuesto?</h2>
-      <p>Mostramos qué vendés y cómo pedir precio desde la primera pantalla. Cuando alguien te escribe por WhatsApp, tu equipo ya sabe qué le interesó y puede responder con una propuesta.</p>
+      <p>{intro[draft.problem]??"La diferencia entre una visita y una consulta puede estar en la primera pantalla. Mostramos qué ofrecés y cómo pedirte precio sin tener que buscar el contacto."}</p>
       <a className={s.textLink} href="#consulta-web">Quiero que revisen mi web</a>
       <div className={s.clientExample}>
         <p className={s.label}>Un ejemplo de Ideamos</p>
         <div className={s.story}>
-          <p>En la web de Redmix, cambiamos «Contactanos» por «Solicitar presupuesto». Cuando el cliente elige un producto, WhatsApp ya incluye el nombre en la consulta.</p>
+          <p>En Redmix, quien pide precio por WhatsApp ya lleva el producto elegido en el mensaje.</p>
           <a className={s.textLink} href={base+"/casos-de-exito/"+project.toLowerCase()+"/"}>Ver el caso de {project}</a>
         </div>
       </div>
@@ -82,24 +90,25 @@ export function Compare(){
     <div className={s.compare} onPointerDown={e=>{e.currentTarget.dataset.touched="true"}} onKeyDown={e=>{e.currentTarget.dataset.touched="true"}}>{content}<dialog className={s.zoom} data-mobile={phone} ref={dialog} aria-label={project+" en pantalla completa"} onClose={()=>expand(false)}>{expanded&&content}</dialog></div></div></section>
 }
 const choices=[
-  ["Mi web se ve vieja","Mostrá la calidad de tu trabajo","Renovamos la portada con tus mejores proyectos y contamos qué resolviste en cada uno. Así, quien llega por primera vez tiene motivos para elegirte.","imagen"],
-  ["Me visitan, pero no me escriben","Que pedirte precio sea fácil","Revisamos el recorrido desde el celular. Dejamos el contacto junto a cada servicio para que te escriban con el pedido claro, sin completar un formulario largo.","contacto"],
-  ["Hoy vendo otros servicios","Dale lugar a lo que querés vender","Reorganizamos la web alrededor de tus servicios actuales. Cada uno tiene su página para que puedan encontrarlo en Google y pedirte una propuesta.","oferta"],
-  ["No puedo actualizar mi web","Publicá a tu ritmo","Dejamos tu web lista para que tu equipo actualice precios, fotos y productos. Te enseñamos a hacerlo con un cambio real de tu catálogo.","woocommerce"]
+  [problems[0],"Mostrá la calidad de tu trabajo","Renovamos la portada con tus mejores proyectos y contamos qué resolviste en cada uno. Así, quien llega por primera vez tiene motivos para elegirte.","imagen"],
+  [problems[1],"Que pedirte precio sea fácil","Revisamos el recorrido desde el celular. Dejamos el contacto junto a cada servicio para que te escriban con el pedido claro, sin completar un formulario largo.","contacto"],
+  [problems[2],"Dale lugar a lo que querés vender","Reorganizamos la web alrededor de tus servicios actuales. Cada uno tiene su página para que puedan encontrarlo en Google y pedirte una propuesta.","oferta"],
+  [problems[3],"Publicá a tu ritmo","Dejamos tu web lista para que tu equipo actualice precios, fotos y productos. Te enseñamos a hacerlo con un cambio real de tu catálogo.","woocommerce"]
 ];
 
 export function Guide(){
-  const [selected,select]=useState(0);
+  const {draft,edit,brief}=useIntent();
+  const selected=Math.max(0,draft.problem);
   function choose(index:number){
-    select(index);
+    edit({problem:index});
     if(window.matchMedia("(max-width:900px)").matches) requestAnimationFrame(()=>{
       const panel=document.getElementById("recomendacion");
       if(panel && panel.getBoundingClientRect().bottom>window.innerHeight-28)
         panel.scrollIntoView({block:"center",behavior:conserveMotion()||window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
     });
   }
-  const [symptom,title,description,photo]=choices[selected];
-  const msg="Hola, Ideamos. Quiero revisar mi web. "+symptom+". ¿Podemos evaluar por dónde empezar?";
+  const [,title,description,photo]=choices[selected];
+  const msg="Hola, Ideamos. Quiero revisar mi web."+brief+(draft.problem<0?" "+problems[0]+".":"")+" ¿Por dónde empezamos?";
   return <section className={s.guide} id="orientacion"><div className={s.grid}>
     <div className={s.choiceList}>
       <p className={s.label}>Tu rediseño</p>
@@ -153,20 +162,5 @@ export function Estimate(){
   {["Hoy","Escenario"].map((label,i)=>{const count=leads+(i?extra:0);return <div key={label}>{label} · {count} consultas ({(count/visits).toLocaleString("es-AR",{style:"percent",maximumFractionDigits:2})} de las visitas)<div><span style={{width:100*count/Math.max(1,leads+extra)+"%"}}/></div></div>})}
   <Projection amount={sales*order*12}/>
   <small>Consultas extra × tasa de cierre × venta promedio. La proyección supone 12 meses iguales, sin ajustar precios ni estacionalidad. Es facturación bruta hipotética.</small></>:<p>Completá los cinco campos con números enteros positivos o cero. Usá al menos una visita, una tasa de hasta 100 y un total de consultas que no supere las visitas.</p>}</div>
- </div></section>
-}
-
-const queries=[
- ["Industria","¿Quién fabrica piezas de acero inoxidable en lotes chicos en Rosario?","Cortamos acero inoxidable de hasta 6 mm en Rosario. Tomamos pedidos desde 10 piezas. Para cotizar, mandanos el plano.","Material, límite de espesor, ciudad y lote mínimo."],
- ["Servicios","¿Qué estudio contable atiende a monotributistas que exportan servicios?","Asesoramos a monotributistas que facturan servicios al exterior. La primera reunión es por videollamada y revisamos un comprobante juntos.","Tipo de cliente, especialidad y modalidad de atención."],
- ["Tienda","¿Dónde compro una lámpara de pie con envío a Mendoza?","La lámpara Sur mide 1,60 m. Enviamos a Mendoza y podés calcular el costo con tu código postal antes de pagar.","Producto, medidas, cobertura y forma de calcular el envío."]
-];
-export function SearchDemo(){
- const [i,set]=useState(0);
- return <section id="ia" className={s.ai}><div className={s.grid}>
-  <div><p className={s.label}>Google y búsquedas con IA</p><h2>Tu cliente ya pregunta con todos los detalles.</h2><p>Revisamos qué dicen tus fichas, tus casos y tus preguntas frecuentes. Si una condición define la compra, tiene que estar escrita donde se ofrece el servicio.</p>
-  <p>Eso ayuda a las personas y a los buscadores a interpretar tu oferta. Ni Google, ni ChatGPT, ni Gemini garantizan que vayan a citar tu sitio.</p></div>
-  <div className={s.example}><div className={s.notes}>{queries.map(([name],k)=><button key={name} aria-pressed={i===k} onClick={()=>set(k)}>{name}</button>)}</div>
-  <div aria-live="polite" key={i}><h3>{queries[i][1]}</h3><p className={s.label}>Lo que podría decir tu web</p><p>{queries[i][2]}</p><p><b>Datos clave</b> · {queries[i][3]}</p></div><small>Ejemplo ficticio de contenido para tu página.</small></div>
  </div></section>
 }

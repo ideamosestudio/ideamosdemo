@@ -4,6 +4,7 @@ import {useEffect,useRef,useState} from "react";
 import {measure} from "../diseno-web-industrial/Journey";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import LocalReview from "./LocalReview";
+import {useIntent} from "./Intent";
 import Check from "./Check";
 import s from "./page.module.css";
 
@@ -18,6 +19,7 @@ const subjects:Record<string,string>={
 };
 export function Follow(){
  const [section,set]=useState("");
+ const {brief}=useIntent();
  useEffect(()=>{
   const main=document.querySelector<HTMLElement>('main[data-sector="rediseno"]')!;
   const sections=Array.from(main.querySelectorAll("section[id]"));
@@ -60,7 +62,7 @@ export function Follow(){
    set(visible?current:"");
    areaName=current;
    if(floating){
-    const message=wa("Hola, Ideamos. "+(subjects[current]||"Quiero consultar por el rediseño de mi web."));
+    const message=wa("Hola, Ideamos. "+(subjects[current]||"Quiero consultar por el rediseño de mi web.")+brief);
     if(floating.href!==message)floating.href=message;
    }
   }
@@ -84,7 +86,7 @@ export function Follow(){
   document.addEventListener("click",click,true);
   document.addEventListener("close",schedule,true);
   return ()=>{observer?.disconnect();window.removeEventListener("resize",watchControls);cancelAnimationFrame(frame);events.forEach(type=>window.removeEventListener(type,schedule));document.removeEventListener("click",click,true);document.removeEventListener("close",schedule,true);if(floating&&original){floating.href=original}};
- },[]);
+ },[brief]);
  return section?<a href="#revision" className={s.follow} onClick={()=>measure("review_jump",{area:section})}>Analizar mi web</a>:null;
 }
 function clean(raw:string){
@@ -109,42 +111,39 @@ function readReport(r:Report,url:string){
  return {scores,lcp};
 }
 export function Contact(){
- const [summary,setSummary]=useState("");
- const [url,set]=useState("");
+ const {brief,edit,draft}=useIntent();
+ const url=draft.raw;
  const [state,status]=useState("idle");
  const [report,result]=useState<ReturnType<typeof readReport>>();
  const request=useRef(0);
- useEffect(()=>{const node=document.getElementById("site") as HTMLInputElement|null;
- const sync=()=>{if(node?.value.trim()){try{set(clean(node.value));result(undefined);status("idle");request.current++}catch{}}};
- const jump=document.querySelector('a[href="#revision"]');
- node?.addEventListener("change",sync);jump?.addEventListener("click",sync);
- return ()=>{node?.removeEventListener("change",sync);jump?.removeEventListener("click",sync)}},[]);
-
+ const [previous,remember]=useState(url);
+ if(previous!==url){remember(url);result(undefined);status("idle")}
+ useEffect(()=>{request.current++},[url]);
  let site="";
  try{site=clean(url)}catch{}
- const message="Hola, Ideamos. Quiero que revisen mi web"+(site?" en "+site:"")+"."+summary+(report?" Mi prueba móvil dio "+metrics.map(([,name],i)=>name+" "+Math.round(report.scores[i]*100)).join(", ")+".":"");
+ const message="Hola, Ideamos. Quiero que revisen mi web."+brief+(report?" Mi prueba móvil dio "+metrics.map(([,name],i)=>name+" "+Math.round(report.scores[i]*100)).join(", ")+".":"");
  function finish(data:Report){
    result(readReport(data,site));status("done");measure("review_complete",{device:"mobile"});
    document.querySelector<HTMLElement>("main[data-sector]")!.dataset.touch="diagnostico";
  }
  return <section className={s.close} id="revision"><div className={s.grid}>
- <div><p className={s.label}>Diagnóstico comercial</p><h2>Probá tu web como si fueras cliente.</h2><p>Elegí tu tipo de web y respondé cinco preguntas. Te llevás un PDF con tus prioridades y el primer cambio que haríamos. Sin dejar tus datos.</p>
+ <div><p className={s.label}>Autoevaluación comercial</p><h2>Probá tu web como si fueras cliente.</h2><p>Respondé cinco preguntas y descargá tus prioridades en PDF. El resultado se basa en tus respuestas. Para una revisión técnica, usá las opciones avanzadas.</p>
  <a className={s.textLink} href="#consulta-web">Prefiero hablar con Ideamos</a></div>
- <Check onResult={setSummary}/></div>
+ <Check key={draft.revision} onResult={report=>edit({report})}/></div>
  <div id="consulta-web" className={s.finale}><div className={s.wrap}>
  <div><h2>¿Qué te gustaría <em>vender más?</em></h2><p>Pasanos tu web y contanos qué servicio o producto querés impulsar. Te orientamos sobre qué cambiar, qué conservar y cuánto puede costar.</p></div>
  <form onSubmit={e=>e.preventDefault()}>
  <label htmlFor="web">Dirección de tu web</label>
- <input id="web" placeholder="tuempresa.com.ar" type="text" autoComplete="url" inputMode="url" maxLength={400} value={url} aria-invalid={state==="invalid"} onChange={e=>{request.current++;set(e.target.value);status("idle");result(undefined)}} required/>
+ <input id="web" placeholder="tuempresa.com.ar" type="text" autoComplete="url" inputMode="url" maxLength={400} value={url} aria-invalid={state==="invalid"} onChange={e=>{try{edit({raw:e.target.value,url:clean(e.target.value)})}catch{edit({raw:e.target.value,url:""})}status("idle");result(undefined)}} required/>
  {state==="invalid"&&<p role="alert">Revisá la dirección. Por ejemplo, ideamos.com.ar</p>}
  <button className={s.cta} type="button" onClick={e=>{if(url&&!site){status("invalid");return}e.currentTarget.form?.dispatchEvent(new Event("ideamos-contacto",{bubbles:true}));measure("contact_intent",{area:"revision",method:"whatsapp",report:report?1:0});e.currentTarget.dispatchEvent(new Event("ideamos-contacto",{bubbles:true}));buttonContact("rediseno");window.location.assign(contactDestination(wa(message)))}}>Quiero que revisen mi web</button>
- <small>Se abre WhatsApp{summary?" con tu autoevaluación":""}. Vos decidís si enviás el mensaje.</small>
+ <small>Se abre WhatsApp{draft.report?" con tu autoevaluación":""}. Vos decidís si enviás el mensaje.</small>
  <details className={s.advanced}><summary>Opciones avanzadas</summary>
  <p className={s.label}>Diagnóstico móvil</p>
  <small>Google recibe la dirección sin parámetros y abre la prueba móvil en otra pestaña. Usá solo páginas públicas.</small>
  <button type="button" onClick={()=>{
    if(!site){status("invalid");return}
-   set(site);
+
    measure("review_start",{device:"mobile"});
    const test=new URL("https://pagespeed.web.dev/analysis");
    test.searchParams.set("url",site);
@@ -171,16 +170,17 @@ export function Contact(){
 
 export function QuickReview(){
  const [error,show]=useState(false);
+ const {brief,edit,draft}=useIntent();
  return <form className={s.quick} onSubmit={e=>{
  e.preventDefault();
  let url;
  try{url=clean(String(new FormData(e.currentTarget).get("site")))}catch{show(true);return}
  measure("contact_intent",{area:"portada",method:"whatsapp"});
- buttonContact("rediseno");window.location.assign(contactDestination(wa("Hola, Ideamos. Quiero rediseñar "+url+" ¿Podemos revisar qué conviene cambiar y qué mantener?")))
+ buttonContact("rediseno");window.location.assign(contactDestination(wa("Hola, Ideamos. Quiero rediseñar "+url+". ¿Podemos revisar qué conviene cambiar y qué mantener?"+brief.replace(" Mi web es "+draft.url+"\n",""))))
  }}>
  <label htmlFor="site">¿Qué web te gustaría renovar?</label>
- <div><input type="text" name="site" id="site" autoComplete="url" inputMode="url" required maxLength={400} placeholder="tuempresa.com.ar" aria-invalid={error} onChange={()=>show(false)}/><button type="submit" aria-label="Consultar por WhatsApp"><span>Consultar por </span>WhatsApp</button></div>
- {error&&<small role="alert">Revisá el dominio. Por ejemplo, ideamos.com.ar</small>}
- <a href="#revision">Prefiero hacer el diagnóstico</a>
+ <div><input type="text" name="site" id="site" value={draft.raw} autoComplete="url" inputMode="url" required maxLength={400} placeholder="tuempresa.com.ar" aria-invalid={error&& !draft.url} onChange={e=>{show(false);try{edit({raw:e.target.value,url:clean(e.target.value)})}catch{edit({raw:e.target.value,url:""})}}}/><button type="submit" aria-label="Quiero renovar mi web por WhatsApp">Quiero renovar mi web</button></div>
+ {error&&!draft.url&&<small role="alert">Revisá el dominio. Por ejemplo, ideamos.com.ar</small>}
+ <a href="#revision">Hacer la autoevaluación</a>
  </form>
 }
