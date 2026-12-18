@@ -50,7 +50,7 @@ export function Compare(){
           {!phone&&!expanded&&<source media="(max-width:480px)" srcSet={url+"-640.webp"}/>}
           <img src={url+".webp"} srcSet={phone?undefined:url+"-640.webp 640w, "+url+".webp 1366w"} sizes={phone?undefined:expanded?"96vw":"(max-width:850px) 88vw, 50vw"} width={phone?780:1366} height={phone?1620:768} alt={i?"Portada anterior de Redmix con foto de obra y botón Contactanos":"Portada renovada con camión en obra y acceso al presupuesto"} loading="lazy" style={i?{clipPath:"inset(0 "+(100-before)+"% 0 0)"}:undefined}/></picture>;
         })}
-        <span style={{left:before+"%"}} aria-hidden="true"><b><svg width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 4 4 9m0 0 5 5m6-10 5 5-5 5"/></svg></b></span>
+        <span style={{left:before+"%"}} aria-hidden="true"><b><svg width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 2v14M15 2v14"/></svg></b></span>
         <input type="range" aria-label={"Comparar las portadas de "+project} aria-valuetext={before+"% de la primera portada"} value={before} onChange={e=>{setBefore(+e.target.value);if(!moved.current){measure("compare",{project,device:phone?"mobile":"desktop"});moved.current=true}}}/>
       </div>
       <figcaption><button onClick={()=>setBefore(100)}>Antes</button><button onClick={play}>Ver cambio</button><button onClick={()=>setBefore(0)}>Después</button></figcaption>
@@ -79,7 +79,7 @@ export function Compare(){
         </div>
       </div>
     </div>
-    <div className={s.compare}>{content}<dialog className={s.zoom} data-mobile={phone} ref={dialog} aria-label={project+" en pantalla completa"} onClose={()=>expand(false)}>{expanded&&content}</dialog></div></div></section>
+    <div className={s.compare} onPointerDown={e=>{e.currentTarget.dataset.touched="true"}} onKeyDown={e=>{e.currentTarget.dataset.touched="true"}}>{content}<dialog className={s.zoom} data-mobile={phone} ref={dialog} aria-label={project+" en pantalla completa"} onClose={()=>expand(false)}>{expanded&&content}</dialog></div></div></section>
 }
 const choices=[
   ["Mi web se ve vieja","Mostrá la calidad de tu trabajo","Renovamos la portada con tus mejores proyectos y contamos qué resolviste en cada uno. Así, quien llega por primera vez tiene motivos para elegirte.","imagen"],

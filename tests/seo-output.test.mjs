@@ -854,7 +854,7 @@ test("Rediseño reserva las capturas de escritorio para el comparador",async()=>
   const html=await readFile(new URL("rediseno-web/index.html",out),"utf8");
   const main=html.split("<main")[1].split("</main>")[0];
   assert.match(main,/href="#orientacion"[^>]*aria-label="Renovar mi web/);
-  for(const key of ["renovar","renovar-pulso"]){
+  for(const key of ["tecla-base","tecla-cap"]){
     await access(new URL("media/rediseno/"+key+".webp",out));
   }
   const outside=main.replace(/<section id="redmix"[\s\S]*?<\/section>/,"");

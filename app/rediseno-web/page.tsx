@@ -1,3 +1,4 @@
+import Motion from "./Motion";
 import LandingSignals from "../../components/LandingSignals";
 import More from "../../components/More";
 import workshopStyle from "../../components/workshop-service.module.css";
@@ -35,7 +36,7 @@ export default function Redesign(){
     <PageStructuredData name="Rediseño de páginas web" path={path} description={description} serviceType="Rediseño y migración de sitios web"/>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:faq.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))})}}/>
     <main id="inicio" data-landing="rediseno" className={s.page} data-native-scroll data-sector="rediseno">
-      <LandingSignals />
+      <LandingSignals /><Motion/>
       <header id="hero" className={s.hero}><div className={s.grid}>
         <div><h1 className={s.label}>Rediseño de páginas web</h1>
           <p className={s.headline}>¿Tu web te trae<br/><em>clientes?</em></p>
@@ -43,8 +44,8 @@ export default function Redesign(){
           <QuickReview/>
         </div>
         <a className={s.renew} href="#orientacion" aria-label="Renovar mi web. Elegir qué mejorar">
-          <img src={base+"/media/rediseno/renovar.webp"} width="1200" height="960" alt="" fetchPriority="high"/>
-          <img src={base+"/media/rediseno/renovar-pulso.webp"} width="1200" height="960" alt="" fetchPriority="low"/>
+          <img src={base+"/media/rediseno/tecla-base.webp"} width="1280" height="1024" alt="" fetchPriority="high"/>
+          <img src={base+"/media/rediseno/tecla-cap.webp"} width="1280" height="1024" alt="" fetchPriority="high"/>
         </a>
       </div></header>
       <BrandCarousel/>

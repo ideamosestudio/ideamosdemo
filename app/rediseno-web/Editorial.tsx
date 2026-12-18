@@ -30,7 +30,7 @@ export function Migration(){
  <h2>¿Qué pasa con lo que ya funciona?</h2>
  <p className={s.continuity}>Si una página ya te trae clientes, empezamos por entender por qué. Así podemos renovar tu web y cuidar las búsquedas y los enlaces que generan consultas.</p>
  <svg className={s.thread} aria-hidden="true" viewBox="0 0 560 180" fill="none">
-   {Array.from({length:38},(_,i)=><path key={i} stroke={i%5===0?"#ffb078":"#ff6515"} strokeWidth=".95"
+   {Array.from({length:38},(_,i)=><path key={i} pathLength="100" stroke={i%5===0?"#ffb078":"#ff6515"} strokeWidth=".95"
      d={`M0 ${80+i*.65} C135 ${80+i*.65} 135 ${-96+i*7} 280 ${50+i*2} S425 ${95+i*2} 560 ${80+i*.65}`}/>)}
  </svg></div>
  <div>{safeguards.map(([title,text],i)=><details name="proteccion" key={title} open={i===0}><summary>{title}</summary><p>{text}</p></details>)}</div>
