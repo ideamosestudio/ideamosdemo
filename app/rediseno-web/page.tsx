@@ -52,8 +52,8 @@ export default function Redesign(){
       <nav className={s.jump} aria-label="En esta página"><div className={s.wrap}>
         <a href="#orientacion">¿Necesito renovar?</a><a href="#redmix">Antes y después</a><a href="#precios">Precios</a><a href="#migracion">Migración y SEO</a><a href="#revision">Diagnóstico</a>
       </div></nav>
-      <Compare/>
       <Guide/>
+      <Compare/>
       <More label="Señales de que tu web necesita cambios"><Signs/></More>
       <More label="Cómo ayudar a tus clientes a elegir entre varios servicios"><Projects/></More>
       <Voices/>

@@ -572,7 +572,7 @@ test("Rediseño web vincula el comparador, las preguntas y los casos publicados"
   for(const label of ["¿Qué querés renovar?","Revisar un archivo HTML sin Google","Abrir Google PageSpeed","Tu próxima web debería ser"]) assert.ok(main.includes(label));
   for(const label of ["Institucional","Tienda online","Catálogo de productos","Web de servicios"]) assert.ok(main.includes(label));
   assert.match(main,/Opciones avanzadas[\s\S]*Usar un informe de Lighthouse[\s\S]*Revisar un archivo HTML/);
-  const order=["redmix","orientacion","casos","precios","migracion","revision"].map(id=>main.indexOf('id="'+id+'"'));
+  const order=["hero","orientacion","redmix","casos","precios","migracion","revision"].map(id=>main.indexOf('id="'+id+'"'));
   assert.ok(order.every((position,i)=>position>=0&&(!i||position>order[i-1])));
   assert.ok(main.includes("/diseno-web-autoadministrable/"));
   assert.ok((await readFile(new URL("media/rediseno/firma.png",out))).length);
