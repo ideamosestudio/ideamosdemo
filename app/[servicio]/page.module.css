@@ -489,3 +489,24 @@
   @keyframes storeExit{to{translate:0 7%;opacity:.35}}
  }
 }
+
+.page[data-service=pymes] .end{position:relative;isolation:isolate;overflow:hidden;background:#0b0908;padding-block:clamp(88px,10vw,168px) 48px}
+.page[data-service=pymes] .end .delivery{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
+.page[data-service=pymes] .end:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090808fa,#090808bf 26%,transparent 47% 57%,#090808c7 72%,#090808ec),linear-gradient(transparent 55%,#0b0908 96%)}
+.page[data-service=pymes] .end .heading{grid-template-columns:34% 32%;justify-content:space-between}
+.page[data-service=pymes] .end .heading h2{font-size:clamp(40px,4.3vw,70px)}
+.page[data-service=pymes] .end .heading>div+div{grid-template-columns:1fr;gap:18px}
+.page[data-service=pymes] .end nav{margin-top:clamp(58px,7vw,104px)}
+@media(max-width:900px){
+ .page[data-service=pymes] .end .heading{grid-template-columns:1fr;gap:26px}
+ .page[data-service=pymes] .end .delivery{height:clamp(300px,62vw,460px)}
+ .page[data-service=pymes] .end{padding-top:clamp(235px,48vw,355px)}
+ .page[data-service=pymes] .end:before{background:linear-gradient(transparent 32%,#0b0908 94%);height:clamp(300px,62vw,460px)}
+ .page[data-service=pymes] .end nav{margin-top:38px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()){
+  .page[data-service=pymes] .end .delivery{animation:deliveryFocus linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  @keyframes deliveryFocus{from{scale:1.09;opacity:.55}to{scale:1;opacity:1}}
+ }
+}

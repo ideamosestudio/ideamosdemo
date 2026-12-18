@@ -60,7 +60,7 @@ export default async function Landing(props:Props){
  };
  const parent=serviceLinks[d.parent];
  const nextStep = {
-   pymes:"Decinos qué ofrecés y dónde trabajás. Te recomendamos qué mostrar primero para que te lleguen consultas por los trabajos que te interesan.",
+   pymes:"Contanos qué vendés y en qué zona. Te recomendamos un plan y te detallamos el precio, los plazos y los gastos mensuales.",
    inmobiliarias:"Contanos qué sistema usás y dónde publicás. Revisamos si podés mantener las fichas al día desde un solo lugar.",
    salud:"Contanos si usás una agenda online, teléfono o WhatsApp. Te proponemos un recorrido para elegir especialidad y reservar. No incluyas datos de pacientes.",
    woocommerce:"Pasá el enlace a un producto y contanos qué pasa al elegir una variante, pagar o calcular el envío.",
@@ -186,7 +186,11 @@ export default async function Landing(props:Props){
     </div>
     <div>{d.faq.map(([q,a])=><details key={q} name="dudas"><summary>{q}</summary><p>{a}</p></details>)}</div>
    </div></section></More>
-   <section id="contacto-servicio" className={s.end}><div className={s.wrap}>
+   <section id="contacto-servicio" className={s.end}>
+    {pyme&&<img className={s.delivery} src={base+"/media/portadas/pedido-pyme.webp"}
+     srcSet={base+"/media/portadas/pedido-pyme-950.webp 950w, "+base+"/media/portadas/pedido-pyme.webp 1750w"}
+     sizes="100vw" alt="" width="1750" height="700" loading="lazy" decoding="async"/>}
+    <div className={s.wrap}>
     <div className={s.heading}><div><h2>{pyme?<>¿Hablamos de <em>tu negocio?</em></>:d.close}</h2><p>{nextStep}</p></div>{pyme?<PymeContact/>:<a className={s.cta} href={contact}>Consultar por WhatsApp</a>}</div>
     <nav aria-label="Servicios relacionados">{related.map(item=><a key={item.slug} href={base+"/"+item.slug+"/"}>{item.title} {item.accent}</a>)}</nav>
    </div></section>

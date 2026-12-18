@@ -36,8 +36,8 @@ export function Comparison(){
  return <div className={s.compare}>
   <div>
    <small>Supercoffee · Cafetería</small>
-   <h2>¿Tu cliente encuentra lo que busca?</h2>
-   <p>En la web de Supercoffee pusimos la carta y el contacto al alcance de quien está por decidir dónde ir. Deslizá para comparar el boceto ilustrativo con la web publicada.</p>
+   <h2>¿Qué ve tu cliente antes de elegirte?</h2>
+   <p>En Supercoffee, una cafetería, pusimos la carta y el contacto en la portada. Así, quien está por decidir dónde ir puede ver qué ofrecen y consultar en el momento. Deslizá para ver cómo pasamos del boceto ilustrativo a la web publicada.</p>
    <a href="https://estudioideamos.github.io/supercoffee/">Visitar Supercoffee</a>
   </div>
   <div>

@@ -71,3 +71,26 @@
  .plans .grid .label{justify-content:start}
  .contact{grid-template-columns:1fr}
 }
+.plans .grid .options button span small{display:block;font:400 15px/1.45 Arial;margin-top:6px;letter-spacing:0;color:#534e48}
+.plans .grid .options button[aria-pressed=true] small{color:#a23800}
+.plans .grid article h3{font-size:clamp(29px,2.6vw,40px);max-width:76%;text-wrap:balance}
+.plans .grid article img{width:24%;top:6%;right:2%}
+.plans .grid article small{display:block;max-width:78%;line-height:1.55;font-size:11px;letter-spacing:.09em}
+.plans .grid article p{margin:20px 0}
+.plans .grid article details p{margin-top:0}
+.plans .grid article details{margin:18px 0 24px}
+.plans .grid button:focus-visible{outline:3px solid #a53800;outline-offset:3px}
+@media(max-width:550px){
+ .plans .grid article img{width:20%;top:4%;right:3%}
+ .plans .grid article h3{max-width:82%;font-size:clamp(25px,6.7vw,32px)}
+ .plans .grid article small{font-size:10px}
+}
+@media(max-width:800px){
+ :global(#site-root) .plans .grid .options button :is(span,small),
+ :global(#site-root) .plans .grid article h3{
+  text-align:left!important;
+  margin-inline:0!important;
+ }
+ :global(#site-root) .plans .grid article h3{max-width:77%!important}
+ .plans .grid .options button{justify-content:flex-start}
+}

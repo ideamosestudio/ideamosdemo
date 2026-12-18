@@ -1,3 +1,4 @@
+import {planPrices} from "./plan-prices";
 export type Solution={
  slug:string; art:string; parent:"web"|"shop"|"marketing"|"seo"; title:string; accent:string; description:string;
  opening:string; intro:string; action:string;
@@ -10,12 +11,12 @@ export const solutions:Solution[]=[
 {
  slug:"diseno-web-para-pymes",art:"pymes",parent:"web",title:"Diseño web",accent:"para pymes",
  description:"Compará precios en pesos para una página web, un sitio de empresa o una tienda online. Mirá ejemplos y pedí presupuesto para tu pyme por WhatsApp.",
- opening:"¿Cuántos audios mandás para explicar lo que hacés?",intro:"Tu negocio cierra por hoy. Tu web sigue abierta. Diseñamos sitios para que tus clientes vean lo que hacés, pidan presupuesto o compren a cualquier hora.",action:"Cotizar mi web",
- demo:"¿Con qué web arranco?",prompt:"Elegí la pregunta que más se repite en tu WhatsApp.",
+ opening:"¿Cuántos audios mandás para explicar lo que hacés?",intro:"Diseñamos tu web para que quien llega desde Google o Instagram vea tus trabajos, pida presupuesto o compre, incluso cuando tu negocio está cerrado.",action:"Cotizar mi web",
+ demo:"¿Qué te preguntan seguido?",prompt:"Mirá cómo podemos convertir una pregunta suelta en un pedido que ya podés cotizar.",
  options:[
- ["¿Llegan a mi zona?","Una página para el servicio principal","Publicá los barrios que cubrís y fotos de una instalación reciente. Pedile al cliente el tipo de equipo y el piso antes de coordinar la visita."],
- ["¿Hacen este trabajo?","Una página por especialidad","Mostrá aberturas ya instaladas con el tipo de vidrio y la forma de apertura. El cliente puede elegir el modelo y pedir una cotización."],
- ["¿Me pasás el catálogo?","Un catálogo que se pueda compartir","Agrupá productos por uso. Si el precio depende del volumen, dejá que el comprador indique la cantidad antes de cotizar."]
+ ["¿Llegan a mi zona?","Una página para el servicio principal","Mostramos dónde trabajás y pedimos los datos que necesitás para cotizar. Así podés responder con un presupuesto desde el primer contacto."],
+ ["¿Hacen este trabajo?","Una página por especialidad","Organizamos tus trabajos por servicio. Cuando alguien encuentra un ejemplo parecido a lo que busca, puede consultarte desde esa misma página."],
+ ["¿Me pasás el catálogo?","Un catálogo que se pueda compartir","Agrupamos tus productos por uso. El cliente elige el modelo y la cantidad, y esos datos llegan con el pedido de precio."]
  ],
  method:"¿Qué te pedimos para arrancar?",steps:[
  ["Un pedido real","Contanos qué te preguntaron y qué te faltó saber para pasar un precio. Con eso armamos el recorrido hasta la consulta."],
@@ -31,7 +32,7 @@ export const solutions:Solution[]=[
   ["sphere-design","Sphere Design","Un estudio de arquitectura puede comparar un render, una película y una experiencia inmersiva antes de pedir una cotización.","https://estudioideamos.github.io/sphere-design/"]
  ],
  context:"Seis negocios. Seis maneras de vender.",faq:[
- ["¿Cuánto cuesta una web para una pyme?","Una página única y un sitio con varias especialidades llevan alcances distintos. Mirá los planes de referencia y contanos si ya tenés dominio, fotos y textos. Separamos la puesta en marcha de los gastos recurrentes."],
+ ["¿Cuánto cuesta una web para una pyme?",`En Ideamos, una página para un servicio cuesta desde ${planPrices[0].price}, una web de hasta cuatro páginas desde ${planPrices[1].price} y una tienda online desde ${planPrices[2].price}. Los precios son en pesos argentinos. Cotizamos aparte el dominio, el alojamiento y el soporte.`],
  ["¿Cuánto tarda y qué puede demorar la publicación?","El plazo depende de cuántas páginas haya que preparar y de si hay que cargar productos o conectar pagos. Antes de empezar acordamos las fechas de entrega y quién aprueba los contenidos."],
  ["¿Voy a poder cambiar precios y fotos?","Las tiendas incluyen un panel para editar productos. Si querés hacer cambios frecuentes en una web de servicios, pedinos que incluyamos la edición de esas secciones en la propuesta."],
  ["¿Puedo empezar con una sola página?","Sí. Si ofrecés un servicio claro, podemos concentrar presentación, ejemplos y contacto en una página. Dejamos previstas las direcciones de futuras secciones."],

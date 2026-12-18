@@ -9,9 +9,27 @@ import p from "./business.module.css";
 
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
 const formats=[
- {goal:"Recibir pedidos de presupuesto",image:"cursor",scope:"Una página",text:"Mostrá tu servicio, trabajos y zona de atención en una sola página. Quien te escribe por WhatsApp ya sabe si podés ayudarlo.",edit:"Si cambiás fotos o textos seguido, podemos cotizar un panel para que los edites."},
- {goal:"Presentar varios servicios",image:"capas",scope:"Hasta 4 páginas",text:"Dale a cada servicio su propio espacio. Tus clientes pueden ver ejemplos y consultar por el trabajo que necesitan.",edit:"Podemos incluir un panel para publicar proyectos y actualizar servicios. Te detallamos el costo en la propuesta."},
- {goal:"Vender y cobrar online",image:"bolsa",scope:"Hasta 10 categorías",text:"Tus clientes pueden comparar productos, armar el carrito y pagar desde el celular, incluso cuando tu local está cerrado.",edit:"Podés gestionar productos, precios, stock y pedidos desde el panel de la tienda."}
+ {
+  problem:"Repito lo mismo por WhatsApp",
+  goal:"Recibir pedidos de presupuesto",image:"cursor",scope:"Una página",
+  title:"Recibí consultas que puedas cotizar.",
+  text:"Reunimos tus trabajos, precios de referencia y zona de atención en un link para tus redes. Cuando te escriben, ya sabés qué necesitan y dónde.",
+  edit:"Si cambiás fotos o textos seguido, podemos cotizar un panel para que los edites."
+ },
+ {
+  problem:"Mis clientes no conocen todos mis servicios",
+  goal:"Dar a conocer mis servicios",image:"capas",scope:"Hasta 4 páginas",
+  title:"Que te encuentren por cada servicio.",
+  text:"Creamos una página por especialidad con ejemplos y un contacto directo. Quien busca ese trabajo en Google puede llegar a la página que lo explica y pedirte precio.",
+  edit:"Podemos incluir un panel para publicar proyectos y actualizar servicios. Te detallamos el costo en la propuesta."
+ },
+ {
+  problem:"Pierdo ventas cuando no respondo",
+  goal:"Vender y cobrar online",image:"bolsa",scope:"Hasta 10 categorías",
+  title:"Seguí vendiendo cuando cerrás.",
+  text:"Armamos tu tienda con productos, precios y medios de pago. Tus clientes pueden elegir, pagar y dejar sus datos de entrega sin esperar una respuesta.",
+  edit:"Podés gestionar productos, precios, stock y pedidos desde el panel de la tienda."
+ }
 ];
 
 export default function PymePlans(){
@@ -20,21 +38,21 @@ export default function PymePlans(){
   <div className={p.grid}>
    <div>
     <p className={s.label}>Planes y precios en Argentina</p>
-    <h2>¿Qué querés lograr con tu web?</h2>
-    <div className={p.options} role="group" aria-label="Objetivo de la web">
-     {formats.map(({goal},i)=><button key={goal} type="button" aria-pressed={active===i} aria-controls={"plan-"+i} onClick={()=>select(i)}>{goal}</button>)}
+    <h2>¿Qué te frena al vender?</h2>
+    <div className={p.options} role="group" aria-label="Elegí qué te pasa para ver una propuesta">
+     {formats.map(({problem,goal},i)=><button key={goal} type="button" aria-pressed={active===i} aria-controls={"plan-"+i} onClick={()=>select(i)}><span>{problem}<small>{planPrices[i].name} · Desde {planPrices[i].price}</small></span></button>)}
     </div>
    </div>
    <div aria-live="polite">
-    {formats.map(({goal,image,scope,text,edit},i)=>{
+    {formats.map(({goal,problem,image,scope,title,text,edit},i)=>{
      const plan=planPrices[i];
-     const message="Hola, Ideamos. Quiero "+goal.toLowerCase()+". ¿Me pasan un presupuesto para el plan "+plan.name+" con plazos y gastos mensuales?";
+     const message="Hola, Ideamos. "+problem+". Quiero "+goal.toLowerCase()+". ¿Me pasan un presupuesto para el plan "+plan.name+" con plazos y gastos mensuales?";
      return <article key={goal} id={"plan-"+i} hidden={active!==i}>
       <img src={base+"/media/precios/"+image+".webp"} alt="" width="180" height="180" loading="lazy"/>
-      <small>{scope}</small>
-      <h3>{plan.name}</h3>
-      <div className={p.price}>Desde <strong>{plan.price}</strong> ARS</div>
+      <small>{plan.name} · {scope}</small>
+      <h3>{title}</h3>
       <p>{text}</p>
+      <div className={p.price}>Desde <strong>{plan.price}</strong> ARS</div>
       <details><summary>¿Qué puedo administrar?</summary><p>{edit}</p></details>
       <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Cotizar por WhatsApp</a>
      </article>
