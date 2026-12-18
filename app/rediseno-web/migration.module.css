@@ -1,6 +1,6 @@
 .section{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#0b0b0c}
 .section:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 38% 55% at 24% 72%,#56230975,transparent)}
-.layout{position:relative;display:grid;grid-template-columns:46% 47%;justify-content:space-between;align-items:start;container-type:inline-size}
+.layout{position:relative;display:grid;grid-template-columns:46fr 47fr;column-gap:var(--column-space);align-items:start;container-type:inline-size}
 :global(#site-root) .section .intro h2{font-size:clamp(39px,4vw,68px)!important;line-height:1.02!important;text-wrap:balance}
 .intro h2 em{font-style:normal;color:#ff732a}
 .stage{pointer-events:none;position:relative;isolation:isolate}
@@ -20,7 +20,6 @@
  .questions{align-self:center}
 }
 @media(min-width:1100px) and (max-height:750px){
- :global(#site-root) .section{padding-block:clamp(46px,8svh,60px)!important}
  .section .questions summary{padding-block:17px}
  .section .questions details p{margin-bottom:21px}
  :global(#site-root) .section .intro h2{font-size:clamp(44px,3.9vw,54px)!important}
