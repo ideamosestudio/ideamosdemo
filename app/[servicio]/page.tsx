@@ -42,7 +42,7 @@ async function getService({params}:Props){
 }
 export async function generateMetadata(props:Props){
  const {data,name,path}=await getService(props);
- return createPageMetadata({title:(({pymes:"Diseño web para pymes en Argentina · Precios",salud:"Diseño web para médicos y clínicas · Turnos online",inmobiliarias:"Diseño web para inmobiliarias · Buscador y Tokko",sistemas:"Sistemas a medida para empresas en Argentina",ia:"Automatización de procesos con IA para empresas",seo:"Agencia SEO en Argentina · Auditoría y gestión",ads:"Agencia de Google Ads en Argentina · Simulador",woocommerce:"Desarrollo de tiendas WooCommerce en Argentina"} as Record<string,string>)[data.art]??name)+" | Ideamos",description:data.description,path,image:"/media/servicios/"+data.art+".jpg",imageAlt:name+" · Ideamos"});
+ return createPageMetadata({title:(({pymes:"Diseño web para pymes y empresas · Precios",salud:"Diseño web para médicos y clínicas · Turnos online",inmobiliarias:"Diseño web para inmobiliarias · Buscador y Tokko",sistemas:"Software a medida para empresas en Argentina",ia:"Automatización de procesos con IA para empresas",seo:"Agencia de posicionamiento web SEO en Argentina",ads:"Agencia de Google Ads en Argentina · Simulador",woocommerce:"Desarrollo de tiendas WooCommerce en Argentina"} as Record<string,string>)[data.art]??name)+" | Ideamos",description:data.description,path,image:"/media/servicios/"+data.art+".jpg",imageAlt:name+" · Ideamos"});
 }
 export default async function Landing(props:Props){
  const {data:d,name,path}=await getService(props);
@@ -127,7 +127,7 @@ export default async function Landing(props:Props){
     </div>
    </section></More>,decision:story&&<aside className={s.decision} id="inversion"><div className={s.wrap}>
     <div><p className={s.label}>Antes de invertir</p><h2>{story.scope}</h2><Compare kind={d.art as Service}/></div>
-    <div><p>{story.compare}</p><h3>Inversión y plazos</h3><p>{story.cost}</p><a href={base+parent.href}>{d.art==="seo"?"Guía de posicionamiento web":parent.label}</a></div>
+    <div><p>{story.compare}</p><h3>Inversión y plazos</h3><p>{story.cost}</p><a href={d.art==="seo"?"#propuesta-inicial":base+parent.href}>{d.art==="seo"?"Pedir una auditoría SEO":parent.label}</a></div>
    </div></aside>,lab:<More label={story?.label || "Probar la herramienta"}><Lab art={d.art}/></More>,edition:<More label={{salud:"Qué recibe cada consultorio",ads:"Qué revisamos si ya tenés campañas",seo:"Qué incluye la gestión mensual",sistemas:"Cuándo conviene reemplazar Excel",inmobiliarias:"Cómo captar propietarios además de publicar avisos",ia:"Cómo controlamos los errores",woocommerce:"Qué probamos antes de abrir la tienda"}[d.art as Service]}><Edition kind={d.art as Service}/></More>};
  const order:(keyof typeof blocks)[]=["edition","example","voice","process"];
  return <>

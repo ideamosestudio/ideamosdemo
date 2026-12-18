@@ -19,6 +19,27 @@ export function buttonContact(area:string) {
   signal("click_whatsapp",{contact_method:"whatsapp",ubicacion:area});
 }
 
+// Only mark links on the new landings with a paid Google entry.
+// Never copy campaign parameters, click IDs or form fields into the reference.
+export function paidGoogleEntry(params:URLSearchParams) {
+  if (["gclid","gbraid","wbraid"].some(key=>params.get(key)?.trim())) return true;
+  return params.get("utm_source")?.toLowerCase()==="google" &&
+    /^(cpc|ppc|paid_search)$/i.test(params.get("utm_medium")??"");
+}
+
+export function contactDestination(href:string) {
+  if (navigator.doNotTrack==="1" || !document.querySelector("main[data-landing]")) return href;
+  const params=new URLSearchParams(location.search);
+  if (!paidGoogleEntry(params) || params.get("revision_interna")==="1") return href;
+  const link=new URL(href);
+  if (link.origin!=="https://wa.me" || link.pathname!=="/"+WHATSAPP_NUMBER) return href;
+  const text=link.searchParams.get("text");
+  const ref="Ref. Google Ads";
+  if (!text || text.endsWith(ref)) return href;
+  link.searchParams.set("text",text+"\n\n"+ref);
+  return link.href;
+}
+
 export function attachMeasurement() {
   // GTM reads Click URL and GA4 enhanced measurement reads link_url.
   // Keep the original text only for navigation, outside the tracking payload.
@@ -27,11 +48,12 @@ export function attachMeasurement() {
     const a=e.target.closest<HTMLAnchorElement>("a[href]");
     if (!a || a.origin!=="https://wa.me" || a.pathname!=="/"+WHATSAPP_NUMBER || !a.search) return;
     const original=a.href, clean=a.origin+a.pathname;
+    const destinationUrl=contactDestination(original);
     a.href=clean;
     e.preventDefault();
     if (a.target==="_blank" || e.ctrlKey || e.metaKey || e.shiftKey || e.button===1)
-      window.open(original,"_blank","noopener,noreferrer");
-    else window.location.assign(original);
+      window.open(destinationUrl,"_blank","noopener,noreferrer");
+    else window.location.assign(destinationUrl);
     window.setTimeout(()=>{if(a.href===clean)a.href=original},0);
   }
   const seen=new Set<string>();

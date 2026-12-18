@@ -14,7 +14,7 @@ export default function CaseGallery({
   mobile: string;
   before: string;
 }) {
-  const slides = [["Escritorio", desktop], ["Celular", mobile], ...(before ? [["Antes", before]] : [])];
+  const slides = [["Escritorio", desktop], ["Celular", mobile], ...(before ? [[name.toLowerCase()==="almat"?"Boceto":"Antes", before]] : [])];
   const [i, set] = useState(0),
     dialog = useRef<HTMLDialogElement>(null),
     start = useRef(0);

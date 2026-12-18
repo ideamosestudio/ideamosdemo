@@ -12,8 +12,8 @@ import s from "./tools.module.css";
 import lab from "../[servicio]/lab.module.css";
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const items = [
-  ["brief", "Planificar mi web", "¿Qué tendría que lograr tu web?", "diseno-web-para-pymes", "Planificar mi web"],
-  ["auditoria", "Revisar mi sitio", "¿Qué puede mejorar en tu página?", "rediseno-web", "Evaluar un rediseño"],
+  ["brief", "Planificar mi web", "¿Qué tendría que lograr tu web?", "diseno-web-para-pymes", "Ver planes y precios para pymes"],
+  ["auditoria", "Revisar mi sitio", "¿Qué puede mejorar en tu página?", "rediseno-web", "Qué cambiar de mi web"],
   ["ads", "Inversión en Ads", "¿Cuánto podés pagar por una venta?", "agencia-google-ads", "Revisar mi campaña"],
   [
     "tiendas",
@@ -289,7 +289,7 @@ export default function Tools() {
                 ][i]
               }{" "}
             </p>
-            <a href={base + "/" + path + "/"}>{i===5&&feed?.fraction===1?"Evaluar el seguimiento mensual":i===4&&feed?.value==="0 h"?"Revisar el proceso con Ideamos":i===2&&feed?.value==="0"?"Revisar las búsquedas de mi campaña":cta}</a>
+            <a href={base + "/" + path + "/" + (i===0?"#presupuesto":i===1?"#orientacion":i===5?"#inversion":"")}>{i===5&&feed?.fraction===1?"Evaluar el seguimiento mensual":i===4&&feed?.value==="0 h"?"Revisar el proceso con Ideamos":i===2&&feed?.value==="0"?"Revisar las búsquedas de mi campaña":cta}</a>
             {feed?.report && [2,3,4].includes(i) && <details className={s.share}>
               <summary>Consultar por este resultado</summary>
               <p>{feed.label} · {feed.value}. {feed.detail}</p>

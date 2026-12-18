@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { signal } from "../lib/measurement";
+import { signal, paidGoogleEntry } from "../lib/measurement";
 import { WHATSAPP_URL } from "../lib/whatsapp";
 
 // Only mounted on the new service, tool and case pages.
@@ -51,7 +51,7 @@ export default function LandingSignals({ url }: { url?: string }) {
     if (!root || navigator.doNotTrack === "1") return;
     const page = root.dataset.landing!;
     const params = new URLSearchParams(location.search);
-    const campaign = ["gclid", "wbraid", "gbraid"].some((k) => params.has(k))
+    const campaign = paidGoogleEntry(params)
       ? "google_ads"
       : params.has("utm_source")
         ? "utm"

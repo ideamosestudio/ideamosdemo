@@ -73,7 +73,7 @@ export default async function Page(props: Props) {
     next = studies[(number + 1) % studies.length];
   const tour: Record<string,[string,string]> = {
     "krk-latinoamericana":["Ver el catálogo bilingüe","El menú separa componentes y proyectos de planta en los dos idiomas."],
-    almat:["Explorar los ambientes","Las aberturas se ven instaladas. Compará la portada anterior con la actual."],
+    almat:["Explorar los ambientes","Las aberturas se ven instaladas. Compará nuestro boceto con el diseño final."],
     redmix:["Ver cómo se pide hormigón","Compará cómo se presentan los servicios y dónde se pide presupuesto en cada versión."],
     cylsa:["Explorar las líneas de neumáticos","La aplicación del neumático orienta la elección antes de consultar por medidas."],
     "mr-ingenieria-estructural":["Ver los proyectos de cálculo","Fijate cómo se presenta el trabajo del estudio dentro de la obra completa."],

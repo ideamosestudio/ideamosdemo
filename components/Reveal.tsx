@@ -46,11 +46,11 @@ export default function Reveal({
         style={{ clipPath: "inset(0 " + (100 - cut) + "% 0 0)" }}
       />
       {cut > 29 && <b>{left}</b>}
-      {cut < 67 && <b className={s.after}>Después</b>}
+      {cut < 67 && <b className={s.after}>{sketch?"Final":"Después"}</b>}
       <i style={{ left: cut + "%" }} aria-hidden="true" />
       <input
         aria-label={"Comparar las portadas de " + name}
-        aria-valuetext={cut + "% de la versión anterior"}
+        aria-valuetext={cut + (sketch?"% del boceto":"% de la versión anterior")}
         type="range"
         min="0"
         max="100"

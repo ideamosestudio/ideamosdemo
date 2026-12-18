@@ -9,7 +9,7 @@ export type Solution={
 export const solutions:Solution[]=[
 {
  slug:"diseno-web-para-pymes",art:"pymes",parent:"web",title:"Diseño web",accent:"para pymes",
- description:"Diseño web profesional para pymes en Argentina. Compará precios, mirá proyectos de empresas reales y pedí un presupuesto por WhatsApp.",
+ description:"Compará precios en pesos para una página web, un sitio de empresa o una tienda online. Mirá ejemplos y pedí presupuesto para tu pyme por WhatsApp.",
  opening:"¿Cuántos audios mandás para explicar lo que hacés?",intro:"Mostrá qué hacés, dónde trabajás y cuánto puede costar. Diseñamos tu web para que te pidan presupuesto por WhatsApp.",action:"Cotizar mi web",
  demo:"¿Con qué web arranco?",prompt:"Elegí la pregunta que más se repite en tu WhatsApp.",
  options:[
@@ -149,7 +149,7 @@ export const solutions:Solution[]=[
 },
 {
  slug:"agencia-posicionamiento-seo",art:"seo",parent:"seo",title:"Agencia de",accent:"posicionamiento SEO",
- description:"Agencia SEO en Argentina. Pedí una auditoría técnica o gestión mensual con implementación, contenidos y seguimiento de consultas orgánicas.",
+ description:"¿Te encuentran cuando buscan lo que vendés? Revisamos tu posicionamiento web en Google. Elegí una auditoría SEO o un plan mensual para tu empresa.",
  opening:"¿Qué escribe tu cliente antes de saber tu nombre?",intro:"Para que te encuentren en Google aunque todavía no conozcan tu marca, mejoramos las páginas de los servicios que querés vender.",action:"Pedir una revisión SEO",
  demo:"Tres búsquedas, tres destinos.",prompt:"Elegí qué está buscando el comprador de una fábrica. Mirá qué página conviene mostrarle.",
  options:[
@@ -177,7 +177,7 @@ export const solutions:Solution[]=[
 },
 {
  slug:"desarrollo-de-sistemas-a-medida",art:"sistemas",parent:"web",title:"Desarrollo de",accent:"sistemas a medida",
- description:"Desarrollo de sistemas web a medida para empresas. Cotizadores, gestión de pedidos, permisos e integraciones con herramientas que tu equipo ya usa.",
+ description:"Desarrollamos software a medida para cotizar, controlar stock y seguir pedidos. Evaluamos cómo integrarlo con los sistemas que ya usa tu empresa.",
  opening:"¿Cuántas veces cargan el mismo pedido?",intro:"Cotizá con el stock actualizado y seguí cada pedido hasta la entrega. Conectamos en un sistema lo que hoy llevás en varias planillas.",action:"Evaluar mi proceso",
  demo:"Un pedido cambia de manos.",prompt:"Recorré una orden de impresión de ejemplo. Cada área ve la información que necesita para avanzar.",
  options:[

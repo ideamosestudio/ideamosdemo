@@ -1,6 +1,6 @@
 "use client";
 
-import {buttonContact} from "../../../lib/measurement";
+import {buttonContact,contactDestination} from "../../../lib/measurement";
 import {useState,useRef,useEffect} from "react";
 import {publicSite} from "../publicSite";
 import {WHATSAPP_NUMBER} from "../../../lib/whatsapp";
@@ -32,7 +32,7 @@ export default function Brief({title,slug,options}:{title:string;slug:string;opt
     if(review&&!url){setError(true);return;}
     const request=review?"Quisiera un diagnóstico gratuito de "+url+". ¿Qué tres cambios harían para conseguir mejores consultas?":
       "Quiero cotizar mi sitio. Punto de partida: "+start+". Me interesa: "+(selected.join(", ")||"definir el alcance con ustedes")+". Base de referencia: "+reference(plan)+". ¿Qué plazos y presupuesto estiman?";
-    e.currentTarget.dispatchEvent(new Event("ideamos-contacto",{bubbles:true}));buttonContact("sector");window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Les escribo por diseño web para "+title+". "+request),"_blank","noopener,noreferrer");
+    e.currentTarget.dispatchEvent(new Event("ideamos-contacto",{bubbles:true}));buttonContact("sector");window.open(contactDestination("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Les escribo por diseño web para "+title+". "+request)),"_blank","noopener,noreferrer");
     measure("contact_intent",{placement:review?"diagnostico":"cotizador",sector:slug});
   }}>
     <button className={s.offer} type="button" onClick={()=>{setReview(true);requestAnimationFrame(()=>address.current?.focus())}}>Mandanos tu web. Te mostramos tres mejoras.</button>

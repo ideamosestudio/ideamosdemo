@@ -29,15 +29,15 @@ export function Migration(){
  <div><p className={s.label}>Migración y posicionamiento</p>
  <h2>¿Qué pasa con lo que ya funciona?</h2>
  <p className={s.continuity}>Si una página ya te trae clientes, empezamos por entender por qué. Así podemos renovar tu web y cuidar las búsquedas y los enlaces que generan consultas.</p>
- <a href={base+"/rediseno-web/?caso=almat#redmix"} className={s.transfer} aria-label="Ver el antes y después de un cliente de Ideamos, ALMAT">
+ <a href={base+"/rediseno-web/?caso=almat#redmix"} className={s.transfer} aria-label="Comparar el boceto y el diseño final de ALMAT">
    <svg viewBox="0 0 520 260" fill="none" aria-hidden="true">
      <path d="M110 95V197Q110 226 139 226H286M256 35H406Q430 35 430 59V138" stroke="#ff732e" strokeDasharray="5 5" strokeWidth="2"/>
      <circle cx="166" cy="226" r="5" fill="#ff732e"/>
    </svg>
-   <img src={base+"/media/rediseno/almat-antes-640.webp"} alt="Web anterior de ALMAT" loading="lazy" width="640" height="360"/>
+   <img src={base+"/media/rediseno/almat-antes-640.webp"} alt="Boceto de Ideamos para ALMAT" loading="lazy" width="640" height="360"/>
    <img src={base+"/media/rediseno/almat-despues-640.webp"} alt="Rediseño de ALMAT" loading="lazy" width="640" height="360"/>
  </a>
- <p className={s.caption}>Rediseño para ALMAT · <a href={base+"/rediseno-web/?caso=almat#redmix"}>Ver el antes y el después</a></p></div>
+ <p className={s.caption}>Rediseño para ALMAT · <a href={base+"/rediseno-web/?caso=almat#redmix"}>Ver boceto y diseño final</a></p></div>
  <div>{safeguards.map(([title,text],i)=><details name="proteccion" key={title} open={i===0}><summary>{title}</summary><p>{text}</p></details>)}</div>
  </div></section>
 }

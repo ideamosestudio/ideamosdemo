@@ -18,8 +18,8 @@ import s from "./page.module.css";
 
 const path="/rediseno-web/";
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
-const title="Rediseño de páginas web · Precios y casos | Ideamos";
-const description="Rediseño web en Argentina para empresas con un sitio activo. Compará el antes y después, consultá precios y descargá un diagnóstico según tu tipo de web.";
+const title="Rediseño web · ¿Cuánto cuesta renovar tu sitio? | Ideamos";
+const description="¿Querés renovar tu sitio web? Evaluá qué cambiar para recibir más consultas, cómo cuidar tus visitas de Google y qué define el precio del rediseño.";
 export const metadata=createPageMetadata({title,description,path,image:"/media/rediseno/social.jpg",imageAlt:"Rediseño web de Ideamos"});
 const faq=[
  ["¿Cuánto cuesta rediseñar una página web?","El precio de un sitio nuevo sirve como referencia. Para renovar uno existente también contamos las páginas que hay que migrar, las direcciones que cambian y las integraciones que tenemos que probar. Para cotizar, pasanos la URL, qué querés cambiar y qué sistemas tienen que seguir conectados. La propuesta separa diseño, contenido, desarrollo y migración según corresponda."],
@@ -83,7 +83,7 @@ export default function Redesign(){
       <More label="Decidí qué conservar de tu web"><Workshop layout={workshopStyle.sheet} id="rediseno"/></More></More>
       <Agreement kind={"rediseno"}/>
       <More label="Más dudas sobre el rediseño"><section><div className={s.grid}><div><p className={s.label}>Preguntas frecuentes</p><h2>Qué revisar antes de cambiar tu web.</h2>
-      <p>Si todavía no tenés una web, conocé nuestro servicio de <a className={s.inline} href={base+"/diseno-web-autoadministrable/"}>diseño web para empresas</a>.</p>
+      <p>Para tu primera web, conocé el servicio de <a className={s.inline} href={base+"/diseno-web-autoadministrable/"}>diseño web para empresas</a> o compará <a className={s.inline} href={base+"/diseno-web-para-pymes/#presupuesto"}>precios de diseño web para pymes</a>.</p>
       <a className={s.textLink} href={base+"/agencia-posicionamiento-seo/#prueba"}>Revisá qué páginas atraen consultas</a></div>
       <div>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section></More>
       <Contact/><Follow/>
