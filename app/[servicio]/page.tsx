@@ -24,8 +24,8 @@ import {editorial,type Service} from "./editorial";
 import {testimonials} from "../../lib/testimonials";
 import Example from "./Example";
 import {Logos,Comparison,Advisor,PreviewEditor} from "./PymeTools";
-import {Needs,Voices,Discovery} from "./PymeStory";
-import PymePlans from "./PymePlans";
+import {Needs,Discovery} from "./PymeStory";
+import PymePlans,{Voices,PymeContact} from "./PymePlans";
 import s from "./page.module.css";
 
 export const dynamicParams=false;
@@ -60,7 +60,7 @@ export default async function Landing(props:Props){
  };
  const parent=serviceLinks[d.parent];
  const nextStep = {
-   pymes:"Con un ejemplo de lo que vendés y la zona donde trabajás, podemos recomendarte qué publicar y cuánto invertir.",
+   pymes:"Decinos qué ofrecés y dónde trabajás. Te recomendamos qué mostrar primero para que te lleguen consultas por los trabajos que te interesan.",
    inmobiliarias:"Contanos qué sistema usás y dónde publicás. Revisamos si podés mantener las fichas al día desde un solo lugar.",
    salud:"Contanos si usás una agenda online, teléfono o WhatsApp. Te proponemos un recorrido para elegir especialidad y reservar. No incluyas datos de pacientes.",
    woocommerce:"Pasá el enlace a un producto y contanos qué pasa al elegir una variante, pagar o calcular el envío.",
@@ -89,12 +89,7 @@ export default async function Landing(props:Props){
      <Example name={name} title={d.demo} options={d.options} art={d.art}/>
     </div>
    </section>;
- const work=<section className={s.work} id="proyectos">
-    <div className={s.wrap}>
-     <div className={s.heading}><div><p className={s.label}>Proyectos relacionados</p><h2>{d.context}</h2></div><a href={base+"/portfolio/"}>Ver portfolio</a></div>
-     {relatedStudies.map(study=><a key={study.slug} className={s.studyLink} href={base+"/casos-de-exito/"+study.slug+"/"}>Ver el caso de {study.name}</a>)}
-     {pyme&&<Comparison/>}
-     <div className={s.pair} data-portfolio="" aria-label="Proyectos del sector" role="region" tabIndex={0}>
+ const cards=<div className={s.pair} data-portfolio="" aria-label="Proyectos del sector" role="region" tabIndex={0}>
       {d.cases.map(([key,project,text,url],n)=><a data-work={key} key={key} href={url.startsWith("/")?base+url:url} target="_blank" rel="noopener noreferrer">
        <div><img width="1100" height="620" src={base+"/portfolio/assets/thumbLarge-"+key+".webp"}
         srcSet={base+"/portfolio/assets/thumb-"+key+".webp 480w, "+base+"/portfolio/assets/thumbLarge-"+key+".webp 1100w"}
@@ -105,7 +100,14 @@ export default async function Landing(props:Props){
        {key==="exelsia-sistema"&&<p className={s.caseNote}><b>Qué mirar</b> · Cómo se relaciona la documentación de cada operación con su cliente y qué información debe quedar detrás del acceso privado.</p>}
        {key==="29bis-cotizador"&&<p className={s.caseNote}><b>Probá el cotizador</b> · Mantené el papel y el formato, cambiá la tirada y compará el total antes de adjuntar un archivo.</p>}
       </a>)}
-     </div>
+     </div>;
+ const work=<section className={s.work} id="proyectos">
+    <div className={s.wrap}>
+     {!pyme&&<><div className={s.heading}><div><p className={s.label}>Proyectos relacionados</p><h2>{d.context}</h2></div><a href={base+"/portfolio/"}>Ver portfolio</a></div>
+     {relatedStudies.map(study=><a key={study.slug} className={s.studyLink} href={base+"/casos-de-exito/"+study.slug+"/"}>Ver el caso de {study.name}</a>)}
+     </>}
+     {pyme&&<Comparison/>}
+     {pyme?<details className={s.moreCases}><summary>Ver seis proyectos de pymes</summary>{cards}<div className={s.caseLinks}>{relatedStudies.map(study=><a key={study.slug} href={base+"/casos-de-exito/"+study.slug+"/"}>Ver el caso de {study.name}</a>)}<a href={base+"/portfolio/"}>Ver portfolio</a></div></details>:cards}
     </div>
    </section>;
  const method=<section className={s.spread} aria-labelledby="metodo">
@@ -145,18 +147,21 @@ export default async function Landing(props:Props){
     </picture>}
     <div className={s.wrap}>
      <div>
-      <p className={s.label}>{story?({ia:"Operaciones · IA",salud:"Salud digital",woocommerce:"Comercio electrónico",inmobiliarias:"Sector inmobiliario",sistemas:"Software de gestión",ads:"Publicidad en buscadores",seo:"Búsqueda orgánica"})[d.art as Service]:"Ideamos · Argentina"}</p>
+      <p className={s.label}>{story?({ia:"Operaciones · IA",salud:"Salud digital",woocommerce:"Comercio electrónico",inmobiliarias:"Sector inmobiliario",sistemas:"Software de gestión",ads:"Publicidad en buscadores",seo:"Búsqueda orgánica"})[d.art as Service]:"Ideamos · Diseño web en Argentina"}</p>
       <h1>{d.title} <em>{d.accent}</em></h1>
       <p>{d.intro}</p>
-      <div className={s.actions}><a className={s.cta} href={pyme?"#orientador":"#propuesta-inicial"}>{pyme?"Elegir mi web":actions[d.art as Service]}</a><a href={d.art==="pymes"?"#presupuesto":"#prueba"}>{d.art==="pymes"?"Ver precios":story?.label}</a></div>
+      <div className={s.actions}><a className={s.cta} href={pyme?contact:"#propuesta-inicial"}>{pyme?"Cotizar por WhatsApp":actions[d.art as Service]}</a><a href={d.art==="pymes"?"#presupuesto":"#prueba"}>{d.art==="pymes"?"Ver precios":story?.label}</a></div>
      </div>
     </div>
     {story&&<CoverDemo art={d.art}/>}
    </header>
-   <nav className={s.toc} aria-label="Accesos de la página"><a href="#proyectos">Proyectos</a><a href={pyme?"#presupuesto":"#inversion"}>Inversión</a><a href={pyme?"#orientador":"#propuesta"}>Mi propuesta</a></nav>
-   {pyme&&<><Logos><HeroLogoTrack/></Logos><More label="Cuándo conviene invertir en una web"><Needs/></More></>}
+   {pyme&&<Logos><HeroLogoTrack/></Logos>}
+   <nav className={s.toc} aria-label="Accesos de la página">{pyme?<><a href="#presupuesto">Precios</a><a href="#proyectos">Ejemplos</a><a href="#clientes">Clientes</a><a href="#contacto-servicio">Cotizar</a></>:<><a href="#proyectos">Proyectos</a><a href="#inversion">Inversión</a><a href="#propuesta">Mi propuesta</a></>}</nav>
+
    {story&&<Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>}
-   {pyme?<><PymePlans/><More label="Cómo explicar lo que hacés en tu web">{example}</More>{work}<More label="Cómo te buscan tus próximos clientes"><Discovery/></More><More label="Cómo armamos tu web">{method}</More><More label="Probá cómo actualizarías tu web"><PreviewEditor/></More><More label="Elegir mi web en tres preguntas"><Advisor/></More><More label="Qué dicen nuestros clientes"><Voices/></More></>:<>
+   {pyme?<><PymePlans/><More label="Elegir mi web en tres preguntas"><Advisor/></More>{work}<Voices/>
+     <More label="Cómo atraer consultas desde Google y tus redes"><More label="Cuándo conviene invertir en una web"><Needs/></More>
+     <More label="Cómo explicar lo que hacés en tu web">{example}</More><More label="Cómo te buscan tus próximos clientes"><Discovery/></More></More><More label="Diseño, publicación y actualización de tu web"><More label="Cómo armamos tu web">{method}</More><More label="Probá cómo actualizarías tu web"><PreviewEditor/></More></More></>:<>
      {blocks.decision}{blocks.lab}{blocks.work}
      <More label="Cómo trabajamos">
        {order.map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
@@ -173,7 +178,7 @@ export default async function Landing(props:Props){
     <div>{d.faq.map(([q,a])=><details key={q} name="dudas"><summary>{q}</summary><p>{a}</p></details>)}</div>
    </div></section></More>
    <section id="contacto-servicio" className={s.end}><div className={s.wrap}>
-    <div className={s.heading}><div><h2>{d.close}{pyme&&<em> Contanos.</em>}</h2><p>{nextStep}</p></div><a className={s.cta} href={contact}>{pyme?"Quiero recibir una propuesta":"Consultar por WhatsApp"}</a></div>
+    <div className={s.heading}><div><h2>{pyme?<>¿Hablamos de <em>tu negocio?</em></>:d.close}</h2><p>{nextStep}</p></div>{pyme?<PymeContact/>:<a className={s.cta} href={contact}>Consultar por WhatsApp</a>}</div>
     <nav aria-label="Servicios relacionados">{related.map(item=><a key={item.slug} href={base+"/"+item.slug+"/"}>{item.title} {item.accent}</a>)}</nav>
    </div></section>
   </main>

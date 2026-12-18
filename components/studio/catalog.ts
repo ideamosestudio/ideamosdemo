@@ -76,7 +76,7 @@ export const offers = {
 export type Kind = keyof typeof offers;
 type Pair = [Kind, Project, Project];
 const sets: Record<string, Pair> = {
-  pymes: ["web", "supercoffee", "gama-seguridad"],
+  pymes: ["web", "stroma", "gama-seguridad"],
   inmobiliarias: ["catalog", "ideamos-inmobiliarias-app", "aurea-propiedades"],
   salud: ["web", "dra-vanesa-klimaszewski", "psicoterapia-pyp"],
   woocommerce: ["store", "raisa-joya", "el-pampa-hogar"],

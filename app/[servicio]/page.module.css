@@ -443,3 +443,26 @@
  @keyframes uncover{from{clip-path:inset(6% 0 0);opacity:.75}to{clip-path:inset(0);opacity:1}}
  }
 }
+
+.page[data-service=pymes] .work{background:radial-gradient(ellipse at 75% 42%,#392216,transparent 58%),#0e0e0e;padding-block:clamp(64px,8vw,128px)}
+.page[data-service=pymes] .work h2{font:800 clamp(36px,4vw,64px)/1.06 var(--face);letter-spacing:-.04em;text-wrap:balance;margin-bottom:24px}
+.page[data-service=pymes] .moreCases>summary{display:flex;align-items:center;justify-content:space-between;gap:18px;cursor:pointer;padding:24px 0;font:800 clamp(20px,2vw,30px)/1.2 var(--face);list-style:none}
+.moreCases>summary::-webkit-details-marker{display:none}
+.page[data-service=pymes] .moreCases>summary:after{content:"+";color:#ff7c33;font-size:28px}
+.page[data-service=pymes] .moreCases[open]>summary:after{content:"−"}
+.caseLinks{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px;font:800 17px var(--face);text-decoration:underline;text-underline-offset:6px;text-decoration-color:#f60}
+.page[data-service=pymes] .end{padding-block:clamp(72px,8vw,136px)}
+.page[data-service=pymes] .hero h1+p{line-height:1.55;max-width:45ch}
+@media(prefers-reduced-motion:no-preference) and (min-width:801px){
+ @supports (animation-timeline:view()){
+  .page[data-service=pymes] .hero .plate img{animation:pymeFocus linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+  @keyframes pymeFocus{to{scale:1.09;filter:brightness(.62)}}
+ }
+}
+.page[data-service=pymes] .end .heading{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.page[data-service=pymes] .end{background:radial-gradient(ellipse at 5% 85%,#482411,transparent 60%),#0c0c0d}
+.page[data-service=pymes] .work .moreCases[open] .pair>a>div img{opacity:1;visibility:visible}
+@media(max-width:800px){
+ .page[data-service=pymes] .end .heading{grid-template-columns:1fr;gap:32px}
+ .page[data-service=pymes] :is(.work,.end,section[id=presupuesto],section[id=clientes]) :is(h2,p,small,.label){text-align:left!important;justify-content:start;margin-inline:0!important}
+}

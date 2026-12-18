@@ -8,7 +8,7 @@ export default function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const redesign = Boolean(document.querySelector('main[data-landing="rediseno"]'));
+    const redesign = Boolean(document.querySelector('main[data-landing="rediseno"],main[data-service="pymes"]'));
     if (!redesign && document.querySelector("main[data-native-scroll]")) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const pointer = window.matchMedia("(any-pointer: fine)");

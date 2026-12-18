@@ -1,50 +1,79 @@
+"use client";
+
+import {useState} from "react";
 import {planPrices} from "../../lib/plan-prices";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
+import {testimonials} from "../../lib/testimonials";
 import s from "./page.module.css";
+import p from "./business.module.css";
 
-const management = ["Si cambiás las fotos o los textos seguido, pedí que esas secciones sean editables.", "Si sumás trabajos con frecuencia, pedí un panel para publicar proyectos y editar servicios.", "Podés gestionar precios, stock y pedidos desde la tienda."];
-const formats = [
-  {label:"Ofrezco un servicio", text:"Una página con fotos, zona de atención y un formulario para pedir presupuesto."},
-  {label:"Ofrezco varios servicios", text:"Hasta cuatro páginas a medida. Cada servicio tiene espacio para explicar qué incluye y mostrar trabajos."},
-  {label:"Quiero cobrar online", text:"Una tienda con hasta diez categorías, carrito y medios de pago. Podés actualizar los productos desde el panel."}
+const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
+const formats=[
+ {goal:"Recibir pedidos de presupuesto",image:"cursor",scope:"Una página",text:"Mostrá tu servicio, trabajos y zona de atención en una sola página. Quien te escribe por WhatsApp ya sabe si podés ayudarlo.",edit:"Si cambiás fotos o textos seguido, podemos cotizar un panel para que los edites."},
+ {goal:"Presentar varios servicios",image:"capas",scope:"Hasta 4 páginas",text:"Dale a cada servicio su propio espacio. Tus clientes pueden ver ejemplos y consultar por el trabajo que necesitan.",edit:"Podemos incluir un panel para publicar proyectos y actualizar servicios. Te detallamos el costo en la propuesta."},
+ {goal:"Vender y cobrar online",image:"bolsa",scope:"Hasta 10 categorías",text:"Tus clientes pueden comparar productos, armar el carrito y pagar desde el celular, incluso cuando tu local está cerrado.",edit:"Podés gestionar productos, precios, stock y pedidos desde el panel de la tienda."}
 ];
 
-function SiteSketch({index}:{index:number}){
- return <svg className={s.sketch} viewBox="0 0 240 130" fill="none" aria-hidden="true">
-  <rect x="17" y="9" width="206" height="115" rx="8" stroke="#888" fill="#151515"/>
-  <path d="M17 29H223" stroke="#666"/>
-  {[29,36,43].map(x=><circle key={x} cx={x} cy="19" r="1.8" fill="#ff681d"/>)}
-  <path d="M68 19H171" stroke="#494949" strokeWidth="4" strokeLinecap="round"/>
-  {index===0?<><path d="M33 52H106M33 65H84" stroke="#fff" strokeWidth="7"/>
-   <path d="M33 79H96" stroke="#777" strokeWidth="3"/><rect x="33" y="92" width="42" height="10" rx="5" fill="#ff681d"/>
-   <rect x="123" y="42" width="85" height="69" fill="#393939" rx="4"/><circle cx="166" cy="76" r="24" fill="#ff681d"/>
-   <path d="M123 103L151 69L189 111H123Z" fill="#eee"/></>:
-  index===1?<><path d="M32 49H101" stroke="#fff" strokeWidth="7"/><path d="M140 49H158M165 49H183M190 49H208" stroke="#ff681d" strokeWidth="3"/>
-   {[32,93,154].map(x=><g key={x} transform={`translate(${x} 65)`}><rect width="54" height="27" fill="#414141" rx="3"/><path d="M0 35H41M0 42H26" stroke="#aaa" strokeWidth="3"/></g>)}</>:
-   [32,93,154].map((x,i)=><g key={x} transform={`translate(${x} 42)`}><rect width="54" height="46" fill="#353535" rx="4"/>
-    <path d="M16 16H38L40 35H14Z" fill={i===1?"#ff681d":"#eee"}/><path d="M22 18V14a5 5 0 0 1 10 0V18" stroke="white" strokeWidth="2"/>
-    <path d="M0 57H26" stroke="#fff" strokeWidth="4"/><circle cx="47" cy="57" r="7" fill="#ff681d"/><path d="M44 57H50M47 54V60" stroke="#111" strokeWidth="1.5"/></g>)}
- </svg>
+export default function PymePlans(){
+ const [active,select]=useState(0);
+ return <section id="presupuesto" className={p.plans}>
+  <div className={p.grid}>
+   <div>
+    <p className={s.label}>Planes y precios en Argentina</p>
+    <h2>¿Qué querés lograr con tu web?</h2>
+    <div className={p.options} role="group" aria-label="Objetivo de la web">
+     {formats.map(({goal},i)=><button key={goal} type="button" aria-pressed={active===i} aria-controls={"plan-"+i} onClick={()=>select(i)}>{goal}</button>)}
+    </div>
+   </div>
+   <div aria-live="polite">
+    {formats.map(({goal,image,scope,text,edit},i)=>{
+     const plan=planPrices[i];
+     const message="Hola, Ideamos. Quiero "+goal.toLowerCase()+". ¿Me pasan un presupuesto para el plan "+plan.name+" con plazos y gastos mensuales?";
+     return <article key={goal} id={"plan-"+i} hidden={active!==i}>
+      <img src={base+"/media/precios/"+image+".webp"} alt="" width="180" height="180" loading="lazy"/>
+      <small>{scope}</small>
+      <h3>{plan.name}</h3>
+      <div className={p.price}>Desde <strong>{plan.price}</strong> ARS</div>
+      <p>{text}</p>
+      <details><summary>¿Qué puedo administrar?</summary><p>{edit}</p></details>
+      <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Cotizar por WhatsApp</a>
+     </article>
+    })}
+   </div>
+   <div className={p.notes}>
+    <p>Precios iniciales en pesos argentinos. Sumá dominio, alojamiento y soporte. Si vendés online, contemplá las comisiones por cobro.</p>
+    <a href={base+"/precios/"}>Comparar todos los planes</a>
+    <a href={base+"/rediseno-web/#orientacion"}>Ya tengo web y quiero renovarla</a>
+   </div>
+  </div>
+ </section>
 }
 
-export default function PymePlans(){
- return <section className={s.plans} id="presupuesto"><div className={s.wrap}>
-  <p className={s.label}>Diseño web para empresas · Precios en pesos</p>
-  <h2>¿Qué web te conviene?</h2>
-  <div className={s.formats}>
-   {formats.map(({label,text},index)=>{
-    const plan=planPrices[index];
-    const message="Hola, Ideamos. "+label+". Me interesa el plan "+plan.name+" para mi pyme. ¿Incluye panel de administración y capacitación? ¿Qué gastos tendría después?";
-    return <article key={plan.name}>
-     <SiteSketch index={index}/>
-     <h3>{label}</h3><p>{text}</p>
-     <div className={s.cost}>{plan.name}<strong>Desde {plan.price}</strong></div>
-     <details className={s.ownership}><summary>¿Qué puedo administrar?</summary><p>{management[index]} Consultanos qué incluye la capacitación.</p></details>
-     <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Cotizar por WhatsApp</a>
-    </article>;
-   })}
+const clients=testimonials.filter(t=>["Vanesa Vila","Helvio Frieiro"].includes(t.name)).reverse();
+export function Voices(){
+ const [active,select]=useState(0);
+ return <section className={p.voices} id="clientes" aria-label="Clientes de Ideamos">
+  <div className={p.grid}>
+   <p className={s.label}>Clientes de Ideamos</p>
+   <div role="group" aria-label="Testimonios" className={p.tabs}>
+    {clients.map((t,i)=><button key={t.name} aria-pressed={i===active} onClick={e=>{e.currentTarget.closest("section")?.querySelectorAll("video").forEach(v=>v.pause());select(i)}}>{t.role.split(" de ")[1]}</button>)}
+   </div>
+   {clients.map((t,i)=><figure key={t.name} hidden={i!==active}>
+    <figcaption aria-live="polite"><blockquote>{t.quote}</blockquote><strong>{t.name}</strong> · {t.role}</figcaption>
+    <video controls playsInline preload="none" poster={base+t.image} src={base+t.video} aria-label={"Testimonio de "+t.name}/>
+   </figure>)}
   </div>
-  <div className={s.terms}><p>Precios iniciales en pesos argentinos. Sumá dominio, alojamiento y soporte. Si vendés online, contemplá las comisiones por cobro. ¿Ya tenés un sitio? <a href={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/rediseno-web/#orientacion"}>Evaluá si te conviene renovarlo</a>.</p>
-   <a href={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/precios/"}>Comparar todos los planes</a></div>
- </div></section>
+ </section>
+}
+
+export function PymeContact(){
+ const [activity,setActivity]=useState("");
+ const [area,setArea]=useState("");
+ const msg=["Hola, Ideamos. Quiero una web para mi pyme.",activity.trim()&&"Actividad: "+activity.trim(),area.trim()&&"Zona: "+area.trim(),"¿Qué plan me recomiendan y cuánto cuesta?"].filter(Boolean).join("\n");
+ return <div className={p.contact}>
+  <label>¿Qué ofrecés?<input placeholder="Ej. Muebles a medida" maxLength={120} value={activity} onChange={e=>setActivity(e.target.value)}/></label>
+  <label>¿En qué zona?<input placeholder="Ej. Rosario y alrededores" maxLength={100} value={area} onChange={e=>setArea(e.target.value)}/></label>
+  <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Consultar por WhatsApp</a>
+  <small>Podés editar el mensaje antes de enviarlo.</small>
+ </div>
 }

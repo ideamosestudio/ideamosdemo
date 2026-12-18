@@ -66,7 +66,7 @@ const commercialCopy:Record<string,[string,string]>={
   "empresas-de-ingenieria":["¿Qué proyectos buscás?","Contanos qué servicios querés ofrecer y qué experiencia necesita ver quien va a contratarte."],
   "proveedores-industriales":["¿Cómo te hacen un pedido?","Veamos qué filtros necesita tu catálogo para que el comprador encuentre la pieza y consulte por precio y stock."],
   logistica:["¿Qué servicios querés cotizar?","Elegí qué tipos de envío atendés y cómo querés recibir las consultas."],
-  pymes:["¿Qué querés vender por internet?","Con unas pocas respuestas podemos orientarte sobre el tipo de web y la inversión inicial."],
+  pymes:["¿Cuánto cuesta una web para tu pyme?","Contanos qué tenés hoy y qué necesitás publicar. Te orientamos sobre el tipo de web y la inversión inicial."],
   inmobiliarias:["¿Buscás visitas o tasaciones?","Definamos cómo pasar de una ficha a una visita y cómo recibir consultas de propietarios."],
   salud:["¿Cómo van a pedir turno?","Contanos cómo organizás la atención y qué debería poder resolver cada paciente desde el celular."],
   woocommerce:["¿Cómo querés vender online?","Elegí el tamaño de tu catálogo y contanos cómo cobrás y entregás los pedidos."],

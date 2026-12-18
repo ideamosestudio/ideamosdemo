@@ -1,5 +1,5 @@
 import Aprons from "./Aprons";
-import {testimonials} from "../../lib/testimonials";
+
 import s from "./pyme.module.css";
 import page from "./page.module.css";
 
@@ -17,16 +17,6 @@ export function Needs(){
    <img src={base+"/media/"+art+".webp"} width="160" height="160" loading="lazy" alt=""/>
    <h3>{title}</h3><p>{copy}</p><span>{cta}</span>
   </a>)}</div>
- </div></section>
-}
-export function Voices(){
- return <section className={s.voices}><div className={page.wrap}>
-  <p className={page.label}>Más de 10 años de diseño web</p><h2>Qué cuentan quienes trabajaron con nosotros.</h2>
-  <div className={s.voicesGrid}>{testimonials.filter(t=>["Vanesa Vila","Helvio Frieiro"].includes(t.name)).map(t=>
-   <figure key={t.name}>
-    <video controls playsInline preload="none" poster={base+t.image} src={base+t.video} aria-label={"Testimonio de "+t.name}/>
-    <figcaption><blockquote>“{t.quote}”</blockquote><strong>{t.name}</strong> · {t.role}</figcaption>
-   </figure>)}</div>
  </div></section>
 }
 export function Discovery(){
