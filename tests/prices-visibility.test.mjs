@@ -25,3 +25,15 @@ test('precios queda fuera del sitemap, sin indexar y con encabezados consecutivo
     previous = level;
   }
 });
+
+test('precios expone los cuatro importes de partida y un destino de consulta', async () => {
+  const html = await readFile(new URL('../out/precios/index.html', import.meta.url), 'utf8');
+  const plans = [...html.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)];
+  assert.equal(plans.length, 4);
+  for (const [,markup] of plans) {
+    assert.match(markup, /Desde[\s\S]*\$ [\d.]+/);
+    assert.match(markup, /href="#alcance"/);
+  }
+  assert.match(html, /id="alcance"/);
+  assert.match(html, /href="https:\/\/wa.me\/\d+\?text=[^"]*Landing%20page/);
+});
