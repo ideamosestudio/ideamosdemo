@@ -58,13 +58,22 @@ export function Scope(){
   "Revisamos qué servicios necesitan página propia y qué textos se pueden aprovechar.",
   "Evaluamos si podés editar tu sitio actual o si conviene cambiar el administrador."
  ];
- const tasks=["revisar las pantallas principales","contar los textos y las fotos que hay que actualizar","comprobar qué enlaces cambian","probar las funciones que necesitás","ver cómo conectar tus sistemas"];
- const extra=new Intl.ListFormat("es-AR").format(picked.map(i=>tasks[i]));
  return <div className={s.quote}>
   <div>
    <p className={s.label}>Inversión y plazos</p>
    <h2>¿Cuánto cuesta <span>rediseñar tu web?</span></h2>
-   <p className={s.budgetIntro}>{advice[problem]??"Para cotizar tu rediseño revisamos qué podemos conservar. Elegí el tipo y tamaño de tu web para comparar con el precio de un sitio nuevo en Argentina."}</p>
+   <p className={s.budgetIntro}>{advice[problem]??"Revisamos qué vale la pena conservar y qué conviene cambiar. Te pasamos un presupuesto con el costo y el plazo de cada etapa."}</p>
+   <div className={s.sizing}>
+    <label>Tipo de web<select value={type} onChange={e=>{edit({type:Number(e.target.value),pages:"",report:"",revision:draft.revision+1});measure("scope_type",{choice:Number(e.target.value)})}}>
+      <option value={-1}>Elegí una opción</option>
+      {types.map((name,i)=><option key={name} value={i}>{name}</option>)}
+    </select></label>
+    <label>Cantidad de {unit}<input inputMode="numeric" disabled={type<0} value={pages} placeholder={type===1?"Ej. 10":"Ej. 4"} onChange={e=>{if(/^(?:[1-9]\d{0,5})?$/.test(e.target.value))edit({pages:e.target.value})}}/></label>
+   </div>
+   <div className={s.reference} aria-live="polite">
+    {plan?<><small>{plan.name} · sitio nuevo desde</small><strong>{plan.price} ARS</strong><p>Este precio es por un sitio nuevo. Cotizamos el rediseño de tu web por separado.</p></>:<p>{pages?"Para ese tamaño necesitamos revisar tu sitio antes de estimar el costo.":"Completá los dos campos para comparar con el precio de un sitio nuevo."}</p>}
+    <a className={s.textLink} href={base+"/precios/"}>Ver planes de sitios nuevos</a>
+   </div>
    <details className={s.scopeInfo}>
     <summary>¿Qué incluye el presupuesto?</summary>
     <dl>
@@ -75,21 +84,10 @@ export function Scope(){
     </dl>
     <p>La propuesta indica el precio y el plazo de cada etapa que necesites.</p>
    </details>
-   <div className={s.sizing}>
-    <label>Tipo de web<select value={type} onChange={e=>{edit({type:Number(e.target.value),pages:"",report:"",revision:draft.revision+1});measure("scope_type",{choice:Number(e.target.value)})}}>
-      <option value={-1}>Elegí una opción</option>
-      {types.map((name,i)=><option key={name} value={i}>{name}</option>)}
-    </select></label>
-    <label>Cantidad de {unit}<input inputMode="numeric" disabled={type<0} value={pages} placeholder={type===1?"Ej. 10":"Ej. 4"} onChange={e=>{if(/^(?:[1-9]\d{0,5})?$/.test(e.target.value))edit({pages:e.target.value})}}/></label>
-   </div>
-   <div className={s.reference} aria-live="polite">
-    {plan?<><small>{plan.name} · sitio nuevo desde</small><strong>{plan.price} ARS</strong><p>Es el valor de un sitio nuevo de tamaño similar. Cotizamos tu rediseño por separado.</p></>:<p>{pages?"Para ese tamaño necesitamos revisar tu sitio antes de estimar el costo.":"Si no sabés cuántas son, pasanos tu web por WhatsApp y la revisamos."}</p>}
-    <a className={s.textLink} href={base+"/precios/"}>Ver planes de sitios nuevos</a>
-   </div>
   </div>
   <div className={s.scope}>
    <h3>¿Qué querés renovar?</h3>
-   <p>Podés elegir más de una opción.</p>
+   <p aria-live="polite">{picked.length===0?"Podés elegir varias opciones.":picked.length===1?"Elegiste una opción. Podés sumar otras.":`Elegiste ${picked.length} opciones para tu consulta.`}</p>
    <div className={s.optionsList} role="group" aria-label="Alcance del rediseño">
      {changes.map(([name,detail],i)=><label key={name}>
        <input type="checkbox" checked={picked.includes(i)}
@@ -98,7 +96,6 @@ export function Scope(){
        <span><strong>{name}</strong><small>{detail}</small></span>
      </label>)}
    </div>
-   <p className={s.timeline} aria-live="polite">{extra?"Para estimar el plazo vamos a "+extra+".":"Revisamos tu web y te pasamos el presupuesto con una fecha de entrega."}</p>
    <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Cotizar por WhatsApp</a>
   </div>
  </div>

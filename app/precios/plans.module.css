@@ -114,10 +114,10 @@
 }
 .goals{margin-top:32px}
 .goals button{display:flex;align-items:center;gap:18px;width:100%;min-height:72px;border:0;border-bottom:1px solid #ccc7bf;padding:12px 4px;text-align:left;background:none;color:#56534f;cursor:pointer;font:800 clamp(18px,1.52vw,24px)/1.15 var(--face);letter-spacing:-.02em}
-.goals svg{flex:none}
+.goals svg{flex:none;filter:drop-shadow(0 2px 1px #34190121) saturate(.85)}
 .goals button span{margin-left:auto;width:22px;height:22px;border:1px solid #aaa59f;border-radius:50%;flex:none;display:grid;place-items:center}
 .goals button[aria-pressed=true]{border-color:#fa6312;color:#121212}
-.goals button[aria-pressed=true] svg,.goals button:hover svg{color:#c04400}
+.goals button[aria-pressed=true] svg,.goals button:hover svg{filter:drop-shadow(0 3px 2px #5a21002e) saturate(1.12)}
 .goals button[aria-pressed=true] span{background:var(--accent);border-color:transparent}
 .goals button[aria-pressed=true] span:before{content:"";width:10px;height:6px;border:solid #151515;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
 .target{background:radial-gradient(ellipse at right top,#51240d,transparent 52%),#141414;border-radius:18px;color:white;overflow:hidden;box-shadow:0 18px 42px -21px #38200c66}
@@ -138,14 +138,14 @@
 @media(prefers-reduced-motion:no-preference){
  .content[data-selected=true] .mast{animation:printPlan .48s ease-out}
  .content[data-selected=true] .engraving{animation:engrave .82s ease-out}
- .goals button svg{transition:transform .35s ease,color .3s}
+ .goals button svg{transition:transform .35s ease,filter .3s}
  .goals button:hover svg{transform:translateY(-2px)}
 }
 @keyframes printPlan{from{opacity:.25;transform:translateY(6px)}}
 @keyframes engrave{from{transform:translate(10%,-12%) rotate(12deg)}}
 @media(max-height:700px) and (min-width:951px){
  .goals{margin-top:24px}
- .goals button{min-height:66px}
+ .goals button{min-height:66px;padding-block:9px}
  .sheet{padding:28px 34px}
  .page .sheet p{margin:18px 0 12px}
  .sheet details{margin-bottom:20px}
@@ -165,7 +165,7 @@
  .sheet summary{font-size:15px}
  .sheet a{padding:14px 19px;font-size:15px}
  .goals button{gap:11px;font-size:17px}
- .goals svg{width:25px}
+ .goals svg{width:37px;height:37px}
  .rate{font-size:13px;gap:6px}
 }
 

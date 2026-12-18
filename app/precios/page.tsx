@@ -1,5 +1,6 @@
 "use client";
 
+import PlanIcon from "./PlanIcon";
 import {useState} from "react";
 import {plans,shared} from "./catalog";
 import {HomeClosingSections} from "../../components/SharedHomeSections";
@@ -9,13 +10,6 @@ import s from "./plans.module.css";
 
 const base=process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const chat=(text:string)=>"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text);
-
-const symbols=[
-  <path key="service" d="M5 13h5L24 6v19l-14-6H5a3 3 0 0 1 0-6ZM10 13v6m-4 0 3 8h5l-3-7M27 12q4 3 0 7"/>,
-  <path key="company" d="M3 28h26M6 28V8l13-4v24m0-16 7 2v14M10 12h1m3 0h1m-5 5h1m3 0h1m-5 5h1m3 0h1"/>,
-  <path key="store" d="M6 11h20l2 17H4Zm5 3V9a5 5 0 0 1 10 0v5M13 21l2 2 5-5"/>,
-  <path key="catalog" d="m3 10 13-6 13 6-13 6Zm0 6 13 6 13-6M3 22l13 6 13-6"/>
-];
 
 function Engraving({variant}:{variant:number}){
   return <svg className={s.engraving} viewBox="0 0 260 180" aria-hidden="true" fill="none" stroke="currentColor">
@@ -56,7 +50,7 @@ export default function PricesPage(){
          <h2>¿Qué querés lograr?</h2>
          <div className={s.goals} role="group" aria-label="Elegí tu objetivo">
            {plans.map((plan,i)=><button key={plan.name} aria-pressed={choice===i} aria-controls="alcance" onClick={()=>choose(i)}>
-             <svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" fill="none">{symbols[i]}</svg>
+             <PlanIcon art={plan.art}/>
              {plan.goal}
              <span aria-hidden="true"/>
            </button>)}

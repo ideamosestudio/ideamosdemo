@@ -1,6 +1,6 @@
 import {planPrices} from "../../lib/plan-prices";
 
-export const plans=[
+export const plans=([
   {
     art:"cursor", goal:"Promocionar un servicio", scope:"Una sola página",
     pitch:"Mostrá tu oferta en una sola página para que quienes llegan desde un anuncio puedan pedirte precio ahí mismo.",
@@ -21,6 +21,6 @@ export const plans=[
     pitch:"Ordená tus líneas de productos para que tus clientes encuentren lo que buscan y compren en tu tienda.",
     features:["Hasta 40 categorías con diseño a medida","Carrito y múltiples medios de pago","Administrá tu tienda y cargá productos sin límite"]
   }
-].map((item,i)=>({...item,...planPrices[i]}));
+] as const).map((item,i)=>({...item,...planPrices[i]}));
 
 export const shared=["Diseño adaptable a celulares y computadoras","Formulario de contacto y WhatsApp","Enlaces a redes sociales y Google Maps","Animaciones de textos e imágenes y optimización de velocidad"];
