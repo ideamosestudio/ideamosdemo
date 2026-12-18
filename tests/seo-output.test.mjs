@@ -677,8 +677,13 @@ test("las siete demos ofrecen una propuesta, una comparación y evidencia accesi
     const html=await readFile(new URL(file,out),"utf8");
     const main=html.split("<main")[1].split("</main>")[0];
     const brief=main.split('id="propuesta"')[1].split("</section>")[0];
-    assert.equal((brief.match(/<select/g)??[]).length,4,file);
-    assert.match(brief,/Ver mensaje antes de abrir WhatsApp/);
+    const shop = file.startsWith("desarrollo-tiendas-woocommerce/");
+    assert.equal((brief.match(/<select/g)??[]).length,shop ? 3 : 4,file);
+    if (shop) {
+      assert.equal((brief.match(/aria-pressed="false"/g)??[]).length,3);
+      assert.match(brief,/Editar mi mensaje/);
+      assert.match(brief,/Cotizar por WhatsApp/);
+    } else assert.match(brief,/Ver mensaje antes de abrir WhatsApp/);
     assert.match(main,/Inversión y plazos/);
     if(file.includes("para-medicos")) assert.doesNotMatch(main,/carrusel de logos/);
     else if(!file.startsWith("agencia-google-ads/")) assert.match(main,/carrusel de logos/);

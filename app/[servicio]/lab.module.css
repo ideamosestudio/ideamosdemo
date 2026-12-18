@@ -345,3 +345,22 @@
  .lab[data-kind=salud]>div>div:first-child>a{align-self:start}
  .lab[data-kind=salud]>div>div:last-child{margin-top:28px}
 }
+
+.brief[data-shop]{scroll-margin-top:70px}
+.brief[data-shop]>div{gap:clamp(30px,6vw,100px)}
+.brief[data-shop] .resume{margin:10px 0 0}
+.shopGoals{display:grid;gap:10px}
+.shopGoals button{display:flex;align-items:center;gap:clamp(12px,1.5vw,22px);padding:18px clamp(12px,1.6vw,24px);text-align:left;cursor:pointer;border:1px solid #ffffff38;background:#ffffff08;color:white;border-radius:16px;font:800 clamp(17px,1.5vw,22px)/1.2 var(--face);transition:background .25s,border-color .25s}
+.shopGoals button small{display:block;color:#d2cdc8;font:15px/1.35 Arial,sans-serif;margin-top:5px}
+.shopGoals button i{margin-left:auto;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:50%;width:28px;height:28px;flex:none;font:20px Arial;color:#ff904c}
+.shopGoals button:is(:hover,[aria-pressed=true]){border-color:#ff873f;background:#ff772016}
+.shopGoals button[aria-pressed=true] i{background:#ff792d;border-color:transparent;color:#111}
+.shopGoals [role=status]:empty{display:none}
+.brief[data-shop] .shopGoals [role=status] p{margin:12px 4px 6px;border-left:2px solid #ff7829;padding-left:16px;font:16px/1.5 Arial;color:#fff}
+.brief[data-shop] details:is(.optional,.message,.email){margin:0;border:0;border-bottom:1px solid #ffffff30;white-space:normal}
+.brief[data-shop] details:is(.optional,.message,.email)>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;color:#eee;text-decoration:none;font:700 16px/1.35 var(--face);padding:17px 0;list-style:none}
+.brief[data-shop] summary::-webkit-details-marker{display:none}
+.brief[data-shop] details>summary:after{content:"";width:8px;height:8px;border:solid #ff8b45;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 7px 4px 0}
+.brief[data-shop] details[open]>summary:after{transform:rotate(225deg)}
+.brief[data-shop]>div>div:last-child>a:first-of-type{display:flex;width:100%;justify-content:center;margin:22px 0 4px}
+@media(max-width:380px){.shopGoals button small{font-size:14px}.shopGoals button svg{width:29px}}

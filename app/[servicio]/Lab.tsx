@@ -1,4 +1,5 @@
 "use client";
+import ServiceIcon from "../../components/ServiceIcon";
 import {signal} from "../../lib/measurement";
 import {Forecast,Resources} from "./CampaignPanels";
 import panels from "./campaignPanels.module.css";
@@ -702,8 +703,8 @@ const tools = {
 };
 const briefs = {
   woocommerce: [
-    "¿Dónde se frena la compra?",
-    "Elegí qué querés probar antes de abrir tu tienda.",
+    "¿Qué querés lograr con tu tienda?",
+    "Contanos qué necesitás. Te proponemos qué incluir en tu tienda WooCommerce, cuánto cuesta y cuándo podría estar lista.",
     "Combinar talles y colores",
     "Cobrar con Mercado Pago",
     "Calcular envíos y retiros",
@@ -926,25 +927,8 @@ export function Brief({ art, name }: { art: string; name: string }) {
     .filter(Boolean)
     .join("\n");
   const message=draft?.source===original ? draft.text : original;
-  return (
-    <section id="propuesta" className={s.brief}>
-      <div className={p.wrap}>
-        <div>
-          <p className={p.label}>Armá tu consulta</p>
-          <h2>{title}</h2>
-          <p>{body}</p>
-          {done.length>0 && <aside className={s.recap} aria-label="Resumen de tu consulta">
-            <span>Tu consulta</span>
-            <ul>{[story.today[today],items[choice],story.goals[goal],dates[time]].map((text,i)=>done.includes(i)&&<li key={i}>{text}</li>)}</ul>
-            <a className={p.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar con estos datos</a>
-          </aside>}
-        </div>
-        <div>
-          <div className={s.progress}>
-            {done.length===0?"Elegí lo que ya sabés. Podés consultar en cualquier momento.":done.length===4?"Tu consulta está lista.":"Podés consultar ahora o sumar más detalles."}{" "}
-            <progress value={done.length} max="4" aria-label="Respuestas elegidas" />
-          </div>
-          <a className={s.resume} href="#revisar-consulta" onClick={()=>{const panel=document.querySelector<HTMLDetailsElement>("#revisar-consulta");if(panel)panel.open=true}}>{done.length?"Revisar mi consulta":"Prefiero escribir mi consulta"}</a>
+  const shop = art === "woocommerce";
+  const questions = <>
           <Options
             label="Punto de partida"
             items={story.today}
@@ -957,12 +941,12 @@ export function Brief({ art, name }: { art: string; name: string }) {
             value={done.includes(1) ? choice : -1}
             set={answer(1, pick)}
           />
-          <Options
+          {!shop && <Options
             label="Objetivo"
             items={story.goals}
             value={done.includes(2) ? goal : -1}
             set={answer(2, target)}
-          />
+          />}
           <Options
             label="¿Para cuándo?"
             items={dates}
@@ -970,7 +954,44 @@ export function Brief({ art, name }: { art: string; name: string }) {
             set={answer(3, when)}
           />
 
-          <details className={s.optional}><summary>Agregar datos del proyecto (opcional)</summary><fieldset className={s.context}>
+  </>;
+  const quickEdit = <a className={s.resume} href="#revisar-consulta" onClick={()=>{const panel=document.querySelector<HTMLDetailsElement>("#revisar-consulta");if(panel)panel.open=true}}>{done.length?"Revisar mi consulta":"Prefiero escribir mi consulta"}</a>;
+  return (
+    <section id="propuesta" className={s.brief} data-shop={shop||undefined}>
+      <div className={p.wrap}>
+        <div>
+          <p className={p.label}>Armá tu consulta</p>
+          <h2>{title}</h2>
+          <p>{body}</p>
+          {shop && quickEdit}
+          {!shop && done.length>0 && <aside className={s.recap} aria-label="Resumen de tu consulta">
+            <span>Tu consulta</span>
+            <ul>{[story.today[today],items[choice],story.goals[goal],dates[time]].map((text,i)=>done.includes(i)&&<li key={i}>{text}</li>)}</ul>
+            <a className={p.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar con estos datos</a>
+          </aside>}
+        </div>
+        <div>
+          {shop ? <div className={s.shopGoals} role="group" aria-label={title}>
+            {story.goals.map((text,index)=>{
+              const selected=done.includes(2)&&goal===index;
+              return <button type="button" key={text} aria-pressed={selected}
+                onClick={()=>selected?mark(prev=>prev.filter(n=>n!==2)):answer(2,target)(index)}>
+                <ServiceIcon name={([ "shop","flow","layers" ] as const)[index]} size={36}/>
+                <span>{["Abrir mi tienda","Mejorar la compra","Vender al por mayor"][index]}
+                  <small>{["Catálogo, pagos y envíos","Resolver pedidos fallidos","Listas de precios y mínimos"][index]}</small>
+                </span>
+                <i aria-hidden="true">{selected?"✓":"+"}</i>
+              </button>
+            })}
+            <div role="status">{done.includes(2)&&<p>{advice}</p>}</div>
+          </div> : <>
+          <div className={s.progress}>
+            {done.length===0?"Elegí lo que ya sabés. Podés consultar en cualquier momento.":done.length===4?"Tu consulta está lista.":"Podés consultar ahora o sumar más detalles."}{" "}
+            <progress value={done.length} max="4" aria-label="Respuestas elegidas" />
+          </div>
+          {quickEdit}</>}
+          {!shop && questions}
+          <details className={s.optional}><summary>{shop?"Sumar detalles de mi tienda":"Agregar datos del proyecto (opcional)"}</summary>{shop && questions}<fieldset className={s.context}>
             <legend>Datos opcionales</legend>
             <div className={s.fields}>
               <label>
@@ -994,7 +1015,7 @@ export function Brief({ art, name }: { art: string; name: string }) {
             </div>
             <label>{context[art][0]}<input value={extraInfo} maxLength={130} placeholder={context[art][1]} onChange={e=>setInfo(e.target.value)}/></label>
           </fieldset></details>
-          <div className={s.advice} aria-live="polite">
+          {!shop && <div className={s.advice} aria-live="polite">
             {art==="ads"&&done.includes(0)&&<p>{["Definamos una zona, el servicio a promocionar y cuánto te queda por cada trabajo.","Revisemos qué búsquedas consumen presupuesto y cuáles terminan en ventas.","Antes de reactivar la campaña, veamos qué resultados dejó y si sigue funcionando la medición."][today]}</p>}
             <b>Por dónde empezar</b>
             <br />
@@ -1006,18 +1027,19 @@ export function Brief({ art, name }: { art: string; name: string }) {
               : time === 3
                 ? "Contanos la fecha para revisar la viabilidad antes de comprometernos."
                 : ""}
-          </div>
+          </div>}
           <details id="revisar-consulta" className={s.message}>
-            <summary>Ver mensaje antes de abrir WhatsApp</summary>
+            <summary>{shop?"Editar mi mensaje":"Ver mensaje antes de abrir WhatsApp"}</summary>
             <label>Mensaje para Ideamos<textarea rows={6} maxLength={1400} value={message} onChange={e=>editDraft({source:original,text:e.target.value})}/></label>
+            {shop && <p className={s.preview}>Si cambiás tus respuestas, se vuelve a preparar el mensaje.</p>}
             <button type="button" onClick={()=>editDraft(undefined)}>Restaurar sugerencia</button>
           </details>
-          <p className={s.preview}>Si cambiás tus respuestas, se vuelve a preparar el mensaje.</p>
+          {!shop && <p className={s.preview}>Si cambiás tus respuestas, se vuelve a preparar el mensaje.</p>}
           <a
             className={p.cta}
             href={"https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message)}
           >
-            Consultar por WhatsApp
+            {shop?"Cotizar por WhatsApp":"Consultar por WhatsApp"}
           </a>
           <details className={s.email}>
             <summary>Prefiero consultar por email</summary>
