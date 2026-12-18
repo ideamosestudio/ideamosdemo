@@ -576,3 +576,114 @@
  .studio[data-studio=pymes] .copy{grid-template-columns:1fr}
  .studio[data-studio=pymes] .copy button.action{grid-column:1;grid-row:auto;margin-top:12px;justify-self:start}
 }
+
+/* Resultado del presupuesto guiado de Pymes */
+.studio[data-studio=pymes] .box[data-recommendation] {
+  --gutter:clamp(17px,5vw,34px);
+  width:min(94vw,590px);
+  background:#fffcf8;
+  border-radius:22px;
+  box-shadow:0 24px 90px #0009,0 0 0 1px #ffffff28;
+  scroll-padding-block:60px 120px;
+  &::backdrop {background:#050508c9;backdrop-filter:blur(6px)}
+  & > .bar {
+    padding:4px var(--gutter) 0;
+    background:#111112;
+    z-index:3;
+    & button {font-size:14px;gap:6px;color:#fff}
+    & .label {display:flex;align-items:center;gap:9px;color:#ff914f;font-size:11px}
+    & .label:before {content:"";width:21px;height:2px;background:#ff7224}
+  }
+  & .body[data-result=true] {
+    padding:0 var(--gutter);
+    & .verdict {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 32%;
+      align-items:center;
+      margin-inline:calc(-1 * var(--gutter));
+      padding:0 var(--gutter) 10px;
+      background:linear-gradient(#111112,transparent 45%),repeating-radial-gradient(circle at 81% 47%,transparent 0 13px,#ffa06721 13px 14px),radial-gradient(ellipse 54% 120% at 84% 60%,#693416,transparent),#111112;
+      color:white;
+      overflow:hidden;
+      & h2 {font:800 clamp(33px,8.7vw,48px)/1.03 var(--face);letter-spacing:-.045em;text-align:left;color:#fff;text-wrap:balance;overflow-wrap:anywhere;margin:8px 0 14px}
+      & strong {font:700 clamp(16px,4.4vw,21px)/1.2 var(--face);letter-spacing:-.015em;color:#ff904c;margin:0 0 10px}
+      & img {width:110%;max-width:152px;justify-self:center;height:auto;filter:drop-shadow(0 9px 8px #0009);rotate:-9deg}
+    }
+    & > p {margin:clamp(17px,3vh,25px) 0;font:400 clamp(16px,3vw,18px)/1.48 Arial;color:#292625;text-align:left}
+    & .quote {
+      padding:16px 17px 5px;border:1px solid #eae0d1;background:#f5efe6;border-radius:14px;margin-bottom:16px;
+      & strong {font:700 17px/1.25 var(--face);letter-spacing:-.01em}
+      & p {margin:6px 0 1px;line-height:1.43;color:#423b34}
+      & summary {color:#983800;font-size:14px;text-decoration:none}
+    }
+    & details summary {position:relative;padding:12px 26px 12px 0;gap:10px;font-size:clamp(14px,3.6vw,16px);min-height:44px;letter-spacing:-.01em;list-style:none}
+    & summary svg {flex:none;color:#b74506}
+    & summary::-webkit-details-marker {display:none}
+    & details summary:before {content:none}
+    & details summary:after {content:"";position:absolute;inset:calc(50% - 6px) 5px auto auto;display:block;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);background:none}
+    & details[open] summary:after {transform:rotate(225deg);top:calc(50% - 2px)}
+    & details[open] {padding-bottom:15px}
+    & .answers {margin:0;border-top:1px solid #dcd6cd}
+    & .answers summary {min-height:50px}
+    & .answers label {margin-top:6px}
+    & details small {display:block;margin:8px 0;color:#534c43;font:14px/1.4 Arial}
+    & textarea {border-radius:10px;padding:12px}
+    & ul {list-style:none;padding:0;margin:6px 0 18px}
+    & li {position:relative;padding:5px 0 5px 18px}
+    & li:before {content:"";position:absolute;left:0;top:12px;width:6px;height:6px;background:#e85400;border-radius:50%}
+    & figure {background:#f3efe8;border-radius:12px;padding:12px;margin:0}
+    & figure img {border-radius:6px}
+    & .resultActions {
+      position:sticky;bottom:0;z-index:2;background:#fffcf8;border-top:1px solid #dcd6cd;
+      padding:16px var(--gutter) 6px;margin-inline:calc(-1 * var(--gutter));
+      & .action {margin:0;font-size:16px;padding-block:16px;background:#ff7324}
+      & .action:hover {background:#ff914e}
+      & .bar {padding-top:4px}
+      & button {gap:7px;font-size:14px;color:#332f2c}
+      & button svg {width:17px}
+    }
+  }
+}
+@media(max-width:380px){
+  .studio[data-studio=pymes] .box[data-recommendation] .body[data-result=true] .resultActions button{font-size:13px;gap:4px}
+  .studio[data-studio=pymes] .box[data-recommendation] .body[data-result=true] .verdict h2{font-size:29px}
+}
+@media(max-height:540px){
+  .studio[data-studio=pymes] .box[data-recommendation] .body[data-result=true] .resultActions{position:static}
+}
+@media(prefers-reduced-motion:no-preference){
+  .verdict img{animation:compass .8s cubic-bezier(.18,.88,.28,1) both}
+  @keyframes compass{from{transform:rotate(-42deg) scale(.72);opacity:.3}to{transform:none;opacity:1}}
+}
+
+@media(max-width:740px) {
+  .studio[data-studio=pymes] .box[data-recommendation]{
+    bottom:calc(56px + env(safe-area-inset-bottom));
+    max-height:calc(100dvh - 84px - env(safe-area-inset-bottom));
+    & .body[data-result=true] {
+      & > p {margin:16px 0}
+      & .quote {margin-bottom:12px}
+      & .answers summary {min-height:46px}
+      & .resultActions {padding-top:12px}
+    }
+  }
+}
+.studio[data-studio=pymes] .box[data-recommendation] .body[data-result=true] .verdict[data-long=true] h2 {
+  font-size:clamp(23px,6.6vw,35px);
+}
+@media(max-width:350px){
+  .studio[data-studio=pymes] .box[data-recommendation] .body[data-result=true] {
+    & .verdict h2{font-size:26px}
+    & .resultActions button svg {display:none}
+  }
+}
+@media(max-height:700px) and (max-width:740px) {
+  .studio[data-studio=pymes] .box[data-recommendation] .body[data-result=true] {
+    & .verdict {padding-bottom:6px}
+    & .verdict img{max-width:94px}
+    & > p{margin:12px 0;line-height:1.38}
+    & .quote{padding:11px 13px 0;margin-bottom:8px}
+    & .answers summary {min-height:44px;padding-block:9px}
+    & .resultActions {padding-top:10px;padding-bottom:1px}
+  }
+}

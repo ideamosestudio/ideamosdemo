@@ -1,6 +1,6 @@
 "use client";
 import {signal} from "../../lib/measurement";
-import { useRef, useState, useEffect } from "react";
+import { Fragment, useRef, useState, useEffect } from "react";
 import { getProfile, timing, profileKey, serviceGroups, prompts } from "./profiles";
 import { advice } from "./advice";
 import projects from "./projects.json";
@@ -8,6 +8,19 @@ import { selection, guides, offers } from "./catalog";
 import { planPrices } from "../../lib/plan-prices";
 import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
 import s from "./studio.module.css";
+function ResultActions({children}:{children:React.ReactNode}){
+  return <div className={s.resultActions}>{children}</div>
+}
+const symbols = {
+  edit:"M14 5l5 5M4 20l5-1L21 7l-5-5L4 14z",
+  save:"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
+  list:"M9 6h11M9 12h11M9 18h11M3 5l1 1 2-2M3 11l1 1 2-2M3 17l1 1 2-2",
+  chat:"M21 11a9 9 0 0 1-13 8l-5 1 1-5A9 9 0 1 1 21 11ZM8 9h8m-8 4h5",
+  close:"M6 6l12 12M6 18 18 6"
+};
+function ResultIcon({name}:{name:keyof typeof symbols}){
+  return <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none"><path d={symbols[name]}/></svg>
+}
 const path = (id: string, large = true) =>
   (process.env.NEXT_PUBLIC_BASE_PATH ?? "") +
   "/portfolio/assets/thumb" +
@@ -176,10 +189,11 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
   ];
   const [edit,setEdit]=useState<{original:string;value:string}>();
   const [reference,include]=useState(false);
+  const referenceName = guided ? preview[0] : name;
   const original = [
     "Hola, Ideamos. Quisiera pedir un presupuesto para este proyecto.",
     solution,
-    reference?"Me interesa "+(demo?"la propuesta de ":"el proyecto de ")+name+" como referencia.":"",
+    reference?"Me interesa "+(guided?"la web de ":demo?"la propuesta de ":"el proyecto de ")+referenceName+" como referencia.":"",
     ...choices,
     plan ? price + " (orientativo)" : "",
     "¿Me confirman el precio y el plazo?",
@@ -272,6 +286,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
       target.removeEventListener("change", mark, true);
     };
   }, [topic]);
+  const Footer = guided ? ResultActions : Fragment;
   const [failed, error] = useState(false);
   function switchView(next: boolean) {
     result(next);
@@ -390,7 +405,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
       <dialog
         data-lenis-prevent=""
         ref={dialog}
-        className={s.box}
+        className={s.box} data-recommendation={guided && ready || undefined}
         aria-labelledby="propuesta-titulo"
         onClose={() => {
           if (!ready && navigator.doNotTrack !== "1")
@@ -405,13 +420,21 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
         <div className={s.bar}>
           <span className={s.label}>{ready ? "Te recomendamos" : "Ideamos"}</span>
           <button type="button" onClick={() => dialog.current?.close()}>
-            Cerrar
+            Cerrar{guided && ready && <ResultIcon name="close"/>}
           </button>
         </div>
         <div className={s.body} data-result={ready} data-plan-name={plan?.name||"a medida"}>
-          <h2 id="propuesta-titulo" tabIndex={-1}>
+          {ready && guided ? (
+            <div className={s.verdict} data-long={solution.length > 17}>
+              <div>
+                <h2 id="propuesta-titulo" tabIndex={-1}>{solution}</h2>
+                {plan && <strong>{price}</strong>}
+              </div>
+              <img width="432" height="432" alt="" src={(process.env.NEXT_PUBLIC_BASE_PATH ?? "")+"/media/portadas/brujula-pyme.webp"}/>
+            </div>
+          ) : <h2 id="propuesta-titulo" tabIndex={-1}>
             {ready ? solution : current.text}
-          </h2>
+          </h2>}
           {!ready ? (
             <>
               <progress aria-label="Avance de tu consulta" value={step + 1} max={questions.length} />
@@ -515,10 +538,10 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
             <>
               <p>{detail}</p>
               <div className={s.quote}>
-                <strong>{price}</strong>
+                <strong>{guided ? "Para definir el presupuesto" : price}</strong>
                 <p>{next}</p>
                 <details>
-                  <summary>{note.trim() ? "Editar mi comentario" : "Responder ahora (opcional)"}</summary>
+                  <summary>{note.trim() ? "Editar mi comentario" : guided ? "Agregar un dato (opcional)" : "Responder ahora (opcional)"}</summary>
                   <label>
                     Sumá un dato para cotizar. Evitá información privada.
                     <textarea maxLength={280} value={note} onChange={(e) => write(e.target.value)} rows={3} />
@@ -527,7 +550,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                 </details>
               </div>
               <details className={s.answers}>
-                <summary>Mis respuestas y ejemplo visual</summary>
+                <summary>{guided && <ResultIcon name="list"/>}Mis respuestas y ejemplo visual</summary>
                 {reason && <p>{reason}</p>}
                 <ul>
                   {choices.map((item) => (
@@ -544,11 +567,12 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                 </figure>}
               </details>
               <details className={s.answers}>
-                <summary>Personalizar el mensaje de WhatsApp</summary>
-                <label className={s.check}><input type="checkbox" checked={reference} onChange={e=>include(e.target.checked)}/>Mencionar {name} como referencia</label>
+                <summary>{guided ? <><ResultIcon name="chat"/>Editar mensaje de WhatsApp</> : "Personalizar el mensaje de WhatsApp"}</summary>
+                <label className={s.check}><input type="checkbox" checked={reference} onChange={e=>include(e.target.checked)}/>Mencionar {referenceName} como referencia</label>
                 <label>Tu consulta<textarea rows={6} maxLength={1500} style={{display:"block",width:"100%",padding:12,fontSize:16,color:"#171717",background:"#fff",border:"1px solid #999",borderRadius:8}} value={message} onChange={e=>setEdit({original,value:e.target.value})}/></label>
                 <small>Si cambiás la referencia o tus respuestas se vuelve a preparar la consulta. El PDF conserva las respuestas originales.</small>
               </details>
+              <Footer>
               <a
                 className={s.action}
                 href={"https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message)}
@@ -562,7 +586,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
               </a>
               <div className={s.bar}>
                 <button type="button" onClick={() => switchView(false)}>
-                  Cambiar respuestas
+                  {guided && <ResultIcon name="edit"/>}Cambiar respuestas
                 </button>
                 <button
                   type="button"
@@ -576,9 +600,10 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                     }
                   }}
                 >
-                  Guardar PDF
+                  {guided && <ResultIcon name="save"/>}Guardar PDF
                 </button>
               </div>
+              </Footer>
               {failed && <p role="alert">No pudimos guardar el PDF. Probá de nuevo.</p>}
             </>
           )}
