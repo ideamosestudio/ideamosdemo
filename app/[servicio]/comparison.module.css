@@ -69,3 +69,64 @@
 .contrast{border-left:2px solid #ff792e;padding-left:18px;margin-top:22px}
 .contrast strong{display:block;color:#ff995c;font:800 12px/1.4 var(--face);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
 .layout .panel .contrast p{color:#d6d3cf;font-size:16px}
+
+/* WooCommerce */
+.layout[data-shop-compare]{
+ display:block;--edge:clamp(22px,2.4vw,38px)
+}
+.layout[data-shop-compare] .pick{
+ display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:7%
+}
+.layout[data-shop-compare] .pick small{grid-column:1;gap:10px}
+.layout[data-shop-compare] .pick h2{grid-column:1;margin:12px 0 0}
+.layout[data-shop-compare] .pick p.position{grid-column:2;grid-row:1/3;margin:0;max-width:55ch}
+.layout[data-shop-compare] [role=group]{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:34px 0 18px}
+.layout[data-shop-compare] .pick button{
+ color:#272522;border:1px solid #cec9c2;background:#ffffff80;border-radius:14px;
+ font-size:clamp(17px,1.4vw,22px);gap:14px;padding:15px clamp(14px,1.45vw,24px);
+}
+.layout[data-shop-compare] .pick button:hover{border-color:#d35100}
+.layout[data-shop-compare] .pick button[aria-pressed=true]{border-color:#eb5700;background:#fff1e5;box-shadow:inset 0 0 0 1px #eb5700}
+.layout[data-shop-compare] .pick button span{width:24px;height:24px}
+.layout[data-shop-compare] .panel{
+ display:grid;grid-template-columns:30% 1fr;border-radius:22px;
+ background:radial-gradient(ellipse at 38% 0,#36231a,transparent 47%),#121213
+}
+.layout[data-shop-compare] .visual{height:auto;min-height:300px}
+.layout[data-shop-compare] .visual img{position:absolute;inset:0;object-position:54% center}
+.layout[data-shop-compare] .visual:after{background:linear-gradient(0deg,#0a0909ed,transparent 36%)}
+.layout[data-shop-compare] .visual span{bottom:25px}
+.layout[data-shop-compare] .meter{bottom:31px}
+.layout[data-shop-compare] .visual .launch{top:22px;left:7%;right:auto}
+.layout[data-shop-compare] .info{padding:var(--edge);display:grid;grid-template-columns:1fr auto;align-items:start;gap:24px}
+.layout[data-shop-compare] .info>[aria-live]{grid-column:1/-1}
+.layout[data-shop-compare] .answer{display:grid;grid-template-columns:1fr 1fr;gap:22px 6%}
+.layout[data-shop-compare] .answer h3{grid-column:1/-1;margin:0;font-size:clamp(30px,2.65vw,46px)}
+.layout[data-shop-compare] .contrast{padding:0 0 0 var(--edge);border-left:1px solid #ffffff40;margin:0}
+.layout[data-shop-compare] .answer strong{display:block;font:800 12px/1.4 var(--face);letter-spacing:.13em;text-transform:uppercase;margin-bottom:10px;color:#cfc5bf}
+.layout[data-shop-compare] .wooBenefit strong{color:#ff9853}
+.layout[data-shop-compare] .info .answer p{margin:0;font:16px/1.55 Arial;color:#e7e4df;text-wrap:pretty}
+.layout[data-shop-compare] .info .wooBenefit p{color:white}
+.layout[data-shop-compare] .info details{margin:0}
+.layout[data-shop-compare] .info summary{min-height:49px}
+.layout[data-shop-compare] .info details[open]{grid-column:1/-1;padding:0 18px 20px;background:#ffffff08;border:1px solid #fff3;border-radius:14px}
+.layout[data-shop-compare] .info details[open] summary{margin-bottom:12px;border-bottom:1px solid #fff2}
+.layout[data-shop-compare] .info details[open] p{max-width:68ch}
+@media(max-width:1050px){
+ .layout[data-shop-compare] .panel{grid-template-columns:26% 1fr}
+ .layout[data-shop-compare] .pick button{gap:9px}
+ .layout[data-shop-compare] .meter{display:none}
+}
+@media(max-width:850px){
+ .layout[data-shop-compare] .pick,.layout[data-shop-compare] .panel,.layout[data-shop-compare] .answer,.layout[data-shop-compare] .info{display:block}
+ .layout[data-shop-compare] .pick p.position{margin-top:18px}
+ .layout[data-shop-compare] [role=group]{margin:24px 0 16px;gap:8px}
+ .layout[data-shop-compare] .pick button{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px 5px;text-align:center;font-size:15px}
+ .layout[data-shop-compare] .pick button span{display:none}
+ .layout[data-shop-compare] .visual{min-height:0;height:clamp(135px,38vw,210px)}
+ .layout[data-shop-compare] .visual span{bottom:16px;left:var(--edge)}
+ .layout[data-shop-compare] .visual .launch{top:15px;right:16px;left:auto}
+ .layout[data-shop-compare] .answer h3{margin-bottom:22px}
+ .layout[data-shop-compare] .contrast{border:none;border-top:1px solid #fff3;padding:20px 0 0;margin:20px 0 0}
+ .layout[data-shop-compare] .info details{margin:22px 0}
+}

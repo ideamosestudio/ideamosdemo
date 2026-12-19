@@ -593,13 +593,14 @@ export function Compare({kind,scope,cost,compare,action,extra}:{kind:keyof typeo
  const options=scenarios[kind];
  const [,title,detail,caption]=options[i];
  const symbols={seo:"search",woocommerce:"shop",ia:"flow",sistemas:"layers",inmobiliarias:"home",ads:"chart"} as const;
- return <div className={a.layout}>
+ return <div className={a.layout} data-shop-compare={kind==="woocommerce"||undefined}>
    <div className={a.pick}>
     <small><ServiceIcon name={symbols[kind]}/>Antes de invertir</small>
     <h2>{scope}</h2>
     {kind==="woocommerce"&&<p className={a.position}>En Ideamos no trabajamos con Tiendanube. Elegimos WooCommerce porque podemos modificar el código de tu tienda y alojarla donde prefieras. Elegí cómo vendés para comparar.</p>}
     <div role="group" aria-label={scope}>
      {options.map(([label],j)=><button type="button" key={label} aria-controls="respuesta-inversion" aria-pressed={i===j} onClick={()=>pick(j)}>
+       {kind==="woocommerce"&&<ServiceIcon name={(["shop","layers","flow"] as const)[j]} size={32}/>}
        {label}<span aria-hidden="true">{i===j&&<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m3 10 5 5 9-10"/></svg>}</span>
      </button>)}
     </div>
@@ -620,7 +621,8 @@ export function Compare({kind,scope,cost,compare,action,extra}:{kind:keyof typeo
     </div>
     <div className={a.info}>
      <div aria-live="polite" aria-atomic="true"><div key={i} className={a.answer}>
-       <h3>{title}</h3><p>{detail}</p>
+       <h3>{title}</h3>
+       {kind==="woocommerce"?<div className={a.wooBenefit}><strong>WooCommerce</strong><p>{detail}</p></div>:<p>{detail}</p>}
        {kind==="woocommerce"&&<div className={a.contrast}>
         <strong>En Tiendanube</strong>
         <p>{[
