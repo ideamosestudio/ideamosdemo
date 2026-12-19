@@ -127,8 +127,8 @@
 .page .window>button[aria-haspopup]{position:static;color:#161513;background:#fff;border-color:white;box-shadow:0 6px 16px #0004}
 .page .window>button:hover{background:#ffdfc2}
 .page .window>button span{color:#141414}
-.page .hero .actions a:first-child:after{content:"";width:10px;height:10px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin:-5px 3px 0 5px}
-.page .hero .actions a:first-child{box-shadow:0 6px 28px #e0671829}
+.page .hero .actions a:first-child:after{content:"";box-sizing:border-box;flex:none;width:.7em;height:.7em;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);margin:-.3em .15em 0 0}
+.page .hero .actions a:first-child{gap:1em;box-shadow:0 6px 28px #e0671829}
 @media(max-width:960px){
 .hero .layout{grid-template-columns:100%;gap:0;padding:108px 0 28px;min-height:0}
 .scene{inset:auto 0 0;height:clamp(340px,62vw,505px);object-position:87% 50%;mask-image:linear-gradient(transparent,black 26%)}
@@ -421,14 +421,15 @@
  .page .decisions p{font-size:16px;grid-column:2}
 }
 
-/* Botones con fondo. Los enlaces de texto mantienen su jerarquía. */
+/* Misma tipografía para las acciones principales y secundarias. */
 :global(#site-root) .page[data-service=ads] :is(
- .actions a:first-child,header button[aria-haspopup=dialog],header dialog button,header dialog a,
- [id=prueba] a[href*="wa.me"],[id=propuesta] a[href*="wa.me"],
- [id=contacto-servicio] a[href*="wa.me"],[data-review] a,
+ .actions a,a[download],.hiring a,.faqGrid details a,
+ a[href="#revisar-consulta"],a[href="#propuesta"],a[href*="wa.me"],
+ header button[aria-haspopup=dialog],header dialog button,header dialog a,
+ [data-review] a,
  [data-ad-comparison] a[href="#propuesta-inicial"],
  [data-studio=ads] button[aria-haspopup=dialog],
- [id=simulacion] button:not([aria-pressed]),[id=simulacion] a[href*="wa.me"]
+ [id=simulacion] button:not([aria-pressed])
 ){
  font:600 11px/1.35 "Poppins CTA",Arial,sans-serif!important;
  text-transform:uppercase!important;letter-spacing:1px!important
@@ -468,7 +469,7 @@
 .page .outro span:before{content:"";width:32px;height:3px;background:currentColor}
 :global(#site-root) .page .outro h2{font-size:clamp(38px,4.1vw,62px);line-height:1.04;margin:18px 0}
 :global(#site-root) .page .outro p{max-width:49ch;margin:0 0 24px;text-wrap:pretty}
-:global(#site-root) .page .outro a{display:inline-flex;align-items:center;gap:18px;min-height:52px}
+:global(#site-root) .page .outro a{display:inline-flex;align-items:center;gap:1em;min-height:52px}
 .page .outro a svg{transition:transform .25s}
 .page .outro a:hover svg{transform:translate(2px,-2px)}
 :global(#site-root) .page .outro+nav{margin-top:32px;padding-top:22px;display:flex;gap:16px 38px;flex-wrap:wrap}
@@ -477,4 +478,11 @@
  .page .outro>svg{max-width:380px;justify-self:center}
  :global(#site-root) .page .outro+nav{margin-top:16px;flex-direction:column;align-items:start}
  :global(#site-root) .page .outro h2{font-size:clamp(32px,9vw,46px)}
+}
+
+:global(#site-root) .page[data-service=ads] :is([data-review] a,[data-studio=ads] button[aria-haspopup=dialog],.outro a,.faqGrid details a):has(>svg){
+ gap:1em
+}
+:global(#site-root) .page[data-service=ads] :is([data-review] a,[data-studio=ads] button[aria-haspopup=dialog],.outro a,.faqGrid details a)>svg{
+ width:1.15em;height:1.15em;flex:none;stroke-width:2.3
 }
