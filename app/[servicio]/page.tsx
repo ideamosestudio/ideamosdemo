@@ -3,7 +3,7 @@ import {CampaignScope} from "./CampaignScope";
 import {ContactChoice} from "./Campaign";
 import {AdsHero,AdsOverview,AdsQuestions,Monthly} from "./Ads";
 import "../house-style.css";
-import {BakeryFront} from "./BakeryFront";
+
 import ads from "./ads.module.css";
 import Depth from "../../components/Depth";
 import Shop from "./Shop";
@@ -212,12 +212,13 @@ export default async function Landing(props:Props){
      sizes="100vw" alt="" width="1750" height="700" loading="lazy" decoding="async"/>}
     <div className={s.wrap}>
     {d.art==="ads"?<div className={ads.outro}>
-     <div>
-      <span>Hablemos de tu campaña</span>
-      <h2>Descubramos cuánto te conviene invertir.</h2>
-      <ContactChoice/>
+     <div className={ads.invitation}>
+      <img src={base+"/media/portadas/vidriera-ads.webp"} loading="lazy" alt="" width="1942" height="809"/>
+      <span className={ads.tag}>Hablemos de tu campaña</span>
+      <h2>Descubramos cuánto <em>te conviene invertir.</em></h2>
+      <p>Contanos qué vendés y dónde. Evaluamos las búsquedas en tu zona y te proponemos una estrategia con la inversión sugerida y los honorarios por separado.</p>
      </div>
-     <BakeryFront/>
+     <ContactChoice/>
     </div>:<div className={s.heading}><div><h2>{pyme?<>Vos ocupate de tu negocio. <em>Nosotros, de que te conozcan.</em></>:d.close}</h2><p>{nextStep}</p></div>{pyme?<PymeContact/>:<a className={s.cta} href={contact}>Consultar por WhatsApp</a>}</div>}
     <nav aria-label="Servicios relacionados">{related.map(item=><a key={item.slug} href={base+"/"+item.slug+"/"}>{item.title} {item.accent}</a>)}</nav>
    </div></section>

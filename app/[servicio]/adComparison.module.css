@@ -1,6 +1,6 @@
 .board{grid-column:1/-1;display:grid;grid-template-columns:.95fr 1.05fr;gap:7%;align-items:center;min-width:0;--accent:#ff802e}
-.eyebrow{display:flex;align-items:center;gap:14px;font:800 12px/1.4 var(--face);text-transform:uppercase;letter-spacing:.14em}
-.eyebrow:before{content:"";background:var(--accent);width:32px;height:3px}
+.simulationLabel{display:flex;align-items:center;gap:14px;font:800 12px/1.4 var(--face);text-transform:uppercase;letter-spacing:.14em}
+.simulationLabel:before{content:"";background:var(--accent);width:32px;height:3px}
 .board .left h2{font-size:clamp(38px,4vw,62px);margin:20px 0;letter-spacing:-.045em}
 .board .left p{font:18px/1.52 Arial;color:#45413d;max-width:45ch}
 .left p strong{color:#191817}
@@ -10,9 +10,9 @@
 .board .top h3{font:800 clamp(18px,1.5vw,24px)/1.15 var(--face);letter-spacing:-.02em;margin:0;max-width:72%}
 .top strong{display:block;color:var(--accent);font:800 clamp(44px,4.5vw,70px)/1.1 var(--face);letter-spacing:-.045em;margin:8px 0}
 .top span{color:#ded9d4;font:16px Arial}
-.chart{display:grid;gap:10px;margin:24px 0 16px;font:16px/1.3 Arial}
+.chart{display:grid;gap:14px;margin:26px 0 21px;font:16px/1.3 Arial}
 .chart>div{display:flex;justify-content:space-between;align-items:center}
-.chart>div:last-child{color:#ccc8c1;font-size:15px}
+.chart b{font:600 16px/1.35 "Poppins CTA",Arial;font-variant-numeric:tabular-nums}
 .track{height:10px;border-radius:6px;background:#595655;overflow:hidden}
 .track span{height:100%;background:linear-gradient(90deg,#ff681d,#ffac64);border-radius:6px}
 @media(prefers-reduced-motion:no-preference){.track span{transition:width .45s ease}}
@@ -24,6 +24,7 @@
 .result details[open] summary:after{content:"−"}
 .board .result details p{margin:0 0 14px}
 .board .result details a{margin:0 0 20px}
+.actions>*{display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-align:center}
 .actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px}
 .board .actions a{margin:0;border:none;background:var(--accent);border-radius:40px;color:#111;padding:15px 22px}
 .board .actions a:hover{background:#ffac64}
@@ -47,24 +48,29 @@
 .board .actions a{padding-inline:8px}
 }
 :global(main[data-service="ads"]) aside[id=inversion]:has(.board){scroll-margin-top:80px}
-.board .left .slider{display:block;width:100%;padding:0;height:42px;margin:24px 0 0;accent-color:#d74b00;cursor:pointer;background:transparent;border:none}
+.board .left .slider{
+ display:block;appearance:none;width:100%;height:44px;margin:16px 0 0;padding:0;border:0;
+ background:linear-gradient(90deg,#ed5500,#ff882e) left center no-repeat,linear-gradient(#ded7cf,#ded7cf) center no-repeat;
+ cursor:pointer
+}
+.slider::-webkit-slider-thumb{appearance:none;width:19px;height:19px;border-radius:50%;background:#ff741b;border:3px solid #fff;box-shadow:0 0 0 1px #cc4900,0 2px 7px #77360038}
+.slider::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#ff741b;border:3px solid #fff;box-shadow:0 0 0 1px #cc4900,0 2px 7px #77360038}
 .stops{display:flex;justify-content:space-between;gap:8px}
 .board .stops button{border:0;background:transparent;padding:5px 0;color:#504941;font:800 clamp(14px,1.25vw,18px)/1.3 var(--face);min-height:44px}
 .board .stops button[aria-pressed=true]{color:#a93800;text-decoration:underline;text-underline-offset:6px}
-.chart .bar{display:grid;grid-template-columns:114px 1fr 24px;gap:12px;text-align:right;color:white}
+.chart .bar{display:grid;grid-template-columns:114px minmax(0,1fr) 24px;gap:12px;text-align:right;color:white}
 .bar>span{text-align:left}
 .bar .track span{display:block}
 
 .price{margin-top:28px;border-top:1px solid #d8caba;padding-top:23px;text-align:left}
 .board .price h3{font:800 clamp(21px,1.85vw,28px)/1.15 var(--face);letter-spacing:-.035em;color:#191613;margin:0}
-.price button{border:none;border-bottom:2px solid #e1dacf;background:transparent;color:#574e47;min-height:44px;font:600 11px "Poppins CTA",Arial;letter-spacing:1px;text-transform:uppercase;padding:0 14px;cursor:pointer;margin:8px 0 12px}
-.price button[aria-pressed=true]{color:#a43900;border-color:#fa6713}
-.row{display:grid;align-items:center;grid-template-columns:120px 1fr 78px;gap:10px;font:15px/2 Arial;font-variant-numeric:tabular-nums}
-.row b{text-align:right;font:800 18px var(--face)}
-.row i{display:block;height:10px;border-radius:8px;background:#e9e3dc}
+ .price [data-ads-switch]{margin:16px 0;width:min(100%,236px)}
+.row{display:grid;align-items:center;grid-template-columns:120px 1fr 78px;gap:10px;font:15px/2.45 Arial;font-variant-numeric:tabular-nums}
+.row b{white-space:nowrap;text-align:right;font:600 17px/1.4 "Poppins CTA",Arial;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.row i{display:block;height:8px;border-radius:8px;background:#e9e3dc}
 .row i i{background:#231f1b}
 .row+.row i i{background:linear-gradient(90deg,#ff912f,#e95000)}
-.price small{display:block;font:16px/1.45 Arial;color:#49413c;margin-top:10px;max-width:44ch}
+.price small{display:block;font:16px/1.45 Arial;color:#49413c;margin-top:14px;max-width:49ch;text-wrap:pretty}
 @media(prefers-reduced-motion:no-preference){.row i i{transition:width .55s cubic-bezier(.2,.8,.22,1)}}
 @media(max-width:1000px){
  .left{display:contents}

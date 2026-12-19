@@ -24,12 +24,30 @@
  }
 }
 .mode:not([hidden]){display:contents}
-.contact button{cursor:pointer;padding:0;border:none;background:none;font:800 16px/1.3 var(--face);text-align:left;color:#181614;min-height:44px}
-.contact>div{display:grid;max-width:440px;margin-bottom:22px}
-.contact button{display:flex;gap:12px;align-items:center;border-bottom:1px solid #30190045;padding:10px 0}
-.contact button:before{content:"";border-radius:50%;border:1px solid currentColor;width:15px;height:15px;flex:none}
-.contact button[aria-pressed=true]:before{background:#171310;box-shadow:inset 0 0 0 3px #ff892e}
-.contact a{background:#161310;border-radius:36px;padding:14px 24px;color:white}
+.contact{padding-block:clamp(42px,4.2vw,72px)}
+:global(#site-root) .contact h3{font:800 clamp(28px,2.6vw,42px)/1.08 var(--face);letter-spacing:-.04em;text-align:left!important}
+.contact .business{margin-top:10px;font:16px/1.4 Arial;overflow-wrap:anywhere}
+.contact>div{display:grid;margin:24px 0 28px;border-top:1px solid #dcd3c7}
+:global(#site-root) .contact button{
+ display:grid;grid-template-columns:44px 1fr 25px;align-items:center;gap:18px;padding:13px 0;
+ background:none;border:0;border-bottom:1px solid #dcd3c7;cursor:pointer;text-align:left!important;
+ font:800 clamp(17px,1.45vw,22px)/1.24 var(--face)!important;color:#453e37;letter-spacing:-.015em
+}
+.contact button .tick{border-radius:50%;border:1px solid #b8ab9d;color:transparent;padding:2px}
+:global(#site-root) .contact button[aria-pressed=true]{border-color:#eb610b;color:#161310}
+.contact button[aria-pressed=true] .tick{color:#15110b;border-color:#ff802e;background:#ff802e}
+.contact button:hover .tick{border-color:#eb610b}
+.contact a{gap:12px}
+@media(prefers-reduced-motion:no-preference){
+ .contact button svg{transition:transform .25s,background-color .25s}
+ .contact button:hover svg:first-child{transform:translateY(-2px) rotate(-5deg)}
+}
+@media(max-width:900px){
+ .contact{padding:30px 0 38px}
+ :global(#site-root) .contact button{gap:10px;grid-template-columns:36px 1fr 25px;padding:10px 0}
+ .contact button svg:first-child{width:36px;height:36px}
+ .contact>div{margin:18px 0 22px}
+}
 @media(max-width:1050px){
  .benefits>div{flex-direction:column;align-items:flex-start}
 }
@@ -40,10 +58,6 @@
  .movie>div>div{font-size:14px;gap:8px}
 }
 
-.modes{display:inline-flex;padding:4px;border-radius:32px;background:#e9e4dc;max-width:100%}
-.modes button{font:600 11px/1.35 "Poppins CTA",Arial,sans-serif;text-transform:uppercase;letter-spacing:.7px;cursor:pointer;border:none;color:#453f38;padding:10px 18px;min-height:42px;background:transparent;border-radius:28px}
-.modes button[aria-pressed=true]{color:#fff;background:#1b1816}
-.modes button:hover:not([aria-pressed=true]){color:#9b3400}
 .inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;grid-column:1;max-width:495px}
 :global(#site-root) .inputs label{display:flex;flex-direction:column;justify-content:space-between;gap:8px;font:800 16px/1.3 var(--face);margin:0;color:#211d19}
 .inputs label span{display:flex;align-items:center;padding:0 14px;background:#fff;border:1px solid #c5bcb0;border-radius:10px;color:#9c3d0c;font:20px Arial}
@@ -52,7 +66,7 @@
 .inputs small,.sheet small{display:block;font:15px/1.45 Arial;color:#554e47;grid-column:1/-1;text-wrap:pretty}
 .receipt{grid-column:2;grid-row:1/3;align-self:center;filter:drop-shadow(0 14px 18px #49240014);min-width:0}
 .sheet{padding:clamp(24px,2.5vw,42px) clamp(24px,3vw,48px) 38px;background:#fff;border-top:4px solid #ff711c;color:#1a1715;font:17px/1.45 Arial;mask:linear-gradient(black 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from 135deg at top,black 90deg,transparent 0) bottom/16px 8px repeat-x}
-.kicker{font:600 11px/1.4 "Poppins CTA",Arial;letter-spacing:1.7px;text-transform:uppercase;color:#8f380b;margin-bottom:10px}
+.receiptLabel{font:600 11px/1.4 "Poppins CTA",Arial;letter-spacing:1.7px;text-transform:uppercase;color:#8f380b;margin-bottom:10px}
 .sheet strong{display:block;font:800 clamp(38px,4.4vw,64px)/1.08 var(--face);letter-spacing:-.045em;overflow-wrap:anywhere}
 .track{margin:22px 0 18px;background:#27221e;height:12px;border-radius:6px;overflow:hidden}
 .track div{height:100%;background:#ff741d}
@@ -68,7 +82,6 @@
 @media(max-width:850px){
  .receipt{grid-column:1;grid-row:auto}
  .inputs{max-width:none}
- .modes button{flex:1;padding-inline:12px}
  .sheet{padding:24px 20px 32px;font-size:16px}
  .inputs{gap:12px}
  .inputs label span{padding:0 8px}
@@ -110,24 +123,12 @@
  .sheet dl div:last-child{margin:8px 0;padding-top:8px}
 }
 
-.contact .pitch{font:17px/1.5 Arial;max-width:47ch;margin:18px 0;overflow-wrap:anywhere}
-.contact .offer{display:flex;gap:16px;list-style:none;padding:0;margin:18px 0 24px}
-.contact .offer li{display:flex;align-items:center;gap:8px;font:800 15px/1.2 var(--face);max-width:132px}
-.offer li>*{flex:none}
 .inputs label:nth-of-type(3){grid-column:1/-1}
-.modes button{flex:1;padding:11px 10px;text-wrap:balance}
 :global(#site-root) .sheet .review{display:inline-flex;justify-content:center;align-items:center;text-align:center;background:linear-gradient(115deg,#de4b00,#b72b00);color:white;border-radius:32px;margin-top:18px;padding:15px 20px;text-transform:uppercase;letter-spacing:.7px;font:600 11px/1.45 "Poppins CTA",Arial;min-height:48px}
 :global(#site-root) .sheet .review:hover{background:#1c1815}
-@media(max-width:600px){
- .contact .offer{justify-content:space-between;gap:8px}
- .contact .offer li{flex-direction:column;text-align:center;flex:1;font-size:14px}
- .modes button{letter-spacing:.25px;padding-inline:5px}
- .modes{width:100%}
-}
-@media(max-width:360px){.modes{display:grid;border-radius:18px}}
-
 .review svg{flex:none;margin-left:10px}
 @media(max-width:600px){
- :global(#site-root) .modes button{font:600 11px/1.4 "Poppins CTA",Arial;letter-spacing:.25px}
  .monthly li{padding-block:14px}
 }
+:global(#site-root) .sheet :is(.receiptLabel,small),:global(#site-root) .inputs small{text-align:left!important;text-wrap:pretty}
+:global(#site-root) .sheet .review{text-wrap:balance}

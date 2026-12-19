@@ -786,7 +786,7 @@ export function Lab({ art }: { art: string }) {
         <div className={s.introAds}>
           <p id="campana" className={p.label}>Simulación de campaña · ARS</p>
           <h2>{advanced?"¿Te conviene":goal?"¿Cuánto podés":"¿Cuántas ventas"} <em>{advanced?"la inversión?":goal?"invertir?":"necesitás?"}</em></h2>
-          <div className={ctaStyle.modes} role="group" aria-label="Tipo de cálculo">
+          <div data-ads-switch="" className={ctaStyle.modes} role="group" aria-label="Tipo de cálculo">
             {["Tengo presupuesto","No sé cuánto invertir","Ya hago publicidad"].map((label,i)=>
               <button type="button" key={label} aria-pressed={mode===i} onClick={()=>setMode(i)}>{label}</button>)}
           </div>

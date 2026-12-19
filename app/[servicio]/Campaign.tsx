@@ -32,10 +32,17 @@ const messages=[
 export function ContactChoice(){
  const {choice,setChoice:set,note,business}=useCampaign()!;
  return <div className={c.contact}>
-  <p className={c.pitch}>{business?"Tu consulta · "+business+". ":"Contanos qué vendés y dónde. "}Evaluamos las búsquedas en tu zona y te proponemos un plan con estos tres puntos.</p>
-  <ul className={c.offer}>{([["chart","Inversión sugerida"],["search","Estrategia"],["brief","Honorarios"]] as const).map(([icon,label])=><li key={icon}><ServiceIcon name={icon} size={36}/>{label}</li>)}</ul>
-  <div role="group" aria-label="Tu situación">{messages.map(([label],i)=><button key={label} type="button" aria-pressed={choice===i} onClick={()=>set(i)}>{label}</button>)}</div>
-  <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. "+messages[choice][1]+note)}>Consultar por WhatsApp
+  <h3>¿En qué punto estás?</h3>
+  {business&&<p className={c.business}>{business}</p>}
+  <div role="group" aria-label="Tu situación">{messages.map(([label],i)=>
+   <button key={label} type="button" aria-pressed={choice===i} onClick={()=>set(i)}>
+    <ServiceIcon name={i===0?"megaphone":i===1?"chart":"search"} size={44}/>
+    {label}
+    <svg aria-hidden="true" className={c.tick} width="25" height="25" viewBox="0 0 24 24" fill="none">
+      <path d="m6 12 4 4 8-9" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" strokeLinecap="round"/>
+    </svg>
+   </button>)}</div>
+  <a className="orange-cta" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. "+messages[choice][1]+note)}>Consultar por WhatsApp
    <svg aria-hidden="true" width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 17 17 3M4 3h13v13"/></svg>
   </a>
  </div>
@@ -84,7 +91,7 @@ export function BreakEven({goal}:{goal:boolean}){
   </div>
   <div className={c.receipt} role="status" aria-atomic="true">
    <div className={c.sheet}>
-    <div className={c.kicker}>{goal?"Tope mensual para publicidad y gestión":"Tu punto de equilibrio"}</div>
+    <div className={c.receiptLabel}>{goal?"Tope mensual para publicidad y gestión":"Tu punto de equilibrio"}</div>
     {goal?valid?<><strong>{pesos(ceiling)}</strong>
      <dl><div><dt>{orders} × {pesos(unit)} de margen</dt><dd>{pesos(Number(orders)*unit)}</dd></div>
      <div><dt>Querés conservar</dt><dd>− {pesos(remaining)}</dd></div>
