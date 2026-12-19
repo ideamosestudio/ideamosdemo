@@ -1,5 +1,3 @@
-import Workshop from "../../components/Workshop";
-import workshopStyle from "../../components/workshop-service.module.css";
 import s from "./report.module.css";
 
 export default function Report({ service }: { service: "seo" | "ads" }) {
@@ -66,7 +64,7 @@ function CampaignReport() {
             <strong>$15.000</strong>
             <span>de publicidad por venta</span>
           </div>
-          <p className={s.math}>$90.000 en anuncios ÷ 6 ventas cobradas.</p>
+          <p className={s.math}>$90.000 en anuncios ÷ 6 ventas. Contamos una venta cuando confirmás que cobraste.</p>
         </div>
         <figure className={s.people}>
           <figcaption><b>1 de cada 4</b> personas compró.</figcaption>
@@ -91,10 +89,6 @@ function CampaignReport() {
           <p>La mitad de las consultas llegó de lugares donde no atendés. Ajustaríamos <b>dónde se muestra el anuncio</b> y aclararíamos en el texto qué zonas cubrís.</p>
         </div>
       </div>
-      <details>
-       <summary>Del clic a la venta, paso a paso</summary>
-       <Workshop layout={workshopStyle.sheet} id="ads"/>
-      </details>
     </section>
   );
 }

@@ -22,7 +22,7 @@ export default function CoverDemo({art}:ComponentProps<typeof Showcase>){
    <div><button className={s.close} type="button" onClick={()=>ref.current?.close()}>Cerrar ×</button>
     {art==="ia"&&<Trial/>}
     <div className={s.content}><Showcase art={art}/>
-    <a className={s.consult} href={art==="ads"?"#simulacion":"#propuesta"}>{{ads:"Ver cómo se registra la venta",salud:"Planificar los turnos de mi equipo",woocommerce:"Cotizar mi tienda",inmobiliarias:"Consultar por mi inmobiliaria",seo:"Revisar mi posicionamiento",ia:"Evaluar una tarea de mi empresa",sistemas:"Evaluar mi proceso"}[art as "ads"|"salud"|"woocommerce"|"inmobiliarias"|"seo"|"ia"|"sistemas"]}</a></div>
+    <a className={s.consult} href={art==="ads"?"#informe-campana":"#propuesta"}>{{ads:"Ver el informe de campaña",salud:"Planificar los turnos de mi equipo",woocommerce:"Cotizar mi tienda",inmobiliarias:"Consultar por mi inmobiliaria",seo:"Revisar mi posicionamiento",ia:"Evaluar una tarea de mi empresa",sistemas:"Evaluar mi proceso"}[art as "ads"|"salud"|"woocommerce"|"inmobiliarias"|"seo"|"ia"|"sistemas"]}</a></div>
    </div>
   </dialog>
  </>

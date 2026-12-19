@@ -800,7 +800,7 @@ test("simulaciones, fichas y recorridos comerciales en las páginas de Ideamos",
    assert.ok(!html.includes("Contanos qué necesitás y qué tenés preparado."),path);
   }
  }
- assert.deepEqual([demos,views,guides],[16,10,18]);
+ assert.deepEqual([demos,views,guides],[15,10,18]);
 });
 
 test("fichas de trabajo, ejemplos rotulados y recorridos de contratación",async()=>{

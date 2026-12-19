@@ -83,7 +83,7 @@ const topics=[
 ] as const;
 const links=[
   ["#propuesta-inicial","Armar mi presupuesto"],
-  ["#simulacion","Ver el recorrido de una consulta"],
+  ["#informe-campana","Ver un ejemplo de informe"],
   ["#prueba","Calcular con mis números"],
   ["#propuesta","Consultar por mi cuenta"],
   ["#inversion","Comparar consultas y ventas"],
