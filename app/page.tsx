@@ -1,3 +1,4 @@
+import {ShopFeature} from "../components/ServiceIcon";
 import type { CSSProperties } from "react";
 import "./service-guide.css";
 import ManagedBackgroundVideo from "./components/ManagedBackgroundVideo";
@@ -181,9 +182,9 @@ export function HomePage({ testCopy = false }: { testCopy?: boolean } = {}) {
     <section className="ecommerce white-section shared-section-bg" id="tiendas">
       <div className="section-heading" data-reveal><p>ECOMMERCE ESTRATÉGICO</p><h2>¿Necesitás una tienda online para automatizar tus ventas?</h2><span><b>Automatizá tus ventas</b> con una <b>tienda diseñada para convertir</b>: estrategia, procesos simples y <b>tecnología que trabaja por vos.</b> Es escalable, segura y pensada para crecer con tu negocio.</span></div>
       <div className="shop-layout">
-        <div className="shop-column">{ecommerceLeft.map(([title, copy]) => <article key={title} data-reveal><i/><h3>{title}</h3><p>{copy}</p></article>)}</div>
+        <div className="shop-column">{ecommerceLeft.map(([title, copy], index) => <article key={title} data-reveal><ShopFeature index={index}/><h3>{title}</h3><p>{copy}</p></article>)}</div>
         <ShopScreenRotator />
-        <div className="shop-column">{ecommerceRight.map(([title, copy]) => <article key={title} data-reveal><i/><h3>{title}</h3><p>{copy}</p></article>)}</div>
+        <div className="shop-column">{ecommerceRight.map(([title, copy], index) => <article key={title} data-reveal><ShopFeature index={index+4}/><h3>{title}</h3><p>{copy}</p></article>)}</div>
       </div>
       <div className="ecommerce-actions"><a className="cta-glow primary" href={WHATSAPP_URL}><span className="desktop-only">Quiero una tienda online</span><span className="mobile-only">Contactanos</span></a><a className="cta-glow secondary" href={WHATSAPP_URL}><span className="desktop-only">Quiero hablar con un experto</span><span className="mobile-only">Contacta un experto</span></a></div>
     </section>

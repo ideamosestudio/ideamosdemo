@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceIcon from "../../components/ServiceIcon";
 import {useRef,useState} from "react";
 import {useChoice} from "./PymeSelection";
 import {planPrices} from "../../lib/plan-prices";
@@ -34,20 +35,7 @@ const formats=[
 ];
 
 function PlanIcon({index}:{index:number}){
- return <svg className={p.planIcon} width="38" height="38" viewBox="0 0 36 36" aria-hidden="true" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" fill="none">
-  {index===0&&<>
-   <path fill="#ff762a" d="M13 22v3q0 3 3 3h8l6 4v-4q3 0 3-3v-9q0-3-3-3h-4v6q0 3-4 3Z"/>
-   <path d="M7 5h15q4 0 4 4v9q0 4-4 4H12l-6 4v-4q-3 0-3-4V9q0-4 4-4ZM9 11h11M9 16h7"/>
-  </>}
-  {index===1&&<>
-   <path d="M5 23V5h25v10M5 11h25M9 8h1m3 0h1M5 23h7M10 15v4m4-4v4"/>
-   <circle cx="22" cy="22" r="7" fill="#ff762a"/><path d="m27 27 5 5m-13-9 2 2 4-5"/>
-  </>}
-  {index===2&&<>
-   <path d="M5 16v14h25V16M11 30v-9h6v9m4-10h5v5h-5z"/>
-   <path fill="#ff762a" d="M3 13 7 5h22l4 8a5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-10 0ZM13 13l1-8m9 8-1-8"/>
-  </>}
- </svg>
+ return <ServiceIcon className={p.planIcon} name={(["chat","search","shop"] as const)[index]} size={38}/>
 }
 
 export default function PymePlans(){

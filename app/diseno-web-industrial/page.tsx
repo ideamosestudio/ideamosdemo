@@ -108,7 +108,7 @@ export default function IndustrialPage() {
           <div>
           <div className={s.searches}>
             {["Rodillos para cintas transportadoras", "Rodillo de acero de 600 mm", "Mecanizado CNC bajo plano"].map((query, index) =>
-              <div key={query}><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>{index === 0 ? <TypedSearch query={query} /> : query}</div>
+              <div key={query}><ServiceIcon name="search" size={24}/>{index === 0 ? <TypedSearch query={query} /> : query}</div>
             )}
           </div><details className={s.expand}><summary>Si le preguntan a una IA a quién comprarle, ¿aparece tu empresa?</summary><div>“¿Quién fabrica rodillos de acero de 600 mm para cintas?”<Visibility sector="industrial"/></div></details>
           </div>

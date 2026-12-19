@@ -1,4 +1,5 @@
 "use client";
+import ServiceIcon from "../../components/ServiceIcon";
 import {useRef,useState} from "react";
 import a from "./ads.module.css";
 
@@ -24,14 +25,7 @@ export default function AdFormats(){
       <span className={a.tag}>Elegí un formato</span>
       {formats.map(([title,payment],i)=>
         <button key={title} type="button" onClick={()=>choose(i)} aria-pressed={selected===i} aria-controls="muestra-anuncio">
-          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  {[
-                    <g key="search"><circle cx="12" cy="12" r="8.5"/><path d="m18 18 7 7M8 12a4 4 0 0 1 4-4" stroke="#dc5800"/></g>,
-                    <g key="shop"><path d="M5 9h18l2 16H3z"/><path stroke="#dc5800" d="M10 12V7a4 4 0 0 1 8 0v5"/></g>,
-                    <g key="display"><rect x="2" y="4" width="24" height="19" rx="2"/><path d="M2 9h24"/><path stroke="#dc5800" d="M6 19l5-5 3 3 3-2 5 4"/></g>,
-                    <g key="video"><rect x="2" y="5" width="24" height="18" rx="5"/><path fill="#ff7829" stroke="none" d="M11 9v10l9-5z"/></g>
-                  ][i]}
-                </svg>
+          <ServiceIcon name={(["search","shop","catalog","video"] as const)[i]} size={28}/>
           <span><b>{title}</b>{payment}</span>
         </button>
       )}

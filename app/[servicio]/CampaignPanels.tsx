@@ -1,3 +1,4 @@
+import ServiceIcon from "../../components/ServiceIcon";
 import { useState } from "react";
 import s from "./campaignPanels.module.css";
 
@@ -56,9 +57,7 @@ const guide=[
 ];
 
 function Mark({index}:{index:number}){
-  return <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-    {index===0?<><rect x="3" y="6" width="33" height="26" rx="4"/><path d="M3 13h33M8 9.5h1m3 0h1M9 26l6-7 5 4 6-6"/><path d="M22 20l14 5-6 2 4 7-4 2-4-7-4 4z" fill="#ff742b"/></>:index===1?<><path d="M5 6h22a3 3 0 013 3v14a3 3 0 01-3 3H15l-8 7v-7H5a3 3 0 01-3-3V9a3 3 0 013-3zM9 13h14M9 19h7"/><circle cx="28" cy="27" r="9" fill="#ff742b"/><path d="M24 27l3 3 5-6"/></>:<><path d="M4 33h32M7 33V22h6v11m5 0V17h6v16"/><path fill="#ff742b" d="M29 33V12h6v21z"/><path d="M4 16l9-8 6 3L27 3m-6 0h6v6"/></>}
-  </svg>
+  return <ServiceIcon name={(["search","chat","chart"] as const)[index]} size={40}/>
 }
 
 export function Resources(){

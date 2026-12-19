@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceIcon from "./ServiceIcon";
 import { useEffect } from "react";
 import ServiceGuide from "./ServiceGuide";
 import ManagedBackgroundVideo from "../app/components/ManagedBackgroundVideo";
@@ -160,7 +161,7 @@ export default function MarketingDigitalPage() {
       </header>
       <div className="service-items service-benefits-grid">
         {problems.map(([title, copy], index) => <article key={title}>
-          <span className={`benefit-motion benefit-motion-${index + 1}`} aria-hidden="true"><i/><i/><i/><i/></span>
+          <span className="benefit-motion" aria-hidden="true"><ServiceIcon name={(['trust', 'layers', 'chart', 'search'] as const)[index]??"brief"} size={56}/></span>
           <h3>{title}</h3><p>{copy}</p>
         </article>)}
       </div>

@@ -431,4 +431,4 @@
 :global(#site-root) .checkup .audit>.advice{padding:0;border:0;margin:0}
 :global(#site-root) .checkup .audit :is(label,output,strong){text-align:left!important;color:white}
 :global(#site-root) .checkup[data-review] .advice a{color:#141414!important}
-.lab[data-kind=ads]>div:has([hidden]>.card){grid-template-rows:auto}
+.lab[data-simple=true]>div{grid-template-rows:auto auto;row-gap:22px;align-content:center}

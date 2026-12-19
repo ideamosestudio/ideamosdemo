@@ -37,20 +37,52 @@ export function ContactChoice(){
  </div>
 }
 
+const numberAR=new Intl.NumberFormat("es-AR",{maximumFractionDigits:2});
+const pesos=(cents:number)=>"$"+numberAR.format(cents/100);
+
+function Amount({label,value,onChange}:{label:string;value:string;onChange:(v:string)=>void}){
+ const [editing,edit]=useState(false);
+ return <label>{label}
+  <span><b aria-hidden="true">$</b>
+   <input type="text" inputMode="decimal" autoComplete="off"
+    value={editing||!value?value:numberAR.format(Number(value.replace(",",".")))}
+    onFocus={e=>e.currentTarget.select()} onBlur={()=>edit(false)}
+    onChange={e=>{
+     const next=e.target.value.replace(/[$\s]/g,"").replace(/\.(?=\d{3}(?:\.|,|$))/g,"");
+     if(/^(?:\d{1,9}(?:[.,]\d{0,2})?)?$/.test(next)){edit(true);onChange(next);}
+    }}/>
+  </span>
+ </label>
+}
 export function BreakEven(){
  const [spend,setSpend]=useState("90000"),[margin,setMargin]=useState("60000");
- const valid=[margin,spend].every(v=>Number(v)>=.01 && Number(v)<=999999999 && Number(Number(v).toFixed(2))===Number(v));
- const count=valid?Math.ceil(Math.round(+spend*100)/Math.round(+margin*100)):0;
- const percent=valid?Math.min(100,Math.floor(100*Math.round(+margin*100)/Math.round(+spend*100))):0;
- const money=(n:number)=>"$"+n.toLocaleString("es-AR",{maximumFractionDigits:2});
- return <div className={c.easy}>
-  <label>Publicidad mensual ($)<input type="number" min=".01" max="999999999" step=".01" inputMode="decimal" value={spend} onChange={e=>setSpend(e.target.value)}/></label>
-  <label>Margen por venta ($)<input type="number" min=".01" max="999999999" step=".01" inputMode="decimal" value={margin} onChange={e=>setMargin(e.target.value)}/></label>
-  <div role="status">{valid?<>
-   <strong>{count.toLocaleString("es-AR")} {count===1?"venta":"ventas"}</strong> para cubrir la publicidad
-   <div className={c.track} aria-hidden="true"><div style={{width:Math.min(100,+margin/+spend*100)+"%"}}/></div>
-   <p>Una venta cubre {percent || "menos del 1"}% de la pauta. Con {count===1?"esa venta":count.toLocaleString("es-AR")+" ventas"} te quedan {money(Math.max(0,count*+margin- +spend))} antes de honorarios e impuestos.</p>
-  </>:<p>Ingresá importes positivos de hasta $999.999.999 con un máximo de dos decimales.</p>}</div>
-  <small>Ejemplo en pesos argentinos. Usá lo que te queda de cada venta después de cubrir el producto o servicio. El cálculo supone el mismo margen por pedido.</small>
- </div>
+ const budget=Math.round(Number(spend.replace(",","."))*100);
+ const unit=Math.round(Number(margin.replace(",","."))*100);
+ const valid=budget>0&&unit>0;
+ const count=valid?Math.ceil(budget/unit):0;
+ const total=count*unit;
+ const sales=numberAR.format(count)+(count===1?" venta":" ventas");
+ return <>
+  <div className={c.inputs}>
+   <Amount label="Publicidad mensual" value={spend} onChange={setSpend}/>
+   <Amount label="Margen por venta" value={margin} onChange={setMargin}/>
+   <small>El margen es lo que te queda por venta después de pagar el producto o prestar el servicio.</small>
+  </div>
+  <div className={c.receipt} role="status" aria-atomic="true">
+   <div className={c.sheet}>
+    <div className={c.kicker}>Tu punto de equilibrio</div>
+    {valid?<>
+     <strong>{sales}</strong>
+     <div>para cubrir la publicidad del mes</div>
+     <div className={c.track} aria-hidden="true"><div style={{width:budget/total*100+"%"}}/></div>
+     <dl>
+      <div><dt>{numberAR.format(count)} × {pesos(unit)} de margen</dt><dd>{pesos(total)}</dd></div>
+      <div><dt>Publicidad</dt><dd>− {pesos(budget)}</dd></div>
+      <div><dt>Te quedan</dt><dd>{pesos(total-budget)}</dd></div>
+     </dl>
+     <small>Antes de honorarios e impuestos. Se supone el mismo margen en cada venta.</small>
+    </>:<div>Ingresá un presupuesto y un margen mayores que cero.</div>}
+   </div>
+  </div>
+ </>
 }

@@ -768,16 +768,16 @@ export function Lab({ art }: { art: string }) {
   },[kind]);
   if (!tool) return null;
   if(kind==="ads") return (
-    <section id="prueba" className={s.lab} data-kind="ads">
+    <section id="prueba" className={s.lab} data-kind="ads" data-simple={!advanced}>
       <div className={p.wrap}>
         <div className={s.introAds}>
-          <p id="campana" className={p.label}>Simulación de campaña · Un mes</p>
-          <h2>¿Te conviene <em>la inversión?</em></h2>
+          <p id="campana" className={p.label}>Simulación de campaña · ARS</p>
+          <h2>{advanced?"¿Te conviene":"¿Cuántas ventas"} <em>{advanced?"la inversión?":"necesitás?"}</em></h2>
           <div className={ctaStyle.modes} role="group" aria-label="Tipo de cálculo">
             <button type="button" aria-pressed={!advanced} onClick={()=>setAdvanced(false)}>Estoy empezando</button>
             <button type="button" aria-pressed={advanced} onClick={()=>setAdvanced(true)}>Ya hago publicidad</button>
           </div>
-          <p><span hidden={!advanced}>Miga · Zona y oferta. Con 6 ventas, son $15.000 de pauta por pedido. Probá tus datos en «Ajustar costos y cierre».</span><span hidden={advanced}>¿Cuántas ventas necesitás para recuperar lo que invertís en Google? Probá con tu presupuesto y tu margen.</span></p>
+          <p hidden={!advanced}>Miga · Zona y oferta. Con 6 ventas, son $15.000 de pauta por pedido. Probá tus datos en «Ajustar costos y cierre».</p>
         </div>
         <div className={ctaStyle.mode} hidden={advanced}><BreakEven/></div>
         <div className={ctaStyle.mode} hidden={!advanced}>

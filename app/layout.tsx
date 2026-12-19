@@ -28,6 +28,7 @@ import "./layout-request-2026-09-02.css";
 import "./mobile-layout-request-2026-09-02.css";
 import "./desktop-button-typography.css";
 import "./icons.css";
+import IconPalette from "../components/IconPalette";
 import "./portfolio-links.css";
 import "./editorial-footer.css";
 
@@ -142,6 +143,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body id="site-root">
+        <IconPalette/>
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${GTM_CONTAINER_ID}`}

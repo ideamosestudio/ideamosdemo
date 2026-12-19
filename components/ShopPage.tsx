@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceIcon, {ShopFeature} from "./ServiceIcon";
 import { useEffect } from "react";
 import ServiceExamples from "./ServiceExamples";
 import ServiceGuide from "./ServiceGuide";
@@ -95,9 +96,9 @@ export default function ShopPage() {
         <span>Desde el cobro hasta el despacho, definimos qué tareas se pueden automatizar<br/> según tu plataforma y los sistemas que ya usás.</span>
       </header>
       <div className="shops-ecommerce-layout">
-        <div>{ecommerceBenefits.slice(0, 4).map(([title, copy]) => <article key={title}><i/><h3>{title}</h3><p>{copy}</p></article>)}</div>
+        <div>{ecommerceBenefits.slice(0, 4).map(([title, copy], index) => <article key={title}><ShopFeature index={index}/><h3>{title}</h3><p>{copy}</p></article>)}</div>
         <div className="shops-ecommerce-visual"><ManagedBackgroundVideo src={asset("/media/marketing-wilde.webm")} poster={asset("/media/marketing-wilde-poster.webp")} /></div>
-        <div>{ecommerceBenefits.slice(4).map(([title, copy]) => <article key={title}><i/><h3>{title}</h3><p>{copy}</p></article>)}</div>
+        <div>{ecommerceBenefits.slice(4).map(([title, copy], index) => <article key={title}><ShopFeature index={index+4}/><h3>{title}</h3><p>{copy}</p></article>)}</div>
       </div>
       <div className="shops-ecommerce-actions">
         <a className="orange-cta" href={WHATSAPP_URL}>QUIERO UNA TIENDA ONLINE</a>
@@ -114,7 +115,7 @@ export default function ShopPage() {
       </header>
       <div className="service-items service-benefits-grid">
         {problems.map(([title, copy], index) => <article key={title}>
-          <span className={`benefit-motion benefit-motion-${index + 1}`} aria-hidden="true"><i/><i/><i/><i/></span>
+          <span className="benefit-motion" aria-hidden="true"><ServiceIcon name={(['shop', 'brief', 'flow', 'chart'] as const)[index]??"brief"} size={56}/></span>
           <h3>{title}</h3>
           <p>{copy}</p>
         </article>)}

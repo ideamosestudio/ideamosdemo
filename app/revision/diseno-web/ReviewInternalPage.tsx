@@ -1,4 +1,5 @@
 "use client";
+import ServiceIcon from "../../../components/ServiceIcon";
 import s from "./additions.module.css";
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
@@ -216,7 +217,7 @@ export default function ReviewInternalPage({ page, additions, evidence, guideCon
           {section.items && <div className={`service-items ${section.variant === "benefits" ? "service-benefits-grid" : ""}`}>
             {section.items.map((item, index) => <article key={item.title}>
               {section.variant === "benefits"
-                ? <span className={`benefit-motion benefit-motion-${index + 1}`} aria-hidden="true"><i/><i/><i/><i/></span>
+                ? <span className="benefit-motion" aria-hidden="true"><ServiceIcon name={(['trust', 'chat', 'search', 'phone'] as const)[index]??"brief"} size={56}/></span>
                 : <i />}
               <h3>{item.title}</h3><p>{item.copy}</p>
             </article>)}

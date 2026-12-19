@@ -1,13 +1,14 @@
 // Artwork uses a 40-unit grid. Filled planes keep the same contrast on dark and light surfaces.
-const ink="#172e29", paper="#fffaf1", amber="#ff802e", sage="#b6d7c7";
+const ink="#172e29", paper="url(#ideamos-ivory)", amber="url(#ideamos-copper)", sage="url(#ideamos-mint)";
 const cross=<path d="M17 8h6v4h4v6h-4v4h-6v-4h-4v-6h4Z" fill={amber}/>;
 const check=<g><circle cx="29" cy="29" r="9" fill={amber}/><path d="m25 29 3 3 5-6" strokeWidth="2.3"/></g>;
 const calendar=<g>
   <rect x="3" y="7" width="31" height="28" rx="5" fill={sage}/>
   <rect x="3" y="4" width="31" height="28" rx="5" fill={paper}/>
   <path d="M3 14V9q0-5 5-5h21q5 0 5 5v5Z" fill={amber}/>
+  <path d="M6 9Q6 6 9 6h18" stroke="#fff3d4" strokeWidth="1"/>
   <path d="M11 2v6m15-6v6" strokeWidth="2.7"/>
-  <path d="M9 20h2m5 0h2m5 0h2M9 26h2m5 0h2"/>
+  <path d="M9 20h2m5 0h2m5 0h2M9 26h2m5 0h2m5 0h2"/>
 </g>;
 const sheet=<g><rect x="5" y="6" width="26" height="31" rx="3" fill={sage}/><rect x="8" y="3" width="26" height="31" rx="3" fill={paper}/><rect x="15" y="2" width="12" height="6" rx="2" fill={amber}/><path d="M14 14h14m-14 5h10m-10 5h6"/></g>;
 const chat=<g><path d="M13 12h20a5 5 0 0 1 5 5v11a5 5 0 0 1-5 5h-1v5l-8-5H13Z" fill={sage}/><path d="M8 4h19a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H15l-8 6v-6a5 5 0 0 1-5-5V9q0-5 6-5Z" fill={paper}/></g>;
@@ -32,5 +33,5 @@ const icons={
 };
 export type IconName=keyof typeof icons;
 export default function MedicalIcon({name,size=38}:{name:IconName;size?:number}){
-  return <svg data-medical-icon={name} aria-hidden="true" width={size} height={size} viewBox="0 0 40 40" fill="none" stroke={ink} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{flex:"none",overflow:"visible"}}>{icons[name]}</svg>;
+  return <svg data-medical-icon={name} aria-hidden="true" width={size} height={size} viewBox="0 0 40 40" fill="none" stroke={ink} strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" style={{flex:"none",overflow:"visible"}}>{icons[name]}</svg>;
 }

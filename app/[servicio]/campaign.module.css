@@ -15,46 +15,22 @@
 .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;padding:44px 0;border-bottom:1px solid #cfc5b7}
 .benefits>div{display:flex;align-items:center;gap:18px}
 .benefits svg{flex:none}
-.benefits>div,.monthly li{font:16px/1.5 Arial;color:#48443f}
-.benefits strong,.monthly strong{display:block;color:#161413;font:800 clamp(20px,1.6vw,26px)/1.15 var(--face);letter-spacing:-.025em;margin-bottom:7px}
-.monthly{padding:clamp(42px,5vw,80px) 0}
-.monthly h2{margin:18px 0 40px}
-.monthly ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:0}
-.monthly li{position:relative;padding:20px 18px 0 0;border-top:1px solid #bfa997}
-.monthly li:before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:100%;background:#ff7020}
-.monthly li span{display:block;font:600 13px "Poppins CTA",Arial;color:#a23600;margin-bottom:16px}
-.monthly strong{font-size:clamp(18px,1.5vw,22px)}
+.benefits>div{font:16px/1.5 Arial;color:#48443f}
+.benefits strong{display:block;color:#161413;font:800 clamp(20px,1.6vw,26px)/1.15 var(--face);letter-spacing:-.025em;margin-bottom:7px}
 @supports (animation-timeline:view()){
  @media(prefers-reduced-motion:no-preference){
-  .benefits svg,.monthly li:before{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  .benefits svg{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
   @keyframes rise{from{transform:translateY(8px) scale(.72);opacity:.4}}
  }
 }
 .mode:not([hidden]){display:contents}
-.modes{display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap}
-.modes button,.contact button{cursor:pointer;padding:0;border:none;background:none;font:800 16px/1.3 var(--face);text-align:left;color:#181614;min-height:44px}
-.modes button{border-bottom:2px solid #d6cec7}
-.modes button[aria-pressed=true]{border-color:#ff7123;color:#9e3700}
-.easy{display:grid;grid-template-columns:1fr 1fr;gap:20px;min-width:0;color:#191511}
-.easy label{min-width:0;font:800 16px/1.4 var(--face)}
-.easy label input{display:block;font:600 21px/1.5 Arial;color:#241810;background:white;width:100%;min-width:0;border:1px solid #938d87;border-radius:8px;padding:9px 12px;margin-top:8px}
-.easy>div,.easy small{grid-column:1/-1}
-.easy>div{border-block:1px solid #d1bba8;padding:18px 0;font:18px/1.4 Arial}
-.easy strong{display:block;color:#b13b00;font:800 clamp(34px,3.8vw,60px)/1.15 var(--face);letter-spacing:-.04em;overflow-wrap:anywhere}
-.easy small,.easy>div p{font:15px/1.45 Arial;color:#50463e;margin:0}
-.track{height:10px;background:#e9e0d8;margin:18px 0;border-radius:8px}
-.track div{height:100%;background:linear-gradient(90deg,#ff8535,#d84800);border-radius:inherit}
-@media(prefers-reduced-motion:no-preference){.track div{transition:width .45s ease}}
+.contact button{cursor:pointer;padding:0;border:none;background:none;font:800 16px/1.3 var(--face);text-align:left;color:#181614;min-height:44px}
 .contact>div{display:grid;max-width:440px;margin-bottom:22px}
 .contact button{display:flex;gap:12px;align-items:center;border-bottom:1px solid #30190045;padding:10px 0}
 .contact button:before{content:"";border-radius:50%;border:1px solid currentColor;width:15px;height:15px;flex:none}
 .contact button[aria-pressed=true]:before{background:#171310;box-shadow:inset 0 0 0 3px #ff892e}
 .contact a{background:#161310;border-radius:36px;padding:14px 24px;color:white}
 @media(max-width:1050px){
- .monthly ol{grid-template-columns:1fr}
- .monthly li{padding:0 0 22px 30px;border:0;border-left:1px solid #bfa997}
- .monthly li:before{left:-5px;top:5px}
- .monthly li span{float:left;margin:2px 12px 0 0}
  .benefits>div{flex-direction:column;align-items:flex-start}
 }
 @media(max-width:760px){
@@ -62,10 +38,74 @@
  .benefits>div{flex-direction:row;align-items:center}
  .movie{align-self:center;padding:9px 6px 9px 12px}
  .movie>div>div{font-size:14px;gap:8px}
- .easy{gap:12px}
- .easy label{font-size:14px;display:flex;flex-direction:column;justify-content:space-between}
- .modes{gap:10px}
- .modes button{font-size:14px;flex:1}
 }
-:global(#site-root) .monthly h2{margin:18px 0 42px}
-:global(#site-root) main .monthly{padding-block:clamp(42px,4.6vw,72px)}
+
+.modes{display:inline-flex;padding:4px;border-radius:32px;background:#e9e4dc;max-width:100%}
+.modes button{font:600 11px/1.35 "Poppins CTA",Arial,sans-serif;text-transform:uppercase;letter-spacing:.7px;cursor:pointer;border:none;color:#453f38;padding:10px 18px;min-height:42px;background:transparent;border-radius:28px}
+.modes button[aria-pressed=true]{color:#fff;background:#1b1816}
+.modes button:hover:not([aria-pressed=true]){color:#9b3400}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;grid-column:1;max-width:495px}
+:global(#site-root) .inputs label{display:flex;flex-direction:column;justify-content:space-between;gap:8px;font:800 16px/1.3 var(--face);margin:0;color:#211d19}
+.inputs label span{display:flex;align-items:center;padding:0 14px;background:#fff;border:1px solid #c5bcb0;border-radius:10px;color:#9c3d0c;font:20px Arial}
+.inputs label span:focus-within{outline:2px solid #bc4700;outline-offset:2px}
+:global(#site-root) .inputs label input{border:0;outline:none;box-shadow:none;color:#1a1713;background:transparent;min-width:0;width:100%;padding:12px 0 12px 7px;margin:0;font:800 clamp(18px,1.75vw,25px)/1.35 var(--face)}
+.inputs small,.sheet small{display:block;font:15px/1.45 Arial;color:#554e47;grid-column:1/-1;text-wrap:pretty}
+.receipt{grid-column:2;grid-row:1/3;align-self:center;filter:drop-shadow(0 14px 18px #49240014);min-width:0}
+.sheet{padding:clamp(24px,2.5vw,42px) clamp(24px,3vw,48px) 38px;background:#fff;border-top:4px solid #ff711c;color:#1a1715;font:17px/1.45 Arial;mask:linear-gradient(black 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from 135deg at top,black 90deg,transparent 0) bottom/16px 8px repeat-x}
+.kicker{font:600 11px/1.4 "Poppins CTA",Arial;letter-spacing:1.7px;text-transform:uppercase;color:#8f380b;margin-bottom:10px}
+.sheet strong{display:block;font:800 clamp(38px,4.4vw,64px)/1.08 var(--face);letter-spacing:-.045em;overflow-wrap:anywhere}
+.track{margin:22px 0 18px;background:#27221e;height:12px;border-radius:6px;overflow:hidden}
+.track div{height:100%;background:#ff741d}
+@media(prefers-reduced-motion:no-preference){.track div{transition:width .35s ease}}
+.sheet dl,.sheet dd{margin:0}
+.sheet dl div{display:flex;justify-content:space-between;gap:5px 14px;flex-wrap:wrap;padding:4px 0;align-items:baseline}
+.sheet dl dd{font:800 19px/1.3 var(--face);font-variant-numeric:tabular-nums;margin-left:auto}
+.sheet dl div:nth-child(2) dd{color:#ad3d00}
+.sheet dl div:last-child{border-top:1px dashed #b4a594;margin:12px 0 8px;padding-top:14px;font:800 21px var(--face)}
+.sheet dl div:last-child dd{font-size:clamp(24px,2vw,32px)}
+.sheet small{font-size:14px}
+:global(#site-root) main section[data-simple=true]{background:radial-gradient(ellipse at 83% 45%,#ffdbb8,transparent 49%),#f6f2eb;padding-block:clamp(42px,4vw,70px);border-block:1px solid #e6ded3}
+@media(max-width:850px){
+ .receipt{grid-column:1;grid-row:auto}
+ .inputs{max-width:none}
+ .modes button{flex:1;padding-inline:12px}
+ .sheet{padding:24px 20px 32px;font-size:16px}
+ .inputs{gap:12px}
+ .inputs label span{padding:0 8px}
+ :global(#site-root) .inputs label{font-size:15px}
+ .sheet dl dd{font-size:17px}
+}
+
+:global(#site-root) main .monthly{padding-block:clamp(48px,5vw,84px);scroll-margin-top:70px}
+:global(#site-root) .monthly h2{margin:18px 0 clamp(30px,3vw,56px);text-wrap:balance}
+.monthly ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(24px,3vw,54px);list-style:none;padding:0;margin:0}
+.monthly li{position:relative;font:16px/1.5 Arial;color:#4a423a;text-wrap:pretty}
+.monthly li strong{display:block;margin-bottom:10px;font:800 clamp(20px,1.68vw,26px)/1.15 var(--face);letter-spacing:-.035em;color:#191613}
+.monthly svg{display:block;margin:0 0 18px -8px}
+.monthly li:not(:last-child):after{content:"";position:absolute;left:104px;top:34px;right:-1vw;height:1px;background:repeating-linear-gradient(90deg,#b59c84 0 4px,transparent 4px 10px)}
+.monthly li:not(:last-child):before{content:"";position:absolute;right:-1vw;top:30px;width:8px;height:8px;border:solid #bf4800;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+@media(prefers-reduced-motion:no-preference){
+ .monthly svg{transition:transform .3s ease}
+ .monthly li:hover svg{transform:translateY(-5px) rotate(-4deg)}
+}
+@media(max-width:1080px){
+ .monthly ol{grid-template-columns:1fr;gap:0}
+ .monthly li{display:grid;grid-template-columns:76px 1fr;gap:20px;align-items:center;padding-block:19px;border-top:1px solid #ded5ca}
+ .monthly li strong{margin-bottom:5px}
+ .monthly svg{width:100%;height:auto;margin:0}
+ .monthly li:after,.monthly li:before{display:none}
+}
+@media(max-width:550px){
+ .monthly li{grid-template-columns:54px 1fr;gap:14px}
+}
+.sheet dl div:not(:first-child) dt:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;background:#ff741d}
+.sheet dl div:last-child dt:before{background:#27221e}
+@media(max-width:850px){
+ :global(#site-root) .monthly :is(h2,li,li div,li strong){text-align:left!important}
+ :global(#site-root) .monthly>span{justify-content:start}
+ :global(#site-root) main section[data-simple=true]{padding-block:32px}
+ .sheet{padding:18px 16px 26px}
+ .sheet small,.inputs small{font-size:13px}
+ .track{margin:14px 0}
+ .sheet dl div:last-child{margin:8px 0;padding-top:8px}
+}

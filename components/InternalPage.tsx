@@ -1,5 +1,6 @@
 "use client";
 
+import ServiceIcon from "./ServiceIcon";
 import { Fragment, useEffect, useState } from "react";
 import ManagedBackgroundVideo from "../app/components/ManagedBackgroundVideo";
 import { DarkGridBackground, HeroChrome, HomeClosingSections } from "./SharedHomeSections";
@@ -183,7 +184,7 @@ export default function InternalPage({ page }: { page: ServicePage }) {
           {section.items && <div className={`service-items ${section.variant === "benefits" ? "service-benefits-grid" : ""}`}>
             {section.items.map((item, index) => <article key={item.title}>
               {section.variant === "benefits"
-                ? <span className={`benefit-motion benefit-motion-${index + 1}`} aria-hidden="true"><i/><i/><i/><i/></span>
+                ? <span className="benefit-motion" aria-hidden="true"><ServiceIcon name={(['home', 'layers', 'catalog', 'trust'] as const)[index]??"brief"} size={56}/></span>
                 : <i />}
               <h3>{item.title}</h3><p>{item.copy}</p>
             </article>)}

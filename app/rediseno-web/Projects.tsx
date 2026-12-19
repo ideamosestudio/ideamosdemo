@@ -5,7 +5,7 @@ import {measure} from "../diseno-web-industrial/Journey";
 import BudgetDetail from "./BudgetDetail";
 import s from "./page.module.css";
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
-const orange="#ff711c", paper="#fffaf4", shade="#ffdcc0";
+const orange="url(#ideamos-copper)", paper="url(#ideamos-ivory)", shade="url(#ideamos-steel)";
 const drawings=[
  <g key="design">
    <path fill={shade} d="M4 23 19 16 36 23 36 27 21 35 4 28Z"/>

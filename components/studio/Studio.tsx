@@ -51,6 +51,7 @@ function medicalOption(label:string, index:number, option:string):IconName {
   return (["help","time","appointment","list"] as const)[index] ?? "time";
 }
 function ResultIcon({name}:{name:keyof typeof symbols}){
+  if(name!=="close")return <MedicalIcon name={name} size={22}/>;
   return <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none"><path d={symbols[name]}/></svg>
 }
 const path = (id: string, large = true) =>
@@ -525,44 +526,8 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                     }}
                   >
                     {topic==="salud" && service==="salud" ? <MedicalIcon name={medicalOption(current.label,i,option)} size={34}/> :
-                     (editorial||guided||commercialCopy[context]) ?
                        option===unsure||option==="A definir"||option==="No lo sé"? <MedicalIcon name="help" size={32}/>:
-                       current.label===timing[0]? <MedicalIcon name="time" size={32}/>:<ServiceIcon name={optionArt(option)} size={32}/>
-                     : <svg
-                      width="32"
-                      height="26"
-                      viewBox="0 0 36 28"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      aria-hidden="true"
-                    >
-                      {option === unsure || option === "A definir" || option === "No lo sé" ? (
-                        <path d="M12 9a6 6 0 1 1 9 5q-3 1-3 5m0 3v2" />
-                      ) : current.label === timing[0] ? (
-                        <>
-                          <rect x="4" y="5" width="28" height="20" rx="3" />
-                          <path d="M4 11h28M11 2v6m14-6v6" />
-                          <path stroke="#ef6212" d={"M9 18h" + i * 5} />
-                        </>
-                      ) : (
-                        <>
-                          <rect x="2" y="3" width="32" height="22" rx="3" />
-                          <path d="M2 9h32" />
-                          {Array.from({ length: i + 1 }, (_, j) => (
-                            <rect
-                              key={j}
-                              fill={j === i ? "#ff701d" : "currentColor"}
-                              stroke="none"
-                              x={6 + (25 * j) / (i + 1)}
-                              y="13"
-                              width={24 / (i + 1) - 1}
-                              height="8"
-                            />
-                          ))}
-                        </>
-                      )}
-                    </svg>}
+                       current.label===timing[0]? <MedicalIcon name="time" size={32}/>:<ServiceIcon name={optionArt(option)} size={32}/>}
                     {option}
                   </button>
                 ))}
