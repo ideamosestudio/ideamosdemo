@@ -1,4 +1,5 @@
 import Directory from "./Directory";
+import "../cover-style.css";
 import {studies} from "../../lib/editions";
 import ManagedBackgroundVideo from "../components/ManagedBackgroundVideo";
 import { HeroChrome, HomeAdvisorySection, HomeClosingSections } from "../../components/SharedHomeSections";

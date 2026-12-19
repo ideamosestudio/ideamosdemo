@@ -1,6 +1,6 @@
 .page{--fire:#ff792e;--paper:#f7f5f0}
 .hero,.campaign{background:#101010;color:white}
-.layout,.inner{width:min(86%,1230px);margin:auto}
+.layout{width:min(86%,1230px);margin:auto}
 .layout{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
 .tag{font:800 12px/1.4 var(--face);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:14px}
 .tag:before{content:"";width:32px;height:3px;background:var(--fire)}
@@ -23,9 +23,6 @@
 }
 .service{background:#f6f1ea}
 .page .service h2,.page .campaign h2{margin:22px 0 0;font-size:clamp(40px,4.1vw,68px)}
-.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:clamp(40px,4.5vw,70px)}
-.page .columns h3{font-size:clamp(23px,2vw,30px);margin:18px 0 12px}
-.page .columns p{font:17px/1.54 Arial;color:#46433e}
 .page .campaign{background:radial-gradient(ellipse at 85% 0%,#472711,transparent 56%),#101010}
 .campaign strong{color:#ff9d60}
 .sheet{padding:clamp(24px,3vw,48px);background:#fffaf309;border:1px solid #fff3;border-radius:22px}
@@ -51,11 +48,8 @@
 .page section[id=contacto-servicio] a[href*="wa.me"]{background:#121212;color:white}
 @media(max-width:960px){
 .layout{grid-template-columns:100%;gap:44px;max-width:620px}
-.columns{gap:26px}
 }
 @media(max-width:760px){
-.columns{grid-template-columns:100%;gap:28px}
-.columns svg{margin:auto}
 .tag{justify-content:center;font-size:11px}
 .page .hero :is(h1,p){text-align:center}
 .page .hero p{font-size:16px}
@@ -173,14 +167,6 @@
 }
 
 /* De la búsqueda a la venta */
-.columns{margin-top:36px;gap:4%}
-.sculpture{width:min(100%,246px);aspect-ratio:1.15;overflow:hidden;position:relative;margin:auto;mask-image:linear-gradient(90deg,transparent,#000 8% 92%,transparent),linear-gradient(transparent,#000 10% 90%,transparent);mask-composite:intersect}
-:global(#site-root) .sculpture img{position:absolute;display:block;width:300%;height:auto;max-width:none!important;top:-8%;left:0}
-:global(#site-root) .columns>div:nth-child(2) img{left:-100%}
-:global(#site-root) .columns>div:nth-child(3) img{left:-200%}
-.page .columns h3{border-top:1px solid #bfb7ac;padding-top:24px;position:relative;margin-top:22px}
-.columns h3:before{content:"";position:absolute;left:0;top:-2px;width:36px;height:3px;background:#ff721e}
-.page .columns p{line-height:1.56}
 .sheet dt small{display:block;font:15px/1.4 Arial;color:#d5c7bf;margin-top:4px}
 .sheet dl dt{font:800 clamp(17px,1.45vw,22px)/1.25 var(--face)}
 .sheet dl div{padding:18px 0}
@@ -192,18 +178,12 @@
 .page>details[data-deeper]>summary:hover{background:#fff2e8}
 .page section[id=contacto-servicio]{background:radial-gradient(ellipse at 95% 5%,#ffd4a577,transparent 48%),linear-gradient(110deg,#ff751e,#ffa365)}
 @media(prefers-reduced-motion:no-preference){
-.sculpture{transition:translate .4s ease}
-.columns>div:hover .sculpture{translate:0 -7px}
 @supports(animation-timeline:view()){
 .sheet dl div:after{animation:adsDraw linear both;animation-timeline:view();animation-range:entry 0% entry 35%;transform-origin:left}
 @keyframes adsDraw{from{transform:scaleX(0)}}
 }
 }
 @media(max-width:760px){
-.columns{gap:34px}
-.sculpture{width:175px}
-.page .columns h3{padding-top:18px;margin:12px 0}
-.columns h3:before{left:calc(50% - 18px)}
 .sheet dt small{font-size:14px}
 .page section[id=contacto-servicio]{background:linear-gradient(110deg,#ff751e,#ffa365)}
 }
@@ -226,4 +206,33 @@
 .answers dt{position:relative;font-size:18px}
 .answers dt svg{position:absolute;left:-42px;top:0}
 .answers dd{margin:6px 0 0}
+}
+.feature{width:min(86%,1240px);margin:auto;display:grid;grid-template-columns:42% 50%;column-gap:8%;align-items:center}
+.documentary{margin:0;position:relative;grid-area:1/1/3/2;align-self:stretch;isolation:isolate;background:#242220}
+.documentary img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 36%;z-index:-1}
+.documentary figcaption{position:absolute;bottom:0;left:0;width:100%;padding:28% 7% 8%;background:linear-gradient(transparent,#090909f2);color:white;font:clamp(25px,2.5vw,39px)/1.1 Georgia,serif;text-wrap:balance}
+.documentary figcaption span{display:block;font:800 11px var(--face);text-transform:uppercase;letter-spacing:.16em;color:#ff975a;margin-bottom:12px}
+.page .feature h2{margin:22px 0 32px;font-size:clamp(40px,4.3vw,70px);max-width:16ch}
+.steps>div{display:flex;gap:24px;border-top:1px solid #c7bfb6;padding:24px 0}
+.steps>div:last-child{padding-bottom:0}
+.page .steps h3{margin:0 0 8px;font-size:clamp(22px,2vw,30px)}
+.page .steps p{font:17px/1.52 Arial;color:#413d38}
+.page .sheet{background:none;border:0;border-top:2px solid var(--fire);border-radius:0;padding:26px 0 0}
+.page .sheet .total{margin:0;border-top:1px solid #ffffff40;background:transparent;color:white;padding:24px 0 0;border-radius:0}
+.page .sheet .total strong{color:#ff883a}
+.page .guide{border-radius:0;box-shadow:none}
+.page .answers{padding:18px 0;border:0;border-radius:0;background:none}
+.page section[id=contacto-servicio]{background:#ff7b31}
+@media(max-width:850px){
+.feature{grid-template-columns:100%;max-width:600px}
+.featureHeading{order:0}
+.documentary{grid-area:auto;aspect-ratio:1.25;margin-bottom:28px}
+:global(#site-root) .documentary img{max-width:100%!important;object-position:50% 28%}
+.documentary figcaption{font-size:24px}
+.page .feature h2{margin:16px auto 28px;text-align:center}
+.feature .tag{justify-content:center}
+.steps>div{gap:15px}
+.steps svg{width:31px;height:31px}
+:global(#site-root) .page .steps :is(h3,p){text-align:left!important;margin-inline:0!important}
+.page .steps p{font-size:16px}
 }

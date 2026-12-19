@@ -1,0 +1,10 @@
+#site-root main:not(.shops-page) .light-grid-frame{background-color:#f8f6f1;background-image:none}
+#site-root main:not(.shops-page) :is(.tech-frame,.data-line){display:none}
+#site-root main:not(.shops-page) :is(.service-faq__item,.blog-card-image,.contact-form){border-radius:5px;box-shadow:none}
+@media(min-width:960px){
+ #site-root main:is(.internal-page:not(.shops-page),.portfolio-page) .hero-center{width:min(86%,1230px)!important;max-width:1230px!important;text-align:left!important;align-items:flex-start!important;margin-inline:auto!important}
+ #site-root main:is(.internal-page:not(.shops-page),.portfolio-page) .hero-center :is(h1,.hero-copy,.hero-actions,.availability){margin-inline:0!important;text-align:left!important;justify-content:flex-start!important}
+ #site-root main:is(.internal-page:not(.shops-page),.portfolio-page) .hero-center h1{font-size:clamp(58px,5.8vw,104px)!important;line-height:1.01!important;letter-spacing:-.045em!important;max-width:16ch!important}
+ #site-root main:is(.internal-page:not(.shops-page),.portfolio-page) .hero-overlay{background:linear-gradient(90deg,#080706f2, #0a0907bb 42%,#08070633)!important}
+ #site-root main:is(.internal-page:not(.shops-page),.portfolio-page) .hero-copy{max-width:54ch!important;line-height:1.55!important}
+}

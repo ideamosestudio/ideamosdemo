@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "../cover-style.css";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import ManagedBackgroundVideo from "../components/ManagedBackgroundVideo";

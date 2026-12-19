@@ -1,4 +1,5 @@
 import MarketingDigitalPage from "../../components/MarketingDigitalPage";
+import "../cover-style.css";
 import PageStructuredData from "../../components/PageStructuredData";
 import { createPageMetadata } from "../../lib/seo";
 import "./marketing.css";

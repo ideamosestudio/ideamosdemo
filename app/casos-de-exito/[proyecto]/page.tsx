@@ -1,4 +1,5 @@
 import LandingSignals from "../../../components/LandingSignals";
+import "../../house-style.css";
 import {WHATSAPP_NUMBER} from "../../../lib/whatsapp";
 import Reveal from "../../../components/Reveal";
 import {CaseAngle,CaseInvite} from "../../../components/CaseAngle";

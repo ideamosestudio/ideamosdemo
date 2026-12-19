@@ -1,4 +1,5 @@
 import PosicionamientoWebPage from "../../components/PosicionamientoWebPage";
+import "../cover-style.css";
 import PageStructuredData from "../../components/PageStructuredData";
 import { createPageMetadata } from "../../lib/seo";
 import "./posicionamiento.css";

@@ -1,4 +1,5 @@
 import ServiceIcon from "../../components/ServiceIcon";
+import "../house-style.css";
 import workshopStyle from "../../components/workshop-service.module.css";
 import Workshop from "../../components/Workshop";
 import Motion from "./Motion";

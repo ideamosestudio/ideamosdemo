@@ -1,0 +1,17 @@
+/* Shared editorial typography and rules */
+#site-root main :is(h1,h2,h3,h4) :is(i,em){font-style:normal!important}
+#site-root main :is(h1,h2){text-wrap:balance}
+#site-root main[data-landing]>details[data-deeper]>summary{padding-block:clamp(24px,2.6vw,40px)!important;line-height:1.22!important;letter-spacing:-.025em}
+#site-root main[data-landing]>details[data-deeper][open]>summary{border-bottom:2px solid #fa7023}
+#site-root main[data-landing] [data-faq-panel] details{border-radius:0;box-shadow:none;border-bottom:1px solid #8b817d66}
+#site-root main[data-landing] [data-faq-panel] details>summary{padding-block:22px;line-height:1.32}
+#site-root main[data-landing] [data-faq-panel] details p{line-height:1.65}
+#site-root main[data-project] header h1{letter-spacing:-.045em;line-height:1.02}
+#site-root main[data-project]>dl{border-top:2px solid var(--accent,#ff7221);padding-block:clamp(32px,4vw,72px)}
+#site-root main[data-project]>dl dt{letter-spacing:.13em;text-transform:uppercase}
+#site-root main[data-project]>article p{line-height:1.7}
+@media(min-width:960px){
+ #site-root main[data-sector] #hero :is(h1,p){text-wrap:balance}
+ #site-root main[data-service]:not([data-service=woocommerce])>header h1{letter-spacing:-.045em}
+ #site-root main[data-landing] :is(#proyectos,#caso,#demo,#migracion,#revision){padding-block:clamp(88px,8vw,144px)}
+}

@@ -1,4 +1,5 @@
 import ServiceIcon from "../../../components/ServiceIcon";
+import "../../house-style.css";
 import Inquiry from "./Inquiry";
 import Depth from "../../../components/Depth";
 import LandingSignals from "../../../components/LandingSignals";

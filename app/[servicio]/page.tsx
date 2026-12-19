@@ -1,4 +1,5 @@
 import {AdsHero,AdsOverview,AdsQuestions} from "./Ads";
+import "../house-style.css";
 import ads from "./ads.module.css";
 import Depth from "../../components/Depth";
 import Shop from "./Shop";

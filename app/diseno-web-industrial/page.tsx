@@ -1,4 +1,5 @@
 import ServiceIcon from "../../components/ServiceIcon";
+import "../house-style.css";
 import LandingSignals from "../../components/LandingSignals";
 import More from "../../components/More";
 import workshopStyle from "../../components/workshop-service.module.css";

@@ -1,3 +1,4 @@
+import Street from "./Street";
 import {answers} from "../../lib/adsQuestions";
 import CoverDemo from "./CoverDemo";
 import ServiceIcon from "../../components/ServiceIcon";
@@ -12,7 +13,7 @@ export function AdsHero(){
         <h1><span className={a.tag}>Agencia de Google Ads</span>Que te encuentren <span>cuando te buscan.</span></h1>
         <p>Podés tener la mejor vidriera de la cuadra. Si nadie pasa por la puerta, ¿quién entra?</p>
         <p>Con Google Ads mostramos tu negocio a quienes buscan lo que vendés en tu zona. Después medimos qué consultas terminan en ventas.</p>
-        <div className={a.actions}><a href="#propuesta-inicial">Planificar mi campaña</a><a href="#prueba">Estimar el costo</a></div>
+        <div className={a.actions}><a href="#propuesta-inicial">Planificar mi campaña</a><a href="#cuadra">Probar con mi negocio</a></div>
       </div>
       <div className={a.window}>
         <div className={a.query} aria-hidden="true">
@@ -33,12 +34,20 @@ const services=[
 
 export function AdsOverview(){
   return <>
+    <Street/>
     <section className={a.service} id="gestion">
-      <div className={a.inner}>
-        <span className={a.tag}>Gestión de campañas</span>
-        <h2>¿Qué hacemos con tu inversión?</h2>
-        <div className={a.columns}>{services.map(([icon,title,copy])=><div key={icon}>
-          <div className={a.sculpture} aria-hidden="true"><img src={path+"/media/portadas/recorrido-ads.webp"} width="2172" height="724" loading="lazy" alt=""/></div><h3>{title}</h3><p>{copy}</p>
+      <div className={a.feature}>
+        <div className={a.featureHeading}>
+          <span className={a.tag}>Gestión de campañas</span>
+          <h2>¿Qué hacemos con tu inversión?</h2>
+        </div>
+        <figure className={a.documentary}>
+          <img src={path+"/media/portadas/oficio-ads.webp"} width="1122" height="1402" loading="lazy" alt="Técnico revisando una caldera"/>
+          <figcaption><span>Ejemplo de búsqueda</span>“Service de calderas en Belgrano”</figcaption>
+        </figure>
+        <div className={a.steps}>{services.map(([icon,title,copy])=><div key={icon}>
+          <ServiceIcon name={icon} size={39}/>
+          <div><h3>{title}</h3><p>{copy}</p></div>
         </div>)}</div>
       </div>
     </section>

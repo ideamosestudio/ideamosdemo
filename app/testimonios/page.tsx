@@ -1,4 +1,5 @@
 import TestimonialsPage from "../../components/TestimonialsPage";
+import "../cover-style.css";
 import PageStructuredData from "../../components/PageStructuredData";
 import { createPageMetadata } from "../../lib/seo";
 import "./testimonios.css";

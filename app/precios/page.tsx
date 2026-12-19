@@ -1,4 +1,5 @@
 "use client";
+import "../house-style.css";
 
 import Depth from "../../components/Depth";
 import PlanIcon from "./PlanIcon";
