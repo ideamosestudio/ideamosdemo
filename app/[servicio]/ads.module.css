@@ -337,22 +337,25 @@
  .documentary figcaption{padding:25% 9% 7%}
 }
 .examples{scroll-margin-top:165px;padding:8px 0 42px}
-.examples .tag{margin-bottom:24px}
-.examples dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
-.examples dl>div{display:grid;grid-template-rows:subgrid;grid-row:span 3;gap:12px}
-.page .examples dt{font:800 clamp(23px,1.85vw,29px)/1.1 var(--face);letter-spacing:-.03em;margin:0}
-.page .examples dd{font:16px/1.5 Arial;color:#413e39}
-.page .examples dd:last-child{padding-top:16px;margin-top:6px;border-top:1px solid #cdc7be;color:#1a1816}
+.examples .tag{margin:12px 0 14px}
+.formatTitle{display:block;font:800 clamp(28px,3vw,46px)/1.07 var(--face);letter-spacing:-.04em;margin-bottom:32px}
+.medium{display:flex;align-items:center;gap:10px}
+.medium svg{flex:none}
+.examples dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.examples dl>div{display:grid;grid-template-rows:subgrid;grid-row:span 3;gap:14px}
+.page .examples dt{font:800 clamp(21px,1.76vw,27px)/1.1 var(--face);letter-spacing:-.03em;margin:0}
+.page .examples dd{font:16px/1.5 Arial;color:#413e39;margin:0 8% 0 0}
+.page .examples dd:last-child{padding-top:14px;margin-top:4px;border-top:1px solid #cdc7be;color:#1a1816}
 .examples dd b{display:block;font:800 11px/1.4 var(--face);letter-spacing:.12em;text-transform:uppercase;color:#a83f00;margin-bottom:6px}
-.mock{display:flex;position:relative;isolation:isolate;align-items:center;overflow:hidden;height:clamp(154px,12vw,185px);margin-bottom:24px;background:#f3eade;letter-spacing:0;font:14px/1.35 Arial}
+.mock{display:flex;position:relative;isolation:isolate;align-items:center;overflow:hidden;height:clamp(174px,14vw,216px);margin-bottom:26px;background:#f3eade;letter-spacing:0;font:14px/1.35 Arial}
 :global(#site-root) .examples .mock img{display:block;position:absolute;z-index:-2;max-width:none!important;width:300%;height:auto;left:-100%;top:50%;transform:translateY(-50%);pointer-events:none}
-:global(#site-root) .examples dl>div:nth-child(2) img{width:174%;left:0;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,black 15%,transparent 33.3%)}
+:global(#site-root) .examples dl>div:nth-child(2) img{width:200%;left:-6%;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 17% 54% at 16% 50%,black 48%,transparent 99%)}
 :global(#site-root) .examples dl>div:nth-child(4) img{left:-200%}
 .result{display:grid;gap:3px;width:100%;padding:14px 6%;color:#38352e;font-size:13px}
 .result span:first-child{display:flex;align-items:center;gap:7px;background:white;padding:8px 10px;margin-bottom:8px;border-radius:22px}
 .result small{font-weight:bold}
 .result b{color:#1a4296;font-size:16px}
-.product{margin-left:56%;font-size:14px;padding-right:8px}
+.product{margin-left:59%;font-size:14px;padding-right:8px}
 .product b{display:block;font:800 22px var(--face);margin:5px 0}
 .banner{background:linear-gradient(90deg,#1e0c01eb,transparent);width:100%;height:100%;display:flex;justify-content:center;flex-direction:column;padding:7%;color:white;font:800 22px/1.04 var(--face)}
 .banner small{font:14px Arial;margin-top:12px}
@@ -370,4 +373,20 @@
  .examples .tag{line-height:1.6;justify-content:flex-start}
  .mock{margin-bottom:19px;height:clamp(158px,50vw,226px)}
  :global(#site-root) .page .examples :is(span,b,small){text-align:left!important}
+}
+.examples dl>div:first-child .mock{border-radius:18px 0 0 18px;background:linear-gradient(110deg,#e7dbcd,#f3eade)}
+.examples dl>div:last-child .mock{border-radius:0 18px 18px 0}
+.examples dl>div:nth-child(2) .mock{background:linear-gradient(90deg,#f3eade,#f6e5cf)}
+.examples dl>div:nth-child(3) .mock{background:#2c1105}
+.examples dl>div:nth-child(4) .mock{background:#30190b}
+.examples dl>div:nth-child(3) img{mask-image:linear-gradient(90deg,black 92%,transparent)}
+.examples dl>div:last-child img{mask-image:linear-gradient(90deg,transparent,black 9%)}
+@media(max-width:1120px){
+ .examples dl>div:nth-child(odd) .mock{border-radius:16px 0 0 16px}
+ .examples dl>div:nth-child(even) .mock{border-radius:0 16px 16px 0}
+}
+@media(max-width:640px){
+ .examples dl>div:nth-child(n) .mock{border-radius:16px}
+ :global(#site-root) .page .examples :is(dt,dd){text-align:left!important;margin-right:0}
+ .page .examples dd:last-child{display:flex;gap:14px;align-items:baseline}
 }

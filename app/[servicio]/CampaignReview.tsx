@@ -5,7 +5,7 @@ import s from "./lab.module.css";
 const checks = [
   [
     "¿Podés identificar qué búsquedas pagaste?",
-    "Revisá los términos de búsqueda. Separá los que describen tu servicio de las búsquedas de empleo, cursos o reparaciones que no ofrecés.",
+    "Abrí el informe de términos de búsqueda en Google Ads. Excluí búsquedas de empleo o cursos si no los ofrecés.",
   ],
   [
     "¿Las consultas llegan de zonas que atendés?",
@@ -23,22 +23,30 @@ const checks = [
 export default function CampaignReview() {
   const [done, set] = useState<boolean[]>(checks.map(() => false));
   const index = done.indexOf(false);
+  const count = done.filter(Boolean).length;
   return (
-    <details data-review="" className={s.checkup}>
+    <details id="revision-campanas" data-review="" className={s.checkup}>
       <summary>¿Ya tenés campañas? Revisá qué estás pagando</summary>
-      <p>Marcá lo que ya podés comprobar en tu cuenta y en tus registros de ventas.</p>
-      {checks.map(([q], i) => (
-        <label key={q}>
-          <input type="checkbox" checked={done[i]} onChange={() => set(done.map((v, n) => (n === i ? !v : v)))} />
-          {q}
-        </label>
-      ))}
-      <output>
-        {index < 0
-          ? "Ya podés comparar la rentabilidad por servicio. Empezá por las campañas que más inversión consumen."
-          : checks[index][1]}
-      </output>
-      <a href="#propuesta">Consultar por mis campañas</a>
+      <div className={s.audit}>
+        <div className={s.questions}>
+          <div>Marcá lo que ya podés comprobar en tu cuenta y en tus ventas.</div>
+          {checks.map(([q], i) => (
+            <label key={q}>
+              <input type="checkbox" checked={done[i]} onChange={() => set(done.map((v, n) => (n === i ? !v : v)))} />
+              {q}
+            </label>
+          ))}
+        </div>
+        <div className={s.advice}>
+          <output>
+            <strong>{count} de {checks.length}</strong> puntos verificados
+            <span className={s.meter} aria-hidden="true">{checks.map(([q],i)=><i key={q} data-filled={i<count}/>)}</span>
+            <b>{index < 0 ? "Siguiente paso" : "Por revisar · "+["Búsquedas","Zonas","WhatsApp","Margen"][index]}</b>
+            {index < 0 ? "Compará el margen por servicio. Empezá por la campaña que más inversión consume." : checks[index][1]}
+          </output>
+          <a href="#propuesta">Consultar por mis campañas <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 15 15 3M4 3h11v11"/></svg></a>
+        </div>
+      </div>
     </details>
   );
 }
