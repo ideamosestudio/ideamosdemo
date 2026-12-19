@@ -1,3 +1,4 @@
+import ServiceIcon from "../../components/ServiceIcon";
 import workshopStyle from "../../components/workshop-service.module.css";
 import Workshop from "../../components/Workshop";
 import Motion from "./Motion";
@@ -22,13 +23,19 @@ const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
 const title="Rediseño de Páginas Web en Argentina | Ideamos";
 const description="¿Tu web quedó desactualizada o recibe pocas consultas? Rediseñamos tu sitio para ayudarte a vender más y cuidar tu posición en Google. Pedí presupuesto.";
 export const metadata=createPageMetadata({title,description,path,image:"/media/rediseno/social.jpg",imageAlt:"Rediseño web de Ideamos"});
+function FaqArrow(){
+  return <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 16 16 4M5 4h11v11"/>
+  </svg>
+}
+const faqIcons=["brief","layers","flow","search","home","shop"] as const;
 const faq=[
- ["¿Cuánto cuesta rediseñar una página web en Argentina?","Depende de qué se pueda conservar. Para darte un precio en pesos, revisamos tu web, cuántas páginas hay que cambiar y qué funciones necesitás. El presupuesto detalla qué incluye cada etapa y cuánto cuesta."],
- ["¿Conviene actualizar mi página web o hacerla de nuevo?","Si tus clientes encuentran lo que buscan y pueden contactarte, quizás alcance con renovar la portada o los textos. Si el sitio falla en el celular o ya no te permite publicar productos, evaluamos un rediseño integral."],
- ["¿Cuánto tarda el rediseño y qué pasa mientras tanto?","Tu sitio sigue publicado mientras trabajamos en una versión de prueba. Antes de arrancar acordamos las entregas y la fecha de publicación según las secciones, los contenidos y las conexiones que haya que probar."],
- ["¿Cómo cuidan mi posicionamiento en Google al cambiar de web?","Revisamos qué páginas reciben visitas y consultas. Conservamos sus direcciones cuando es posible. Si cambian, redirigimos cada enlace a su página nueva y verificamos en Search Console que Google pueda encontrarla. Las posiciones pueden variar."],
- ["¿Puedo renovar mi web sin dejar WordPress?","Sí, si el tema y los complementos permiten hacer los cambios y mantener el sitio actualizado. Revisamos tu instalación antes de recomendar una migración."],
- ["¿Qué incluye el rediseño de una tienda online?","Revisamos cómo se buscan los productos, cómo se eligen las variantes y dónde se abandona la compra. En WooCommerce también probamos los pagos, los envíos y los avisos de pedido. Si cambiás de plataforma, acordamos qué datos trasladar."]
+ ["¿Cuánto cuesta rediseñar mi web en Argentina?","El precio depende de cuántas páginas renovemos, qué funciones necesites y qué podamos conservar. Si nos pasás tu web, te cotizamos en pesos y detallamos el costo y el plazo de cada etapa.", "Ver qué incluye el presupuesto", "#detalle-presupuesto"],
+ ["¿Alcanza con renovar algunas páginas?","Si tu web ya genera consultas, podemos empezar por la portada o el formulario. Si en el celular cuesta encontrar tus servicios o pedir precio, conviene revisar el sitio completo.", "Evaluar mi web", "#orientacion"],
+ ["¿Cuánto tarda y qué pasa con mi web actual?","Tu web sigue publicada mientras probás la nueva. Antes de empezar acordamos una fecha de entrega según la cantidad de páginas, los contenidos y las integraciones que haya que probar."],
+ ["¿Puedo perder visitas de Google?","Las posiciones pueden variar. Identificamos las páginas que te traen clientes y conservamos sus direcciones siempre que sea posible. Si una cambia, redirigimos el enlace y comprobamos que Google encuentre la nueva página."],
+ ["¿Puedo seguir usando WordPress?","Sí, si tu instalación admite los cambios y se puede mantener actualizada. Revisamos el diseño y los complementos antes de recomendarte cambiar de plataforma."],
+ ["¿Qué revisan en una tienda online?","Probamos una compra desde el celular, desde la búsqueda del producto hasta el pago. En WooCommerce también verificamos los envíos y los avisos de pedido. Si cambiás de plataforma, acordamos qué datos trasladar."]
 ];
 export default function Redesign(){
   return <>
@@ -65,10 +72,29 @@ export default function Redesign(){
       </div></section>
       <Migration/>
       <More label="Preparar una consulta detallada"><Agreement kind={"rediseno"}/><More label="Decidí qué conservar y guardá tu plan"><Workshop layout={workshopStyle.sheet} id="rediseno"/></More></More>
-      <More label="Preguntas frecuentes sobre rediseño web"><section data-faq-panel=""><div className={s.grid}><div><p className={s.label}>Preguntas frecuentes</p><h2>Antes de contratar un rediseño web</h2>
-      <p>Si todavía no tenés sitio, conocé nuestro servicio de <a className={s.inline} href={base+"/diseno-web-autoadministrable/"}>diseño web para empresas</a>. Si vendés por internet, mirá cómo trabajamos con <a className={s.inline} href={base+"/desarrollo-tiendas-woocommerce/"}>tiendas WooCommerce</a>.</p>
-      <a className={s.textLink} href={base+"/agencia-posicionamiento-seo/#prueba"}>Revisá qué páginas atraen consultas</a></div>
-      <div>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section></More>
+      <More label="Preguntas frecuentes sobre rediseño web">
+        <section id="preguntas-frecuentes" data-faq-panel="" aria-labelledby="faq-redisenio">
+          <article className={s.faqLayout}>
+            <div className={s.faqIntro}>
+              <p className={s.label}>Preguntas frecuentes</p>
+              <h2 id="faq-redisenio">Antes de contratar un rediseño web</h2>
+              <p>Pasanos tu web y contanos qué querés mejorar. Te orientamos sobre qué cambiar y qué conservar.</p>
+              <a className={s.cta} href="#consulta-web">Consultar por mi web <FaqArrow/></a>
+            </div>
+            <div className={s.faqList}>
+              {faq.map(([q,a,label,href],i)=><details key={q} open={i===0}>
+                <summary><ServiceIcon name={faqIcons[i]} size={29}/>{q}</summary>
+                <div><p>{a}</p>{href && <a href={href}>{label}<FaqArrow/></a>}</div>
+              </details>)}
+            </div>
+            <nav className={s.faqLinks} aria-label="Servicios relacionados">
+              <a href={base+"/diseno-web-autoadministrable/"}>Diseño web para empresas <FaqArrow/></a>
+              <a href={base+"/desarrollo-tiendas-woocommerce/"}>Tiendas WooCommerce <FaqArrow/></a>
+              <a href={base+"/agencia-posicionamiento-seo/#prueba"}>Evaluá tu visibilidad en Google <FaqArrow/></a>
+            </nav>
+          </article>
+        </section>
+      </More>
       <Contact/><Follow/></Intent>
     </main>
     <SharedFooter/>

@@ -906,3 +906,101 @@
  .scopeInfo dt{grid-template-columns:50px 1fr;font-size:19px;column-gap:10px}
  .scopeArt svg{width:52px}
 }
+
+/* Preguntas previas al rediseño */
+.faqLayout{
+  display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
+  grid-template-rows:auto 1fr;align-items:start;gap:42px 7%;
+  width:min(86%,1280px);margin:auto;
+}
+.page .faqIntro .label{margin-bottom:24px}
+.page .faqIntro h2+p{margin:22px 0 26px;color:#494541;max-width:39ch}
+.page .faqIntro a{margin:0;gap:16px}
+.faqLayout svg{flex:none}
+.faqLinks{display:grid;max-width:380px}
+.page .faqLinks a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid #ccc7c0;font:800 16px/1.3 var(--display)}
+.faqLinks svg{color:#ac4103}
+.page .faqLinks a:hover{color:#a93700}
+.faqList{grid-area:1/2/3/3;--pad:clamp(20px,2vw,34px)}
+.page .faqList details{border:0;border-bottom:1px solid #cecac2}
+.page .faqList details[open]{
+  border-color:transparent;border-radius:18px;color:#fff;
+  background:radial-gradient(ellipse at 100% 0,#4e2916,transparent 56%),#141414;
+  box-shadow:0 18px 36px -26px #411a064d
+}
+.page .faqList details:has(+details[open]){border-color:transparent}
+.page .faqList details>summary{
+  display:grid;grid-template-columns:29px 1fr 36px;gap:18px;
+  padding:22px var(--pad);font:800 clamp(19px,1.55vw,24px)/1.24 var(--display);
+  letter-spacing:-.02em;text-wrap:pretty
+}
+.page .faqList details[open] summary{padding-top:28px;padding-bottom:16px}
+.faqList a svg{color:#ff8f4b}
+.page .faqList details>summary:after{content:"+";display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#161616;font:24px/1 Arial;background:#fff}
+.page .faqList details[open]>summary:after{content:"−";background:var(--accent)}
+.page .faqList details:not([open]) summary:hover:after{background:#ffb382}
+.page .faqList details>div{padding:0 calc(var(--pad) + 28px) 28px calc(var(--pad) + 47px)}
+.page .faqList details p{font:17px/1.58 Arial;color:#e6e4e1;margin:0;max-width:58ch}
+.page .faqList details a{display:inline-flex;align-items:center;gap:12px;margin-top:12px;min-height:40px;font:800 16px/1.3 var(--display);border-bottom:1px solid #ff792a}
+@media(prefers-reduced-motion:no-preference){
+ .faqList details[open]>div{animation:budgetAppear .28s ease-out}
+}
+@media(max-width:900px){
+ .faqLayout{grid-template-columns:1fr;gap:30px;width:min(88%,620px)}
+ .faqList{grid-area:auto}
+ .faqLinks{max-width:none}
+ .page .faqList details>summary{grid-template-columns:1fr 32px;gap:12px;padding:20px var(--pad)}
+ .faqList summary svg{display:none}
+ .page .faqList details>summary:after{width:32px;height:32px}
+ .page .faqList details>div{padding:0 var(--pad) 24px}
+ .page .faqList details p{font-size:16px}
+ .page .faqIntro h2+p{margin:16px 0 20px}
+}
+
+/* Autoevaluación comercial */
+.page .close{
+ background:radial-gradient(ellipse at 95% 18%,#ffb46f,transparent 58%),#ff732b;
+}
+.page .close>.grid{position:relative;isolation:isolate;gap:clamp(36px,6vw,90px)}
+.close>.grid:before{
+ content:"";position:absolute;inset:-6% 40% -8% -8%;z-index:-1;pointer-events:none;
+ background:radial-gradient(#59260066 1px,transparent 1.2px) 0 0/8px 8px;
+ mask-image:radial-gradient(ellipse at 32% 46%,transparent 39%,black 68%,transparent 77%)
+}
+.page .close>.grid h2{max-width:14ch;text-wrap:balance}
+.page .close>.grid h2+p{max-width:40ch;margin-top:24px}
+.page .close .check{background:radial-gradient(ellipse at top right,#33221a,transparent 55%),#111112;padding:clamp(24px,2.6vw,42px);border:1px solid #ffffff26}
+.page .check .label{margin-bottom:18px;color:#ffad74}
+.page .check h3{margin:0;letter-spacing:-.032em;text-wrap:pretty}
+.page .kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.page .kinds button{
+ display:grid;grid-template-columns:1fr auto;gap:0 8px;align-content:start;
+ border:1px solid #ffffff38;background:#ffffff08;border-radius:15px;padding:18px;
+ color:white;font:800 clamp(17px,1.35vw,21px)/1.25 var(--display)
+}
+.page .kinds button span{grid-column:1/-1;margin-top:16px;letter-spacing:-.02em}
+.page .kinds button small{grid-column:1/-1;margin-top:4px;font:15px/1.35 Arial;color:#ded8d3}
+.page .kinds button:is(:hover,:focus-visible){border-color:#ff924f;background:#ff782119}
+.page .check .kind{justify-content:flex-start}
+.page .check .kind span{margin-left:auto}
+.page .check .track i{height:5px}
+.page .check .options button{min-height:54px;border-radius:12px}
+.page .check .planResult p{margin:18px 0 0;line-height:1.55}
+.page .check .planResult p+p{padding-top:15px;border-top:1px solid #ffffff30}
+.planResult b{display:block;color:#ff9953;font:800 17px/1.45 var(--display);margin-bottom:4px}
+.page .check .download{width:100%;min-height:50px}
+.page .check .cta{text-align:center}
+@media(max-width:1100px){
+ .page .kinds button{padding:14px}
+}
+@media(max-width:850px){
+ .page .close>.grid{max-width:540px}
+ .page .close .check{padding:24px 18px}
+ .page .kinds{grid-template-columns:1fr;gap:9px;margin-top:20px}
+ .page .kinds button{grid-template-columns:auto 1fr auto;column-gap:12px;padding:14px 12px}
+ .page .kinds button svg{grid-row:1/3;align-self:center}
+ .page .kinds button svg+svg{grid-column:3}
+ .page .kinds button :is(span,small){grid-column:2;margin:0}
+ .page .kinds button small{margin-top:3px;font-size:14px}
+ .page .close>.grid:before{display:none}
+}

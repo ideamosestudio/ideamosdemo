@@ -134,7 +134,7 @@ export function Contact(){
    document.querySelector<HTMLElement>("main[data-sector]")!.dataset.touch="diagnostico";
  }
  return <section className={s.close} id="revision"><div className={s.grid}>
- <div><p className={s.label}>Autoevaluación comercial</p><h2>Probá tu web como si fueras cliente.</h2><p>Respondé cinco preguntas y descargá tus prioridades en PDF. El resultado se basa en tus respuestas. Para una revisión técnica, usá las opciones avanzadas.</p>
+ <div><p className={s.label}>Autoevaluación comercial</p><h2>¿Es fácil comprar o pedirte precio?</h2><p>Recorré tu web como si fueras cliente. Con tus cinco respuestas armamos un plan en PDF para que sepas qué mejorar primero.</p>
  <a className={s.textLink} href="#consulta-web">Prefiero hablar con Ideamos</a></div>
  <Check key={draft.revision} onResult={report=>edit({report})}/></div>
  <div id="consulta-web" className={s.finale}><div className={s.wrap}>
