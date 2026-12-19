@@ -349,7 +349,7 @@
 .page .service{background:#f8f4ec;color:#1a1613;padding:0;overflow:clip}
 .bakery{position:relative;isolation:isolate;color:#fffcf7;background:#1f130e}
 .bakery>div,.decisions{width:min(86%,1230px);margin:auto}
-.bakery>div{padding:clamp(50px,5vw,86px) 0}
+.bakery>div{padding:var(--ads-space) 0}
 .page .bakery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 56%;z-index:-2}
 .bakery:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#150b06cd,transparent 72%);z-index:-1}
 .bakery .tag{color:#ffab6c}
@@ -359,7 +359,7 @@
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   column-gap:clamp(36px,5vw,80px);
-  padding:clamp(40px,4vw,66px) 0;
+  padding:clamp(64px,5.5vw,88px) 0;
   scroll-margin-top:90px;
 }
 .decisions>div{display:grid;grid-template-rows:subgrid;grid-row:span 3}
@@ -375,13 +375,13 @@
 .page .decisions h3{font:800 clamp(21px,1.95vw,28px)/1.14 var(--face);letter-spacing:-.03em;margin:20px 0 12px;text-wrap:balance}
 .page .decisions p{font:17px/1.55 Arial;color:#4b433d;margin:0;text-wrap:pretty}
 @media(max-width:850px){
- .bakery>div{padding:44px 0 clamp(190px,51vw,300px)}
+ .bakery>div{padding:var(--ads-space) 0 clamp(190px,51vw,300px)}
  .page .bakery img{inset:auto 0 0;height:65%;object-position:84% center;mask-image:linear-gradient(transparent,black 51%)}
  .bakery:before{background:linear-gradient(#160e09 20%,transparent 75%)}
  :global(#site-root) .page .bakery h2{font-size:clamp(34px,8.6vw,55px);max-width:16ch;margin:16px 0}
  :global(#site-root) .page .bakery p{max-width:39ch}
  :global(#site-root) .page .service :is(h2,h3,p,span){text-align:left!important;justify-content:flex-start}
- .decisions{display:block;padding:8px 0 14px}
+ .decisions{display:block;padding:24px 0 26px}
  .decisions>div{grid-template-columns:38px 1fr;grid-template-rows:auto auto;grid-row:auto;gap:8px 16px;align-items:center;padding:26px 0}
  .stepMark{grid-row:1/3;align-self:start}
  .stepMark:after{display:none}
@@ -432,14 +432,14 @@
 :global(#site-root) .page[data-service=ads] section[id=contacto-servicio]{
  background:#100905;color:white;padding:0;overflow:clip
 }
-.page .outro{position:relative;isolation:isolate;padding-block:clamp(40px,4vw,76px)}
+.page .outro{position:relative;isolation:isolate;padding-block:var(--ads-space)}
 :global(#site-root) .page .invitation img,.outro:before{
  position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:100vw!important;max-width:none!important;
  z-index:-2;object-fit:cover;object-position:98% center;pointer-events:none
 }
 .outro:before{content:"";z-index:-1;background:linear-gradient(90deg,#0e0804e6,#120a05c9 33%,transparent 66%)}
 .invitation .tag{color:#ffc193}
-:global(#site-root) .page .outro h2{font-size:clamp(38px,4vw,66px);line-height:1.03;letter-spacing:-.046em;margin:16px 0;color:white}
+:global(#site-root) .page .outro h2{font-size:clamp(38px,4vw,66px);line-height:1.03;letter-spacing:-.046em;margin:24px 0;color:white}
 .page .invitation em{display:block;color:#ff893d;font-style:normal}
 :global(#site-root) .page .invitation p{font:17px/1.48 Arial;max-width:min(50%,52ch);color:#f3e9df!important;text-wrap:pretty}
 :global(#site-root) .page .outro+nav{margin:0;padding-block:22px;display:flex;gap:14px 32px;flex-wrap:wrap;border:none;position:relative;isolation:isolate}
@@ -447,10 +447,10 @@
 :global(#site-root) .page .outro+nav a{display:flex;align-items:center;gap:10px;font:800 16px/1.4 var(--face)}
 .outro+nav a:after{content:"";width:7px;height:7px;border:solid #c74500;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
 @media(max-width:900px){
- .page .outro{padding:clamp(154px,42vw,290px) 0 36px}
+ .page .outro{padding:clamp(154px,48vw,326px) 0 var(--ads-space)}
  :global(#site-root) .page .invitation img{height:clamp(248px,61vw,410px);object-position:right top;mask-image:linear-gradient(#000 44%,transparent 100%)}
  .outro:before{background:linear-gradient(180deg,transparent 8%,#10090577 22%,#100905 44%)}
- :global(#site-root) .page .outro h2{font-size:clamp(29px,8.25vw,48px);margin:14px 0}
+ :global(#site-root) .page .outro h2{font-size:clamp(29px,8.25vw,48px);margin:20px 0}
  :global(#site-root) .page .invitation p{font-size:16px;max-width:50ch}
  :global(#site-root) .page .outro+nav{padding-right:45px;gap:12px 32px}
 }
@@ -460,14 +460,17 @@
 :global(#site-root) .page[data-service=ads] :is([data-review] a,[data-studio=ads] button[aria-haspopup=dialog],.outro a,.faqGrid details a)>svg{
  width:1.15em;height:1.15em;flex:none;stroke-width:2.3
 }
-.page[data-service=ads]{background:#fffdf8}
-.page[data-service=ads] aside[id=inversion]{padding-block:clamp(40px,5vw,84px);background:linear-gradient(#f9f5ed,#fffdf9)}
+.page[data-service=ads]{background:#fffdf8;--ads-space:clamp(72px,7vw,116px)}
+@media(max-width:850px){
+ .page[data-service=ads]{--ads-space:clamp(52px,10vw,72px)}
+}
+.page[data-service=ads] aside[id=inversion]{background:linear-gradient(#f9f5ed,#fffdf9)}
 
 .page[data-service=ads] [data-ad-comparison] button[aria-haspopup=dialog] svg{width:1.15em;height:1.15em}
-:global(#site-root) .page[data-service=ads] :is(.basics,.questions){padding-block:clamp(40px,4.5vw,78px)}
-.page .groups{gap:26px}
+:global(#site-root) .page[data-service=ads] :is(.basics,.questions){padding-block:var(--ads-space)}
+.page .groups{gap:36px}
 .page .hiring{margin-top:0}
-.page .topic summary{padding-block:15px}
+.page .topic summary{padding-block:20px}
 .page .basics h2{max-width:100%;text-wrap:balance}
 @media(max-width:760px){
  .page .guide{min-height:228px;padding:22px}
@@ -483,15 +486,15 @@
 @keyframes reflex{0%{opacity:0;transform:translateX(-20%)}35%{opacity:1}100%{opacity:0;transform:translateX(24%)}}
 .page .decisions p,.page .bakery p{overflow-wrap:anywhere}
 @media(max-width:600px){
- .hero .layout{padding:68px 0 18px;width:90%}
+ .hero .layout{padding:94px 0 28px;width:90%}
  .page .hero h1{margin:13px 0;font-size:8.2vw}
  .page .hero h1+p{font-size:18px}
  .page .hero p{font-size:15px;line-height:1.4;margin:10px auto 0}
- .page .hero .actions{margin-top:17px;gap:1px}
+ .page .hero .actions{margin-top:24px;gap:10px}
  .hero .window{height:265px;padding-top:12px}
  .hero .scene{height:325px;object-position:84% center}
 }
-:global(#site-root) .page[data-service=ads] aside[id=inversion]{padding-block:clamp(44px,5vw,80px)}
+:global(#site-root) .page[data-service=ads] :is(aside[id=inversion],section[id=prueba],section[id=gestion-mensual]){padding-block:var(--ads-space)}
 @media(max-width:880px){
  .page .guide{min-height:0;padding:18px 16px 18px 31%;gap:6px}
  .page .guide img{width:42%;height:100%;object-position:40% center;mask-image:linear-gradient(90deg,#000 34%,transparent)}
@@ -554,7 +557,7 @@
 }
 
 .page .basics:has(.caseIntro) h2{margin-bottom:16px}
-:global(#site-root) .page .basics .caseIntro{font:clamp(17px,1.4vw,21px)/1.5 Arial;max-width:74ch;margin:0 0 30px;text-wrap:pretty;color:#4e453f}
+:global(#site-root) .page .basics .caseIntro{font:clamp(17px,1.4vw,21px)/1.5 Arial;max-width:74ch;margin:0 0 clamp(36px,3.5vw,58px);text-wrap:pretty;color:#4e453f}
 .caseIntro strong{font-family:var(--face);color:#a43b04}
 .adHeading{display:flex;width:100%;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:32px}
 .page .brand{font:normal clamp(24px,2.3vw,38px)/1.05 Georgia,serif;letter-spacing:-.035em}
@@ -573,10 +576,7 @@
 @media(min-width:901px) and (max-width:1160px){
  .outro:before{background:linear-gradient(90deg,#100805f5,#100805cc 41%,transparent 73%)}
 }
-@media(min-width:901px) and (max-height:680px){
- .page .outro{padding-block:27px}
- .page .outro h2{font-size:44px}
-}
+
 
 /* Una búsqueda, una subasta y el precio de una visita. */
 .page .sequence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:5%;list-style:none;padding:0}
@@ -604,7 +604,7 @@
 }
 @media(max-width:850px){
  .page .sequence{grid-template-columns:1fr;gap:16px}
- .sequence li{grid-row:auto;grid-template-columns:72px 1fr;grid-template-rows:auto auto auto;column-gap:16px;padding-top:18px;border-top:1px solid #dfd6cc}
+ .sequence li{grid-row:auto;grid-template-columns:72px 1fr;grid-template-rows:auto auto auto;column-gap:16px;padding-top:26px;border-top:1px solid #dfd6cc}
  .stage{grid-row:1/4;flex-direction:column;gap:8px}
  .stage span{flex:none}
  .stage .object{width:82px}

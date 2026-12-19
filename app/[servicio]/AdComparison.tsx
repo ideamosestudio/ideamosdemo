@@ -20,7 +20,7 @@ export default function AdComparison({scope,cost,compare,action,extra}:Props){
 
   return <section id="ejemplo" className={s.board} data-ad-comparison="">
     <div className={s.left}>
-      <span className={s.simulationLabel}>Panadería · Simulación mensual</span>
+      <span className={s.simulationLabel}>Panadería · Ejemplo mensual</span>
       <h2>{scope}</h2>
       <p>La misma pauta de <strong>$90.000</strong>, tres campañas posibles. Mové el control para comparar cuánto cuesta conseguir un pedido.</p>
       <input className={s.slider} style={{backgroundSize:index*50+"% 4px,100% 4px"}} type="range" min="0" max="2" step="1" value={index} aria-label="Ajustes de la campaña" aria-valuetext={view.label} onChange={e=>select(+e.target.value)}/>

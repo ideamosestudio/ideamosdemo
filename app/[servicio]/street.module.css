@@ -11,12 +11,12 @@
 .street details[open] summary::after{content:"−"}
 .street details .fields,.street output{margin:18px 0}
 .street :focus-visible{outline:3px solid #a24200;outline-offset:4px}
-.street .block .pin{position:absolute;top:54%;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;min-height:44px;height:44px;padding:0;border:2px solid white;border-radius:50%;background:#132324;color:white;font:800 17px var(--face);box-shadow:0 4px 12px #121b2255;cursor:pointer}
-.pin:nth-of-type(1){left:22%}
-.pin:nth-of-type(2){left:36%}
+.street .block .pin{position:absolute;top:49%;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;min-height:44px;height:44px;padding:0;border:2px solid white;border-radius:50%;background:#132324;color:white;font:800 17px var(--face);box-shadow:0 4px 12px #121b2255;cursor:pointer}
+.pin:nth-of-type(1){left:21%}
+.pin:nth-of-type(2){left:34%}
 .pin:nth-of-type(3){left:50%}
-.pin:nth-of-type(4){left:64%}
-.pin:nth-of-type(5){left:78%}
+.pin:nth-of-type(4){left:66%}
+.pin:nth-of-type(5){left:79%}
 .street .block .pin:is(:hover,[aria-pressed=true]),.street .game button[aria-pressed=true] .index{background:#ff7929;color:#151515}
 .street .game .index{border-radius:50%;display:grid;place-items:center;width:26px;height:26px;background:#d6e3e3;color:#1a2f31;font:800 14px var(--face)}
 .street .counter{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px 12px;padding:14px 0 12px;border-bottom:1px solid #95a9aa}
@@ -26,14 +26,14 @@
 .street .counter .pause{width:40px;min-height:40px;justify-content:center;border-radius:50%;border:1px solid #9eb2b5;background:transparent;color:#243638;padding:0;cursor:pointer}
 .street .counter .pause:hover{background:white}
 @media(prefers-reduced-motion:reduce){.street .counter .pause{display:none}}
-:global(#site-root) .street{overflow:clip;background:radial-gradient(ellipse at 24% 56%,#cddfe2,transparent 50%),linear-gradient(105deg,#e6eff1,#f8faf8);color:#182527;padding:clamp(36px,6vw,96px) 0;overflow-wrap:anywhere}
-.spread{width:min(86%,1230px);margin:auto;font:16px/1.45 Arial,sans-serif}
-.board,.tools{display:grid;grid-template-columns:45% 45%;column-gap:10%;align-items:center}
+:global(#site-root) .street{overflow:clip;background:radial-gradient(ellipse at 24% 56%,#cddfe2,transparent 50%),linear-gradient(105deg,#e6eff1,#f8faf8);color:#182527;padding:var(--ads-space) 0;overflow-wrap:anywhere}
+.spread{width:min(90%,1510px);margin:auto;font:16px/1.45 Arial,sans-serif}
+.board,.tools{display:grid;grid-template-columns:58% 38%;column-gap:4%;align-items:center}
 .board{scroll-margin-top:84px}
-:global(#site-root) .street .board h2{font:800 clamp(36px,3.5vw,55px)/1.04 var(--face);letter-spacing:-.045em;color:inherit;margin:0;text-wrap:balance}
-.stage{grid-column:1;align-self:start}
-.block{position:relative;margin:15px -21% 0}
-.game{grid-column:2;grid-row:1/3;position:relative}
+:global(#site-root) .street .board h2{font:800 clamp(32px,3.94vw,64px)/1.04 var(--face);letter-spacing:-.045em;color:inherit;margin:0;text-wrap:balance}
+.stage{grid-column:1;align-self:center;min-width:0}
+.block{position:relative;width:132%;margin:0;left:48%;transform:translateX(-50%)}
+.game{grid-column:2;grid-row:1/3;position:relative;align-self:center;min-width:0}
 .progress,.street .game>button,.street summary{display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-bottom:1px solid #acbebf;width:100%;text-align:left}
 .street .progress h3{font:800 clamp(21px,1.9vw,30px)/1.1 var(--face);margin:0;letter-spacing:-.03em}
 .street .progress button,.street .tools a{color:#83401c;font:800 15px var(--face);padding:0;border:none;background:none;text-decoration:underline;text-underline-offset:4px;min-height:44px}
@@ -48,48 +48,79 @@
 .ad small{font:800 11px var(--face);text-transform:uppercase;letter-spacing:.12em;color:#893c0d}
 .ad strong{display:block;font:800 20px var(--face);margin:5px 0}
 .street .tools .apply{border:none;background:#172728;color:white;border-radius:26px;padding:12px 22px}
+.street .counter span,.street .counter small{display:flex;align-items:center;gap:9px}
+.street .counter strong{font:800 32px/1 var(--face);letter-spacing:-.04em;color:#aa4200}
+.counter i{width:23px;height:5px;border-radius:4px;background:#b0c6c9}
+.counter i+i{margin-left:-5px}
+.counter i[data-on=true]{background:#e9630e}
+.street .game>button span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.street .game>button b{width:22px;height:22px}
+.street .game .index{width:31px;height:31px;flex:none}
+.street .block .pin:focus-visible{outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ .street .block .pin,.street .game .index,.counter i{transition:background-color .22s,box-shadow .22s}
+ .street .block .pin[aria-pressed=true]{box-shadow:0 0 0 6px #ff8d3840,0 6px 16px #56250659}
+}
 @media(min-width:851px){
- .board{grid-template-rows:auto 1fr;align-items:start;scroll-margin-top:108px}
- .progress{padding-bottom:12px}
- .street .counter{padding:14px 0 10px}
- .street .game>button{padding-block:16px}
- .feedback{padding-top:21px}
- .block{margin-top:28px}
+ :global(#site-root) .street{scroll-margin-top:clamp(0px,calc(100svh - 450px - var(--ads-space)),72px)}
+ .board{grid-template-rows:auto auto;row-gap:26px;align-items:center;scroll-margin-top:94px}
+ .title,.street .counter{padding-left:3%}
+ .progress{padding-bottom:19px}
+ .street .counter{padding-block:16px 0}
+ :global(#site-root) .street .game>button{padding-block:clamp(16px,1.45vw,23px);gap:15px;font:600 clamp(16px,1.25vw,19px)/1.35 "Poppins CTA",Arial!important}
+ .feedback{padding-right:54px;padding-top:22px;min-height:74px;text-wrap:pretty}
+ .tools{margin:38px 0 0 1.7%;padding-top:10px}
+ .street .tools a{margin-right:50px}
 }
 @media(min-width:851px) and (max-height:740px){
- :global(#site-root) .street{padding:clamp(36px,8.5svh,64px) 0 32px;scroll-margin-top:70px}
- :global(#site-root) .street .board h2{font-size:clamp(29px,2.6vw,37px)!important;line-height:1.04!important;margin:0!important;text-wrap:initial}
- .block{margin:24px auto 0;width:min(132%,99svh);left:50%;transform:translateX(-50%)}
- .street .game>button{padding-block:clamp(11px,2.15svh,16px)}
- .tools{margin-top:20px}
+ :global(#site-root) .street{scroll-margin-top:max(0px,102px - var(--ads-space))}
+ .board{row-gap:14px}
+ .block{max-width:147svh}
+ .street .counter{padding-top:8px}
+ .tools{margin-top:36px}
+ :global(#site-root) .street .game>button{padding-block:14px}
+}
+@media(min-width:851px) and (max-width:1100px){
+ .board{grid-template-columns:54% 42%}
+ .game .index{width:26px;height:26px}
+ :global(#site-root) .street .game>button{font-size:15px!important;gap:10px}
+ .street .counter span{font-size:17px}
+ .street .counter small{font-size:13px}
+ .counter i{width:15px}
 }
 @media(max-width:850px){
  .spread{width:90%;max-width:560px}
  .board{display:block}
- :global(#site-root) .street .board h2{font-size:clamp(24px,6.7vw,36px)!important;margin:0 0 16px!important;line-height:1.04!important}
- :global(#site-root) .street{padding:36px 0;scroll-margin-top:68px}
- .block{width:min(130%,52svh);min-width:min(350px,130%);left:50%;transform:translateX(-50%);margin:0}
+ :global(#site-root) .street .board h2{font-size:clamp(26px,7.4vw,42px)!important;margin:0 0 24px!important;line-height:1.04!important}
+ :global(#site-root) .street{scroll-margin-top:68px}
+ .block{width:min(144%,72svh);min-width:124%;left:50%;transform:translateX(-50%);margin:0}
  .stage{position:sticky;top:64px;z-index:2;background:linear-gradient(110deg,#dcebee,#edf4f4);margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);border-bottom:1px solid #b2c5c5}
  .street .counter{min-height:42px;padding:2px 0;gap:6px}
  .street .counter span{font-size:16px}
  .street .counter small{font-size:12px}
  .street .counter .pause{width:36px;min-height:36px;height:36px}
  .street .game>button{font-size:15px;gap:9px;padding:7px 0;min-height:44px;scroll-margin-top:calc(64px + 24svh + 50px)}
- .street .progress h3{font-size:19px}
+ .street .progress h3{font-size:21px}
+ .progress{margin-top:18px;padding-bottom:8px}
+ .street .counter{padding:8px 0}
+ .street .counter strong{font-size:25px}
+ .counter i{display:none}
+ :global(#site-root) .street .game>button{padding-block:12px;font:600 15px/1.35 "Poppins CTA",Arial!important;scroll-margin-top:calc(130px + min(54vw,30svh))}
+ .street .game .index{width:26px;height:26px}
  .street .feedback{font-size:15px;padding-top:10px}
  .street .tools{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
  .street .tools :is(summary,a){font-size:14px}
  .street .fields{grid-template-columns:1fr}
  :global(#site-root) .street .spread :is(h2,h3,button,summary,label,.ad,.feedback,button span){text-align:left!important;max-width:100%!important}
 }
-@media(max-width:355px){.street .counter small{font-size:0}.street .counter span{font-size:16px}}
+@media(max-width:355px){.street .counter small{display:none}.street .counter span{font-size:16px}}
 @media(max-height:460px){.stage{position:static}}
 @media(max-width:600px){
  .street .game>button{padding-right:52px}
  .street .game>button b{display:none}
  .street .game>button[aria-pressed=true] .index{box-shadow:0 0 0 2px #fff,0 0 0 3px #a63b00}
  .street .feedback{padding-right:52px}
- .street .counter small{font-size:0}
+ .street .counter small{font-size:12px}
  .street .tools a{margin-right:52px}
 }
 @media(max-width:360px){
@@ -102,6 +133,6 @@
 @media(max-width:360px) and (max-height:610px){
  .street .feedback{font-size:14px;line-height:1.3;padding-top:5px;min-height:42px}
  .street .feedback strong{font-size:14px}
- .street .block{width:110%;min-width:320px}
+ .street .block{width:134%;min-width:320px}
  .street .game>button{padding-right:38px}
 }

@@ -641,7 +641,8 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
     }
     if(file.startsWith("agencia-google-ads/")){
       assert.doesNotMatch(main,/data-portfolio|thumbLarge-|Testimonio de |Ver portfolio|href="#proyectos"/);
-      assert.match(main,/Simulación de campaña/);
+      assert.match(main,/Calculadora de inversión/);
+      assert.doesNotMatch(main,/>Simulación|Simulador de búsquedas/);
       assert.match(main,/15.000 de pauta/);
       for(const [,src] of imgs) await access(new URL(src.slice(1),out));
       continue;
@@ -814,7 +815,8 @@ test("fichas de trabajo, ejemplos rotulados y recorridos de contratación",async
       sheets.add(path);
     }
     if(html.includes('data-case="'))assert.ok(html.includes("Elegí una situación"),path);
-    if(path.startsWith("agencia-"))assert.match(html,/Simulación con datos ficticios/);
+    if(path==="agencia-google-ads/")assert.match(html,/Ejemplo con datos ficticios/);
+    else if(path.startsWith("agencia-"))assert.match(html,/Simulación con datos ficticios/);
     if(path==="rediseno-web/")assert.match(html,/¿Qué web te gustaría renovar/);
     if(path==="posicionamiento-web/")assert.ok(html.includes('id="google-maps"')&&html.includes('/agencia-posicionamiento-seo/'));
   }

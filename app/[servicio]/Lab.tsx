@@ -342,7 +342,7 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
           </>
         )}
       </output>
-      <p>{campaign?"Simulación en pesos, sin impuestos.":config.note}</p>
+      <p>{campaign?"Estimación en pesos, sin impuestos.":config.note}</p>
       {valid && extraOk && (
         <a
           className={s.send}
@@ -361,7 +361,7 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
           target="_blank"
           rel="noreferrer"
         >
-          {campaign?"Revisar estos números con Ideamos":kind==="ads"?"Compartir esta simulación por WhatsApp":"Consultar con estos valores"}
+          {campaign?"Revisar estos números con Ideamos":kind==="ads"?"Compartir el cálculo por WhatsApp":"Consultar con estos valores"}
         </a>
       )}
       </div>
@@ -784,7 +784,7 @@ export function Lab({ art }: { art: string }) {
     <section id="prueba" className={s.lab} data-kind="ads" data-simple={!advanced}>
       <div className={p.wrap}>
         <div className={s.introAds}>
-          <p id="campana" className={p.label}>Simulación de campaña · ARS</p>
+          <p id="campana" className={p.label}>Calculadora de inversión · ARS</p>
           <h2>{advanced?"¿Te conviene":goal?"¿Cuánto podés":"¿Cuántas ventas"} <em>{advanced?"la inversión?":goal?"invertir?":"necesitás?"}</em></h2>
           <div data-ads-switch="" className={ctaStyle.modes} role="group" aria-label="Tipo de cálculo">
             {["Tengo presupuesto","No sé cuánto invertir","Ya hago publicidad"].map((label,i)=>

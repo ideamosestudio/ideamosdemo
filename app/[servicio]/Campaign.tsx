@@ -111,7 +111,7 @@ export function BreakEven({goal}:{goal:boolean}){
      </dl>
      <small>Antes de honorarios e impuestos. Se supone el mismo margen en cada venta.</small>
     </>:<div>Ingresá un presupuesto y un margen mayores que cero.</div>}
-   {valid&&<a className={c.review+" orange-cta"} target="_blank" rel="noreferrer" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. ¿Podemos revisar esta simulación mensual en pesos? "+summary+"."+note)}>Revisar estos números con Ideamos<svg aria-hidden="true" width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 17 17 3M4 3h13v13"/></svg></a>}
+   {valid&&<a className={c.review+" orange-cta"} target="_blank" rel="noreferrer" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. ¿Podemos revisar este cálculo mensual en pesos? "+summary+"."+note)}>Revisar estos números con Ideamos<svg aria-hidden="true" width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 17 17 3M4 3h13v13"/></svg></a>}
    </div>
   </div>
  </>

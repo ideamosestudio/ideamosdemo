@@ -20,16 +20,12 @@ export default function Street(){
  const ready=picks.length===2,good=picks.filter(i=>i===1||i===3).length;
  const current=picks[picks.length-1];
  function toggle(i:number){
-   const panel=board.current;
-   if(panel){
-     const rect=panel.getBoundingClientRect();
-     const height=window.innerHeight;
-     const top=window.innerWidth<=850?64:84;
-     if(rect.height<=height-top && (rect.top<top-2 || rect.bottom>height)){
-       window.scrollBy({top:rect.top-top,behavior:"instant"});
-     }else if(rect.height>height-top && rect.bottom>height && rect.height<=height-top+75){
-       // En pantallas bajas dejamos el título arriba y la vidriera fija.
-       window.scrollBy({top:rect.bottom-height,behavior:"instant"});
+   const scene=board.current?.querySelector("."+s.block);
+   if(scene&&window.innerWidth>850){
+     const {top,bottom,height}=scene.getBoundingClientRect();
+     const available=window.innerHeight-80;
+     if(height<=available&&(top<76||bottom>window.innerHeight)){
+       window.scrollBy({top:top-76-(available-height)/2,behavior:"instant"});
      }
    }
    setPicks(prev=>prev.includes(i)?prev.filter(v=>v!==i):prev.length===2?[prev[1],i]:[...prev,i])
@@ -40,20 +36,20 @@ export default function Street(){
   "2. Revisar exclusiones según la oferta","curso, trabajo, tutorial gratis",
   "3. Revisar la página de destino","Mostrar la zona, la oferta y cómo pedir precio.",
   "4. Medir cada consulta hasta la venta","Registrar búsqueda, costo, presupuesto enviado y venta cerrada.",
-  "Simulación orientativa. Validar costos y demanda antes de invertir."
+  "Plan orientativo. Verificá los costos y la demanda antes de invertir."
  ].join("\n");
  return <section id="cuadra" className={s.street} aria-labelledby="street-title">
   <div className={s.spread}>
    <div className={s.board} ref={board} tabIndex={-1}>
-    <h2 id="street-title">¿Qué clics traen clientes?</h2>
+    <div className={s.title}><h2 id="street-title">¿Qué clics traen clientes?</h2></div>
     <div className={s.stage}>
     <div className={s.block}>
       <Bakery paused={paused} left={picks.includes(1)} right={picks.includes(3)}/>
      {queries.map(([q],i)=><button className={s.pin} key={i} type="button" aria-label={q} aria-pressed={picks.includes(i)} onClick={()=>toggle(i)}>{i+1}</button>)}
     </div>
     <div className={s.counter} aria-live="polite">
-      <span>{good} {good===1?"posible cliente":"posibles clientes"}</span>
-      <small>Simulación · {picks.length} de 2 clics</small>
+      <span><strong>{good}</strong> {good===1?"posible cliente":"posibles clientes"}</span>
+      <small><i aria-hidden="true" data-on={picks.length>0}/><i aria-hidden="true" data-on={ready}/>{picks.length} de 2 clics</small>
       <button type="button" onClick={()=>setPaused(!paused)} className={s.pause} aria-label={paused?"Activar animación":"Pausar animación"} title={paused?"Activar animación":"Pausar animación"}>
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d={paused?"M4 2L14 8 4 14Z":"M3 2h3v12H3zM10 2h3v12h-3z"}/></svg>
       </button>
@@ -69,7 +65,7 @@ export default function Street(){
         <span>{q}</span><b aria-hidden="true">{picks.includes(i)?"✓":""}</b>
       </button>)}
       <div className={s.feedback} aria-live="polite">
-        {ready?<><strong>{good===2?"Dos posibles clientes.":good===1?"Un posible cliente.":"Ninguno busca comprar."}</strong> Priorizá zona y precio.</>:current===undefined?"Tocá la lista o los números y mirá quién entra al local.":queries[current][1]}
+        {ready?<><strong>{good===2?"Dos posibles clientes.":good===1?"Un posible cliente.":"Ninguno busca comprar."}</strong> Priorizá zona y precio.</>:current===undefined?"Tocá un número y mirá quién entra al local.":queries[current][1]}
       </div>
     </div>
    </div>

@@ -24,12 +24,12 @@
  }
 }
 .mode:not([hidden]){display:contents}
-.contact{margin-top:23px;max-width:450px}
+.contact{margin-top:clamp(32px,3vw,48px);max-width:min(100%,490px)}
 :global(#site-root) .contact h3{font:800 20px/1.25 var(--face);letter-spacing:-.02em;text-align:left!important;color:#fff}
 :global(#site-root) .contact .business{margin:6px 0 0;color:#ffd1af!important;font:16px/1.4 Arial;overflow-wrap:anywhere}
-.contact>div{display:grid;margin:6px 0 20px}
+.contact>div{display:grid;margin:14px 0 32px}
 :global(#site-root) .contact button{
- display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:44px;padding:8px 0;
+ display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:54px;padding:14px 0;
  background:transparent;border:0;border-bottom:1px solid #ffe0c433;cursor:pointer;text-align:left!important;
  font:600 15px/1.35 "Poppins CTA",Arial!important;color:#e7dbd3;letter-spacing:0
 }
@@ -121,7 +121,7 @@
 :global(#site-root) .sheet .review:hover{background:#1c1815}
 .review svg{flex:none;margin-left:10px}
 @media(max-width:600px){
- .monthly li{padding-block:14px}
+ .monthly li{padding-block:22px}
 }
 :global(#site-root) .sheet :is(.receiptLabel,small),:global(#site-root) .inputs small{text-align:left!important;text-wrap:pretty}
 :global(#site-root) .sheet .review{text-wrap:balance}
