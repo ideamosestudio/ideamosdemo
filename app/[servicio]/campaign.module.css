@@ -172,3 +172,19 @@
  .monthly li:first-child{padding-top:0;border:none}
  .monthly li strong{margin:2px 0 4px}
 }
+.monthly .stageArt{background:radial-gradient(ellipse closest-side,#ffae4070,transparent)}
+.monthly .stageArt:after{background:radial-gradient(ellipse closest-side,#7d400f47,transparent)}
+.monthly .stageArt:before{content:"";position:absolute;z-index:2;pointer-events:none;top:20%;right:19%;width:23%;aspect-ratio:1;opacity:0;background:radial-gradient(closest-side,#fff 15%,#ffc57b80,transparent)}
+@media(prefers-reduced-motion:no-preference){
+ .monthly li:nth-child(2){--delay:.1s}
+ .monthly li:nth-child(3){--delay:.2s}
+ .monthly li:nth-child(4){--delay:.3s}
+ .monthly li:nth-child(5){--delay:.4s}
+ .monthly [data-lit] .stageArt{animation:liftIcon .6s cubic-bezier(.2,.75,.25,1) var(--delay,0s) backwards}
+ .monthly [data-lit] .stageArt:before{animation:glint .95s ease-out calc(.2s + var(--delay,0s))}
+ .stageArt:before{clip-path:polygon(50% 0,57% 39%,100% 50%,57% 58%,50% 100%,43% 58%,0 50%,43% 39%)}
+ .monthly .stageArt:after{transition:transform .35s ease}
+ .monthly li:hover .stageArt:after{transform:scaleX(.72)}
+ @keyframes liftIcon{from{opacity:.55;transform:translateY(13px) scale(.9)}}
+ @keyframes glint{0%,100%{opacity:0;transform:scale(.25) rotate(-15deg)}45%{opacity:1;transform:scale(1) rotate(15deg)}}
+}

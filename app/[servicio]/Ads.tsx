@@ -69,7 +69,7 @@ const links=[
 ];
 export function AdsQuestions({faq}:{faq:[string,string][]}){
   return <section className={a.questions} id="preguntas" aria-labelledby="ads-questions-title">
-    <div className={a.faqGrid}>
+    <div data-illuminate="" className={a.faqGrid}>
       <div className={a.faqTitle}>
         <span className={a.tag}>Preguntas frecuentes</span>
         <h2 id="ads-questions-title">Inversión y resultados</h2>
@@ -109,19 +109,26 @@ const stages=[
 
 function CampaignSteps(){
  return <div id="gestion-pasos" className={c.monthly}>
-  <ol>{stages.map(([title,copy],index)=><li key={title}>
+  <ol data-illuminate="">{stages.map(([title,copy],index)=><li key={title}>
     <div className={c.stageArt}>
      <img src={path+"/media/edicion/ads-"+title.toLowerCase()+".webp"} alt="" loading="lazy" decoding="async" width="360" height="360"/>
     </div>
     <div><span className={c.stepNumber} aria-hidden="true">Paso {index+1}</span><strong>{title}</strong>{copy}</div>
    </li>)}</ol>
-  <aside className={a.terms} aria-label="Condiciones de la campaña">
-   <h3>Qué incluye el servicio</h3>
+  <aside data-illuminate="" id="incluye" className={a.terms} aria-label="Condiciones de la campaña">
+   <h3>Qué incluye <em>el servicio</em></h3>
+   <svg className={a.contours} viewBox="0 0 360 140" fill="none" aria-hidden="true" preserveAspectRatio="none">
+    {Array.from({length:17},(_,i)=><path key={i} d={`M-10 ${14+i*7} C115 ${8+i*12} 160 ${210-i*7} 370 ${70+i*8}`}/>)}
+   </svg>
    <dl>
-    <div><dt>Tu cuenta es tuya</dt><dd>Conservás el acceso y el control de tu cuenta de Google Ads.</dd></div>
-    <div><dt>Costos por separado</dt><dd>Separamos el costo de los anuncios de nuestros honorarios.</dd></div>
-    <div><dt>Seguimiento incluido</dt><dd>El primer mes revisamos búsquedas y ajustamos anuncios.</dd></div>
-    <div><dt>Vos decidís si seguís</dt><dd>Desde el segundo mes, el seguimiento es opcional y se cotiza aparte.</dd></div>
+    <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="23" rx="5"/><path d="M3 13h26M10 3v6M22 3v6"/><path stroke="currentColor" d="m11 21 3 3 7-7"/></svg>
+     Seguimiento incluido</dt><dd>El primer mes revisamos las búsquedas y ajustamos tus anuncios.</dd></div>
+    <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 12A12 12 0 1 0 28 20M27 5v7h-7"/><path stroke="currentColor" d="M16 9v8l5 3"/></svg>
+     Después, vos elegís</dt><dd>Desde el segundo mes, el seguimiento es opcional y se cotiza aparte.</dd></div>
+    <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 5 7v8q0 9 11 14 11-5 11-14V7Z"/><circle cx="16" cy="13" r="3" stroke="currentColor"/><path stroke="currentColor" d="M10 21q6-7 12 0"/></svg>
+     Tu cuenta es tuya</dt><dd>Conservás el acceso y el control de tu cuenta de Google Ads.</dd></div>
+    <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 29V4h20v25l-5-3-5 3-5-3Z"/><path stroke="currentColor" d="M11 11h5m5 0h.1M11 17h5m5 0h.1"/></svg>
+     Costos por separado</dt><dd>Te detallamos cuánto pagás a Google y cuánto a Ideamos.</dd></div>
    </dl>
   </aside>
  </div>

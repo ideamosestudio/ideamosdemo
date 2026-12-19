@@ -11,7 +11,7 @@ const path = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export function ClickExample(){
   const [clicked,setClicked] = useState(false);
-  return <div className={a.walkthrough}>
+  return <div data-illuminate="" className={a.walkthrough}>
     <div className={a.explanation}>
       <span className={a.tag}>Google Ads · Ejemplo en 3 pasos</span>
       <h2>¿Cuándo pagás por <em>un anuncio?</em></h2>

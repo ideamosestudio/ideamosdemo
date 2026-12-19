@@ -1,5 +1,5 @@
 "use client";
-import {createContext,useContext,useState,type ReactNode} from "react";
+import {createContext,useContext,useEffect,useState,type ReactNode} from "react";
 
 function useCampaignState(){
  const [offer,setOffer]=useState(""),[place,setPlace]=useState("");
@@ -11,6 +11,18 @@ function useCampaignState(){
 const Scope=createContext<ReturnType<typeof useCampaignState>|null>(null);
 export function CampaignScope({children}:{children:ReactNode}){
  const state=useCampaignState();
+ useEffect(()=>{
+  if(!window.IntersectionObserver||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const observer=new IntersectionObserver(entries=>{
+   for(const {target,isIntersecting} of entries){
+    if(!isIntersecting)continue;
+    target.setAttribute("data-lit","");
+    observer.unobserve(target);
+   }
+  },{rootMargin:"0px 0px -12% 0px"});
+  document.querySelectorAll('main[data-service="ads"] [data-illuminate]').forEach(el=>observer.observe(el));
+  return ()=>observer.disconnect();
+ },[]);
  return <Scope.Provider value={state}>{children}</Scope.Provider>
 }
 export const useCampaign=()=>useContext(Scope);

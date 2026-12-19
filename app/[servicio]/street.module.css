@@ -157,3 +157,17 @@
  .street .block{width:min(134%,72svh)}
  .street .progress h3{font-size:19px}
 }
+
+/* Ondas de ubicación detrás de la vidriera. */
+.street{position:relative;isolation:isolate}
+.street:before,.street:after{content:"";position:absolute;pointer-events:none;z-index:-1}
+.street:before{
+ inset:0;background:repeating-radial-gradient(circle at 29% 49%,transparent 0 47px,#4a858b25 48px,transparent 49px),
+ radial-gradient(ellipse 25% 56% at 29% 49%,#ffcd8b6e,transparent 75%);
+ mask-image:radial-gradient(ellipse 39% 60% at 29% 49%,black 30%,transparent)
+}
+.street:after{inset:0;background:radial-gradient(circle,#275b693b 1px,transparent 1.2px) 0 0/14px 14px;mask-image:radial-gradient(ellipse 22% 50% at 100% 0,black,transparent)}
+.street .block .pin[aria-pressed=true]{box-shadow:0 0 0 6px #ff741f33,0 6px 24px #ff6b0099}
+@media(max-width:850px){
+ .street:before{inset:0 0 auto;height:420px;background:repeating-radial-gradient(circle at 50% 60%,transparent 0 39px,#4a858b26 40px,transparent 41px);mask-image:radial-gradient(ellipse at 50% 60%,black 25%,transparent 74%)}
+}

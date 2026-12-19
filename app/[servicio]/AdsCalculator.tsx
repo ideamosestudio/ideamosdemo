@@ -62,7 +62,7 @@ export default function AdsCalculator(){
      {modes.map((name,i)=><button type="button" key={name} aria-pressed={i===mode} onClick={()=>select(i)}>{name}</button>)}
     </div>
    </div>
-   <div className={s.grid}>
+   <div data-illuminate="" className={s.grid}>
     <div className={s.edit}>
      <div className={s.top}><h3>Tus números</h3><button type="button" onClick={()=>set(example)}>Restablecer ejemplo</button></div>
      <p>{ads?"Cambiá el ejemplo con los datos de un mismo mes.":goal?"Elegí cuántas ventas querés lograr y cuánto querés conservar después de pagar la campaña.":"Cambiá los importes para calcularlo con tus datos."}</p>
@@ -85,8 +85,8 @@ export default function AdsCalculator(){
       </details>
      </>}
     </div>
-    <div className={s.result}>
-     <div role="status" aria-atomic="true">
+    <div className={s.panel}>
+     <div className={s.result} role="status" aria-atomic="true">
       <div className={s.tag}>Estimación mensual</div>
       {!valid?<p>{goal&&margin&&orders&&data.keep!==""&&limit<=0?"Lo que querés conservar alcanza o supera el margen total. Probá con más ventas o un importe menor.":ads?"Completá los importes y revisá los porcentajes de ventas (0 a 100 %). El presupuesto, el margen y el costo por clic deben ser mayores a cero.":"Completá tus datos con un margen y una meta o presupuesto mayores a cero."}</p>:<>
        <output key={mode+":"+data.budget+":"+data.margin+":"+sales+":"+net+":"+limit} className={s.figure} aria-live="off">{goal?money(limit):ads?money(Math.abs(net)):count}</output>
@@ -101,11 +101,13 @@ export default function AdsCalculator(){
        <small>{ads?"Con "+fmt(required)+(required===1?" venta cubrís":" ventas cubrís")+" el costo de la campaña. ":goal?"Si alcanzás tu meta, restá los honorarios del tope mensual para saber cuánto destinar a Google. ":""}{goal||fees?"Sin impuestos.":"Sin honorarios ni impuestos."}</small>
       </>}
      </div>
-     {valid&&<a className="orange-cta" target="_blank" rel="noreferrer" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. ¿Podemos revisar este cálculo mensual en pesos? "+message+(scope?.note??""))}><span>Revisar por WhatsApp</span><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" strokeWidth="2"/></svg></a>}
+     <div className={s.actions}>
+      {valid&&<a className="orange-cta" target="_blank" rel="noreferrer" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. ¿Podemos revisar este cálculo mensual en pesos? "+message+(scope?.note??""))}><span>Revisar por WhatsApp</span><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" strokeWidth="2"/></svg></a>}
+      <Studio topic="ads" editorial compact estimate={valid&&Object.keys(example).some(key=>data[key as Key]!==example[key as Key])?message:""}/>
+     </div>
     </div>
    </div>
    {ads&&<Resources/>}
   </div>
-  <Studio topic="ads" editorial compact estimate={valid&&Object.keys(example).some(key=>data[key as Key]!==example[key as Key])?message:""}/>
  </section>
 }

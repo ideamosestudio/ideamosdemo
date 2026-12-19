@@ -662,26 +662,14 @@
 }
 
 /* Condiciones comerciales y comparación opcional de la inversión */
-.terms{margin-top:clamp(44px,5vw,74px);border-top:1px solid #decebd;padding-top:clamp(32px,3vw,52px)}
-:global(#site-root) .page .terms h3{font:800 clamp(27px,2.42vw,38px)/1.12 var(--face);letter-spacing:-.035em;text-align:left!important;margin:0 0 30px}
-.terms dl{margin:0;display:grid;gap:32px;grid-template-columns:repeat(4,1fr)}
-.terms dl div{border-left:2px solid #ff792e;padding-left:18px}
-:global(#site-root) .page .terms dt{font:800 20px/1.2 var(--face);letter-spacing:-.022em;text-align:left!important}
-:global(#site-root) .page .terms dd{font:16px/1.5 Arial;color:#50463b;margin:9px 0 0;text-align:left!important}
 .investment{background:#f6f1ea}
 :global(#site-root) .page[data-service=ads] .investment section[id=prueba]{padding-bottom:clamp(30px,3vw,48px);background:transparent}
 .page .topic img,.choices img{flex:none;object-fit:contain}
 :global(#site-root) .page .topic h3>img,:global(#site-root) .page .choices button>img{margin:0!important}
-@media(max-width:1040px){.terms dl{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){
  :global(#site-root) .page[data-service=ads]>nav{display:flex;justify-content:space-evenly;flex-wrap:nowrap;padding:4px 2%;gap:6px}
  :global(#site-root) .page[data-service=ads]>nav a{font-size:clamp(12px,3.25vw,14px);padding:0 2px;min-height:44px}
  :global(#site-root) .page[data-service=ads]>nav :is([href="#cuadra"],[href="#preguntas"]){display:none}
-}
-@media(max-width:600px){
- .terms dl{grid-template-columns:1fr;gap:22px}
- .terms dl div{padding-left:14px}
- :global(#site-root) .page .terms dd{margin-top:4px}
 }
 
 /* El recorrido de ejemplo queda como acción secundaria. */
@@ -696,13 +684,6 @@
 .page .service{background:#fffdf9}
 .bakery>div{padding-block:clamp(70px,6.6vw,100px)}
 :global(#site-root) .page .bakery h2{margin:18px 0 0;max-width:17ch;text-wrap:balance}
-.terms{margin-top:36px;padding:28px 32px 32px;border:1px solid #ecdfce;border-radius:22px;background:linear-gradient(120deg,#f8f2e9,#fffaf3)}
-:global(#site-root) .page .terms h3{margin:0 0 22px;font-size:clamp(23px,2vw,32px)}
-.terms dl{gap:24px}
-.terms dl div{border:0;padding:0}
-:global(#site-root) .page .terms dt{font-size:18px;display:flex;align-items:baseline;gap:9px}
-.terms dt:before{content:"";flex:none;width:11px;height:6px;border:solid #d54b00;border-width:0 0 2px 2px;transform:translateY(-4px) rotate(-45deg)}
-:global(#site-root) .page .terms dd{margin:6px 0 0 20px;line-height:1.42}
 .explanation{padding-block:46px}
 .sequence li{padding:16px 0}
 .searchExample{padding-block:clamp(130px,12vw,210px) 48px}
@@ -710,10 +691,6 @@
 @media(max-width:850px){
  .page[data-service=ads]{--ads-space:40px}
  .bakery>div{padding:40px 0 clamp(132px,39vw,225px)}
- .terms{padding:22px;margin-top:24px}
- .terms dl{gap:18px}
- .terms dl div{padding:0}
- :global(#site-root) .page .terms dd{font-size:15px}
  .explanation{padding-block:38px 28px}
  .searchExample{padding-block:110px 32px}
 }
@@ -727,7 +704,76 @@
  .page .faqGrid{gap:22px}
  .page .topic summary{padding-block:11px}
  :global(#site-root) .page .outro+nav{row-gap:4px;padding-block:14px}
- :global(#site-root) .page .terms h3{font-size:21px;margin-bottom:16px}
- :global(#site-root) .page .terms dd{margin-top:3px}
- .terms dl{gap:14px}
+}
+
+.terms{
+ position:relative;isolation:isolate;overflow:hidden;scroll-margin-top:100px;
+ display:grid;grid-template-columns:28% 1fr;align-items:start;gap:4%;
+ margin-top:clamp(38px,4vw,62px);padding:clamp(32px,3.3vw,54px);
+ border-radius:24px;color:white;
+ background:radial-gradient(ellipse 45% 105% at 5% 110%,#7d3415,transparent),linear-gradient(120deg,#241e1b,#171616 60%);
+ box-shadow:0 24px 42px -34px #50270570
+}
+:global(#site-root) .page .terms h3{
+ font:800 clamp(34px,3.1vw,49px)/1.05 var(--face);letter-spacing:-.042em;
+ margin:0;color:white;text-align:left!important
+}
+.terms em{display:block;color:#ff883e;font-style:normal}
+.contours{position:absolute;bottom:0;left:0;width:36%;height:46%;stroke:#ff883e;stroke-width:.9;opacity:.6;mask-image:linear-gradient(90deg,black,transparent);z-index:-1}
+.terms dl{display:grid;grid-template-columns:1fr 1fr;column-gap:6%;margin:0}
+.terms dl>div{position:relative;padding-left:43px}
+.terms dl>div:nth-child(-n+2){padding-bottom:24px}
+.terms dl>div:nth-child(n+3){padding-top:24px;border-top:1px solid #ffffff2e}
+:global(#site-root) .page .terms dt{position:relative;font:800 clamp(20px,1.6vw,25px)/1.2 var(--face);letter-spacing:-.024em;color:white;text-align:left!important}
+.terms dt svg{position:absolute;left:-43px;top:0;width:28px;height:28px;fill:none;color:#ffaf72;stroke:#ff843a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:global(#site-root) .page .terms dd{font:16px/1.48 Arial;color:#ded8d2;margin:8px 0 0;text-align:left!important;text-wrap:pretty}
+@media(max-width:1100px){
+ .terms{grid-template-columns:1fr;gap:28px}
+ .terms em{display:inline}
+ .contours{inset:0 0 auto auto;width:45%;height:92px;transform:rotate(180deg)}
+}
+@media(max-width:700px){
+ .terms{padding:28px 22px;gap:22px;border-radius:19px;margin-top:30px}
+ .terms dl{grid-template-columns:1fr}
+ .terms dl>div:nth-child(n){padding:16px 0 16px 37px;border-top:1px solid #ffffff2e}
+ .terms dl>div:last-child{padding-bottom:0}
+ .terms dt svg{left:-37px;width:24px;height:24px}
+ .terms em{display:block}
+ :global(#site-root) .page .terms dd{font-size:15px;margin-top:5px}
+}
+
+/* Luz y textura en las secciones claras de Google Ads */
+.page :is(.basics,.service,.investment,.questions){position:relative;isolation:isolate}
+.page .basics{background:radial-gradient(ellipse 35% 55% at 3% 54%,#ffb86336,transparent),linear-gradient(130deg,#fffbf6,#fffdf8 45%,#ffeddb)}
+.page .service{background:radial-gradient(ellipse 38% 46% at 97% 68%,#ffb06c47,transparent),radial-gradient(ellipse 36% 44% at 4% 48%,#ffd5a88c,transparent),#fffcf7}
+.page .investment{background:radial-gradient(ellipse 52% 63% at 90% 90%,#ff97484f,transparent),radial-gradient(ellipse 43% 50% at 0% 4%,#ffbe7847,transparent),#f7f3ef}
+.page .questions{background:radial-gradient(ellipse 40% 75% at 16% 96%,#ffbb7f57,transparent),linear-gradient(118deg,#fff7ec,#fffefa 70%,#ffefdf)}
+.page :is(.service,.basics,.investment,.questions):before,
+.page :is(.service,.questions):after{content:"";position:absolute;pointer-events:none;z-index:-1;inset:0}
+.service:before,.questions:before{
+ background:repeating-radial-gradient(ellipse 58% 72% at 104% 105%,transparent 0 13px,#e66b172b 14px,transparent 15px);
+ mask-image:radial-gradient(ellipse 42% 65% at 100% 90%,black,transparent)
+}
+.page .questions:before{transform:scaleX(-1);mask-image:radial-gradient(ellipse 43% 80% at 100% 74%,black,transparent)}
+.service:after,.basics:before,.questions:after{
+ background:radial-gradient(circle,#be651c47 1px,transparent 1.3px) 0 0/13px 13px;
+ mask-image:radial-gradient(ellipse 22% 43% at 0 45%,black,transparent)
+}
+.page .basics:before{mask-image:radial-gradient(ellipse 25% 36% at 0 0,black,transparent)}
+.page .questions:after{mask-image:radial-gradient(ellipse 21% 52% at 100% 0,black,transparent)}
+.investment:before{background-image:linear-gradient(#98532915 1px,transparent 1px),linear-gradient(90deg,#98532915 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(110deg,black,transparent 55%,#000b)}
+.page .guide{box-shadow:0 20px 38px -22px #5529099e,0 4px 8px #773c1112}
+.page .terms{box-shadow:0 28px 44px -29px #622a0a91,inset 0 1px 0 #ffffff20}
+.terms:after,.guide:after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(110deg,transparent 37%,#fff4dc21 49%,transparent 59%);transform:translateX(-110%)}
+@media(prefers-reduced-motion:no-preference){
+ .terms[data-lit]:after,.faqGrid[data-lit] .guide:after{animation:gloss 1.35s ease-out .15s}
+ .terms[data-lit] dt svg{animation:trace .8s ease-out .15s backwards}
+ .walkthrough[data-lit] .explanation h2,.faqGrid[data-lit] .faqTitle{animation:rise .55s ease-out}
+ .terms dt svg,.topic summary,.guide{transition:transform .3s ease,color .3s ease}
+ .topic summary:hover{transform:translateX(3px)}
+ .guide:hover{transform:translateY(-4px)}
+ .terms dl>div:hover svg{transform:translateY(-3px);color:white}
+ @keyframes gloss{to{transform:translateX(110%)}}
+ @keyframes trace{from{stroke-dasharray:0 120}to{stroke-dasharray:120 120}}
+ @keyframes rise{from{transform:translateY(10px);opacity:.7}}
 }
