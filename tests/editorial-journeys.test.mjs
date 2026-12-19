@@ -28,7 +28,7 @@ test("Los recorridos comerciales se limitan a las nuevas páginas",async()=>{
   }
 });
 test("El acceso rápido permite editar la consulta sin completar el cuestionario",async()=>{
-  for(const route of ["agencia-posicionamiento-seo","diseno-web-para-medicos-y-clinicas","diseno-web-para-inmobiliarias","desarrollo-tiendas-woocommerce","desarrollo-de-sistemas-a-medida","automatizacion-de-procesos-con-ia"]){
+  for(const route of ["diseno-web-para-medicos-y-clinicas","diseno-web-para-inmobiliarias","desarrollo-tiendas-woocommerce","desarrollo-de-sistemas-a-medida","automatizacion-de-procesos-con-ia"]){
     const html=(await page(route)).split('id="propuesta"')[1].split("</section>")[0];
     assert.ok(html.includes('href="#revisar-consulta"')&&html.indexOf('href="#revisar-consulta"')<html.indexOf("<select"));
     assert.match(html,/<details id="revisar-consulta"/);
@@ -77,4 +77,11 @@ test("Ads distingue la pauta del seguimiento y presenta el informe como ejemplo"
  assert.match(main,/Desde el segundo mes, el seguimiento es opcional y se cotiza aparte/);
  assert.match(main,/¿Cómo sabés si tu campaña funciona\?[^]*?Informe de campaña · Ejemplo con datos ficticios/);
  assert.match(main,/Quiero una propuesta por WhatsApp[^]*?Consultar por email/);
+});
+
+test("SEO permite personalizar la consulta directa y enviarla por email o WhatsApp",async()=>{
+ const brief=(await page("agencia-posicionamiento-seo")).split('id="propuesta"')[1].split("</section>")[0];
+ assert.match(brief,/id="revisar-consulta".*Tu web.*Qué ofrecés y dónde.*wa\.me.*Consultar por email/s);
+ assert.match(brief,/type="hidden" name="empresa"/);
+ assert.equal((brief.match(/aria-pressed=/g)??[]).length,3);
 });

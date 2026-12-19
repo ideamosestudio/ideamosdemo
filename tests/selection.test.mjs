@@ -7,7 +7,7 @@ const read = slug=>readFile(new URL(slug+"/index.html",out),"utf8");
 
 test("las comparaciones llevan a una demo del servicio y una propuesta propia",async()=>{
  const services={
-   seo:"agencia-posicionamiento-seo",
+
    woocommerce:"desarrollo-tiendas-woocommerce",
    sistemas:"desarrollo-de-sistemas-a-medida",
    ia:"automatizacion-de-procesos-con-ia",
@@ -125,4 +125,19 @@ test("Google Ads expone el servicio y precarga sólo la variante adecuada de la 
  assert.equal(service.mainEntityOfPage["@id"],page["@id"]);
  assert.equal(service.image,page.primaryImageOfPage.url);
  assert.match(service.description,/primer mes.*opcional.*cotiza aparte/);
+});
+
+test("SEO permite comparar resultados, mejorar un taller y calcular oportunidades",async()=>{
+ const html=await read("agencia-posicionamiento-seo");
+ const main=html.split("<main")[1].split("</main>")[0];
+ assert.match(html,/<title>Agencia de posicionamiento SEO en Argentina \| Ideamos<\/title>/);
+ assert.match(main,/Patrocinado.*Orgánico.*Maps/s);
+ assert.equal((main.match(/aria-controls="tipo-resultado"/g)??[]).length,3);
+ assert.equal((main.match(/aria-controls="area-\d"/g)??[]).length,6);
+ assert.match(main,/id="simulacion".*Calculadora SEO.*Ejemplo con datos ficticios.*GEO/s);
+ assert.match(main,/Armar mi presupuesto/);
+ assert.doesNotMatch(main,/Sol de Trigo|vidriera-ads|panadería|Descargar/);
+ const images=[...main.matchAll(/<img[^>]+src="(\/media\/organico\/[^"]+)"/g)].map(m=>m[1]);
+ assert.equal(images.length,13);
+ assert.equal(new Set(images).size,images.length);
 });

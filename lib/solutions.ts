@@ -144,7 +144,7 @@ export const solutions:Solution[]=[
 },
 {
  slug:"agencia-posicionamiento-seo",art:"seo",parent:"seo",title:"Agencia de",accent:"posicionamiento SEO",
- description:"¿Te encuentran cuando buscan lo que vendés? Revisamos tu posicionamiento web en Google. Elegí una auditoría SEO o un plan mensual para tu empresa.",
+ description:"Agencia de posicionamiento SEO en Buenos Aires, Argentina. Auditamos tu web, mejoramos contenidos y medimos qué búsquedas generan consultas y ventas.",
  opening:"¿Qué escribe tu cliente antes de saber tu nombre?",promise:"Que te encuentren antes de conocer tu marca.",intro:"El SEO consiste en mejorar tu web para que aparezca más arriba en Google cuando alguien busca lo que ofrecés, sin pagar por cada clic.",action:"Pedir una revisión SEO",
  demo:"Tres búsquedas, tres destinos.",prompt:"Elegí qué está buscando el comprador de una fábrica. Mirá qué página conviene mostrarle.",
  options:[
@@ -162,12 +162,16 @@ export const solutions:Solution[]=[
   ["vatten","Vatten","Calderas, ósmosis y efluentes responden a búsquedas técnicas distintas. La navegación separa cada necesidad de tratamiento.","https://ideamosestudio.github.io/vatten/"]
  ],
  context:"Cómo organizamos el contenido según la búsqueda.",faq:[
- ["¿Cómo saben si dos páginas compiten por la misma búsqueda?", "En Search Console cruzamos consultas y URLs. Si dos páginas alternan para la misma intención, revisamos enlaces, contenido y conversiones antes de decidir si conviene diferenciarlas o unificarlas."],
- ["¿Qué ayuda a aparecer en búsquedas locales?", "Publicar servicios y zonas reales, mantener coherentes los horarios y el teléfono, y mostrar trabajos de la zona. Evitamos repetir el mismo texto en decenas de páginas cambiando el barrio."],
- ["¿Cuánto tarda el SEO en generar consultas?","Depende del punto de partida, la demanda y la competencia. Primero verificamos que Google pueda descubrir las páginas. Después observamos impresiones, clics y contactos durante períodos comparables."],
- ["¿Trabajan el SEO para búsquedas con inteligencia artificial?","Hacemos explícitos servicios, cobertura, fuentes y casos, y revisamos que el contenido se pueda rastrear. Ningún marcado garantiza aparecer en una respuesta generada."],
- ["¿Qué incluye una propuesta mensual?","Definimos qué ajustes técnicos, contenidos y mediciones entran en cada etapa. El alcance indica quién implementa los cambios y qué necesita aprobación de tu equipo."],
- ["¿Pueden garantizar el primer puesto?","Las posiciones varían según la búsqueda, ubicación y competencia. Acordamos entregables verificables y revisamos el impacto en las consultas que tu empresa puede atender."]
+ ["¿Cuánto cuesta posicionar mi web?","Depende del tamaño del sitio, los problemas que haya que resolver y quién implemente los cambios. Pasanos tu web, qué vendés y dónde atendés. Te cotizamos el trabajo con el alcance por escrito."],
+ ["¿Cuánto tarda en dar resultados el SEO?","Algunos cambios se reflejan en días y otros pueden tardar meses. Primero comprobamos que Google encuentre la página. Después revisamos si crecen las visitas y las consultas para el servicio que te interesa."],
+ ["¿Pueden garantizarme el primer puesto?","No. Google ordena los resultados según la búsqueda, la ubicación y otras señales que cambian. Sí podemos acordar qué vamos a mejorar y cómo vas a comprobarlo."],
+ ["¿Qué diferencia hay entre SEO y Google Ads?","Con Google Ads pagás por publicidad. Con SEO trabajás sobre tu web para aparecer en los resultados orgánicos, sin pagarle a Google por cada clic. Contratar anuncios no mejora tu posición orgánica."],
+ ["¿Pueden trabajar sobre mi página actual?","Sí. Primero revisamos qué páginas ya atraen clientes y qué permite cambiar tu plataforma. Si hace falta reconstruir una parte, te explicamos por qué antes de presupuestarla."],
+ ["¿Qué incluye el servicio?","Podés pedir una auditoría puntual con problemas y prioridades o un plan de trabajo con seguimiento. La propuesta detalla qué contenidos y ajustes se incluyen, quién los implementa y qué necesita tu aprobación."],
+ ["¿Qué pasa si dejo de hacer SEO?","Las mejoras publicadas quedan en tu web. Con el tiempo pueden cambiar las búsquedas, tu oferta y las páginas de tus competidores. Conviene revisar si la información sigue vigente y si llegan consultas."],
+ ["¿Cómo sé si la inversión da resultado?","Comparamos períodos similares y separamos las búsquedas de tu marca de las de productos o servicios. Con tu equipo verificamos qué contactos terminaron en ventas y comparamos el margen que dejaron con el costo del trabajo."],
+ ["¿El SEO ayuda a aparecer en respuestas de IA?","Una web accesible con información específica y verificable puede servir como fuente para un asistente. Cada sistema decide qué consultar y citar. No hay una fórmula que garantice una mención."],
+ ["¿Qué necesitan de mi negocio para empezar?","Para cotizar alcanza con la dirección de tu web, las zonas que atendés y el servicio que querés vender. Si avanzamos, acordamos los accesos necesarios por invitación, sin pedirte contraseñas."]
  ],close:"¿Por qué búsqueda querés que te encuentren?",related:["ads","inmobiliarias"]
 },
 {

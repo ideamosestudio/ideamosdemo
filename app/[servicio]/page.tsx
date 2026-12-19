@@ -40,7 +40,7 @@ import PymePlans,{Voices,PymeContact} from "./PymePlans";
 import s from "./page.module.css";
 export const dynamicParams=false;
 export function generateStaticParams(){
- return solutions.filter(service=>service.art!=="ads").map(service=>({servicio:service.slug}));
+ return solutions.filter(service=>service.art!=="ads"&&service.art!=="seo").map(service=>({servicio:service.slug}));
 }
 type Props={params:Promise<{servicio:string}>};
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";

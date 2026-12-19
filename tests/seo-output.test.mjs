@@ -615,7 +615,7 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
     }
     const faq=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m=>JSON.parse(m[1])).find(a=>a["@type"]==="FAQPage");
     const pyme=file.startsWith("diseno-web-para-pymes/");
-    assert.equal(faq.mainEntity.length,file.startsWith("agencia-google-ads/")?10:6);
+    assert.equal(faq.mainEntity.length,file.startsWith("agencia-")?10:6);
     if(pyme){
       assert.match(main,/href="#presupuesto"/);
       assert.match(main,/Ejemplo de mensaje que te llegaría/);
@@ -636,7 +636,7 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
     const imgs=[...main.matchAll(/<img[^>]* src="([^"]+)"/g)];
     if(file.startsWith("agencia-posicionamiento-seo/")){
       assert.doesNotMatch(main,/data-portfolio|portfolio\/assets|Proyectos relacionados|Ver portfolio|#proyectos/);
-      assert.match(main,/href="#prueba">Autoevaluación/);
+      assert.match(main,/href="#prueba">Calculadora/);
       for(const [,src] of imgs) await access(new URL(src.slice(1),out));
       continue;
     }
@@ -686,7 +686,7 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
     }
     for(const [,src] of imgs) await access(new URL(src.slice(1),out));
   }
-  assert.equal(unique.size,52);
+  assert.equal(unique.size,56);
 });
 
 test("las siete demos ofrecen una propuesta, una comparación y evidencia accesible",async()=>{
@@ -697,17 +697,19 @@ test("las siete demos ofrecen una propuesta, una comparación y evidencia accesi
     const brief=main.split('id="propuesta"')[1].split("</section>")[0];
     const shop = file.startsWith("desarrollo-tiendas-woocommerce/");
     const ads=file.startsWith("agencia-google-ads/");
-    assert.equal((brief.match(/<select/g)??[]).length,ads ? 0 : shop ? 3 : 4,file);
+    const seo=file.startsWith("agencia-posicionamiento-seo/");
+    assert.equal((brief.match(/<select/g)??[]).length,ads||seo ? 0 : shop ? 3 : 4,file);
     if (shop) {
       assert.equal((brief.match(/aria-pressed="false"/g)??[]).length,3);
       assert.match(brief,/Editar mi mensaje/);
       assert.match(brief,/Cotizar por WhatsApp/);
-    } else assert.match(brief,ads?/Quiero una propuesta por WhatsApp/:/Ver mensaje antes de abrir WhatsApp/);
+    } else assert.match(brief,seo?/Consultar por WhatsApp/:ads?/Quiero una propuesta por WhatsApp/:/Ver mensaje antes de abrir WhatsApp/);
     assert.match(main,ads?/Desde el segundo mes.*Calculadora de inversión/s:/Inversión y plazos/);
     if(file.includes("para-medicos")) assert.doesNotMatch(main,/carrusel de logos/);
-    else if(!file.startsWith("agencia-google-ads/")) assert.match(main,/carrusel de logos/);
+    else if(seo) assert.match(main,/Auditoría puntual.*Plan mensual.*Ventas confirmadas/s);
+    else if(!ads) assert.match(main,/carrusel de logos/);
     if(!/^(agencia-google-ads|agencia-posicionamiento-seo|automatizacion-de-procesos-con-ia)/.test(file))assert.match(main,/Testimonio de /);
-    assert.match(brief,ads?/Consultar por email/:/Prefiero consultar por email/);
+    assert.match(brief,ads||seo?/Consultar por email/:/Prefiero consultar por email/);
     assert.match(main,/href="\/blog\//);
     assert.match(brief,/name="mensaje"/);
     for(const [,asset] of main.matchAll(/<video[^>]*?(?:poster|src)="([^"]+)"/g))await access(new URL(asset.slice(1),out));
@@ -821,7 +823,7 @@ test("fichas de trabajo, ejemplos rotulados y recorridos de contratación",async
       sheets.add(path);
     }
     if(html.includes('data-case="'))assert.ok(html.includes("Elegí una situación"),path);
-    if(path==="agencia-google-ads/")assert.match(html,/Ejemplo con datos ficticios/);
+    if(path==="agencia-google-ads/"||path==="agencia-posicionamiento-seo/")assert.match(html,/Ejemplo con datos ficticios/);
     else if(path.startsWith("agencia-"))assert.match(html,/Simulación con datos ficticios/);
     if(path==="rediseno-web/")assert.match(html,/¿Qué web te gustaría renovar/);
     if(path==="posicionamiento-web/")assert.ok(html.includes('id="google-maps"')&&html.includes('/agencia-posicionamiento-seo/'));
