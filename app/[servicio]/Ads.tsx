@@ -139,7 +139,7 @@ const stages=[
 export function Monthly(){
  return <section id="gestion-mensual" className={c.monthly}>
   <span className={a.tag}>Gestión de campañas</span>
-  <h2>¿Qué hacemos el primer mes?</h2>
+  <h2>¿Cómo configuramos tu campaña de Google Ads?</h2>
   <div className={c.scopeNote}>El seguimiento está incluido el primer mes. Desde el segundo, es opcional y se cotiza aparte.</div>
   <ol>{stages.map(([title,copy],index)=><li key={title}>
     <div className={c.stageArt}>

@@ -83,7 +83,7 @@
 }
 
 :global(#site-root) main .monthly{padding-block:clamp(48px,5vw,84px);scroll-margin-top:70px}
-:global(#site-root) .monthly h2{margin:16px 0;text-wrap:balance}
+:global(#site-root) .monthly h2{margin:16px auto;max-width:24ch;text-wrap:balance}
 .monthly .scopeNote{margin:0 auto clamp(32px,3.2vw,52px);color:#544b43;font:clamp(16px,1.3vw,19px)/1.55 Arial,sans-serif;text-wrap:balance}
 .monthly ol{--gap:clamp(20px,2.25vw,36px);--art:clamp(112px,9.9vw,144px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap);list-style:none;padding:0;margin:0}
 .monthly li{position:relative;text-align:center;font:16px/1.52 Arial,sans-serif;color:#4a423a;text-wrap:balance}
