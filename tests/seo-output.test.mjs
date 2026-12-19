@@ -623,6 +623,12 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
       unique.add(q.acceptedAnswer.text);
     }
     const imgs=[...main.matchAll(/<img[^>]* src="([^"]+)"/g)];
+    if(file.startsWith("agencia-posicionamiento-seo/")){
+      assert.doesNotMatch(main,/data-portfolio|portfolio\/assets|Proyectos relacionados|Ver portfolio|#proyectos/);
+      assert.match(main,/href="#prueba">Autoevaluación/);
+      for(const [,src] of imgs) await access(new URL(src.slice(1),out));
+      continue;
+    }
     if(file.startsWith("agencia-google-ads/")){
       assert.doesNotMatch(main,/data-portfolio|thumbLarge-|Testimonio de |Ver portfolio|href="#proyectos"/);
       assert.match(main,/Simulación de campaña/);

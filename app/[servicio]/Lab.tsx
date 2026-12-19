@@ -1027,7 +1027,7 @@ export function Brief({ art, name }: { art: string; name: string }) {
             <p>{done.length?"Incluimos las opciones que elegiste.":"Contanos qué querés resolver."}</p>
             <ContactLeadForm service={art} context={done.length||business.trim()||extraInfo.trim()||budget.trim()?original:undefined} />
           </details>
-          {done.length === 4 && (
+          {art!=="seo" && done.length === 4 && (
             <a
               className={s.reference}
               href={
