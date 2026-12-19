@@ -236,3 +236,42 @@
 :global(#site-root) .page .steps :is(h3,p){text-align:left!important;margin-inline:0!important}
 .page .steps p{font-size:16px}
 }
+
+/* From the storefront to the illustrated campaign ledger */
+.page[data-service=ads]>nav{background:#fffdf8;color:#171615;border:0;border-bottom:1px solid #d6cec5;gap:0 clamp(20px,4vw,64px)}
+.page[data-service=ads]>nav a{color:inherit;min-height:62px}
+.page[data-service=ads]>nav a:last-child,.page[data-service=ads]>nav a:hover{color:#a63d00}
+.page[data-service=ads]>nav a:hover{box-shadow:inset 0 -2px #ff7128}
+.page[data-service=ads]>[id]{scroll-margin-top:78px}
+.page .service{background:#fffdf8}
+.page .campaign{background:linear-gradient(115deg,#ffae69,#ffd4a7 68%,#ffe6c9);color:#201b19}
+.page .campaign .tag:before,.page .campaign a{background:#201b19;color:white}
+.page .campaign a:hover{background:#fffaf5;color:#201b19}
+.page .campaign .layout p,.page .campaign strong,.page .campaign .sheet .total,.page .campaign .sheet .total strong,.page .sheet dt small{color:#201b19}
+.page .campaign .sheet{border:none;padding:0}
+.dots{display:block;width:100%;margin-bottom:24px}
+.page .sheet dl{margin:18px 0}
+.page .sheet .total{border-top:2px solid #201b19;padding-top:18px}
+.page .sheet dl div{border-bottom:1px solid #432a1955;margin:0;padding:12px 0 12px 24px}
+.page .sheet dl div:last-child{border:0}
+.page .sheet dl div{padding-left:0}
+.page .sheet dl div:after{display:none}
+.page .campaign .layout .legend{font:15px/1.45 Arial;margin:-10px 0 24px}
+.documentary{overflow:hidden}
+.page section[id=prueba]{background:#fffdf9}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+ .dots circle,.steps>div{animation:adsRise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+ .dots circle{transform-box:fill-box;transform-origin:center;animation-name:adsPoint;animation-range:entry 0% cover 28%}
+ .documentary img{animation:adsFocus linear both;animation-timeline:view()}
+ }
+ @keyframes adsPoint{from{transform:scale(.45);opacity:.4}}
+ @keyframes adsRise{from{transform:translateY(14px);opacity:.65}}
+ @keyframes adsFocus{from{transform:scale(1.06)}to{transform:scale(1)}}
+}
+@media(max-width:800px){
+ .page[data-service=ads]>nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:6px 3%}
+ .page[data-service=ads]>nav a{justify-content:center;min-height:44px;font-size:14px}
+ .page .campaign .layout{row-gap:42px}
+ .page .campaign .sheet dl div{text-align:left}
+}

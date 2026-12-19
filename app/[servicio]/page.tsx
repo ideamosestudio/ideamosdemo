@@ -1,3 +1,4 @@
+import Street from "./Street";
 import {AdsHero,AdsOverview,AdsQuestions} from "./Ads";
 import "../house-style.css";
 import ads from "./ads.module.css";
@@ -172,7 +173,9 @@ export default async function Landing(props:Props){
     {story&&<CoverDemo art={d.art}/>}
    </header>}
    {pyme&&<Logos><HeroLogoTrack/></Logos>}
-   <nav className={s.toc} aria-label="Accesos de la página">{pyme?<><a href="#presupuesto">Precios</a><a href="#proyectos">Ejemplos</a><a href="#clientes">Clientes</a><a href="#contacto-servicio">Cotizar</a></>:<>{d.art==="ads"?<><a href="#gestion">Gestión</a><a href="#campana">Ejemplo</a><a href="#prueba">Calculadora</a></>:d.art==="seo"?<a href="#prueba">Autoevaluación</a>:<a href="#proyectos">{d.art==="inmobiliarias"?"Web y sistema":"Proyectos"}</a>}<a href="#inversion">Inversión</a><a href="#propuesta">Mi propuesta</a></>}</nav>
+   <nav className={s.toc} aria-label="Accesos de la página">{d.art==="ads"?<>
+     <a href="#gestion">Servicio</a><a href="#campana">Ejemplo</a><a href="#prueba">Calculadora</a><a href="#cuadra">Búsquedas</a><a href="#preguntas">Preguntas</a><a href="#propuesta-inicial">Cotizar</a>
+   </>:pyme?<><a href="#presupuesto">Precios</a><a href="#proyectos">Ejemplos</a><a href="#clientes">Clientes</a><a href="#contacto-servicio">Cotizar</a></>:<>{d.art==="seo"?<a href="#prueba">Autoevaluación</a>:<a href="#proyectos">{d.art==="inmobiliarias"?"Web y sistema":"Proyectos"}</a>}<a href="#inversion">Inversión</a><a href="#propuesta">Mi propuesta</a></>}</nav>
 
    {d.art==="woocommerce"&&<><StoreBenefits/><StoreJourney/></>}
    {story&&story.logos.length>0&&d.art!=="ads"&&<Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>}
@@ -180,7 +183,11 @@ export default async function Landing(props:Props){
      <More icon={<ServiceIcon name="flow"/>} label="Cómo convertir visitas en consultas" hint="Probá cómo llegaría un pedido de presupuesto a tu WhatsApp."><Needs/>
      <More icon={<ServiceIcon name="brief"/>} label="De una pregunta a un pedido de presupuesto">{example}</More><More icon={<ServiceIcon name="search"/>} label="Cómo te encuentran en Google"><Discovery/></More></More><More icon={<ServiceIcon name="layers"/>} label="Cómo diseñamos y actualizamos tu web" hint="Conocé el proceso y probá editar un servicio en vivo."><More label="Cómo armamos tu web">{method}</More><More label="Probá cómo actualizarías tu web"><PreviewEditor/></More></More></>:<>
      {d.art==="ads"&&<AdsOverview/>}
-     {blocks.decision}{d.art==="ads"?<Lab art="ads"/>:blocks.lab}{d.art!=="ads"&&d.art!=="seo"&&blocks.work}
+     {d.art==="ads"?<>
+       <Lab art="ads"/>
+       <More icon={<ServiceIcon name="chart"/>} label="¿Qué cambia si filtramos por zona?" hint="Compará dos campañas con el mismo presupuesto.">{blocks.decision}</More>
+       <Street/>
+     </>:<>{blocks.decision}{blocks.lab}</>}{d.art!=="ads"&&d.art!=="seo"&&blocks.work}
      <More icon={<MedicalIcon name="list" size={34}/>} label="Cómo trabajamos" hint={d.art==="ads"?"Revisión de tu cuenta, ejemplos de búsquedas e informe mensual.":undefined}>
        {order.map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
    {d.art==="ads"&&<CampaignReview/>}

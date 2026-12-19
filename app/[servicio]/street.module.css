@@ -1,35 +1,42 @@
-:global(#site-root) .street{background:#181614;color:#fff9ef;padding:clamp(64px,7vw,120px) 0;scroll-margin-top:70px;overflow-wrap:anywhere}
-.street .spread{display:grid;grid-template-columns:1fr 1fr;gap:8%;width:min(86%,1230px);margin:auto;font:16px/1.55 Arial,sans-serif}
+:global(#site-root) .street{background:linear-gradient(115deg,#edf4f3,#d9e6e7);color:#182527;padding:clamp(64px,7vw,120px) 0;scroll-margin-top:86px;overflow-wrap:anywhere}
+.street .spread{display:grid;grid-template-columns:43% 50%;gap:36px 7%;width:min(86%,1230px);margin:auto;font:16px/1.5 Arial,sans-serif;align-items:start}
 .spread>div{min-width:0}
-.street .kicker,.ad small{font:800 12px/1.4 var(--face);text-transform:uppercase;letter-spacing:.14em;color:#ffa66a}
-.street .spread h2,.street .spread h3{font:800 clamp(42px,4.4vw,76px)/1.02 var(--face);letter-spacing:-.045em;margin:20px 0 28px;color:inherit;text-wrap:balance}
-.street .spread h3{font-size:clamp(29px,2.7vw,44px);margin-bottom:12px}
-.street .spread p{font:17px/1.55 Arial;color:#d8d2ca;margin:0 0 18px}
-.fields{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:end}
+.street .kicker,.street .ad small,.street .progress{font:800 12px/1.4 var(--face);text-transform:uppercase;letter-spacing:.12em;color:#844017}
+.street .spread h2,.street .spread h3{font:800 clamp(40px,4.2vw,70px)/1.02 var(--face);letter-spacing:-.045em;margin:20px 0 24px;color:inherit;text-wrap:balance}
+.street .spread h3{font-size:clamp(29px,2.6vw,44px);margin-bottom:12px}
+.street .spread p{font:17px/1.55 Arial;color:#384849;margin:0 0 18px}
+.fields{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:end}
 .fields label{font:800 16px/1.3 var(--face);min-width:0}
-.street .fields input{background:#292623;border:1px solid #807770;border-radius:6px;padding:13px 12px;display:block;width:100%;margin-top:9px;color:white;font:16px/1.4 Arial;color-scheme:dark}
-.fields input::placeholder{color:#ccc4be}
-.block{display:block;width:100%;margin:36px 0 20px}
-.ad{border-left:2px solid #ff832f;padding-left:18px;color:#ddd7cf}
-.ad strong,.feedback strong,.street output{display:block;color:white;font:800 23px/1.2 var(--face);margin:7px 0}
-.street .game>button,.street summary{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:14px;border:0;border-bottom:1px solid #63594f;color:inherit;width:100%;padding:14px 0;background:none;font:800 18px/1.3 var(--face);cursor:pointer;white-space:normal}
-.game button b{border:1px solid #847a71;flex:none;border-radius:50%;width:31px;height:31px;display:grid;place-items:center}
+.street .fields input{background:white;border:1px solid #728485;border-radius:6px;padding:13px 12px;display:block;width:100%;margin-top:9px;color:#172629;font:16px/1.4 Arial;color-scheme:light}
+.block{display:block;width:100%;margin:24px 0 0}
+.ad{padding:20px 0;color:#314242}
+.ad strong,.feedback strong,.street output{display:block;color:#132124;font:800 22px/1.2 var(--face);margin:7px 0}
+.game{background:#fffefa;padding:clamp(24px,3.2vw,52px);border-radius:14px;box-shadow:0 18px 45px #1e383810}
+.progress{display:flex;justify-content:space-between;border-bottom:1px solid #c8d3cf;padding-bottom:16px}
+.street .game>button,.street summary{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:14px;border:0;border-bottom:1px solid #cad3cf;color:inherit;width:100%;padding:16px 0;background:none;font:800 17px/1.32 var(--face);cursor:pointer;white-space:normal}
+.street .game button span{flex:1}
+.game button svg{flex:none;color:#526766}
+.game button small{display:block;font:15px/1.45 Arial;color:#394846;margin-top:6px}
+.game button b{border:1px solid #788785;flex:none;border-radius:50%;width:25px;height:25px;display:grid;place-items:center}
 .game button[aria-pressed=true] b{background:#ff812f;color:black;border-color:#ff812f}
-.street .game>button:enabled:hover,.street .game>button[aria-pressed=true],.game button:enabled:hover b,.street summary:hover{color:#ffab76}
-.street .game>button:disabled{color:#bdb6ae;cursor:default}
-.feedback{color:#d6cec6;margin:18px 0;font-size:15px}
-.feedback button{display:block;color:#ffab76;text-decoration:underline;background:none;border:none;padding:12px 0;cursor:pointer;font:inherit}
+.street .game>button:enabled:hover,.street .game>button[aria-pressed=true],.street summary:hover{color:#a63b00}
+.street .game>button:disabled{color:#626b6a;cursor:default}
+.feedback{color:#405452;margin:20px 0 0;font-size:15px}
+.feedback button{display:block;color:#973800;text-decoration:underline;background:none;border:none;padding:12px 0;cursor:pointer;font:inherit}
 .street summary::-webkit-details-marker{display:none}
-.street summary::after{content:"+";color:#ff944f;font-size:24px}
+.street summary::after{content:"+";color:#aa4200;font-size:24px}
 .street details[open] summary::after{content:"−"}
 .street details .fields,.street output{margin:18px 0}
-.street .game>a{display:inline-block;background:#ff812f;color:#161412;font:800 16px/1.3 var(--face);padding:16px 24px;border-radius:30px;margin-top:24px}
-.street :focus-visible{outline:3px solid #ffb282;outline-offset:4px}
+.plan{grid-column:1/-1;display:grid;grid-template-columns:43% 50%;gap:7%;align-items:start}
+.street .plan>a{justify-self:center;background:#1b292b;color:white;font:800 16px/1.3 var(--face);padding:16px 24px;border-radius:30px;text-align:center}
+.street :focus-visible{outline:3px solid #a24200;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.game button b,.plan a{transition:background .2s,transform .2s}.game button[aria-pressed=true] b,.plan a:hover{transform:scale(1.04)}.feedback strong,.game button small{animation:show .28s ease-out}@keyframes show{from{opacity:0;transform:translateY(5px)}}}
 @media(max-width:850px){
-.street .spread{grid-template-columns:100%;gap:44px;width:88%}
-:global(#site-root) .street .spread :is(h2,h3,p,summary,button,label,.ad,.feedback){text-align:left!important;max-width:100%!important}
+.street .spread,.plan{grid-template-columns:100%;gap:28px;width:90%}
+.plan{width:100%}
+:global(#site-root) .street .spread :is(h2,h3,p,summary,button,label,.ad,.feedback,button span){text-align:left!important;max-width:100%!important}
 .street .fields{grid-template-columns:1fr;gap:12px}
-.street .spread h2{font-size:clamp(33px,9vw,48px)}
-.street .game>button{font-size:16px}
+.street .spread h2{font-size:clamp(34px,9vw,48px)}
+.street .game>button{font-size:16px;gap:10px}
+.street .game{padding:22px 18px}
 }
-@media(max-width:850px){:global(#site-root) .street .game button span{text-align:left!important}}

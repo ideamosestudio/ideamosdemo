@@ -111,7 +111,7 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
   const scenario={clicks,spend:a,fees:management,leads:qualified,rate:y,margin:x};
   const coverage = valid && extraOk && a+management>0 ? sales*x/(a+management) : 0;
   const coverageLabel = a+management>0 && valid && extraOk
-    ? (coverage>=10 ? "999%+" : Math.round(coverage*100)+"%") : "—";
+    ? (coverage>=1 ? "100%" : Math.floor(coverage*100)+"%") : "—";
   const profit = a - b - (a * c) / 100 - d - x - y;
   const saved = (a * (b - c)) / 60 - d;
   return (
@@ -121,7 +121,7 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
           <span>Costo por venta estimado</span>
           <b>{valid && extraOk && sales>0 ? money(Math.round((a+management)/sales)) : "—"}</b>
           <p>{!valid || !extraOk ? "Revisá los valores ingresados." : !sales ? "Sin ventas para calcular el costo." :
-            <>Necesitás <strong>{Math.ceil((a+management)/x)} ventas</strong> para cubrir pauta y honorarios.</>}</p>
+            <>Con <strong>{Math.ceil((a+management)/x)} {Math.ceil((a+management)/x)===1?"venta":"ventas"}</strong> cubrís la pauta y los honorarios.</>}</p>
         </div>
         <svg viewBox="0 0 120 120" aria-hidden="true">
           {Array.from({length:48},(_,i)=>{
@@ -129,11 +129,11 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
             return <path key={i} transform={"rotate("+(225+i*270/47)+" 60 60)"} d={i%4===0?"M60 4V21":"M60 4V15"} stroke={filled?"#ff792e":"#ffffff45"} strokeWidth="2.8"/>;
           })}
           <text x="60" y="65" textAnchor="middle">{coverageLabel}</text>
-          <text x="60" y="83" textAnchor="middle">cubierto</text>
+          <text x="60" y="83" textAnchor="middle">de la inversión</text>
         </svg>
       </div>}
       <div className={s.parameters}>
-      {campaign&&<div className={s.entryTitle}><h3>Tu campaña</h3><button type="button" onClick={()=>{set(config.initial.map(String));change(["80000","25"]);setFees("0")}}>Restablecer</button></div>}
+      {campaign&&<div className={s.entryTitle}><h3>Tu campaña</h3><button type="button" onClick={()=>{set(initial?.slice(0,4)??config.initial.map(String));change(initial?.slice(4,6)??["80000","25"]);setFees(initial?.[6]??"0")}}>Restablecer</button></div>}
       <small>{campaign?"Ejemplo editable · ARS":kind === "ads" ? "Inversión y consultas" : "Ejemplo editable"}</small>
       <div className={s.fields}>
         {config.fields.map((label, i) => (
@@ -768,10 +768,10 @@ export function Lab({ art }: { art: string }) {
       <div className={p.wrap}>
         <div className={s.introAds}>
           <p className={p.label}>{tool.tag}</p>
-          <h2>¿Cuánto te cuesta <em>cada venta?</em></h2>
-          <p>Ajustá los valores para ver si lo que te deja cada venta alcanza para pagar la campaña.</p>
+          <h2>¿Te conviene <em>la inversión?</em></h2>
+          <p>Empezá con el ejemplo anterior o usá tus números. En “Ajustar costos y cierre” podés sumar los honorarios y cambiar cuánto te queda por venta.</p>
         </div>
-        <Calculator kind="ads" campaign/>
+        <Calculator kind="ads" campaign initial={["90000","750","20","50","60000","50","0"]}/>
       </div>
     </section>
   );
