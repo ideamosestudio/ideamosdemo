@@ -25,7 +25,8 @@ function Records({x,y,active=false}:{x:number;y:number;active?:boolean}){
 const items=[
   {
     title:"Rediseño parcial",
-    copy:"Renovamos las páginas que elijas, por ejemplo la portada y el formulario de consulta.",
+    need:"Tu web ya funciona",
+    copy:"Renovamos la portada o el formulario y conservamos lo que ya te trae consultas.",
     drawing:<>
       <Plate y={24}/>
       <path strokeDasharray="2 4" d="M49 34v22m28-36v22m14-15v22M63 41v22"/>
@@ -35,12 +36,14 @@ const items=[
   },
   {
     title:"Rediseño integral",
-    copy:"Reorganizamos tu oferta y rediseñamos el sitio para que sea fácil consultar desde cualquier dispositivo.",
+    need:"Tu negocio cambió",
+    copy:"Reordenamos tu web para que sea fácil elegir un servicio y pedir precio desde el celular.",
     drawing:<><Plate y={34}/><Plate y={18} accent/><Plate y={2}/></>
   },
   {
     title:"Tienda online",
-    copy:"Revisamos el catálogo, el carrito y el pago para detectar qué puede frenar una compra.",
+    need:"Se pierden compras",
+    copy:"Probamos el carrito y el pago para detectar qué frena a tus clientes al comprar.",
     drawing:<>
       <path fill={ink} d="m17 65 39-19 49 21-42 20Z"/>
       <path fill={paper} d="m16 28 40-19 40 19v38L56 85 16 66Z"/>
@@ -52,7 +55,8 @@ const items=[
   },
   {
     title:"Migración",
-    copy:"Si cambiás de plataforma, detallamos qué datos trasladamos y cómo cuidamos tus enlaces.",
+    need:"Cambiás de plataforma",
+    copy:"Definimos qué datos trasladar y cómo mantener activos tus enlaces al cambiar de sitio.",
     drawing:<>
       <path d="M27 49V21q0-8 8-8h34q14 0 14 15" strokeDasharray="3 5"/>
       <path d="M26 62q0 13 14 13h35q10 0 10-13"/>
@@ -82,11 +86,12 @@ export default function BudgetDetail(){
     }
   }}>
     <summary>¿Qué incluye el presupuesto?</summary>
-    <p>Vas a ver cuánto cuesta cada etapa y cuándo se entrega.</p>
+    <p>Te detallamos el precio y la fecha de entrega de cada etapa.</p>
     <dl>
-      {items.map(({title,copy,drawing})=><div key={title}>
+      {items.map(({title,need,copy,drawing})=><div key={title}>
         <dt>
-          <svg width="112" height="96" viewBox="0 0 112 96" aria-hidden="true" fill="none" stroke={ink} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">{drawing}</svg>
+          <span className={s.scopeArt}><svg width="112" height="96" viewBox="0 0 112 96" aria-hidden="true" fill="none" stroke={ink} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">{drawing}</svg></span>
+          <span className={s.scopeNeed}>{need}</span>
           {title}
         </dt>
         <dd>{copy}</dd>
