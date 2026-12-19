@@ -50,39 +50,45 @@ export default function Report({ service }: { service: "seo" | "ads" }) {
 }
 
 function CampaignReport() {
-  const stages = [
-    ["Consultas recibidas", 24],
-    ["Dentro de la zona de atención", 12],
-    ["Ventas cobradas", 6],
-  ] as const;
+  const groups = [
+    { count: 6, label: "compraron y pagaron", tone: "sale" },
+    { count: 6, label: "estaban en tu zona, pero no compraron", tone: "local" },
+    { count: 12, label: "estaban fuera de tu zona", tone: "away" },
+  ];
   return (
-    <section className={s.month} aria-labelledby="titulo-resultados">
-      <h2 id="titulo-resultados">¿Cómo sabés si tu campaña funciona?</h2>
-      <div id="informe-campana" className={s.ledger}>
-        <div className={s.total}>
+    <section id="informe-campana" className={s.month} aria-labelledby="titulo-resultados">
+      <div className={s.ledger}>
+        <div className={s.story}>
+          <h2 id="titulo-resultados">¿Cómo sabés si tu campaña funciona?</h2>
           <small>Informe de campaña · Ejemplo con datos ficticios</small>
-          <strong>$15.000</strong>
-          <b>de publicidad por venta</b>
-          <span>$90.000 en anuncios ÷ 6 ventas</span>
+          <p>Invertiste <b>$90.000</b> en anuncios. De las <b>24 personas</b> que te consultaron, <b>6 compraron</b>.</p>
+          <div className={s.total}>
+            <strong>$15.000</strong>
+            <span>de publicidad por venta</span>
+          </div>
+          <p className={s.math}>$90.000 en anuncios ÷ 6 ventas cobradas.</p>
         </div>
-        <dl className={s.funnel}>
-          {stages.map(([label, value]) => (
-            <div key={label}>
-              <dt>{label}</dt><dd>{value}
-              <div aria-hidden="true" className={s.ticks}>
-                {Array.from({length:stages[0][1]},(_,i)=><i key={i} data-lit={i<value}/>)}
-              </div>
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <figure className={s.people}>
+          <figcaption><b>1 de cada 4</b> personas compró.</figcaption>
+          <div className={s.crowd} aria-hidden="true">
+            {groups.map(({count,tone})=>Array.from({length:count},(_,i)=>(
+              <svg key={tone+i} data-tone={tone} viewBox="0 0 24 30" fill="currentColor">
+                <circle cx="12" cy="7" r="6"/>
+                <path d="M1 25a11 10 0 0 1 22 0v1q0 3-3 3H4q-3 0-3-3Z"/>
+              </svg>
+            )))}
+          </div>
+          <ul>{groups.map(({count,label,tone})=>(
+            <li key={tone} data-tone={tone}><b>{count}</b> {label}</li>
+          ))}</ul>
+        </figure>
         <div className={s.reading}>
-          <b>Cómo verificamos las ventas</b>
-          Cruzamos cada consulta con los pagos registrados. Para saber cuánto quedó, todavía hay que descontar costos, honorarios e impuestos.
+          <h3>¿Cuánto te queda por venta?</h3>
+          <p>Si cada venta te deja $25.000 después de cubrir tus costos, al descontar los $15.000 de publicidad te quedan <b>$10.000 por venta</b> antes de honorarios e impuestos.</p>
         </div>
         <div className={s.reading}>
-          <b>Qué ajustaríamos</b>
-          Revisaríamos por qué 12 consultas llegaron de otras zonas y probaríamos mencionar las zonas de atención en el título del anuncio.
+          <h3>¿Qué cambiaríamos?</h3>
+          <p>La mitad de las consultas llegó de lugares donde no atendés. Ajustaríamos <b>dónde se muestra el anuncio</b> y aclararíamos en el texto qué zonas cubrís.</p>
         </div>
       </div>
       <details>

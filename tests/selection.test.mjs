@@ -67,7 +67,11 @@ test("Google Ads explica la gestión, el informe y el presupuesto sin depender d
  assert.match(main,/Google Ads · Ejemplo en 3 pasos[^]*?<strong>Sol de Trigo<\/strong>/);
  assert.doesNotMatch(main,/\bMiga\b/i);
  assert.match(main,/\$90\.000 en anuncios ÷ 6 ventas/);
- assert.match(main,/\$15\.000 en publicidad por venta/);
+ const report=main.split('id="informe-campana"')[1].split("<details")[0];
+ assert.match(report,/\$15\.000<\/strong>\s*<span>de publicidad por venta/);
+ for(const [tone,count] of Object.entries({sale:6,local:6,away:12})){
+  assert.equal(report.match(new RegExp('<svg data-tone="'+tone+'"',"g"))?.length,count);
+ }
  assert.doesNotMatch(main.split('id="gestion"')[1],/Sol de Trigo|desayuno|panadería|medialuna|Volvamos a/i);
  assert.match(main,/edicion\/contacto.webp/);
  assert.match(main,/Del clic a la venta/);
