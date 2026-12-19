@@ -577,50 +577,45 @@
 
 
 /* Una búsqueda, una subasta y el precio de una visita. */
-.page .sequence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:5%;list-style:none;padding:0}
+.page .sequence{--gutter:clamp(16px,2vw,32px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin-inline:calc(-1 * var(--gutter))}
 .sequence li{display:grid;grid-template-rows:subgrid;grid-row:span 4;min-width:0}
-.stage{display:flex;align-items:center;gap:16px}
-.stage span{display:flex;align-items:center;flex:1;gap:16px;color:#ad4104;font:600 13px "Poppins CTA",Arial;letter-spacing:1px}
-.stage span:before{content:"";height:1px;flex:1;background:linear-gradient(90deg,#edddca,#ec772e)}
+.stage{position:relative;display:flex;align-items:center;padding-inline:var(--gutter)}
+.stage .object{width:clamp(130px,13vw,206px);margin-left:-3%}
+.stage span{order:-1;position:absolute;right:var(--gutter);bottom:16%;font:600 12px/1.4 "Poppins CTA",Arial;letter-spacing:1.4px;text-transform:uppercase;color:#a13c00;font-variant-numeric:tabular-nums}
 .sequence li:nth-child(2) img{object-position:center}
 .sequence li:nth-child(3) img{object-position:right}
-:global(#site-root) .page .sequence h3{font:800 clamp(22px,2vw,30px)/1.12 var(--face);letter-spacing:-.035em;margin:14px 0 10px}
-:global(#site-root) .page .sequence p{font:16px/1.48 Arial;color:#47403a;margin:0 0 18px;text-wrap:pretty}
-.query,.sampleLink,.costDemo{align-self:center;display:flex;align-items:center;gap:12px;min-height:54px}
-.query{width:100%;background:#fff;border:1px solid #ded7cc;border-radius:32px;padding:0 18px;color:#39312b;font:16px Arial;box-shadow:0 5px 18px #2613000b}
+:global(#site-root) .page .sequence h3{font:800 clamp(24px,2.25vw,36px)/1.12 var(--face);letter-spacing:-.035em;margin:6px var(--gutter) 14px;padding-top:19px;border-top:1px solid #d6c8b8}
+:global(#site-root) .page .sequence p{font:clamp(16px,1.22vw,18px)/1.53 Arial;color:#47403a;margin:0 var(--gutter) 30px;text-wrap:pretty}
+.liveStep{display:flex;align-items:center;padding:22px var(--gutter);background:#f5eee5;position:relative}
+li:first-child>.liveStep{border-radius:18px 0 0 18px}
+li:last-child>.liveStep{border-radius:0 18px 18px 0}
+li+li>.liveStep:before{content:"";position:absolute;left:-5px;width:10px;height:10px;border:solid #c54a00;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.query,.costDemo{display:flex;align-items:center;gap:12px;min-height:54px;width:100%}
+.query{background:white;border:1px solid #e7dbce;border-radius:32px;padding:0 18px;color:#39312b;font:16px Arial}
 .query svg{color:#ab4209;flex:none}
-:global(#site-root) .page .sampleLink{display:grid;grid-template-columns:auto 16px;justify-content:start;align-content:center;gap:5px 10px;padding:0;background:none;border:none;color:#18479a;font:600 18px/1.3 Arial!important;text-align:left!important;cursor:pointer}
-.sampleLink small,.costDemo small{display:block;font:600 11px/1.4 "Poppins CTA",Arial;color:#544940}
+:global(#site-root) .page .sampleLink{display:grid;grid-template-columns:auto 16px;justify-content:start;align-content:center;gap:6px 10px;padding:0;background:none;border:none;color:#154898;font:600 clamp(16px,1.4vw,21px)/1.25 Arial!important;text-align:left!important;cursor:pointer}
+.sampleLink small,.costDemo small{display:block;font:600 12px/1.4 "Poppins CTA",Arial;color:#544940}
 .sampleLink small{grid-column:1/-1}
 .sampleLink:hover{text-decoration:underline}
-.costDemo strong{font:800 clamp(32px,3vw,48px)/1 var(--face);letter-spacing:-.04em}
+.costDemo{justify-content:space-between;text-align:left;scroll-margin-block:90px}
+.costDemo strong{font:800 clamp(38px,3.6vw,58px)/1 var(--face);letter-spacing:-.04em}
 .costDemo[data-clicked=true] strong{color:#b94300}
-:global(#site-root) .page .costDemo button{cursor:pointer;min-height:32px;border:0;background:none;color:#a33800;font:600 11px/1.4 "Poppins CTA",Arial!important;letter-spacing:1px;text-transform:uppercase;padding:0;text-decoration:underline;text-underline-offset:4px}
+:global(#site-root) .page .costDemo button{cursor:pointer;min-height:44px;margin:0 0 -10px;border:0;background:none;color:#a33800;font:600 11px/1.4 "Poppins CTA",Arial!important;letter-spacing:1px;text-transform:uppercase;padding:0;text-decoration:underline;text-underline-offset:4px}
 @media(prefers-reduced-motion:no-preference){
  .sequence li:hover img{transform:translateY(-4px) scale(1.035)}
  .costDemo[data-clicked=true] strong{animation:printAd .35s ease-out}
 }
 @media(max-width:850px){
- .page .sequence{grid-template-columns:1fr;gap:16px}
- .sequence li{grid-row:auto;grid-template-columns:72px 1fr;grid-template-rows:auto auto auto;column-gap:16px;padding-top:26px;border-top:1px solid #dfd6cc}
- .stage{grid-row:1/4;flex-direction:column;gap:8px}
- .stage span{flex:none}
- .stage .object{width:82px}
- :global(#site-root) .page .sequence h3{margin-top:0}
- :global(#site-root) .page .sequence p{margin-bottom:10px}
+ .page .sequence{grid-template-columns:1fr;gap:36px;margin:0}
+ .sequence li{grid-row:auto;grid-template-columns:1fr;grid-template-rows:auto auto auto;position:relative}
+ .stage{position:absolute;right:0;top:-15px;width:100%;justify-content:space-between;padding:0;pointer-events:none}
+ .stage span{position:static;font-size:11px;align-self:flex-start;margin-top:14px}
+ .stage .object{width:78px;margin:0}
+ :global(#site-root) .page .sequence h3{margin:0 0 24px;padding:24px 75px 0 0;border:0;font-size:clamp(20px,5.8vw,27px)}
+ :global(#site-root) .page .sequence p{margin:0 0 16px}
+ .sequence li>.liveStep{border-radius:14px;padding:15px 18px}
+ .costDemo{justify-content:flex-start;gap:24px}
+ li+li>.liveStep:before{display:none}
  .query{font-size:14px;gap:7px;min-height:44px;padding:0 10px}
- .sampleLink,.costDemo,.query{grid-column:2}
- .costDemo>div{text-align:left}
 }
-@media(max-width:370px){
- .sequence li{grid-template-columns:50px 1fr;column-gap:12px}
- .stage .object{width:60px}
- .query{font-size:13px}
-}
-.stage span{text-transform:uppercase;white-space:nowrap}
-:global(#site-root) .page[data-service=ads] .sequence :is(h3,p,small,button,.query){text-align:left!important;margin-inline:0!important}
-:global(#site-root) .page .costDemo button{min-height:44px}
-@media(max-width:850px){
- .stage span{font-size:11px}
- .page .sequence li .sampleLink{justify-self:start}
-}
+:global(#site-root) .page[data-service=ads] .sequence li :is(h3,p,small,button,.query){text-align:left!important}
