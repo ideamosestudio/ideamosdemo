@@ -1,3 +1,4 @@
+import CampaignMark from "./CampaignMark";
 import {LocalExample} from "./CampaignScope";
 import {ClickExample} from "./ClickExample";
 import {Story} from "./Campaign";
@@ -56,19 +57,19 @@ export function AdsOverview(){
       </div>
       <div className={a.decisions} id="gestion-pasos">
         <div>
-          <div className={a.stepMark}><ServiceIcon name="filter" size={45}/></div>
+          <div className={a.stepMark}><CampaignMark step={1}/><span>Paso 1</span></div>
           <h3>Filtramos búsquedas</h3>
-          <p><LocalExample step={1}>Si buscás clientes y recibís pedidos de empleo, excluimos términos como “trabajo” para evitar esos clics.</LocalExample></p>
+          <p><LocalExample step={1}>Excluimos búsquedas como “trabajo” si querés atraer compradores y recibís postulaciones.</LocalExample></p>
         </div>
         <div>
-          <div className={a.stepMark}><ServiceIcon name="phone" size={45}/></div>
-          <h3>Facilitamos la consulta</h3>
-          <p><LocalExample step={2}>Llevamos a cada persona a la página de lo que buscó, con una forma clara de pedir precio o reservar un turno.</LocalExample></p>
+          <div className={a.stepMark}><CampaignMark step={2}/><span>Paso 2</span></div>
+          <h3>Guiamos la consulta</h3>
+          <p><LocalExample step={2}>Cada anuncio lleva a la oferta que buscó la persona, con acceso directo para pedir precio o reservar.</LocalExample></p>
         </div>
         <div>
-          <div className={a.stepMark}><ServiceIcon name="chart" size={45}/></div>
-          <h3>Costo por venta</h3>
-          <p><LocalExample step={3}>Un clic caro puede convenir. Comparamos el costo de conseguir una venta con el margen que te deja.</LocalExample></p>
+          <div className={a.stepMark}><CampaignMark step={3}/><span>Paso 3</span></div>
+          <h3>Medimos las ventas</h3>
+          <p><LocalExample step={3}>Comparamos lo que gastás en publicidad por cada venta con el margen que te deja.</LocalExample></p>
         </div>
       </div>
     </section>
@@ -119,8 +120,8 @@ export function AdsQuestions({faq}:{faq:[string,string][]}){
       </div>
       <a className={a.guide} href={path+"/blog/diseno-web-profesional/cuanto-invertir-google-ads/"}>
         <img src={path+"/media/portadas/guia-ads.webp"} loading="lazy" width="640" height="360" alt=""/>
-        <span>Guía de inversión</span>
-        <strong>Cuánto invertir en Google Ads para conseguir clientes</strong>
+        <span>Guía práctica</span>
+        <strong>Cuánto invertir en Google Ads</strong>
         <b>Leer la guía <svg width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden="true"><path d="M3 17 16 4M4 4h12v12"/></svg></b>
       </a>
     </div>

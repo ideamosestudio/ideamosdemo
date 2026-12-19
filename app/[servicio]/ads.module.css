@@ -65,13 +65,13 @@
 .page section[id=propuesta] div:last-child>a[href*="wa.me"]{padding-inline:10px}
 }
 
-.page .questions{background:#f7f5f0}
-.faqGrid{width:min(86%,1230px);margin:auto;display:grid;grid-template-columns:36% 56%;grid-template-rows:auto 1fr;gap:36px 8%;align-items:start}
+.page .questions{background:linear-gradient(120deg,#faf6ee,#fffefa)}
+.faqGrid{width:min(86%,1230px);margin:auto;display:grid;grid-template-columns:34% 58%;grid-template-rows:auto 1fr;gap:36px 8%;align-items:start}
 .page .faqTitle h2{font-size:clamp(44px,4.4vw,68px);margin:20px 0 0;max-width:11ch}
 .groups{grid-column:2;grid-row:1/3;display:grid;gap:38px}
-.page .topic h3{display:flex;align-items:center;gap:13px;font-size:clamp(22px,1.8vw,27px);padding-bottom:15px;border-bottom:2px solid #26221e}
+.page .topic h3{display:flex;align-items:center;gap:13px;font-size:clamp(22px,1.8vw,27px);padding-bottom:12px;border-bottom:1px solid #d6cbbb}
 .topic details{border-bottom:1px solid #d0ccc5;scroll-margin-top:92px}
-.page .topic summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 0;font:800 clamp(18px,1.5vw,23px)/1.27 var(--face);letter-spacing:-.016em;list-style:none;text-align:left}
+.page .topic summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 0;font:600 clamp(16px,1.25vw,19px)/1.4 "Poppins CTA",Arial;letter-spacing:-.016em;list-style:none;text-align:left}
 .topic summary::-webkit-details-marker{display:none}
 .topic summary span{flex:none;border:1px solid #c7c0b7;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
 .topic summary span:before,.topic summary span:after{content:"";grid-area:1/1;width:13px;height:2px;background:currentColor}
@@ -167,7 +167,7 @@
 .answers dt svg{position:absolute;left:-42px;top:0}
 .answers dd{margin:6px 0 0}
 }
-.page .guide{border-radius:0;box-shadow:none}
+.page .guide{border-radius:22px;box-shadow:0 15px 35px -24px #3d210e80}
 .page .answers{padding:18px 0;border:0;border-radius:0;background:none}
 
 /* From the storefront to the illustrated campaign ledger */
@@ -233,7 +233,7 @@
 .page summary:focus-visible,.choices button:focus-visible{outline:3px solid #df6617;outline-offset:3px}
 .page details[data-deeper][open]>summary{background:linear-gradient(105deg,#ffeddf,#faf8f4);box-shadow:inset 4px 0 #f8782d}
 .page[data-service=ads]>details[data-deeper][open]>summary{background:linear-gradient(105deg,#ffeddf,#faf8f4)}
-.page .topic details[open]{padding-inline:clamp(14px,1.8vw,28px);background:#fffdf9;border-radius:14px;border-bottom-color:transparent;box-shadow:0 14px 36px -26px #391b0e66;margin-block:10px}
+.page .topic details[open]{padding-inline:clamp(14px,1.8vw,28px);background:#fff;border-radius:16px;border-bottom-color:transparent;box-shadow:inset 3px 0 #ff7722,0 14px 36px -26px #391b0e66;margin-block:10px}
 .page .topic details[open]>div{padding:12px 0 22px;border-top:1px solid #eee1d7;margin-top:10px}
 .page .topic details[open] a{min-height:42px}
 .page section[id=propuesta] details[open]>:not(summary){margin-block:14px}
@@ -366,11 +366,12 @@
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   column-gap:clamp(36px,5vw,80px);
-  padding:clamp(64px,5.5vw,88px) 0;
+  padding:clamp(38px,3.6vw,60px) 0;border-bottom:1px solid #dccfc0;
   scroll-margin-top:90px;
 }
 .decisions>div{display:grid;grid-template-rows:subgrid;grid-row:span 3}
-.stepMark{display:flex;align-items:center;gap:20px}
+.stepMark{display:flex;align-items:center;gap:17px}
+.stepMark span{order:1;color:#a7440e;font:600 11px "Poppins CTA",Arial;letter-spacing:.1em;text-transform:uppercase}
 .stepMark:after{
   content:"";
   flex:1;
@@ -378,7 +379,7 @@
   background:radial-gradient(circle at right 4px center,#ef671b 3px,transparent 3.5px),
              linear-gradient(90deg,#cfc3b5,#db925f) left center/calc(100% - 4px) 1px no-repeat;
 }
-.decisions svg{display:block;width:45px;height:45px;stroke:#271d17;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.decisions svg{display:block;width:82px;height:82px;filter:drop-shadow(0 5px 7px #73340018)}
 .page .decisions h3{font:800 clamp(21px,1.95vw,28px)/1.14 var(--face);letter-spacing:-.03em;margin:20px 0 12px;text-wrap:balance}
 .page .decisions p{font:17px/1.55 Arial;color:#4b433d;margin:0;text-wrap:pretty}
 @media(max-width:850px){
@@ -389,11 +390,11 @@
  :global(#site-root) .page .bakery p{max-width:39ch}
  :global(#site-root) .page .service :is(h2,h3,p,span){text-align:left!important;justify-content:flex-start}
  .decisions{display:block;padding:24px 0 26px}
- .decisions>div{grid-template-columns:38px 1fr;grid-template-rows:auto auto;grid-row:auto;gap:8px 16px;align-items:center;padding:26px 0}
+ .decisions>div{grid-template-columns:54px 1fr;grid-template-rows:auto auto;grid-row:auto;gap:8px 16px;align-items:center;padding:26px 0}
  .stepMark{grid-row:1/3;align-self:start}
- .stepMark:after{display:none}
+ .stepMark:after,.stepMark span{display:none}
  .decisions>div+div{border:0;border-top:1px solid #d4c9bc;padding-left:0}
- .decisions svg{width:35px;height:35px}
+ .decisions svg{width:54px;height:54px}
  .page .decisions h3{margin:0}
  .page .decisions p{font-size:16px;grid-column:2}
 }
@@ -475,9 +476,9 @@
 
 .page[data-service=ads] [data-ad-comparison] button[aria-haspopup=dialog] svg{width:1.15em;height:1.15em}
 :global(#site-root) .page[data-service=ads] :is(.basics,.questions){padding-block:var(--ads-space)}
-.page .groups{gap:36px}
+.page .groups{gap:30px}
 .page .hiring{margin-top:0}
-.page .topic summary{padding-block:20px}
+.page .topic summary{padding-block:13px}
 .page .basics h2{max-width:100%;text-wrap:balance}
 @media(max-width:760px){
  .page .guide{min-height:228px;padding:22px}
@@ -503,8 +504,8 @@
 }
 :global(#site-root) .page[data-service=ads] :is(aside[id=inversion],section[id=prueba],section[id=gestion-mensual]){padding-block:var(--ads-space)}
 @media(max-width:880px){
- .page .guide{min-height:0;padding:18px 16px 18px 31%;gap:6px}
- .page .guide img{width:42%;height:100%;object-position:40% center;mask-image:linear-gradient(90deg,#000 34%,transparent)}
+ .page .guide{min-height:0;padding:22px 16px 22px 34%;gap:8px}
+ .page .guide img{width:39%;height:100%;object-position:40% center;mask-image:linear-gradient(90deg,#000 34%,transparent)}
  .guide span{margin:0;font-size:10px}
  .guide strong{font-size:18px}
  .guide b{font-size:14px}
@@ -641,4 +642,16 @@
 @media(max-width:540px){
  :global(#site-root) .page .explanation h2{font-size:clamp(30px,8.7vw,40px)}
  .costDemo{padding-right:24px}
+}
+
+:global(#site-root) .page[data-service=ads] aside[id=inversion]{padding:clamp(40px,4vw,65px) 0;background:linear-gradient(#f8f4ec,#fffdf8)}
+:global(#site-root) .page[data-service=ads] .faqTitle h2{font-size:clamp(36px,3.6vw,58px);line-height:1.04}
+:global(#site-root) .page[data-service=ads] .topic h3{font-size:clamp(22px,1.8vw,27px);margin:0}
+:global(#site-root) .page[data-service=ads] .topic summary{font-size:clamp(16px,1.26vw,19px);line-height:1.4}
+:global(#site-root) .page[data-service=ads] .topic details:not([open]) summary:after{border-color:#e1d6c9;background:linear-gradient(#92410d 0 0) center/12px 1.5px no-repeat,linear-gradient(#92410d 0 0) center/1.5px 12px no-repeat}
+.page .guide b svg{width:1.1em;height:1.1em}
+@media(min-width:881px){
+ .page .guide{min-height:285px;gap:10px;padding:26px}
+ .page .guide span{margin-top:102px}
+ .page .guide img{height:82%;mask-image:linear-gradient(#000 22%,transparent 97%)}
 }
