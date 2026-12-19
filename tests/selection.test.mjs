@@ -66,10 +66,12 @@ test("Google Ads explica la gestión, el informe y el presupuesto sin depender d
  assert.match(main,/panadería de Palermo/i);
  assert.match(main,/Google Ads · Ejemplo en 3 pasos[^]*?<strong>Sol de Trigo<\/strong>/);
  assert.doesNotMatch(main,/\bMiga\b/i);
- assert.match(main,/\$90\.000 en anuncios ÷ 6 ventas/);
  const report=main.split('id="informe-campana"')[1].split("</section>")[0];
- assert.match(report,/\$15\.000<\/strong>\s*<span>de publicidad por venta/);
- for(const [tone,count] of Object.entries({sale:6,local:6,away:12})){
+ assert.match(report,/\$20\.000<\/strong>\s*<span>de publicidad por venta/);
+ assert.match(report,/\$100\.000 en anuncios ÷ 5 ventas/);
+ assert.match(report,/20 personas.*5 compraron/);
+ assert.match(report,/\$30\.000.*\$20\.000 de publicidad.*\$10\.000 por venta/);
+ for(const [tone,count] of Object.entries({sale:5,local:5,away:10})){
   assert.equal(report.match(new RegExp('<svg data-tone="'+tone+'"',"g"))?.length,count);
  }
  assert.doesNotMatch(main.split('id="gestion"')[1],/Sol de Trigo|desayuno|panadería|medialuna|Volvamos a/i);

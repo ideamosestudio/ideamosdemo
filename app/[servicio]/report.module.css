@@ -111,7 +111,7 @@
 .people{align-self:center;margin:0;border-radius:26px;padding:clamp(26px,2.8vw,44px);background:linear-gradient(135deg,#302a26,#201f1e 75%);border:1px solid #ffffff24;box-shadow:0 24px 44px -30px #0009}
 .people figcaption{font:800 clamp(21px,1.8vw,28px)/1.18 var(--face);letter-spacing:-.025em;text-wrap:pretty}
 .people figcaption b{color:#ff934c}
-.crowd{display:grid;grid-template-columns:repeat(12,1fr);gap:10px clamp(5px,.72vw,12px);margin:26px 0}
+.crowd{display:grid;grid-template-columns:repeat(10,1fr);gap:10px clamp(5px,.72vw,12px);margin:26px 0}
 .crowd svg{display:block;width:100%;height:auto}
 .people [data-tone=sale]{--tone:#ff842f}
 .people [data-tone=local]{--tone:#ffe2c6}

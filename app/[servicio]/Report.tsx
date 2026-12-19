@@ -49,9 +49,9 @@ export default function Report({ service }: { service: "seo" | "ads" }) {
 
 function CampaignReport() {
   const groups = [
-    { count: 6, label: "compraron y pagaron", tone: "sale" },
-    { count: 6, label: "estaban en tu zona, pero no compraron", tone: "local" },
-    { count: 12, label: "estaban fuera de tu zona", tone: "away" },
+    { count: 5, label: "compraron y pagaron", tone: "sale" },
+    { count: 5, label: "estaban en tu zona, pero no compraron", tone: "local" },
+    { count: 10, label: "estaban fuera de tu zona", tone: "away" },
   ];
   return (
     <section id="informe-campana" className={s.month} aria-labelledby="titulo-resultados">
@@ -59,12 +59,12 @@ function CampaignReport() {
         <div className={s.story}>
           <h2 id="titulo-resultados">¿Cómo sabés si tu campaña funciona?</h2>
           <small>Informe de campaña · Ejemplo con datos ficticios</small>
-          <p>Invertiste <b>$90.000</b> en anuncios. De las <b>24 personas</b> que te consultaron, <b>6 compraron</b>.</p>
+          <p>Invertiste <b>$100.000</b> en anuncios. De las <b>20 personas</b> que te consultaron, <b>5 compraron</b>.</p>
           <div className={s.total}>
-            <strong>$15.000</strong>
+            <strong>$20.000</strong>
             <span>de publicidad por venta</span>
           </div>
-          <p className={s.math}>$90.000 en anuncios ÷ 6 ventas. Contamos una venta cuando confirmás que cobraste.</p>
+          <p className={s.math}>$100.000 en anuncios ÷ 5 ventas. Contamos una venta cuando confirmás que cobraste.</p>
         </div>
         <figure className={s.people}>
           <figcaption><b>1 de cada 4</b> personas compró.</figcaption>
@@ -82,7 +82,7 @@ function CampaignReport() {
         </figure>
         <div className={s.reading}>
           <h3>¿Cuánto te queda por venta?</h3>
-          <p>Si cada venta te deja $25.000 después de cubrir tus costos, al descontar los $15.000 de publicidad te quedan <b>$10.000 por venta</b> antes de honorarios e impuestos.</p>
+          <p>Si te quedan $30.000 después de cubrir el costo del producto, restá $20.000 de publicidad. Te quedan <b>$10.000 por venta</b> antes de honorarios e impuestos.</p>
         </div>
         <div className={s.reading}>
           <h3>¿Qué cambiaríamos?</h3>
