@@ -1,7 +1,7 @@
 "use client";
 import a from "./comparison.module.css";
 import AdComparison from "./AdComparison";
-import Opportunity from "./Opportunity";
+import SearchComparison from "./SearchComparison";
 import ServiceIcon from "../../components/ServiceIcon";
 import MedicalIcon from "../../components/MedicalIcon";
 import ModelView from "../../components/ModelView";
@@ -541,11 +541,6 @@ export function SeoCheck() {
   );
 }
 const scenarios = {
- seo:[
-  ["En mi zona","Cerrajero en Caballito","Coordinamos tu ficha de Google y tu web para que quien busca en tu barrio vea horarios, cobertura y cómo llamarte.","Búsqueda local"],
-  ["Por servicio","Cambio de cerradura blindada","Creamos una página para cada servicio con demanda. El cliente llega a lo que necesita y puede pedir precio sin recorrer todo el sitio.","Búsqueda específica"],
-  ["Ya recibo visitas","¿Qué búsqueda trae consultas?","Cruzamos las páginas que ganan clics en Search Console con los contactos registrados en Analytics. Priorizamos las que atraen posibles clientes.","Medición mensual"]
- ],
  woocommerce:[
   ["Vendo al público","Elegí cómo cobrar","WooCommerce no te cobra un porcentaje de la venta por elegir otra pasarela. Podés comparar medios de pago según sus tarifas y plazos de acreditación.","Venta directa"],
   ["Vendo al por mayor","Dos precios, una tienda","Con WooCommerce podemos combinar listas por cliente, mínimos por marca y pedidos por caja. Tu equipo evita recalcular cada presupuesto.","Venta mayorista"],
@@ -584,12 +579,13 @@ function Appraisal() {
     </div>
   );
 }
-export function Compare({kind,scope,cost,compare,action,extra}:{kind:keyof typeof scenarios|"ads";scope:string;cost:string;compare:string;action:string;extra:React.ReactNode}) {
+export function Compare({kind,scope,cost,compare,action,extra}:{kind:keyof typeof scenarios|"ads"|"seo";scope:string;cost:string;compare:string;action:string;extra:React.ReactNode}) {
  const [i,pick]=useState(0);
  if(kind==="ads")return <AdComparison {...{scope,cost,compare,action,extra}}/>;
+ if(kind==="seo")return <SearchComparison {...{scope,cost,compare,action,extra}}/>;
  const options=scenarios[kind];
  const [,title,detail,caption]=options[i];
- const symbols={seo:"search",woocommerce:"shop",ia:"flow",sistemas:"layers",inmobiliarias:"home"} as const;
+ const symbols={woocommerce:"shop",ia:"flow",sistemas:"layers",inmobiliarias:"home"} as const;
  return <div className={a.layout} data-shop-compare={kind==="woocommerce"||undefined}>
    <div className={a.pick}>
     <small><ServiceIcon name={symbols[kind]}/>Antes de invertir</small>
@@ -601,7 +597,6 @@ export function Compare({kind,scope,cost,compare,action,extra}:{kind:keyof typeo
        {label}<span aria-hidden="true">{i===j&&<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m3 10 5 5 9-10"/></svg>}</span>
      </button>)}
     </div>
-    {kind==="seo"&&<Opportunity/>}
    </div>
    <div className={a.panel} id="respuesta-inversion">
     <div className={a.visual} data-parallax-zone="">
@@ -610,7 +605,7 @@ export function Compare({kind,scope,cost,compare,action,extra}:{kind:keyof typeo
         if(demo&&!demo.open)demo.showModal();
       }}>
         <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5M2 13v5h5m6 0h5v-5"/></svg>
-        {{seo:"Probar búsqueda",ia:"Simular pedido",sistemas:"Probar sistema",woocommerce:"Probar compra",inmobiliarias:"Recorrer propiedad"}[kind]}
+        {{ia:"Simular pedido",sistemas:"Probar sistema",woocommerce:"Probar compra",inmobiliarias:"Recorrer propiedad"}[kind]}
       </button>
       <img data-pan="" loading="lazy" alt="" width="554" height="458" src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/seleccion/"+kind+".webp"}/>
       <span>{caption}</span>

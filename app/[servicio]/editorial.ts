@@ -84,7 +84,7 @@ export const editorial = {
       "Comparemos las páginas que perdieron clics con sus versiones anteriores y revisemos redirecciones.",
       "Sigamos una búsqueda comercial hasta el pedido de precio y midamos el recorrido.",
     ],
-    scope: "¿Qué necesita tu web para aparecer en Google?",
+    scope: "¿Cómo te buscan en Google?",
     compare:
       "Una auditoría sirve si tu equipo puede ejecutar las correcciones. La gestión mensual suma implementación, contenido y revisión de consultas con ventas.",
     cost: "Revisamos dónde aparecés hoy y te proponemos qué páginas mejorar primero. Si elegís el seguimiento mensual, comparamos las consultas que recibe cada página.",
