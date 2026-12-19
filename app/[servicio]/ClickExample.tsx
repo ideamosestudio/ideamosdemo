@@ -42,7 +42,7 @@ export function ClickExample(){
           </svg>
           <div>Sol de Trigo<small>{clicked?"Sitio de la panadería":"Patrocinado"}</small></div>
         </div>
-        {clicked ? <strong className={a.menuTitle}>Desayunos para tu equipo</strong> :
+        {clicked ? <strong className={a.menuTitle}>Desayunos <span>para tu equipo</span></strong> :
           <button type="button" className={a.sampleLink} aria-controls="costo-ejemplo" onClick={()=>{
             setClicked(true);
             document.getElementById("costo-ejemplo")?.scrollIntoView({block:"nearest"});

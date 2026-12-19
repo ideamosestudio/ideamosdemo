@@ -34,7 +34,7 @@ function AdsBasics(){
     <div>
       <ClickExample/>
       <details className={a.formats}>
-        <summary>Cuatro formatos de Google Ads para una panadería</summary>
+        <summary>¿Dónde aparece tu anuncio y cómo pagás?</summary>
         <AdFormats/>
       </details>
     </div>

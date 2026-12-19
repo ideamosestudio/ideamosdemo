@@ -46,7 +46,7 @@ test("cada sector muestra dos estados de una consulta y una escena local optimiz
 test("Google Ads explica el servicio y muestra el simulador y las preguntas sin abrir paneles",async()=>{
  const main=(await read("agencia-google-ads")).split("<main")[1].split("</main>")[0];
  assert.match(main,/<h1>[^]*?Agencia de Google Ads[^]*?<\/h1>/);
- for(const img of ["vidriera-ads","ads-1440","pasos-ads","cuadra-ads","formatos-ads"]){
+ for(const img of ["vidriera-ads","ads-1440","pasos-ads","cuadra-ads","desayuno-ads"]){
    assert.ok(main.includes("/media/portadas/"+img+".webp"));
    assert.ok((await stat(new URL("media/portadas/"+img+".webp",out))).size);
  }
@@ -60,6 +60,9 @@ test("Google Ads explica el servicio y muestra el simulador y las preguntas sin 
 test("Google Ads explica la gestión, el informe y el presupuesto sin depender de la panadería",async()=>{
  const main=(await read("agencia-google-ads")).split("<main")[1].split("</main>")[0];
  assert.doesNotMatch(main,/calderas?|rodillos industriales|servicio técnico|aberturas a medida en Rosario|oficio-ads\.webp/i);
+ const formats=main.split('id="formatos"')[1].split("</figure>")[0];
+ for(const label of ["Búsqueda","Shopping","Display","YouTube","Cómo pagás"])assert.ok(formats.includes(label));
+ assert.doesNotMatch(formats,/panadería|Sol de Trigo|medialunas|desayunos|formatos-ads/i);
  assert.match(main,/panadería de Palermo/i);
  assert.match(main,/Google Ads · Ejemplo en 3 pasos[^]*?<strong>Sol de Trigo<\/strong>/);
  assert.doesNotMatch(main,/\bMiga\b/i);
