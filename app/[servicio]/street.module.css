@@ -1,15 +1,7 @@
-.fields{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:end}
-.fields label{font:800 16px/1.3 var(--face);min-width:0}
-.street .fields input{background:white;border:1px solid #728485;border-radius:6px;padding:13px 12px;display:block;width:100%;margin-top:9px;color:#172629;font:16px/1.4 Arial;color-scheme:light}
-.ad{margin:20px 0 8px;padding:0 0 0 18px;color:#314242;border-left:3px solid #ee6d1b}
 .street .game button span:not(.index){flex:1}
 .game button b{border:1px solid #788785;flex:none;border-radius:50%;width:25px;height:25px;display:grid;place-items:center}
 .game button[aria-pressed=true] b{background:#ff812f;color:black;border-color:#ff812f}
-.street .game>button:enabled:hover,.street .game>button[aria-pressed=true],.street summary:hover{color:#a63b00}
-.street summary::-webkit-details-marker{display:none}
-.street summary::after{content:"+";color:#aa4200;font-size:24px}
-.street details[open] summary::after{content:"−"}
-.street details .fields,.street output{margin:18px 0}
+.street .game>button:enabled:hover,.street .game>button[aria-pressed=true]{color:#a63b00}
 .street :focus-visible{outline:3px solid #a24200;outline-offset:4px}
 .street .block .pin{position:absolute;top:49%;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;min-height:44px;height:44px;padding:0;border:2px solid white;border-radius:50%;background:#132324;color:white;font:800 17px var(--face);box-shadow:0 4px 12px #121b2255;cursor:pointer}
 .pin:nth-of-type(1){left:21%}
@@ -28,26 +20,20 @@
 @media(prefers-reduced-motion:reduce){.street .counter .pause{display:none}}
 :global(#site-root) .street{overflow:clip;background:radial-gradient(ellipse at 24% 56%,#cddfe2,transparent 50%),linear-gradient(105deg,#e6eff1,#f8faf8);color:#182527;padding:var(--ads-space) 0;overflow-wrap:anywhere}
 .spread{width:min(90%,1510px);margin:auto;font:16px/1.45 Arial,sans-serif}
-.board,.tools{display:grid;grid-template-columns:58% 38%;column-gap:4%;align-items:center}
+.board{display:grid;grid-template-columns:58% 38%;column-gap:4%;align-items:center}
 .board{scroll-margin-top:84px}
 :global(#site-root) .street .board h2{font:800 clamp(32px,3.94vw,64px)/1.04 var(--face);letter-spacing:-.045em;color:inherit;margin:0;text-wrap:balance}
 .stage{grid-column:1;align-self:center;min-width:0}
 .block{position:relative;width:132%;margin:0;left:48%;transform:translateX(-50%)}
 .game{grid-column:2;grid-row:1/3;position:relative;align-self:center;min-width:0}
-.progress,.street .game>button,.street summary{display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-bottom:1px solid #acbebf;width:100%;text-align:left}
+.progress,.street .game>button{display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-bottom:1px solid #acbebf;width:100%;text-align:left}
 .street .progress h3{font:800 clamp(21px,1.9vw,30px)/1.1 var(--face);margin:0;letter-spacing:-.03em}
-.street .progress button,.street .tools a{color:#83401c;font:800 15px var(--face);padding:0;border:none;background:none;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.street .progress button{color:#83401c;font:800 15px var(--face);padding:0;border:none;background:none;text-decoration:underline;text-underline-offset:4px;min-height:44px}
 .progress button:disabled{opacity:.5;cursor:default}
-.street .game>button,.street summary{padding:12px 0;color:inherit;background:none;font:800 17px/1.25 var(--face);cursor:pointer;white-space:normal;min-height:46px}
+.street .game>button{padding:12px 0;color:inherit;background:none;font:800 17px/1.25 var(--face);cursor:pointer;white-space:normal;min-height:46px}
 .feedback{min-height:3em;color:#394849;padding-top:15px;font:16px/1.45 Arial}
 .feedback strong{font:800 17px/1.3 var(--face);color:#142323}
 .street .counter{padding:7px 0;min-height:50px;border:0}
-.tools{border-top:1px solid #a6bbbb;margin-top:24px;align-items:start}
-.street .tools summary{border:0;justify-content:flex-start;width:fit-content}
-.street .tools a{justify-self:end;margin-right:24px;min-height:54px;color:#23393c}
-.ad small{font:800 11px var(--face);text-transform:uppercase;letter-spacing:.12em;color:#893c0d}
-.ad strong{display:block;font:800 20px var(--face);margin:5px 0}
-.street .tools .apply{border:none;background:#172728;color:white;border-radius:26px;padding:12px 22px}
 .street .counter span,.street .counter small{display:flex;align-items:center;gap:9px}
 .street .counter strong{font:800 32px/1 var(--face);letter-spacing:-.04em;color:#aa4200}
 .counter i{width:23px;height:5px;border-radius:4px;background:#b0c6c9}
@@ -69,15 +55,12 @@
  .street .counter{padding-block:16px 0}
  :global(#site-root) .street .game>button{padding-block:clamp(16px,1.45vw,23px);gap:15px;font:600 clamp(16px,1.25vw,19px)/1.35 "Poppins CTA",Arial!important}
  .feedback{padding-right:54px;padding-top:22px;min-height:74px;text-wrap:pretty}
- .tools{margin:38px 0 0 1.7%;padding-top:10px}
- .street .tools a{margin-right:50px}
 }
 @media(min-width:851px) and (max-height:740px){
  :global(#site-root) .street{scroll-margin-top:max(0px,102px - var(--ads-space))}
  .board{row-gap:14px}
  .block{max-width:147svh}
  .street .counter{padding-top:8px}
- .tools{margin-top:36px}
  :global(#site-root) .street .game>button{padding-block:14px}
 }
 @media(min-width:851px) and (max-width:1100px){
@@ -108,10 +91,7 @@
  :global(#site-root) .street .game>button{padding-block:12px;font:600 15px/1.35 "Poppins CTA",Arial!important;scroll-margin-top:calc(130px + min(54vw,30svh))}
  .street .game .index{width:26px;height:26px}
  .street .feedback{font-size:15px;padding-top:10px}
- .street .tools{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
- .street .tools :is(summary,a){font-size:14px}
- .street .fields{grid-template-columns:1fr}
- :global(#site-root) .street .spread :is(h2,h3,button,summary,label,.ad,.feedback,button span){text-align:left!important;max-width:100%!important}
+ :global(#site-root) .street .spread :is(h2,h3,button,.feedback,button span){text-align:left!important;max-width:100%!important}
 }
 @media(max-width:355px){.street .counter small{display:none}.street .counter span{font-size:16px}}
 @media(max-height:460px){.stage{position:static}}
@@ -121,7 +101,6 @@
  .street .game>button[aria-pressed=true] .index{box-shadow:0 0 0 2px #fff,0 0 0 3px #a63b00}
  .street .feedback{padding-right:52px}
  .street .counter small{font-size:12px}
- .street .tools a{margin-right:52px}
 }
 @media(max-width:360px){
  :global(#site-root) .street .progress h3{font-size:17px!important}

@@ -1,15 +1,13 @@
 "use client";
 import {useRef,useState} from "react";
-import {useCampaign} from "./CampaignScope";
 import Bakery from "./Bakery";
 import s from "./street.module.css";
 
 export default function Street(){
- const {offer,setOffer,place,setPlace}=useCampaign()!;
  const board=useRef<HTMLDivElement>(null);
  const [paused,setPaused]=useState(false);
  const [picks,setPicks]=useState<number[]>([]);
- const service=offer.trim()||"Panadería",zone=place.trim()||"Palermo";
+ const service="Panadería",zone="Palermo";
  const queries=[
   ["Curso de "+service.toLocaleLowerCase("es-AR"),"Quiere aprender. Si no vendés cursos, excluí la palabra “curso”."],
   [service+" en "+zone,"Busca una opción en tu zona. Conviene mostrarle dónde atendés."],
@@ -30,17 +28,9 @@ export default function Street(){
    }
    setPicks(prev=>prev.includes(i)?prev.filter(v=>v!==i):prev.length===2?[prev[1],i]:[...prev,i])
  }
- const plan=[
-  "Ideamos · Plan inicial de búsquedas en Google Ads",service+" en "+zone,
-  "1. Probar estas búsquedas",queries[1][0],queries[3][0],
-  "2. Revisar exclusiones según la oferta","curso, trabajo, tutorial gratis",
-  "3. Revisar la página de destino","Mostrar la zona, la oferta y cómo pedir precio.",
-  "4. Medir cada consulta hasta la venta","Registrar búsqueda, costo, presupuesto enviado y venta cerrada.",
-  "Plan orientativo. Verificá los costos y la demanda antes de invertir."
- ].join("\n");
  return <section id="cuadra" className={s.street} aria-labelledby="street-title">
   <div className={s.spread}>
-   <div className={s.board} ref={board} tabIndex={-1}>
+   <div className={s.board} ref={board}>
     <div className={s.title}><h2 id="street-title">¿Qué clics traen clientes?</h2></div>
     <div className={s.stage}>
     <div className={s.block}>
@@ -68,24 +58,6 @@ export default function Street(){
         {ready?<><strong>{good===2?"Dos posibles clientes.":good===1?"Un posible cliente.":"Ninguno busca comprar."}</strong> Priorizá zona y precio.</>:current===undefined?"¿Por qué búsquedas pagarías un clic? Tocá dos números y mirá quién entra.":queries[current][1]}
       </div>
     </div>
-   </div>
-   <div className={s.tools}>
-    <details>
-     <summary>{offer||place?"Editar mi negocio":"Probá con tu negocio"}</summary>
-    <div className={s.ad}><small>Ejemplo de anuncio</small><strong>{service} en {zone}</strong>Consultá precios y disponibilidad por WhatsApp.</div>
-    <div>
-      <div className={s.fields}>
-       <label>Producto o servicio<input value={offer} placeholder="Panadería" maxLength={48} onChange={e=>{setOffer(e.target.value);setPicks([])}}/></label>
-       <label>Zona<input value={place} placeholder="Palermo" maxLength={32} onChange={e=>{setPlace(e.target.value);setPicks([])}}/></label>
-      </div>
-    </div>
-     <button type="button" className={s.apply+" orange-cta"} onClick={e=>{
-       e.currentTarget.closest("details")?.removeAttribute("open");
-       board.current?.focus({preventScroll:true});
-       board.current?.scrollIntoView({block:"start",behavior:"instant"});
-     }}>Ver mis búsquedas</button>
-    </details>
-    <a download="mi-plan-google-ads.txt" href={"data:text/plain;charset=utf-8,"+encodeURIComponent(plan.replace(/[\uD800-\uDFFF]/gu, ""))}>Descargar plan (.txt)</a>
    </div>
   </div>
  </section>

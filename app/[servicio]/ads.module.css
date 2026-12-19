@@ -238,8 +238,6 @@
 .page .topic details[open] a{min-height:42px}
 .page section[id=propuesta] details[open]>:not(summary){margin-block:14px}
 .page section[id=propuesta] details[open] :is(input,textarea){border-radius:10px}
-.page section[id=cuadra] details[open]{padding-bottom:20px}
-.page section[id=cuadra] details[open]>div:first-of-type{border:0;border-radius:12px;background:#ffffff94;padding:18px 22px;margin-top:10px}
 .page details[open]>dl{padding-block:16px}
 @media(hover:hover){
  :global(#site-root) .page[data-service=ads] details>summary:hover:after{background-color:#ff812e;color:#141414;border-color:#ff812e}
