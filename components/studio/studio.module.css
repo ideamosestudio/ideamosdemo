@@ -751,3 +751,8 @@
   .campaignScope dt svg{width:32px;height:32px;top:20px}
   .campaignScope dt{font-size:19px}
 }
+:global(#site-root) .studio[data-studio=ads] .action{
+  font:600 11px/1.35 "Poppins CTA",Arial,sans-serif!important;
+  text-transform:uppercase!important;
+  letter-spacing:1px!important;
+}

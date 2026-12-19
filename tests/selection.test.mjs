@@ -46,7 +46,7 @@ test("cada sector muestra dos estados de una consulta y una escena local optimiz
 test("Google Ads explica el servicio y muestra el simulador y las preguntas sin abrir paneles",async()=>{
  const main=(await read("agencia-google-ads")).split("<main")[1].split("</main>")[0];
  assert.match(main,/<h1>[^]*?Agencia de Google Ads[^]*?<\/h1>/);
- for(const img of ["vidriera-ads","oficio-ads","pasos-ads","cuadra-ads","formatos-ads"]){
+ for(const img of ["vidriera-ads","pedidos-ads","pasos-ads","cuadra-ads","formatos-ads"]){
    assert.ok(main.includes("/media/portadas/"+img+".webp"));
    assert.ok((await stat(new URL("media/portadas/"+img+".webp",out))).size);
  }
@@ -55,4 +55,13 @@ test("Google Ads explica el servicio y muestra el simulador y las preguntas sin 
    assert.equal(before.length,2,id);
    assert.equal(before[0].split("<details").length,before[0].split("</details>").length,id);
  }
+});
+
+test("Google Ads mantiene la panadería y la misma campaña de ejemplo en el informe y la calculadora",async()=>{
+ const main=(await read("agencia-google-ads")).split("<main")[1].split("</main>")[0];
+ assert.doesNotMatch(main,/calderas?|rodillos industriales|servicio técnico|aberturas a medida en Rosario|oficio-ads\.webp/i);
+ assert.match(main,/panadería de Palermo/i);
+ assert.match(main,/\$90\.000 de pauta ÷ 6 pedidos/);
+ assert.match(main,/\$15\.000 de pauta por pedido/);
+ assert.match(main,/Del anuncio al pedido cobrado/);
 });

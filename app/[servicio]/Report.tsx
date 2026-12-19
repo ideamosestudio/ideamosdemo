@@ -49,26 +49,26 @@ export default function Report({ service }: { service: "seo" | "ads" }) {
 
 function CampaignReport() {
   const stages = [
-    ["Consultas recibidas", 20],
+    ["Consultas recibidas", 24],
     ["Dentro de la zona de atención", 12],
-    ["Ventas confirmadas", 4],
+    ["Pedidos cobrados", 6],
   ] as const;
   return (
     <details className={s.month}>
       <summary>Ver un informe de campaña</summary>
       <div id="informe-campana" className={s.ledger}>
         <div className={s.total}>
-          <small>Un mes · Simulación con datos ficticios</small>
-          <strong>$100.000</strong>
+          <small>Panadería · Simulación con datos ficticios</small>
+          <strong>$15.000</strong>
           <b>de publicidad por venta</b>
-          <span>$400.000 de pauta ÷ 4 ventas</span>
+          <span>$90.000 de pauta ÷ 6 pedidos</span>
         </div>
         <dl className={s.funnel}>
           {stages.map(([label, value]) => (
             <div key={label}>
               <dt>{label}</dt><dd>{value}
               <div aria-hidden="true" className={s.ticks}>
-                {Array.from({length:20},(_,i)=><i key={i} data-lit={i<value}/>)}
+                {Array.from({length:stages[0][1]},(_,i)=><i key={i} data-lit={i<value}/>)}
               </div>
               </dd>
             </div>
@@ -80,7 +80,7 @@ function CampaignReport() {
         </div>
         <div className={s.reading}>
           <b>Qué ajustaríamos</b>
-          Ocho consultas llegaron de zonas sin cobertura. Limitaríamos los anuncios a las zonas que atendés y compararíamos el costo por venta el mes siguiente.
+          La mitad de las oficinas quedó fuera del radio de entrega. Aclararíamos la cobertura en el anuncio y compararíamos el costo por pedido el mes siguiente.
         </div>
       </div>
     </details>

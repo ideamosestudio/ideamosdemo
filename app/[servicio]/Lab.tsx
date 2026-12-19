@@ -122,7 +122,7 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
           <span>Costo por venta estimado</span>
           <b>{valid && extraOk && sales>0 ? money(Math.round((a+management)/sales)) : "—"}</b>
           <p>{!valid || !extraOk ? "Revisá los valores ingresados." : !sales ? "Sin ventas para calcular el costo." :
-            <>Con <strong>{Math.ceil((a+management)/x)} {Math.ceil((a+management)/x)===1?"venta":"ventas"}</strong> cubrís la pauta y los honorarios.</>}</p>
+            <>Con <strong>{Math.ceil((a+management)/x)} {Math.ceil((a+management)/x)===1?"venta":"ventas"}</strong> cubrís {management ? "la pauta y los honorarios" : "la pauta"}.</>}</p>
         </div>
         <svg viewBox="0 0 120 120" aria-hidden="true">
           {Array.from({length:48},(_,i)=>{
@@ -760,6 +760,7 @@ export function Lab({ art }: { art: string }) {
       document.body.toggleAttribute("data-service-demo",visible.size>0);
     });
     observer.observe(lab);
+    if(kind==="ads")document.querySelectorAll("#formatos,#gestion,#cuadra,#preguntas,#propuesta-inicial").forEach(el=>observer.observe(el));
     document.querySelectorAll("main[data-service] :is(#inversion,details[data-deeper])").forEach(el=>observer.observe(el));
     return ()=>{observer.disconnect();document.body.removeAttribute("data-service-demo")};
   },[kind]);
@@ -770,7 +771,7 @@ export function Lab({ art }: { art: string }) {
         <div className={s.introAds}>
           <p id="campana" className={p.label}>Simulación de campaña · Un mes</p>
           <h2>¿Te conviene <em>la inversión?</em></h2>
-          <p>Un técnico invierte $90.000 en Google y consigue 6 trabajos. Son <strong>$15.000 de pauta por cliente.</strong> Probá con tus números y sumá los honorarios en «Ajustar costos y cierre».</p>
+          <p>La panadería invierte $90.000 y consigue 6 pedidos para oficinas. Son <strong>$15.000 de pauta por pedido.</strong> Probá con tus números y sumá los honorarios en «Ajustar costos y cierre».</p>
         </div>
         <Calculator kind="ads" campaign initial={["90000","750","20","50","60000","50","0"]}/>
       </div>

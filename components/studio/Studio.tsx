@@ -581,7 +581,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                 )}
                 <button
                   type="button"
-                  className={s.action}
+                  className={topic==="ads"&&picked?s.action+" orange-cta":s.action}
                   disabled={!picked}
                   onClick={() => (last ? switchView(true) : go(step + 1))}
                 >
@@ -629,7 +629,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
               </details>
               <Footer>
               <a
-                className={s.action}
+                className={topic==="ads"?s.action+" orange-cta":s.action}
                 href={"https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message)}
                 onClick={() => track("clic_whatsapp_propuesta")}
                 target="_blank"

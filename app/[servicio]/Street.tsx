@@ -82,7 +82,7 @@ export default function Street(){
        <label>Zona<input value={place} placeholder="Palermo" maxLength={32} onChange={e=>{setPlace(e.target.value);setPicks([])}}/></label>
       </div>
     </div>
-     <button type="button" className={s.apply} onClick={e=>{
+     <button type="button" className={s.apply+" orange-cta"} onClick={e=>{
        e.currentTarget.closest("details")?.removeAttribute("open");
        board.current?.focus({preventScroll:true});
        board.current?.scrollIntoView({block:"start",behavior:"instant"});

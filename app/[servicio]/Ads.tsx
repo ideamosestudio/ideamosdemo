@@ -27,12 +27,6 @@ export function AdsHero(){
   </header></CoverOption>
 }
 
-const services=[
-  ["search","Descartamos búsquedas que no sirven","Si reparás calderas y aparecen clics por “curso de reparación”, agregamos “curso” como palabra negativa. Así evitamos pagar por esa búsqueda."],
-  ["flow","Hacemos fácil pedir un turno","Quien busca una reparación en Belgrano llega a una página donde puede confirmar la zona, ver el servicio y escribirte por WhatsApp."],
-  ["chart","Revisamos los clics caros","Si vendés cada 5 clics de $2.000, pagás $10.000 por cliente. Si vendés cada 20 clics de $800, pagás $16.000. Cuando el costo supera tu margen, bajamos la oferta o pausamos la palabra clave."]
-] as const;
-
 function AdsBasics(){
   return <section id="como-funciona" className={a.basics}>
     <div>
@@ -73,19 +67,30 @@ export function AdsOverview(){
   return <>
     <AdsBasics/>
     <section className={a.service} id="gestion">
-      <div className={a.feature}>
-        <div className={a.featureHeading}>
+      <div className={a.bakery}>
+        <img src={path+"/media/portadas/pedidos-ads.webp"} width="1800" height="600" loading="lazy" alt="Un panadero prepara una caja de medialunas para una oficina"/>
+        <div>
           <span className={a.tag}>Gestión de campañas</span>
           <h2>¿Qué hacemos con tu presupuesto?</h2>
+          <p>Imaginá que tu panadería de Palermo quiere vender desayunos para oficinas. Así decidimos en qué anuncios invertir.</p>
         </div>
-        <figure className={a.documentary}>
-          <img src={path+"/media/portadas/oficio-ads.webp"} width="1122" height="1402" loading="lazy" alt="Técnico revisando una caldera"/>
-          <figcaption><span>Ejemplo de búsqueda</span>“Service de calderas en Belgrano”</figcaption>
-        </figure>
-        <div className={a.steps}>{services.map(([icon,title,copy])=><div key={icon}>
-          <ServiceIcon name={icon} size={39}/>
-          <div><h3>{title}</h3><p>{copy}</p></div>
-        </div>)}</div>
+      </div>
+      <div className={a.decisions}>
+        <div>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M31 30l12 12-4 4-12-13" fill="#ff812d"/><path d="M12 15h16l-6 7v5l-4 2v-7z" fill="#ff812d"/></svg>
+          <h3>Filtramos las búsquedas</h3>
+          <p>Si solo vendés desayunos, excluimos “curso” para evitar pagar por clics de personas que quieren aprender a cocinar.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="3" width="24" height="42" rx="5"/><path d="M14 8h6m-6 32h6"/><path d="M22 13h18q5 0 5 5v10q0 5-5 5h-9l-7 5v-5h-2q-5 0-5-5V18q0-5 5-5z" fill="#ff812d"/><path d="m25 23 4 4 8-8"/></svg>
+          <h3>Facilitamos el pedido</h3>
+          <p>Quien busca “desayunos para oficinas en Palermo” ve precios, horarios y zonas de entrega. Puede pedir por WhatsApp desde esa misma página.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 5v37h40M10 33h5v5h-5zm11-9h5v14h-5zm11-7h5v21h-5z" fill="#ff812d"/><path d="m10 24 10-10 6 3L39 4M30 4h9v9"/></svg>
+          <h3>Medimos cuánto cuesta vender</h3>
+          <p>Un clic caro puede convenir si trae pedidos grandes. Comparamos lo que gastás por venta con el margen que te deja y ajustamos la campaña.</p>
+        </div>
       </div>
     </section>
   </>
@@ -98,7 +103,7 @@ const topics=[
 ] as const;
 const links=[
   ["#propuesta-inicial","Ver qué incluye la propuesta"],
-  ["#campana","Ver el recorrido de una consulta"],
+  ["#simulacion","Ver el recorrido de una consulta"],
   ["#prueba","Calcular con mis números"],
   ["#propuesta","Consultar por mi cuenta"],
   ["#inversion","Comparar consultas y ventas"],

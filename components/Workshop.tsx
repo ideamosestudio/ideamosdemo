@@ -71,15 +71,15 @@ const samples: Record<string, Sample> = {
     ],
   ],
   ads: [
-    "¿En qué búsquedas te conviene mostrar tu anuncio?",
-    "Campaña de reparaciones",
-    "Qué busca la persona en Google",
-    ["Reparación de caldera en Belgrano", "Curso de reparación de calderas", "Manual de caldera gratis"],
-    ["Atender", "Revisar «curso»", "Revisar «manual gratis»"],
+    "Del anuncio al pedido cobrado",
+    "Panadería en Palermo",
+    "Elegí una etapa del pedido",
+    ["Clic en el anuncio", "Mensaje por WhatsApp", "Pago confirmado"],
+    ["Una visita al menú", "Una consulta que podés atender", "Una venta registrada"],
     [
-      "Si reparás calderas en Belgrano, mostrá qué días atendés en el barrio y cómo pedir una visita.",
-      "Si no ofrecés capacitación, evaluá excluir esta búsqueda. Revisá primero qué consultas útiles podrías perder.",
-      "Quien busca un manual quizás quiera hacer la reparación por su cuenta. Revisá cuántas de esas búsquedas terminaron en una visita técnica.",
+      "Alguien busca desayunos en Palermo y abre el menú de Miga. La panadería paga el clic, aunque la persona se vaya sin escribir.",
+      "La oficina pide 20 desayunos para mañana. Miga confirma la dirección y el horario antes de pasar el precio con envío.",
+      "Cuando la oficina paga, Miga vincula el pedido con el anuncio. Recién ahí lo contamos como una venta.",
     ],
   ],
   pymes: [

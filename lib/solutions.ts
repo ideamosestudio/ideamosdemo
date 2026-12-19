@@ -125,11 +125,11 @@ export const solutions:Solution[]=[
  slug:"agencia-google-ads",art:"ads",parent:"marketing",title:"Agencia de",accent:"Google Ads",
  description:"Gestión de campañas de Google Ads en Argentina. Revisamos búsquedas, anuncios, páginas de destino y costo por consulta calificada junto con ventas.",
  opening:"¿Cuánto te cuesta conseguir una consulta?",promise:"¿Quién pasa por la puerta de tu negocio?",intro:"Podés tener una gran web y que nadie la encuentre. Hacemos que tu anuncio aparezca cuando alguien busca lo que vendés en tu zona y medimos qué consultas terminan en ventas.",action:"Revisar mis campañas",
- demo:"¿Pagarías por este clic?",prompt:"Imaginá que instalás aberturas a medida en Rosario. Probá tres búsquedas antes de definir una campaña.",
+ demo:"¿Pagarías por este clic?",prompt:"Tu panadería entrega desayunos en Palermo. Compará qué busca cada persona.",
  options:[
- ["Pedir precio","“cotizar ventanas de aluminio Rosario”","La búsqueda coincide con la oferta y la zona. Llevaríamos el anuncio a una página que explique instalación, medidas y cómo pedir presupuesto."],
- ["Reparar","“arreglo de persianas Rosario”","Si la empresa solo instala aberturas nuevas, conviene revisar esos términos y excluir las búsquedas de reparación que no puede atender."],
- ["Aprender","“curso de carpintería de aluminio”","La intención es formativa. Evaluaríamos una palabra negativa para cuidar el presupuesto de captación."]
+ ["Pedir precio","“precio de desayunos para oficinas en Palermo”","Hay interés en comprar. Mostrá el menú, el precio por persona y cómo reservar."],
+ ["Buscar empleo","“trabajo en panadería en Palermo”","Está buscando empleo. Excluir «trabajo» ayuda a cuidar el presupuesto de pedidos."],
+ ["Aprender","“curso de panadería artesanal”","Si no das clases, excluí «curso» para evitar pagar por esas búsquedas."]
  ],
  method:"Del clic a la consulta.",steps:[
  ["Demanda real","Analizamos términos de búsqueda, ubicaciones y horarios. Separamos servicios cuando tienen márgenes o públicos diferentes."],
@@ -140,7 +140,7 @@ export const solutions:Solution[]=[
   ["ideamos-google-ads-brief","Brief Google Ads","El formulario que usamos para definir la oferta, las zonas y el público antes de preparar anuncios.","https://ads.ideamos.com.ar/"],
   ["frosz-complete","Frosz × Gelato Fit","Ejemplo de destino para una búsqueda de producto. Después de elegir un sabor de gelato, el visitante puede averiguar dónde comprarlo.","https://frosz.com.ar/"]
  ],
- context:"Del armado de la campaña a la página de destino.",faq:adsFaq,close:"¿Qué servicio querés vender y en qué zona?",related:["seo","pymes"]
+ context:"Del armado de la campaña a la página de destino.",faq:adsFaq,close:"¿Qué querés vender y en qué zona?",related:["seo","pymes"]
 },
 {
  slug:"agencia-posicionamiento-seo",art:"seo",parent:"seo",title:"Agencia de",accent:"posicionamiento SEO",

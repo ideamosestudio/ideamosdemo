@@ -194,7 +194,7 @@ export default async function Landing(props:Props){
          <More icon={<ServiceIcon name="chart"/>} label="¿Qué cambia si filtramos por zona?">{blocks.decision}</More>
          <CampaignReview/><Report service="ads"/>
        </More>
-       <More icon={<ServiceIcon name="flow"/>} label="¿Qué pasa después del clic?" hint="Seguí una consulta desde el anuncio hasta el pedido de presupuesto.">
+       <More icon={<ServiceIcon name="flow"/>} label="¿Qué pasa después del clic?" hint="Seguí un pedido de la panadería desde el anuncio hasta el cobro.">
          {blocks.example}
          <Workshop layout={workshopStyle.sheet} id="ads"/>
        </More>

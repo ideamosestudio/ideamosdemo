@@ -6,33 +6,11 @@ import s from "./showcase.module.css";
 
 const flow = {
   ads: [
-    [
-      "Búsqueda",
-      "Servicio técnico de calderas en Belgrano",
-      "Un vecino necesita una reparación a domicilio.",
-      "Ver anuncio",
-    ],
-    [
-      "Patrocinado · Ejemplo",
-      "Reparación de calderas en Belgrano",
-      "Servicio técnico a domicilio. Consultá disponibilidad en tu barrio.",
-      "Abrir anuncio",
-    ],
-    [
-      "Página de destino",
-      "¿Qué equipo necesitás reparar?",
-      "Caldera mural · Belgrano · Pierde presión",
-      "Preparar consulta",
-    ],
-    [
-      "Consulta preparada",
-      "¿Tienen turno esta semana?",
-      "Mi caldera mural pierde presión. Estoy en Belgrano. ¿Cuánto cuesta la visita?",
-      "Ver cierre de la venta",
-    ],
-    [
-      "Venta simulada", "Visita contratada", "El técnico confirma la visita. Ventas registra el importe cobrado y el anuncio que originó la consulta.", "Repetir recorrido",
-    ],
+    ["Búsqueda","Desayunos para oficinas en Palermo","Una empresa organiza una reunión para 20 personas.","Ver anuncio"],
+    ["Patrocinado · Ejemplo","Desayunos en Palermo | Miga","Café, medialunas y pan de campo. Pedí el menú para tu equipo.","Abrir anuncio"],
+    ["Página de destino","¿Para cuántas personas?","20 personas · Entrega en Palermo · 9 de la mañana","Preparar consulta"],
+    ["Consulta preparada","¿Entregan mañana a las 9?","Necesito 20 desayunos para una oficina en Palermo. ¿Me pasan el precio con envío?","Ver cierre de la venta"],
+    ["Venta simulada","Pedido de 20 desayunos","La panadería confirma el pago y lo asocia con el anuncio. Así sabemos qué búsqueda generó el pedido.","Repetir recorrido"],
   ],
   seo: [
     [
@@ -101,16 +79,16 @@ function Walk({ kind }: { kind: keyof typeof flow }) {
   const [i, set] = useState(0);
   const [ad,choose]=useState(0)
   const rows = kind==="ads"&&ad ? [
-   ["Búsqueda","Rodillos industriales en Rosario","Compras necesita un repuesto para la línea de producción.","Ver anuncio"],
-   ["Patrocinado · Ejemplo","Rodillos para cintas transportadoras","Fabricación según plano. Cotizá por largo y cantidad.","Abrir anuncio"],
-   ["Página de destino","¿Qué medida y cantidad necesitás?","Acero · 600 mm · 12 unidades","Preparar consulta"],
-   ["Consulta preparada","¿Entregan en Rosario?","Necesito 12 rodillos de acero de 600 mm. ¿Qué plazo de fabricación tienen?","Ver cierre de la venta"],
-   ["Venta simulada","Orden de compra por 12 unidades","Ventas vincula la orden con la consulta inicial. Así puede medir qué búsquedas trajeron pedidos cobrados.","Repetir recorrido"]
+   ["Búsqueda","Medialunas por docena en Palermo","Una vecina busca una panadería para retirar su pedido.","Ver anuncio"],
+   ["Patrocinado · Ejemplo","Medialunas recién horneadas | Miga","Reservá por WhatsApp y retirá en Palermo.","Abrir anuncio"],
+   ["Página de destino","¿Cuántas docenas querés?","Dos docenas · Retiro en el local · 10 h","Preparar consulta"],
+   ["Consulta preparada","¿Puedo pasar a las 10?","Quiero reservar dos docenas de medialunas de manteca. ¿Me confirman el precio?","Ver cierre de la venta"],
+   ["Venta simulada","Dos docenas retiradas","La panadería registra el pago y lo vincula con la consulta original.","Repetir recorrido"]
   ]:flow[kind],
     [stage, title, copy, action] = rows[i];
   return (
     <>
-      {kind==="ads"&&<label>Ejemplo de campaña<select className={s.industry} value={ad} onChange={e=>{choose(+e.target.value);set(0)}}><option value="0">Servicio a domicilio</option><option value="1">Venta industrial</option></select></label>}
+      {kind==="ads"&&<label>Ejemplo de campaña<select className={s.industry} value={ad} onChange={e=>{choose(+e.target.value);set(0)}}><option value="0">Desayunos para oficinas</option><option value="1">Retiro en el local</option></select></label>}
       <div className={s.track}>
         {rows.map(([label], j) => (
           <i key={label} data-on={j <= i} />
@@ -122,7 +100,7 @@ function Walk({ kind }: { kind: keyof typeof flow }) {
         {i < 2 && (
           <div className={s.serp}>
             <i aria-hidden="true" />
-            <span>{kind === "ads" ? ad?"rodillos industriales Rosario":"service de calderas Belgrano" : "bombas para riego"}</span>
+            <span>{kind === "ads" ? ad?"medialunas por docena Palermo":"desayunos para oficinas Palermo" : "bombas para riego"}</span>
           </div>
         )}
         {kind === "seo" && (
@@ -148,7 +126,7 @@ function Walk({ kind }: { kind: keyof typeof flow }) {
         )}
         <span>{copy}</span>
       </div>
-      <button onClick={() => set((i + 1) % rows.length)}>
+      <button className={kind==="ads"?"orange-cta":undefined} onClick={() => set((i + 1) % rows.length)}>
         {action}
 
       </button>

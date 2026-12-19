@@ -4,15 +4,15 @@ import {useState, type ReactNode} from "react";
 import s from "./adComparison.module.css";
 
 const views = [
-  {label:"Sin filtro de zona", count:8, icon:<><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></>,
-    note:"De los 20 mensajes, 12 llegan de lugares donde no trabajás. Solo 8 son de tu zona."},
-  {label:"Con filtro de zona", count:16, icon:<><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></>,
-    note:"Con la misma pauta, las consultas de tu zona pasan de 8 a 16. En este ejemplo, cada una cuesta la mitad."},
-  {label:"Ventas concretadas", count:4, icon:<><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M8 6V4c0-2 8-2 8 0v2m-8 7 3 3 5-6"/></>,
-    note:"Si 4 de los 16 interesados de tu zona compran, cerrás el 25 %. Compará la pauta por venta con tu margen y sumá los honorarios."}
+  {label:"Sin filtro de zona", count:6, icon:<><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></>,
+    note:"Sin limitar la zona, suponemos que solo 6 de las 24 oficinas están dentro del radio de entrega."},
+  {label:"Con filtro de zona", count:12, icon:<><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></>,
+    note:"Con la misma pauta, las consultas de tu zona pasan de 6 a 12. En este ejemplo, cada una cuesta la mitad."},
+  {label:"Ventas concretadas", count:6, icon:<><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M8 6V4c0-2 8-2 8 0v2m-8 7 3 3 5-6"/></>,
+    note:"Si 6 de las 12 oficinas hacen un pedido, cerrás el 50 %. Compará la pauta por venta con tu margen y sumá los honorarios."}
 ];
 const money=(value:number)=>"$"+value.toLocaleString("es-AR");
-const spend=400000;
+const spend=90000;
 type Props={scope:string;cost:string;compare:string;action:string;extra:ReactNode};
 
 export default function AdComparison({scope,cost,compare,action,extra}:Props){
@@ -24,7 +24,7 @@ export default function AdComparison({scope,cost,compare,action,extra}:Props){
     <div className={s.left}>
       <span className={s.eyebrow}>Simulación por zona</span>
       <h2>{scope}</h2>
-      <p>Imaginá que invertís <strong>{money(spend)}</strong> en Google Ads y recibís <strong>20 mensajes</strong>. Compará cuánto te cuesta llegar a quienes están en tu zona.</p>
+      <p>La panadería invierte <strong>{money(spend)}</strong> en Google Ads y recibe <strong>24 mensajes</strong>. Compará cuánto te cuesta llegar a quienes están en tu zona.</p>
       <div role="group" aria-label="Comparar resultados" className={s.options}>
         {views.map(({label,icon,count},i)=>
           <button type="button" key={label} aria-controls="respuesta-inversion" aria-pressed={i===index} onClick={()=>select(i)}>
@@ -43,9 +43,9 @@ export default function AdComparison({scope,cost,compare,action,extra}:Props){
           <span>{money(spend)} ÷ {view.count} {sales?"ventas":"consultas"}</span>
         </div>
         <div className={s.chart}>
-          <div><b>{sales?"Compraron":"En tu zona"}</b><strong>{view.count} de {sales?contacts:20}</strong></div>
-          <div className={s.track} aria-hidden="true"><span style={{width:(100*view.count/(sales?contacts:20))+"%"}}/></div>
-          <div><span>{sales?"Sin compra":"Fuera de tu zona"}</span><b>{(sales?contacts:20)-view.count}</b></div>
+          <div><b>{sales?"Compraron":"En tu zona"}</b><strong>{view.count} de {sales?contacts:24}</strong></div>
+          <div className={s.track} aria-hidden="true"><span style={{width:(100*view.count/(sales?contacts:24))+"%"}}/></div>
+          <div><span>{sales?"Sin compra":"Fuera de tu zona"}</span><b>{(sales?contacts:24)-view.count}</b></div>
         </div>
         <p>{view.note}</p>
       </div>
