@@ -65,3 +65,20 @@ test("Google Ads mantiene la panadería y la misma campaña de ejemplo en el inf
  assert.match(main,/\$15\.000 de pauta por pedido/);
  assert.match(main,/Del anuncio al pedido cobrado/);
 });
+
+test("Google Ads guía de la búsqueda a la consulta sin duplicar el informe",async()=>{
+ const main=(await read("agencia-google-ads")).split("<main")[1].split("</main>")[0];
+ const ids=["como-funciona","cuadra","gestion","inversion","prueba","informe-campana","preguntas","contacto-servicio"];
+ let last=-1;
+ for(const id of ids){
+   const marker='id="'+id+'"';
+   assert.equal(main.split(marker).length,2,id);
+   assert.ok(main.indexOf(marker)>last,id);
+   last=main.indexOf(marker);
+ }
+ assert.match(main,/aria-label="Ajustes de la campaña"/);
+ assert.match(main,/Estoy empezando.*Ya hago publicidad/s);
+ assert.match(main,/Pausar secuencia/);
+ assert.match(main,/Quiero empezar a anunciarme.*Ya invierto y quiero mejorar.*Quiero saber si me conviene/s);
+ assert.doesNotMatch(main,/Qué revisamos en el informe mensual/);
+});

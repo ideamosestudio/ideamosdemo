@@ -131,7 +131,7 @@
  .lab[data-kind]>div>div:first-child h2{font-size:clamp(38px,3.8vw,60px)}
 }
 .lab[data-kind=ads]{background:#f7f6f3}
-.lab[data-kind=ads]>div>.card{display:contents}
+.lab[data-kind=ads] .card{display:contents}
 .lab[data-kind=ads] .parameters{
  background:white;border:1px solid #dedbd5;border-radius:16px;
  padding:clamp(18px,2.2vw,36px);padding-bottom:12px;min-width:0
@@ -431,3 +431,4 @@
 :global(#site-root) .checkup .audit>.advice{padding:0;border:0;margin:0}
 :global(#site-root) .checkup .audit :is(label,output,strong){text-align:left!important;color:white}
 :global(#site-root) .checkup[data-review] .advice a{color:#141414!important}
+.lab[data-kind=ads]>div:has([hidden]>.card){grid-template-rows:auto}

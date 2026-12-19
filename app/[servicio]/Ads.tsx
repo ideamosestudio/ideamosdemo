@@ -1,3 +1,6 @@
+import {Story} from "./Campaign";
+import Street from "./Street";
+import c from "./campaign.module.css";
 import CoverOption from "./CoverOption";
 import AdFormats from "./AdFormats";
 import {answers} from "../../lib/adsQuestions";
@@ -14,13 +17,10 @@ export function AdsHero(){
         <h1><span className={a.tag}>Agencia de Google Ads</span>Que te encuentren <span>cuando te buscan.</span></h1>
         <p>Podés tener la mejor vidriera de la cuadra. Si nadie pasa por la puerta, ¿quién entra?</p>
         <p>Google Ads te permite anunciar tu negocio cuando alguien busca lo que vendés. En Ideamos armamos la campaña y medimos qué consultas terminan en ventas.</p>
-        <div className={a.actions}><a href="#propuesta-inicial">Planificar mi campaña</a><a href="#prueba">Calcular mi inversión</a></div>
+        <div className={a.actions}><a href="#contacto-servicio">Planificar mi campaña</a><a href="#prueba">Calcular mi inversión</a></div>
       </div>
       <div className={a.window}>
-        <div className={a.query} aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-          <span>panadería artesanal cerca de mí</span>
-        </div>
+        <Story/>
         <CoverDemo art="ads"/>
       </div>
     </div>
@@ -38,21 +38,21 @@ function AdsBasics(){
             <img alt="" loading="lazy" decoding="async" src={path+"/media/portadas/pasos-ads.webp"} width="1440" height="480"/>
           </div>
           <h3>Alguien busca</h3>
-          <p>Alguien escribe “panadería cerca de mí” en Google. Tu panadería puede aparecer entre los resultados con la etiqueta “Patrocinado”.</p>
+          <p>Al buscar “panadería cerca de mí”, alguien puede ver a Miga entre los resultados con la etiqueta “Patrocinado”.</p>
         </div>
         <div>
           <div className={a.object} aria-hidden="true">
             <img alt="" loading="lazy" decoding="async" src={path+"/media/portadas/pasos-ads.webp"} width="1440" height="480"/>
           </div>
           <h3>Google hace una subasta</h3>
-          <p>Google decide qué anuncios mostrar y en qué orden. Evalúa tu oferta por el clic, la relación entre el anuncio y la búsqueda, y la calidad de tu web.</p>
+          <p>Para ordenar los anuncios, Google evalúa cuánto ofrecés por clic, si el anuncio responde a la búsqueda y la calidad de tu página.</p>
         </div>
         <div>
           <div className={a.object} aria-hidden="true">
             <img alt="" loading="lazy" decoding="async" src={path+"/media/portadas/pasos-ads.webp"} width="1440" height="480"/>
           </div>
           <h3>Pagás por el clic</h3>
-          <p>En este ejemplo, pagás cuando alguien hace clic y entra a tu web. Ver el anuncio es gratis. Después medimos cuántas visitas terminan en pedidos.</p>
+          <p>En este caso, Miga paga cuando alguien hace clic. Después medimos cuántas visitas se convierten en pedidos.</p>
         </div>
       </div>
       <details className={a.formats}>
@@ -65,7 +65,15 @@ function AdsBasics(){
 
 export function AdsOverview(){
   return <>
+    <div className={c.benefits}>
+      {([
+       ["search","Más visibilidad","Aparecé cuando buscan lo que vendés."],
+       ["flow","Más oportunidades","Recibí pedidos de gente de tu zona."],
+       ["chart","Mayor control","Medí cuánto te cuesta cada venta."]
+      ] as const).map(([icon,title,copy])=><div key={title}><ServiceIcon name={icon} size={40}/><div><strong>{title}</strong>{copy}</div></div>)}
+    </div>
     <AdsBasics/>
+    <Street/>
     <section className={a.service} id="gestion">
       <div className={a.bakery}>
         <img src={path+"/media/portadas/pedidos-ads.webp"} width="1800" height="600" loading="lazy" alt="Un panadero prepara una caja de medialunas para una oficina"/>
@@ -119,7 +127,7 @@ export function AdsQuestions({faq}:{faq:[string,string][]}){
       <div className={a.groups}>
         {topics.map(topic=><div className={a.topic} key={topic.name}>
           <h3><ServiceIcon name={topic.icon} size={32}/>{topic.name}</h3>
-          {topic.questions.map(i=><details key={faq[i][0]} name="dudas" open={i===0}>
+          {topic.questions.map(i=><details key={faq[i][0]} name="dudas">
             <summary>{faq[i][0]}<span aria-hidden="true"/></summary>
             <div>
               <dl className={a.answers}>{answers[i].map(([title,copy,icon])=>
@@ -145,4 +153,18 @@ export function AdsQuestions({faq}:{faq:[string,string][]}){
       </a>
     </div>
   </section>
+}
+
+export function Monthly(){
+ return <section className={c.monthly}>
+  <span className={a.tag}>Gestión de campañas</span>
+  <h2>¿Qué hacemos cada mes?</h2>
+  <ol>{[
+   ["Investigamos","Revisamos qué se busca en tu zona, cuánto cuesta cada clic y qué pedidos te convienen."],
+   ["Configuramos","Ajustamos el presupuesto, los horarios y la forma de registrar las consultas."],
+   ["Lanzamos","Probamos anuncios y páginas para que sea fácil pasar de la búsqueda al pedido."],
+   ["Optimizamos","Excluimos búsquedas que no sirven y dirigimos la inversión a las que generan ventas."],
+   ["Rendimos cuentas","Cruzamos las consultas con tus ventas y acordamos qué cambiar el mes siguiente."]
+  ].map(([title,copy],i)=><li key={title}><span>{i+1}</span><strong>{title}</strong>{copy}</li>)}</ol>
+ </section>
 }

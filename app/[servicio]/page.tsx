@@ -1,6 +1,6 @@
 import Studio from "../../components/studio/Studio";
-import Street from "./Street";
-import {AdsHero,AdsOverview,AdsQuestions} from "./Ads";
+import {ContactChoice} from "./Campaign";
+import {AdsHero,AdsOverview,AdsQuestions,Monthly} from "./Ads";
 import "../house-style.css";
 import {BakeryFront} from "./BakeryFront";
 import ads from "./ads.module.css";
@@ -176,7 +176,7 @@ export default async function Landing(props:Props){
    </header>}
    {pyme&&<Logos><HeroLogoTrack/></Logos>}
    <nav className={s.toc} aria-label="Accesos de la página">{d.art==="ads"?<>
-     <a href="#como-funciona">Cómo funciona</a><a href="#revision-campanas">Ya tengo campañas</a><a href="#prueba">Calculadora</a><a href="#cuadra">Búsquedas</a><a href="#preguntas">Preguntas</a><a href="#propuesta-inicial">Cotizar</a>
+     <a href="#como-funciona">Cómo funciona</a><a href="#cuadra">Búsquedas</a><a href="#prueba">Calculadora</a><a href="#revision-campanas">Ya tengo campañas</a><a href="#preguntas">Preguntas</a><a href="#contacto-servicio">Cotizar</a>
    </>:pyme?<><a href="#presupuesto">Precios</a><a href="#proyectos">Ejemplos</a><a href="#clientes">Clientes</a><a href="#contacto-servicio">Cotizar</a></>:<>{d.art==="seo"?<a href="#prueba">Autoevaluación</a>:<a href="#proyectos">{d.art==="inmobiliarias"?"Web y sistema":"Proyectos"}</a>}<a href="#inversion">Inversión</a><a href="#propuesta">Mi propuesta</a></>}</nav>
 
    {d.art==="woocommerce"&&<><StoreBenefits/><StoreJourney/></>}
@@ -184,28 +184,22 @@ export default async function Landing(props:Props){
    {pyme?<><PymePlans/><GuidedBudget/><More icon={<ServiceIcon name="chart"/>} label="Calculá cuántas ventas cubren la inversión"><Advisor/></More>{work}<Voices/>
      <More icon={<ServiceIcon name="flow"/>} label="Cómo convertir visitas en consultas" hint="Probá cómo llegaría un pedido de presupuesto a tu WhatsApp."><Needs/>
      <More icon={<ServiceIcon name="brief"/>} label="De una pregunta a un pedido de presupuesto">{example}</More><More icon={<ServiceIcon name="search"/>} label="Cómo te encuentran en Google"><Discovery/></More></More><More icon={<ServiceIcon name="layers"/>} label="Cómo diseñamos y actualizamos tu web" hint="Conocé el proceso y probá editar un servicio en vivo."><More label="Cómo armamos tu web">{method}</More><More label="Probá cómo actualizarías tu web"><PreviewEditor/></More></More></>:<>
-     {d.art==="ads"&&<AdsOverview/>}
      {d.art==="ads"?<>
+       <AdsOverview/>
+       {blocks.decision}
        <Lab art="ads"/>
-       <Street/>
-     </>:<>{blocks.decision}{blocks.lab}</>}{d.art!=="ads"&&d.art!=="seo"&&blocks.work}
-     {d.art==="ads"?<>
-       <More icon={<MedicalIcon name="list" size={34}/>} label="¿Ya tenés campañas activas?" hint="Conocé qué revisamos en tu cuenta y cómo te mostramos los resultados.">
-         {blocks.edition}
-         <More icon={<ServiceIcon name="chart"/>} label="¿Qué cambia si filtramos por zona?">{blocks.decision}</More>
-         <CampaignReview/><Report service="ads"/>
-       </More>
-       <More icon={<ServiceIcon name="flow"/>} label="¿Qué pasa después del clic?" hint="Seguí un pedido de la panadería desde el anuncio hasta el cobro.">
-         {blocks.example}
+       <Monthly/>
+       <Report service="ads"/>
+       <More icon={<ServiceIcon name="flow"/>} label="Seguí un pedido desde el clic hasta el cobro">
          <Workshop layout={workshopStyle.sheet} id="ads"/>
        </More>
-     </>:<More icon={<MedicalIcon name="list" size={34}/>} label="Cómo trabajamos">
+       <CampaignReview/>
+     </>:<>{blocks.decision}{blocks.lab}{d.art!=="seo"&&blocks.work}<More icon={<MedicalIcon name="list" size={34}/>} label="Cómo trabajamos">
        {order.map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
        {d.art==="seo"&&<Report service={d.art}/>}
-     </More>}</>}
+     </More></>}</>}
    {d.art!=="ads"&&<More icon={d.art==="salud"?<MedicalIcon name="appointment" size={34}/>:<ServiceIcon name="flow"/>} hint={pyme?"Partí de tus fotos, redes o catálogo y descargá tu plan en PDF.":undefined} label={{pymes:"Qué necesitás para empezar",salud:"Cómo se confirma cada turno",woocommerce:"Cómo gestionar un pedido",ads:"Qué pasa después del clic",ia:"Cuándo interviene una persona",seo:"Qué página necesita cada búsqueda",inmobiliarias:"Cómo recibir pedidos de tasación",sistemas:"Probá una reserva de stock"}[d.art] || "Ver una situación real"}><Workshop layout={workshopStyle.sheet} id={d.art}/></More>}
-   {d.art==="ads"?<Studio topic="ads" editorial/>:null}
-   {!pyme&&<More icon={<MedicalIcon name="chat" size={34}/>} label="Preparar mi consulta por WhatsApp" hint={d.art==="ads"?"Elegí tu objetivo y revisá el mensaje antes de enviarlo.":undefined}><Brief art={d.art} name={name}/></More>}
+   {!pyme&&d.art!=="ads"&&<More icon={<MedicalIcon name="chat" size={34}/>} label="Preparar mi consulta por WhatsApp"><Brief art={d.art} name={name}/></More>}
    {d.art!=="ads"&&<Agreement kind={d.art}/>}
       {d.art==="ads"?<AdsQuestions faq={d.faq}/>:<More icon={<MedicalIcon name="help" size={34}/>} label="Preguntas frecuentes"><section data-faq-panel="" className={s.questions} id="preguntas"><div className={s.wrap}>
     <div><p className={s.label}>Preguntas frecuentes</p><h2>{{pymes:"Tu primera web",seo:"Plazos y seguimiento",inmobiliarias:"Portales y sincronización",salud:"Turnos y privacidad",woocommerce:"Pagos, envíos y mantenimiento",sistemas:"Implementación y soporte",ia:"Costos y supervisión"}[d.art]}</h2>
@@ -221,16 +215,17 @@ export default async function Landing(props:Props){
     {d.art==="ads"?<div className={ads.outro}>
      <div>
       <span>Hablemos de tu campaña</span>
-      <h2>{d.close}</h2>
-      <p>{nextStep}</p>
-      <a className={s.cta} href={contact}>Consultar por WhatsApp
-       <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 17 17 3M4 3h13v13"/></svg>
-      </a>
+      <h2>¿En qué situación estás?</h2>
+      <ContactChoice/>
      </div>
      <BakeryFront/>
     </div>:<div className={s.heading}><div><h2>{pyme?<>Vos ocupate de tu negocio. <em>Nosotros, de que te conozcan.</em></>:d.close}</h2><p>{nextStep}</p></div>{pyme?<PymeContact/>:<a className={s.cta} href={contact}>Consultar por WhatsApp</a>}</div>}
     <nav aria-label="Servicios relacionados">{related.map(item=><a key={item.slug} href={base+"/"+item.slug+"/"}>{item.title} {item.accent}</a>)}</nav>
    </div></section>
+   {d.art==="ads"&&<>
+    <More icon={<ServiceIcon name="brief"/>} label="Prefiero armar un presupuesto paso a paso"><Studio topic="ads" editorial/></More>
+    <More icon={<ServiceIcon name="flow"/>} label="Personalizar mi mensaje o consultar por email"><Brief art={d.art} name={name}/></More>
+   </>}
   </main></Provider>
   <SharedFooter/>
  </>;

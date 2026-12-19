@@ -61,15 +61,7 @@ function Mark({index}:{index:number}){
   </svg>
 }
 
-export function Resources({spend,fees,leads,margin,rate,valid}:Scenario & {valid:boolean}){
-  const [tab,choose]=useState(0);
-  const sales=leads*rate/100;
-  const report=[
-    ["Inversión","Cuánto destinás a la campaña",pesos(spend+fees),"Pauta y honorarios","Separamos el gasto en Google de la gestión. Revisamos qué búsquedas consumen presupuesto sin generar pedidos."],
-    ["Consultas","Qué oportunidades llegan a ventas",decimal(leads),"Consultas útiles","Contrastamos las consultas con tu equipo. Identificamos cuáles pueden convertirse en ventas y cuáles llegan fuera de zona o por otro servicio."],
-    ["Próximo mes","Dónde conviene ajustar",pesos(sales*margin-spend-fees),"Saldo estimado","Revisamos los pedidos confirmados antes de mover la inversión. Definimos qué búsquedas excluir y qué anuncio o página probar."]
-  ];
-  const [,title,value,caption,copy]=report[tab];
+export function Resources(){
   return <div className={s.resources}>
     <details>
       <summary>¿Qué datos necesito?</summary>
@@ -77,17 +69,6 @@ export function Resources({spend,fees,leads,margin,rate,valid}:Scenario & {valid
         <dt><Mark index={i}/>{term}</dt><dd>{body}</dd><dd>{example}</dd>
       </div>)}</dl>
     </details>
-    <details>
-      <summary>Qué revisamos en el informe mensual</summary>
-      <div className={s.report}>
-        <div role="group" aria-label="Sección del informe">
-          {report.map(([label],i)=><button key={label} type="button" aria-pressed={i===tab} onClick={()=>choose(i)}>{label}</button>)}
-        </div>
-        <article aria-live="polite">
-          <div><small>Simulación mensual</small><b>{valid?value:"—"}</b>{valid?caption:"Revisá tus datos"}</div>
-          <div><h3>{title}</h3><p>{copy}</p></div>
-        </article>
-      </div>
-    </details>
+
   </div>
 }

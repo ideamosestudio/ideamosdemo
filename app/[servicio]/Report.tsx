@@ -80,7 +80,7 @@ function CampaignReport() {
         </div>
         <div className={s.reading}>
           <b>Qué ajustaríamos</b>
-          La mitad de las oficinas quedó fuera del radio de entrega. Aclararíamos la cobertura en el anuncio y compararíamos el costo por pedido el mes siguiente.
+          Revisaríamos por qué 12 consultas llegaron de otras zonas y probaríamos mencionar los barrios de entrega en el título del anuncio.
         </div>
       </div>
     </details>

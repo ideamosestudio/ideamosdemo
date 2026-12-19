@@ -70,8 +70,9 @@ function Visitor({right,enter=false,neighbor=false,paused}:{right:boolean;enter?
 }
 
 export default function Bakery({left,right,paused}:{left:boolean;right:boolean;paused:boolean}){
-  return <div className={s.scene} data-paused={paused} aria-hidden="true">
+  return <div className={s.scene} data-dusk={Number(left)+Number(right)} data-paused={paused} aria-hidden="true">
     <img src={facade} width="1440" height="600" alt="" loading="lazy" decoding="async"/>
+    <div className={s.warmth}><img src={facade} width="1440" height="600" alt="" loading="lazy"/></div>
     <div className={s.shade} data-on={left}><img src={facade} width="1440" height="600" alt="" loading="lazy"/></div>
     <div className={s.shade} data-on={right}><img src={facade} width="1440" height="600" alt="" loading="lazy"/></div>
     <svg viewBox="0 0 1942 809" preserveAspectRatio="none">

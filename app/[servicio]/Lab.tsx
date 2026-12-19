@@ -1,4 +1,6 @@
 "use client";
+import {BreakEven} from "./Campaign";
+import ctaStyle from "./campaign.module.css";
 import ServiceIcon from "../../components/ServiceIcon";
 import {signal} from "../../lib/measurement";
 import {Resources} from "./CampaignPanels";
@@ -109,7 +111,6 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
   },[send,values,extra,valid,extraOk,qualified,clicks,contacts,c,d,y,x,a,config,fees,management])
   const sales = qualified*y/100;
   const balance=sales*x-a-management;
-  const scenario={clicks,spend:a,fees:management,leads:qualified,rate:y,margin:x};
   const coverage = valid && extraOk && a+management>0 ? sales*x/(a+management) : 0;
   const coverageLabel = a+management>0 && valid && extraOk
     ? (coverage>=1 ? "100%" : Math.floor(coverage*100)+"%") : "—";
@@ -352,7 +353,7 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
         </a>
       )}
       </div>
-      {campaign&&<Resources {...scenario} valid={valid&&extraOk}/>}
+      {campaign&&<Resources/>}
     </div>
   );
 }
@@ -744,6 +745,7 @@ const briefs = {
 };
 type Kind = keyof typeof tools;
 export function Lab({ art }: { art: string }) {
+  const [advanced,setAdvanced]=useState(false);
   const kind = art as Kind;
   const tool = tools[kind];
   const story = editorial[kind];
@@ -771,9 +773,16 @@ export function Lab({ art }: { art: string }) {
         <div className={s.introAds}>
           <p id="campana" className={p.label}>Simulación de campaña · Un mes</p>
           <h2>¿Te conviene <em>la inversión?</em></h2>
-          <p>La panadería invierte $90.000 y consigue 6 pedidos para oficinas. Son <strong>$15.000 de pauta por pedido.</strong> Probá con tus números y sumá los honorarios en «Ajustar costos y cierre».</p>
+          <div className={ctaStyle.modes} role="group" aria-label="Tipo de cálculo">
+            <button type="button" aria-pressed={!advanced} onClick={()=>setAdvanced(false)}>Estoy empezando</button>
+            <button type="button" aria-pressed={advanced} onClick={()=>setAdvanced(true)}>Ya hago publicidad</button>
+          </div>
+          <p><span hidden={!advanced}>Miga · Zona y oferta. Con 6 ventas, son $15.000 de pauta por pedido. Probá tus datos en «Ajustar costos y cierre».</span><span hidden={advanced}>¿Cuántas ventas necesitás para recuperar lo que invertís en Google? Probá con tu presupuesto y tu margen.</span></p>
         </div>
-        <Calculator kind="ads" campaign initial={["90000","750","20","50","60000","50","0"]}/>
+        <div className={ctaStyle.mode} hidden={advanced}><BreakEven/></div>
+        <div className={ctaStyle.mode} hidden={!advanced}>
+         <Calculator kind="ads" campaign initial={["90000","750","20","50","60000","50","0"]}/>
+        </div>
       </div>
     </section>
   );

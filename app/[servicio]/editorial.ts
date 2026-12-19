@@ -66,7 +66,7 @@ export const editorial = {
       "Revisemos términos de búsqueda y clasifiquemos consultas con ventas antes de cambiar la pauta.",
       "Vinculemos las consultas con los presupuestos aceptados y revisemos la atribución.",
     ],
-    scope: "¿Cuántas consultas podés atender?",
+    scope: "¿Qué cambia con la misma inversión?",
     compare:
       "Si llegan búsquedas equivocadas, revisá palabras y zonas. Si llegan compradores pero abandonan al ver la oferta, probá cambiar la página antes de subir la inversión.",
     cost: "Te detallamos cuánto cuesta gestionar la campaña y cuánto invertir en Google. Antes de activarla probamos que podamos medir las consultas.",
