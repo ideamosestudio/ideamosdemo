@@ -22,6 +22,7 @@ import {SharedFooter,HeroLogoTrack} from "../../components/SharedHomeSections";
 import PageStructuredData from "../../components/PageStructuredData";
 import {studies} from "../../lib/editions";
 import {Lab,Brief,ServiceEvents} from "./Lab";
+import StoreJourney from "./StoreJourney";
 import {Compare} from "./Scenes";
 import {Edition,Reads} from "./Edition";
 import CoverDemo from "./CoverDemo";
@@ -160,7 +161,7 @@ export default async function Landing(props:Props){
       <h1>{d.title} <em>{d.accent}</em></h1>
       {(pyme||d.promise)&&<strong className={s.promise}>{pyme?"Tu próximo cliente ya te está buscando.":d.promise}</strong>}
       <p>{d.intro}</p>
-      <div className={s.actions}><a className={s.cta} href={pyme?contact:"#propuesta-inicial"}>{pyme?"Quiero cotizar mi web":actions[d.art as Service]}</a><a href={d.art==="pymes"?"#presupuesto":d.art==="salud"?"#inversion":"#prueba"}>{d.art==="pymes"?"Ver precios":d.art==="salud"?"Ver opciones":story?.label}</a></div>
+      <div className={s.actions}><a className={s.cta} href={pyme?contact:"#propuesta-inicial"}>{pyme?"Quiero cotizar mi web":actions[d.art as Service]}</a><a href={d.art==="pymes"?"#presupuesto":d.art==="salud"?"#inversion":d.art==="woocommerce"?"#como-funciona":"#prueba"}>{d.art==="pymes"?"Ver precios":d.art==="salud"?"Ver opciones":d.art==="woocommerce"?"Ver cómo funciona":story?.label}</a></div>
      </div>
     </div>
     {pyme&&<Shop/>}
@@ -189,6 +190,7 @@ export default async function Landing(props:Props){
          </dl>
        </div>
      </section>}
+     {d.art==="woocommerce"&&<StoreJourney/>}
      {blocks.decision}{blocks.lab}{d.art!=="ads"&&blocks.work}
      <More icon={<MedicalIcon name="list" size={34}/>} label="Cómo trabajamos">
        {order.map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}

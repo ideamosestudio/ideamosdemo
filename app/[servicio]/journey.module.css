@@ -1,0 +1,65 @@
+.story{background:#fff;color:#171616}
+.grid{width:min(86%,1230px);margin:auto;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:6%}
+.story .grid h2{font-size:clamp(36px,4.05vw,62px);margin:20px 0}
+.story .grid p{font:17px/1.52 Arial,sans-serif;color:#45423f}
+.label,.top{font:800 12px/1.4 var(--face);text-transform:uppercase;letter-spacing:.14em}
+.label:before{content:"";display:inline-block;background:var(--orange);width:32px;height:3px;vertical-align:middle;margin-right:12px}
+.steps{margin-top:24px}
+.story .steps button{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:18px;background:none;border:0;border-top:1px solid #ddd8d2;padding:16px 0;width:100%;text-align:left;font-size:20px}
+.steps time{font:700 14px/26px monospace;color:#65635f;letter-spacing:.03em}
+.steps button:is(:hover,[aria-pressed=true]) time{color:#b84000}
+.story .steps button[aria-pressed=true]{border-color:var(--orange)}
+.steps small{display:block;font:16px/1.45 Arial,sans-serif;color:#53504e;margin-top:5px}
+.demo{background:radial-gradient(ellipse at top left,#46281a,transparent 65%),#121212;padding:clamp(23px,3vw,48px);border-radius:24px;color:#faf9f7;font:16px/1.4 Arial,sans-serif;box-shadow:0 24px 48px -32px #35221377}
+.top,.line,.item,.colors{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{border-bottom:1px solid #ffffff35;padding-bottom:21px;color:#ff974e}
+.top span+span{color:#d6d1cb;font:14px Arial;letter-spacing:0;text-transform:none}
+.body{display:flex;flex-direction:column;justify-content:center;min-height:360px;gap:14px;padding:24px 0}
+.product{display:grid;grid-template-columns:44% 1fr;gap:7%;align-items:center}
+.art,.thumb{background:linear-gradient(135deg,#fffaf0,#cbbfb0);border-radius:14px;position:relative;isolation:isolate}
+.art:before{content:"";position:absolute;background:#2b1306aa;bottom:8%;left:14%;width:68%;height:7%;border-radius:100%;filter:blur(9px);z-index:-1}
+.bottle{width:100%;height:270px;display:block;filter:drop-shadow(8px 12px 9px #341b102e)}
+.stock{font-size:14px;color:#f6eee3}
+.stock:before{content:"";display:inline-block;background:#acf3ae;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.demo .product h3{margin:9px 0;font-size:clamp(28px,2.7vw,42px);line-height:1}
+.demo strong{font:800 28px/1.1 var(--face)}
+.colors{justify-content:flex-start;margin:14px 0;gap:0}
+.demo .colors button{width:44px;justify-content:center;padding:0;background:none;border:0}
+.colors button:before{content:"";width:25px;height:25px;border-radius:50%;background:#ff641a}
+.colors button:nth-child(2):before{background:#267577}
+.colors button:nth-child(3):before{background:#e4d5b6}
+.colors button[aria-pressed=true]:before{outline:2px solid white;outline-offset:4px}
+.item{justify-content:flex-start;margin-bottom:8px}
+.thumb .bottle{height:74px;width:64px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.demo .pair button{background:#ffffff06;border:1px solid #777;border-radius:10px;justify-content:center;padding:10px 3px}
+.demo .pair button[aria-pressed=true]{background:#ff792e1f;border-color:#ff792e;color:#ffa870}
+.line{min-height:42px;border-top:1px solid #ffffff30;padding-top:12px}
+.line b{text-align:right;color:#ffac72}
+.story .demo .next{display:flex;justify-content:space-between;width:100%;background:#ff792e;border-radius:40px;border:0;color:#101010;padding:17px 25px;font-size:17px}
+.story .demo .next:hover{background:#ff9c5d}
+@media(prefers-reduced-motion:no-preference){.body{animation:enter .32s ease-out}@keyframes enter{from{opacity:.4;transform:translateY(6px)}}}
+@media(max-width:980px){
+.grid{grid-template-columns:1fr;max-width:610px;gap:30px}
+}
+@media(max-width:540px){
+.grid{width:89%}
+.story .steps button{gap:12px;font-size:18px}
+.steps small{font-size:15px}
+.demo{padding:20px 16px;border-radius:18px;font-size:14px}
+.body{min-height:316px;gap:10px}
+.top{letter-spacing:.06em;font-size:11px;padding-bottom:16px}
+.product{gap:5%;grid-template-columns:42% 1fr}
+.art .bottle{height:215px}
+.demo .product h3{font-size:26px}
+.demo .pair button,.story .demo .next{font-size:15px}
+.story .demo .next{padding:15px}
+.demo strong{font-size:23px}
+.colors{margin:8px 0}
+.demo .colors button{width:37px}
+.colors button:before{width:21px;height:21px}
+}
+.story .grid :is(h2,h3,p,button),.story .grid .item,.story .grid .product{text-align:left!important}
+.story .grid .pair button{text-align:center!important}
+.story .grid a.margin{display:flex;width:fit-content;margin:10px auto 0;border-bottom:1px solid var(--orange);font-size:15px}
+@media(max-width:540px){.story .grid h2{font-size:clamp(30px,9vw,40px)}.story .grid p{font-size:16px}}

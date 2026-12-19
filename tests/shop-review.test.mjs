@@ -48,3 +48,9 @@ test('design review has its own sharing metadata, not inherited home metadata', 
   assert.match(html, /property="og:title" content="Diseño web profesional para empresas \| Ideamos"/);
   assert.match(html, /name="twitter:title" content="Diseño web profesional para empresas \| Ideamos"/);
 });
+
+test('WooCommerce shows the buying and management journey in the initial HTML', async () => {
+  const html = await read('desarrollo-tiendas-woocommerce/index.html');
+  for (const text of ['Tu local, abierto las 24 horas.', 'href="#como-funciona"', 'id="como-funciona"', 'Elige del catálogo', 'envío a domicilio', 'panel de WooCommerce', 'Elegir entrega y pago']) assert.ok(html.includes(text), text);
+  assert.ok(!(await read('tiendas-online/index.html')).includes('id="como-funciona"'));
+});

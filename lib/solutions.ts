@@ -93,7 +93,7 @@ export const solutions:Solution[]=[
 {
  slug:"desarrollo-tiendas-woocommerce",art:"woocommerce",parent:"shop",title:"Tiendas online con",accent:"WooCommerce",
  description:"Tiendas online profesionales en WooCommerce. Diseño a medida, precios mayoristas, pagos y envíos en Argentina. Evaluamos la migración desde Tiendanube.",
- opening:"¿Cómo se calcula el total de la compra?",promise:"Tu tienda, con tus reglas de venta.",intro:"Diseñamos la tienda con tu identidad y configuramos cómo cobrás y entregás. Antes de abrir, probamos una compra completa desde el celular.",action:"Cotizar WooCommerce",
+ opening:"¿Cómo se calcula el total de la compra?",promise:"Tu local, abierto las 24 horas.",intro:"Armamos tu tienda para que tus clientes puedan elegir, pagar y pedir un envío desde el celular. Cuando abrís el local, ya tenés pedidos para preparar.",action:"Cotizar WooCommerce",
  demo:"Probá el pedido difícil.",prompt:"Elegí una condición de venta para ver qué revisaríamos antes de publicar.",
  options:[
  ["Talles y colores","Remera negra · M · Última unidad","Probamos que vender la última unidad descuente solo esa combinación. Si el pago se cancela, verificamos cuándo vuelve a estar disponible."],
@@ -101,9 +101,9 @@ export const solutions:Solution[]=[
  ["Retiro en local","Compra aprobada · Retiro pendiente","Revisamos que el cliente reciba la dirección correcta y un aviso separado cuando su pedido esté listo para retirar."]
  ],
  method:"Del catálogo al pedido cobrado.",steps:[
- ["Productos","Preparamos atributos, variantes, categorías y códigos de stock. Validamos una muestra antes de importar el catálogo completo."],
- ["Cobro y entrega","Evaluamos Mercado Pago, transferencias y operadores de envío según tus cuentas. Probamos pagos aprobados, rechazados y pendientes."],
- ["Mantenimiento","Definimos copias de seguridad, actualizaciones de WordPress y extensiones, responsables y pruebas de compra después de cada cambio."]
+ ["Productos","Organizamos tu catálogo por categorías y te mostramos cómo cambiar fotos, precios y cantidades para cada talle o color."],
+ ["Cobro y entrega","Configuramos los medios de pago y las entregas que ofrecés. Antes de abrir, probamos una compra completa desde el celular."],
+ ["Mantenimiento","Acordamos quién hace las copias de seguridad, actualiza la tienda y comprueba que se pueda seguir comprando después de cada cambio."]
  ],
  cases:[
   ["raisa-joya-20261001","Raisa Joyas","En joyería, los detalles deciden la compra. La fotografía de cada pieza guía el recorrido por la colección.","https://ideamos.ar/raisa/"],
