@@ -75,7 +75,7 @@ test("Google Ads explica la gestión, el informe y el presupuesto sin depender d
 
 test("Google Ads guía de la búsqueda a la consulta sin duplicar el informe",async()=>{
  const main=(await read("agencia-google-ads")).split("<main")[1].split("</main>")[0];
- const ids=["como-funciona","cuadra","gestion","inversion","prueba","informe-campana","preguntas","contacto-servicio"];
+ const ids=["como-funciona","cuadra","gestion","prueba","inversion","informe-campana","preguntas","contacto-servicio"];
  let last=-1;
  for(const id of ids){
    const marker='id="'+id+'"';
@@ -87,7 +87,7 @@ test("Google Ads guía de la búsqueda a la consulta sin duplicar el informe",as
  assert.match(main,/Tengo presupuesto.*No sé cuánto invertir.*Ya hago publicidad/s);
  assert.doesNotMatch(main,/Probá con tu negocio|mi-plan-google-ads\.txt|Descargar plan \(\.txt\)/i);
  assert.match(main,/Pausar secuencia/);
- assert.match(main,/Presupuesto diario promedio[^]*?\$2\.960,52/);
+ assert.match(main,/Presupuesto diario promedio[^]*?\$2\.961/);
  assert.match(main,/¿Cuándo conviene combinar Google Ads y SEO\?/);
  assert.match(main,/campaña activa y el anuncio aprobado/);
  assert.match(main,/aria-controls="costo-ejemplo"/);

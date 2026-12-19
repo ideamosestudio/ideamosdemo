@@ -28,7 +28,7 @@ export default function CampaignReview() {
   const count = done.filter(Boolean).length;
   return (
     <details data-review="" className={s.checkup}>
-      <summary>¿Ya tenés campañas? Revisá qué estás pagando</summary>
+      <summary>Revisá tu campaña actual</summary>
       <div id="revision-campanas" className={s.audit}>
         <div className={s.questions}>
           <div>Marcá lo que ya podés comprobar en tu cuenta y en tus ventas.</div>

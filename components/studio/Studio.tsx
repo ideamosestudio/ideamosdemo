@@ -133,7 +133,8 @@ const commercialCopy:Record<string,[string,string]>={
 };
 const isDemo = (id: string) =>
   id.includes("demo") || ["aurea-propiedades", "ideamos-inmobiliarias-app"].includes(id);
-export default function Studio({ topic, context = topic, selectedPlan, onProposal, editorial=false, compact=false }: {
+export default function Studio({ topic, context = topic, selectedPlan, onProposal, editorial=false, compact=false, estimate="" }: {
+  estimate?:string;
   compact?:boolean;
   editorial?:boolean;
   topic: string; context?: string; selectedPlan?: number|null;
@@ -227,7 +228,10 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
     !uncertain && values.Posventa && connect
       ? "Para darte un precio necesitamos saber cuántos modelos tenés y qué sistema querés conectar."
       : questionToQuote + (connect ? " ¿Con qué sistema lo querés conectar?" : "");
+  const [attach,setAttach]=useState(true);
+  const previousEstimate=useRef(estimate);
   const choices = [
+    ...(estimate&&attach?["Cálculo orientativo en ARS · "+estimate]:[]),
     ...(!bespoke ? [options[scope] ?? "Alcance a definir"] : []),
     ...fields.filter(([label]) => label !== timing[0]).map(([label]) => label + ": " + values[label]),
     ...(note.trim() ? ["Datos adicionales: " + note.trim()] : []),
@@ -349,6 +353,11 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
             className={compact?s.quick:s.action}
             aria-haspopup="dialog"
             onClick={() => {
+              if(compact && estimate!==previousEstimate.current){
+                previousEstimate.current=estimate;
+                result(false);
+                move(0);
+              }
               if(guided && selectedPlan!==undefined && appliedPlan.current!==selectedPlan){
                 appliedPlan.current=selectedPlan;
                 choose((selectedPlan??0)>=2?"woocommerce":"pymes");
@@ -480,7 +489,10 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
           {!ready ? (
             <>
               <progress aria-label="Avance de tu consulta" value={step + 1} max={questions.length} />
-              <label className={s.service}>
+              {compact ? (estimate && step===0 && <label className={s.estimate}>
+               <input type="checkbox" checked={attach} onChange={e=>setAttach(e.target.checked)}/>
+               <span><b>Incluir mi cálculo en la consulta</b>{estimate}</span>
+              </label>) : <label className={s.service}>
                 Servicio
                 <select
                   value={service}
@@ -504,7 +516,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                     </optgroup>
                   ))}
                 </select>
-              </label>
+              </label>}
               <div className={s.picks} role="group" aria-labelledby="propuesta-titulo" key={service + step}>
                 {current.list.map((option, i) => (
                   <button

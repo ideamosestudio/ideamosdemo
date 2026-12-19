@@ -5,3 +5,11 @@
     width:44px;height:44px;
   }
 }
+body:has(main[data-service="ads"]) header.nav.nav-black{box-shadow:0 6px 21px #10090021!important}
+@media(max-width:960px){
+ body:has(main[data-service="ads"]) .floating-whatsapp:not([popover]){inset:8px 80px auto auto;width:44px;height:44px}
+}
+@media(min-width:961px) and (max-width:1350px){
+ body:has(main[data-service="ads"]) .floating-whatsapp{right:10px;width:52px;height:52px}
+}
+body:has(main[data-service="ads"] dialog[open]) .floating-whatsapp{display:none!important}

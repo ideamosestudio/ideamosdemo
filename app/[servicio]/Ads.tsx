@@ -8,7 +8,7 @@ import CoverOption from "./CoverOption";
 import AdFormats from "./AdFormats";
 import {answers} from "../../lib/adsQuestions";
 import CoverDemo from "./CoverDemo";
-import ServiceIcon from "../../components/ServiceIcon";
+import ServiceIcon from "./AdsIcon";
 import a from "./ads.module.css";
 
 const path=process.env.NEXT_PUBLIC_BASE_PATH??"";
@@ -18,9 +18,9 @@ export function AdsHero(){
     <div className={a.layout}>
       <div>
         <h1><span className={a.tag}>Agencia de Google Ads</span>Que te encuentren <span>cuando te buscan.</span></h1>
-        <p>Podés tener la mejor vidriera de la cuadra. Si nadie pasa por la puerta, ¿quién entra?</p>
-        <p>Con Google Ads aparecés cuando buscan lo que vendés. En Ideamos gestionamos los anuncios y medimos qué consultas terminan en ventas.</p>
-        <div className={a.actions}><a href="#contacto-servicio">Planificar mi campaña</a><a href="#prueba">Calcular cuántas ventas necesito</a></div>
+        <p>Tu vidriera también está en Google.</p>
+        <p>En Ideamos armamos tu campaña de Google Ads y medimos con vos qué consultas terminan en ventas.</p>
+        <div className={a.actions}><a href="#contacto-servicio">Planificar mi campaña</a><a href="#prueba">Calcular mi inversión</a></div>
       </div>
       <div className={a.window}>
         <Story/>
@@ -77,9 +77,9 @@ export function AdsOverview(){
 }
 
 const topics=[
-  {name:"Inversión",icon:"layers",questions:[0,2]},
+  {name:"Inversión",icon:"coins",questions:[0,2]},
   {name:"Consultas y ventas",icon:"chart",questions:[1,4]},
-  {name:"Antes de empezar",icon:"search",questions:[3,5,6]}
+  {name:"Antes de empezar",icon:"brief",questions:[3,5,6]}
 ] as const;
 const links=[
   ["#propuesta-inicial","Armar mi presupuesto"],
@@ -99,12 +99,12 @@ export function AdsQuestions({faq}:{faq:[string,string][]}){
       </div>
       <div className={a.groups}>
         {topics.map(topic=><div className={a.topic} key={topic.name}>
-          <h3><ServiceIcon name={topic.icon} size={32}/>{topic.name}</h3>
+          <h3><ServiceIcon name={topic.icon} size={42}/>{topic.name}</h3>
           {topic.questions.map(i=><details key={faq[i][0]} name="dudas">
             <summary>{faq[i][0]}<span aria-hidden="true"/></summary>
             <div>
               <dl className={a.answers}>{answers[i].map(([title,copy,icon])=>
-                <div key={title}><dt><ServiceIcon name={icon} size={31}/>{title}</dt><dd>{copy}</dd></div>
+                <div key={title}><dt><ServiceIcon name={icon} size={38}/>{title}</dt><dd>{copy}</dd></div>
               )}</dl>
               <a href={links[i][0]}>{links[i][1]}
                 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
@@ -140,12 +140,21 @@ export function Monthly(){
  return <section id="gestion-mensual" className={c.monthly}>
   <span className={a.tag}>Gestión de campañas</span>
   <h2>¿Cómo configuramos tu campaña de Google Ads?</h2>
-  <div className={c.scopeNote}>El seguimiento está incluido el primer mes. Desde el segundo, es opcional y se cotiza aparte.</div>
+
   <ol>{stages.map(([title,copy],index)=><li key={title}>
     <div className={c.stageArt}>
      <img src={path+"/media/edicion/ads-"+title.toLowerCase()+".webp"} alt="" loading="lazy" decoding="async" width="360" height="360"/>
     </div>
     <div><span className={c.stepNumber} aria-hidden="true">Paso {index+1}</span><strong>{title}</strong>{copy}</div>
    </li>)}</ol>
+  <aside className={a.terms} aria-label="Condiciones de la campaña">
+   <h3>Tu campaña, con las cuentas claras.</h3>
+   <dl>
+    <div><dt>Tu cuenta es tuya</dt><dd>Conservás el acceso y el control de tu cuenta de Google Ads.</dd></div>
+    <div><dt>Costos por separado</dt><dd>En la propuesta distinguimos lo que pagás a Google de los honorarios de Ideamos.</dd></div>
+    <div><dt>Seguimiento incluido</dt><dd>El primer mes revisamos las búsquedas y ajustamos los anuncios.</dd></div>
+    <div><dt>Continuidad opcional</dt><dd>Desde el segundo mes, el seguimiento es opcional y se cotiza aparte.</dd></div>
+   </dl>
+  </aside>
  </section>
 }

@@ -701,7 +701,7 @@ test("las siete demos ofrecen una propuesta, una comparación y evidencia accesi
       assert.equal((brief.match(/aria-pressed="false"/g)??[]).length,3);
       assert.match(brief,/Editar mi mensaje/);
       assert.match(brief,/Cotizar por WhatsApp/);
-    } else assert.match(brief,ads?/Consultar por WhatsApp/:/Ver mensaje antes de abrir WhatsApp/);
+    } else assert.match(brief,ads?/Quiero una propuesta por WhatsApp/:/Ver mensaje antes de abrir WhatsApp/);
     assert.match(main,/Inversión y plazos/);
     if(file.includes("para-medicos")) assert.doesNotMatch(main,/carrusel de logos/);
     else if(!file.startsWith("agencia-google-ads/")) assert.match(main,/carrusel de logos/);

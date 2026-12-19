@@ -76,7 +76,7 @@ const scenarios = {
     note: "Estimación semanal. Incluí el tiempo de espera en el que el equipo queda ocupado. Para decidir la inversión también hay que sumar implementación, licencias y consumo.",
   },
 };
-export function Calculator({ kind,send,initial, campaign=false }: { campaign?:boolean; kind: keyof typeof scenarios } & Channel) {
+export function Calculator({ kind,send,initial, campaign=false,onEstimate }: { onEstimate?:(estimate:string)=>void; campaign?:boolean; kind: keyof typeof scenarios } & Channel) {
   const config = scenarios[kind];
   const scope=useCampaign();
   const [raw, saveValues] = useState(() => initial?.slice(0,4)??config.initial.map(String));
@@ -124,6 +124,10 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
   },[send,values,extra,valid,extraOk,qualified,clicks,contacts,c,d,y,x,a,config,fees,management])
   const sales = qualified*y/100;
   const balance=sales*x-a-management;
+  useEffect(()=>{
+    onEstimate?.(valid&&extraOk&&a>0?
+      money(a)+" de pauta mensual, "+money(x)+" de margen por venta. "+(management?"Honorarios estimados de "+money(management)+". ":"Sin incluir honorarios. ")+"Proyección de "+num(sales)+(sales===1?" venta":" ventas")+" al mes.":"");
+  },[valid,extraOk,a,x,management,sales,onEstimate]);
   const coverage = valid && extraOk && a+management>0 ? sales*x/(a+management) : 0;
   const coverageLabel = a+management>0 && valid && extraOk
     ? (coverage>=1 ? "100%" : Math.floor(coverage*100)+"%") : "—";
@@ -176,7 +180,7 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
         <summary>{kind==="ads"?"Ajustar costos y cierre":"Costos adicionales y descuentos"}</summary>
       {campaign?<div className={panels.adjust}>
         {[
-          ["Honorarios", "Gestión mensual de la campaña", fees],
+          ["Honorarios", "Honorarios del mes analizado", fees],
           ["Margen por venta", "Antes de pagar publicidad", extra[0]],
           ["Cierre de ventas", "Consultas útiles que terminan en venta", extra[1]]
         ].map(([name,hint,value],i)=><label key={name}>
@@ -253,7 +257,7 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
             <div>
               <div className={s.line}><span>{num(sales)} {sales===1?"venta":"ventas"} × {money(x)} de margen</span><b>{money(sales*x)}</b></div>
               <div className={s.line}><span>Anuncios en Google</span><b>− {money(a)}</b></div>
-              <div className={s.line}><span>Honorarios</span><b>{management?"− ":""}{money(management)}</b></div>
+              <div className={s.line}><span>Honorarios</span><b>{management?"− "+money(management):"Sin incluir"}</b></div>
             </div>
           </div>
         ) : kind === "ads" ? (
@@ -760,6 +764,9 @@ type Kind = keyof typeof tools;
 export function Lab({ art }: { art: string }) {
   const [mode,setMode]=useState(0);
   const advanced=mode===2,goal=mode===1;
+  const [basicEstimate,setBasicEstimate]=useState("");
+  const [advancedEstimate,setAdvancedEstimate]=useState("");
+  const [edited,setEdited]=useState<Record<number,boolean>>({});
   const kind = art as Kind;
   const tool = tools[kind];
   const story = editorial[kind];
@@ -783,7 +790,7 @@ export function Lab({ art }: { art: string }) {
   if (!tool) return null;
   if(kind==="ads") return (
     <section id="prueba" className={s.lab} data-kind="ads" data-simple={!advanced}>
-      <div className={p.wrap}>
+      <div className={p.wrap} onChangeCapture={()=>setEdited(prev=>({...prev,[mode]:true}))}>
         <div className={s.introAds}>
           <p id="campana" className={p.label}>Calculadora de inversión · ARS</p>
           <h2>{advanced?"¿Te conviene":goal?"¿Cuánto podés":"¿Cuántas ventas"} <em>{advanced?"la inversión?":goal?"invertir?":"necesitás?"}</em></h2>
@@ -793,12 +800,12 @@ export function Lab({ art }: { art: string }) {
           </div>
           <p hidden={!advanced}>Si invertís $90.000 en anuncios y conseguís 6 ventas, gastás $15.000 en publicidad por venta. Probá con tus números.</p>
         </div>
-        {!advanced&&<div className={ctaStyle.mode}><BreakEven goal={goal}/></div>}
+        {!advanced&&<div className={ctaStyle.mode}><BreakEven goal={goal} onEstimate={setBasicEstimate}/></div>}
         <div className={ctaStyle.mode} hidden={!advanced}>
-         <Calculator kind="ads" campaign initial={["90000","750","20","50","60000","50","0"]}/>
+         <Calculator kind="ads" campaign onEstimate={setAdvancedEstimate} initial={["90000","750","20","50","60000","50","0"]}/>
         </div>
       </div>
-      <Studio topic="ads" editorial compact/>
+      <Studio topic="ads" editorial compact estimate={edited[mode]?(advanced?advancedEstimate:basicEstimate):""}/>
     </section>
   );
   return (

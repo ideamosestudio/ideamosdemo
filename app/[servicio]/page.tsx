@@ -176,7 +176,7 @@ export default async function Landing(props:Props){
    </header>}
    {pyme&&<Logos><HeroLogoTrack/></Logos>}
    <nav className={s.toc} aria-label="Accesos de la página">{d.art==="ads"?<>
-     <a href="#como-funciona">Cómo funciona</a><a href="#cuadra">Búsquedas</a><a href="#prueba">Calculadora</a><a href="#revision-campanas">Revisar mi campaña actual</a><a href="#preguntas">Preguntas</a><a href="#contacto-servicio">Cotizar</a>
+     <a href="#como-funciona">Cómo funciona</a><a href="#cuadra">Búsquedas</a><a href="#prueba">Calculadora</a><a href="#revision-campanas">Revisar campaña</a><a href="#preguntas">Preguntas</a><a href="#contacto-servicio">Cotizar</a>
    </>:pyme?<><a href="#presupuesto">Precios</a><a href="#proyectos">Ejemplos</a><a href="#clientes">Clientes</a><a href="#contacto-servicio">Cotizar</a></>:<>{d.art==="seo"?<a href="#prueba">Autoevaluación</a>:<a href="#proyectos">{d.art==="inmobiliarias"?"Web y sistema":"Proyectos"}</a>}<a href="#inversion">Inversión</a><a href="#propuesta">Mi propuesta</a></>}</nav>
 
    {d.art==="woocommerce"&&<><StoreBenefits/><StoreJourney/></>}
@@ -186,8 +186,13 @@ export default async function Landing(props:Props){
      <More icon={<ServiceIcon name="brief"/>} label="De una pregunta a un pedido de presupuesto">{example}</More><More icon={<ServiceIcon name="search"/>} label="Cómo te encuentran en Google"><Discovery/></More></More><More icon={<ServiceIcon name="layers"/>} label="Cómo diseñamos y actualizamos tu web" hint="Conocé el proceso y probá editar un servicio en vivo."><More label="Cómo armamos tu web">{method}</More><More label="Probá cómo actualizarías tu web"><PreviewEditor/></More></More></>:<>
      {d.art==="ads"?<>
        <AdsOverview/>
-       {blocks.decision}
-       <Lab art="ads"/>
+       <div className={ads.investment}>
+        <Lab art="ads"/>
+        <details className={ads.scenarios}>
+         <summary>Compará tres campañas con la misma inversión</summary>
+         {blocks.decision}
+        </details>
+       </div>
        <Monthly/>
        <Report service="ads"/>
 
@@ -214,8 +219,8 @@ export default async function Landing(props:Props){
      <div className={ads.invitation}>
       <img src={base+"/media/portadas/pymes-1440.webp"} loading="lazy" alt="" width="1440" height="960"/>
       <span className={ads.tag}>Tu campaña de Google Ads</span>
-      <h2>Descubramos cuánto <em>te conviene invertir.</em></h2>
-      <p>Contanos qué vendés y dónde. Evaluamos las búsquedas en tu zona y te proponemos una estrategia con la inversión sugerida y los honorarios por separado.</p>
+      <h2>¿Empezamos con <em>tu campaña?</em></h2>
+      <p>Contanos qué vendés y dónde querés conseguir clientes. Te proponemos una estrategia con la inversión estimada y nuestros honorarios por separado.</p>
      </div>
      <ContactChoice/>
     </div>:<div className={s.heading}><div><h2>{pyme?<>Vos ocupate de tu negocio. <em>Nosotros, de que te conozcan.</em></>:d.close}</h2><p>{nextStep}</p></div>{pyme?<PymeContact/>:<a className={s.cta} href={contact}>Consultar por WhatsApp</a>}</div>}

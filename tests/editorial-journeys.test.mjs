@@ -72,3 +72,11 @@ test("Ads integra el presupuesto en la calculadora y el email junto a WhatsApp",
  assert.match(contact,/wa.me[^]*?Consultar por email[^]*?<dialog[^]*?name="mensaje"/);
  assert.doesNotMatch(html,/Prefiero armar un presupuesto paso a paso|Personalizar mi mensaje o consultar por email/);
 });
+
+test("Ads distingue la pauta del seguimiento y presenta el informe como ejemplo",async()=>{
+ const main=(await page("agencia-google-ads")).split("<main")[1].split("</main>")[0];
+ assert.match(main,/Calcular mi inversión/);
+ assert.match(main,/Desde el segundo mes, el seguimiento es opcional y se cotiza aparte/);
+ assert.match(main,/¿Cómo sabés si tu campaña funciona\?[^]*?Informe de campaña · Ejemplo con datos ficticios/);
+ assert.match(main,/Quiero una propuesta por WhatsApp[^]*?Consultar por email/);
+});

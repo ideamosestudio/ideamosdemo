@@ -152,7 +152,7 @@
 .page .topic details>div{padding:8px 0 15px}
 .answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;background:white;border-radius:16px;padding:24px;margin:0;border:1px solid #e6dfd5}
 .answers dt{font:800 19px/1.2 var(--face);letter-spacing:-.02em}
-.answers svg{display:block;margin-bottom:14px}
+.answers img{display:block;margin-bottom:14px}
 .answers dd{margin:9px 0 0;font:16px/1.48 Arial;color:#49443f}
 .answers>div+div{padding-left:22px;border-left:1px solid #e2dbd3}
 .page .topic details a{margin-top:6px}
@@ -164,7 +164,7 @@
 .answers>div{padding-left:42px;position:relative}
 .answers>div+div{padding:16px 0 0 42px;border-left:0;border-top:1px solid #e2dbd3}
 .answers dt{position:relative;font-size:18px}
-.answers dt svg{position:absolute;left:-42px;top:0}
+.answers dt img{position:absolute;left:-42px;top:0}
 .answers dd{margin:6px 0 0}
 }
 .page .guide{border-radius:22px;box-shadow:0 15px 35px -24px #3d210e80}
@@ -348,7 +348,7 @@
 }
 @media(max-width:680px){
  :global(#site-root) .page .choices button{flex-direction:column;gap:6px;font-size:clamp(11px,3.15vw,15px)!important;padding:8px 0 13px}
- .choices svg{width:32px;height:32px}
+ .choices img{width:32px;height:32px}
  .productAd b{font-size:clamp(17px,5vw,24px)}
  .productAd{font-size:13px}
  .page .examples[id=formatos]{padding:0 0 24px}
@@ -661,4 +661,29 @@
  .page .guide{min-height:285px;gap:10px;padding:26px}
  .page .guide span{margin-top:102px}
  .page .guide img{height:82%;mask-image:linear-gradient(#000 22%,transparent 97%)}
+}
+
+/* Condiciones comerciales y comparación opcional de la inversión */
+.terms{margin-top:clamp(44px,5vw,74px);border-top:1px solid #decebd;padding-top:clamp(32px,3vw,52px)}
+:global(#site-root) .page .terms h3{font:800 clamp(27px,2.42vw,38px)/1.12 var(--face);letter-spacing:-.035em;text-align:left!important;margin:0 0 30px}
+.terms dl{margin:0;display:grid;gap:32px;grid-template-columns:repeat(4,1fr)}
+.terms dl div{border-left:2px solid #ff792e;padding-left:18px}
+:global(#site-root) .page .terms dt{font:800 20px/1.2 var(--face);letter-spacing:-.022em;text-align:left!important}
+:global(#site-root) .page .terms dd{font:16px/1.5 Arial;color:#50463b;margin:9px 0 0;text-align:left!important}
+.investment{background:#f6f1ea}
+:global(#site-root) .page[data-service=ads] .investment section[id=prueba]{padding-bottom:clamp(30px,3vw,48px);background:transparent}
+.scenarios>summary{width:min(86%,1230px);margin:auto;border-top:1px solid #d9cbbb;font:800 clamp(19px,1.65vw,26px)/1.23 var(--face);letter-spacing:-.023em;padding:24px 0}
+:global(#site-root) .page .scenarios aside[id=inversion]{background:transparent;scroll-margin-top:84px;border:0;padding-top:12px}
+.page .topic img,.choices img{flex:none;object-fit:contain}
+:global(#site-root) .page .topic h3>img,:global(#site-root) .page .choices button>img{margin:0!important}
+@media(max-width:1040px){.terms dl{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+ :global(#site-root) .page[data-service=ads]>nav{display:flex;justify-content:space-evenly;flex-wrap:nowrap;padding:4px 2%;gap:6px}
+ :global(#site-root) .page[data-service=ads]>nav a{font-size:clamp(12px,3.25vw,14px);padding:0 2px;min-height:44px}
+ :global(#site-root) .page[data-service=ads]>nav :is([href="#cuadra"],[href="#revision-campanas"],[href="#preguntas"]){display:none}
+}
+@media(max-width:600px){
+ .terms dl{grid-template-columns:1fr;gap:22px}
+ .terms dl div{padding-left:14px}
+ :global(#site-root) .page .terms dd{margin-top:4px}
 }

@@ -1,5 +1,5 @@
 "use client";
-import ServiceIcon from "../../components/ServiceIcon";
+import ServiceIcon from "./AdsIcon";
 import {useEffect,useState} from "react";
 import a from "./ads.module.css";
 

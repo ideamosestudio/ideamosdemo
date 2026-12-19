@@ -60,7 +60,7 @@
 .receipt{grid-column:2;grid-row:1/3;align-self:center;filter:drop-shadow(0 14px 18px #49240014);min-width:0}
 .sheet{padding:clamp(24px,2.5vw,42px) clamp(24px,3vw,48px) 38px;background:#fff;border-top:4px solid #ff711c;color:#1a1715;font:17px/1.45 Arial;mask:linear-gradient(black 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from 135deg at top,black 90deg,transparent 0) bottom/16px 8px repeat-x}
 .receiptLabel{font:600 11px/1.4 "Poppins CTA",Arial;letter-spacing:1.7px;text-transform:uppercase;color:#8f380b;margin-bottom:10px}
-.sheet strong{display:block;font:800 clamp(38px,4.4vw,64px)/1.08 var(--face);letter-spacing:-.045em;overflow-wrap:anywhere}
+.sheet strong{display:block;color:#ad3d00;font:800 clamp(38px,4.4vw,64px)/1.08 var(--face);letter-spacing:-.045em;overflow-wrap:anywhere}
 .track{margin:22px 0 18px;background:#27221e;height:12px;border-radius:6px;overflow:hidden}
 .track div{height:100%;background:#ff741d}
 @media(prefers-reduced-motion:no-preference){.track div{transition:width .35s ease}}
@@ -68,7 +68,7 @@
 .sheet dl div{display:flex;justify-content:space-between;gap:5px 14px;flex-wrap:wrap;padding:4px 0;align-items:baseline}
 .sheet dl dd{font:800 19px/1.3 var(--face);font-variant-numeric:tabular-nums;margin-left:auto}
 .sheet dl div:nth-child(2) dd{color:#ad3d00}
-.sheet dl div:last-child{border-top:1px dashed #b4a594;margin:12px 0 8px;padding-top:14px;font:800 21px var(--face)}
+.sheet dl div:last-child{border-top:1px solid #ded3c8;margin:8px 0 8px;padding-top:14px;font:800 21px var(--face)}
 .sheet dl div:last-child dd{font-size:clamp(24px,2vw,32px)}
 .sheet small{font-size:14px}
 :global(#site-root) main section[data-simple=true]{background:radial-gradient(ellipse at 83% 45%,#ffdbb8,transparent 49%),#f6f2eb;padding-block:clamp(42px,4vw,70px);border-block:1px solid #e6ded3}
@@ -83,8 +83,7 @@
 }
 
 :global(#site-root) main .monthly{padding-block:clamp(48px,5vw,84px);scroll-margin-top:70px}
-:global(#site-root) .monthly h2{margin:16px auto;max-width:24ch;text-wrap:balance}
-.monthly .scopeNote{margin:0 auto clamp(32px,3.2vw,52px);color:#544b43;font:clamp(16px,1.3vw,19px)/1.55 Arial,sans-serif;text-wrap:balance}
+:global(#site-root) .monthly h2{margin:16px auto clamp(34px,3.5vw,60px);max-width:24ch;text-wrap:balance}
 .monthly ol{--gap:clamp(20px,2.25vw,36px);--art:clamp(112px,9.9vw,144px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap);list-style:none;padding:0;margin:0}
 .monthly li{position:relative;text-align:center;font:16px/1.52 Arial,sans-serif;color:#4a423a;text-wrap:balance}
 .monthly li strong{display:block;margin:7px 0 11px;font:800 clamp(21px,1.8vw,26px)/1.16 var(--face);letter-spacing:-.035em;color:#191613}
@@ -100,7 +99,7 @@
  .monthly li:hover img{transform:translateY(-5px) rotate(-3deg)}
 }
 @media(min-width:1081px){
- :global(#site-root) main .monthly :is(h2,.scopeNote){text-align:center!important}
+ :global(#site-root) main .monthly h2{text-align:center!important}
  .monthly>span{justify-content:center}
 }
 @media(max-width:1080px){
@@ -108,7 +107,7 @@
  .monthly li{display:grid;grid-template-columns:var(--art) 1fr;gap:clamp(14px,4vw,36px);align-items:center;padding-block:22px;border-top:1px solid #ded5ca;text-align:left;text-wrap:pretty}
  .monthly li:last-child{padding-bottom:0}
  .monthly li strong{margin:4px 0 7px}
- :global(#site-root) main .monthly :is(.stepNumber,.scopeNote){text-align:left!important}
+ :global(#site-root) main .monthly .stepNumber{text-align:left!important}
  .stageArt{margin:0}
  .monthly li:after,.monthly li:before{display:none}
 }
@@ -161,3 +160,10 @@
 :global(#site-root) .contact .emailBox form p{font-size:12px;margin:0}
 :global(#site-root) .emailBox form a{color:#913c00;text-decoration:underline}
 @media(max-width:600px){.contact .channels{flex-direction:column;gap:4px}}
+@media(min-width:961px){
+ .movie{padding:16px 14px 16px 22px;box-shadow:0 12px 40px #12090052;gap:18px;background:linear-gradient(115deg,#120e0cec,#381e10d9)}
+ .movie>div>div{font:800 clamp(19px,1.55vw,24px)/1.35 var(--face);letter-spacing:-.018em;gap:16px}
+ .movie small{margin-bottom:3px}
+ .movie>div svg{width:30px;height:30px}
+}
+.movie button{border-radius:50%;background:#ffffff16;min-width:40px;min-height:40px}

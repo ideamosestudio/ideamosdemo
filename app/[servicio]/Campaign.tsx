@@ -1,6 +1,6 @@
 "use client";
 import ContactLeadForm from "../../components/ContactLeadForm";
-import {useRef,useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import {useCampaign} from "./CampaignScope";
 
@@ -44,7 +44,7 @@ export function ContactChoice(){
     </svg>{label}
    </button>)}</div>
   <div className={c.channels} id="revisar-consulta">
-  <a className="orange-cta" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar por WhatsApp
+  <a className="orange-cta" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)} aria-label="Quiero una propuesta por WhatsApp">Quiero una propuesta
    <svg aria-hidden="true" width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 17 17 3M4 3h13v13"/></svg>
   </a>
   <button type="button" className={c.emailLink} aria-haspopup="dialog" onClick={()=>email.current?.showModal()}>Consultar por email</button>
@@ -76,7 +76,7 @@ function Amount({label,value,onChange,currency=true}:{currency?:boolean;label:st
   </span>
  </label>
 }
-export function BreakEven({goal}:{goal:boolean}){
+export function BreakEven({goal,onEstimate}:{goal:boolean;onEstimate:(estimate:string)=>void}){
  const {spend,setSpend,margin,setMargin,note}=useCampaign()!;
  const [orders,setOrders]=useState("5");
  const [keep,setKeep]=useState("150000");
@@ -91,6 +91,7 @@ export function BreakEven({goal}:{goal:boolean}){
  const summary=goal?
   orders+" ventas de "+pesos(unit)+" de margen cada una. Quiero conservar "+pesos(remaining)+". Tope para publicidad y gestión "+pesos(ceiling):
   pesos(budget)+" de pauta mensual y "+pesos(unit)+" de margen por venta. Necesito "+sales+" para cubrir la publicidad";
+ useEffect(()=>onEstimate(valid?summary:""),[valid,summary,onEstimate]);
  return <>
   <div className={c.inputs}>
    {goal?<Amount label="Ventas al mes" currency={false} value={orders} onChange={setOrders}/>:
@@ -99,7 +100,7 @@ export function BreakEven({goal}:{goal:boolean}){
    {goal&&<Amount label="Quiero conservar al mes" value={keep} onChange={setKeep}/>}
    <small>El margen es lo que te queda por venta después de pagar el producto o prestar el servicio.</small>
    {!goal&&budget>=31&&<div className={c.daily}>
-    <div>Presupuesto diario promedio <b>{pesos(Math.floor(budget*10/304))}</b></div>
+    <div>Presupuesto diario promedio <b>{budget>=3040?"≈ "+pesos(Math.round(budget/3040)*100):pesos(Math.floor(budget*10/304))}</b></div>
     <small>Dividimos la pauta mensual por 30,4. Google puede gastar más o menos según el día. Podés ajustar el presupuesto o pausar la campaña.</small>
    </div>}
   </div>
@@ -110,7 +111,7 @@ export function BreakEven({goal}:{goal:boolean}){
      <dl><div><dt>{orders} × {pesos(unit)} de margen</dt><dd>{pesos(Number(orders)*unit)}</dd></div>
      <div><dt>Querés conservar</dt><dd>− {pesos(remaining)}</dd></div>
      <div><dt>Disponible por venta</dt><dd>{pesos(Math.floor(ceiling/Number(orders)))}</dd></div></dl>
-     <small>Este límite supone que lográs las ventas indicadas. Para estimar un presupuesto real hay que revisar la demanda y el costo de los clics. Importes antes de impuestos.</small>
+     <small>Para saber cuánto podés destinar a Google, restá los honorarios de este tope. El cálculo supone que alcanzás tu meta de ventas y no incluye impuestos.</small>
     </>:<div>{Number(orders)&&unit&&keep!==""?"El margen total no alcanza para reservar ese importe y pagar la campaña.":"Completá las ventas, el margen y cuánto querés conservar."}</div>:
     valid?<>
      <strong>{sales}</strong>
@@ -121,7 +122,7 @@ export function BreakEven({goal}:{goal:boolean}){
       <div><dt>Publicidad</dt><dd>− {pesos(budget)}</dd></div>
       <div><dt>Te quedan</dt><dd>{pesos(total-budget)}</dd></div>
      </dl>
-     <small>Antes de honorarios e impuestos. Se supone el mismo margen en cada venta.</small>
+     <small>{total===budget?"Cubrís justo la pauta. Necesitás más ventas para pagar los honorarios y los impuestos.":"Si los honorarios y los impuestos superan "+pesos(total-budget)+", necesitás vender más para cubrirlos."}</small>
     </>:<div>Ingresá un presupuesto y un margen mayores que cero.</div>}
    {valid&&<a className={c.review+" orange-cta"} target="_blank" rel="noreferrer" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. ¿Podemos revisar este cálculo mensual en pesos? "+summary+"."+note)}>Revisar estos números con Ideamos<svg aria-hidden="true" width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 17 17 3M4 3h13v13"/></svg></a>}
    </div>

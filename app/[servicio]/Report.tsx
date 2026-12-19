@@ -56,11 +56,11 @@ function CampaignReport() {
     ["Ventas cobradas", 6],
   ] as const;
   return (
-    <details className={s.month}>
-      <summary>Ver un informe de campaña</summary>
+    <section className={s.month} aria-labelledby="titulo-resultados">
+      <h2 id="titulo-resultados">¿Cómo sabés si tu campaña funciona?</h2>
       <div id="informe-campana" className={s.ledger}>
         <div className={s.total}>
-          <small>Google Ads · Ejemplo con datos ficticios</small>
+          <small>Informe de campaña · Ejemplo con datos ficticios</small>
           <strong>$15.000</strong>
           <b>de publicidad por venta</b>
           <span>$90.000 en anuncios ÷ 6 ventas</span>
@@ -85,7 +85,10 @@ function CampaignReport() {
           Revisaríamos por qué 12 consultas llegaron de otras zonas y probaríamos mencionar las zonas de atención en el título del anuncio.
         </div>
       </div>
-      <Workshop layout={workshopStyle.sheet} id="ads"/>
-    </details>
+      <details>
+       <summary>Del clic a la venta, paso a paso</summary>
+       <Workshop layout={workshopStyle.sheet} id="ads"/>
+      </details>
+    </section>
   );
 }
