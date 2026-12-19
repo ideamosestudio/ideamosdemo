@@ -266,6 +266,7 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
                 ? "El margen de las ventas cubre el "+coverageLabel+" de la inversión. Antes de aumentar la pauta, revisá qué búsquedas traen clientes."
                 : "Las ventas estimadas cubren la pauta y los honorarios. Revisá el margen restante antes de aumentar la inversión.") : x>0?<>Para cubrir {money(a)} de pauta y {money(management)} de honorarios necesitás {Math.ceil((a+management) / x)} ventas con ese margen. {qualified*y*x/100<a+management?"Antes de ampliar la campaña, revisá qué búsquedas traen consultas que podés atender.":""}</>:"Ingresá un margen positivo para calcular el punto de equilibrio."}
             </p>
+            {campaign&&sales>0&&<p>Con tu margen y tu tasa de cierre, el límite para cubrir los gastos es de <strong>{money(x*y/100)} por consulta útil</strong>, incluidos los honorarios. Para ganar, el costo tiene que ser menor.</p>}
             {campaign?<><Forecast mode="budget" {...scenario}/><Forecast mode="sales" {...scenario}/></>:<>
             <details className={s.forecast}>
               <summary>¿Qué pasa si cambia la inversión?</summary>

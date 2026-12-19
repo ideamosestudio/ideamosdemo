@@ -11,7 +11,7 @@ export function AdsHero(){
       <div>
         <h1><span className={a.tag}>Agencia de Google Ads</span>Que te encuentren <span>cuando te buscan.</span></h1>
         <p>Podés tener la mejor vidriera de la cuadra. Si nadie pasa por la puerta, ¿quién entra?</p>
-        <p>Con Google Ads mostramos tu negocio a quienes buscan lo que vendés en tu zona. Después medimos qué consultas terminan en ventas.</p>
+        <p>Google Ads te permite anunciar tu negocio cuando alguien busca lo que vendés. En Ideamos armamos la campaña y medimos qué consultas terminan en ventas.</p>
         <div className={a.actions}><a href="#propuesta-inicial">Planificar mi campaña</a><a href="#prueba">Calcular mi inversión</a></div>
       </div>
       <div className={a.window}>
@@ -26,18 +26,63 @@ export function AdsHero(){
 }
 
 const services=[
-  ["search","Búsquedas que te sirven","Elegimos servicios y zonas. Si reparás calderas, por ejemplo, evitamos gastar en búsquedas de cursos o repuestos."],
-  ["flow","Del anuncio a WhatsApp","Llevamos a cada persona a la página del servicio que buscó, con una forma clara de pedir precio o reservar un turno."],
-  ["chart","Seguimiento de ventas","Con tu equipo revisamos qué mensajes se convirtieron en presupuestos y ventas. Con esos datos ajustamos la inversión."]
+  ["search","Descartamos búsquedas que no sirven","Si reparás calderas y aparecen clics por “curso de reparación”, agregamos “curso” como palabra negativa. Así evitamos pagar por esa búsqueda."],
+  ["flow","Hacemos fácil pedir un turno","Quien busca una reparación en Belgrano llega a una página donde puede confirmar la zona, ver el servicio y escribirte por WhatsApp."],
+  ["chart","Revisamos los clics caros","Si vendés cada 5 clics de $2.000, pagás $10.000 por cliente. Si vendés cada 20 clics de $800, pagás $16.000. Cuando el costo supera tu margen, bajamos la oferta o pausamos la palabra clave."]
 ] as const;
+
+function AdsBasics(){
+  return <section id="como-funciona" className={a.basics}>
+    <div>
+      <span className={a.tag}>Google Ads en tres pasos</span>
+      <h2>¿Cómo llega un cliente desde Google?</h2>
+      <div className={a.sequence}>
+        <div>
+          <div className={a.sample} aria-hidden="true">
+            <span><ServiceIcon name="search" size={26}/> panadería cerca de mí</span>
+            <small>Patrocinado</small><b>Pan artesanal en Palermo</b>
+          </div>
+          <h3>Alguien busca</h3>
+          <p>Una persona quiere comprar pan cerca de su casa. Tu panadería puede aparecer entre los resultados con la etiqueta “Patrocinado”.</p>
+        </div>
+        <div>
+          <div className={a.auction} aria-hidden="true">
+            <span>Oferta</span><span>Relevancia</span><span>Página de destino</span>
+          </div>
+          <h3>Google hace una subasta</h3>
+          <p>En cada búsqueda, Google decide qué anuncios muestra y en qué orden. Pesan cuánto estás dispuesto a pagar, qué tan útil es el anuncio y la calidad de la página que se abre.</p>
+        </div>
+        <div>
+          <div className={a.click} aria-hidden="true">
+            <svg viewBox="0 0 140 100" width="142" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round">
+              <circle cx="57" cy="43" r="39" opacity=".22"/><circle cx="57" cy="43" r="27" opacity=".45"/><circle cx="57" cy="43" r="15" fill="#ff802c"/>
+              <path d="M57 43l62 14-24 10 15 19-11 8-15-20-13 17Z" fill="white"/>
+            </svg>
+          </div>
+          <h3>Pagás por el clic</h3>
+          <p>En este ejemplo, si la persona solo ve tu anuncio, no pagás. Si hace clic para entrar a tu web, sí. El precio de ese clic puede variar y la compra depende de lo que pase después.</p>
+        </div>
+      </div>
+      <details><summary>¿Qué otros anuncios existen y cómo se pagan?</summary>
+        <dl>{[
+          ["Búsqueda","Textos que aparecen cuando alguien busca un producto o servicio. Lo habitual es pagar por clic."],
+          ["Shopping","Muestra una foto del producto y su precio. En los anuncios de Shopping estándar pagás cuando hacen clic."],
+          ["Display","Anuncios visuales en sitios y aplicaciones. Podés pagar por clic o por cada mil impresiones visibles, según la campaña."],
+          ["Video en YouTube","Según el formato y el objetivo, se puede pagar por visualizaciones, interacciones o cada mil veces que se muestra el anuncio."]
+        ].map(([label,copy])=><div key={label}><dt>{label}</dt><dd>{copy}</dd></div>)}</dl>
+      </details>
+    </div>
+  </section>
+}
 
 export function AdsOverview(){
   return <>
+    <AdsBasics/>
     <section className={a.service} id="gestion">
       <div className={a.feature}>
         <div className={a.featureHeading}>
           <span className={a.tag}>Gestión de campañas</span>
-          <h2>¿Cómo conseguimos consultas para tu negocio?</h2>
+          <h2>¿Qué hacemos con tu presupuesto?</h2>
         </div>
         <figure className={a.documentary}>
           <img src={path+"/media/portadas/oficio-ads.webp"} width="1122" height="1402" loading="lazy" alt="Técnico revisando una caldera"/>
@@ -112,6 +157,11 @@ export function AdsQuestions({faq}:{faq:[string,string][]}){
             </div>
           </details>)}
         </div>)}
+        <aside className={a.hiring} aria-label="Guía de contratación">
+          <h3>Antes de firmar</h3>
+          <p>Pedí los costos por separado, conservá el acceso de administrador a tu cuenta y acordá cómo van a comprobar qué consultas se convirtieron en ventas.</p>
+          <a href={path+"/herramientas/#ads"}>Probar otros escenarios de inversión</a>
+        </aside>
       </div>
       <a className={a.guide} href={path+"/blog/diseno-web-profesional/cuanto-invertir-google-ads/"}>
         <img src={path+"/media/blog/pauta-640.webp"} loading="lazy" width="640" height="360" alt=""/>

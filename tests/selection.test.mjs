@@ -50,7 +50,7 @@ test("Google Ads explica el servicio y muestra el simulador y las preguntas sin 
    assert.ok(main.includes("/media/portadas/"+img+".webp"));
    assert.ok((await stat(new URL("media/portadas/"+img+".webp",out))).size);
  }
- for (const id of ["cuadra","gestion","campana","prueba","preguntas"]) {
+ for (const id of ["como-funciona","cuadra","gestion","campana","prueba","preguntas"]) {
    const before=main.split('id="'+id+'"');
    assert.equal(before.length,2,id);
    assert.equal(before[0].split("<details").length,before[0].split("</details>").length,id);

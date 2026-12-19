@@ -1,7 +1,7 @@
 // The visible answers and FAQPage use the same text.
 export const answers = [
   [
-    ["Pauta en Google","Pagás a Google por mostrar tus anuncios y recibir clics.","search"],
+    ["Pauta en Google","Es el dinero destinado a los anuncios. En una campaña de búsqueda con pago por clic, Google cobra cuando alguien hace clic.","search"],
     ["Honorarios de Ideamos","Cubrimos la configuración, los anuncios y el seguimiento. Cotizamos por separado los cambios en tu web.","layers"]
   ],[
     ["Origen del contacto","Con los permisos necesarios, registramos desde qué anuncio llegó cada consulta.","flow"],
@@ -26,5 +26,5 @@ export const adsFaq:[string,string][]=[
   "¿Cuánto tengo que invertir en Google Ads?",
   "¿Pueden revisar una cuenta que ya está activa?",
   "¿Un clic en WhatsApp cuenta como venta?",
-  "¿Necesito una landing nueva?"
+  "¿Necesito una página nueva para anunciarme?"
 ].map((q,i)=>[q,answers[i].map(([title,copy])=>title+". "+copy).join(" ")]);
