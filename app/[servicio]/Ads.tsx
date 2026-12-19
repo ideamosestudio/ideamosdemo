@@ -32,9 +32,6 @@ export function AdsHero(){
 function AdsBasics(){
   return <section id="como-funciona" className={a.basics}>
     <div>
-      <span className={a.tag}>Google Ads · Ejemplo en 3 pasos</span>
-      <h2>¿Cómo llega un cliente desde Google?</h2>
-      <p className={a.caseIntro}><strong>Sol de Trigo</strong>, una panadería de Palermo, quiere vender más desayunos para oficinas.</p>
       <ClickExample/>
       <details className={a.formats}>
         <summary>Cuatro formatos de Google Ads para una panadería</summary>

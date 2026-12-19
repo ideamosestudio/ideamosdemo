@@ -554,8 +554,6 @@
  :global(#site-root) .page[data-service=ads] section[id=contacto-servicio] nav a{text-align:left!important}
 }
 
-.page .basics:has(.caseIntro) h2{margin-bottom:16px}
-:global(#site-root) .page .basics .caseIntro{font:clamp(17px,1.4vw,21px)/1.5 Arial;max-width:74ch;margin:0 0 clamp(36px,3.5vw,58px);text-wrap:pretty;color:#4e453f}
 .caseIntro strong{font-family:var(--face);color:#a43b04}
 .adHeading{display:flex;width:100%;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:32px}
 .page .brand{font:normal clamp(24px,2.3vw,38px)/1.05 Georgia,serif;letter-spacing:-.035em}
@@ -577,60 +575,71 @@
 
 
 /* Una búsqueda, una subasta y el precio de una visita. */
-.walkthrough{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:7%}
+:global(#site-root) .page[data-service=ads] .basics{padding-block:0 var(--ads-space)}
+.walkthrough{display:grid;grid-template-columns:47% 43%;justify-content:space-between}
+.explanation{padding-block:clamp(60px,5vw,88px)}
+:global(#site-root) .page .explanation h2{font:800 clamp(40px,4.2vw,66px)/1.02 var(--face);letter-spacing:-.048em;margin:20px 0 18px}
+.explanation em{display:block;font-style:normal;color:#ae3e00}
+:global(#site-root) .page .explanation .caseIntro{font:clamp(17px,1.32vw,20px)/1.5 Arial;margin:0 0 30px;color:#52473d;text-wrap:pretty}
 .page .sequence{list-style:none;padding:0;margin:0}
-.sequence li{display:grid;grid-template-columns:clamp(88px,9vw,138px) 1fr;align-items:center;gap:clamp(18px,2vw,34px);padding:25px 0}
-.sequence li+li{border-top:1px solid #dfd6ca}
-.sequence li:first-child{padding-top:0}
+.sequence li{display:grid;grid-template-columns:clamp(78px,7.4vw,110px) 1fr;align-items:center;gap:clamp(18px,1.8vw,32px);padding:21px 0;border-top:1px solid #dfd6ca}
 .sequence li:last-child{padding-bottom:0}
 .sequence .object{width:100%}
 .sequence li:nth-child(2) img{object-position:center}
 .sequence li:nth-child(3) img{object-position:right}
-.stepLabel,.costDemo small{display:block;font:600 11px/1.4 "Poppins CTA",Arial;letter-spacing:1.5px;text-transform:uppercase;color:#ac4000}
-:global(#site-root) .page .sequence h3{font:800 clamp(24px,2.05vw,34px)/1.1 var(--face);letter-spacing:-.035em;margin:6px 0 10px}
-:global(#site-root) .page .walkthrough p{font:16px/1.5 Arial;color:#47403a;margin:0;text-wrap:pretty}
-.searchExample{--inset:clamp(25px,2.65vw,44px);background:white;border:1px solid #e9ded1;border-radius:24px;overflow:hidden;box-shadow:0 26px 60px -26px #4d2b1138,0 5px 16px #69360b08;padding-top:var(--inset)}
-.query,.baker,.costDemo{display:flex;align-items:center;gap:14px}
-.query{margin-inline:var(--inset);background:#f8f6f2;border:1px solid #e5dfd7;border-radius:32px;padding:16px 21px;color:#241e18;font:17px Arial}
-.query svg{color:#9d3b03;flex:none}
-.listing{padding:32px var(--inset) 36px}
-.baker{gap:11px;font:700 16px/1.35 Arial}
-.baker small{display:block;color:#685f55;font:14px/1.4 Arial}
-:global(#site-root) .page .sampleLink{display:block;padding:0;border:none;background:none;color:#16469f;font:500 clamp(21px,1.88vw,30px)/1.25 Arial!important;cursor:pointer;margin:16px 0 7px;min-height:36px}
-.sampleLink:hover{text-decoration:underline;text-underline-offset:4px}
-.costDemo{scroll-margin-block:84px;position:relative;isolation:isolate;justify-content:space-between;background:radial-gradient(ellipse at right bottom,#51260e,transparent 74%),#171412;color:white;padding:26px var(--inset)}
-.ripples{position:absolute;inset:0;width:100%;height:100%;stroke:#fc8b3d;stroke-width:.7;fill:none;opacity:.26;z-index:-1}
-.costDemo small{color:#ffac70}
-.costDemo strong{display:block;font:800 clamp(44px,4.2vw,68px)/1 var(--face);letter-spacing:-.04em;margin:6px 0}
-.costDemo span{color:#dfd7ce;font:14px Arial}
-.costDemo[data-clicked=true] strong{color:#ff913f}
-:global(#site-root) .page .costDemo button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:0;background:#ff812f;color:#19110b;font:600 11px/1.4 "Poppins CTA",Arial!important;letter-spacing:.8px;text-transform:uppercase;padding:12px 24px;border-radius:40px;cursor:pointer}
+:global(#site-root) .page .sequence h3{font:800 clamp(22px,1.8vw,30px)/1.15 var(--face);letter-spacing:-.03em;margin:0 0 7px}
+:global(#site-root) .page .walkthrough p{font:16px/1.48 Arial;color:#47403a;margin:0;text-wrap:pretty}
+.searchExample{--bleed:calc(50vw - min(43vw,615px));display:flex;flex-direction:column;justify-content:flex-end;position:relative;isolation:isolate;padding-block:clamp(180px,19vw,320px) clamp(60px,5vw,88px);gap:32px}
+.page .searchExample .breakfast,.searchExample:before{position:absolute;inset:0 calc(-1 * var(--bleed)) 0 -20%;width:calc(120% + var(--bleed))!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:45% center;z-index:-2;mask-image:linear-gradient(to right,transparent,#000 22%)}
+.searchExample:before{content:"";z-index:-1;background:linear-gradient(180deg,#1f100500 15%,#190d0659 45%,#100904f7 100%)}
+.listing{background:#fffdf9f5;border-radius:20px;padding:24px 28px 28px;box-shadow:0 20px 55px #20120a33;backdrop-filter:blur(12px)}
+.query,.baker,.costDemo{display:flex;align-items:center;gap:12px}
+.query{border-bottom:1px solid #d9cfc4;padding:0 0 17px;margin-bottom:20px;color:#261f19;font:17px Arial}
+.query svg{color:#a63c00;flex:none}
+.baker{font:700 15px/1.3 Arial}
+.baker small{display:block;color:#62594f;font:13px/1.4 Arial}
+:global(#site-root) .page .sampleLink{display:block;padding:0;border:none;background:none;color:#16469f;font:500 clamp(21px,1.8vw,28px)/1.25 Arial!important;cursor:pointer;margin:11px 0 5px;min-height:35px}
+.sampleLink:hover{text-decoration:underline}
+.costDemo{scroll-margin-block:84px;justify-content:space-between;color:#fff}
+.costDemo small{display:block;font:600 11px/1.4 "Poppins CTA",Arial;letter-spacing:1.4px;text-transform:uppercase;color:#ffbd8b}
+.costDemo strong{display:block;font:800 clamp(46px,4.3vw,68px)/1 var(--face);letter-spacing:-.04em;margin:6px 0}
+.costDemo span{font:15px/1.4 Arial}
+.searchExample[data-visited=true] .listing{background:none;box-shadow:none;backdrop-filter:none;padding:0;color:white}
+.searchExample[data-visited=true]:before{background:linear-gradient(180deg,transparent 10%,#130901bb 49%,#100904fa)}
+.searchExample[data-visited=true] .baker small,:global(#site-root) .page .searchExample[data-visited=true] p{color:#fff7e9}
+.menuTitle{display:block;font:500 clamp(42px,4.2vw,62px)/1 Georgia;letter-spacing:-.045em;margin:20px 0 16px;text-wrap:balance}
+.searchExample[data-visited=true] .costDemo{border-top:1px solid #ffffff66;padding-top:25px}
+.searchExample[data-visited=true] .costDemo strong{color:#ff953f}
+:global(#site-root) .page .costDemo button{display:flex;white-space:nowrap;align-items:center;justify-content:center;gap:10px;min-height:48px;border:0;background:#ff812f;color:#19110b;font:600 11px/1.4 "Poppins CTA",Arial!important;letter-spacing:.8px;text-transform:uppercase;padding:12px 24px;border-radius:40px;cursor:pointer}
 :global(#site-root) .page .costDemo button:hover{background:#ffa15f}
 .walkthrough button:focus-visible{outline:3px solid #ea661a;outline-offset:4px}
 @media(prefers-reduced-motion:no-preference){
  .sequence li:hover img{transform:translateY(-4px) scale(1.04)}
- .costDemo[data-clicked=true] strong{animation:printAd .35s ease-out}
- .ripples{transition:transform .65s ease,opacity .65s}
- .costDemo[data-clicked=true] .ripples{transform:scale(1.22);opacity:.42}
+ .listing,.searchExample[data-visited=true] .costDemo strong{animation:printAd .4s ease-out}
 }
-@media(max-width:1050px){.walkthrough{gap:4%;grid-template-columns:1fr 1fr}}
 @media(max-width:850px){
- .walkthrough{grid-template-columns:100%;gap:36px;max-width:570px;margin:auto}
- .sequence li{grid-template-columns:80px 1fr;gap:16px}
+ .walkthrough{grid-template-columns:100%}
+ .explanation{max-width:570px;margin:auto;padding-block:50px 38px}
+ .searchExample{padding:clamp(158px,42vw,300px) 0 44px;gap:26px}
+ .searchExample:before,.page .searchExample .breakfast{inset:0 calc(-1 * var(--bleed));width:100vw!important;mask-image:none;object-position:center}
+ .listing,.costDemo{width:100%;max-width:500px;margin-inline:auto}
  :global(#site-root) .page[data-service=ads] .walkthrough :is(h3,p,small,span,strong,div,button){text-align:left!important}
- .searchExample{--inset:22px}
- .listing{padding-block:25px}
 }
 @media(max-width:540px){
- .sequence li{display:block;position:relative}
- .sequence .object{position:absolute;width:72px;right:0;margin-top:-9px}
- .stepLabel,:global(#site-root) .page .sequence h3{padding-right:75px}
- :global(#site-root) .page .sequence h3{margin-bottom:20px}
- .query{font-size:15px;padding:13px 15px;gap:10px}
- .costDemo{gap:12px;flex-wrap:wrap}
- :global(#site-root) .page .costDemo button{padding:12px 15px;gap:6px}
+ .sequence li{grid-template-columns:60px 1fr;gap:12px;align-items:start}
+ .listing{padding:20px}
+ .costDemo{flex-wrap:wrap;gap:18px}
+ :global(#site-root) .page .costDemo button{padding:12px 16px;gap:7px}
+ .costDemo span{font-size:13px}
+ .query{font-size:15px}
+ .menuTitle{font-size:37px}
 }
-@media(max-width:380px){
- .searchExample{--inset:16px}
- .costDemo{align-items:start;flex-direction:column;gap:18px}
+@media(min-width:851px) and (max-width:1050px){
+ :global(#site-root) .page .costDemo button{padding-inline:14px;gap:6px}
+ .costDemo span{font-size:13px}
+ .listing{padding:20px}
+}
+@media(max-width:540px){
+ :global(#site-root) .page .explanation h2{font-size:clamp(30px,8.7vw,40px)}
+ .costDemo{padding-right:24px}
 }
