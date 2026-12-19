@@ -8,6 +8,7 @@ import LocalReview from "./LocalReview";
 import {useIntent} from "./Intent";
 import Check from "./Check";
 import s from "./page.module.css";
+import FilePicker from "./FilePicker";
 
 const wa=(text:string)=>"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text);
 const subjects:Record<string,string>={
@@ -121,10 +122,11 @@ export function Contact(){
  const {brief,edit,draft}=useIntent();
  const url=draft.raw;
  const [state,status]=useState("idle");
+ const [fileError,showError]=useState("");
  const [report,result]=useState<ReturnType<typeof readReport>>();
  const request=useRef(0);
  const [previous,remember]=useState(url);
- if(previous!==url){remember(url);result(undefined);status("idle")}
+ if(previous!==url){remember(url);showError("");result(undefined);status("idle")}
  useEffect(()=>{request.current++},[url]);
  let site="";
  try{site=clean(url)}catch{}
@@ -156,7 +158,7 @@ export function Contact(){
  {state==="invalid"&&<p id="web-error" role="alert">Revisá la dirección. Por ejemplo, ideamos.com.ar</p>}
  <button className={s.cta} type="submit">Quiero que revisen mi web</button>
  <small>Se abre WhatsApp{draft.report?" con tu autoevaluación":""}. Vos decidís si enviás el mensaje.</small>
- <details className={s.advanced}><summary>Opciones avanzadas</summary>
+ <details id="opciones-avanzadas" className={s.advanced}><summary>Opciones avanzadas</summary>
  <p className={s.label}>Diagnóstico móvil</p>
  <small>Google recibe la dirección sin parámetros y abre la prueba móvil en otra pestaña. Usá solo páginas públicas.</small>
  <button type="button" onClick={()=>{
@@ -169,19 +171,26 @@ export function Contact(){
    window.open(test.href,"_blank","noopener,noreferrer");
  }} className={s.direct}>Abrir Google PageSpeed</button>
  <div className={s.import}><details><summary>Usar un informe de Lighthouse</summary><p>Ingresá arriba la dirección evaluada y elegí el JSON móvil de esa URL. Se procesa en tu navegador.</p>
- <input aria-label="Informe móvil JSON" type="file" accept=".json" onChange={async e=>{
+ <FilePicker key={url} onChange={async e=>{
   const input=e.currentTarget;const file=input.files?.[0];if(!file)return;
   const id=++request.current;
-  try{if(file.size>15000000)throw Error();const data=JSON.parse(await file.text());if(id===request.current)finish(data)}
-  catch{if(id===request.current)input.setCustomValidity("Revisá la URL, el formato móvil y las tres categorías.")}
-  if(id===request.current){input.reportValidity();input.setCustomValidity("");input.value=""}
- }}/></details></div>
+  input.value="";
+  result(undefined);showError("");
+  if(!site){showError("Ingresá primero la dirección de tu web y volvé a elegir el informe.");return}
+  if(file.size>15000000){showError("El informe supera los 15 MB. Elegí un archivo más chico.");return}
+  try{
+    const data=JSON.parse(await file.text());
+    if(id===request.current)finish(data);
+  }catch{if(id===request.current)showError("Elegí el JSON móvil de esta dirección con los datos de rendimiento, accesibilidad y SEO.")}
+ }}/>
+ {fileError&&<p role="alert">{fileError}</p>}
  <div aria-live="polite">
  {report&&<div className={s.report}><strong>Tu web en celular · Lighthouse</strong>
  {metrics.map(([key,name],i)=><div className={s.score} key={key}><span>{name}</span><meter min={0} max={100} low={50} high={90} optimum={100} aria-label={name} value={Math.round(report.scores[i]*100)}/><b>{Math.round(report.scores[i]*100)}/100</b></div>)}
  <p>Contenido principal visible en {(report.lcp/1000).toLocaleString("es-AR",{maximumFractionDigits:2})} s en esta simulación.</p>
  <p>{Math.min(...report.scores)>=.9?"Probá ahora si un cliente puede pedir precio desde el celular sin tener que buscar el contacto.":metrics[report.scores.indexOf(Math.min(...report.scores))][2]}</p></div>}
  </div>
+ </details></div>
  <LocalReview/></details>
  </form></div></div></section>
 }

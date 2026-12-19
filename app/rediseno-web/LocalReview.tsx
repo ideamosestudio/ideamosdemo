@@ -2,6 +2,7 @@
 import type {Channel} from "../herramientas/Instrument";
 import { useState,useEffect } from "react";
 import s from "./page.module.css";
+import FilePicker from "./FilePicker";
 import { measure } from "../diseno-web-industrial/Journey";
 
 function review(html: string) {
@@ -58,10 +59,7 @@ export default function LocalReview({send}:Channel={}) {
         Guardá la página desde tu navegador y elegí su archivo .html. Se lee en este dispositivo. Esta revisión
         detecta elementos del código guardado. La velocidad y la experiencia real requieren una prueba en vivo.
       </p>
-      <input
-        type="file"
-        aria-label="Archivo HTML para revisar"
-        accept=".html,.htm,text/html"
+      <FilePicker html
         onChange={async (e) => {
           const el = e.currentTarget;
           const file = el.files?.[0];
