@@ -1,15 +1,12 @@
 "use client";
 import {useCampaign} from "./CampaignScope";
-import Studio from "../../components/studio/Studio";
-import {BreakEven} from "./Campaign";
-import ctaStyle from "./campaign.module.css";
+import AdsCalculator from "./AdsCalculator";
 import ServiceIcon from "../../components/ServiceIcon";
 import {signal} from "../../lib/measurement";
-import {Resources} from "./CampaignPanels";
-import panels from "./campaignPanels.module.css";
+
 import Decision from "./Decision";
 import type {Channel} from "../herramientas/Instrument";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
 import ContactLeadForm from "../../components/ContactLeadForm";
 import { Calendar, SeoCheck } from "./Scenes";
@@ -76,24 +73,13 @@ const scenarios = {
     note: "Estimación semanal. Incluí el tiempo de espera en el que el equipo queda ocupado. Para decidir la inversión también hay que sumar implementación, licencias y consumo.",
   },
 };
-export function Calculator({ kind,send,initial, campaign=false,onEstimate }: { onEstimate?:(estimate:string)=>void; campaign?:boolean; kind: keyof typeof scenarios } & Channel) {
+export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios } & Channel) {
   const config = scenarios[kind];
-  const scope=useCampaign();
-  const [raw, saveValues] = useState(() => initial?.slice(0,4)??config.initial.map(String));
-  const values=useMemo(()=>campaign&&scope?[scope.spend.replace(",","."),...raw.slice(1)]:raw,[campaign,scope,raw]);
-  function set(next:string[]){
-    saveValues(next);
-    if(campaign)scope?.setSpend(next[0]);
-  }
+  const [values,set] = useState(() => initial?.slice(0,4)??config.initial.map(String));
   const [list,b,c,d]=values.map(Number);
   const [cut,discount]=useState("0")
   const a=kind==="woocommerce"?list*(1-Number(cut)/100):list
-  const [costs, saveCosts] = useState(initial?.slice(4,6)??(kind === "ads" ? ["80000", "25"] : ["0", "0"]));
-  const extra=useMemo(()=>campaign&&scope?[scope.margin.replace(",","."),costs[1]]:costs,[campaign,scope,costs]);
-  function change(next:string[]){
-    saveCosts(next);
-    if(campaign)scope?.setMargin(next[0]);
-  }
+  const [extra,change] = useState(initial?.slice(4,6)??(kind === "ads" ? ["80000", "25"] : ["0", "0"]));
   const [fees,setFees]=useState(initial?.[6]??"0");
   const management=kind==="ads"?Number(fees):0;
   const [x, y] = extra.map(Number);
@@ -124,45 +110,21 @@ export function Calculator({ kind,send,initial, campaign=false,onEstimate }: { o
   },[send,values,extra,valid,extraOk,qualified,clicks,contacts,c,d,y,x,a,config,fees,management])
   const sales = qualified*y/100;
   const balance=sales*x-a-management;
-  useEffect(()=>{
-    onEstimate?.(valid&&extraOk&&a>0?
-      money(a)+" de pauta mensual, "+money(x)+" de margen por venta. "+(management?"Honorarios estimados de "+money(management)+". ":"Sin incluir honorarios. ")+"Proyección de "+num(sales)+(sales===1?" venta":" ventas")+" al mes.":"");
-  },[valid,extraOk,a,x,management,sales,onEstimate]);
-  const coverage = valid && extraOk && a+management>0 ? sales*x/(a+management) : 0;
-  const coverageLabel = a+management>0 && valid && extraOk
-    ? (coverage>=1 ? "100%" : Math.floor(coverage*100)+"%") : "—";
   const profit = a - b - (a * c) / 100 - d - x - y;
   const saved = (a * (b - c)) / 60 - d;
   return (
     <div className={s.card} data-valid={valid&&extraOk}>
-      {campaign && <div className={s.readout} role="status">
-        <div>
-          <span>Costo por venta estimado</span>
-          <b>{valid && extraOk && sales>0 ? money(Math.round((a+management)/sales)) : "—"}</b>
-          <p>{!valid || !extraOk ? "Revisá los valores ingresados." : !sales ? "Sin ventas para calcular el costo." :
-            <>Con <strong>{Math.ceil((a+management)/x)} {Math.ceil((a+management)/x)===1?"venta":"ventas"}</strong> cubrís {management ? "la pauta y los honorarios" : "la pauta"}.</>}</p>
-        </div>
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          {Array.from({length:48},(_,i)=>{
-            const filled=i<Math.round(48*Math.min(1,coverage));
-            return <path key={i} transform={"rotate("+(225+i*270/47)+" 60 60)"} d={i%4===0?"M60 4V21":"M60 4V15"} stroke={filled?"#ff792e":"#ffffff45"} strokeWidth="2.8"/>;
-          })}
-          <text x="60" y="65" textAnchor="middle">{coverageLabel}</text>
-          <text x="60" y="83" textAnchor="middle">de la inversión</text>
-        </svg>
-      </div>}
+
       <div className={s.parameters}>
-      {campaign&&<div className={s.entryTitle}><h3>Tu campaña</h3><button type="button" onClick={()=>{set(initial?.slice(0,4)??config.initial.map(String));change(initial?.slice(4,6)??["80000","25"]);setFees(initial?.[6]??"0")}}>Restablecer</button></div>}
-      <small>{campaign?"Ejemplo editable · ARS":kind === "ads" ? "Inversión y consultas" : "Ejemplo editable"}</small>
+      <small>{kind === "ads" ? "Inversión y consultas" : "Ejemplo editable"}</small>
       <div className={s.fields}>
         {config.fields.map((label, i) => (
           <label key={label}>
-            {campaign?["Pauta mensual","Costo por clic","Clics que consultan","Consultas útiles"][i]:label}
-            <span className={campaign?s.amount:undefined} data-percent={campaign&&i>=2||undefined}>
-            {campaign&&<i>{i<2?"$":"%"}</i>}
+            {label}
+            <span>
             <input
               type="number"
-              max={campaign&&i>=2?100:undefined}
+
               step="any"
               min={kind === "ads" && i === 1 ? "0.01" : "0"}
               value={values[i]}
@@ -178,21 +140,7 @@ export function Calculator({ kind,send,initial, campaign=false,onEstimate }: { o
       </div>
       {kind!=="ia"&&<details className={s.costs} open={kind!=="ads" || !extraOk}>
         <summary>{kind==="ads"?"Ajustar costos y cierre":"Costos adicionales y descuentos"}</summary>
-      {campaign?<div className={panels.adjust}>
-        {[
-          ["Honorarios", "Honorarios del mes analizado", fees],
-          ["Margen por venta", "Antes de pagar publicidad", extra[0]],
-          ["Cierre de ventas", "Consultas útiles que terminan en venta", extra[1]]
-        ].map(([name,hint,value],i)=><label key={name}>
-          <span>{name}<small>{hint}</small></span>
-          <span className={s.amount} data-percent={i===2||undefined}>
-            <i>{i===2?"%":"$"}</i>
-            <input type="number" min={i===1 ? 0.01 : 0} max={i===2?100:999999999} step="any" value={value} inputMode="decimal"
-              onChange={ev=>i===0?setFees(ev.target.value):change(extra.map((v,j)=>i===j+1?ev.target.value:v))}/>
-          </span>
-        </label>)}
-        <div><span>Inversión mensual</span><b>{valid&&extraOk?money(a+management):"—"}</b></div>
-      </div>:<>
+
       {kind==="ads"&&<><label>Honorarios mensuales ($)<input type="number" inputMode="decimal" min="0" step="any" value={fees} onChange={ev=>setFees(ev.target.value)}/></label></>}
       {kind==="woocommerce"&&<label>Descuento sobre el precio de lista (%)<input type="number" min="0" max="100" value={cut} onChange={e=>discount(e.target.value)}/></label>}
         <div className={s.fields}>
@@ -210,7 +158,7 @@ export function Calculator({ kind,send,initial, campaign=false,onEstimate }: { o
             </label>
           ))}
         </div>
-      </>}
+
       </details>}
       {kind==="ads"&&extraOk&&<small>Margen por venta {money(x)} · Cierre {y}% · Honorarios {money(management)}</small>}
       </div>
@@ -247,19 +195,7 @@ export function Calculator({ kind,send,initial, campaign=false,onEstimate }: { o
                 ? num((profit / a) * 100) + "% de margen por pedido"
                 : "Sin ingresos"}
           </>
-        ) : campaign ? (
-          <div className={s.statement}>
-            <div className={s.net}>
-              <span>{balance<0?"Te faltarían para cubrir la campaña":balance>0?"Te quedarían al mes":"Cubrís justo la inversión"}</span>
-              <b>{money(Math.abs(balance))}</b>
-              <span>{num(qualified)} {qualified===1?"consulta útil":"consultas útiles"} · {num(sales)} {sales===1?"venta estimada":"ventas estimadas"}</span>
-            </div>
-            <div>
-              <div className={s.line}><span>{num(sales)} {sales===1?"venta":"ventas"} × {money(x)} de margen</span><b>{money(sales*x)}</b></div>
-              <div className={s.line}><span>Anuncios en Google</span><b>− {money(a)}</b></div>
-              <div className={s.line}><span>Honorarios</span><b>{management?"− "+money(management):"Sin incluir"}</b></div>
-            </div>
-          </div>
+
         ) : kind === "ads" ? (
           <>
             <div className={s.metrics}>
@@ -347,7 +283,7 @@ export function Calculator({ kind,send,initial, campaign=false,onEstimate }: { o
           </>
         )}
       </output>
-      <p>{campaign?"Estimación en pesos, sin impuestos.":config.note}</p>
+      <p>{config.note}</p>
       {valid && extraOk && (
         <a
           className={s.send}
@@ -357,7 +293,7 @@ export function Calculator({ kind,send,initial, campaign=false,onEstimate }: { o
             "?text=" +
             encodeURIComponent(
               "Hola, Ideamos. Quisiera evaluar este escenario de " +
-                config.tag.toLowerCase() + (campaign?scope?.note??"":"") +
+                config.tag.toLowerCase() +
                 ". " +
                 config.fields.map((label, i) => label + " " + values[i]).join(" · ") +
                 (kind==="woocommerce"?" · Descuento "+cut+"%":kind==="ads"?" · Honorarios "+money(management)+" · Ventas estimadas "+num(sales)+" · Saldo estimado "+money(sales*x-a-management):"") + (kind === "ia" ? "" : " · " + more.map((label, i) => label + " " + extra[i]).join(" · ")),
@@ -366,11 +302,11 @@ export function Calculator({ kind,send,initial, campaign=false,onEstimate }: { o
           target="_blank"
           rel="noreferrer"
         >
-          {campaign?"Revisar estos números con Ideamos":kind==="ads"?"Compartir el cálculo por WhatsApp":"Consultar con estos valores"}
+          {kind==="ads"?"Compartir el cálculo por WhatsApp":"Consultar con estos valores"}
         </a>
       )}
       </div>
-      {campaign&&<Resources/>}
+
     </div>
   );
 }
@@ -762,11 +698,7 @@ const briefs = {
 };
 type Kind = keyof typeof tools;
 export function Lab({ art }: { art: string }) {
-  const [mode,setMode]=useState(0);
-  const advanced=mode===2,goal=mode===1;
-  const [basicEstimate,setBasicEstimate]=useState("");
-  const [advancedEstimate,setAdvancedEstimate]=useState("");
-  const [edited,setEdited]=useState<Record<number,boolean>>({});
+
   const kind = art as Kind;
   const tool = tools[kind];
   const story = editorial[kind];
@@ -788,26 +720,7 @@ export function Lab({ art }: { art: string }) {
     return ()=>{observer.disconnect();document.body.removeAttribute("data-service-demo")};
   },[kind]);
   if (!tool) return null;
-  if(kind==="ads") return (
-    <section id="prueba" className={s.lab} data-kind="ads" data-simple={!advanced}>
-      <div className={p.wrap} onChangeCapture={()=>setEdited(prev=>({...prev,[mode]:true}))}>
-        <div className={s.introAds}>
-          <p id="campana" className={p.label}>Calculadora de inversión · ARS</p>
-          <h2>{advanced?"¿Te conviene":goal?"¿Cuánto podés":"¿Cuántas ventas"} <em>{advanced?"la inversión?":goal?"invertir?":"necesitás?"}</em></h2>
-          <div data-ads-switch="" className={ctaStyle.modes} role="group" aria-label="Tipo de cálculo">
-            {["Tengo presupuesto","No sé cuánto invertir","Ya hago publicidad"].map((label,i)=>
-              <button type="button" key={label} aria-pressed={mode===i} onClick={()=>setMode(i)}>{label}</button>)}
-          </div>
-          <p hidden={!advanced}>Si invertís $90.000 en anuncios y conseguís 6 ventas, gastás $15.000 en publicidad por venta. Probá con tus números.</p>
-        </div>
-        {!advanced&&<div className={ctaStyle.mode}><BreakEven goal={goal} onEstimate={setBasicEstimate}/></div>}
-        <div className={ctaStyle.mode} hidden={!advanced}>
-         <Calculator kind="ads" campaign onEstimate={setAdvancedEstimate} initial={["90000","750","20","50","60000","50","0"]}/>
-        </div>
-      </div>
-      <Studio topic="ads" editorial compact estimate={edited[mode]?(advanced?advancedEstimate:basicEstimate):""}/>
-    </section>
-  );
+  if(kind==="ads") return <AdsCalculator/>;
   return (
     <section id="prueba" className={s.lab} data-kind={kind}>
       <div className={p.wrap}>

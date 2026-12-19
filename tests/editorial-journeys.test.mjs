@@ -10,15 +10,13 @@ test("El directorio ofrece diez proyectos con imágenes disponibles",async()=>{
  assert.equal(images.length,10);
  for(const [,url] of images)await access(new URL("../out/"+url.slice(url.indexOf("portfolio/")),import.meta.url));
 });
-test("El simulador de pauta tiene una consulta por modo con sus resultados",async()=>{
+test("El cálculo inicial de Ads muestra el mínimo de ventas y permite consultar el resultado",async()=>{
  const html=await page("agencia-google-ads");
  const lab=html.split('id="prueba"')[1].split("</section>")[0];
  const links=[...lab.matchAll(/href="(https:\/\/wa.me[^"]+)"/g)].map(match=>decodeURIComponent(match[1]));
- assert.equal(links.length,2);
- assert.match(links[0],/Necesito 2 ventas para cubrir la publicidad/);
- assert.match(links[1],/Ventas estimadas/);
- assert.equal((lab.match(/hidden=""/g)??[]).length>0,true);
- assert.match(lab,/Ajustar costos y cierre/);
+ assert.equal(links.length,1);
+ assert.match(links[0],/Necesito 4 ventas para cubrir la publicidad/);
+ assert.match(lab,/100\.000[^]*30\.000[^]*4 ventas[^]*120\.000[^]*20\.000/);
 });
 
 test("Los recorridos comerciales se limitan a las nuevas páginas",async()=>{

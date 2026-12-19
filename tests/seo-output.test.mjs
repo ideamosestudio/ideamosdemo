@@ -643,7 +643,7 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
       assert.doesNotMatch(main,/data-portfolio|thumbLarge-|Testimonio de |Ver portfolio|href="#proyectos"/);
       assert.match(main,/Calculadora de inversión/);
       assert.doesNotMatch(main,/>Simulación|Simulador de búsquedas/);
-      assert.match(main,/15.000 en publicidad por venta/);
+      assert.match(main,/20\.000<\/strong>\s*<span>de publicidad por venta/);
       for(const [,src] of imgs) await access(new URL(src.slice(1),out));
       continue;
     }

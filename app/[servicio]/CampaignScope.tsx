@@ -3,10 +3,9 @@ import {createContext,useContext,useState,type ReactNode} from "react";
 
 function useCampaignState(){
  const [offer,setOffer]=useState(""),[place,setPlace]=useState("");
- const [spend,setSpend]=useState("90000"),[margin,setMargin]=useState("60000");
  const [choice,setChoice]=useState(0);
  const business=[offer.trim(),place.trim()].filter(Boolean).join(" · ");
- return {offer,setOffer,place,setPlace,business,spend,setSpend,margin,setMargin,choice,setChoice,
+ return {offer,setOffer,place,setPlace,business,choice,setChoice,
   note:business?" Mi negocio y zona · "+business+".":""};
 }
 const Scope=createContext<ReturnType<typeof useCampaignState>|null>(null);
