@@ -46,7 +46,7 @@ test("cada sector muestra dos estados de una consulta y una escena local optimiz
 test("Google Ads explica el servicio y muestra el simulador y las preguntas sin abrir paneles",async()=>{
  const main=(await read("agencia-google-ads")).split("<main")[1].split("</main>")[0];
  assert.match(main,/<h1>[^]*?Agencia de Google Ads[^]*?<\/h1>/);
- for(const img of ["vidriera-ads","oficio-ads"]){
+ for(const img of ["vidriera-ads","oficio-ads","pasos-ads","cuadra-ads"]){
    assert.ok(main.includes("/media/portadas/"+img+".webp"));
    assert.ok((await stat(new URL("media/portadas/"+img+".webp",out))).size);
  }

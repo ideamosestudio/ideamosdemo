@@ -38,29 +38,25 @@ function AdsBasics(){
       <h2>¿Cómo llega un cliente desde Google?</h2>
       <div className={a.sequence}>
         <div>
-          <div className={a.sample} aria-hidden="true">
-            <span><ServiceIcon name="search" size={26}/> panadería cerca de mí</span>
-            <small>Patrocinado</small><b>Pan artesanal en Palermo</b>
+          <div className={a.object} aria-hidden="true">
+            <img alt="" loading="lazy" decoding="async" src={path+"/media/portadas/pasos-ads.webp"} width="1440" height="480"/>
           </div>
           <h3>Alguien busca</h3>
-          <p>Una persona quiere comprar pan cerca de su casa. Tu panadería puede aparecer entre los resultados con la etiqueta “Patrocinado”.</p>
+          <p>Alguien escribe “panadería cerca de mí” en Google. Tu panadería puede aparecer entre los resultados con la etiqueta “Patrocinado”.</p>
         </div>
         <div>
-          <div className={a.auction} aria-hidden="true">
-            <span>Oferta</span><span>Relevancia</span><span>Página de destino</span>
+          <div className={a.object} aria-hidden="true">
+            <img alt="" loading="lazy" decoding="async" src={path+"/media/portadas/pasos-ads.webp"} width="1440" height="480"/>
           </div>
           <h3>Google hace una subasta</h3>
-          <p>En cada búsqueda, Google decide qué anuncios muestra y en qué orden. Pesan cuánto estás dispuesto a pagar, qué tan útil es el anuncio y la calidad de la página que se abre.</p>
+          <p>Google decide qué anuncios mostrar y en qué orden. Evalúa tu oferta por el clic, la relación entre el anuncio y la búsqueda, y la calidad de tu web.</p>
         </div>
         <div>
-          <div className={a.click} aria-hidden="true">
-            <svg viewBox="0 0 140 100" width="142" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round">
-              <circle cx="57" cy="43" r="39" opacity=".22"/><circle cx="57" cy="43" r="27" opacity=".45"/><circle cx="57" cy="43" r="15" fill="#ff802c"/>
-              <path d="M57 43l62 14-24 10 15 19-11 8-15-20-13 17Z" fill="white"/>
-            </svg>
+          <div className={a.object} aria-hidden="true">
+            <img alt="" loading="lazy" decoding="async" src={path+"/media/portadas/pasos-ads.webp"} width="1440" height="480"/>
           </div>
           <h3>Pagás por el clic</h3>
-          <p>En este ejemplo, si la persona solo ve tu anuncio, no pagás. Si hace clic para entrar a tu web, sí. El precio de ese clic puede variar y la compra depende de lo que pase después.</p>
+          <p>En este ejemplo, pagás cuando alguien hace clic y entra a tu web. Ver el anuncio es gratis. Después medimos cuántas visitas terminan en pedidos.</p>
         </div>
       </div>
       <details><summary>¿Qué otros anuncios existen y cómo se pagan?</summary>
