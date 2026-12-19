@@ -29,7 +29,7 @@ export function ClickExample(){
     </ol>
     </div>
     <div className={a.searchExample} data-visited={clicked} role="group" aria-label="Ejemplo interactivo de un anuncio de búsqueda">
-      <img className={a.breakfast} alt="" src={path+"/media/portadas/desayuno-ads.webp"} width="1672" height="941" loading="lazy"/>
+      <img className={a.breakfast} alt="" src={path+"/media/portadas/desayuno-ads.webp"} srcSet={path+"/media/portadas/desayuno-ads-960.webp 960w, "+path+"/media/portadas/desayuno-ads.webp 1672w"} sizes="(max-width: 900px) 100vw, 60vw" decoding="async" width="1672" height="941" loading="lazy"/>
       <div className={a.listing} key={String(clicked)}>
         {!clicked && <div className={a.query}>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>

@@ -45,7 +45,7 @@ export default function AdsProposal(p:Props){
      <span>{p.ready?"Nuestra recomendación":stage+" · "+(p.step+1)+" de "+p.total}</span>
      <h2 tabIndex={-1} id="propuesta-titulo">{p.ready?heading:title}</h2>
     </div>
-    <img alt="" width="84" height="84" src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/edicion/ads-"+(p.ready?"consulta":icon)+".webp"}/>
+    <img loading="lazy" decoding="async" alt="" width="84" height="84" src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/edicion/ads-"+(p.ready?"consulta":icon)+".webp"}/>
    </div>
    {p.ready?<>
     <p>{recommendation}</p>

@@ -9,6 +9,7 @@ type PageStructuredDataProps = {
   pageType?: PageType;
   collection?: {name:string; path:string}[];
   serviceType?: string;
+  serviceImage?: string;
   workImage?:string;
   servicePath?:string;
   reviewed?: string;
@@ -25,6 +26,7 @@ export default function PageStructuredData({
   pageType = "WebPage",
   collection,
   serviceType,
+  serviceImage,
   workImage,
   reviewed,
   audience,
@@ -39,6 +41,10 @@ export default function PageStructuredData({
       url,
       name,
       description,
+      ...(serviceImage ? {
+        mainEntity:{"@id":url+"#service"},
+        primaryImageOfPage:{"@type":"ImageObject",url:SITE_URL+serviceImage}
+      } : {}),
       ...(reviewed ? {lastReviewed:reviewed} : {}),
       author:{"@id":SITE_URL+"/#organization"},
       ...(workImage?{primaryImageOfPage:{"@type":"ImageObject",url:SITE_URL+workImage,caption:"Portada de "+name},mainEntity:{"@type":"CreativeWork",name,description,image:SITE_URL+workImage,...(servicePath?{about:{"@id":SITE_URL+servicePath+"#service"}}:{}),creator:{"@id":SITE_URL+"/#organization"}}}:{}),
@@ -85,6 +91,7 @@ export default function PageStructuredData({
       "@id": `${url}#service`,
       name,
       serviceType,
+      ...(serviceImage ? {image:SITE_URL+serviceImage,mainEntityOfPage:{"@id":url+"#webpage"}} : {}),
       ...(plans ? {hasOfferCatalog:{
         "@type":"OfferCatalog", name:"Planes de diseño web para pymes",
         itemListElement:plans.map(plan=>({

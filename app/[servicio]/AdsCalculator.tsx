@@ -102,7 +102,7 @@ export default function AdsCalculator(){
      </div>
      <p className={s.hint}>El margen es el precio de venta menos el costo del producto o servicio.</p>
      {goal&&field("keep","Cuánto querés conservar al mes")}
-     {mode===0&&budget>0&&<details><summary>¿Cuánto sería por día?</summary><p>Presupuesto diario promedio de <strong>{dailyEstimate(budget)}</strong>. Google usa 30,4 días por mes y puede gastar más o menos según el día.</p></details>}
+     {mode===0&&budget>0&&<details><summary>¿Cuánto sería por día?</summary><p>Presupuesto diario promedio de <strong>{dailyEstimate(budget)}</strong>. Google usa 30,4 días por mes y puede gastar más o menos según el día. <a href="https://support.google.com/google-ads/answer/10486637?hl=es-419">Ver los límites de inversión de Google Ads</a>.</p></details>}
      {ads&&<>
       <div className={s.fields}>{field("click","Costo por clic")}{field("fees","Honorarios del mes")}</div>
       <details><summary>¿Cómo calculamos las ventas?</summary>

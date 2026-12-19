@@ -12,12 +12,13 @@ import a from "./ads.module.css";
 const path=process.env.NEXT_PUBLIC_BASE_PATH??"";
 export function AdsHero(){
   return <CoverOption><header className={a.hero}>
-    <img className={a.scene} alt="Vidriera de una panadería al anochecer" src={path+"/media/portadas/vidriera-ads.webp"} width="1942" height="809" fetchPriority="high"/>
+    <img className={a.scene} alt="Vidriera de una panadería al anochecer" src={path+"/media/portadas/vidriera-ads.webp"} srcSet={path+"/media/portadas/vidriera-ads-1080.webp 1080w, "+path+"/media/portadas/vidriera-ads-1500.webp 1500w, "+path+"/media/portadas/vidriera-ads.webp 1942w"}
+     sizes="(max-width: 540px) 540px, (max-width: 960px) 1080px, 100vw" width="1942" height="809" fetchPriority="high"/>
     <div className={a.layout}>
       <div>
-        <h1><span className={a.tag}>Agencia de Google Ads</span>Que te encuentren <span>cuando te buscan.</span></h1>
+        <h1><span className={a.tag}>Agencia de Google Ads</span>{" "}Que te encuentren <span>cuando te buscan.</span></h1>
         <p>Llegá a quienes buscan lo que vendés.</p>
-        <p>En Ideamos configuramos tu campaña y medimos qué consultas terminan en ventas.</p>
+        <p>En Ideamos configuramos tu campaña de Google Ads en Argentina. El primer mes de seguimiento está incluido.</p>
         <div className={a.actions}><a href="#contacto-servicio">Planificar mi campaña</a><a href="#prueba">Calcular mi inversión</a></div>
       </div>
       <div className={a.window}>
@@ -46,7 +47,7 @@ export function AdsOverview(){
     <Street/>
     <section className={a.service} id="gestion">
       <div data-illuminate="" className={a.bakery}>
-        <img src={path+"/media/portadas/ads-1440.webp"} width="1440" height="960" loading="lazy" alt=""/>
+        <img src={path+"/media/portadas/ads-1440.webp"} srcSet={path+"/media/portadas/ads-720.webp 720w, "+path+"/media/portadas/ads-1440.webp 1440w"} sizes="100vw" decoding="async" width="1440" height="960" loading="lazy" alt=""/>
         <div>
           <span className={a.tag}>Gestión de campañas</span>
           <h2>¿Cómo configuramos tu campaña de Google Ads?</h2>
@@ -66,7 +67,7 @@ const links=[
   ["#informe-campana","Ver cómo contamos las ventas"],
   ["#gestion","Ver cómo trabajamos"],
   [path+"/agencia-posicionamiento-seo/","Conocer el servicio de SEO"],
-  ["#gestion","Ver cómo preparamos tu campaña"],
+  ["https://support.google.com/google-ads/answer/1722120?hl=es-419","Cómo revisa Google los anuncios"],
   ["#prueba","Calcular mi inversión"],
   ["#incluye","Ver qué incluye el servicio"]
 ];

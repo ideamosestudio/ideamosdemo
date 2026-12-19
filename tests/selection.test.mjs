@@ -106,3 +106,23 @@ test("Google Ads guía de la búsqueda a la consulta sin duplicar el informe",as
  assert.match(main,/Quiero empezar a anunciarme.*Ya invierto y quiero mejorar.*Quiero saber si me conviene/s);
  assert.doesNotMatch(main,/Qué revisamos en el informe mensual/);
 });
+
+test("Google Ads expone el servicio y precarga sólo la variante adecuada de la portada",async()=>{
+ const html=await read("agencia-google-ads");
+ const head=html.split("</head>")[0];
+ const preload=head.match(/<link[^>]*vidriera-ads[^>]*>/g)??[];
+ assert.equal(preload.length,1);
+ assert.match(preload[0],/imagesrcset=.*vidriera-ads-1080.webp/i);
+ assert.doesNotMatch(head,/ads-publicamos\.webp/);
+ for(const file of ["vidriera-ads-1080","vidriera-ads-1500","desayuno-ads-960"]){
+   assert.ok(html.includes(file+".webp"));
+   assert.ok((await stat(new URL("media/portadas/"+file+".webp",out))).size<120000);
+ }
+ const nodes=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].flatMap(m=>JSON.parse(m[1])["@graph"]??[]);
+ const page=nodes.find(n=>n["@type"]==="WebPage");
+ const service=nodes.find(n=>n["@type"]==="Service");
+ assert.equal(page.mainEntity["@id"],service["@id"]);
+ assert.equal(service.mainEntityOfPage["@id"],page["@id"]);
+ assert.equal(service.image,page.primaryImageOfPage.url);
+ assert.match(service.description,/primer mes.*opcional.*cotiza aparte/);
+});

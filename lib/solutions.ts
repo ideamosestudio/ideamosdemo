@@ -123,7 +123,7 @@ export const solutions:Solution[]=[
 },
 {
  slug:"agencia-google-ads",art:"ads",parent:"marketing",title:"Agencia de",accent:"Google Ads",
- description:"Gestión de campañas de Google Ads en Argentina. Revisamos búsquedas, anuncios, páginas de destino y costo por consulta calificada junto con ventas.",
+ description:"Ideamos configura campañas de Google Ads en Argentina. Incluye el seguimiento del primer mes. Desde el segundo mes es opcional y se cotiza aparte.",
  opening:"¿Cuánto te cuesta conseguir una consulta?",promise:"¿Quién pasa por la puerta de tu negocio?",intro:"Podés tener una gran web y que nadie la encuentre. Hacemos que tu anuncio aparezca cuando alguien busca lo que vendés en tu zona y medimos qué consultas terminan en ventas.",action:"Revisar mis campañas",
  demo:"¿Pagarías por este clic?",prompt:"Tu panadería entrega desayunos en Palermo. Compará qué busca cada persona.",
  options:[
