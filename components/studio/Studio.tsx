@@ -293,7 +293,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
       const click = event.type === "click";
       const control = el.closest("button,select,input,textarea,summary");
       const source = el.closest(
-        "[data-practice],[data-compare],[data-review],#prueba,#demo,#catalogo,[data-tool-panel],.work-note,[data-reading],[data-focus]",
+        "[data-practice],[data-compare],#prueba,#demo,#catalogo,[data-tool-panel],.work-note,[data-reading],[data-focus]",
       );
       if (source && control && !tried) {
         tried = true;

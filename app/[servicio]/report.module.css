@@ -140,6 +140,4 @@
  .people li{gap:8px}
  .story small:before{width:18px}
 }
-:global(#site-root) :global(#site-root) .month+details[data-review]>summary{padding:24px 0;font:800 clamp(20px,1.75vw,26px)/1.22 var(--face);letter-spacing:-.025em;color:white}
-:global(#site-root) .month+details[data-review]{background:#151515;border-top:1px solid #ffffff29}
 :global(#site-root) .month>details>section{padding:24px 0 48px;background:transparent;color:white}

@@ -263,7 +263,6 @@
 .store small{display:block;color:#ffb982;font:800 12px var(--face);letter-spacing:.12em;text-transform:uppercase}
 .store span{font:18px Arial;display:block;margin:24px 0 12px}
 .store b{display:block;max-width:21ch;font:800 clamp(27px,2.6vw,46px)/1.1 var(--face);letter-spacing:-.025em}
-.page [id=revision-campanas]{scroll-margin-top:185px}
 .page [id=campana]{scroll-margin-top:100px}
 @media(max-width:850px){
  .page .alternate{grid-template-columns:1fr;background:linear-gradient(#101010 60px,#faf4e9 60px)}
@@ -411,7 +410,6 @@
  .actions a,.hiring a,.faqGrid details a,
  a[href="#revisar-consulta"],a[href="#propuesta"],a[href*="wa.me"],
  header button[aria-haspopup=dialog],header dialog button,header dialog a,
- [data-review] a,
  [data-ads-actions]>*,[data-ads-switch]>button,
  [data-studio=ads] button[aria-haspopup=dialog],
  [id=simulacion] button:not([aria-pressed])
@@ -469,10 +467,10 @@
  :global(#site-root) .page .invitation p{font-size:16px;max-width:50ch}
  :global(#site-root) .page .outro+nav{padding-right:45px;gap:12px 32px}
 }
-:global(#site-root) .page[data-service=ads] :is([data-review] a,[data-studio=ads] button[aria-haspopup=dialog],.outro a,.faqGrid details a):has(>svg){
+:global(#site-root) .page[data-service=ads] :is([data-studio=ads] button[aria-haspopup=dialog],.outro a,.faqGrid details a):has(>svg){
  gap:1em
 }
-:global(#site-root) .page[data-service=ads] :is([data-review] a,[data-studio=ads] button[aria-haspopup=dialog],.outro a,.faqGrid details a)>svg{
+:global(#site-root) .page[data-service=ads] :is([data-studio=ads] button[aria-haspopup=dialog],.outro a,.faqGrid details a)>svg{
  width:1.15em;height:1.15em;flex:none;stroke-width:2.3
 }
 .page[data-service=ads]{background:#fffdf8;--ads-space:clamp(72px,7vw,116px)}
@@ -680,7 +678,7 @@
 @media(max-width:760px){
  :global(#site-root) .page[data-service=ads]>nav{display:flex;justify-content:space-evenly;flex-wrap:nowrap;padding:4px 2%;gap:6px}
  :global(#site-root) .page[data-service=ads]>nav a{font-size:clamp(12px,3.25vw,14px);padding:0 2px;min-height:44px}
- :global(#site-root) .page[data-service=ads]>nav :is([href="#cuadra"],[href="#revision-campanas"],[href="#preguntas"]){display:none}
+ :global(#site-root) .page[data-service=ads]>nav :is([href="#cuadra"],[href="#preguntas"]){display:none}
 }
 @media(max-width:600px){
  .terms dl{grid-template-columns:1fr;gap:22px}

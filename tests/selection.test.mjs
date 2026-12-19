@@ -75,6 +75,7 @@ test("Google Ads explica la gestión, el informe y el presupuesto sin depender d
  assert.doesNotMatch(main.split('id="gestion"')[1],/Sol de Trigo|desayuno|panadería|medialuna|Volvamos a/i);
  assert.doesNotMatch(main,/edicion\/contacto.webp/);
  assert.doesNotMatch(main,/Del clic a la venta|#simulacion|id="simulacion"/);
+ assert.doesNotMatch(main,/revision-campanas|Revisá tu campaña actual|data-review=/);
  assert.match(report,/Contamos una venta cuando confirmás que cobraste/);
 });
 
