@@ -94,7 +94,7 @@ test("Google Ads guía de la búsqueda a la consulta sin duplicar el informe",as
  assert.match(main,/Tengo presupuesto.*No sé cuánto invertir.*Ya hago publicidad/s);
  assert.doesNotMatch(main,/Probá con tu negocio|mi-plan-google-ads\.txt|Descargar plan \(\.txt\)/i);
  assert.match(main,/Pausar secuencia/);
- assert.match(main,/Presupuesto diario promedio[^]*?\$3\.289/);
+ assert.match(main,/Presupuesto diario promedio[^]*?aproximadamente \$3\.300/);
  assert.match(main,/¿Cuándo conviene combinar Google Ads y SEO\?/);
  assert.match(main,/campaña activa y el anuncio aprobado/);
  assert.match(main,/aria-controls="costo-ejemplo"/);
