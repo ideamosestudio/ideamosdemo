@@ -1,3 +1,4 @@
+import CoverOption from "./CoverOption";
 import AdFormats from "./AdFormats";
 import {answers} from "../../lib/adsQuestions";
 import CoverDemo from "./CoverDemo";
@@ -6,7 +7,7 @@ import a from "./ads.module.css";
 
 const path=process.env.NEXT_PUBLIC_BASE_PATH??"";
 export function AdsHero(){
-  return <header className={a.hero}>
+  return <CoverOption><header className={a.hero}>
     <img className={a.scene} alt="Vidriera de una panadería al anochecer" src={path+"/media/portadas/vidriera-ads.webp"} width="1942" height="809" fetchPriority="high"/>
     <div className={a.layout}>
       <div>
@@ -23,7 +24,7 @@ export function AdsHero(){
         <CoverDemo art="ads"/>
       </div>
     </div>
-  </header>
+  </header></CoverOption>
 }
 
 const services=[
@@ -85,31 +86,6 @@ export function AdsOverview(){
           <ServiceIcon name={icon} size={39}/>
           <div><h3>{title}</h3><p>{copy}</p></div>
         </div>)}</div>
-      </div>
-    </section>
-    <section id="campana" className={a.campaign}>
-      <div className={a.layout}>
-        <div>
-          <span className={a.tag}>Simulación de campaña · Un mes</span>
-          <h2>¿Cuánto cuesta conseguir un cliente?</h2>
-          <p>Un técnico invierte $90.000 en anuncios. Recibe 24 mensajes, pero solo 12 son de su zona. De esos 12, seis personas contratan el servicio.</p>
-          <p>Cada trabajo le costó <strong>$15.000 de pauta</strong>. Para saber si ganó plata, falta descontar los honorarios y el costo de hacer cada trabajo.</p>
-          <a href="#prueba">Calcular con mis números</a>
-        </div>
-        <div className={a.sheet}>
-          <svg className={a.dots} aria-hidden="true" viewBox="0 0 480 100">
-            {Array.from({length:120},(_,i)=><circle key={i} cx={10+i%24*20} cy={10+Math.floor(i/24)*20} r="6.7" fill={i<6?"#201b19":"#fff9ee"}/>)}
-          </svg>
-          <p className={a.legend}>Cada punto es un clic. Los seis negros terminaron en una venta.</p>
-          <div className={a.spend}>Inversión en anuncios <b>$90.000</b></div>
-          <dl>
-            <div><dt>Clics en el anuncio<small>$750 por clic</small></dt><dd>120</dd></div>
-            <div><dt>Mensajes por WhatsApp<small>1 de cada 5 clics</small></dt><dd>24</dd></div>
-            <div><dt>Consultas de su zona<small>La mitad de los mensajes</small></dt><dd>12</dd></div>
-            <div><dt>Trabajos contratados<small>1 de cada 2 consultas de la zona</small></dt><dd>6</dd></div>
-          </dl>
-          <div className={a.total}>Pauta por trabajo <strong>$15.000</strong></div>
-        </div>
       </div>
     </section>
   </>

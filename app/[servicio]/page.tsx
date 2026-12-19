@@ -175,7 +175,7 @@ export default async function Landing(props:Props){
    </header>}
    {pyme&&<Logos><HeroLogoTrack/></Logos>}
    <nav className={s.toc} aria-label="Accesos de la página">{d.art==="ads"?<>
-     <a href="#como-funciona">Cómo funciona</a><a href="#gestion">Gestión</a><a href="#prueba">Calculadora</a><a href="#cuadra">Búsquedas</a><a href="#preguntas">Preguntas</a><a href="#propuesta-inicial">Cotizar</a>
+     <a href="#como-funciona">Cómo funciona</a><a href="#revision-campanas">Ya tengo campañas</a><a href="#prueba">Calculadora</a><a href="#cuadra">Búsquedas</a><a href="#preguntas">Preguntas</a><a href="#propuesta-inicial">Cotizar</a>
    </>:pyme?<><a href="#presupuesto">Precios</a><a href="#proyectos">Ejemplos</a><a href="#clientes">Clientes</a><a href="#contacto-servicio">Cotizar</a></>:<>{d.art==="seo"?<a href="#prueba">Autoevaluación</a>:<a href="#proyectos">{d.art==="inmobiliarias"?"Web y sistema":"Proyectos"}</a>}<a href="#inversion">Inversión</a><a href="#propuesta">Mi propuesta</a></>}</nav>
 
    {d.art==="woocommerce"&&<><StoreBenefits/><StoreJourney/></>}

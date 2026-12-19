@@ -768,9 +768,9 @@ export function Lab({ art }: { art: string }) {
     <section id="prueba" className={s.lab} data-kind="ads">
       <div className={p.wrap}>
         <div className={s.introAds}>
-          <p className={p.label}>{tool.tag}</p>
+          <p id="campana" className={p.label}>Simulación de campaña · Un mes</p>
           <h2>¿Te conviene <em>la inversión?</em></h2>
-          <p>Cambiá la inversión mensual para ver cuánto te quedaría después de pagar la campaña.</p>
+          <p>Un técnico invierte $90.000 en Google y consigue 6 trabajos. Son <strong>$15.000 de pauta por cliente.</strong> Probá con tus números y sumá los honorarios en «Ajustar costos y cierre».</p>
         </div>
         <Calculator kind="ads" campaign initial={["90000","750","20","50","60000","50","0"]}/>
       </div>
