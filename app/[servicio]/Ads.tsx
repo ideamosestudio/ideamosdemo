@@ -1,3 +1,4 @@
+import AdFormats from "./AdFormats";
 import {answers} from "../../lib/adsQuestions";
 import CoverDemo from "./CoverDemo";
 import ServiceIcon from "../../components/ServiceIcon";
@@ -61,41 +62,7 @@ function AdsBasics(){
       </div>
       <details className={a.formats}>
         <summary>¿Qué otros anuncios existen y cómo se pagan?</summary>
-        <div id="formatos" className={a.examples}>
-          <span className={a.tag}>Ejemplos de anuncios</span><span className={a.formatTitle}>Una panadería, cuatro formas de anunciarse.</span>
-          <dl>{[
-            ["Búsqueda","Aparecé cuando alguien busca una panadería cerca de su casa.","Por clic en el anuncio."],
-            ["Shopping","Mostrá el pan y su precio antes de que entren a tu tienda.","Por clic en Shopping estándar."],
-            ["Display","Mostrá una oferta mientras tu cliente visita otras webs o usa apps.","Por clic o cada mil veces que el anuncio queda a la vista."],
-            ["Video en YouTube","Mostrá cómo hacés el pan antes o durante otro video.","Por vista, interacción o mil impresiones, según el formato."]
-          ].map(([title,goal,payment],i)=><div key={title}>
-            <dt>
-              <span className={a.mock} aria-hidden="true">
-                {i===0?<span className={a.result}>
-                  <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>panadería cerca de mí</span>
-                  <small>Patrocinado</small>
-                  <b>Pan artesanal en Palermo</b>
-                  <span>Pedí hoy y retirá en el local.</span>
-                </span>:<>
-                  <img alt="" src={path+"/media/portadas/formatos-ads.webp"} width="1620" height="540" loading="lazy" decoding="async"/>
-                  {i===1?<span className={a.product}>Pan de campo<b>$ 4.500</b>500 g</span>:i===2?<span className={a.banner}>Medialunas<br/>recién hechas<small>Reservá tu docena</small></span>:<span className={a.film}>Anuncio · 0:15</span>}
-                </>}
-              </span>
-              <span className={a.medium}>
-                <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  {[
-                    <g key="search"><circle cx="12" cy="12" r="8.5"/><path d="m18 18 7 7M8 12a4 4 0 0 1 4-4" stroke="#dc5800"/></g>,
-                    <g key="shop"><path d="M5 9h18l2 16H3z"/><path stroke="#dc5800" d="M10 12V7a4 4 0 0 1 8 0v5"/></g>,
-                    <g key="display"><rect x="2" y="4" width="24" height="19" rx="2"/><path d="M2 9h24"/><path stroke="#dc5800" d="M6 19l5-5 3 3 3-2 5 4"/></g>,
-                    <g key="video"><rect x="2" y="5" width="24" height="18" rx="5"/><path fill="#ff7829" stroke="none" d="M11 9v10l9-5z"/></g>
-                  ][i]}
-                </svg>{title}
-              </span>
-            </dt>
-            <dd>{goal}</dd>
-            <dd><b>Pagás</b>{payment}</dd>
-          </div>)}</dl>
-        </div>
+        <AdFormats/>
       </details>
     </div>
   </section>
