@@ -1,15 +1,50 @@
+import {useEffect, useRef} from "react";
 import s from "./bakery.module.css";
 
 const facade=(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/portadas/cuadra-ads.webp";
 
 // All coordinates follow the original architectural rendering.
-function Visitor({right}:{right:boolean}){
+function Visitor({right,enter=false,neighbor=false,paused}:{right:boolean;enter?:boolean;neighbor?:boolean;paused:boolean}){
+  const person=useRef<SVGGElement>(null);
+  const door=useRef<SVGGElement>(null);
+  const progress=useRef(0);
+  const start=neighbor?(right?352:393):(right?675:646);
+  const ground=neighbor?739:754;
+  const height=neighbor?.94:1.08;
+
+  // Keep the same figure and reverse from its current position on a quick edit.
+  useEffect(()=>{
+    const node=person.current;
+    if(!node||neighbor)return;
+    const target=enter?1:0;
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame=0,last=performance.now();
+    function move(now:number){
+      const step=paused||reduced.matches?1:Math.min(60,now-last)/2350;
+      last=now;
+      const t=progress.current=enter?Math.min(target,progress.current+step):Math.max(target,progress.current-step);
+      const along=Math.min(1,t/.77);
+      const depth=Math.max(0,(t-.77)/.23);
+      const x=start+(955-start)*along;
+      const y=ground-14*along-36*depth;
+      const size=height-.11*along-.25*depth;
+      const direction=enter||t===0||t===1?1:-1;
+      node?.setAttribute("transform",`translate(${x} ${y}) scale(${size*direction} ${size})`);
+      node?.setAttribute("data-motion",t===0?"browsing":t===1?"inside":"walking");
+      const opening=Math.max(0,Math.min(1,(t-.56)/.15,(1-t)/.1));
+      door.current?.setAttribute("opacity",String(opening));
+      if(t!==target)frame=requestAnimationFrame(move);
+    }
+    move(last);
+    return ()=>cancelAnimationFrame(frame);
+  },[enter,neighbor,paused,start,height,ground]);
+
   return <g transform={right?"translate(1956 0) scale(-1 1)":undefined}>
-    <g className={s.door}>
+    {!neighbor&&<g ref={door} opacity="0">
       <rect x="931" y="586" width="46" height="138" fill="url(#entryLight)"/>
       <path d="M932 587v137M976 587v137" stroke="#663614" strokeWidth="4"/>
-    </g>
-    <g className={s.walk}>
+    </g>}
+    <g ref={person} className={s.walk} data-motion="browsing" data-neighbor={neighbor} data-right={right} transform={`translate(${start} ${ground}) scale(${height})`}>
       <ellipse cy="-1" cx="-9" rx="31" ry="5" opacity=".4" fill="#64340d"/>
       <g className={s.body}>
         {[false,true].map(back=><g key={String(back)} className={back?s.far:s.near}>
@@ -17,12 +52,16 @@ function Visitor({right}:{right:boolean}){
           <path fill="#22272b" d="M-8-8h10Q5-4 11-4l2 4H-9Z"/>
         </g>)}
         <path d="M-6-91h12v14H-6z" fill="#bc9877"/>
-        <path d="M-12-82Q-3-88 8-82Q14-78 11-63L15-48Q1-43-14-47L-12-64Z" fill={right?"url(#coat)":"url(#jacket)"} stroke="#45372f" strokeWidth="1.4"/>
+        <path d="M-12-82Q-3-88 8-82Q14-78 11-63L15-48Q1-43-14-47L-12-64Z" fill={neighbor?(right?"#325865":"#8e5246"):right?"url(#coat)":"url(#jacket)"} stroke="#45372f" strokeWidth="1.4"/>
+        <g className={s.head}>
         <path d="M-7-89Q-12-96-6-103T8-104L11-97 14-94 11-93 10-87 4-86Z" fill="#edc493"/>
         <path d="M-6-87Q-14-98-8-105Q0-112 11-105L12-100 4-99 1-92Z" fill="#302824"/>
         {right&&<path d="M-6-103Q-18-106-15-93L-19-83Q-8-84-6-103" fill="#442f27"/>}
+        {neighbor&&!right&&<path d="M-11-99q0-19 22-5l5 5Z" fill="#db914a"/>}
+        </g>
+        {neighbor&&<path d="M-10-80L5-57m-9 0h16v12H-4Z" fill="#554134" stroke="#402e22" strokeWidth="3"/>}
         <g className={s.arm}>
-          <path d="M-4-77L-6-61 1-46" fill="none" stroke={right?"#b46429":"#ddd6c8"} strokeWidth="9" strokeLinecap="round"/>
+          <path d="M-4-77L-6-61 1-46" fill="none" stroke={neighbor?(right?"#467280":"#ae7666"):right?"#b46429":"#ddd6c8"} strokeWidth="9" strokeLinecap="round"/>
           <circle cy="-43" cx="2" r="4" fill="#c39064"/>
         </g>
       </g>
@@ -30,8 +69,8 @@ function Visitor({right}:{right:boolean}){
   </g>
 }
 
-export default function Bakery({left,right}:{left:boolean;right:boolean}){
-  return <div className={s.scene} aria-hidden="true">
+export default function Bakery({left,right,paused}:{left:boolean;right:boolean;paused:boolean}){
+  return <div className={s.scene} data-paused={paused} aria-hidden="true">
     <img src={facade} width="1440" height="600" alt="" loading="lazy" decoding="async"/>
     <div className={s.shade} data-on={left}><img src={facade} width="1440" height="600" alt="" loading="lazy"/></div>
     <div className={s.shade} data-on={right}><img src={facade} width="1440" height="600" alt="" loading="lazy"/></div>
@@ -47,8 +86,10 @@ export default function Bakery({left,right}:{left:boolean;right:boolean}){
         <circle cx={i?1094:865} cy="605" r="61"/>
         <ellipse cx={i?1100:860} cy="739" rx="137" ry="37" opacity=".72"/>
       </g>)}
-      {left&&<Visitor right={false}/>}
-      {right&&<Visitor right/>}
+      <Visitor right={false} neighbor paused={paused}/>
+      <Visitor right neighbor paused={paused}/>
+      <Visitor right={false} enter={left} paused={paused}/>
+      <Visitor right enter={right} paused={paused}/>
     </svg>
   </div>
 }

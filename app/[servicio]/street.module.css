@@ -61,3 +61,7 @@
 .street .counter span{font:800 20px/1.15 var(--face)}
 .street .counter small{font:14px Arial;color:#354949}
 @media(max-width:600px){.street .block .pin{top:48%}}
+.street .counter .pause{width:40px;min-height:40px;justify-content:center;border-radius:50%;border:1px solid #9eb2b5;background:transparent;color:#243638;padding:0;cursor:pointer}
+.street .counter .pause:hover{background:white}
+@media(prefers-reduced-motion:reduce){.street .counter .pause{display:none}}
+@media(max-width:500px){.street .counter{display:grid;grid-template-columns:1fr auto;gap:2px 8px}.counter .pause{grid-column:2;grid-row:1/3}}

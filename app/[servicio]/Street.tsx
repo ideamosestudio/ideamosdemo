@@ -5,6 +5,7 @@ import s from "./street.module.css";
 
 export default function Street(){
  const [offer,setOffer]=useState(""),[place,setPlace]=useState("");
+ const [paused,setPaused]=useState(false);
  const [picks,setPicks]=useState<number[]>([]);
  const service=offer.trim()||"Panadería artesanal",zone=place.trim()||"Palermo";
  const queries=[
@@ -34,14 +35,17 @@ export default function Street(){
     <h2 id="street-title">¿Por qué clics vale la pena pagar?</h2>
     <p>{offer.trim()||place.trim()?"Si alguien busca empleo y hace clic en tu anuncio, también pagás por esa visita. Probá qué búsquedas te conviene elegir para tu negocio.":"Imaginá que vendés pan en Palermo. Si alguien busca trabajo en una panadería y hace clic en tu anuncio, también pagás por esa visita."}</p>
     <div className={s.block}>
-      <Bakery left={picks.includes(1)} right={picks.includes(3)}/>
+      <Bakery paused={paused} left={picks.includes(1)} right={picks.includes(3)}/>
      {queries.map(([q],i)=><button className={s.pin} key={i} type="button" aria-label={q} aria-pressed={picks.includes(i)} onClick={()=>toggle(i)}>{i+1}</button>)}
     </div>
     <div className={s.counter} aria-live="polite">
       <span>{good} {good===1?"posible cliente":"posibles clientes"}</span>
       <small>Simulación · {picks.length} de 2 clics</small>
+      <button type="button" onClick={()=>setPaused(!paused)} className={s.pause} aria-label={paused?"Activar animación":"Pausar animación"} title={paused?"Activar animación":"Pausar animación"}>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d={paused?"M4 2L14 8 4 14Z":"M3 2h3v12H3zM10 2h3v12h-3z"}/></svg>
+      </button>
     </div>
-    <div className={s.intent} aria-live="polite">{current===undefined?"Tocá dos números. Cuando alguien busca comprar, se prende una luz y entra al local.":<><b>{queries[current][0]}</b> {queries[current][1]}</>}</div>
+    <div className={s.intent} aria-live="polite">{current===undefined?"Tocá dos números y mirá quién deja de mirar vidrieras y entra al local.":<><b>{queries[current][0]}</b> {queries[current][1]}</>}</div>
     <div className={s.ad}><small>Ejemplo de anuncio</small><strong>{service} en {zone}</strong>Consultá precios y disponibilidad por WhatsApp.</div>
     <div className={s.edit}><h4>Probá con tu negocio</h4>
       <div className={s.fields}>

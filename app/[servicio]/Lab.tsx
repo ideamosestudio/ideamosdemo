@@ -1,7 +1,7 @@
 "use client";
 import ServiceIcon from "../../components/ServiceIcon";
 import {signal} from "../../lib/measurement";
-import {Forecast,Resources} from "./CampaignPanels";
+import {Resources} from "./CampaignPanels";
 import panels from "./campaignPanels.module.css";
 import Decision from "./Decision";
 import type {Channel} from "../herramientas/Instrument";
@@ -59,7 +59,7 @@ const scenarios = {
     title: "¿Qué datos uso para calcularlo?",
     tag: "Simulador de Google Ads",
     body: "Usá el costo promedio por clic de Google Ads. De todas las consultas, ¿qué porcentaje corresponde a clientes que podés atender? Ese es el porcentaje de consultas útiles. El cierre indica cuántas de ellas terminan en una venta.",
-    fields: ["Pauta mensual ($)", "Costo por clic ($)", "Clics con consulta (%)", "Consultas útiles (%)"],
+    fields: ["Inversión en Google ($)", "Costo por clic ($)", "Clics con consulta (%)", "Consultas útiles (%)"],
     initial: [400000, 2000, 5, 60],
     note: "Escenario ilustrativo en pesos, sin impuestos. Ingresá los honorarios si corresponden. Los resultados son promedios estimados. Una consulta útil todavía no es una venta.",
   },
@@ -197,7 +197,6 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
       {kind==="ads"&&extraOk&&<small>Margen por venta {money(x)} · Cierre {y}% · Honorarios {money(management)}</small>}
       </div>
       <div className={s.balance}>
-      {campaign&&<h3>Tu resultado mensual estimado</h3>}
       <output aria-live="polite">
         {!extraOk ? (
           kind === "ads" ? (
@@ -232,31 +231,15 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
           </>
         ) : campaign ? (
           <div className={s.statement}>
-            <div>
-              <h4>¿Cuántas ventas lograrías?</h4>
-              {[[clicks,"Clics en tu anuncio"],[contacts,"Personas que te escriben"],[qualified,"Consultas que podés atender"],[sales,"Ventas estimadas"]].map(([value,label])=>
-                <div key={label} className={s.stage}>
-                  <span>{label}</span><b>{num(Number(value))}</b>
-                  <i aria-hidden="true" style={{width:(clicks?Number(value)/clicks*100:0)+"%"}}/>
-                </div>)}
+            <div className={s.net}>
+              <span>{balance<0?"Te faltarían para cubrir la campaña":balance>0?"Te quedarían al mes":"Cubrís justo la inversión"}</span>
+              <b>{money(Math.abs(balance))}</b>
+              <span>{num(qualified)} {qualified===1?"consulta útil":"consultas útiles"} · {num(sales)} {sales===1?"venta estimada":"ventas estimadas"}</span>
             </div>
             <div>
-              <h4>¿Cuánto te quedaría?</h4>
               <div className={s.line}><span>{num(sales)} {sales===1?"venta":"ventas"} × {money(x)} de margen</span><b>{money(sales*x)}</b></div>
               <div className={s.line}><span>Anuncios en Google</span><b>− {money(a)}</b></div>
-              <div className={s.line}><span>Honorarios de gestión</span><b>{management?"− ":""}{money(management)}</b></div>
-              <div className={s.net}>
-                <span>{balance<0?"Te faltarían para cubrir la campaña":balance>0?"Te quedarían después de la campaña":"Cubrís justo la inversión"}</span>
-                <b>{money(Math.abs(balance))}</b>
-              </div>
-            </div>
-            <div className={s.notesAds}>
-              <details><summary>¿Cómo calculamos si te conviene?</summary>
-                <p>El margen es lo que te queda de cada venta después de pagar el producto o prestar el servicio. Multiplicamos ese margen por las ventas estimadas y restamos la publicidad y los honorarios.</p>
-                <p>{qualified>0?<>Cada consulta que podés atender te cuesta {money((a+management)/qualified)} entre publicidad y gestión. {y>0?<>Si vendés al {num(y)} % de esas personas, necesitás gastar menos de {money(x*y/100)} por consulta para que te quede dinero.</>:"Con un cierre del 0 % no habría ventas."}</>:"Sin consultas que puedas atender, no se puede calcular un costo por consulta."}</p>
-                {!Number.isInteger(sales)&&<p>Las ventas son un promedio. Usamos los valores sin redondear para calcular el resultado.</p>}
-              </details>
-              <Forecast mode="budget" {...scenario}/><Forecast mode="sales" {...scenario}/>
+              <div className={s.line}><span>Honorarios</span><b>{management?"− ":""}{money(management)}</b></div>
             </div>
           </div>
         ) : kind === "ads" ? (
@@ -346,7 +329,7 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
           </>
         )}
       </output>
-      <p>{config.note}</p>
+      <p>{campaign?"Simulación en pesos, sin impuestos.":config.note}</p>
       {valid && extraOk && (
         <a
           className={s.send}
@@ -787,7 +770,7 @@ export function Lab({ art }: { art: string }) {
         <div className={s.introAds}>
           <p className={p.label}>{tool.tag}</p>
           <h2>¿Te conviene <em>la inversión?</em></h2>
-          <p>Empezá con el ejemplo anterior o usá tus números. En “Ajustar costos y cierre” podés sumar los honorarios y cambiar cuánto te queda por venta.</p>
+          <p>Cambiá la inversión mensual para ver cuánto te quedaría después de pagar la campaña.</p>
         </div>
         <Calculator kind="ads" campaign initial={["90000","750","20","50","60000","50","0"]}/>
       </div>
