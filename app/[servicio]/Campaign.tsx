@@ -6,8 +6,8 @@ import ServiceIcon from "../../components/ServiceIcon";
 import c from "./campaign.module.css";
 
 const frames=[
- ["Búsqueda","Desayunos en Palermo","M10 3a7 7 0 1 0 .01 14A7 7 0 0 0 10 3m5 12 6 6"],
- ["Patrocinado · Miga","Desayunos para oficinas","M3 5h18v14H3zM7 10h10m-10 4h6"],
+ ["Búsqueda de ejemplo","Desayunos en Palermo","M10 3a7 7 0 1 0 .01 14A7 7 0 0 0 10 3m5 12 6 6"],
+ ["Anuncio de ejemplo","Panadería Sol de Trigo","M3 5h18v14H3zM7 10h10m-10 4h6"],
  ["WhatsApp","¿Entregan en Palermo?","M5 18 3 22l6-2a9 9 0 1 0-4-2Z M8 10h8m-8 4h5"],
  ["Pedido confirmado","20 desayunos para mañana","M3 7h18v13H3zM8 7V5a4 4 0 0 1 8 0v2m-8 6 3 3 5-5"]
 ];

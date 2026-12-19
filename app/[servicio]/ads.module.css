@@ -578,3 +578,20 @@
  }
  :global(#site-root) .page[data-service=ads] section[id=contacto-servicio] nav a{text-align:left!important}
 }
+
+.page .basics:has(.caseIntro) h2{margin-bottom:16px}
+:global(#site-root) .page .basics .caseIntro{font:clamp(17px,1.4vw,21px)/1.5 Arial;max-width:74ch;margin:0 0 30px;text-wrap:pretty;color:#4e453f}
+.caseIntro strong{font-family:var(--face);color:#a43b04}
+.adHeading{display:flex;width:100%;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:32px}
+.page .brand{font:normal clamp(24px,2.3vw,38px)/1.05 Georgia,serif;letter-spacing:-.035em}
+.brand small,.formatLabel{display:block;text-transform:uppercase;font:600 10px/1.5 "Poppins CTA",Arial;letter-spacing:2px}
+.formatLabel{letter-spacing:1px;padding:7px 12px;border:1px solid #fff5;border-radius:22px;background:#110c08bf;color:#fff}
+.creative[data-format="1"] .formatLabel{background:#fff9;color:#211712;border-color:#47251036}
+.creative:not([data-format="1"]) .brand{text-shadow:0 1px 8px #210d00}
+@media(max-width:850px){
+ .adHeading{gap:10px;margin-bottom:24px}
+ .page .brand{font-size:22px;gap:7px}
+ .brand svg{width:27px}
+ .brand small,.formatLabel{font-size:9px;letter-spacing:1px}
+ .formatLabel{padding:6px 9px}
+}

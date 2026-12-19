@@ -33,13 +33,14 @@ function AdsBasics(){
     <div>
       <span className={a.tag}>Google Ads en tres pasos</span>
       <h2>¿Cómo llega un cliente desde Google?</h2>
+      <p className={a.caseIntro}>Para este ejemplo inventamos una panadería de Palermo, <strong>Sol de Trigo</strong>. Quiere vender desayunos para oficinas. Así puede conseguir un pedido.</p>
       <div className={a.sequence}>
         <div>
           <div className={a.object} aria-hidden="true">
             <img alt="" loading="lazy" decoding="async" src={path+"/media/portadas/pasos-ads.webp"} width="1440" height="480"/>
           </div>
           <h3>Alguien busca</h3>
-          <p>Al buscar “panadería cerca de mí”, alguien puede ver a Miga entre los resultados con la etiqueta “Patrocinado”.</p>
+          <p>Una oficina busca “desayunos en Palermo”. El anuncio de la panadería puede aparecer con la etiqueta “Patrocinado”.</p>
         </div>
         <div>
           <div className={a.object} aria-hidden="true">
@@ -53,11 +54,11 @@ function AdsBasics(){
             <img alt="" loading="lazy" decoding="async" src={path+"/media/portadas/pasos-ads.webp"} width="1440" height="480"/>
           </div>
           <h3>Pagás por el clic</h3>
-          <p>En este caso, Miga paga cuando alguien hace clic. Después medimos cuántas visitas se convierten en pedidos.</p>
+          <p>En este ejemplo, la panadería paga cuando alguien hace clic. Después medimos cuántas visitas se convierten en pedidos.</p>
         </div>
       </div>
       <details className={a.formats}>
-        <summary>¿Qué otros anuncios existen y cómo se pagan?</summary>
+        <summary>Cuatro formas de anunciar la misma panadería en Google Ads</summary>
         <AdFormats/>
       </details>
     </div>
@@ -74,7 +75,7 @@ export function AdsOverview(){
         <div>
           <span className={a.tag}>Gestión de campañas</span>
           <h2>¿Qué hacemos con tu presupuesto?</h2>
-          <p><LocalExample step={0}>Imaginá que tu panadería de Palermo quiere vender desayunos para oficinas. Así decidimos en qué anuncios invertir.</LocalExample></p>
+          <p><LocalExample step={0}>Volvamos a Sol de Trigo. La panadería quiere pedidos de oficinas dentro de su zona de reparto. Así elegimos en qué búsquedas invertir.</LocalExample></p>
         </div>
       </div>
       <div className={a.decisions} id="gestion-pasos">

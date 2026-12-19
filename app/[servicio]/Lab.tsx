@@ -790,7 +790,7 @@ export function Lab({ art }: { art: string }) {
             {["Tengo presupuesto","No sé cuánto invertir","Ya hago publicidad"].map((label,i)=>
               <button type="button" key={label} aria-pressed={mode===i} onClick={()=>setMode(i)}>{label}</button>)}
           </div>
-          <p hidden={!advanced}>Miga · Con 6 ventas, son $15.000 de pauta por pedido. Probá tus datos en «Ajustar costos y cierre».</p>
+          <p hidden={!advanced}>En el ejemplo de la panadería, con 6 ventas, son $15.000 de pauta por pedido. Probá tus datos en «Ajustar costos y cierre».</p>
         </div>
         {!advanced&&<div className={ctaStyle.mode}><BreakEven goal={goal}/></div>}
         <div className={ctaStyle.mode} hidden={!advanced}>

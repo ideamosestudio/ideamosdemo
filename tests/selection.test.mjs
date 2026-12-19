@@ -61,6 +61,8 @@ test("Google Ads mantiene la panadería y la misma campaña de ejemplo en el inf
  const main=(await read("agencia-google-ads")).split("<main")[1].split("</main>")[0];
  assert.doesNotMatch(main,/calderas?|rodillos industriales|servicio técnico|aberturas a medida en Rosario|oficio-ads\.webp/i);
  assert.match(main,/panadería de Palermo/i);
+ assert.match(main,/inventamos una panadería de Palermo, <strong>Sol de Trigo<\/strong>/);
+ assert.doesNotMatch(main,/\bMiga\b/i);
  assert.match(main,/\$90\.000 de pauta ÷ 6 pedidos/);
  assert.match(main,/\$15\.000 de pauta por pedido/);
  assert.match(main,/Del anuncio al pedido cobrado/);

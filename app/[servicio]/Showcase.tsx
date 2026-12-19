@@ -6,8 +6,8 @@ import s from "./showcase.module.css";
 
 const flow = {
   ads: [
-    ["Búsqueda","Desayunos para oficinas en Palermo","Una empresa organiza una reunión para 20 personas.","Ver anuncio"],
-    ["Patrocinado · Ejemplo","Desayunos en Palermo | Miga","Café, medialunas y pan de campo. Pedí el menú para tu equipo.","Abrir anuncio"],
+    ["Búsqueda","Desayunos para oficinas en Palermo","En este ejemplo, una empresa busca desayunos para 20 personas y encuentra a la panadería Sol de Trigo.","Ver anuncio"],
+    ["Patrocinado · Ejemplo","Desayunos en Palermo | Sol de Trigo","Café, medialunas y pan de campo. Pedí el menú para tu equipo.","Abrir anuncio"],
     ["Página de destino","¿Para cuántas personas?","20 personas · Entrega en Palermo · 9 de la mañana","Preparar consulta"],
     ["Consulta preparada","¿Entregan mañana a las 9?","Necesito 20 desayunos para una oficina en Palermo. ¿Me pasan el precio con envío?","Ver cierre de la venta"],
     ["Venta simulada","Pedido de 20 desayunos","La panadería confirma el pago y lo asocia con el anuncio. Así sabemos qué búsqueda generó el pedido.","Repetir recorrido"],
@@ -79,8 +79,8 @@ function Walk({ kind }: { kind: keyof typeof flow }) {
   const [i, set] = useState(0);
   const [ad,choose]=useState(0)
   const rows = kind==="ads"&&ad ? [
-   ["Búsqueda","Medialunas por docena en Palermo","Una vecina busca una panadería para retirar su pedido.","Ver anuncio"],
-   ["Patrocinado · Ejemplo","Medialunas recién horneadas | Miga","Reservá por WhatsApp y retirá en Palermo.","Abrir anuncio"],
+   ["Búsqueda","Medialunas por docena en Palermo","En este ejemplo, una vecina encuentra a la panadería Sol de Trigo cerca de su casa.","Ver anuncio"],
+   ["Patrocinado · Ejemplo","Medialunas recién horneadas | Sol de Trigo","Reservá por WhatsApp y retirá en Palermo.","Abrir anuncio"],
    ["Página de destino","¿Cuántas docenas querés?","Dos docenas · Retiro en el local · 10 h","Preparar consulta"],
    ["Consulta preparada","¿Puedo pasar a las 10?","Quiero reservar dos docenas de medialunas de manteca. ¿Me confirman el precio?","Ver cierre de la venta"],
    ["Venta simulada","Dos docenas retiradas","La panadería registra el pago y lo vincula con la consulta original.","Repetir recorrido"]

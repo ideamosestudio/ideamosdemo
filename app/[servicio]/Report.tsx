@@ -60,7 +60,7 @@ function CampaignReport() {
       <summary>Ver un informe de campaña</summary>
       <div id="informe-campana" className={s.ledger}>
         <div className={s.total}>
-          <small>Panadería · Simulación con datos ficticios</small>
+          <small>Panadería Sol de Trigo · Simulación con datos ficticios</small>
           <strong>$15.000</strong>
           <b>de publicidad por venta</b>
           <span>$90.000 de pauta ÷ 6 pedidos</span>

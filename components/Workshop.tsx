@@ -72,14 +72,14 @@ const samples: Record<string, Sample> = {
   ],
   ads: [
     "Del anuncio al pedido cobrado",
-    "Panadería en Palermo",
+    "Panadería Sol de Trigo · Palermo",
     "Elegí una etapa del pedido",
     ["Clic en el anuncio", "Mensaje por WhatsApp", "Pago confirmado"],
     ["Una visita al menú", "Una consulta que podés atender", "Una venta registrada"],
     [
-      "Alguien busca desayunos en Palermo y abre el menú de Miga. La panadería paga el clic, aunque la persona se vaya sin escribir.",
-      "La oficina pide 20 desayunos para mañana. Miga confirma la dirección y el horario antes de pasar el precio con envío.",
-      "Cuando la oficina paga, Miga vincula el pedido con el anuncio. Recién ahí lo contamos como una venta.",
+      "Alguien busca desayunos en Palermo y abre el menú de Sol de Trigo. La panadería paga el clic, aunque la persona se vaya sin escribir.",
+      "La oficina pide 20 desayunos para mañana. Sol de Trigo confirma la dirección y el horario antes de pasar el precio con envío.",
+      "Cuando la oficina paga, Sol de Trigo vincula el pedido con el anuncio. Recién ahí lo contamos como una venta.",
     ],
   ],
   pymes: [
