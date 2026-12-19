@@ -22,7 +22,9 @@ test("las comparaciones llevan a una demo del servicio y una propuesta propia",a
   const panel=main.split('id="respuesta-inversion"')[1].split("</aside>")[0];
   assert.match(panel,/aria-haspopup="dialog"/);
   assert.match(panel,/href="#propuesta-inicial"/);
-  assert.ok(panel.includes("/media/seleccion/"+kind+".webp"),slug);
+  const image = kind==="ads"?"/media/portadas/escena-ads.webp":"/media/seleccion/"+kind+".webp";
+  assert.ok(panel.includes(image),slug);
+  assert.ok((await stat(new URL(image.slice(1),out))).size);
  }
 });
 
@@ -38,5 +40,16 @@ test("cada sector muestra dos estados de una consulta y una escena local optimiz
   assert.match(demo,/Con tu web/);
   assert.ok(demo.includes("/media/seleccion/"+name+".webp"),name);
   assert.ok((await stat(new URL("media/seleccion/"+name+".webp",out))).size<150000);
+ }
+});
+
+test("Google Ads explica el servicio y muestra el simulador y las preguntas sin abrir paneles",async()=>{
+ const main=(await read("agencia-google-ads")).split("<main")[1].split("</main>")[0];
+ assert.match(main,/<h1>[^]*?Agencia de Google Ads[^]*?<\/h1>/);
+ assert.ok(main.includes("/media/seleccion/ads.webp"));
+ for (const id of ["gestion","campana","prueba","preguntas"]) {
+   const before=main.split('id="'+id+'"');
+   assert.equal(before.length,2,id);
+   assert.equal(before[0].split("<details").length,before[0].split("</details>").length,id);
  }
 });

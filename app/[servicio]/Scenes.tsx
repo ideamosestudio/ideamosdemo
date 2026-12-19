@@ -615,7 +615,7 @@ export function Compare({kind,scope,cost,compare,action,extra}:{kind:keyof typeo
         <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5M2 13v5h5m6 0h5v-5"/></svg>
         {{seo:"Probar búsqueda",ia:"Simular pedido",sistemas:"Probar sistema",woocommerce:"Probar compra",inmobiliarias:"Recorrer propiedad",ads:"Explorar anuncio"}[kind]}
       </button>
-      <img data-pan="" loading="lazy" alt="" width="554" height="458" src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/seleccion/"+kind+".webp"}/>
+      <img data-pan="" loading="lazy" alt="" width="554" height="458" src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+(kind==="ads"?"/media/portadas/escena-ads.webp":"/media/seleccion/"+kind+".webp")}/>
       <span>{caption}</span>
       <div className={a.meter} aria-hidden="true">{options.map(([label],j)=><i key={label} data-on={i===j}/>)}</div>
     </div>

@@ -1,3 +1,5 @@
+import {AdsHero,AdsOverview} from "./Ads";
+import ads from "./ads.module.css";
 import Depth from "../../components/Depth";
 import Shop from "./Shop";
 import {planPrices} from "../../lib/plan-prices";
@@ -147,10 +149,10 @@ export default async function Landing(props:Props){
   <SiteHeader solid/>
   <PageStructuredData name={name} path={path} description={d.description} serviceType={name} audience={pyme?"Pequeñas y medianas empresas en Argentina":undefined} plans={pyme?planPrices:undefined} parent={{name:parent.label,path:parent.href}}/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faq).replace(/</g,"\\u003c")}}/>
-  <Provider><main id="inicio" data-landing={d.slug} data-native-scroll data-service={d.art} className={s.page}>
+  <Provider><main id="inicio" data-landing={d.slug} data-native-scroll data-service={d.art} className={d.art==="ads"?s.page+" "+ads.page:s.page}>
       <LandingSignals url={contact}/>
    <ServiceEvents art={d.art}/>
-   <header data-parallax-zone="" className={s.hero}><Depth/>
+   {d.art==="ads"?<AdsHero/>:<header data-parallax-zone="" className={s.hero}><Depth/>
     <Front art={d.art}/>
     {!["ads","ia","seo","sistemas","pymes"].includes(d.art)&&<picture className={s.plate}>
      <source media="(max-width:800px)" srcSet={d.art==="salud"?base+"/media/servicios/atencion-900.webp":base+"/media/portadas/"+d.art+"-720.webp"}/>
@@ -167,46 +169,31 @@ export default async function Landing(props:Props){
     </div>
     {pyme&&<Shop/>}
     {story&&<CoverDemo art={d.art}/>}
-   </header>
+   </header>}
    {pyme&&<Logos><HeroLogoTrack/></Logos>}
-   <nav className={s.toc} aria-label="Accesos de la página">{pyme?<><a href="#presupuesto">Precios</a><a href="#proyectos">Ejemplos</a><a href="#clientes">Clientes</a><a href="#contacto-servicio">Cotizar</a></>:<>{d.art==="ads"?<a href="#campana">Simulación</a>:<a href="#proyectos">{d.art==="inmobiliarias"?"Web y sistema":"Proyectos"}</a>}<a href="#inversion">Inversión</a><a href="#propuesta">Mi propuesta</a></>}</nav>
+   <nav className={s.toc} aria-label="Accesos de la página">{pyme?<><a href="#presupuesto">Precios</a><a href="#proyectos">Ejemplos</a><a href="#clientes">Clientes</a><a href="#contacto-servicio">Cotizar</a></>:<>{d.art==="ads"?<><a href="#gestion">Gestión</a><a href="#campana">Ejemplo</a><a href="#prueba">Calculadora</a></>:<a href="#proyectos">{d.art==="inmobiliarias"?"Web y sistema":"Proyectos"}</a>}<a href="#inversion">Inversión</a><a href="#propuesta">Mi propuesta</a></>}</nav>
 
    {d.art==="woocommerce"&&<><StoreBenefits/><StoreJourney/></>}
    {story&&story.logos.length>0&&d.art!=="ads"&&<Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>}
    {pyme?<><PymePlans/><GuidedBudget/><More icon={<ServiceIcon name="chart"/>} label="Calculá cuántas ventas cubren la inversión"><Advisor/></More>{work}<Voices/>
      <More icon={<ServiceIcon name="flow"/>} label="Cómo convertir visitas en consultas" hint="Probá cómo llegaría un pedido de presupuesto a tu WhatsApp."><Needs/>
      <More icon={<ServiceIcon name="brief"/>} label="De una pregunta a un pedido de presupuesto">{example}</More><More icon={<ServiceIcon name="search"/>} label="Cómo te encuentran en Google"><Discovery/></More></More><More icon={<ServiceIcon name="layers"/>} label="Cómo diseñamos y actualizamos tu web" hint="Conocé el proceso y probá editar un servicio en vivo."><More label="Cómo armamos tu web">{method}</More><More label="Probá cómo actualizarías tu web"><PreviewEditor/></More></More></>:<>
-     {d.art==="ads"&&<section id="campana" className={s.campaign}>
-       <div className={s.wrap}>
-         <div>
-           <p className={s.label}>Simulación de campaña · Un mes</p>
-           <h2>¿Cuánto te cuesta conseguir un cliente?</h2>
-           <p>Alguien busca “service de calderas en Belgrano”. Ve tu anuncio, confirma que atendés en su barrio y te escribe para pedir un turno.</p>
-           <p>Si invertís $90.000 en anuncios y concretás seis trabajos, cada venta te cuesta <strong>$15.000 de pauta</strong>. Compará ese monto con lo que te deja cada trabajo después de cubrir los costos y los honorarios.</p>
-           <a className={s.cta} href="#prueba">Calcular con mis números</a>
-         </div>
-         <dl>
-           <div><dt>Clics en el anuncio</dt><dd>120</dd></div>
-           <div><dt>Consultas por WhatsApp</dt><dd>18</dd></div>
-           <div><dt>Trabajos contratados</dt><dd>6</dd></div>
-         </dl>
-       </div>
-     </section>}
-     {blocks.decision}{blocks.lab}{d.art!=="ads"&&blocks.work}
-     <More icon={<MedicalIcon name="list" size={34}/>} label="Cómo trabajamos">
+     {d.art==="ads"&&<AdsOverview/>}
+     {blocks.decision}{d.art==="ads"?<Lab art="ads"/>:blocks.lab}{d.art!=="ads"&&blocks.work}
+     <More icon={<MedicalIcon name="list" size={34}/>} label="Cómo trabajamos" hint={d.art==="ads"?"Revisión de tu cuenta, ejemplos de búsquedas e informe mensual.":undefined}>
        {order.map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
    {d.art==="ads"&&<CampaignReview/>}
    {(d.art==="seo"||d.art==="ads")&&<Report service={d.art}/>}
      </More></>}
    <More icon={d.art==="salud"?<MedicalIcon name="appointment" size={34}/>:<ServiceIcon name="flow"/>} hint={pyme?"Partí de tus fotos, redes o catálogo y descargá tu plan en PDF.":undefined} label={{pymes:"Qué necesitás para empezar",salud:"Cómo se confirma cada turno",woocommerce:"Cómo gestionar un pedido",ads:"Qué pasa después del clic",ia:"Cuándo interviene una persona",seo:"Qué página necesita cada búsqueda",inmobiliarias:"Cómo recibir pedidos de tasación",sistemas:"Probá una reserva de stock"}[d.art] || "Ver una situación real"}><Workshop layout={workshopStyle.sheet} id={d.art}/></More>
-   {!pyme&&<More icon={<MedicalIcon name="chat" size={34}/>} label="Preparar mi consulta por WhatsApp"><Brief art={d.art} name={name}/></More>}
+   {!pyme&&<More icon={<MedicalIcon name="chat" size={34}/>} label="Preparar mi consulta por WhatsApp" hint={d.art==="ads"?"Elegí tu objetivo y revisá el mensaje antes de enviarlo.":undefined}><Brief art={d.art} name={name}/></More>}
    <Agreement kind={d.art}/>
-      <More icon={<MedicalIcon name="help" size={34}/>} label="Preguntas frecuentes"><section data-faq-panel="" className={s.questions} id="preguntas"><div className={s.wrap}>
+      <QuestionsContainer visible={d.art==="ads"}><section data-faq-panel="" className={s.questions} id="preguntas"><div className={s.wrap}>
     <div><p className={s.label}>Preguntas frecuentes</p><h2>{{pymes:"Tu primera web",ads:"Inversión y resultados",seo:"Plazos y seguimiento",inmobiliarias:"Portales y sincronización",salud:"Turnos y privacidad",woocommerce:"Pagos, envíos y mantenimiento",sistemas:"Implementación y soporte",ia:"Costos y supervisión"}[d.art]}</h2>
      {story?<Reads slug={d.slug} fallback={reading[d.art]}/>:<a href={base+parent.href}>{parent.label}</a>}
     </div>
     <div>{d.faq.map(([q,a])=><details key={q} name="dudas"><summary>{q}</summary><p>{a}</p></details>)}</div>
-   </div></section></More>
+   </div></section></QuestionsContainer>
    <section id="contacto-servicio" className={s.end}>
     {pyme&&<img className={s.delivery} src={base+"/media/portadas/pedido-pyme.webp"}
      srcSet={base+"/media/portadas/pedido-pyme-950.webp 950w, "+base+"/media/portadas/pedido-pyme.webp 1750w"}
@@ -218,4 +205,8 @@ export default async function Landing(props:Props){
   </main></Provider>
   <SharedFooter/>
  </>;
+}
+
+function QuestionsContainer({visible,children}:{visible:boolean;children:React.ReactNode}){
+  return visible?<>{children}</>:<More icon={<MedicalIcon name="help" size={34}/>} label="Preguntas frecuentes">{children}</More>;
 }

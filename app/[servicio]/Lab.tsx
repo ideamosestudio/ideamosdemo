@@ -725,8 +725,8 @@ const briefs = {
     "Quiero mejorar mi presencia en IA",
   ],
   ads: [
-    "¿Qué tendría que pasar después del clic?",
-    "Definimos con ventas qué acción tiene valor y cuál conviene medir como un paso intermedio.",
+    "¿Qué querés lograr con tus anuncios?",
+    "Contanos si buscás pedidos de precio, reservas o ventas. Con tus respuestas armamos un mensaje que podés editar antes de enviarlo.",
     "Recibir pedidos de precio",
     "Conseguir reservas",
     "Vender en mi tienda",
@@ -966,6 +966,7 @@ export function Brief({ art, name }: { art: string; name: string }) {
             <div role="status">{done.includes(2)&&<p>{advice}</p>}</div>
           </div> : <>
           <div className={s.progress}>
+            {art==="ads"&&<span aria-live="polite">{done.length} de 4 respuestas</span>}
             {done.length===0?"Elegí lo que ya sabés. Podés consultar en cualquier momento.":done.length===4?"Tu consulta está lista.":"Podés consultar ahora o sumar más detalles."}{" "}
             <progress value={done.length} max="4" aria-label="Respuestas elegidas" />
           </div>
