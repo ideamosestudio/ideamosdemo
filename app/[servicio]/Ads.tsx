@@ -59,17 +59,17 @@ export function AdsOverview(){
         <div>
           <div className={a.stepMark}><CampaignMark step={1}/><span>Paso 1</span></div>
           <h3>Filtramos búsquedas</h3>
-          <p><LocalExample step={1}>Excluimos búsquedas como “trabajo” si querés atraer compradores y recibís postulaciones.</LocalExample></p>
+          <p><LocalExample step={1}>Si recibís pedidos de empleo, excluimos términos como “trabajo” para evitar pagar por esos clics.</LocalExample></p>
         </div>
         <div>
           <div className={a.stepMark}><CampaignMark step={2}/><span>Paso 2</span></div>
-          <h3>Guiamos la consulta</h3>
-          <p><LocalExample step={2}>Cada anuncio lleva a la oferta que buscó la persona, con acceso directo para pedir precio o reservar.</LocalExample></p>
+          <h3>Facilitamos el contacto</h3>
+          <p><LocalExample step={2}>Llevamos a cada persona a la oferta que buscó para que pueda pedir precio o reservar un turno.</LocalExample></p>
         </div>
         <div>
           <div className={a.stepMark}><CampaignMark step={3}/><span>Paso 3</span></div>
-          <h3>Medimos las ventas</h3>
-          <p><LocalExample step={3}>Comparamos lo que gastás en publicidad por cada venta con el margen que te deja.</LocalExample></p>
+          <h3>Medimos el resultado</h3>
+          <p><LocalExample step={3}>Comparamos cuánto te cuesta conseguir cada venta con el margen que te deja.</LocalExample></p>
         </div>
       </div>
     </section>

@@ -363,25 +363,25 @@
 :global(#site-root) .page .bakery h2{font:800 clamp(42px,4.6vw,72px)/1.02 var(--face);letter-spacing:-.045em;max-width:15ch;margin:22px 0;color:inherit}
 :global(#site-root) .page .bakery p{font:clamp(17px,1.4vw,20px)/1.5 Arial;max-width:min(45%,41ch);color:#fff7ed;margin:0}
 .decisions{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  column-gap:clamp(36px,5vw,80px);
-  padding:clamp(38px,3.6vw,60px) 0;border-bottom:1px solid #dccfc0;
-  scroll-margin-top:90px;
+ --art:clamp(132px,12vw,180px);
+ --space:clamp(32px,4.4vw,72px);
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--space);
+ padding:clamp(38px,3.3vw,60px) 0 clamp(50px,4vw,72px);
+ border-bottom:1px solid #dccfc0;scroll-margin-top:90px;
 }
-.decisions>div{display:grid;grid-template-rows:subgrid;grid-row:span 3}
-.stepMark{display:flex;align-items:center;gap:17px}
-.stepMark span{order:1;color:#a7440e;font:600 11px "Poppins CTA",Arial;letter-spacing:.1em;text-transform:uppercase}
-.stepMark:after{
-  content:"";
-  flex:1;
-  height:7px;
-  background:radial-gradient(circle at right 4px center,#ef671b 3px,transparent 3.5px),
-             linear-gradient(90deg,#cfc3b5,#db925f) left center/calc(100% - 4px) 1px no-repeat;
+.decisions>div{display:grid;grid-template-rows:subgrid;grid-row:span 3;position:relative}
+.stepMark{display:grid;justify-items:center;gap:15px;position:relative;isolation:isolate}
+.stepMark span{color:#a63d00;font:600 11px/1.45 "Poppins CTA",Arial;letter-spacing:.16em;text-transform:uppercase}
+.page .decisions .stepMark img{display:block;width:var(--art);height:var(--art);filter:drop-shadow(0 7px 5px #71300018)}
+.stepMark:before{content:"";position:absolute;z-index:-1;top:0;width:calc(var(--art) * 1.6);height:var(--art);background:radial-gradient(ellipse 38% 6% at 50% 95%,#84400830,transparent),radial-gradient(ellipse closest-side,#ffdfb8a6,transparent)}
+@media(min-width:851px){
+ .decisions>div:not(:last-child):before,.decisions>div:not(:last-child):after{content:"";position:absolute;top:calc(var(--art) / 2)}
+ .decisions>div:not(:last-child):before{height:1px;left:calc(50% + var(--art) * .62);width:calc(100% + var(--space) - var(--art) * 1.24);background:linear-gradient(90deg,transparent,#de9d70,transparent)}
+ .decisions>div:not(:last-child):after{width:9px;height:9px;border:solid #df5b0a;border-width:2px 2px 0 0;left:calc(100% + var(--space) / 2);transform:translate(-50%,-45%) rotate(45deg)}
+ .page .decisions :is(h3,p){text-align:center}
 }
-.decisions svg{display:block;width:82px;height:82px;filter:drop-shadow(0 5px 7px #73340018)}
-.page .decisions h3{font:800 clamp(21px,1.95vw,28px)/1.14 var(--face);letter-spacing:-.03em;margin:20px 0 12px;text-wrap:balance}
-.page .decisions p{font:17px/1.55 Arial;color:#4b433d;margin:0;text-wrap:pretty}
+.page .decisions h3{font:800 clamp(20px,1.9vw,29px)/1.14 var(--face);letter-spacing:-.03em;margin:10px 0 12px;text-wrap:balance}
+.page .decisions p{font:17px/1.5 Arial;color:#4b433d;margin:0 auto;max-width:36ch;text-wrap:pretty}
 @media(max-width:850px){
  .bakery>div{padding:var(--ads-space) 0 clamp(190px,51vw,300px)}
  .page .bakery img{inset:auto 0 0;width:100%!important;height:65%;object-position:84% center;mask-image:linear-gradient(transparent,black 51%)}
@@ -389,16 +389,23 @@
  :global(#site-root) .page .bakery h2{font-size:clamp(34px,8.6vw,55px);max-width:16ch;margin:16px 0}
  :global(#site-root) .page .bakery p{max-width:39ch}
  :global(#site-root) .page .service :is(h2,h3,p,span){text-align:left!important;justify-content:flex-start}
- .decisions{display:block;padding:24px 0 26px}
- .decisions>div{grid-template-columns:54px 1fr;grid-template-rows:auto auto;grid-row:auto;gap:8px 16px;align-items:center;padding:26px 0}
- .stepMark{grid-row:1/3;align-self:start}
- .stepMark:after,.stepMark span{display:none}
- .decisions>div+div{border:0;border-top:1px solid #d4c9bc;padding-left:0}
- .decisions svg{width:54px;height:54px}
- .page .decisions h3{margin:0}
- .page .decisions p{font-size:16px;grid-column:2}
+ .decisions{display:block;width:90%;max-width:570px;--art:clamp(80px,23vw,125px);padding:14px 0}
+ .decisions>div{grid-template-columns:var(--art) 1fr;grid-template-rows:auto auto auto;grid-row:auto;gap:7px 14px;align-items:center;padding:26px 0}
+ .stepMark{display:contents}
+ .stepMark:before{display:none}
+ .stepMark img{grid-row:1/4;grid-column:1}
+ .stepMark span{grid-column:2}
+ .decisions>div+div{border-top:1px solid #d4c9bc}
+ :global(#site-root) .page[data-service=ads] .service .decisions h3{width:100%!important;max-width:none!important;justify-self:start;margin-inline:0!important;text-align:left!important;justify-content:flex-start!important;margin:0;font-size:clamp(19px,5vw,24px)}
+ .page .decisions p{font-size:16px;grid-column:2;margin:0;max-width:none}
 }
-
+@media(max-width:480px){
+ .decisions>div{grid-template-rows:auto auto auto;gap:0 12px}
+ .stepMark img{grid-row:1/3}
+ .stepMark span{align-self:end;margin-bottom:5px}
+ .page .decisions h3{align-self:start}
+ .page .decisions p{grid-column:1/-1;margin-top:12px}
+}
 /* Misma tipografía para las acciones principales y secundarias. */
 :global(#site-root) .page[data-service=ads] :is(
  .actions a,.hiring a,.faqGrid details a,
