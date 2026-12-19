@@ -4,11 +4,11 @@
 .movie>div>div:first-child{opacity:1}
 .movie>div svg{color:#ff9953;flex:none}
 .movie small{display:block;text-transform:uppercase;color:#ffc48d;font:600 10px/1.8 "Poppins CTA",Arial;letter-spacing:1.5px}
-.movie button{display:none}
+:global(#site-root) .movie>button{display:none;flex:none;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#ffffff16;color:white;cursor:pointer}
 @media(prefers-reduced-motion:no-preference){
  .movie>div>div{animation:order 14s ease-in-out infinite}
  .movie[data-stop=true]>div>div{animation-play-state:paused}
- .movie button{display:grid;place-items:center;width:40px;height:40px;flex:none;border:0;color:white;background:transparent;cursor:pointer}
+ :global(#site-root) .movie>button{display:flex;align-items:center;justify-content:center}
  @keyframes order{0%,25%,100%{opacity:0;transform:translateY(5px)}4%,21%{opacity:1;transform:none}}
 }
 .benefits,.monthly{width:min(86%,1230px);margin:auto;color:#191615}
@@ -166,4 +166,3 @@
  .movie small{margin-bottom:3px}
  .movie>div svg{width:30px;height:30px}
 }
-.movie button{border-radius:50%;background:#ffffff16;min-width:40px;min-height:40px}

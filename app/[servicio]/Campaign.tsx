@@ -20,7 +20,7 @@ export function Story(){
    <span><small>{label}</small>{text}</span>
   </div>)}</div>
   <button type="button" onClick={()=>pause(!paused)} aria-label={paused?"Reanudar secuencia":"Pausar secuencia"}>
-   <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d={paused?"M3 1 13 7 3 13Z":"M3 2h3v10H3zm5 0h3v10H8z"}/></svg>
+   <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d={paused?"M2 1 12 7 2 13Z":"M3 2h3v10H3zm5 0h3v10H8z"}/></svg>
   </button>
  </div>
 }
