@@ -27,15 +27,6 @@ export default function Check({onResult}:{onResult:(text:string)=>void}){
  const [profile,pick]=useState<typeof profiles[number]>();
  const items=profile?.items??[];
  const [answers,set]=useState<number[]>([]);
- const [pdf,setPdf]=useState("idle");
- async function save(){
-  setPdf("loading");
-  try{
-   const {download}=await import("./report");
-   if(profile)await download(profile,answers);
-   setPdf("idle");measure("report_download",{steps:5});
-  }catch{setPdf("error")}
- }
  const [n,go]=useState(0);
  const panel=useRef<HTMLDivElement>(null);
  const visited=useRef(false);
@@ -74,7 +65,7 @@ export default function Check({onResult}:{onResult:(text:string)=>void}){
    </button>)}</div>
  </div>;
  return <div className={s.check} ref={panel} data-check="">
-   <button className={s.kind} onClick={()=>{pick(undefined);change([]);setPdf("idle")}}><ServiceIcon name={types[profiles.indexOf(profile)][0]} size={30}/>{profile.name} <span>Cambiar</span></button>
+   <button className={s.kind} onClick={()=>{pick(undefined);change([])}}><ServiceIcon name={types[profiles.indexOf(profile)][0]} size={30}/>{profile.name} <span>Cambiar</span></button>
    {question ? <>
      <div className={s.track} aria-hidden="true">{items.map(([name],i)=><i key={name} data-active={i<n} data-current={i===n}/>)}</div>
      <p className={s.label} id="check-step">{n+1} de {items.length} · {question[0]}</p>
@@ -108,11 +99,9 @@ export default function Check({onResult}:{onResult:(text:string)=>void}){
        </button>)}
      </details>
      <div className={s.planActions}>
-       <button type="button" className={s.download} disabled={pdf==="loading"} onClick={save}><Icon id={4}/>{pdf==="loading"?"Preparando informe…":"Descargar mi plan en PDF"}</button>
        <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Quiero cotizar el rediseño de mi web."+brief)} className={s.cta}>Pedir presupuesto por WhatsApp</a>
      </div>
-     {pdf==="error"&&<p role="alert">No pudimos preparar el PDF. Volvé a intentar con conexión.</p>}
-     <button type="button" className={s.back} onClick={()=>{change([]);setPdf("idle")}}>Volver a empezar</button>
+     <button type="button" className={s.back} onClick={()=>{change([])}}>Volver a empezar</button>
    </>}
  </div>
 }

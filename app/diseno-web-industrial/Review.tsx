@@ -51,13 +51,6 @@ export default function Review({slug="industrial",title="empresas industriales",
    });
  }
  const report=["Revisión web para "+title,...answers.map((answer,i)=>areas[i]+" · "+answer+"\n"+questions[i][0]+(answer==="Sí"?"":"\n"+questions[i][1]))].join("\n\n");
- function download(){
-   const a=document.createElement("a");
-   a.href=URL.createObjectURL(new Blob([report,checks?"\n\nPara revisar con tu equipo\n"+checks.map(([question])=>question).join("\n"):""],{type:"text/plain;charset=utf-8"}));
-   a.download="revision-"+slug+".txt";
-   a.click();
-   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
- }
  function share(){
    buttonContact("diagnostico");window.open(contactDestination("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. ¿Qué cambiarían primero?\n"+report)),"_blank","noopener,noreferrer");
    if(navigator.doNotTrack!=="1") measure("contact_intent",{placement:"autoevaluacion",sector:slug});
@@ -102,8 +95,8 @@ export default function Review({slug="industrial",title="empresas industriales",
            <h3>{questions[step][0]}</h3>
          </>}
        </div>
-       {done?<><button className={s.send} onClick={share}>Revisar respuestas en WhatsApp</button>
-         <button onClick={download}>Descargar revisión</button></>:
+       {done?<button className={s.send} onClick={share}>Revisar respuestas en WhatsApp</button>
+         :
          <div className={s.choices}>{["Sí","No","No sé"].map(a=><button key={a} onClick={()=>go([...answers,a])}>{a}</button>)}</div>}
        {step>0&&<button onClick={()=>go(answers.slice(0,-1))}>Anterior</button>}
        {done&&<button onClick={()=>go([])}>Volver a empezar</button>}

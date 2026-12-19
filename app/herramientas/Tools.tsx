@@ -56,7 +56,7 @@ function Brief({ send }: Channel) {
         value: filled + " de 5",
         fraction: filled / 5,
         label: "Tu proyecto",
-        detail: filled === 5 ? "Listo para descargar" : "Respuestas completas",
+        detail: filled === 5 ? "Brief completo" : "Respuestas completas",
       }),
     [filled, send],
   );
@@ -91,10 +91,9 @@ function Brief({ send }: Channel) {
         notify("Borrador eliminado del navegador.");
       }
     } catch {
-      notify("No pudimos acceder al almacenamiento del navegador. Podés guardar un PDF.");
+      notify("No pudimos acceder al almacenamiento del navegador.");
     }
   }
-  const text = labels.map((q, i) => q + "\n" + (values[i].trim() || "Por definir")).join("\n\n");
   return (
     <>
       <div className={s.progress}>
@@ -118,27 +117,6 @@ function Brief({ send }: Channel) {
           />
         </label>
       ))}
-      <button
-        disabled={!values.some((v) => v.trim())}
-        onClick={() => {
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
-          a.download = "Brief-Ideamos.txt";
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-        }}
-      >
-        Descargar mi brief
-      </button>
-      <button
-        disabled={!values.some((v) => v.trim())}
-        onClick={async () => {
-          const { saveSheet } = await import("../../components/worksheet");
-          await saveSheet("Planificar mi web", text);
-        }}
-      >
-        Guardar como PDF
-      </button>
       <details className={s.draft}>
         <summary>Seguir en otro momento</summary>
         <p>
@@ -146,7 +124,7 @@ function Brief({ send }: Channel) {
           equipo compartido.
         </p>
         <button onClick={() => draft("save")} disabled={!values.some((v) => v.trim())}>
-          Guardar en este equipo
+          Guardar en este navegador
         </button>
         <button onClick={() => draft("load")}>Recuperar borrador</button>
         <button onClick={() => draft("clear")}>Borrar borrador</button>
@@ -278,7 +256,7 @@ export default function Tools() {
             <p>
               {
                 [
-                  "Respondé las preguntas y descargá un PDF con el resumen del proyecto.",
+                  "Respondé las preguntas para organizar los datos de tu proyecto.",
                   "Elegí un archivo HTML guardado en tu equipo. El análisis se hace en tu navegador.",
                   "Calculá cuántas ventas necesitás para cubrir lo que gastás en anuncios. Ingresá cuánto te queda por venta antes de descontar la publicidad.",
                   "En Ideamos trabajamos con WooCommerce. Si estás evaluando Tiendanube, compará cuánto te cuesta resolver un pedido con tus propias reglas.",
@@ -344,7 +322,6 @@ export default function Tools() {
               <Save
                 key={i}
                 id={items[i][0]}
-                title={label}
                 feed={feed}
                 restore={(v) => {
                   restore(v);

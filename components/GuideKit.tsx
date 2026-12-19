@@ -246,19 +246,18 @@ export default function GuideKit({ id }: { id: string }) {
           </p>
         </>
       )}
-      <a
-        download={id + ".csv"}
-        href={
-          "data:text/csv;charset=utf-8,%EF%BB%BF" +
-          encodeURIComponent(
-            rows
-              .map((r) => r + ";".repeat(Math.max(0, rows[0].split(";").length - r.split(";").length)))
-              .join("\r\n"),
-          )
-        }
-      >
-        Descargar planilla editable · {name}
-      </a>
+      <details>
+        <summary>Ver en pantalla · {name}</summary>
+        <div className={s.tableWrap} tabIndex={0} role="region" aria-label={name}>
+          <table>
+            <thead><tr>{rows[0].split(";").map((field,i)=><th scope="col" key={i}>{field}</th>)}</tr></thead>
+            <tbody>{rows.slice(1).map((row,i)=>{
+              const cells=row.split(";");
+              return <tr key={i}>{rows[0].split(";").map((_,j)=><td key={j}>{cells[j]||"—"}</td>)}</tr>
+            })}</tbody>
+          </table>
+        </div>
+      </details>
     </div>
   );
 }

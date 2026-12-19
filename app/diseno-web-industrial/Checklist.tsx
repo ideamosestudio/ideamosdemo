@@ -29,7 +29,7 @@ export default function Checklist(){
     <span><b>{title}</b><strong>{question}</strong><span>{tip}</span></span>
    </label>)}</div>
    <div className={s.result}><span role="status">{missing.length?"Por aclarar · "+missing.map(([title])=>title).join(", "):"Ya revisaste los seis puntos."}</span>
-   <a download="preguntas-ideamos.txt" href={"data:text/plain;charset=utf-8,"+encodeURIComponent("Ideamos · Antes de contratar una web\n\n"+items.map(([title,q,a],i)=>(checked.includes(i)?"[x] ":"[ ] ")+title+"\n"+q+"\n"+a).join("\n\n"))}>Descargar mi lista</a></div>
+   </div>
   </div>
  </details>
 }

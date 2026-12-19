@@ -2,7 +2,6 @@ import GuideLead, { guideTopics } from "./GuideLead";
 import GuidePractice from "./GuidePractice";
 import {nextSteps} from "../lib/guide-actions";
 import { notes } from "../lib/field-notes";
-import GuideFile from "./GuideFile";
 import { projects } from "../lib/industrial-cases";
 import { industrialPosts } from "../lib/blog-industrial";
 import SiteHeader from "./SiteHeader";
@@ -322,7 +321,6 @@ export default function BlogView({
                 </p>
               )}
               <aside className="blog-cta">
-                {note && <GuideFile post={post} steps={note.slice(2)} />}
                 {id === "como-aparecer-en-chatgpt" && (
                   <a href={href("/diseno-web-para-medicos-y-clinicas/")}>
                     Ejemplo de directorio médico y turnos

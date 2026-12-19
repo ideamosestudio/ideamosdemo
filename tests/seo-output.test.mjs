@@ -454,7 +454,7 @@ test("cada sector publica su demostración, imagen, diagnóstico y marcas con pa
     assert.ok(guide,slug);
     const article=await readFile(new URL(guide[1].slice(1)+"index.html",out),"utf8");
     assert.ok(article.includes("/diseno-web-industrial/"+slug+"/"));
-    assert.match(article,/Descargar guía y lista de control/);
+    assert.doesNotMatch(article,/Descargar guía y lista de control/);
     assert.ok(xml.includes(guide[1]));
     assert.match(html,/class="editorial-footer"/);
     const hero=html.match(/<img[^>]*src="[^"]*\/media\/sectores\/([^"]+\.webp)"[^>]*fetchPriority="high"/i);
@@ -502,7 +502,7 @@ test("Las siete páginas industriales incluyen el proceso ilustrado y las pregun
     const list = html.split('id="antes-de-contratar"')[1]?.split("</details>")[0];
     assert.ok(list, slug);
     assert.equal(list.match(/type="checkbox"/g)?.length, 6, slug);
-    assert.match(list, /download="preguntas-ideamos.txt"/);
+    assert.doesNotMatch(list, /download="preguntas-ideamos.txt"/);
     for (const step of steps) assert.ok(html.includes("industrial/" + step + ".webp"), slug + step);
     assert.match(html, /Filtrar preguntas/);
     for (const topic of [1, 2, 3]) assert.ok(html.includes('data-topic="' + topic + '"'), slug);
@@ -729,14 +729,14 @@ test("diez casos con diseño en escritorio, celular y recorrido local", async ()
   }
 });
 
-test("las 18 guías prácticas permiten descargar la ficha y cuatro incluyen simuladores",async()=>{
+test("las 18 guías prácticas mantienen sus fichas en pantalla y cuatro incluyen simuladores",async()=>{
   const sitemap=await readFile(new URL("sitemap.xml",out),"utf8");
   let guides=0, tools=0;
   for(const [,path] of sitemap.matchAll(/<loc>https:\/\/ideamos\.com\.ar\/(blog\/[^/]+\/[^/]+\/)<\/loc>/g)){
     const html=await readFile(new URL(path+"index.html",out),"utf8");
     if(!html.includes('class="work-note"'))continue;
     guides++;
-    assert.ok(html.includes('Descargar guía y lista de control'));
+    assert.ok(!html.includes('Descargar guía y lista de control'));
     if(html.includes("Probá con tus números"))tools++;
   }
   assert.equal(guides,18);
@@ -785,9 +785,9 @@ test("simulaciones, fichas y recorridos comerciales en las páginas de Ideamos",
  let demos=0,views=0,guides=0;
  for(const [,path] of sitemap.matchAll(/<loc>https:\/\/ideamos\.com\.ar\/([^<]+)<\/loc>/g)){
   const html=await readFile(new URL(path+"index.html",out),"utf8");
+  assert.doesNotMatch(html, /<a[^>]+\bdownload\b|Guardar (?:como )?PDF|Descargar (?:informe|planilla|guía|mi lista|mi brief)/i,path);
   if(html.includes('data-focus="')){
    demos++;
-   assert.match(html,/Guardar PDF/);
    assert.ok(html.includes('id="simulacion"'),path);
   }
   if(html.includes('data-case="')){
@@ -796,7 +796,6 @@ test("simulaciones, fichas y recorridos comerciales en las páginas de Ideamos",
   }
   if(html.includes('class="work-note"')){
    guides++;
-   assert.ok(html.includes("Guardar PDF"),path);
    assert.ok(!html.includes("Contanos qué necesitás y qué tenés preparado."),path);
   }
  }
@@ -810,7 +809,7 @@ test("fichas de trabajo, ejemplos rotulados y recorridos de contratación",async
   for (const [,path] of pages){
     const html=(await readFile(new URL(path+"index.html",out),"utf8")).replace(/<script\b[^>]*>[\s\S]*?<\/script>|<!-- -->/gi,"");
     if(html.includes('class="work-note"')){
-      assert.ok(html.includes("Descargar como texto editable"),path);
+      assert.ok(!html.includes("Descargar como texto editable"),path);
       assert.ok(html.includes("Completar mi ficha"),path);
       sheets.add(path);
     }
@@ -908,4 +907,11 @@ test("Rediseño reserva las capturas de escritorio para el comparador",async()=>
   const outside=main.replace(/<section id="redmix"[\s\S]*?<\/section>/,"");
   assert.doesNotMatch(outside,/media\/(?:redmix-|rediseno\/(?:almat|krk|antes|despues)|edicion\/editor\.webp)/);
   assert.doesNotMatch(outside,/portfolio\/assets\/thumbLarge-/);
+});
+
+test("las herramientas internas no ofrecen exportar archivos", async () => {
+  for (const file of ["directorio-interno/index.html", "directorio-interno/directorio.js", "seguimiento-comercial.html"]) {
+    const source = await readFile(new URL(file, out), "utf8");
+    assert.doesNotMatch(source, /\bdownload\b|createObjectURL|Descargar CSV|id="export"/i, file);
+  }
 });

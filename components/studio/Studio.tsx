@@ -271,15 +271,6 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
         } as Record<string, string>
       )[service]
     : "";
-  const report = [
-    "• " + solution,
-    detail,
-    reason || "",
-    "• " + price,
-    next,
-    "• Mis respuestas",
-    ...choices,
-  ].join("\n");
   const track = (event: string) => {
     if (navigator.doNotTrack !== "1") window.dataLayer?.push({ event, servicio: kind, origen: topic });
   };
@@ -335,11 +326,9 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
     };
   }, [topic]);
   const Footer = styled ? ResultActions : Fragment;
-  const [failed, error] = useState(false);
   function switchView(next: boolean) {
     result(next);
     if (!next) move(0);
-    error(false);
     if (next) {
       track("propuesta_inicial");
       if(onProposal){
@@ -566,7 +555,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                     Sumá un dato para cotizar. Evitá información privada.
                     <textarea maxLength={280} value={note} onChange={(e) => write(e.target.value)} rows={3} />
                   </label>
-                  <small>Se incluye en el PDF y en tu mensaje. Vos decidís si lo enviás.</small>
+                  <small>Se incluye en tu mensaje. Vos decidís si lo enviás.</small>
                 </details>
               </div>
               <details className={s.answers}>
@@ -590,7 +579,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                 <summary>{styled ? <>{topic==="salud"?<MedicalIcon name="chat" size={24}/>:<ResultIcon name="chat"/>}Editar mensaje de WhatsApp</> : "Personalizar el mensaje de WhatsApp"}</summary>
                 {topic!=="ads"&&topic!=="seo"&&<label className={s.check}><input type="checkbox" checked={reference} onChange={e=>include(e.target.checked)}/>Mencionar {referenceName} como referencia</label>}
                 <label>Tu consulta<textarea rows={6} maxLength={1500} style={{display:"block",width:"100%",padding:12,fontSize:16,color:"#171717",background:"#fff",border:"1px solid #999",borderRadius:8}} value={message} onChange={e=>setEdit({original,value:e.target.value})}/></label>
-                <small>Si cambiás la referencia o tus respuestas se vuelve a preparar la consulta. El PDF conserva las respuestas originales.</small>
+                <small>Si cambiás la referencia o tus respuestas se vuelve a preparar la consulta.</small>
               </details>
               <Footer>
               <a
@@ -608,23 +597,8 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                 <button type="button" onClick={() => switchView(false)}>
                   {styled && (topic==="salud"?<MedicalIcon name="edit" size={24}/>:<ResultIcon name="edit"/>)}Cambiar respuestas
                 </button>
-                <button
-                  type="button"
-                  onClick={async () => {
-                    try {
-                      const { saveSheet } = await import("../worksheet");
-                      await saveSheet("Recomendación de Ideamos", report);
-                      track("descarga_propuesta");
-                    } catch {
-                      error(true);
-                    }
-                  }}
-                >
-                  {styled && (topic==="salud"?<MedicalIcon name="save" size={24}/>:<ResultIcon name="save"/>)}Guardar PDF
-                </button>
               </div>
               </Footer>
-              {failed && <p role="alert">No pudimos guardar el PDF. Probá de nuevo.</p>}
             </>
           )}
         </div>

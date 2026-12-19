@@ -490,15 +490,6 @@ export default function Workshop({
       </dl>
     </div>
   ) : <Plate kind={kind} values={values} pick={pick} result={result} />;
-  const worksheet = journal
-    ? journal
-        .slice(1)
-        .map((q) => q + "\n" + (notes[q]?.trim() || "______________________________"))
-        .join("\n\n")
-    : "";
-  const documentText = [worksheet, report, snapshot && "Escenario anterior\n" + snapshot]
-    .filter(Boolean)
-    .join("\n\n");
   const invalid = /^(Revisá|Faltan datos|Usá fichas|Revisar referencia)/.test(result);
   function interaction(action: string) {
     if (navigator.doNotTrack !== "1")
@@ -610,7 +601,7 @@ export default function Workshop({
         <details className={s.journal}>
           <summary>Completar mi ficha</summary>
           <p>
-            Los datos quedan en esta página hasta que la cierres o recargues. Podés descargar una copia editable.
+            Los datos quedan en esta página hasta que la cierres o recargues.
             Evitá incluir datos privados.
           </p>
           {journal.slice(1).map((q) => (
@@ -624,34 +615,9 @@ export default function Workshop({
               />
             </label>
           ))}
-          <button
-            disabled={invalid}
-            onClick={() => {
-              const a = document.createElement("a");
-              a.href = URL.createObjectURL(
-                new Blob([journal[0] + "\n\n" + documentText], { type: "text/plain;charset=utf-8" }),
-              );
-              a.download = id + ".txt";
-              a.click();
-              setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-            }}
-          >
-            Descargar como texto editable
-          </button>
         </details>
       )}
-      <div className={s.actions}>
-        <button
-          disabled={invalid}
-          onClick={async () => {
-            const { saveSheet } = await import("./worksheet");
-            await saveSheet(journal?.[0] ?? tag, documentText);
-            interaction("pdf");
-          }}
-        >
-          Guardar PDF
-        </button>
-        {!compact && (
+      {!compact && <div className={s.actions}>
           <a
             target="_blank"
             rel="noreferrer"
@@ -686,14 +652,13 @@ export default function Workshop({
               } as Record<string, string>
             )[kind] ?? "Consultar por mi web"}
           </a>
-        )}
-      </div>
+      </div>}
     </div>
   );
   if (compact)
     return (
       <details className={s.short}>
-        <summary>{title} · Probar y descargar</summary>
+        <summary>{title} · Probar</summary>
         {controls}
       </details>
     );

@@ -9,9 +9,8 @@
   const states = {full:'Mejorada',partial:'Ajuste puntual',unknown:'Sin revisión registrada'};
   get('.tracking').hidden=false;
   let kind = '', timer;
-  const download = get('#export');
   const notice = get('#notice');
-  get('#tools').hidden = download.hidden = false;
+  get('#tools').hidden = false;
   for (const group of groups) {
     const category = document.createElement('a');
     category.href = '#' + group.id;
@@ -43,7 +42,7 @@
       note.append(badge,row.dataset.note);
       link.append(note);
       row.append(button);
-      rows.push({row,group,text,fields:[title,name,link.href,badge.textContent,row.dataset.note]});
+      rows.push({row,group,text});
     }
   }
   function filter() {
@@ -66,21 +65,11 @@
     get('#status').textContent = count ? count+' de '+rows.length+' páginas'+(kind==='ads'?' · Servicios para campañas':'') : 'No encontramos páginas con esos filtros.';
     get('#reset').hidden = !kind && !search.value && !state.value;
     get('nav').hidden = !count;
-    download.disabled = !count;
     views.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.kind===kind)));
   }
   state.onchange=filter;
   search.oninput = filter;
   views.forEach(button=>button.onclick = ()=>{kind=button.dataset.kind;filter()});
   get('#reset').onclick = ()=>{search.value='';kind='';state.value='';filter();search.focus()};
-  download.onclick = ()=>{
-    const table = [['Categoría','Página','URL','Estado','Mejora registrada'],...rows.filter(item=>!item.row.hidden).map(item=>item.fields)];
-    const data = table.map(fields=>fields.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n');
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob(['\uFEFF',data],{type:'text/csv;charset=utf-8'}));
-    link.download = 'ideamos-'+(kind||'paginas')+'.csv';
-    link.click();
-    setTimeout(()=>URL.revokeObjectURL(link.href),10000);
-  };
   filter();
 })();

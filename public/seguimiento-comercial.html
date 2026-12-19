@@ -21,8 +21,7 @@ select{color-scheme:only light}select option{color:CanvasText;background-color:C
 <section id="values"></section>
 <b id="ratio"></b>
 <output id="status"></output>
-<button id="download">Descargar historial CSV</button>
-<p>Registro manual. Solo se guardan cantidades en este navegador. Si borrás sus datos, se pierde el historial. Descargá una copia al cerrar el mes.</p>
+<p>Registro manual. Solo se guardan cantidades en este navegador. Si borrás sus datos, se pierde el historial.</p>
 </main>
 <script>
 const get=id=>document.getElementById(id)
@@ -53,7 +52,7 @@ function render(save){
  data[key()]=row
  try{if(available)localStorage.setItem(nameKey,JSON.stringify(data))}catch{available=false}
  }
- get('status').textContent=!available?'Almacenamiento bloqueado. Descargá el CSV antes de cerrar.':data[key()]?'Guardado en este navegador.':'Sin registros para esta selección.'
+ get('status').textContent=!available?'Almacenamiento bloqueado. Los datos se perderán al cerrar esta página.':data[key()]?'Guardado en este navegador.':'Sin registros para esta selección.'
 }
 function load(){
  fields.forEach((field,i)=>field.value=data[key()]?.[i]??0)
@@ -61,14 +60,5 @@ function load(){
 }
 filters.forEach(e=>e.onchange=load)
 load()
-get('download').onclick=()=>{
- const rows=Object.keys(data).sort().map(k=>[k,...data[k]].join(';'))
- const csv=['Mes;Servicio;Canal;'+titles.join(';'),...rows].join('\r\n')
- const link=document.createElement('a')
- link.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}))
- link.download='ideamos-consultas.csv'
- link.click()
- setTimeout(()=>URL.revokeObjectURL(link.href),2000)
-}
 </script>
 </html>

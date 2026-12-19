@@ -55,3 +55,7 @@
     transform: none;
   }
 }
+.kit summary{cursor:pointer;font:16px/1.5 "Gilroy ExtraBold",Arial;padding:10px 0}
+.tableWrap{overflow-x:auto;margin-top:14px}
+.tableWrap table{width:100%;border-collapse:collapse;font:15px/1.5 Arial;text-align:left}
+.tableWrap :is(td,th){min-width:112px;padding:10px;border-bottom:1px solid #8885;vertical-align:top}

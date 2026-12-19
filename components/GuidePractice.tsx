@@ -9,7 +9,7 @@ const Demo = dynamic(() => import("../app/diseno-web-industrial/[sector]/Demo"),
 });
 const sector = {
   "cotizar-corte-laser-bajo-plano": ["metalurgicas", "Probá el corte y adjuntá un plano de ejemplo"],
-  "ficha-de-obra-para-licitaciones": ["constructoras", "Elegí una obra y descargá su ficha"],
+  "ficha-de-obra-para-licitaciones": ["constructoras", "Elegí una obra y revisá su ficha"],
   "catalogo-de-repuestos-por-serie": ["fabricantes-de-maquinaria", "Identificá el repuesto por serie"],
   "portfolio-de-calculo-estructural": ["empresas-de-ingenieria", "Explorá la estructura por capas"],
   "buscador-por-codigo-industrial": ["proveedores-industriales", "Buscá AR300 o pegá tu lista de ejemplo"],

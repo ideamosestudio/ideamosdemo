@@ -119,65 +119,18 @@ export default function Instrument({ feed, index }: { feed?: Feed; index: number
 }
 export function Save({
   id,
-  title,
   feed,
   restore,
 }: {
   id: string;
-  title: string;
   feed?: Feed;
   restore: (values: string[]) => void;
 }) {
-  const [business,identify]=useState("");
   const [status, tell] = useState("");
   const [baseline, pin] = useState<Feed>();
   const key = "ideamos:lab:v1:" + id;
   return (
     <div className={s.save}>
-      <label>Nombre del proyecto para el informe (opcional)
-        <input type="text" maxLength={68} value={business} onChange={e=>identify(e.target.value)} placeholder="Ej. Tienda mayorista" style={{display:"block",background:"white",color:"#141414",border:"1px solid #888",width:"100%",padding:12,fontSize:16,borderRadius:6,marginTop:8}}/>
-      </label>
-      <button
-        type="button"
-        disabled={!feed?.report}
-        onClick={async () => {
-          try {
-            const { saveSheet } = await import("../../components/worksheet");
-            await saveSheet(
-              title,
-              [
-                business.trim()||undefined,
-                new Date().toLocaleDateString("es-AR"),
-                feed?.label,
-                feed?.value,
-                feed?.detail,
-                "",
-                "• Datos de la evaluación",
-                feed?.report,
-                ...(baseline
-                  ? [
-                      "",
-                      "• Escenario inicial para comparar",
-                      baseline.label,
-                      baseline.value,
-                      baseline.detail,
-                      baseline.report,
-                    ]
-                  : []),
-                "",
-                "• Próximo paso",
-                "Revisá los supuestos con tu equipo antes de tomar decisiones. Los cálculos son orientativos.",
-              ]
-                .filter((v) => v !== undefined)
-                .join("\n"),
-            );
-          } catch {
-            tell("No se pudo generar el informe.");
-          }
-        }}
-      >
-        Descargar informe PDF
-      </button>
       {feed?.report && ["ads", "tiempo", "tiendas"].includes(id) && (
         <div className={s.compare}>
           <button type="button" onClick={() => pin(baseline ? undefined : feed)}>
@@ -205,7 +158,7 @@ export function Save({
       )}
       {feed?.values.length !== 0 && (
         <details>
-          <summary>Guardar o recuperar en este equipo</summary>
+          <summary>Guardar o recuperar en este navegador</summary>
           <p>Los valores quedan en este navegador hasta que los borres.</p>
           {["Guardar", "Recuperar", "Borrar"].map((x, i) => (
             <button

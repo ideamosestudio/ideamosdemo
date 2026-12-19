@@ -376,7 +376,7 @@
 
 /* Misma tipografía para las acciones principales y secundarias. */
 :global(#site-root) .page[data-service=ads] :is(
- .actions a,a[download],.hiring a,.faqGrid details a,
+ .actions a,.hiring a,.faqGrid details a,
  a[href="#revisar-consulta"],a[href="#propuesta"],a[href*="wa.me"],
  header button[aria-haspopup=dialog],header dialog button,header dialog a,
  [data-review] a,
