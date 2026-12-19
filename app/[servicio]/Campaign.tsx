@@ -1,13 +1,15 @@
 "use client";
 import {useState} from "react";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
+import {useCampaign} from "./CampaignScope";
+import ServiceIcon from "../../components/ServiceIcon";
 import c from "./campaign.module.css";
 
 const frames=[
- ["Búsqueda","Panadería cerca de mí","M10 3a7 7 0 1 0 .01 14A7 7 0 0 0 10 3m5 12 6 6"],
+ ["Búsqueda","Desayunos en Palermo","M10 3a7 7 0 1 0 .01 14A7 7 0 0 0 10 3m5 12 6 6"],
  ["Patrocinado · Miga","Desayunos para oficinas","M3 5h18v14H3zM7 10h10m-10 4h6"],
  ["WhatsApp","¿Entregan en Palermo?","M5 18 3 22l6-2a9 9 0 1 0-4-2Z M8 10h8m-8 4h5"],
- ["Pedido confirmado","12 desayunos para mañana","M3 7h18v13H3zM8 7V5a4 4 0 0 1 8 0v2m-8 6 3 3 5-5"]
+ ["Pedido confirmado","20 desayunos para mañana","M3 7h18v13H3zM8 7V5a4 4 0 0 1 8 0v2m-8 6 3 3 5-5"]
 ];
 export function Story(){
  const [paused,pause]=useState(false);
@@ -28,10 +30,12 @@ const messages=[
  ["Quiero saber si me conviene","Quiero evaluar si Google Ads me conviene. ¿Podemos estimar cuántas ventas necesito para cubrir la inversión?"]
 ];
 export function ContactChoice(){
- const [choice,set]=useState(0);
+ const {choice,setChoice:set,note,business}=useCampaign()!;
  return <div className={c.contact}>
+  <p className={c.pitch}>{business?"Tu consulta · "+business+". ":"Contanos qué vendés y dónde. "}Evaluamos las búsquedas en tu zona y te proponemos un plan con estos tres puntos.</p>
+  <ul className={c.offer}>{([["chart","Inversión sugerida"],["search","Estrategia"],["brief","Honorarios"]] as const).map(([icon,label])=><li key={icon}><ServiceIcon name={icon} size={36}/>{label}</li>)}</ul>
   <div role="group" aria-label="Tu situación">{messages.map(([label],i)=><button key={label} type="button" aria-pressed={choice===i} onClick={()=>set(i)}>{label}</button>)}</div>
-  <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. "+messages[choice][1])}>Consultar por WhatsApp
+  <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. "+messages[choice][1]+note)}>Consultar por WhatsApp
    <svg aria-hidden="true" width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 17 17 3M4 3h13v13"/></svg>
   </a>
  </div>
@@ -40,38 +44,54 @@ export function ContactChoice(){
 const numberAR=new Intl.NumberFormat("es-AR",{maximumFractionDigits:2});
 const pesos=(cents:number)=>"$"+numberAR.format(cents/100);
 
-function Amount({label,value,onChange}:{label:string;value:string;onChange:(v:string)=>void}){
+function Amount({label,value,onChange,currency=true}:{currency?:boolean;label:string;value:string;onChange:(v:string)=>void}){
  const [editing,edit]=useState(false);
  return <label>{label}
-  <span><b aria-hidden="true">$</b>
-   <input type="text" inputMode="decimal" autoComplete="off"
+  <span>{currency&&<b aria-hidden="true">$</b>}
+   <input type="text" inputMode={currency?"decimal":"numeric"} autoComplete="off"
     value={editing||!value?value:numberAR.format(Number(value.replace(",",".")))}
     onFocus={e=>e.currentTarget.select()} onBlur={()=>edit(false)}
     onChange={e=>{
      const next=e.target.value.replace(/[$\s]/g,"").replace(/\.(?=\d{3}(?:\.|,|$))/g,"");
+     if(!currency&&!/^\d{0,4}$/.test(next))return;
      if(/^(?:\d{1,9}(?:[.,]\d{0,2})?)?$/.test(next)){edit(true);onChange(next);}
     }}/>
   </span>
  </label>
 }
-export function BreakEven(){
- const [spend,setSpend]=useState("90000"),[margin,setMargin]=useState("60000");
+export function BreakEven({goal}:{goal:boolean}){
+ const {spend,setSpend,margin,setMargin,note}=useCampaign()!;
+ const [orders,setOrders]=useState("5");
+ const [keep,setKeep]=useState("150000");
  const budget=Math.round(Number(spend.replace(",","."))*100);
  const unit=Math.round(Number(margin.replace(",","."))*100);
- const valid=budget>0&&unit>0;
+ const remaining=Math.round(Number(keep.replace(",","."))*100);
+ const ceiling=Number(orders)*unit-remaining;
+ const valid=unit>0&&(goal?Number(orders)>0&&keep!==""&&ceiling>0:budget>0);
  const count=valid?Math.ceil(budget/unit):0;
  const total=count*unit;
  const sales=numberAR.format(count)+(count===1?" venta":" ventas");
+ const summary=goal?
+  orders+" ventas de "+pesos(unit)+" de margen cada una. Quiero conservar "+pesos(remaining)+". Tope para publicidad y gestión "+pesos(ceiling):
+  pesos(budget)+" de pauta mensual y "+pesos(unit)+" de margen por venta. Necesito "+sales+" para cubrir la publicidad";
  return <>
   <div className={c.inputs}>
-   <Amount label="Publicidad mensual" value={spend} onChange={setSpend}/>
+   {goal?<Amount label="Ventas al mes" currency={false} value={orders} onChange={setOrders}/>:
+   <Amount label="Publicidad mensual" value={spend} onChange={setSpend}/>}
    <Amount label="Margen por venta" value={margin} onChange={setMargin}/>
+   {goal&&<Amount label="Quiero conservar al mes" value={keep} onChange={setKeep}/>}
    <small>El margen es lo que te queda por venta después de pagar el producto o prestar el servicio.</small>
   </div>
   <div className={c.receipt} role="status" aria-atomic="true">
    <div className={c.sheet}>
-    <div className={c.kicker}>Tu punto de equilibrio</div>
-    {valid?<>
+    <div className={c.kicker}>{goal?"Tope mensual para publicidad y gestión":"Tu punto de equilibrio"}</div>
+    {goal?valid?<><strong>{pesos(ceiling)}</strong>
+     <dl><div><dt>{orders} × {pesos(unit)} de margen</dt><dd>{pesos(Number(orders)*unit)}</dd></div>
+     <div><dt>Querés conservar</dt><dd>− {pesos(remaining)}</dd></div>
+     <div><dt>Disponible por venta</dt><dd>{pesos(Math.floor(ceiling/Number(orders)))}</dd></div></dl>
+     <small>Este límite supone que lográs las ventas indicadas. Para estimar un presupuesto real hay que revisar la demanda y el costo de los clics. Importes antes de impuestos.</small>
+    </>:<div>{Number(orders)&&unit&&keep!==""?"El margen total no alcanza para reservar ese importe y pagar la campaña.":"Completá las ventas, el margen y cuánto querés conservar."}</div>:
+    valid?<>
      <strong>{sales}</strong>
      <div>para cubrir la publicidad del mes</div>
      <div className={c.track} aria-hidden="true"><div style={{width:budget/total*100+"%"}}/></div>
@@ -82,6 +102,7 @@ export function BreakEven(){
      </dl>
      <small>Antes de honorarios e impuestos. Se supone el mismo margen en cada venta.</small>
     </>:<div>Ingresá un presupuesto y un margen mayores que cero.</div>}
+   {valid&&<a className={c.review+" orange-cta"} target="_blank" rel="noreferrer" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. ¿Podemos revisar esta simulación mensual en pesos? "+summary+"."+note)}>Revisar estos números con Ideamos<svg aria-hidden="true" width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 17 17 3M4 3h13v13"/></svg></a>}
    </div>
   </div>
  </>

@@ -21,7 +21,7 @@ test("las comparaciones llevan a una demo del servicio y una propuesta propia",a
   assert.ok(main.includes('data-demo="'+kind+'"'),slug);
   const panel=main.split('id="respuesta-inversion"')[1].split("</aside>")[0];
   assert.match(panel,/aria-haspopup="dialog"/);
-  assert.match(panel,/href="#propuesta-inicial"/);
+  assert.match(panel,kind==="ads"?/href="#contacto-servicio">Planificar mi campaña/:/href="#propuesta-inicial"/);
   const image = kind==="ads"?"/media/portadas/escena-ads.webp":"/media/seleccion/"+kind+".webp";
   assert.ok(panel.includes(image),slug);
   assert.ok((await stat(new URL(image.slice(1),out))).size);
@@ -77,7 +77,7 @@ test("Google Ads guía de la búsqueda a la consulta sin duplicar el informe",as
    last=main.indexOf(marker);
  }
  assert.match(main,/aria-label="Ajustes de la campaña"/);
- assert.match(main,/Estoy empezando.*Ya hago publicidad/s);
+ assert.match(main,/Tengo presupuesto.*No sé cuánto invertir.*Ya hago publicidad/s);
  assert.match(main,/Pausar secuencia/);
  assert.match(main,/Quiero empezar a anunciarme.*Ya invierto y quiero mejorar.*Quiero saber si me conviene/s);
  assert.doesNotMatch(main,/Qué revisamos en el informe mensual/);

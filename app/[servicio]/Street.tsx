@@ -1,10 +1,11 @@
 "use client";
 import {useRef,useState} from "react";
+import {useCampaign} from "./CampaignScope";
 import Bakery from "./Bakery";
 import s from "./street.module.css";
 
 export default function Street(){
- const [offer,setOffer]=useState(""),[place,setPlace]=useState("");
+ const {offer,setOffer,place,setPlace}=useCampaign()!;
  const board=useRef<HTMLDivElement>(null);
  const [paused,setPaused]=useState(false);
  const [picks,setPicks]=useState<number[]>([]);
@@ -74,7 +75,7 @@ export default function Street(){
    </div>
    <div className={s.tools}>
     <details>
-     <summary>Probá con tu negocio</summary>
+     <summary>{offer||place?"Editar mi negocio":"Probá con tu negocio"}</summary>
     <div className={s.ad}><small>Ejemplo de anuncio</small><strong>{service} en {zone}</strong>Consultá precios y disponibilidad por WhatsApp.</div>
     <div>
       <div className={s.fields}>

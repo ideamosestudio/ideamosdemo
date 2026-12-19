@@ -601,7 +601,11 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
     assert.match(main,/https:\/\/wa.me\//);
     assert.match(main,/id="ejemplo"/);
     const example=main.split('id="ejemplo"')[1].split('</section>')[0];
-    assert.equal((example.match(/aria-pressed=/g)??[]).length,3);
+    if(file.startsWith("agencia-google-ads/")){
+      assert.equal((example.match(/aria-controls="respuesta-inversion"/g)??[]).length,3);
+      assert.match(example,/Comparar costos.*Por clic.*Por venta/s);
+    }
+    assert.equal((example.match(/aria-pressed=/g)??[]).length,file.startsWith("agencia-google-ads/")?5:3);
     if(!file.startsWith("diseno-web-para-pymes/")){
       assert.match(main,/href="#prueba"/);
       assert.match(main,/id="prueba"/);

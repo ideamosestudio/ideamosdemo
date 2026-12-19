@@ -1,4 +1,5 @@
 import Studio from "../../components/studio/Studio";
+import {CampaignScope} from "./CampaignScope";
 import {ContactChoice} from "./Campaign";
 import {AdsHero,AdsOverview,AdsQuestions,Monthly} from "./Ads";
 import "../house-style.css";
@@ -63,7 +64,7 @@ export async function generateMetadata(props:Props){
 export default async function Landing(props:Props){
  const {data:d,name,path}=await getService(props);
  const pyme=d.art==="pymes";
- const Provider=pyme?PymeSelection:Fragment;
+ const Provider=pyme?PymeSelection:d.art==="ads"?CampaignScope:Fragment;
  const story=pyme?null:editorial[d.art as Service];
  const voice=story&&!["seo","ia","ads"].includes(d.art)?testimonials[story.voice]:null;
  const reading:Record<string,string[]> = {
@@ -176,7 +177,7 @@ export default async function Landing(props:Props){
    </header>}
    {pyme&&<Logos><HeroLogoTrack/></Logos>}
    <nav className={s.toc} aria-label="Accesos de la página">{d.art==="ads"?<>
-     <a href="#como-funciona">Cómo funciona</a><a href="#cuadra">Búsquedas</a><a href="#prueba">Calculadora</a><a href="#revision-campanas">Ya tengo campañas</a><a href="#preguntas">Preguntas</a><a href="#contacto-servicio">Cotizar</a>
+     <a href="#como-funciona">Cómo funciona</a><a href="#cuadra">Búsquedas</a><a href="#prueba">Calculadora</a><a href="#revision-campanas">Revisar mi campaña actual</a><a href="#preguntas">Preguntas</a><a href="#contacto-servicio">Cotizar</a>
    </>:pyme?<><a href="#presupuesto">Precios</a><a href="#proyectos">Ejemplos</a><a href="#clientes">Clientes</a><a href="#contacto-servicio">Cotizar</a></>:<>{d.art==="seo"?<a href="#prueba">Autoevaluación</a>:<a href="#proyectos">{d.art==="inmobiliarias"?"Web y sistema":"Proyectos"}</a>}<a href="#inversion">Inversión</a><a href="#propuesta">Mi propuesta</a></>}</nav>
 
    {d.art==="woocommerce"&&<><StoreBenefits/><StoreJourney/></>}
@@ -190,9 +191,7 @@ export default async function Landing(props:Props){
        <Lab art="ads"/>
        <Monthly/>
        <Report service="ads"/>
-       <More icon={<ServiceIcon name="flow"/>} label="Seguí un pedido desde el clic hasta el cobro">
-         <Workshop layout={workshopStyle.sheet} id="ads"/>
-       </More>
+
        <CampaignReview/>
      </>:<>{blocks.decision}{blocks.lab}{d.art!=="seo"&&blocks.work}<More icon={<MedicalIcon name="list" size={34}/>} label="Cómo trabajamos">
        {order.map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}
@@ -215,7 +214,7 @@ export default async function Landing(props:Props){
     {d.art==="ads"?<div className={ads.outro}>
      <div>
       <span>Hablemos de tu campaña</span>
-      <h2>¿En qué situación estás?</h2>
+      <h2>Descubramos cuánto te conviene invertir.</h2>
       <ContactChoice/>
      </div>
      <BakeryFront/>

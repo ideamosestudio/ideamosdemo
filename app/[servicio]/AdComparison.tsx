@@ -15,6 +15,7 @@ type Props={scope:string;cost:string;compare:string;action:string;extra:ReactNod
 export default function AdComparison({scope,cost,compare,action,extra}:Props){
   const [index,select]=useState(0);
   const view=views[index];
+  const [perSale,showSales]=useState(true);
 
 
   return <section id="ejemplo" className={s.board} data-ad-comparison="">
@@ -25,6 +26,21 @@ export default function AdComparison({scope,cost,compare,action,extra}:Props){
       <input className={s.slider} type="range" min="0" max="2" step="1" value={index} aria-label="Ajustes de la campaña" aria-valuetext={view.label} onChange={e=>select(+e.target.value)}/>
       <div role="group" aria-label="Comparar resultados" className={s.stops}>
         {views.map(({label},i)=><button type="button" key={label} aria-controls="respuesta-inversion" aria-pressed={i===index} onClick={()=>select(i)}>{label}</button>)}
+      </div>
+      <div className={s.price}>
+        <h3>¿El clic más barato te conviene?</h3>
+        <div role="group" aria-label="Comparar costos">
+          {["Por clic","Por venta"].map((label,i)=><button type="button" key={label} aria-pressed={perSale===!!i} onClick={()=>showSales(!!i)}>{label}</button>)}
+        </div>
+        {[[300,100],[900,20]].map(([cost,clicks])=>{
+          const value=perSale?cost*clicks:cost;
+          return <div key={cost} className={s.row}>
+            <span>{money(cost)} × {clicks} clics</span>
+            <i aria-hidden="true"><i style={{width:value/(perSale?30000:900)*100+"%"}}/></i>
+            <b>{money(value)}</b>
+          </div>
+        })}
+        <small aria-live="polite">{perSale?"Con un pedido por grupo, el clic de $900 cuesta el triple y ahorra $12.000 por venta.":"Supongamos que cada grupo genera un pedido. Compará ahora el costo por venta."}</small>
       </div>
     </div>
     <div className={s.result} id="respuesta-inversion">
@@ -45,7 +61,7 @@ export default function AdComparison({scope,cost,compare,action,extra}:Props){
         <p>{cost}</p><p>{compare}</p>{extra}
       </details>
       <div className={s.actions}>
-        <a href="#propuesta-inicial">{action}</a>
+        <a href="#contacto-servicio">{action}</a>
         <button type="button" aria-haspopup="dialog" onClick={()=>document.querySelector<HTMLDialogElement>('header dialog[data-demo="ads"]')?.showModal()}>Explorar anuncio
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
         </button>

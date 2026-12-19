@@ -10,11 +10,14 @@ test("El directorio ofrece diez proyectos con imágenes disponibles",async()=>{
  assert.equal(images.length,10);
  for(const [,url] of images)await access(new URL("../out/"+url.slice(url.indexOf("portfolio/")),import.meta.url));
 });
-test("El simulador de pauta tiene una sola consulta con sus resultados",async()=>{
+test("El simulador de pauta tiene una consulta por modo con sus resultados",async()=>{
  const html=await page("agencia-google-ads");
  const lab=html.split('id="prueba"')[1].split("</section>")[0];
- assert.equal((lab.match(/wa.me\//g)||[]).length,1);
- assert.match(decodeURIComponent(lab.match(/href="(https:\/\/wa.me[^"]+)"/)[1]),/Ventas estimadas/);
+ const links=[...lab.matchAll(/href="(https:\/\/wa.me[^"]+)"/g)].map(match=>decodeURIComponent(match[1]));
+ assert.equal(links.length,2);
+ assert.match(links[0],/Necesito 2 ventas para cubrir la publicidad/);
+ assert.match(links[1],/Ventas estimadas/);
+ assert.equal((lab.match(/hidden=""/g)??[]).length>0,true);
  assert.match(lab,/Ajustar costos y cierre/);
 });
 

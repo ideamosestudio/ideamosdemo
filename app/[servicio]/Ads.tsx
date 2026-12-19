@@ -1,3 +1,4 @@
+import {LocalExample} from "./CampaignScope";
 import {Story} from "./Campaign";
 import Street from "./Street";
 import c from "./campaign.module.css";
@@ -16,8 +17,8 @@ export function AdsHero(){
       <div>
         <h1><span className={a.tag}>Agencia de Google Ads</span>Que te encuentren <span>cuando te buscan.</span></h1>
         <p>Podés tener la mejor vidriera de la cuadra. Si nadie pasa por la puerta, ¿quién entra?</p>
-        <p>Google Ads te permite anunciar tu negocio cuando alguien busca lo que vendés. En Ideamos armamos la campaña y medimos qué consultas terminan en ventas.</p>
-        <div className={a.actions}><a href="#contacto-servicio">Planificar mi campaña</a><a href="#prueba">Calcular mi inversión</a></div>
+        <p>Con Google Ads aparecés cuando buscan lo que vendés. En Ideamos gestionamos los anuncios y medimos qué consultas terminan en ventas.</p>
+        <div className={a.actions}><a href="#contacto-servicio">Planificar mi campaña</a><a href="#prueba">Calcular cuántas ventas necesito</a></div>
       </div>
       <div className={a.window}>
         <Story/>
@@ -65,13 +66,6 @@ function AdsBasics(){
 
 export function AdsOverview(){
   return <>
-    <div className={c.benefits}>
-      {([
-       ["search","Más visibilidad","Aparecé cuando buscan lo que vendés."],
-       ["flow","Más oportunidades","Recibí pedidos de gente de tu zona."],
-       ["chart","Mayor control","Medí cuánto te cuesta cada venta."]
-      ] as const).map(([icon,title,copy])=><div key={title}><ServiceIcon name={icon} size={40}/><div><strong>{title}</strong>{copy}</div></div>)}
-    </div>
     <AdsBasics/>
     <Street/>
     <section className={a.service} id="gestion">
@@ -80,24 +74,24 @@ export function AdsOverview(){
         <div>
           <span className={a.tag}>Gestión de campañas</span>
           <h2>¿Qué hacemos con tu presupuesto?</h2>
-          <p>Imaginá que tu panadería de Palermo quiere vender desayunos para oficinas. Así decidimos en qué anuncios invertir.</p>
+          <p><LocalExample step={0}>Imaginá que tu panadería de Palermo quiere vender desayunos para oficinas. Así decidimos en qué anuncios invertir.</LocalExample></p>
         </div>
       </div>
       <div className={a.decisions} id="gestion-pasos">
         <div>
           <div className={a.stepMark}><ServiceIcon name="filter" size={45}/></div>
           <h3>Filtramos búsquedas</h3>
-          <p>Si vendés desayunos, excluimos “curso” para que tu presupuesto llegue a quienes quieren comprar.</p>
+          <p><LocalExample step={1}>Si vendés desayunos, excluimos “curso” para que tu presupuesto llegue a quienes quieren comprar.</LocalExample></p>
         </div>
         <div>
           <div className={a.stepMark}><ServiceIcon name="phone" size={45}/></div>
           <h3>Facilitamos el pedido</h3>
-          <p>Mostramos el menú, los precios y las zonas de entrega para que la oficina pida por WhatsApp.</p>
+          <p><LocalExample step={2}>Mostramos el menú, los precios y las zonas de entrega para que la oficina pida por WhatsApp.</LocalExample></p>
         </div>
         <div>
           <div className={a.stepMark}><ServiceIcon name="chart" size={45}/></div>
           <h3>Medimos cada venta</h3>
-          <p>Comparamos el costo de conseguir cada pedido con el margen que te deja para ajustar la inversión.</p>
+          <p><LocalExample step={3}>Comparamos el costo de conseguir cada pedido con el margen que te deja para ajustar la inversión.</LocalExample></p>
         </div>
       </div>
     </section>
@@ -141,7 +135,7 @@ export function AdsQuestions({faq}:{faq:[string,string][]}){
         </div>)}
         <aside className={a.hiring} aria-label="Guía de contratación">
           <h3>Antes de firmar</h3>
-          <p>Pedí los costos por separado, conservá el acceso de administrador a tu cuenta y acordá cómo van a comprobar qué consultas se convirtieron en ventas.</p>
+          <p>Pedí los costos por separado, conservá el acceso a tu cuenta y acordá cómo medir las ventas.</p>
           <a href={path+"/herramientas/#ads"}>Probar otros escenarios de inversión</a>
         </aside>
       </div>

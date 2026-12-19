@@ -1,4 +1,5 @@
 "use client";
+import {useCampaign} from "./CampaignScope";
 import {BreakEven} from "./Campaign";
 import ctaStyle from "./campaign.module.css";
 import ServiceIcon from "../../components/ServiceIcon";
@@ -7,7 +8,7 @@ import {Resources} from "./CampaignPanels";
 import panels from "./campaignPanels.module.css";
 import Decision from "./Decision";
 import type {Channel} from "../herramientas/Instrument";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
 import ContactLeadForm from "../../components/ContactLeadForm";
 import { Calendar, SeoCheck } from "./Scenes";
@@ -76,11 +77,22 @@ const scenarios = {
 };
 export function Calculator({ kind,send,initial, campaign=false }: { campaign?:boolean; kind: keyof typeof scenarios } & Channel) {
   const config = scenarios[kind];
-  const [values, set] = useState(() => initial?.slice(0,4)??config.initial.map(String));
+  const scope=useCampaign();
+  const [raw, saveValues] = useState(() => initial?.slice(0,4)??config.initial.map(String));
+  const values=useMemo(()=>campaign&&scope?[scope.spend.replace(",","."),...raw.slice(1)]:raw,[campaign,scope,raw]);
+  function set(next:string[]){
+    saveValues(next);
+    if(campaign)scope?.setSpend(next[0]);
+  }
   const [list,b,c,d]=values.map(Number);
   const [cut,discount]=useState("0")
   const a=kind==="woocommerce"?list*(1-Number(cut)/100):list
-  const [extra, change] = useState(initial?.slice(4,6)??(kind === "ads" ? ["80000", "25"] : ["0", "0"]));
+  const [costs, saveCosts] = useState(initial?.slice(4,6)??(kind === "ads" ? ["80000", "25"] : ["0", "0"]));
+  const extra=useMemo(()=>campaign&&scope?[scope.margin.replace(",","."),costs[1]]:costs,[campaign,scope,costs]);
+  function change(next:string[]){
+    saveCosts(next);
+    if(campaign)scope?.setMargin(next[0]);
+  }
   const [fees,setFees]=useState(initial?.[6]??"0");
   const management=kind==="ads"?Number(fees):0;
   const [x, y] = extra.map(Number);
@@ -340,7 +352,7 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
             "?text=" +
             encodeURIComponent(
               "Hola, Ideamos. Quisiera evaluar este escenario de " +
-                config.tag.toLowerCase() +
+                config.tag.toLowerCase() + (campaign?scope?.note??"":"") +
                 ". " +
                 config.fields.map((label, i) => label + " " + values[i]).join(" · ") +
                 (kind==="woocommerce"?" · Descuento "+cut+"%":kind==="ads"?" · Honorarios "+money(management)+" · Ventas estimadas "+num(sales)+" · Saldo estimado "+money(sales*x-a-management):"") + (kind === "ia" ? "" : " · " + more.map((label, i) => label + " " + extra[i]).join(" · ")),
@@ -349,7 +361,7 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
           target="_blank"
           rel="noreferrer"
         >
-          {campaign?"Consultar por WhatsApp":kind==="ads"?"Compartir esta simulación por WhatsApp":"Consultar con estos valores"}
+          {campaign?"Revisar estos números con Ideamos":kind==="ads"?"Compartir esta simulación por WhatsApp":"Consultar con estos valores"}
         </a>
       )}
       </div>
@@ -745,7 +757,8 @@ const briefs = {
 };
 type Kind = keyof typeof tools;
 export function Lab({ art }: { art: string }) {
-  const [advanced,setAdvanced]=useState(false);
+  const [mode,setMode]=useState(0);
+  const advanced=mode===2,goal=mode===1;
   const kind = art as Kind;
   const tool = tools[kind];
   const story = editorial[kind];
@@ -772,14 +785,14 @@ export function Lab({ art }: { art: string }) {
       <div className={p.wrap}>
         <div className={s.introAds}>
           <p id="campana" className={p.label}>Simulación de campaña · ARS</p>
-          <h2>{advanced?"¿Te conviene":"¿Cuántas ventas"} <em>{advanced?"la inversión?":"necesitás?"}</em></h2>
+          <h2>{advanced?"¿Te conviene":goal?"¿Cuánto podés":"¿Cuántas ventas"} <em>{advanced?"la inversión?":goal?"invertir?":"necesitás?"}</em></h2>
           <div className={ctaStyle.modes} role="group" aria-label="Tipo de cálculo">
-            <button type="button" aria-pressed={!advanced} onClick={()=>setAdvanced(false)}>Estoy empezando</button>
-            <button type="button" aria-pressed={advanced} onClick={()=>setAdvanced(true)}>Ya hago publicidad</button>
+            {["Tengo presupuesto","No sé cuánto invertir","Ya hago publicidad"].map((label,i)=>
+              <button type="button" key={label} aria-pressed={mode===i} onClick={()=>setMode(i)}>{label}</button>)}
           </div>
-          <p hidden={!advanced}>Miga · Zona y oferta. Con 6 ventas, son $15.000 de pauta por pedido. Probá tus datos en «Ajustar costos y cierre».</p>
+          <p hidden={!advanced}>Miga · Con 6 ventas, son $15.000 de pauta por pedido. Probá tus datos en «Ajustar costos y cierre».</p>
         </div>
-        <div className={ctaStyle.mode} hidden={advanced}><BreakEven/></div>
+        {!advanced&&<div className={ctaStyle.mode}><BreakEven goal={goal}/></div>}
         <div className={ctaStyle.mode} hidden={!advanced}>
          <Calculator kind="ads" campaign initial={["90000","750","20","50","60000","50","0"]}/>
         </div>
@@ -829,8 +842,10 @@ export function Brief({ art, name }: { art: string; name: string }) {
     "Este trimestre",
     "Tengo una fecha definida",
   ];
-  const [business, setBusiness] = useState(""),
+  const profile=useCampaign();
+  const [editedBusiness, setBusiness] = useState<string>(),
     [budget, setBudget] = useState("");
+  const business=editedBusiness??profile?.business??"";
   const [done, mark] = useState<number[]>([]);
   function answer(i: number, set: (v: number) => void) {
     return (value: number) => {

@@ -1,3 +1,5 @@
+import Workshop from "../../components/Workshop";
+import workshopStyle from "../../components/workshop-service.module.css";
 import s from "./report.module.css";
 
 export default function Report({ service }: { service: "seo" | "ads" }) {
@@ -83,6 +85,7 @@ function CampaignReport() {
           Revisaríamos por qué 12 consultas llegaron de otras zonas y probaríamos mencionar los barrios de entrega en el título del anuncio.
         </div>
       </div>
+      <Workshop layout={workshopStyle.sheet} id="ads"/>
     </details>
   );
 }

@@ -498,3 +498,32 @@
  .page .guide span{margin-top:55px}
  .page .hiring{padding-left:14px}
 }
+
+@media(prefers-reduced-motion:no-preference){
+ .hero .scene{animation:focusStore 4.8s cubic-bezier(.22,.64,.29,1) both;transform-origin:78% 60%}
+ .hero:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(105deg,transparent 55%,#ffd29324 66%,transparent 74%);animation:reflex 4.6s ease-out both;pointer-events:none}
+}
+@keyframes focusStore{from{transform:scale(1.047);filter:brightness(.82)}to{transform:scale(1);filter:brightness(1)}}
+@keyframes reflex{0%{opacity:0;transform:translateX(-20%)}35%{opacity:1}100%{opacity:0;transform:translateX(24%)}}
+.page .decisions p,.page .bakery p{overflow-wrap:anywhere}
+@media(max-width:600px){
+ .hero .layout{padding:68px 0 18px;width:90%}
+ .page .hero h1{margin:13px 0;font-size:8.2vw}
+ .page .hero h1+p{font-size:18px}
+ .page .hero p{font-size:15px;line-height:1.4;margin:10px auto 0}
+ .page .hero .actions{margin-top:17px;gap:1px}
+ .hero .window{height:265px;padding-top:12px}
+ .hero .scene{height:325px;object-position:84% center}
+}
+:global(#site-root) .page[data-service=ads] aside[id=inversion]{padding-block:clamp(44px,5vw,80px)}
+@media(max-width:880px){
+ .page .guide{min-height:0;padding:18px 16px 18px 31%;gap:6px}
+ .page .guide img{width:42%;height:100%;object-position:40% center;mask-image:linear-gradient(90deg,#000 34%,transparent)}
+ .guide span{margin:0;font-size:10px}
+ .guide strong{font-size:18px}
+ .guide b{font-size:14px}
+ .page .outro>svg{max-width:220px}
+ .page .hiring{padding-block:18px}
+ .page .topic summary{padding-block:14px}
+ .page .groups{gap:24px}
+}
