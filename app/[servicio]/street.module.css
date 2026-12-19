@@ -1,46 +1,16 @@
-:global(#site-root) .street{overflow:clip;background:radial-gradient(ellipse at 24% 56%,#cddfe2,transparent 50%),linear-gradient(105deg,#e6eff1,#f8faf8);color:#182527;padding:clamp(64px,7vw,120px) 0;scroll-margin-top:86px;overflow-wrap:anywhere}
-.street .spread{display:grid;grid-template-columns:45% 44%;gap:36px 11%;width:min(86%,1230px);margin:auto;font:16px/1.5 Arial,sans-serif;align-items:start}
-.spread>div{min-width:0}
-.street .kicker,.street .ad small,.street .progress{font:800 12px/1.4 var(--face);text-transform:uppercase;letter-spacing:.12em;color:#844017}
-.street .spread h2,.street .spread h3{font:800 clamp(40px,4.2vw,70px)/1.02 var(--face);letter-spacing:-.045em;margin:20px 0 24px;color:inherit;text-wrap:balance}
-.street .spread h3{font-size:clamp(29px,2.6vw,44px);margin-bottom:12px}
-.street .spread p{font:17px/1.55 Arial;color:#384849;margin:0 0 18px}
 .fields{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:end}
 .fields label{font:800 16px/1.3 var(--face);min-width:0}
 .street .fields input{background:white;border:1px solid #728485;border-radius:6px;padding:13px 12px;display:block;width:100%;margin-top:9px;color:#172629;font:16px/1.4 Arial;color-scheme:light}
-.block{position:relative;margin:18px -22% -6px}
-
 .ad{margin:20px 0 8px;padding:0 0 0 18px;color:#314242;border-left:3px solid #ee6d1b}
-.ad strong,.feedback strong,.street output{display:block;color:#132124;font:800 22px/1.2 var(--face);margin:7px 0}
-.game{align-self:center;position:relative}
-.progress{display:flex;justify-content:space-between;border-bottom:1px solid #c8d3cf;padding-bottom:16px}
-.street .game>button,.street summary{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:14px;border:0;border-bottom:1px solid #b2c2c3;color:inherit;width:100%;padding:16px 0;background:none;font:800 17px/1.32 var(--face);cursor:pointer;white-space:normal}
 .street .game button span:not(.index){flex:1}
-.game button svg{flex:none;color:#526766}
-.game button small{display:block;font:15px/1.45 Arial;color:#394846;margin-top:6px}
 .game button b{border:1px solid #788785;flex:none;border-radius:50%;width:25px;height:25px;display:grid;place-items:center}
 .game button[aria-pressed=true] b{background:#ff812f;color:black;border-color:#ff812f}
 .street .game>button:enabled:hover,.street .game>button[aria-pressed=true],.street summary:hover{color:#a63b00}
-.street .game>button:disabled{color:#626b6a;cursor:default}
-.feedback{color:#405452;margin:20px 0 0;font-size:15px}
-.feedback button{display:block;color:#973800;text-decoration:underline;background:none;border:none;padding:12px 0;cursor:pointer;font:inherit}
 .street summary::-webkit-details-marker{display:none}
 .street summary::after{content:"+";color:#aa4200;font-size:24px}
 .street details[open] summary::after{content:"−"}
 .street details .fields,.street output{margin:18px 0}
-.plan{margin-top:28px}
-.street .plan>a{justify-self:center;background:#1b292b;color:white;font:800 16px/1.3 var(--face);padding:16px 24px;border-radius:30px;text-align:center}
 .street :focus-visible{outline:3px solid #a24200;outline-offset:4px}
-@media(prefers-reduced-motion:no-preference){.game button b,.plan a{transition:background .2s,transform .2s}.game button[aria-pressed=true] b,.plan a:hover{transform:scale(1.04)}.feedback strong,.game button small{animation:show .28s ease-out}@keyframes show{from{opacity:0;transform:translateY(5px)}}}
-@media(max-width:850px){
-.street .spread{grid-template-columns:100%;gap:28px;width:90%}
-.plan{width:100%}
-:global(#site-root) .street .spread :is(h2,h3,p,summary,button,label,.ad,.feedback,button span){text-align:left!important;max-width:100%!important}
-.street .fields{grid-template-columns:1fr;gap:12px}
-.street .spread h2{font-size:clamp(34px,9vw,48px)}
-.street .game>button{font-size:16px;gap:10px}
-.street .game{padding:22px 0 0}.block{margin-inline:-15%}
-}
 .street .block .pin{position:absolute;top:54%;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;min-height:44px;height:44px;padding:0;border:2px solid white;border-radius:50%;background:#132324;color:white;font:800 17px var(--face);box-shadow:0 4px 12px #121b2255;cursor:pointer}
 .pin:nth-of-type(1){left:22%}
 .pin:nth-of-type(2){left:36%}
@@ -49,14 +19,6 @@
 .pin:nth-of-type(5){left:78%}
 .street .block .pin:is(:hover,[aria-pressed=true]),.street .game button[aria-pressed=true] .index{background:#ff7929;color:#151515}
 .street .game .index{border-radius:50%;display:grid;place-items:center;width:26px;height:26px;background:#d6e3e3;color:#1a2f31;font:800 14px var(--face)}
-.intent{margin-top:16px;font:16px/1.45 Arial}
-.intent b{display:block;font:800 18px var(--face);margin-bottom:5px}
-.edit h4{font:800 20px var(--face);margin:24px 0 14px}
-@media(prefers-reduced-motion:no-preference){
- .block .pin{transition:background .25s,box-shadow .25s}
- .block .pin[aria-pressed=true]{animation:locate .6s ease-out}
- @keyframes locate{from{box-shadow:0 0 0 0 #ff742899}to{box-shadow:0 0 0 22px transparent}}
-}
 .street .counter{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px 12px;padding:14px 0 12px;border-bottom:1px solid #95a9aa}
 .street .counter span{font:800 20px/1.15 var(--face)}
 .street .counter small{font:14px Arial;color:#354949}
@@ -64,4 +26,74 @@
 .street .counter .pause{width:40px;min-height:40px;justify-content:center;border-radius:50%;border:1px solid #9eb2b5;background:transparent;color:#243638;padding:0;cursor:pointer}
 .street .counter .pause:hover{background:white}
 @media(prefers-reduced-motion:reduce){.street .counter .pause{display:none}}
-@media(max-width:500px){.street .counter{display:grid;grid-template-columns:1fr auto;gap:2px 8px}.counter .pause{grid-column:2;grid-row:1/3}}
+:global(#site-root) .street{overflow:clip;background:radial-gradient(ellipse at 24% 56%,#cddfe2,transparent 50%),linear-gradient(105deg,#e6eff1,#f8faf8);color:#182527;padding:clamp(36px,6vw,96px) 0;overflow-wrap:anywhere}
+.spread{width:min(86%,1230px);margin:auto;font:16px/1.45 Arial,sans-serif}
+.board,.tools{display:grid;grid-template-columns:45% 45%;column-gap:10%;align-items:center}
+.board{scroll-margin-top:84px}
+:global(#site-root) .street .board h2{font:800 clamp(36px,3.5vw,55px)/1.04 var(--face);letter-spacing:-.045em;color:inherit;margin:0;text-wrap:balance}
+.stage{grid-column:1;align-self:start}
+.block{position:relative;margin:15px -21% 0}
+.game{grid-column:2;grid-row:1/3;position:relative}
+.progress,.street .game>button,.street summary{display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-bottom:1px solid #acbebf;width:100%;text-align:left}
+.street .progress h3{font:800 clamp(21px,1.9vw,30px)/1.1 var(--face);margin:0;letter-spacing:-.03em}
+.street .progress button,.street .tools a{color:#83401c;font:800 15px var(--face);padding:0;border:none;background:none;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.progress button:disabled{opacity:.5;cursor:default}
+.street .game>button,.street summary{padding:12px 0;color:inherit;background:none;font:800 17px/1.25 var(--face);cursor:pointer;white-space:normal;min-height:46px}
+.feedback{min-height:3em;color:#394849;padding-top:15px;font:16px/1.45 Arial}
+.feedback strong{font:800 17px/1.3 var(--face);color:#142323}
+.street .counter{padding:7px 0;min-height:50px;border:0}
+.tools{border-top:1px solid #a6bbbb;margin-top:24px;align-items:start}
+.street .tools summary{border:0;justify-content:flex-start;width:fit-content}
+.street .tools a{justify-self:end;margin-right:24px;min-height:54px;color:#23393c}
+.ad small{font:800 11px var(--face);text-transform:uppercase;letter-spacing:.12em;color:#893c0d}
+.ad strong{display:block;font:800 20px var(--face);margin:5px 0}
+.street .tools .apply{border:none;background:#172728;color:white;border-radius:26px;padding:12px 22px}
+@media(min-width:851px) and (max-height:740px){
+ :global(#site-root) .street{padding:16px 0 10px;scroll-margin-top:70px}
+ :global(#site-root) .street .board h2{font-size:clamp(29px,2.6vw,37px)!important;line-height:1.04!important;margin:0!important;text-wrap:initial}
+ .block{margin:10px auto 0;width:min(138%,110svh);left:50%;transform:translateX(-50%)}
+ .street .game>button{padding-block:9px}
+ .tools{margin-top:8px}
+}
+@media(max-width:850px){
+ .spread{width:90%;max-width:560px}
+ .board{display:block}
+ :global(#site-root) .street .board h2{font-size:clamp(24px,6.7vw,36px)!important;margin:0 0 8px!important;line-height:1.04!important}
+ :global(#site-root) .street{padding:20px 0;scroll-margin-top:68px}
+ .block{width:min(130%,52svh);min-width:min(350px,130%);left:50%;transform:translateX(-50%);margin:0}
+ .stage{position:sticky;top:64px;z-index:2;background:linear-gradient(110deg,#dcebee,#edf4f4);margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);border-bottom:1px solid #b2c5c5}
+ .street .counter{min-height:42px;padding:2px 0;gap:6px}
+ .street .counter span{font-size:16px}
+ .street .counter small{font-size:12px}
+ .street .counter .pause{width:36px;min-height:36px;height:36px}
+ .street .game>button{font-size:15px;gap:9px;padding:7px 0;min-height:44px;scroll-margin-top:calc(64px + 24svh + 50px)}
+ .street .progress h3{font-size:19px}
+ .street .feedback{font-size:15px;padding-top:10px}
+ .street .tools{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+ .street .tools :is(summary,a){font-size:14px}
+ .street .fields{grid-template-columns:1fr}
+ :global(#site-root) .street .spread :is(h2,h3,button,summary,label,.ad,.feedback,button span){text-align:left!important;max-width:100%!important}
+}
+@media(max-width:355px){.street .counter small{font-size:0}.street .counter span{font-size:16px}}
+@media(max-height:460px){.stage{position:static}}
+@media(max-width:600px){
+ .street .game>button{padding-right:52px}
+ .street .game>button b{display:none}
+ .street .game>button[aria-pressed=true] .index{box-shadow:0 0 0 2px #fff,0 0 0 3px #a63b00}
+ .street .feedback{padding-right:52px}
+ .street .counter small{font-size:0}
+ .street .tools a{margin-right:52px}
+}
+@media(max-width:360px){
+ :global(#site-root) .street .progress h3{font-size:17px!important}
+ .street .game>button{font-size:14px;padding-block:4px}
+}
+@media(max-width:600px){
+ .street .feedback{min-height:76px}
+}
+@media(max-width:360px) and (max-height:610px){
+ .street .feedback{font-size:14px;line-height:1.3;padding-top:5px;min-height:42px}
+ .street .feedback strong{font-size:14px}
+ .street .block{width:110%;min-width:320px}
+ .street .game>button{padding-right:38px}
+}
