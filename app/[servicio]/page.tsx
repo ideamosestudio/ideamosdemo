@@ -1,4 +1,3 @@
-import Studio from "../../components/studio/Studio";
 import {CampaignScope} from "./CampaignScope";
 import {ContactChoice} from "./Campaign";
 import {AdsHero,AdsOverview,AdsQuestions,Monthly} from "./Ads";
@@ -222,10 +221,6 @@ export default async function Landing(props:Props){
     </div>:<div className={s.heading}><div><h2>{pyme?<>Vos ocupate de tu negocio. <em>Nosotros, de que te conozcan.</em></>:d.close}</h2><p>{nextStep}</p></div>{pyme?<PymeContact/>:<a className={s.cta} href={contact}>Consultar por WhatsApp</a>}</div>}
     <nav aria-label="Servicios relacionados">{related.map(item=><a key={item.slug} href={base+"/"+item.slug+"/"}>{item.title} {item.accent}</a>)}</nav>
    </div></section>
-   {d.art==="ads"&&<>
-    <More icon={<ServiceIcon name="brief"/>} label="Prefiero armar un presupuesto paso a paso"><Studio topic="ads" editorial/></More>
-    <More icon={<ServiceIcon name="flow"/>} label="Personalizar mi mensaje o consultar por email"><Brief art={d.art} name={name}/></More>
-   </>}
   </main></Provider>
   <SharedFooter/>
  </>;

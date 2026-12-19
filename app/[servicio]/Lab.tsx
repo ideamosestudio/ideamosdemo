@@ -1,5 +1,6 @@
 "use client";
 import {useCampaign} from "./CampaignScope";
+import Studio from "../../components/studio/Studio";
 import {BreakEven} from "./Campaign";
 import ctaStyle from "./campaign.module.css";
 import ServiceIcon from "../../components/ServiceIcon";
@@ -797,6 +798,7 @@ export function Lab({ art }: { art: string }) {
          <Calculator kind="ads" campaign initial={["90000","750","20","50","60000","50","0"]}/>
         </div>
       </div>
+      <Studio topic="ads" editorial compact/>
     </section>
   );
   return (

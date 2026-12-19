@@ -133,7 +133,8 @@ const commercialCopy:Record<string,[string,string]>={
 };
 const isDemo = (id: string) =>
   id.includes("demo") || ["aurea-propiedades", "ideamos-inmobiliarias-app"].includes(id);
-export default function Studio({ topic, context = topic, selectedPlan, onProposal, editorial=false }: {
+export default function Studio({ topic, context = topic, selectedPlan, onProposal, editorial=false, compact=false }: {
+  compact?:boolean;
   editorial?:boolean;
   topic: string; context?: string; selectedPlan?: number|null;
   onProposal?: (index:number|null,summary:string)=>void;
@@ -343,9 +344,30 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
       dialog.current?.querySelector<HTMLElement>("h2")?.focus();
     });
   }
+  const launch = <button
+            type="button"
+            className={compact?s.quick:s.action}
+            aria-haspopup="dialog"
+            onClick={() => {
+              if(guided && selectedPlan!==undefined && appliedPlan.current!==selectedPlan){
+                appliedPlan.current=selectedPlan;
+                choose((selectedPlan??0)>=2?"woocommerce":"pymes");
+                setScope((selectedPlan??0)%2);
+                result(false);
+                move(0);
+                include(false);
+                setEdit(undefined);
+              }
+              track("abrir_propuesta");
+              dialog.current?.showModal();
+            }}
+          >
+            Armar mi presupuesto{compact&&" paso a paso"}
+            {topic==="ads"&&<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>}
+          </button>;
   return (
-    <div className={s.studio} data-studio={topic} data-edition={editorial||undefined} id="propuesta-inicial">
-      <div className={s.spread}>
+    <div className={s.studio} data-compact={compact||undefined} data-studio={topic} data-edition={editorial||undefined} id="propuesta-inicial">
+      {compact ? launch : <div className={s.spread}>
         <div className={s.ambient} aria-hidden="true" style={{backgroundColor:tint}}/>
         <div className={s.copy}>
           {commercialCopy[context]?<>
@@ -392,27 +414,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
             ))}
           </div>
           </>}
-          <button
-            type="button"
-            className={s.action}
-            aria-haspopup="dialog"
-            onClick={() => {
-              if(guided && selectedPlan!==undefined && appliedPlan.current!==selectedPlan){
-                appliedPlan.current=selectedPlan;
-                choose((selectedPlan??0)>=2?"woocommerce":"pymes");
-                setScope((selectedPlan??0)%2);
-                result(false);
-                move(0);
-                include(false);
-                setEdit(undefined);
-              }
-              track("abrir_propuesta");
-              dialog.current?.showModal();
-            }}
-          >
-            Armar mi presupuesto
-            {topic==="ads"&&<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>}
-          </button>
+          {launch}
           {!guided && !["ads","seo","inmobiliarias","rediseno","salud"].includes(topic) && commercialCopy[context]&&<div className={s.examples}>
             <span className={s.label}>{demo?"Demostración de Ideamos":"Ejemplo del portfolio de Ideamos"}</span>
           <div className={s.tabs} role="group" aria-label="Ver otro ejemplo">
@@ -441,7 +443,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
           />
           <span>Ampliar</span>
         </button>}
-      </div>
+      </div>}
       <dialog
         data-lenis-prevent=""
         ref={dialog}

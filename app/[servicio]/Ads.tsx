@@ -82,7 +82,7 @@ const topics=[
   {name:"Antes de empezar",icon:"search",questions:[3,5,6]}
 ] as const;
 const links=[
-  ["#propuesta-inicial","Ver qué incluye la propuesta"],
+  ["#propuesta-inicial","Armar mi presupuesto"],
   ["#simulacion","Ver el recorrido de una consulta"],
   ["#prueba","Calcular con mis números"],
   ["#propuesta","Consultar por mi cuenta"],

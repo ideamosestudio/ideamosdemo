@@ -1,5 +1,6 @@
 "use client";
-import {useState} from "react";
+import ContactLeadForm from "../../components/ContactLeadForm";
+import {useRef,useState} from "react";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import {useCampaign} from "./CampaignScope";
 
@@ -31,7 +32,9 @@ const messages=[
 ];
 export function ContactChoice(){
  const {choice,setChoice:set,note,business}=useCampaign()!;
- return <div className={c.contact}>
+ const email=useRef<HTMLDialogElement>(null);
+ const message="Hola, Ideamos. "+messages[choice][1]+note;
+ return <div className={c.contact} id="propuesta">
   <h3>¿En qué punto estás?</h3>
   {business&&<p className={c.business}>{business}</p>}
   <div role="group" aria-label="Tu situación">{messages.map(([label],i)=>
@@ -40,9 +43,18 @@ export function ContactChoice(){
       <path d="m6 12 4 4 8-9" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" strokeLinecap="round"/>
     </svg>{label}
    </button>)}</div>
-  <a className="orange-cta" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. "+messages[choice][1]+note)}>Consultar por WhatsApp
+  <div className={c.channels} id="revisar-consulta">
+  <a className="orange-cta" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar por WhatsApp
    <svg aria-hidden="true" width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 17 17 3M4 3h13v13"/></svg>
   </a>
+  <button type="button" className={c.emailLink} aria-haspopup="dialog" onClick={()=>email.current?.showModal()}>Consultar por email</button>
+  </div>
+  <dialog ref={email} className={c.emailBox} data-lenis-prevent="" aria-labelledby="email-title">
+   <button type="button" aria-label="Cerrar" className={c.closeEmail} onClick={()=>email.current?.close()}>×</button>
+   <h3 id="email-title">Consultar por email</h3>
+   <p>{messages[choice][0]}{note}</p>
+   <ContactLeadForm service="ads" context={message}/>
+  </dialog>
  </div>
 }
 

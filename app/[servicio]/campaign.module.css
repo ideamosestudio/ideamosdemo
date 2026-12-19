@@ -28,7 +28,7 @@
 :global(#site-root) .contact h3{font:800 20px/1.25 var(--face);letter-spacing:-.02em;text-align:left!important;color:#fff}
 :global(#site-root) .contact .business{margin:6px 0 0;color:#ffd1af!important;font:16px/1.4 Arial;overflow-wrap:anywhere}
 .contact>div{display:grid;margin:14px 0 32px}
-:global(#site-root) .contact button{
+:global(#site-root) .contact button[aria-pressed]{
  display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:54px;padding:14px 0;
  background:transparent;border:0;border-bottom:1px solid #ffe0c433;cursor:pointer;text-align:left!important;
  font:600 15px/1.35 "Poppins CTA",Arial!important;color:#e7dbd3;letter-spacing:0
@@ -129,3 +129,29 @@
 .daily{grid-column:1/-1;padding-top:16px;border-top:1px solid #d6c9ba}
 .daily>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font:800 17px/1.25 var(--face);margin-bottom:7px}
 .daily b{font:800 22px/1.2 var(--face);color:#a53800}
+
+.contact .channels{display:flex;align-items:center;flex-wrap:wrap;gap:8px 26px;margin:0;scroll-margin-top:115px}
+:global(#site-root) .contact .emailLink{
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+ background:none;border:0;padding:8px 0;color:#fff;text-transform:uppercase;
+ font:600 11px/1.35 "Poppins CTA",Arial!important;letter-spacing:1px;cursor:pointer;
+ text-decoration:underline;text-decoration-color:#ff862f;text-underline-offset:8px
+}
+:global(#site-root) .contact .emailLink:hover{color:#ffb16e}
+:global(#site-root) .contact .emailBox{
+ margin:auto;background:#fffaf4;color:#221d19;border:0;border-radius:22px;
+ width:min(520px,92vw);max-height:90dvh;padding:clamp(20px,4vw,34px);
+ text-align:left;overscroll-behavior:contain;box-shadow:0 22px 70px #0004
+}
+.emailBox::backdrop{background:#100b08b8;backdrop-filter:blur(5px)}
+:global(#site-root) .contact .emailBox h3{color:#221d19;font-size:26px;margin:0 34px 8px 0}
+:global(#site-root) .contact .emailBox .closeEmail{position:absolute;top:16px;right:14px;width:40px;height:40px;border:0;background:transparent;color:#742904;font:26px Arial;cursor:pointer}
+:global(#site-root) .contact .emailBox p{color:#584940!important;font:15px/1.45 Arial;margin:6px 0 16px;text-align:left}
+.emailBox form{display:grid;gap:14px}
+:global(#site-root) .emailBox form label:not(:global(.contact-honeypot)){display:grid;gap:6px;font:600 14px/1.4 "Poppins CTA",Arial;text-align:left}
+.emailBox form>div{display:grid;gap:12px}
+:global(#site-root) .emailBox form :is(input,textarea){width:100%;background:white;border:1px solid #d2c6bb;border-radius:10px;padding:10px 12px;font:16px/1.4 Arial;color:#211a17;text-align:left}
+:global(#site-root) .emailBox form button[type=submit]{border:0;border-radius:30px;background:linear-gradient(105deg,#ff6200,#c82400);color:white;min-height:48px;font:600 11px "Poppins CTA",Arial!important;text-transform:uppercase;letter-spacing:1px;cursor:pointer}
+:global(#site-root) .contact .emailBox form p{font-size:12px;margin:0}
+:global(#site-root) .emailBox form a{color:#913c00;text-decoration:underline}
+@media(max-width:600px){.contact .channels{flex-direction:column;gap:4px}}

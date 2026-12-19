@@ -695,17 +695,18 @@ test("las siete demos ofrecen una propuesta, una comparación y evidencia accesi
     const main=html.split("<main")[1].split("</main>")[0];
     const brief=main.split('id="propuesta"')[1].split("</section>")[0];
     const shop = file.startsWith("desarrollo-tiendas-woocommerce/");
-    assert.equal((brief.match(/<select/g)??[]).length,shop ? 3 : 4,file);
+    const ads=file.startsWith("agencia-google-ads/");
+    assert.equal((brief.match(/<select/g)??[]).length,ads ? 0 : shop ? 3 : 4,file);
     if (shop) {
       assert.equal((brief.match(/aria-pressed="false"/g)??[]).length,3);
       assert.match(brief,/Editar mi mensaje/);
       assert.match(brief,/Cotizar por WhatsApp/);
-    } else assert.match(brief,/Ver mensaje antes de abrir WhatsApp/);
+    } else assert.match(brief,ads?/Consultar por WhatsApp/:/Ver mensaje antes de abrir WhatsApp/);
     assert.match(main,/Inversión y plazos/);
     if(file.includes("para-medicos")) assert.doesNotMatch(main,/carrusel de logos/);
     else if(!file.startsWith("agencia-google-ads/")) assert.match(main,/carrusel de logos/);
     if(!/^(agencia-google-ads|agencia-posicionamiento-seo|automatizacion-de-procesos-con-ia)/.test(file))assert.match(main,/Testimonio de /);
-    assert.match(brief,/Prefiero consultar por email/);
+    assert.match(brief,ads?/Consultar por email/:/Prefiero consultar por email/);
     assert.match(main,/href="\/blog\//);
     assert.match(brief,/name="mensaje"/);
     for(const [,asset] of main.matchAll(/<video[^>]*?(?:poster|src)="([^"]+)"/g))await access(new URL(asset.slice(1),out));

@@ -756,3 +756,14 @@
   text-transform:uppercase!important;
   letter-spacing:1px!important;
 }
+
+:global(#site-root) .studio[data-studio=ads][data-compact]{
+ display:flex;justify-content:center;align-items:center;background:none;color:#211912;
+ width:min(90%,1230px);margin:24px auto 0;padding:0;min-height:0
+}
+:global(#site-root) .studio[data-compact] button.quick{
+ display:inline-flex;align-items:center;gap:10px;background:transparent;
+ color:#8d3506;padding:12px 0;min-height:44px;border:0;border-bottom:1px solid #ee8029;
+ border-radius:0;cursor:pointer;box-shadow:none
+}
+:global(#site-root) .studio[data-compact] button.quick:hover{color:#201914}

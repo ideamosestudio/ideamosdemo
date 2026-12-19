@@ -30,7 +30,7 @@ test("Los recorridos comerciales se limitan a las nuevas páginas",async()=>{
   }
 });
 test("El acceso rápido permite editar la consulta sin completar el cuestionario",async()=>{
-  for(const route of ["agencia-google-ads","agencia-posicionamiento-seo","diseno-web-para-medicos-y-clinicas","diseno-web-para-inmobiliarias","desarrollo-tiendas-woocommerce","desarrollo-de-sistemas-a-medida","automatizacion-de-procesos-con-ia"]){
+  for(const route of ["agencia-posicionamiento-seo","diseno-web-para-medicos-y-clinicas","diseno-web-para-inmobiliarias","desarrollo-tiendas-woocommerce","desarrollo-de-sistemas-a-medida","automatizacion-de-procesos-con-ia"]){
     const html=(await page(route)).split('id="propuesta"')[1].split("</section>")[0];
     assert.ok(html.includes('href="#revisar-consulta"')&&html.indexOf('href="#revisar-consulta"')<html.indexOf("<select"));
     assert.match(html,/<details id="revisar-consulta"/);
@@ -62,4 +62,13 @@ test("Los videos de Rediseño tienen archivos, transcripción visible y metadato
    }
  }
  assert.match(await page("casos-de-exito/redmix"),/href="[^"]*\/rediseno-web\/#redmix"/);
+});
+
+test("Ads integra el presupuesto en la calculadora y el email junto a WhatsApp",async()=>{
+ const html=await page("agencia-google-ads");
+ const lab=html.split('id="prueba"')[1].split('</section>')[0];
+ assert.match(lab,/id="propuesta-inicial"[^]*?Armar mi presupuesto/);
+ const contact=html.split('id="propuesta"')[1].split('</section>')[0];
+ assert.match(contact,/wa.me[^]*?Consultar por email[^]*?<dialog[^]*?name="mensaje"/);
+ assert.doesNotMatch(html,/Prefiero armar un presupuesto paso a paso|Personalizar mi mensaje o consultar por email/);
 });
