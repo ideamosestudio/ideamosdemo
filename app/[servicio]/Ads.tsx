@@ -63,3 +63,47 @@ export function AdsOverview(){
     </section>
   </>
 }
+
+const topics=[
+  {name:"Inversión",icon:"layers",questions:[0,2]},
+  {name:"Consultas y ventas",icon:"chart",questions:[1,4]},
+  {name:"Antes de empezar",icon:"search",questions:[3,5]}
+] as const;
+const links=[
+  ["#propuesta-inicial","Ver qué incluye la propuesta"],
+  ["#campana","Ver el recorrido de una consulta"],
+  ["#prueba","Calcular con mis números"],
+  ["#propuesta","Consultar por mi cuenta"],
+  ["#inversion","Comparar consultas y ventas"],
+  ["#gestion","Ver cómo trabajamos"]
+];
+export function AdsQuestions({faq}:{faq:[string,string][]}){
+  return <section className={a.questions} id="preguntas" aria-labelledby="ads-questions-title">
+    <div className={a.faqGrid}>
+      <div className={a.faqTitle}>
+        <span className={a.tag}>Preguntas frecuentes</span>
+        <h2 id="ads-questions-title">Inversión y resultados</h2>
+      </div>
+      <div className={a.groups}>
+        {topics.map(topic=><div className={a.topic} key={topic.name}>
+          <h3><ServiceIcon name={topic.icon} size={32}/>{topic.name}</h3>
+          {topic.questions.map(i=><details key={faq[i][0]} name="dudas" open={i===0}>
+            <summary>{faq[i][0]}<span aria-hidden="true"/></summary>
+            <div>
+              <p>{faq[i][1]}</p>
+              <a href={links[i][0]}>{links[i][1]}
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+              </a>
+            </div>
+          </details>)}
+        </div>)}
+      </div>
+      <a className={a.guide} href={path+"/blog/diseno-web-profesional/cuanto-invertir-google-ads/"}>
+        <img src={path+"/media/blog/pauta-640.webp"} loading="lazy" width="640" height="360" alt=""/>
+        <span>Guía de inversión</span>
+        <strong>Cuánto invertir en Google Ads para conseguir clientes</strong>
+        <b>Leer la guía <svg width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden="true"><path d="M3 17 16 4M4 4h12v12"/></svg></b>
+      </a>
+    </div>
+  </section>
+}

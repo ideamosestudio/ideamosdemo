@@ -1,4 +1,4 @@
-import {AdsHero,AdsOverview} from "./Ads";
+import {AdsHero,AdsOverview,AdsQuestions} from "./Ads";
 import ads from "./ads.module.css";
 import Depth from "../../components/Depth";
 import Shop from "./Shop";
@@ -188,12 +188,12 @@ export default async function Landing(props:Props){
    <More icon={d.art==="salud"?<MedicalIcon name="appointment" size={34}/>:<ServiceIcon name="flow"/>} hint={pyme?"Partí de tus fotos, redes o catálogo y descargá tu plan en PDF.":undefined} label={{pymes:"Qué necesitás para empezar",salud:"Cómo se confirma cada turno",woocommerce:"Cómo gestionar un pedido",ads:"Qué pasa después del clic",ia:"Cuándo interviene una persona",seo:"Qué página necesita cada búsqueda",inmobiliarias:"Cómo recibir pedidos de tasación",sistemas:"Probá una reserva de stock"}[d.art] || "Ver una situación real"}><Workshop layout={workshopStyle.sheet} id={d.art}/></More>
    {!pyme&&<More icon={<MedicalIcon name="chat" size={34}/>} label="Preparar mi consulta por WhatsApp" hint={d.art==="ads"?"Elegí tu objetivo y revisá el mensaje antes de enviarlo.":undefined}><Brief art={d.art} name={name}/></More>}
    <Agreement kind={d.art}/>
-      <QuestionsContainer visible={d.art==="ads"}><section data-faq-panel="" className={s.questions} id="preguntas"><div className={s.wrap}>
-    <div><p className={s.label}>Preguntas frecuentes</p><h2>{{pymes:"Tu primera web",ads:"Inversión y resultados",seo:"Plazos y seguimiento",inmobiliarias:"Portales y sincronización",salud:"Turnos y privacidad",woocommerce:"Pagos, envíos y mantenimiento",sistemas:"Implementación y soporte",ia:"Costos y supervisión"}[d.art]}</h2>
+      {d.art==="ads"?<AdsQuestions faq={d.faq}/>:<More icon={<MedicalIcon name="help" size={34}/>} label="Preguntas frecuentes"><section data-faq-panel="" className={s.questions} id="preguntas"><div className={s.wrap}>
+    <div><p className={s.label}>Preguntas frecuentes</p><h2>{{pymes:"Tu primera web",seo:"Plazos y seguimiento",inmobiliarias:"Portales y sincronización",salud:"Turnos y privacidad",woocommerce:"Pagos, envíos y mantenimiento",sistemas:"Implementación y soporte",ia:"Costos y supervisión"}[d.art]}</h2>
      {story?<Reads slug={d.slug} fallback={reading[d.art]}/>:<a href={base+parent.href}>{parent.label}</a>}
     </div>
     <div>{d.faq.map(([q,a])=><details key={q} name="dudas"><summary>{q}</summary><p>{a}</p></details>)}</div>
-   </div></section></QuestionsContainer>
+   </div></section></More>}
    <section id="contacto-servicio" className={s.end}>
     {pyme&&<img className={s.delivery} src={base+"/media/portadas/pedido-pyme.webp"}
      srcSet={base+"/media/portadas/pedido-pyme-950.webp 950w, "+base+"/media/portadas/pedido-pyme.webp 1750w"}
@@ -205,8 +205,4 @@ export default async function Landing(props:Props){
   </main></Provider>
   <SharedFooter/>
  </>;
-}
-
-function QuestionsContainer({visible,children}:{visible:boolean;children:React.ReactNode}){
-  return visible?<>{children}</>:<More icon={<MedicalIcon name="help" size={34}/>} label="Preguntas frecuentes">{children}</More>;
 }
