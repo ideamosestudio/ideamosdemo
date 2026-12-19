@@ -132,3 +132,7 @@
 }
 :global(#site-root) .sheet :is(.receiptLabel,small),:global(#site-root) .inputs small{text-align:left!important;text-wrap:pretty}
 :global(#site-root) .sheet .review{text-wrap:balance}
+
+.daily{grid-column:1/-1;padding-top:16px;border-top:1px solid #d6c9ba}
+.daily>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font:800 17px/1.25 var(--face);margin-bottom:7px}
+.daily b{font:800 22px/1.2 var(--face);color:#a53800}

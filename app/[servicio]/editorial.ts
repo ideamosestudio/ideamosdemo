@@ -68,8 +68,8 @@ export const editorial = {
     ],
     scope: "¿Qué cambia con la misma inversión?",
     compare:
-      "Si llegan búsquedas equivocadas, revisá palabras y zonas. Si llegan compradores pero abandonan al ver la oferta, probá cambiar la página antes de subir la inversión.",
-    cost: "Te detallamos cuánto cuesta gestionar la campaña y cuánto invertir en Google. Antes de activarla probamos que podamos medir las consultas.",
+      "¿Cuándo llegan los pedidos? Depende de la demanda, la competencia y tu oferta. Revisamos qué búsquedas generan consultas y cuántas terminan en ventas antes de recomendarte invertir más.",
+    cost: "Separamos la inversión en Google de los honorarios y probamos la medición antes de activar la campaña. Google revisa el anuncio. Una vez aprobado, puede empezar a mostrarse ese mismo día si hay búsquedas y gana la subasta.",
   },
   seo: {
     label: "Evaluá tu web",

@@ -40,14 +40,14 @@ function AdsBasics(){
             <img alt="" loading="lazy" decoding="async" src={path+"/media/portadas/pasos-ads.webp"} width="1440" height="480"/>
           </div>
           <h3>Alguien busca</h3>
-          <p>Una oficina busca “desayunos en Palermo”. El anuncio de la panadería puede aparecer con la etiqueta “Patrocinado”.</p>
+          <p>Con la campaña activa y el anuncio aprobado, Sol de Trigo ya puede aparecer como “Patrocinado” cuando alguien busca “desayunos en Palermo”.</p>
         </div>
         <div>
           <div className={a.object} aria-hidden="true">
             <img alt="" loading="lazy" decoding="async" src={path+"/media/portadas/pasos-ads.webp"} width="1440" height="480"/>
           </div>
           <h3>Google hace una subasta</h3>
-          <p>Para ordenar los anuncios, Google evalúa cuánto ofrecés por clic, si el anuncio responde a la búsqueda y la calidad de tu página.</p>
+          <p>En cada búsqueda, Google decide qué anuncios mostrar y en qué orden. Evalúa la oferta por clic, el anuncio y la página de destino.</p>
         </div>
         <div>
           <div className={a.object} aria-hidden="true">
@@ -102,7 +102,7 @@ export function AdsOverview(){
 const topics=[
   {name:"Inversión",icon:"layers",questions:[0,2]},
   {name:"Consultas y ventas",icon:"chart",questions:[1,4]},
-  {name:"Antes de empezar",icon:"search",questions:[3,5]}
+  {name:"Antes de empezar",icon:"search",questions:[3,5,6]}
 ] as const;
 const links=[
   ["#propuesta-inicial","Ver qué incluye la propuesta"],
@@ -110,7 +110,8 @@ const links=[
   ["#prueba","Calcular con mis números"],
   ["#propuesta","Consultar por mi cuenta"],
   ["#inversion","Comparar consultas y ventas"],
-  ["#gestion","Ver cómo trabajamos"]
+  ["#gestion","Ver cómo trabajamos"],
+  [path+"/agencia-posicionamiento-seo/","Conocer el servicio de SEO"]
 ];
 export function AdsQuestions({faq}:{faq:[string,string][]}){
   return <section className={a.questions} id="preguntas" aria-labelledby="ads-questions-title">

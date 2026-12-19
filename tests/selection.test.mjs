@@ -81,6 +81,9 @@ test("Google Ads guía de la búsqueda a la consulta sin duplicar el informe",as
  assert.match(main,/aria-label="Ajustes de la campaña"/);
  assert.match(main,/Tengo presupuesto.*No sé cuánto invertir.*Ya hago publicidad/s);
  assert.match(main,/Pausar secuencia/);
+ assert.match(main,/Presupuesto diario promedio[^]*?\$2\.960,52/);
+ assert.match(main,/¿Cuándo conviene combinar Google Ads y SEO\?/);
+ assert.match(main,/campaña activa y el anuncio aprobado/);
  assert.match(main,/Quiero empezar a anunciarme.*Ya invierto y quiero mejorar.*Quiero saber si me conviene/s);
  assert.doesNotMatch(main,/Qué revisamos en el informe mensual/);
 });

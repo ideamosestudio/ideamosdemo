@@ -88,6 +88,10 @@ export function BreakEven({goal}:{goal:boolean}){
    <Amount label="Margen por venta" value={margin} onChange={setMargin}/>
    {goal&&<Amount label="Quiero conservar al mes" value={keep} onChange={setKeep}/>}
    <small>El margen es lo que te queda por venta después de pagar el producto o prestar el servicio.</small>
+   {!goal&&budget>=31&&<div className={c.daily}>
+    <div>Presupuesto diario promedio <b>{pesos(Math.floor(budget*10/304))}</b></div>
+    <small>Dividimos la pauta mensual por 30,4. Google puede gastar más o menos según el día. Podés ajustar el presupuesto o pausar la campaña.</small>
+   </div>}
   </div>
   <div className={c.receipt} role="status" aria-atomic="true">
    <div className={c.sheet}>
