@@ -22,6 +22,7 @@ import {SharedFooter,HeroLogoTrack} from "../../components/SharedHomeSections";
 import PageStructuredData from "../../components/PageStructuredData";
 import {studies} from "../../lib/editions";
 import {Lab,Brief,ServiceEvents} from "./Lab";
+import StoreBenefits from "./StoreBenefits";
 import StoreJourney from "./StoreJourney";
 import {Compare} from "./Scenes";
 import {Edition,Reads} from "./Edition";
@@ -170,6 +171,7 @@ export default async function Landing(props:Props){
    {pyme&&<Logos><HeroLogoTrack/></Logos>}
    <nav className={s.toc} aria-label="Accesos de la página">{pyme?<><a href="#presupuesto">Precios</a><a href="#proyectos">Ejemplos</a><a href="#clientes">Clientes</a><a href="#contacto-servicio">Cotizar</a></>:<>{d.art==="ads"?<a href="#campana">Simulación</a>:<a href="#proyectos">{d.art==="inmobiliarias"?"Web y sistema":"Proyectos"}</a>}<a href="#inversion">Inversión</a><a href="#propuesta">Mi propuesta</a></>}</nav>
 
+   {d.art==="woocommerce"&&<><StoreBenefits/><StoreJourney/></>}
    {story&&story.logos.length>0&&d.art!=="ads"&&<Logos><div className={s.ribbon}>{[0,1].map(n=><div key={n}>{story.logos.map(id=><img key={id} alt="" loading="lazy" src={base+(id.includes("-")?"/media/servicios/":"/logos/")+id+".webp"}/>)}</div>)}</div></Logos>}
    {pyme?<><PymePlans/><GuidedBudget/><More icon={<ServiceIcon name="chart"/>} label="Calculá cuántas ventas cubren la inversión"><Advisor/></More>{work}<Voices/>
      <More icon={<ServiceIcon name="flow"/>} label="Cómo convertir visitas en consultas" hint="Probá cómo llegaría un pedido de presupuesto a tu WhatsApp."><Needs/>
@@ -190,7 +192,6 @@ export default async function Landing(props:Props){
          </dl>
        </div>
      </section>}
-     {d.art==="woocommerce"&&<StoreJourney/>}
      {blocks.decision}{blocks.lab}{d.art!=="ads"&&blocks.work}
      <More icon={<MedicalIcon name="list" size={34}/>} label="Cómo trabajamos">
        {order.map(key=><Fragment key={key}>{blocks[key]}</Fragment>)}

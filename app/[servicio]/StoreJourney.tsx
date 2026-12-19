@@ -49,7 +49,7 @@ export default function StoreJourney(){
     setConfirmed(false);
     setSent(false);
   }
-  return <section id="como-funciona" className={s.story} aria-labelledby="journey-title">
+  return <section id="simular-compra" className={s.story} aria-labelledby="journey-title">
     <div className={s.grid}>
       <div>
         <span className={s.label}>Una venta fuera de horario</span>

@@ -54,3 +54,12 @@ test('WooCommerce shows the buying and management journey in the initial HTML', 
   for (const text of ['Tu local, abierto las 24 horas.', 'href="#como-funciona"', 'id="como-funciona"', 'Elige del catálogo', 'envío a domicilio', 'panel de WooCommerce', 'Elegir entrega y pago']) assert.ok(html.includes(text), text);
   assert.ok(!(await read('tiendas-online/index.html')).includes('id="como-funciona"'));
 });
+
+test('WooCommerce presents six visible benefits directly after the original cover and navigation', async () => {
+  const main = (await read('desarrollo-tiendas-woocommerce/index.html')).split('<main')[1].split('</main>')[0];
+  assert.match(main, /Ver producto 360°[\s\S]*?<\/nav>\s*<section[^>]*id="como-funciona"/);
+  const benefits = main.split('id="como-funciona"')[1].split('</section>')[0];
+  assert.equal((benefits.match(/<li>/g) || []).length, 6);
+  assert.doesNotMatch(benefits, /<details/);
+  assert.match(main, /id="simular-compra"/);
+});
