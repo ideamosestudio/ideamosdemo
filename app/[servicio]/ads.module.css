@@ -670,8 +670,6 @@
 :global(#site-root) .page .terms dd{font:16px/1.5 Arial;color:#50463b;margin:9px 0 0;text-align:left!important}
 .investment{background:#f6f1ea}
 :global(#site-root) .page[data-service=ads] .investment section[id=prueba]{padding-bottom:clamp(30px,3vw,48px);background:transparent}
-.scenarios>summary{width:min(86%,1230px);margin:auto;border-top:1px solid #d9cbbb;font:800 clamp(19px,1.65vw,26px)/1.23 var(--face);letter-spacing:-.023em;padding:24px 0}
-:global(#site-root) .page .scenarios aside[id=inversion]{background:transparent;scroll-margin-top:84px;border:0;padding-top:12px}
 .page .topic img,.choices img{flex:none;object-fit:contain}
 :global(#site-root) .page .topic h3>img,:global(#site-root) .page .choices button>img{margin:0!important}
 @media(max-width:1040px){.terms dl{grid-template-columns:repeat(2,1fr)}}

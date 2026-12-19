@@ -187,10 +187,6 @@ export default async function Landing(props:Props){
        <AdsOverview/>
        <div className={ads.investment}>
         <Lab art="ads"/>
-        <details className={ads.scenarios}>
-         <summary>Compará tres campañas con la misma inversión</summary>
-         {blocks.decision}
-        </details>
        </div>
        <Monthly/>
        <Report service="ads"/>

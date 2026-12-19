@@ -599,13 +599,14 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
     assert.equal((main.match(/<h1\b/g)??[]).length,1);
     assert.ok(guides.some(page=>page.includes(new URL(canonical).pathname)),file);
     assert.match(main,/https:\/\/wa.me\//);
-    assert.match(main,/id="ejemplo"/);
-    const example=main.split('id="ejemplo"')[1].split('</section>')[0];
     if(file.startsWith("agencia-google-ads/")){
-      assert.equal((example.match(/aria-controls="respuesta-inversion"/g)??[]).length,3);
-      assert.match(example,/Comparar costos.*Por clic.*Por venta/s);
+      assert.doesNotMatch(main,/respuesta-inversion|Comparar costos/);
+      assert.match(main,/href="#informe-campana">Ver cómo contamos las ventas/);
+    }else{
+      assert.match(main,/id="ejemplo"/);
+      const example=main.split('id="ejemplo"')[1].split("</section>")[0];
+      assert.equal((example.match(/aria-pressed=/g)??[]).length,3);
     }
-    assert.equal((example.match(/aria-pressed=/g)??[]).length,file.startsWith("agencia-google-ads/")?5:3);
     if(!file.startsWith("diseno-web-para-pymes/")){
       assert.match(main,/href="#prueba"/);
       assert.match(main,/id="prueba"/);
@@ -702,7 +703,7 @@ test("las siete demos ofrecen una propuesta, una comparación y evidencia accesi
       assert.match(brief,/Editar mi mensaje/);
       assert.match(brief,/Cotizar por WhatsApp/);
     } else assert.match(brief,ads?/Quiero una propuesta por WhatsApp/:/Ver mensaje antes de abrir WhatsApp/);
-    assert.match(main,/Inversión y plazos/);
+    assert.match(main,ads?/Calculadora de inversión.*Desde el segundo mes/s:/Inversión y plazos/);
     if(file.includes("para-medicos")) assert.doesNotMatch(main,/carrusel de logos/);
     else if(!file.startsWith("agencia-google-ads/")) assert.match(main,/carrusel de logos/);
     if(!/^(agencia-google-ads|agencia-posicionamiento-seo|automatizacion-de-procesos-con-ia)/.test(file))assert.match(main,/Testimonio de /);

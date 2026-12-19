@@ -12,7 +12,6 @@ test("las comparaciones llevan a una demo del servicio y una propuesta propia",a
    sistemas:"desarrollo-de-sistemas-a-medida",
    ia:"automatizacion-de-procesos-con-ia",
    inmobiliarias:"diseno-web-para-inmobiliarias",
-   ads:"agencia-google-ads"
  };
  for(const [kind,slug] of Object.entries(services)){
   const main=(await read(slug)).split("<main")[1].split("</main>")[0];
@@ -21,8 +20,8 @@ test("las comparaciones llevan a una demo del servicio y una propuesta propia",a
   assert.ok(main.includes('data-demo="'+kind+'"'),slug);
   const panel=main.split('id="respuesta-inversion"')[1].split("</aside>")[0];
   assert.match(panel,/aria-haspopup="dialog"/);
-  assert.match(panel,kind==="ads"?/href="#contacto-servicio">Planificar mi campaña/:/href="#propuesta-inicial"/);
-  const image = kind==="ads"?"/media/portadas/escena-ads.webp":"/media/seleccion/"+kind+".webp";
+  assert.match(panel,/href="#propuesta-inicial"/);
+  const image = "/media/seleccion/"+kind+".webp";
   assert.ok(panel.includes(image),slug);
   assert.ok((await stat(new URL(image.slice(1),out))).size);
  }
@@ -83,7 +82,7 @@ test("Google Ads explica la gestión, el informe y el presupuesto sin depender d
 
 test("Google Ads guía de la búsqueda a la consulta sin duplicar el informe",async()=>{
  const main=(await read("agencia-google-ads")).split("<main")[1].split("</main>")[0];
- const ids=["como-funciona","cuadra","gestion","prueba","inversion","informe-campana","preguntas","contacto-servicio"];
+ const ids=["como-funciona","cuadra","gestion","prueba","informe-campana","preguntas","contacto-servicio"];
  let last=-1;
  for(const id of ids){
    const marker='id="'+id+'"';
@@ -91,7 +90,7 @@ test("Google Ads guía de la búsqueda a la consulta sin duplicar el informe",as
    assert.ok(main.indexOf(marker)>last,id);
    last=main.indexOf(marker);
  }
- assert.match(main,/aria-label="Ajustes de la campaña"/);
+ assert.doesNotMatch(main,/Compará tres campañas|data-ad-comparison|href="#inversion"|Ajustes de la campaña/);
  assert.match(main,/Tengo presupuesto.*No sé cuánto invertir.*Ya hago publicidad/s);
  assert.doesNotMatch(main,/Probá con tu negocio|mi-plan-google-ads\.txt|Descargar plan \(\.txt\)/i);
  assert.match(main,/Pausar secuencia/);

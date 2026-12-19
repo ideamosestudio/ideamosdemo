@@ -86,7 +86,7 @@ const links=[
   ["#informe-campana","Ver un ejemplo de informe"],
   ["#prueba","Calcular con mis números"],
   ["#propuesta","Consultar por mi cuenta"],
-  ["#inversion","Comparar consultas y ventas"],
+  ["#informe-campana","Ver cómo contamos las ventas"],
   ["#gestion","Ver cómo trabajamos"],
   [path+"/agencia-posicionamiento-seo/","Conocer el servicio de SEO"]
 ];
