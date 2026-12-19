@@ -48,18 +48,26 @@
 .ad small{font:800 11px var(--face);text-transform:uppercase;letter-spacing:.12em;color:#893c0d}
 .ad strong{display:block;font:800 20px var(--face);margin:5px 0}
 .street .tools .apply{border:none;background:#172728;color:white;border-radius:26px;padding:12px 22px}
+@media(min-width:851px){
+ .board{grid-template-rows:auto 1fr;align-items:start;scroll-margin-top:108px}
+ .progress{padding-bottom:12px}
+ .street .counter{padding:14px 0 10px}
+ .street .game>button{padding-block:16px}
+ .feedback{padding-top:21px}
+ .block{margin-top:28px}
+}
 @media(min-width:851px) and (max-height:740px){
- :global(#site-root) .street{padding:16px 0 10px;scroll-margin-top:70px}
+ :global(#site-root) .street{padding:clamp(36px,8.5svh,64px) 0 32px;scroll-margin-top:70px}
  :global(#site-root) .street .board h2{font-size:clamp(29px,2.6vw,37px)!important;line-height:1.04!important;margin:0!important;text-wrap:initial}
- .block{margin:10px auto 0;width:min(138%,110svh);left:50%;transform:translateX(-50%)}
- .street .game>button{padding-block:9px}
- .tools{margin-top:8px}
+ .block{margin:24px auto 0;width:min(132%,99svh);left:50%;transform:translateX(-50%)}
+ .street .game>button{padding-block:clamp(11px,2.15svh,16px)}
+ .tools{margin-top:20px}
 }
 @media(max-width:850px){
  .spread{width:90%;max-width:560px}
  .board{display:block}
- :global(#site-root) .street .board h2{font-size:clamp(24px,6.7vw,36px)!important;margin:0 0 8px!important;line-height:1.04!important}
- :global(#site-root) .street{padding:20px 0;scroll-margin-top:68px}
+ :global(#site-root) .street .board h2{font-size:clamp(24px,6.7vw,36px)!important;margin:0 0 16px!important;line-height:1.04!important}
+ :global(#site-root) .street{padding:36px 0;scroll-margin-top:68px}
  .block{width:min(130%,52svh);min-width:min(350px,130%);left:50%;transform:translateX(-50%);margin:0}
  .stage{position:sticky;top:64px;z-index:2;background:linear-gradient(110deg,#dcebee,#edf4f4);margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);border-bottom:1px solid #b2c5c5}
  .street .counter{min-height:42px;padding:2px 0;gap:6px}
