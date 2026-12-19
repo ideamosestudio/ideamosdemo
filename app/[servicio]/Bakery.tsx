@@ -4,13 +4,13 @@ import s from "./bakery.module.css";
 const facade=(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/portadas/cuadra-ads.webp";
 
 // All coordinates follow the original architectural rendering.
-function Visitor({right,enter=false,neighbor=false,paused}:{right:boolean;enter?:boolean;neighbor?:boolean;paused:boolean}){
+function Visitor({right,enter=false,neighbor=false,job=false,paused}:{right:boolean;enter?:boolean;neighbor?:boolean;job?:boolean;paused:boolean}){
   const person=useRef<SVGGElement>(null);
   const door=useRef<SVGGElement>(null);
   const progress=useRef(0);
-  const start=neighbor?(right?352:393):(right?675:646);
-  const ground=neighbor?739:754;
-  const height=neighbor?.94:1.08;
+  const start=job?1128:neighbor?(right?380:392):(right?663:605);
+  const ground=job?759:neighbor?744:754;
+  const height=job?1.14:neighbor?1.1:1.22;
 
   // Keep the same figure and reverse from its current position on a quick edit.
   useEffect(()=>{
@@ -27,7 +27,7 @@ function Visitor({right,enter=false,neighbor=false,paused}:{right:boolean;enter?
       const depth=Math.max(0,(t-.77)/.23);
       const x=start+(955-start)*along;
       const y=ground-14*along-36*depth;
-      const size=height-.11*along-.25*depth;
+      const size=height-.13*along-.38*depth;
       const direction=enter||t===0||t===1?1:-1;
       node?.setAttribute("transform",`translate(${x} ${y}) scale(${size*direction} ${size})`);
       node?.setAttribute("data-motion",t===0?"browsing":t===1?"inside":"walking");
@@ -52,16 +52,17 @@ function Visitor({right,enter=false,neighbor=false,paused}:{right:boolean;enter?
           <path fill="#22272b" d="M-8-8h10Q5-4 11-4l2 4H-9Z"/>
         </g>)}
         <path d="M-6-91h12v14H-6z" fill="#bc9877"/>
-        <path d="M-12-82Q-3-88 8-82Q14-78 11-63L15-48Q1-43-14-47L-12-64Z" fill={neighbor?(right?"#325865":"#8e5246"):right?"url(#coat)":"url(#jacket)"} stroke="#45372f" strokeWidth="1.4"/>
+        <path d="M-12-82Q-3-88 8-82Q14-78 11-63L15-48Q1-43-14-47L-12-64Z" fill={job?"#41504d":neighbor?(right?"#325865":"#8e5246"):right?"url(#coat)":"url(#jacket)"} stroke="#45372f" strokeWidth="1.4"/>
         <g className={s.head}>
         <path d="M-7-89Q-12-96-6-103T8-104L11-97 14-94 11-93 10-87 4-86Z" fill="#edc493"/>
         <path d="M-6-87Q-14-98-8-105Q0-112 11-105L12-100 4-99 1-92Z" fill="#302824"/>
-        {right&&<path d="M-6-103Q-18-106-15-93L-19-83Q-8-84-6-103" fill="#442f27"/>}
+        {right&&!job&&<path d="M-6-103Q-18-106-15-93L-19-83Q-8-84-6-103" fill="#442f27"/>}
+        {job&&<path d="M-5-85l7 4 6-4 2 6-6 3-11-3Z" fill="#e9c295"/>}
         {neighbor&&!right&&<path d="M-11-99q0-19 22-5l5 5Z" fill="#db914a"/>}
         </g>
         {neighbor&&<path d="M-10-80L5-57m-9 0h16v12H-4Z" fill="#554134" stroke="#402e22" strokeWidth="3"/>}
         <g className={s.arm}>
-          <path d="M-4-77L-6-61 1-46" fill="none" stroke={neighbor?(right?"#467280":"#ae7666"):right?"#b46429":"#ddd6c8"} strokeWidth="9" strokeLinecap="round"/>
+          <path d="M-4-77L-6-61 1-46" fill="none" stroke={job?"#57645d":neighbor?(right?"#467280":"#ae7666"):right?"#b46429":"#ddd6c8"} strokeWidth="9" strokeLinecap="round"/>
           <circle cy="-43" cx="2" r="4" fill="#c39064"/>
         </g>
       </g>
@@ -84,11 +85,14 @@ export default function Bakery({left,right,paused}:{left:boolean;right:boolean;p
         <linearGradient id="trousers"><stop stopColor="#16191c"/><stop offset="1" stopColor="#57595e"/></linearGradient>
       </defs>
       {[left,right].map((on,i)=><g key={i} className={s.light} data-on={on} fill="url(#shopBulb)">
+        <path d={i?"M990 721h154l142 65H990Z":"M960 721H807l-142 65h295Z"} opacity=".5"/>
+        <ellipse cx={i?1080:876} cy="658" rx="126" ry="133" opacity=".38"/>
         <circle cx={i?1094:865} cy="605" r="61"/>
         <ellipse cx={i?1100:860} cy="739" rx="137" ry="37" opacity=".72"/>
       </g>)}
       <Visitor right={false} neighbor paused={paused}/>
       <Visitor right neighbor paused={paused}/>
+      <Visitor right neighbor job paused={paused}/>
       <Visitor right={false} enter={left} paused={paused}/>
       <Visitor right enter={right} paused={paused}/>
     </svg>
