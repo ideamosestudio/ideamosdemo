@@ -171,3 +171,7 @@
 @media(max-width:850px){
  .street:before{inset:0 0 auto;height:420px;background:repeating-radial-gradient(circle at 50% 60%,transparent 0 39px,#4a858b26 40px,transparent 41px);mask-image:radial-gradient(ellipse at 50% 60%,black 25%,transparent 74%)}
 }
+@media(max-width:900px),(pointer:coarse){
+ .street .counter .pause{width:44px;height:44px;min-height:44px;flex:none}
+ .street .block .pin:before{inset:-10px}
+}

@@ -119,3 +119,8 @@
 :global(#site-root) .calc .result .range{font:15px/1.45 Arial;color:#d3cac2;margin-top:13px}
 .range strong{color:#fff}
 .range+dl{margin-top:8px}
+@media(max-width:900px){
+ .calc .modes button,.calc .top button,.calc .actions a{min-height:46px}
+ .calc .top{gap:14px;margin-bottom:20px}
+ .calc .fields{row-gap:18px}
+}

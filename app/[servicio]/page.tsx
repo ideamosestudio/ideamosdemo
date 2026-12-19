@@ -57,7 +57,7 @@ async function getService({params}:Props){
 }
 export async function generateMetadata(props:Props){
  const {data,name,path}=await getService(props);
- return createPageMetadata({title:(({pymes:"Diseño web para pymes en Argentina · Precios",salud:"Diseño web para médicos y clínicas · Turnos online",inmobiliarias:"Diseño web para inmobiliarias · Buscador y Tokko",sistemas:"Software a medida para empresas en Argentina",ia:"Automatización de procesos con IA para empresas",seo:"Agencia de posicionamiento web SEO en Argentina",ads:"Agencia de Google Ads en Argentina · Simulador",woocommerce:"Tiendas online profesionales con WooCommerce"} as Record<string,string>)[data.art]??name)+" | Ideamos",description:data.description,path,image:"/media/servicios/"+data.art+".jpg",imageAlt:name+" · Ideamos"});
+ return createPageMetadata({title:(({pymes:"Diseño web para pymes en Argentina · Precios",salud:"Diseño web para médicos y clínicas · Turnos online",inmobiliarias:"Diseño web para inmobiliarias · Buscador y Tokko",sistemas:"Software a medida para empresas en Argentina",ia:"Automatización de procesos con IA para empresas",seo:"Agencia de posicionamiento web SEO en Argentina",ads:"Agencia de Google Ads en Argentina",woocommerce:"Tiendas online profesionales con WooCommerce"} as Record<string,string>)[data.art]??name)+" | Ideamos",description:data.description,path,image:"/media/servicios/"+data.art+".jpg",imageAlt:name+" · Ideamos"});
 }
 export default async function Landing(props:Props){
  const {data:d,name,path}=await getService(props);
@@ -209,11 +209,11 @@ export default async function Landing(props:Props){
      sizes="100vw" alt="" width="1750" height="700" loading="lazy" decoding="async"/>}
     <div className={s.wrap}>
     {d.art==="ads"?<div className={ads.outro}>
-     <div className={ads.invitation}>
+     <div data-illuminate="" className={ads.invitation}>
       <img src={base+"/media/portadas/pymes-1440.webp"} loading="lazy" alt="" width="1440" height="960"/>
       <span className={ads.tag}>Tu campaña de Google Ads</span>
-      <h2>¿Cuánto te conviene <em>invertir en Google Ads?</em></h2>
-      <p>Contanos qué vendés y dónde querés conseguir clientes. Analizamos tu negocio y te proponemos cómo empezar.</p>
+      <h2>Hablemos de tu negocio. <em>Diseñemos tu campaña.</em></h2>
+      <p>Contanos qué vendés y dónde querés conseguir clientes. Analizamos las oportunidades y te proponemos cómo empezar.</p>
      </div>
      <ContactChoice/>
     </div>:<div className={s.heading}><div><h2>{pyme?<>Vos ocupate de tu negocio. <em>Nosotros, de que te conozcan.</em></>:d.close}</h2><p>{nextStep}</p></div>{pyme?<PymeContact/>:<a className={s.cta} href={contact}>Consultar por WhatsApp</a>}</div>}

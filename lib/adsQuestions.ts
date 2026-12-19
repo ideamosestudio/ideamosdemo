@@ -21,6 +21,15 @@ export const answers = [
   ],[
     ["Para empezar a recibir consultas","Si necesitás consultas pronto, podés anunciarte en Google Ads mientras trabajás el SEO para que te encuentren también en los resultados gratuitos.","megaphone"],
     ["Para aprovechar lo aprendido","Las búsquedas que generan ventas te ayudan a decidir qué servicios explicar mejor en tu web. Pagar anuncios no mejora tu posición en los resultados orgánicos.","search"]
+  ],[
+    ["Publicación","Google suele revisar los anuncios en un día hábil, aunque puede tardar más. Una vez aprobados, pueden empezar a aparecer si la campaña está activa.","megaphone"],
+    ["Primeras consultas","Pueden llegar desde el primer día. El plazo depende de cuánta gente busca lo que ofrecés en tu zona, de la competencia y de tu presupuesto.","search"]
+  ],[
+    ["Podés pausarla cuando quieras","Desde tu cuenta de Google Ads podés detener los anuncios y volver a activarlos cuando te convenga.","flow"],
+    ["Qué pasa con los cobros","Mientras esté en pausa, la campaña no genera nuevos gastos en anuncios. Google puede cobrarte después lo que ya consumiste.","brief"]
+  ],[
+    ["Seguimiento incluido","Durante el primer mes revisamos las búsquedas y ajustamos los anuncios. Al terminar ese mes, conservás el acceso y el control de tu cuenta.","chart"],
+    ["Vos decidís cómo seguir","Podés gestionar la campaña por tu cuenta o pedirnos que sigamos. Desde el segundo mes, el seguimiento es opcional y se cotiza aparte.","layers"]
   ]
 ] as const;
 export const adsFaq:[string,string][]=[
@@ -30,5 +39,8 @@ export const adsFaq:[string,string][]=[
   "¿Pueden revisar una cuenta que ya está activa?",
   "¿Un clic en WhatsApp cuenta como venta?",
   "¿Necesito una página nueva para anunciarme?",
-  "¿Cuándo conviene combinar Google Ads y SEO?"
+  "¿Cuándo conviene combinar Google Ads y SEO?",
+  "¿Cuánto tarda en empezar a funcionar una campaña?",
+  "¿Puedo pausar la publicidad cuando quiera?",
+  "¿Qué pasa cuando termina el primer mes?"
 ].map((q,i)=>[q,answers[i].map(([title,copy])=>title+". "+copy).join(" ")]);

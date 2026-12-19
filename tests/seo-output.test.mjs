@@ -615,7 +615,7 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
     }
     const faq=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m=>JSON.parse(m[1])).find(a=>a["@type"]==="FAQPage");
     const pyme=file.startsWith("diseno-web-para-pymes/");
-    assert.equal(faq.mainEntity.length,file.startsWith("agencia-google-ads/")?7:6);
+    assert.equal(faq.mainEntity.length,file.startsWith("agencia-google-ads/")?10:6);
     if(pyme){
       assert.match(main,/href="#presupuesto"/);
       assert.match(main,/Ejemplo de mensaje que te llegaría/);
@@ -686,7 +686,7 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
     }
     for(const [,src] of imgs) await access(new URL(src.slice(1),out));
   }
-  assert.equal(unique.size,49);
+  assert.equal(unique.size,52);
 });
 
 test("las siete demos ofrecen una propuesta, una comparación y evidencia accesible",async()=>{

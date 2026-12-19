@@ -45,7 +45,7 @@ export function AdsOverview(){
     <AdsBasics/>
     <Street/>
     <section className={a.service} id="gestion">
-      <div className={a.bakery}>
+      <div data-illuminate="" className={a.bakery}>
         <img src={path+"/media/portadas/ads-1440.webp"} width="1440" height="960" loading="lazy" alt=""/>
         <div>
           <span className={a.tag}>Gestión de campañas</span>
@@ -57,7 +57,7 @@ export function AdsOverview(){
   </>
 }
 
-const questionOrder=[0,2,1,4,3,5,6];
+const questionOrder=[0,2,7,8,9,1,4,3,5,6];
 const links=[
   ["#propuesta-inicial","Pedir presupuesto"],
   ["#informe-campana","Ver un ejemplo de informe"],
@@ -65,7 +65,10 @@ const links=[
   ["#propuesta","Consultar por mi cuenta"],
   ["#informe-campana","Ver cómo contamos las ventas"],
   ["#gestion","Ver cómo trabajamos"],
-  [path+"/agencia-posicionamiento-seo/","Conocer el servicio de SEO"]
+  [path+"/agencia-posicionamiento-seo/","Conocer el servicio de SEO"],
+  ["#gestion","Ver cómo preparamos tu campaña"],
+  ["#prueba","Calcular mi inversión"],
+  ["#incluye","Ver qué incluye el servicio"]
 ];
 export function AdsQuestions({faq}:{faq:[string,string][]}){
   return <section className={a.questions} id="preguntas" aria-labelledby="ads-questions-title">
