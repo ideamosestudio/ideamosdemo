@@ -1,3 +1,4 @@
+import {answers} from "../../lib/adsQuestions";
 import CoverDemo from "./CoverDemo";
 import ServiceIcon from "../../components/ServiceIcon";
 import a from "./ads.module.css";
@@ -5,6 +6,7 @@ import a from "./ads.module.css";
 const path=process.env.NEXT_PUBLIC_BASE_PATH??"";
 export function AdsHero(){
   return <header className={a.hero}>
+    <img className={a.scene} alt="Vidriera de una panadería al anochecer" src={path+"/media/portadas/vidriera-ads.webp"} width="1942" height="809" fetchPriority="high"/>
     <div className={a.layout}>
       <div>
         <h1><span className={a.tag}>Agencia de Google Ads</span>Que te encuentren <span>cuando te buscan.</span></h1>
@@ -13,7 +15,6 @@ export function AdsHero(){
         <div className={a.actions}><a href="#propuesta-inicial">Planificar mi campaña</a><a href="#prueba">Estimar el costo</a></div>
       </div>
       <div className={a.window}>
-        <img alt="Vidriera de una panadería al anochecer" src={path+"/media/seleccion/ads.webp"} width="554" height="460" fetchPriority="high"/>
         <div className={a.query} aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
           <span>panadería artesanal cerca de mí</span>
@@ -37,7 +38,7 @@ export function AdsOverview(){
         <span className={a.tag}>Gestión de campañas</span>
         <h2>¿Qué hacemos con tu inversión?</h2>
         <div className={a.columns}>{services.map(([icon,title,copy])=><div key={icon}>
-          <ServiceIcon name={icon} size={52}/><h3>{title}</h3><p>{copy}</p>
+          <div className={a.sculpture} aria-hidden="true"><img src={path+"/media/portadas/recorrido-ads.webp"} width="2172" height="724" loading="lazy" alt=""/></div><h3>{title}</h3><p>{copy}</p>
         </div>)}</div>
       </div>
     </section>
@@ -53,9 +54,9 @@ export function AdsOverview(){
         <div className={a.sheet}>
           <div className={a.spend}>Inversión en anuncios <b>$90.000</b></div>
           <dl>
-            <div><dt>Clics en el anuncio</dt><dd>120</dd></div>
-            <div><dt>Consultas por WhatsApp</dt><dd>18</dd></div>
-            <div><dt>Trabajos contratados</dt><dd>6</dd></div>
+            <div><dt>Clics en el anuncio<small>$750 por clic</small></dt><dd>120</dd></div>
+            <div><dt>Consultas por WhatsApp<small>$5.000 por consulta</small></dt><dd>18</dd></div>
+            <div><dt>Trabajos contratados<small>1 venta cada 3 consultas</small></dt><dd>6</dd></div>
           </dl>
           <div className={a.total}>Pauta por trabajo <strong>$15.000</strong></div>
         </div>
@@ -90,7 +91,9 @@ export function AdsQuestions({faq}:{faq:[string,string][]}){
           {topic.questions.map(i=><details key={faq[i][0]} name="dudas" open={i===0}>
             <summary>{faq[i][0]}<span aria-hidden="true"/></summary>
             <div>
-              <p>{faq[i][1]}</p>
+              <dl className={a.answers}>{answers[i].map(([title,copy,icon])=>
+                <div key={title}><dt><ServiceIcon name={icon} size={31}/>{title}</dt><dd>{copy}</dd></div>
+              )}</dl>
               <a href={links[i][0]}>{links[i][1]}
                 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
               </a>

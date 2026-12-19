@@ -1,3 +1,4 @@
+import {adsFaq} from "./adsQuestions";
 import {planPrices} from "./plan-prices";
 export type Solution={
  slug:string; art:string; parent:"web"|"shop"|"marketing"|"seo"; title:string; accent:string; description:string;
@@ -139,14 +140,7 @@ export const solutions:Solution[]=[
   ["ideamos-google-ads-brief","Brief Google Ads","El formulario que usamos para definir la oferta, las zonas y el público antes de preparar anuncios.","https://ads.ideamos.com.ar/"],
   ["frosz-complete","Frosz × Gelato Fit","Ejemplo de destino para una búsqueda de producto. Después de elegir un sabor de gelato, el visitante puede averiguar dónde comprarlo.","https://frosz.com.ar/"]
  ],
- context:"Del armado de la campaña a la página de destino.",faq:[
- ["¿Qué diferencia hay entre pauta y honorarios?", "La pauta paga el espacio publicitario en Google. Los honorarios cubren tareas como configurar la cuenta, preparar anuncios y revisar conversiones. En la propuesta separamos esos importes y los cambios que necesite la web."],
- ["¿Cómo saben qué anuncios generan presupuestos?", "Acordamos con ventas qué califica como oportunidad. Si el sistema y los permisos lo permiten, asociamos cada contacto con su origen y verificamos cuántos avanzaron a presupuesto."],
- ["¿Cuánto tengo que invertir en Google Ads?","Revisamos demanda, zona, competencia y valor de una venta antes de proponer una prueba. El presupuesto de medios se separa de los honorarios de gestión."],
- ["¿Pueden revisar una cuenta que ya está activa?","Sí. Pedimos acceso mediante invitación, revisamos la medición y señalamos qué conservaríamos y qué ajustaríamos. No compartas contraseñas."],
- ["¿Un clic en WhatsApp cuenta como venta?","Solo indica intención de contacto. Para conocer la calidad de una campaña hay que contrastar los clics con conversaciones, propuestas y ventas registradas."],
- ["¿Necesito una landing nueva?","Si la página actual responde a la búsqueda, carga bien y permite medir la consulta, podemos empezar ahí. Una página específica tiene sentido cuando la oferta se pierde entre otros servicios."]
- ],close:"¿Qué servicio querés vender y en qué zona?",related:["seo","pymes"]
+ context:"Del armado de la campaña a la página de destino.",faq:adsFaq,close:"¿Qué servicio querés vender y en qué zona?",related:["seo","pymes"]
 },
 {
  slug:"agencia-posicionamiento-seo",art:"seo",parent:"seo",title:"Agencia de",accent:"posicionamiento SEO",

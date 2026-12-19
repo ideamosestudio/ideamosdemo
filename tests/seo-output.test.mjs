@@ -619,7 +619,13 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
       assert.match(plans,/href="\/precios\/"/);
     }
     for(const q of faq.mainEntity){
-      assert.ok(main.includes(q.name)&&main.includes(q.acceptedAnswer.text));
+      if(file.startsWith("agencia-google-ads/")){
+        const block=main.split("<details").find(el=>el.split("</summary>")[0].includes(q.name));
+        assert.ok(block,q.name);
+        const pairs=[...block.split("</details>")[0].matchAll(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/g)];
+        assert.equal(pairs.length,2);
+        assert.equal(pairs.map(([,term,body])=>term.replace(/<[^>]*>/g,"")+". "+body).join(" "),q.acceptedAnswer.text);
+      }else assert.ok(main.includes(q.name)&&main.includes(q.acceptedAnswer.text));
       unique.add(q.acceptedAnswer.text);
     }
     const imgs=[...main.matchAll(/<img[^>]* src="([^"]+)"/g)];
