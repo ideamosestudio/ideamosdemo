@@ -37,7 +37,7 @@ function AdsBasics(){
       <p className={a.caseIntro}><strong>Sol de Trigo</strong>, una panadería de Palermo, quiere vender más desayunos para oficinas.</p>
       <ClickExample/>
       <details className={a.formats}>
-        <summary>Cuatro formas de anunciar la misma panadería en Google Ads</summary>
+        <summary>Cuatro formatos de Google Ads para una panadería</summary>
         <AdFormats/>
       </details>
     </div>
@@ -50,28 +50,28 @@ export function AdsOverview(){
     <Street/>
     <section className={a.service} id="gestion">
       <div className={a.bakery}>
-        <img src={path+"/media/portadas/pedidos-ads.webp"} width="1800" height="600" loading="lazy" alt="Un panadero prepara una caja de medialunas para una oficina"/>
+        <img src={path+"/media/portadas/ads-1440.webp"} width="1440" height="960" loading="lazy" alt=""/>
         <div>
           <span className={a.tag}>Gestión de campañas</span>
           <h2>¿Qué hacemos con tu presupuesto?</h2>
-          <p><LocalExample step={0}>Volvamos a Sol de Trigo. La panadería quiere pedidos de oficinas dentro de su zona de reparto. Así elegimos en qué búsquedas invertir.</LocalExample></p>
+          <p><LocalExample step={0}>Elegimos en qué búsquedas mostrar tus anuncios según lo que vendés, dónde atendés y cuánto te deja cada venta.</LocalExample></p>
         </div>
       </div>
       <div className={a.decisions} id="gestion-pasos">
         <div>
           <div className={a.stepMark}><ServiceIcon name="filter" size={45}/></div>
           <h3>Filtramos búsquedas</h3>
-          <p><LocalExample step={1}>Si vendés desayunos, excluimos “curso” para que tu presupuesto llegue a quienes quieren comprar.</LocalExample></p>
+          <p><LocalExample step={1}>Si buscás clientes y recibís pedidos de empleo, excluimos términos como “trabajo” para evitar esos clics.</LocalExample></p>
         </div>
         <div>
           <div className={a.stepMark}><ServiceIcon name="phone" size={45}/></div>
-          <h3>Facilitamos el pedido</h3>
-          <p><LocalExample step={2}>Mostramos el menú, los precios y las zonas de entrega para que la oficina pida por WhatsApp.</LocalExample></p>
+          <h3>Facilitamos la consulta</h3>
+          <p><LocalExample step={2}>Llevamos a cada persona a la página de lo que buscó, con una forma clara de pedir precio o reservar un turno.</LocalExample></p>
         </div>
         <div>
           <div className={a.stepMark}><ServiceIcon name="chart" size={45}/></div>
-          <h3>Medimos cada venta</h3>
-          <p><LocalExample step={3}>Comparamos el costo de conseguir cada pedido con el margen que te deja para ajustar la inversión.</LocalExample></p>
+          <h3>Costo por venta</h3>
+          <p><LocalExample step={3}>Un clic caro puede convenir. Comparamos el costo de conseguir una venta con el margen que te deja.</LocalExample></p>
         </div>
       </div>
     </section>
@@ -135,7 +135,7 @@ const stages=[
   "search"],
  ["Configuramos","Definimos zonas, horarios, presupuesto y cómo contar las consultas.",
   "settings"],
- ["Publicamos","Probamos anuncios y páginas que faciliten hacer un pedido.",
+ ["Publicamos","Probamos anuncios y páginas que faciliten la consulta o la compra.",
   "megaphone"],
  ["Ajustamos","Excluimos búsquedas irrelevantes y priorizamos las que traen ventas.",
   "filter"],

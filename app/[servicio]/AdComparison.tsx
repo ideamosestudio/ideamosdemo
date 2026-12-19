@@ -4,9 +4,9 @@ import {useState, type ReactNode} from "react";
 import s from "./adComparison.module.css";
 
 const views = [
- {label:"Sin ajustar",count:6,sales:2,note:"El anuncio llega a toda la ciudad. De 24 consultas, solo 6 están en la zona de reparto y 2 terminan en pedidos."},
- {label:"Por zona",count:10,sales:4,note:"Limitamos los anuncios a los barrios con entrega. En este escenario, 10 consultas son de la zona y 4 terminan en pedidos."},
- {label:"Zona y oferta",count:12,sales:6,note:"Sumamos precios y horarios al anuncio y excluimos cursos y empleos. De 12 consultas útiles, 6 terminan en pedidos."}
+ {label:"Sin ajustar",count:6,sales:2,note:"El anuncio llega a toda la ciudad. De 24 consultas, solo 6 vienen de zonas que atendés y 2 terminan en ventas."},
+ {label:"Por zona",count:10,sales:4,note:"Limitamos los anuncios a los barrios que atendés. En este escenario, 10 consultas son de la zona y 4 terminan en ventas."},
+ {label:"Zona y oferta",count:12,sales:6,note:"Sumamos precios y horarios al anuncio y excluimos cursos y empleos. De 12 consultas útiles, 6 terminan en ventas."}
 ];
 const money=(value:number)=>"$"+value.toLocaleString("es-AR");
 const spend=90000;
@@ -20,9 +20,9 @@ export default function AdComparison({scope,cost,compare,action,extra}:Props){
 
   return <section id="ejemplo" className={s.board} data-ad-comparison="">
     <div className={s.left}>
-      <span className={s.simulationLabel}>Panadería · Ejemplo mensual</span>
+      <span className={s.simulationLabel}>Google Ads · Ejemplo mensual</span>
       <h2>{scope}</h2>
-      <p>La misma pauta de <strong>$90.000</strong>, tres campañas posibles. Mové el control para comparar cuánto cuesta conseguir un pedido.</p>
+      <p>Con <strong>$90.000</strong> en anuncios y 24 consultas, ¿cuánto cuesta cada venta? Mové el control para comparar tres escenarios.</p>
       <input className={s.slider} style={{backgroundSize:index*50+"% 4px,100% 4px"}} type="range" min="0" max="2" step="1" value={index} aria-label="Ajustes de la campaña" aria-valuetext={view.label} onChange={e=>select(+e.target.value)}/>
       <div role="group" aria-label="Comparar resultados" className={s.stops}>
         {views.map(({label},i)=><button type="button" key={label} aria-controls="respuesta-inversion" aria-pressed={i===index} onClick={()=>select(i)}>{label}</button>)}
@@ -40,7 +40,7 @@ export default function AdComparison({scope,cost,compare,action,extra}:Props){
             <b>{money(value)}</b>
           </div>
         })}
-        <small aria-live="polite">{perSale?"Con un pedido por grupo, el clic de $900 cuesta el triple y ahorra $12.000 por venta.":"Supongamos que cada grupo genera un pedido. Compará ahora el costo por venta."}</small>
+        <small aria-live="polite">{perSale?"Si cada grupo genera una venta, pagar $900 por clic te ahorra $12.000 por venta.":"Supongamos que cada grupo genera una venta. Compará ahora el costo por venta."}</small>
       </div>
     </div>
     <div className={s.result} id="respuesta-inversion">
@@ -49,7 +49,7 @@ export default function AdComparison({scope,cost,compare,action,extra}:Props){
           <img alt="" loading="lazy" width="180" height="140" src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/portadas/escena-ads.webp"}/>
           <h3>Publicidad por venta</h3>
           <strong>{money(spend/view.sales)}</strong>
-          <span>{money(spend)} ÷ {view.sales} pedidos</span>
+          <span>{money(spend)} ÷ {view.sales} ventas</span>
         </div>
         <div className={s.chart}>
          {[["Mensajes",24],["Consultas útiles",view.count],["Ventas",view.sales]].map(([label,n])=><div key={label} className={s.bar}><span>{label}</span><div className={s.track}><span style={{width:(Number(n)/24*100)+"%"}}/></div><b>{n}</b></div>)}

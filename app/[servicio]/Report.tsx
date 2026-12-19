@@ -53,17 +53,17 @@ function CampaignReport() {
   const stages = [
     ["Consultas recibidas", 24],
     ["Dentro de la zona de atención", 12],
-    ["Pedidos cobrados", 6],
+    ["Ventas cobradas", 6],
   ] as const;
   return (
     <details className={s.month}>
       <summary>Ver un informe de campaña</summary>
       <div id="informe-campana" className={s.ledger}>
         <div className={s.total}>
-          <small>Panadería Sol de Trigo · Ejemplo con datos ficticios</small>
+          <small>Google Ads · Ejemplo con datos ficticios</small>
           <strong>$15.000</strong>
           <b>de publicidad por venta</b>
-          <span>$90.000 de pauta ÷ 6 pedidos</span>
+          <span>$90.000 en anuncios ÷ 6 ventas</span>
         </div>
         <dl className={s.funnel}>
           {stages.map(([label, value]) => (
@@ -78,11 +78,11 @@ function CampaignReport() {
         </dl>
         <div className={s.reading}>
           <b>Cómo verificamos las ventas</b>
-          Cruzamos cada consulta con los pedidos cobrados. Para saber cuánto quedó, todavía hay que descontar costos, honorarios e impuestos.
+          Cruzamos cada consulta con los pagos registrados. Para saber cuánto quedó, todavía hay que descontar costos, honorarios e impuestos.
         </div>
         <div className={s.reading}>
           <b>Qué ajustaríamos</b>
-          Revisaríamos por qué 12 consultas llegaron de otras zonas y probaríamos mencionar los barrios de entrega en el título del anuncio.
+          Revisaríamos por qué 12 consultas llegaron de otras zonas y probaríamos mencionar las zonas de atención en el título del anuncio.
         </div>
       </div>
       <Workshop layout={workshopStyle.sheet} id="ads"/>

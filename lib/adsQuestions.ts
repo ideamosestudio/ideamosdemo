@@ -19,8 +19,8 @@ export const answers = [
     ["Tu página actual","Podemos usarla si responde a la búsqueda, carga rápido y permite medir las consultas.","home"],
     ["Una página específica","Conviene cuando la oferta se pierde entre otros servicios o cuesta encontrar cómo pedir precio.","layers"]
   ],[
-    ["Para empezar a recibir consultas","Si Sol de Trigo quiere vender desayunos esta semana, puede anunciarse en Google Ads mientras prepara su página para aparecer en los resultados sin pagar por cada clic.","megaphone"],
-    ["Para aprovechar lo aprendido","Si «desayunos para oficinas en Palermo» genera pedidos, usamos esa información para mejorar la página con el menú, los precios y las zonas de entrega. El SEO lleva tiempo y pagar anuncios no mejora la posición orgánica.","search"]
+    ["Para empezar a recibir consultas","Si necesitás consultas pronto, podés anunciarte en Google Ads mientras trabajás el SEO para que te encuentren también en los resultados gratuitos.","megaphone"],
+    ["Para aprovechar lo aprendido","Las búsquedas que generan ventas te ayudan a decidir qué servicios explicar mejor en tu web. Pagar anuncios no mejora tu posición en los resultados orgánicos.","search"]
   ]
 ] as const;
 export const adsFaq:[string,string][]=[

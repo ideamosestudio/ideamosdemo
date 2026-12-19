@@ -71,15 +71,15 @@ const samples: Record<string, Sample> = {
     ],
   ],
   ads: [
-    "Del anuncio al pedido cobrado",
-    "Panadería Sol de Trigo · Palermo",
-    "Elegí una etapa del pedido",
+    "Del clic a la venta",
+    "Seguimiento de Google Ads",
+    "Elegí una etapa de la venta",
     ["Clic en el anuncio", "Mensaje por WhatsApp", "Pago confirmado"],
-    ["Una visita al menú", "Una consulta que podés atender", "Una venta registrada"],
+    ["Una visita a tu web", "Una consulta que podés atender", "Una venta registrada"],
     [
-      "Alguien busca desayunos en Palermo y abre el menú de Sol de Trigo. La panadería paga el clic, aunque la persona se vaya sin escribir.",
-      "La oficina pide 20 desayunos para mañana. Sol de Trigo confirma la dirección y el horario antes de pasar el precio con envío.",
-      "Cuando la oficina paga, Sol de Trigo vincula el pedido con el anuncio. Recién ahí lo contamos como una venta.",
+      "En una campaña de búsqueda con pago por clic, pagás cuando alguien hace clic en el anuncio, aunque se vaya sin escribirte.",
+      "Un mensaje recibido confirma la consulta. Antes de contarla como útil, verificá qué necesita la persona y si podés atenderla.",
+      "Cuando cobrás, vinculá el pago con la consulta original. Así podés identificar qué anuncio generó la venta.",
     ],
   ],
   pymes: [
@@ -718,7 +718,7 @@ export default function Workshop({
     >
       <div>
         <div>
-          <small>{tag} · Simulación</small>
+          <small>{tag} · {kind==="ads"?"Ejemplo":"Simulación"}</small>
           <h2>{title}</h2>
           {plate}
         </div>

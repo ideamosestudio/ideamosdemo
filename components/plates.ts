@@ -28,11 +28,11 @@ export const plates: Record<string, [string, string, ...string[]]> = {
     "Conseguir un repuesto",
   ],
   ads: [
-    "portadas/desayuno-ads",
-    "Panadería en Palermo",
-    "Visita al menú",
-    "Presupuesto para 20 personas",
-    "Pedido cobrado",
+    "edicion/contacto",
+    "Contacto desde un anuncio",
+    "Visita a la web",
+    "Solicitud de presupuesto",
+    "Venta confirmada",
   ],
   pymes: [
     "portadas/pymes-720",

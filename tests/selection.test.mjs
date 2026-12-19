@@ -46,7 +46,7 @@ test("cada sector muestra dos estados de una consulta y una escena local optimiz
 test("Google Ads explica el servicio y muestra el simulador y las preguntas sin abrir paneles",async()=>{
  const main=(await read("agencia-google-ads")).split("<main")[1].split("</main>")[0];
  assert.match(main,/<h1>[^]*?Agencia de Google Ads[^]*?<\/h1>/);
- for(const img of ["vidriera-ads","pedidos-ads","pasos-ads","cuadra-ads","formatos-ads"]){
+ for(const img of ["vidriera-ads","ads-1440","pasos-ads","cuadra-ads","formatos-ads"]){
    assert.ok(main.includes("/media/portadas/"+img+".webp"));
    assert.ok((await stat(new URL("media/portadas/"+img+".webp",out))).size);
  }
@@ -57,15 +57,17 @@ test("Google Ads explica el servicio y muestra el simulador y las preguntas sin 
  }
 });
 
-test("Google Ads mantiene la panadería y la misma campaña de ejemplo en el informe y la calculadora",async()=>{
+test("Google Ads explica la gestión, el informe y el presupuesto sin depender de la panadería",async()=>{
  const main=(await read("agencia-google-ads")).split("<main")[1].split("</main>")[0];
  assert.doesNotMatch(main,/calderas?|rodillos industriales|servicio técnico|aberturas a medida en Rosario|oficio-ads\.webp/i);
  assert.match(main,/panadería de Palermo/i);
  assert.match(main,/Google Ads · Ejemplo en 3 pasos[^]*?<strong>Sol de Trigo<\/strong>/);
  assert.doesNotMatch(main,/\bMiga\b/i);
- assert.match(main,/\$90\.000 de pauta ÷ 6 pedidos/);
- assert.match(main,/\$15\.000 de pauta por pedido/);
- assert.match(main,/Del anuncio al pedido cobrado/);
+ assert.match(main,/\$90\.000 en anuncios ÷ 6 ventas/);
+ assert.match(main,/\$15\.000 en publicidad por venta/);
+ assert.doesNotMatch(main.split('id="gestion"')[1],/Sol de Trigo|desayuno|panadería|medialuna|Volvamos a/i);
+ assert.match(main,/edicion\/contacto.webp/);
+ assert.match(main,/Del clic a la venta/);
 });
 
 test("Google Ads guía de la búsqueda a la consulta sin duplicar el informe",async()=>{
@@ -86,7 +88,7 @@ test("Google Ads guía de la búsqueda a la consulta sin duplicar el informe",as
  assert.match(main,/campaña activa y el anuncio aprobado/);
  assert.match(main,/aria-controls="costo-ejemplo"/);
  assert.equal((main.match(/src="[^"]*vidriera-ads.webp"/g)??[]).length,1);
- for(const asset of ["cierre-ads","desayuno-ads","guia-ads"])assert.ok(main.includes(asset+".webp"));
+ for(const asset of ["pymes-1440","guia-ads"])assert.ok(main.includes(asset+".webp"));
  assert.match(main,/Quiero empezar a anunciarme.*Ya invierto y quiero mejorar.*Quiero saber si me conviene/s);
  assert.doesNotMatch(main,/Qué revisamos en el informe mensual/);
 });

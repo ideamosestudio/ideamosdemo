@@ -65,7 +65,7 @@ export default function Street(){
         <span>{q}</span><b aria-hidden="true">{picks.includes(i)?"✓":""}</b>
       </button>)}
       <div className={s.feedback} aria-live="polite">
-        {ready?<><strong>{good===2?"Dos posibles clientes.":good===1?"Un posible cliente.":"Ninguno busca comprar."}</strong> Priorizá zona y precio.</>:current===undefined?"Tocá un número y mirá quién entra al local.":queries[current][1]}
+        {ready?<><strong>{good===2?"Dos posibles clientes.":good===1?"Un posible cliente.":"Ninguno busca comprar."}</strong> Priorizá zona y precio.</>:current===undefined?"¿Por qué búsquedas pagarías un clic? Tocá dos números y mirá quién entra.":queries[current][1]}
       </div>
     </div>
    </div>

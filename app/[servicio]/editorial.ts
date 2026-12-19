@@ -68,7 +68,7 @@ export const editorial = {
     ],
     scope: "¿Qué cambia con la misma inversión?",
     compare:
-      "¿Cuándo llegan los pedidos? Depende de la demanda, la competencia y tu oferta. Revisamos qué búsquedas generan consultas y cuántas terminan en ventas antes de recomendarte invertir más.",
+      "¿Cuándo llegan las consultas? Depende de la demanda, la competencia y tu oferta. Revisamos qué búsquedas generan consultas y cuántas terminan en ventas antes de recomendarte invertir más.",
     cost: "Separamos la inversión en Google de los honorarios y probamos la medición antes de activar la campaña. Google revisa el anuncio. Una vez aprobado, puede empezar a mostrarse ese mismo día si hay búsquedas y gana la subasta.",
   },
   seo: {

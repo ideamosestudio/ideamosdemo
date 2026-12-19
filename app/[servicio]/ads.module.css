@@ -350,8 +350,8 @@
 .bakery{position:relative;isolation:isolate;color:#fffcf7;background:#1f130e}
 .bakery>div,.decisions{width:min(86%,1230px);margin:auto}
 .bakery>div{padding:var(--ads-space) 0}
-.page .bakery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 56%;z-index:-2}
-.bakery:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#150b06cd,transparent 72%);z-index:-1}
+.page .bakery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 44%;z-index:-2}
+.bakery:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100c0af5,#100c0ad9 36%,transparent 75%);z-index:-1}
 .bakery .tag{color:#ffab6c}
 :global(#site-root) .page .bakery h2{font:800 clamp(42px,4.6vw,72px)/1.02 var(--face);letter-spacing:-.045em;max-width:15ch;margin:22px 0;color:inherit}
 :global(#site-root) .page .bakery p{font:clamp(17px,1.4vw,20px)/1.5 Arial;max-width:min(45%,41ch);color:#fff7ed;margin:0}
@@ -376,8 +376,8 @@
 .page .decisions p{font:17px/1.55 Arial;color:#4b433d;margin:0;text-wrap:pretty}
 @media(max-width:850px){
  .bakery>div{padding:var(--ads-space) 0 clamp(190px,51vw,300px)}
- .page .bakery img{inset:auto 0 0;height:65%;object-position:84% center;mask-image:linear-gradient(transparent,black 51%)}
- .bakery:before{background:linear-gradient(#160e09 20%,transparent 75%)}
+ .page .bakery img{inset:auto 0 0;width:100%!important;height:65%;object-position:84% center;mask-image:linear-gradient(transparent,black 51%)}
+ .bakery:before{background:linear-gradient(#160e09 20%,#160e09a8 54%,transparent 78%)}
  :global(#site-root) .page .bakery h2{font-size:clamp(34px,8.6vw,55px);max-width:16ch;margin:16px 0}
  :global(#site-root) .page .bakery p{max-width:39ch}
  :global(#site-root) .page .service :is(h2,h3,p,span){text-align:left!important;justify-content:flex-start}

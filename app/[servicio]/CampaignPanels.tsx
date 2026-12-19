@@ -52,8 +52,8 @@ export function Forecast({mode, clicks, spend, fees, leads, rate, margin}:Scenar
 
 const guide=[
   ["Pauta y costo por clic","En Google Ads, elegí un mes y buscá cuánto gastaste y el costo promedio por clic.","Mismo período para todos los datos"],
-  ["Consultas útiles","De 120 clics llegan 24 mensajes (20 %). La panadería puede entregar en 12 de esas direcciones.","12 de 24 consultas · 50 %"],
-  ["Margen y cierre","Restá ingredientes, empaque y envío del precio del pedido. La panadería concreta 6 de las 12 consultas de su zona.","6 de 12 consultas útiles · 50 %"]
+  ["Consultas útiles","Contá cuántas personas preguntaron por algo que ofrecés y están en una zona que atendés.","12 de 24 consultas · 50 %"],
+  ["Margen y cierre","Restá al precio lo que te cuesta entregar el producto o prestar el servicio. Después, contá cuántas consultas útiles terminaron en ventas.","6 de 12 consultas útiles · 50 %"]
 ];
 
 function Mark({index}:{index:number}){
