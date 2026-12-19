@@ -155,18 +155,17 @@ export function AdsQuestions({faq}:{faq:[string,string][]}){
   </section>
 }
 
-const orange="url(#ideamos-copper)", ink="url(#ideamos-ink)";
 const stages=[
  ["Investigamos","Vemos qué busca la gente en tu zona y cuánto cuesta cada clic.",
-  <g key="search"><circle cx="37" cy="33" r="25" fill={orange}/><path d="M51 46 78 72l8-9-27-24Z" fill={ink}/><circle cx="42" cy="29" r="24"/><circle cx="42" cy="29" r="18" fill="#fff5e4"/><path d="m30 34 8-8 6 5 9-10m-7 0h7v7M62 50l5-5" fill="none"/><path d="m67 49 13 13" stroke={orange}/></g>],
+  "search"],
  ["Configuramos","Definimos zonas, horarios, presupuesto y cómo contar las consultas.",
-  <g key="settings"><rect x="17" y="12" width="66" height="53" rx="6" fill={ink}/><rect x="12" y="7" width="66" height="53" rx="6"/><path d="M21 20h48M21 33h48M21 46h48"/>{[33,56,42].map((x,i)=><circle key={x} cx={x} cy={20+13*i} r="6" fill={orange}/>)}</g>],
+  "settings"],
  ["Publicamos","Probamos anuncios y páginas que faciliten hacer un pedido.",
-  <g key="ad"><path d="M23 43 31 66h13l-9-25Z" fill={ink}/><rect x="9" y="24" width="31" height="22" rx="7" fill={orange}/><path d="M32 24 68 9v52L32 46Z"/><ellipse cx="68" cy="35" rx="8" ry="26" fill={orange}/><path d="M65 28q10 7 0 14Z" fill={ink}/><path d="M81 34h10M79 21l8-6m-8 32 8 6M16 31v8m6-8v8"/></g>],
+  "megaphone"],
  ["Ajustamos","Excluimos búsquedas irrelevantes y priorizamos las que traen ventas.",
-  <g key="optimize"><path d="M12 10h69L53 42v16l-14 9V42Z" fill={orange}/><path d="M12 10h69L70 23H23Z"/><path d="M27 30h31M39 42h14"/><circle cx="71" cy="51" r="17" fill={ink}/><path d="m63 51 6 6 10-12" stroke={orange} strokeWidth="4" fill="none"/></g>],
+  "filter"],
  ["Medimos","Comparamos consultas y ventas para decidir qué cambiar el próximo mes.",
-  <g key="report"><path d="M19 11h61v55H19Z" fill={ink}/><path d="M13 6h61v55H13Z"/><path d="M23 51V39h8v12zm16 0V32h8v19zm16 0V24h8v27Z" fill={orange}/><path d="m22 30 14-10 7 3 17-10m-7 0h7v6" fill="none"/><path d="m67 55 16-19 6 5-16 19-9 4Z" fill={orange}/></g>]
+  "chart"]
 ] as const;
 
 export function Monthly(){
@@ -174,7 +173,7 @@ export function Monthly(){
   <span className={a.tag}>Gestión de campañas</span>
   <h2>¿Qué hacemos cada mes?</h2>
   <ol>{stages.map(([title,copy,drawing])=><li key={title}>
-    <svg aria-hidden="true" viewBox="0 0 96 78" width="96" height="78" fill="url(#ideamos-ivory)" stroke="#211c18" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">{drawing}</svg>
+    <ServiceIcon name={drawing} size={84}/>
     <div><strong>{title}</strong>{copy}</div>
    </li>)}</ol>
  </section>

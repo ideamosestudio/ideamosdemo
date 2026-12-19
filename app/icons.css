@@ -1,7 +1,7 @@
 /* Vector arrows inherit the existing control's size and color, never its font glyph. */
 .carousel-control-icon, .site-play-icon { display: inline-block; vertical-align: middle; flex-shrink: 0; pointer-events: none; }
 
-#site-root .shop-feature-art{display:block;width:clamp(36px,3.3vw,50px);height:auto;margin:0 auto 14px}
+#site-root .shop-feature-art{display:block;width:clamp(42px,3.7vw,56px);height:auto;margin:0 auto 14px}
 #site-root .benefit-motion svg[data-illustration]{width:100%;height:auto;display:block}
 @media(max-width:760px){
  #site-root .shops-ecommerce-layout .shop-feature-art{margin:0 0 12px}
@@ -10,3 +10,5 @@
  [data-illustration]{transition:transform .3s ease}
  article:hover>.shop-feature-art,article:hover>.benefit-motion [data-illustration]{transform:translateY(-3px) rotate(-4deg)}
 }
+svg[data-illustration]{overflow:visible;filter:drop-shadow(0 2px 1.5px #25140724)}
+svg[data-illustration] image{pointer-events:none}
