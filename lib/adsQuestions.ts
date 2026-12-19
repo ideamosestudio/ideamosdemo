@@ -2,7 +2,7 @@
 export const answers = [
   [
     ["Pauta en Google","Es el dinero destinado a los anuncios. En una campaña de búsqueda con pago por clic, Google cobra cuando alguien hace clic.","search"],
-    ["Honorarios de Ideamos","Cubrimos la configuración, los anuncios y el seguimiento. Cotizamos por separado los cambios en tu web.","layers"]
+    ["Honorarios de Ideamos","Incluyen la configuración, los anuncios y el seguimiento del primer mes. Desde el segundo mes, el seguimiento es opcional y se cotiza aparte. Los cambios en tu web también se cotizan por separado.","layers"]
   ],[
     ["Origen del contacto","Con los permisos necesarios, registramos desde qué anuncio llegó cada consulta.","flow"],
     ["Presupuesto enviado","Revisamos con tu equipo cuáles de esos contactos recibieron una cotización.","brief"]

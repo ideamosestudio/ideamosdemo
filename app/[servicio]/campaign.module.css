@@ -83,26 +83,34 @@
 }
 
 :global(#site-root) main .monthly{padding-block:clamp(48px,5vw,84px);scroll-margin-top:70px}
-:global(#site-root) .monthly h2{margin:18px 0 clamp(30px,3vw,56px);text-wrap:balance}
-.monthly ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(24px,3vw,54px);list-style:none;padding:0;margin:0}
-.monthly li{position:relative;font:16px/1.5 Arial;color:#4a423a;text-wrap:pretty}
-.monthly li strong{display:block;margin-bottom:10px;font:800 clamp(20px,1.68vw,26px)/1.15 var(--face);letter-spacing:-.035em;color:#191613}
-.monthly svg{display:block;margin:0 0 20px 0}
-.monthly li:not(:last-child):after{content:"";position:absolute;left:104px;top:34px;right:-1vw;height:1px;background:repeating-linear-gradient(90deg,#b59c84 0 4px,transparent 4px 10px)}
-.monthly li:not(:last-child):before{content:"";position:absolute;right:-1vw;top:30px;width:8px;height:8px;border:solid #bf4800;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
-@media(prefers-reduced-motion:no-preference){
- .monthly svg{transition:transform .3s ease}
- .monthly li:hover svg{transform:translateY(-5px) rotate(-4deg)}
+:global(#site-root) .monthly h2{margin:16px 0;text-wrap:balance}
+.monthly .scopeNote{margin:0 auto clamp(32px,3.2vw,52px);color:#544b43;font:clamp(16px,1.3vw,19px)/1.55 Arial,sans-serif;text-wrap:balance}
+.monthly ol{--gap:clamp(20px,2.25vw,36px);--art:clamp(112px,9.9vw,144px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap);list-style:none;padding:0;margin:0}
+.monthly li{position:relative;text-align:center;font:16px/1.52 Arial,sans-serif;color:#4a423a;text-wrap:balance}
+.monthly li strong{display:block;margin:7px 0 11px;font:800 clamp(21px,1.8vw,26px)/1.16 var(--face);letter-spacing:-.035em;color:#191613}
+.stepNumber{display:block;color:#ab3d00;text-transform:uppercase;letter-spacing:1.65px;font:600 11px/1.5 "Poppins CTA",Arial,sans-serif}
+.stageArt{position:relative;width:var(--art);margin:0 auto 18px;background:radial-gradient(ellipse closest-side,#ffb35736,transparent)}
+.stageArt:after{content:"";position:absolute;inset:93% 1% -4%;background:radial-gradient(ellipse closest-side,#77431830,transparent)}
+.stageArt img{display:block;position:relative;z-index:1;width:100%;height:auto;filter:drop-shadow(0 6px 6px #8540151a)}
+.monthly li:not(:last-child):after,.monthly li:not(:last-child):before{content:"";position:absolute;top:calc(var(--art)/2);left:calc(100% + var(--gap)/2);transform:translate(-50%,-50%)}
+.monthly li:not(:last-child):after{width:calc(100% + var(--gap) - var(--art));height:1px;background:linear-gradient(90deg,transparent,#ed8d4a,transparent)}
+.monthly li:not(:last-child):before{width:8px;height:8px;border:solid #dc5900;border-width:2px 2px 0 0;transform:translate(-70%,-50%) rotate(45deg)}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .stageArt img{transition:transform .3s ease}
+ .monthly li:hover img{transform:translateY(-5px) rotate(-3deg)}
+}
+@media(min-width:1081px){
+ :global(#site-root) main .monthly :is(h2,.scopeNote){text-align:center!important}
+ .monthly>span{justify-content:center}
 }
 @media(max-width:1080px){
- .monthly ol{grid-template-columns:1fr;gap:0}
- .monthly li{display:grid;grid-template-columns:76px 1fr;gap:20px;align-items:center;padding-block:19px;border-top:1px solid #ded5ca}
- .monthly li strong{margin-bottom:5px}
- .monthly svg{width:100%;height:auto;margin:0}
+ .monthly ol{grid-template-columns:1fr;gap:0;--art:clamp(72px,23vw,120px)}
+ .monthly li{display:grid;grid-template-columns:var(--art) 1fr;gap:clamp(14px,4vw,36px);align-items:center;padding-block:22px;border-top:1px solid #ded5ca;text-align:left;text-wrap:pretty}
+ .monthly li:last-child{padding-bottom:0}
+ .monthly li strong{margin:4px 0 7px}
+ :global(#site-root) main .monthly :is(.stepNumber,.scopeNote){text-align:left!important}
+ .stageArt{margin:0}
  .monthly li:after,.monthly li:before{display:none}
-}
-@media(max-width:550px){
- .monthly li{grid-template-columns:54px 1fr;gap:14px}
 }
 .sheet dl div:not(:first-child) dt:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;background:#ff741d}
 .sheet dl div:last-child dt:before{background:#27221e}
@@ -120,9 +128,7 @@
 :global(#site-root) .sheet .review{display:inline-flex;justify-content:center;align-items:center;text-align:center;background:linear-gradient(115deg,#de4b00,#b72b00);color:white;border-radius:32px;margin-top:18px;padding:15px 20px;text-transform:uppercase;letter-spacing:.7px;font:600 11px/1.45 "Poppins CTA",Arial;min-height:48px}
 :global(#site-root) .sheet .review:hover{background:#1c1815}
 .review svg{flex:none;margin-left:10px}
-@media(max-width:600px){
- .monthly li{padding-block:22px}
-}
+
 :global(#site-root) .sheet :is(.receiptLabel,small),:global(#site-root) .inputs small{text-align:left!important;text-wrap:pretty}
 :global(#site-root) .sheet .review{text-wrap:balance}
 

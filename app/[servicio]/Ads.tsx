@@ -129,25 +129,23 @@ export function AdsQuestions({faq}:{faq:[string,string][]}){
 }
 
 const stages=[
- ["Investigamos","Vemos qué busca la gente en tu zona y cuánto cuesta cada clic.",
-  "search"],
- ["Configuramos","Definimos zonas, horarios, presupuesto y cómo contar las consultas.",
-  "settings"],
- ["Publicamos","Probamos anuncios y páginas que faciliten la consulta o la compra.",
-  "megaphone"],
- ["Ajustamos","Excluimos búsquedas irrelevantes y priorizamos las que traen ventas.",
-  "filter"],
- ["Medimos","Comparamos consultas y ventas para decidir qué cambiar el próximo mes.",
-  "chart"]
+ ["Investigamos","Analizamos qué buscan en tu zona y cuánto cuesta cada clic."],
+ ["Configuramos","Definimos dónde y cuándo anunciar y cuánto invertir."],
+ ["Publicamos","Cada anuncio lleva a la oferta que buscó la persona."],
+ ["Ajustamos","Priorizamos las búsquedas que generan ventas."],
+ ["Medimos","Revisamos cuántas consultas terminan en ventas."]
 ] as const;
 
 export function Monthly(){
  return <section id="gestion-mensual" className={c.monthly}>
   <span className={a.tag}>Gestión de campañas</span>
-  <h2>¿Qué hacemos cada mes?</h2>
-  <ol>{stages.map(([title,copy,drawing])=><li key={title}>
-    <ServiceIcon name={drawing} size={84}/>
-    <div><strong>{title}</strong>{copy}</div>
+  <h2>¿Qué hacemos el primer mes?</h2>
+  <div className={c.scopeNote}>El seguimiento está incluido el primer mes. Desde el segundo, es opcional y se cotiza aparte.</div>
+  <ol>{stages.map(([title,copy],index)=><li key={title}>
+    <div className={c.stageArt}>
+     <img src={path+"/media/edicion/ads-"+title.toLowerCase()+".webp"} alt="" loading="lazy" decoding="async" width="360" height="360"/>
+    </div>
+    <div><span className={c.stepNumber} aria-hidden="true">Paso {index+1}</span><strong>{title}</strong>{copy}</div>
    </li>)}</ol>
  </section>
 }
