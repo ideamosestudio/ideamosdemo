@@ -1,5 +1,6 @@
 "use client";
 import a from "./comparison.module.css";
+import AdComparison from "./AdComparison";
 import Opportunity from "./Opportunity";
 import ServiceIcon from "../../components/ServiceIcon";
 import MedicalIcon from "../../components/MedicalIcon";
@@ -565,11 +566,6 @@ const scenarios = {
   ["Tengo web propia","Una sola carga","Revisamos cómo actualizar precio, fotos y disponibilidad desde tu sistema para evitar que te consulten por propiedades ya reservadas.","Cartera actualizada"],
   ["Quiero captar dueños","La primera tasación","El propietario indica barrio, superficie y tipo de inmueble. Tu asesor coordina la visita sin publicar la dirección.","Captación de propietarios"]
  ],
- ads:[
-  ["Sin filtrar","$50.000 por consulta útil","Con $400.000 de pauta recibís 20 mensajes, pero 12 llegan de zonas que no atendés. Solo 8 son oportunidades.","Simulación · 8 de 20"],
-  ["Filtrar por zona","$25.000 por consulta útil","Si con la misma inversión conseguís 16 contactos útiles, el costo por oportunidad baja a la mitad. Verificamos la zona de cada pedido.","Simulación · 16 de 20"],
-  ["Medir ventas","$100.000 por venta","Si 4 de esos 16 contactos compran, dividí los $400.000 de pauta por 4. Compará ese costo con tu margen y sumá los honorarios.","Simulación · 4 ventas"]
- ]
 } as const;
 function Appraisal() {
   const [zone, choose] = useState(0),
@@ -588,11 +584,12 @@ function Appraisal() {
     </div>
   );
 }
-export function Compare({kind,scope,cost,compare,action,extra}:{kind:keyof typeof scenarios;scope:string;cost:string;compare:string;action:string;extra:React.ReactNode}) {
+export function Compare({kind,scope,cost,compare,action,extra}:{kind:keyof typeof scenarios|"ads";scope:string;cost:string;compare:string;action:string;extra:React.ReactNode}) {
  const [i,pick]=useState(0);
+ if(kind==="ads")return <AdComparison {...{scope,cost,compare,action,extra}}/>;
  const options=scenarios[kind];
  const [,title,detail,caption]=options[i];
- const symbols={seo:"search",woocommerce:"shop",ia:"flow",sistemas:"layers",inmobiliarias:"home",ads:"chart"} as const;
+ const symbols={seo:"search",woocommerce:"shop",ia:"flow",sistemas:"layers",inmobiliarias:"home"} as const;
  return <div className={a.layout} data-shop-compare={kind==="woocommerce"||undefined}>
    <div className={a.pick}>
     <small><ServiceIcon name={symbols[kind]}/>Antes de invertir</small>
@@ -613,9 +610,9 @@ export function Compare({kind,scope,cost,compare,action,extra}:{kind:keyof typeo
         if(demo&&!demo.open)demo.showModal();
       }}>
         <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5M2 13v5h5m6 0h5v-5"/></svg>
-        {{seo:"Probar búsqueda",ia:"Simular pedido",sistemas:"Probar sistema",woocommerce:"Probar compra",inmobiliarias:"Recorrer propiedad",ads:"Explorar anuncio"}[kind]}
+        {{seo:"Probar búsqueda",ia:"Simular pedido",sistemas:"Probar sistema",woocommerce:"Probar compra",inmobiliarias:"Recorrer propiedad"}[kind]}
       </button>
-      <img data-pan="" loading="lazy" alt="" width="554" height="458" src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+(kind==="ads"?"/media/portadas/escena-ads.webp":"/media/seleccion/"+kind+".webp")}/>
+      <img data-pan="" loading="lazy" alt="" width="554" height="458" src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/seleccion/"+kind+".webp"}/>
       <span>{caption}</span>
       <div className={a.meter} aria-hidden="true">{options.map(([label],j)=><i key={label} data-on={i===j}/>)}</div>
     </div>
@@ -631,7 +628,6 @@ export function Compare({kind,scope,cost,compare,action,extra}:{kind:keyof typeo
          "El alojamiento viene incluido. Para sincronizar tu local, verificá si hay una aplicación compatible o si su API permite la integración que necesitás."
         ][i]}</p>
        </div>}
-       {kind==="ads"&&<div className={a.dots} aria-hidden="true">{Array.from({length:20},(_,j)=><i key={j} data-on={j<[8,16,4][i]}/>)}</div>}
      </div></div>
      {kind==="inmobiliarias"&&i===2&&<Appraisal/>}
      <details><summary>Inversión y plazos</summary><p>{compare}</p><p>{cost}</p>
