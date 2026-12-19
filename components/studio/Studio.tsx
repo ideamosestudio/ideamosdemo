@@ -1,4 +1,6 @@
 "use client";
+import AdsProposal,{proposalText} from "./AdsProposal";
+import ui from "./adsProposal.module.css";
 import ServiceIcon from "../ServiceIcon";
 import MedicalIcon, {type IconName} from "../MedicalIcon";
 import {resultArt} from "./results";
@@ -231,7 +233,6 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
   const [attach,setAttach]=useState(true);
   const previousEstimate=useRef(estimate);
   const choices = [
-    ...(estimate&&attach?["Cálculo orientativo en ARS · "+estimate]:[]),
     ...(!bespoke ? [options[scope] ?? "Alcance a definir"] : []),
     ...fields.filter(([label]) => label !== timing[0]).map(([label]) => label + ": " + values[label]),
     ...(note.trim() ? ["Datos adicionales: " + note.trim()] : []),
@@ -241,7 +242,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
   const [edit,setEdit]=useState<{original:string;value:string}>();
   const [reference,include]=useState(false);
   const referenceName = styled ? preview[0] : name;
-  const original = [
+  const original = compact ? proposalText(scope,answers,attach?estimate:"") : [
     "Hola, Ideamos. Quisiera pedir un presupuesto para este proyecto.",
     solution,
     reference?"Me interesa "+(editorial?"":demo?"la propuesta de ":"el proyecto de ")+referenceName+" como referencia.":"",
@@ -456,7 +457,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
       <dialog
         data-lenis-prevent=""
         ref={dialog}
-        className={s.box} data-recommendation={styled && ready || undefined}
+        className={compact?ui.dialog:s.box} data-recommendation={styled && ready || undefined}
         aria-labelledby="propuesta-titulo"
         onClose={() => {
           if (!ready && navigator.doNotTrack !== "1")
@@ -468,6 +469,15 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
             });
         }}
       >
+        {compact ? <AdsProposal step={step} total={questions.length} ready={ready} choices={current.list}
+          picked={picked} scope={scope} answers={answers} estimate={estimate} attach={attach}
+          message={message} modified={message!==original} onEdit={value=>setEdit({original,value})}
+          onRestore={()=>setEdit(undefined)} onAttach={setAttach}
+          onPick={i=>current.label==="scope"?setScope(i):answer({...answers,[current.label]:current.list[i]})}
+          onBack={()=>ready?switchView(false):go(step-1)}
+          onNext={()=>last?switchView(true):go(step+1)}
+          onClose={()=>dialog.current?.close()} onSend={()=>track("clic_whatsapp_propuesta")}
+        /> : <>
         <div className={s.bar}>
           <span className={s.label}>{ready ? "Te recomendamos" : editorial ? "Tu propuesta" : "Ideamos"}</span>
           <button type="button" onClick={() => dialog.current?.close()}>
@@ -489,10 +499,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
           {!ready ? (
             <>
               <progress aria-label="Avance de tu consulta" value={step + 1} max={questions.length} />
-              {compact ? (estimate && step===0 && <label className={s.estimate}>
-               <input type="checkbox" checked={attach} onChange={e=>setAttach(e.target.checked)}/>
-               <span><b>Incluir mi cálculo en la consulta</b>{estimate}</span>
-              </label>) : <label className={s.service}>
+              <label className={s.service}>
                 Servicio
                 <select
                   value={service}
@@ -516,7 +523,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                     </optgroup>
                   ))}
                 </select>
-              </label>}
+              </label>
               <div className={s.picks} role="group" aria-labelledby="propuesta-titulo" key={service + step}>
                 {current.list.map((option, i) => (
                   <button
@@ -616,6 +623,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
             </>
           )}
         </div>
+        </>}
       </dialog>
       <dialog className={s.viewer} ref={viewer} data-lenis-prevent="" aria-label={"Vistas de "+name} onClose={()=>setView(null)}>
         <div className={s.viewerBar}>

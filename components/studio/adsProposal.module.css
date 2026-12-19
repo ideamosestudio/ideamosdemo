@@ -1,0 +1,89 @@
+:global(#site-root) dialog.dialog{
+ --pad:clamp(22px,3vw,38px);
+ position:fixed;inset:0;margin:auto;width:min(620px,94vw);max-width:none;
+ max-height:92dvh;padding:0;overflow:hidden;border:0;border-radius:26px;
+ background:#fffcf7;color:#211b17;box-shadow:0 24px 100px #0007;font:16px/1.48 Arial,sans-serif;
+}
+.dialog[open]{display:flex;flex-direction:column}
+.dialog::backdrop{background:#0b0806ad;backdrop-filter:blur(8px)}
+.dialog button{cursor:pointer;border:0;background:none;padding:0;color:inherit}
+.dialog :focus-visible{outline:3px solid #f77b29;outline-offset:2px}
+.dialog .top,.dialog .bottom,.dialog .heading,.editor>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dialog .top,.dialog .bottom{flex:none;padding:15px var(--pad)}
+.dialog .top{padding-block:12px 10px}
+.dialog .top span,.dialog .heading span{display:flex;align-items:center;gap:10px;font:600 11px/1.4 "Poppins CTA",Arial;letter-spacing:1.5px;text-transform:uppercase}
+.top span:before{content:"";width:25px;height:3px;background:#ff792e}
+.dialog .top button{display:grid;place-items:center;width:38px;height:38px;border:1px solid #e2d9ce;border-radius:50%}
+.dialog .top button:hover{background:#f1e8dc}
+.dialog .content{overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 var(--pad) 24px;scrollbar-width:thin;scrollbar-color:#beafa0 transparent}
+.dialog .progress{display:flex;gap:6px;margin:0 0 20px}
+.progress i{flex:1;height:4px;border-radius:5px;background:#eae2d8}
+.progress i[data-on=true]{background:#fa711b}
+.dialog .heading span{color:#a73900}
+:global(#site-root) dialog.dialog .heading h2{font:800 clamp(28px,3vw,38px)/1.07 var(--face);color:#211c18;letter-spacing:-.04em;margin:7px 0 0;text-align:left!important;outline:none;text-wrap:balance}
+:global(#site-root) .dialog .heading img{width:clamp(64px,11vw,90px);margin:0;flex:none;height:auto;filter:drop-shadow(0 6px 6px #78380d1f)}
+:global(#site-root) .dialog .content>p{font:16px/1.48 Arial;color:#534941;margin:12px 0 22px;text-align:left!important}
+.dialog .options{display:grid;gap:10px;margin:22px 0 0}
+:global(#site-root) .dialog .options button{
+ display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;width:100%;border:1px solid #ddd5c9;
+ background:white;padding:12px 18px;border-radius:14px;font:600 16px/1.35 "Poppins CTA",Arial;
+ color:#211b17;text-align:left!important
+}
+:global(#site-root) .dialog .options button:hover{border-color:#ec9348}
+:global(#site-root) .dialog .options button[aria-pressed=true]{background:#fff0de;border-color:#e4620d;color:#963300}
+.options i{width:19px;height:19px;border-radius:50%;border:1px solid #ad9d92;flex:none}
+.options [aria-pressed=true] i{background:#f96a0c;box-shadow:inset 0 0 0 4px #fff0de;border-color:#e25d05}
+:global(#site-root) .dialog .include{display:flex;align-items:flex-start;gap:12px;margin:18px 0 0;font:14px/1.45 Arial;color:#594f44;cursor:pointer}
+:global(#site-root) .dialog .include input{width:18px;height:18px;margin:1px 0;accent-color:#b94300;flex:none}
+:global(#site-root) .dialog .include span{text-align:left!important}
+.include b{display:block;color:#20170f;margin-bottom:4px}
+.dialog .editor>div{margin-bottom:8px}
+:global(#site-root) .dialog .editor label{display:block;font:800 19px/1.25 var(--face);letter-spacing:-.02em;color:#201914;text-align:left!important}
+.dialog .editor button{color:#963300;text-decoration:underline;text-underline-offset:4px;font:600 12px Arial}
+:global(#site-root) dialog.dialog .editor textarea{display:block;width:100%;resize:vertical;min-height:125px;height:clamp(152px,26dvh,255px);field-sizing:content;height:auto;max-height:32dvh;border-radius:16px;border:1px solid #dbd1c4;background:white;font:16px/1.48 Arial;color:#29231f;padding:15px 17px;text-align:left!important;scrollbar-width:thin}
+:global(#site-root) .dialog .editor small{display:block;margin-top:9px;font:14px/1.4 Arial;color:#64574b;text-align:left!important}
+.dialog .bottom{border-top:1px solid #e9dfd3;padding-block:18px 21px;background:#fff}
+.dialog .bottom >:last-child{margin-left:auto}
+.dialog .bottom a{gap:0}
+.dialog .bottom .back{font:600 11px/1.35 "Poppins CTA",Arial;letter-spacing:.7px;text-transform:uppercase;border-bottom:1px solid #e96f24;padding:8px 0}
+.dialog .bottom button:disabled{background:#eee9e3;border-radius:32px;font:600 11px "Poppins CTA",Arial;text-transform:uppercase;letter-spacing:1px;color:#726960;min-height:52px;padding:12px 35px;cursor:default}
+@media(max-width:560px){
+ :global(#site-root) dialog.dialog{--pad:18px;max-height:94dvh;border-radius:19px}
+ .dialog .top{padding-block:8px}
+ .dialog .progress{margin-bottom:16px}
+ .dialog .bottom{padding-block:12px}
+ .dialog[data-recommendation] .bottom{flex-direction:column-reverse;gap:5px}
+ .dialog[data-recommendation] .bottom :last-child{margin-inline:auto}
+ .dialog .options{gap:8px;margin-top:16px}
+ .dialog .content{padding-bottom:16px}
+ :global(#site-root) .dialog .options button{min-height:49px;font-size:14px}
+ :global(#site-root) .dialog .content>p{margin:10px 0 16px;font-size:15px}
+}
+:global(#site-root) .dialog .content progress.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+:global(#site-root) .dialog .content label.include{display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:10px!important;text-align:left!important}
+:global(#site-root) .dialog .content .include input{flex:0 0 18px;margin:0!important}
+:global(#site-root) .dialog .content .editor textarea{margin:0!important}
+:global(#site-root) .dialog .content .editor label{margin:0!important;padding:0!important}
+:global(#site-root) .dialog .bottom a svg{margin:0 0 0 9px;flex:none}
+@media(max-height:710px){
+ :global(#site-root) dialog.dialog{max-height:96dvh}
+ .dialog .top{padding-block:6px 4px}
+ .dialog .content{padding-bottom:12px}
+ .dialog .progress{margin-bottom:12px}
+ :global(#site-root) .dialog .heading img{width:60px}
+ :global(#site-root) dialog.dialog .heading h2{font-size:clamp(24px,4.9vw,32px);margin-top:3px}
+ :global(#site-root) .dialog .content>p{font-size:15px;line-height:1.38;margin:8px 0 14px}
+ .dialog .options{gap:7px;margin-top:13px}
+ :global(#site-root) .dialog .options button{padding:9px 14px;min-height:46px}
+ .dialog .bottom{padding-block:10px}
+ :global(#site-root) .dialog .content .editor textarea{height:32dvh;line-height:1.4;padding:11px 13px}
+ :global(#site-root) .dialog .editor small{font-size:13px;margin-top:6px}
+}
+@media(max-width:560px) and (max-height:640px){
+ :global(#site-root) .dialog .content .editor textarea{min-height:110px;height:24dvh}
+ :global(#site-root) .dialog .content>p{font-size:14px;margin:6px 0 10px}
+ :global(#site-root) .dialog .editor small{line-height:1.25}
+}
+@media(min-width:561px) and (min-height:600px) and (max-height:710px){
+ :global(#site-root) .dialog .content .editor textarea{height:35dvh;max-height:35dvh}
+}

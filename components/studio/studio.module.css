@@ -767,7 +767,3 @@
  border-radius:0;cursor:pointer;box-shadow:none
 }
 :global(#site-root) .studio[data-compact] button.quick:hover{color:#201914}
-:global(#site-root) .box .estimate{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:12px;margin:16px 0;padding:16px;background:#fff0df;border-radius:14px;font:15px/1.45 Arial;color:#493727;cursor:pointer}
-:global(#site-root) .box .estimate input{width:18px;height:18px;margin:1px 0;accent-color:#a33905;flex:none}
-:global(#site-root) .box .estimate span{text-align:left!important}
-.estimate b{display:block;color:#20170f;margin-bottom:5px}
