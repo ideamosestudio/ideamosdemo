@@ -48,10 +48,9 @@ export default function Street(){
       <span>{q}{ready&&picks.includes(i)&&<small>{reason}</small>}</span><b aria-hidden="true">{picks.includes(i)?"✓":""}</b>
     </button>)}
     <div className={s.feedback} aria-live="polite">{ready?<><strong>{good===2?"Las dos búsquedas apuntan a una venta.":good===1?"Una de las dos apunta a una venta.":"Estos clics tienen poca intención de compra."}</strong>Para esta campaña priorizaríamos la zona y el precio. Así reservamos la inversión para quienes podrían comprar.<button type="button" onClick={()=>setPicks([])}>Volver a probar</button></>:picks.length?"Elegí una más para ver el resultado.":"Al elegir las dos vas a ver cuáles priorizaríamos y por qué."}</div>
-   </div>
-   <div className={s.plan}>
-    <p>Guardá las búsquedas sugeridas y las palabras que conviene excluir para tu negocio.</p>
+    <div className={s.plan}>
     <a download="mi-plan-google-ads.txt" href={"data:text/plain;charset=utf-8,"+encodeURIComponent(plan.replace(/[\uD800-\uDFFF]/gu, ""))}>Descargar plan de búsquedas (.txt)</a>
+    </div>
    </div>
   </div>
  </section>
