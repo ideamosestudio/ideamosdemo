@@ -108,6 +108,7 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
   send({values:[...values,...extra,fees],label:"Consultas útiles",value:ok?num(qualified):"—",fraction:ok?c*d/10000:0,detail:ok?num(clicks)+" clics · "+num(contacts)+" consultas · "+num(qualified*y/100)+" ventas":summary,report:ok?[...config.fields.map((q,i)=>q+" · "+values[i]),"Margen por venta · "+money(x),"Cierre · "+y+"%",summary,"Honorarios · "+money(management),"Margen tras pauta y honorarios · "+money(qualified*y*x/100-a-management)].join("\n"):undefined})
   },[send,values,extra,valid,extraOk,qualified,clicks,contacts,c,d,y,x,a,config,fees,management])
   const sales = qualified*y/100;
+  const balance=sales*x-a-management;
   const scenario={clicks,spend:a,fees:management,leads:qualified,rate:y,margin:x};
   const coverage = valid && extraOk && a+management>0 ? sales*x/(a+management) : 0;
   const coverageLabel = a+management>0 && valid && extraOk
@@ -196,7 +197,7 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
       {kind==="ads"&&extraOk&&<small>Margen por venta {money(x)} · Cierre {y}% · Honorarios {money(management)}</small>}
       </div>
       <div className={s.balance}>
-      {campaign&&<h3>Del clic a la venta</h3>}
+      {campaign&&<h3>Tu resultado mensual estimado</h3>}
       <output aria-live="polite">
         {!extraOk ? (
           kind === "ads" ? (
@@ -229,6 +230,35 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
                 ? num((profit / a) * 100) + "% de margen por pedido"
                 : "Sin ingresos"}
           </>
+        ) : campaign ? (
+          <div className={s.statement}>
+            <div>
+              <h4>¿Cuántas ventas lograrías?</h4>
+              {[[clicks,"Clics en tu anuncio"],[contacts,"Personas que te escriben"],[qualified,"Consultas que podés atender"],[sales,"Ventas estimadas"]].map(([value,label])=>
+                <div key={label} className={s.stage}>
+                  <span>{label}</span><b>{num(Number(value))}</b>
+                  <i aria-hidden="true" style={{width:(clicks?Number(value)/clicks*100:0)+"%"}}/>
+                </div>)}
+            </div>
+            <div>
+              <h4>¿Cuánto te quedaría?</h4>
+              <div className={s.line}><span>{num(sales)} {sales===1?"venta":"ventas"} × {money(x)} de margen</span><b>{money(sales*x)}</b></div>
+              <div className={s.line}><span>Anuncios en Google</span><b>− {money(a)}</b></div>
+              <div className={s.line}><span>Honorarios de gestión</span><b>{management?"− ":""}{money(management)}</b></div>
+              <div className={s.net}>
+                <span>{balance<0?"Te faltarían para cubrir la campaña":balance>0?"Te quedarían después de la campaña":"Cubrís justo la inversión"}</span>
+                <b>{money(Math.abs(balance))}</b>
+              </div>
+            </div>
+            <div className={s.notesAds}>
+              <details><summary>¿Cómo calculamos si te conviene?</summary>
+                <p>El margen es lo que te queda de cada venta después de pagar el producto o prestar el servicio. Multiplicamos ese margen por las ventas estimadas y restamos la publicidad y los honorarios.</p>
+                <p>{qualified>0?<>Cada consulta que podés atender te cuesta {money((a+management)/qualified)} entre publicidad y gestión. {y>0?<>Si vendés al {num(y)} % de esas personas, necesitás gastar menos de {money(x*y/100)} por consulta para que te quede dinero.</>:"Con un cierre del 0 % no habría ventas."}</>:"Sin consultas que puedas atender, no se puede calcular un costo por consulta."}</p>
+                {!Number.isInteger(sales)&&<p>Las ventas son un promedio. Usamos los valores sin redondear para calcular el resultado.</p>}
+              </details>
+              <Forecast mode="budget" {...scenario}/><Forecast mode="sales" {...scenario}/>
+            </div>
+          </div>
         ) : kind === "ads" ? (
           <>
             <div className={s.metrics}>
@@ -253,21 +283,9 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
             ))}
             </div>
             <div className={s.explanation}>
-            {!campaign&&<span>
-              {qualified * y > 0
-                ? "Costo por venta con honorarios · " + money((a+management)/sales)
-                : "Sin ventas estimadas para calcular el costo por venta"}
-            </span>}
-
-            {qualified*y>0&&!Number.isInteger(qualified*y/100)&&<small>Es un promedio. En dos meses equivaldría a unas {Math.round(qualified*y/50)} ventas si se mantienen las mismas condiciones.</small>}
-
-            <p>
-              {campaign ? (!sales ? "Revisá cuántas consultas se convierten en ventas." : sales*x<a+management
-                ? "El margen de las ventas cubre el "+coverageLabel+" de la inversión. Antes de aumentar la pauta, revisá qué búsquedas traen clientes."
-                : "Las ventas estimadas cubren la pauta y los honorarios. Revisá el margen restante antes de aumentar la inversión.") : x>0?<>Para cubrir {money(a)} de pauta y {money(management)} de honorarios necesitás {Math.ceil((a+management) / x)} ventas con ese margen. {qualified*y*x/100<a+management?"Antes de ampliar la campaña, revisá qué búsquedas traen consultas que podés atender.":""}</>:"Ingresá un margen positivo para calcular el punto de equilibrio."}
-            </p>
-            {campaign&&sales>0&&<p>Con tu margen y tu tasa de cierre, el límite para cubrir los gastos es de <strong>{money(x*y/100)} por consulta útil</strong>, incluidos los honorarios. Para ganar, el costo tiene que ser menor.</p>}
-            {campaign?<><Forecast mode="budget" {...scenario}/><Forecast mode="sales" {...scenario}/></>:<>
+            <span>{sales>0?"Costo por venta con honorarios · "+money((a+management)/sales):"Sin ventas estimadas para calcular el costo por venta"}</span>
+            {sales>0&&!Number.isInteger(sales)&&<small>Es un promedio. En dos meses equivaldría a unas {Math.round(sales*2)} ventas si se mantienen las condiciones.</small>}
+            <p>Para cubrir {money(a)} de pauta y {money(management)} de honorarios necesitás {Math.ceil((a+management)/x)} ventas con ese margen. {balance<0?"Antes de ampliar la campaña, revisá qué búsquedas traen consultas que podés atender.":""}</p>
             <details className={s.forecast}>
               <summary>¿Qué pasa si cambia la inversión?</summary>
               <p>Estimación con el mismo costo por clic, margen y tasa de cierre. Los honorarios se mantienen fijos.</p>
@@ -308,7 +326,6 @@ export function Calculator({ kind,send,initial, campaign=false }: { campaign?:bo
                 Con esas tasas, el costo máximo por clic para cubrir pauta y honorarios es {money((x * c * d * y * a) / (1000000 * Math.max(a + management, 0.01)))}.
               </p>
             </details>
-            </>}
             </div>
           </>
         ) : (

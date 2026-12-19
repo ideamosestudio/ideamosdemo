@@ -59,13 +59,34 @@ function AdsBasics(){
           <p>En este ejemplo, pagás cuando alguien hace clic y entra a tu web. Ver el anuncio es gratis. Después medimos cuántas visitas terminan en pedidos.</p>
         </div>
       </div>
-      <details><summary>¿Qué otros anuncios existen y cómo se pagan?</summary>
-        <dl>{[
-          ["Búsqueda","Textos que aparecen cuando alguien busca un producto o servicio. Lo habitual es pagar por clic."],
-          ["Shopping","Muestra una foto del producto y su precio. En los anuncios de Shopping estándar pagás cuando hacen clic."],
-          ["Display","Anuncios visuales en sitios y aplicaciones. Podés pagar por clic o por cada mil impresiones visibles, según la campaña."],
-          ["Video en YouTube","Según el formato y el objetivo, se puede pagar por visualizaciones, interacciones o cada mil veces que se muestra el anuncio."]
-        ].map(([label,copy])=><div key={label}><dt>{label}</dt><dd>{copy}</dd></div>)}</dl>
+      <details className={a.formats}>
+        <summary>¿Qué otros anuncios existen y cómo se pagan?</summary>
+        <div id="formatos" className={a.examples}>
+          <span className={a.tag}>Una panadería, cuatro formas de anunciarse</span>
+          <dl>{[
+            ["Búsqueda","Aparecé en Google cuando alguien busca una panadería en tu barrio.","Por clic en el anuncio."],
+            ["Shopping","Mostrá el producto y su precio para que puedan comparar antes de entrar a tu tienda.","Por clic en Shopping estándar."],
+            ["Display","Mostrá una promoción mientras tu cliente navega por otros sitios o aplicaciones.","Por clic o por cada mil impresiones visibles."],
+            ["Video en YouTube","Mostrá cómo hacés el pan con un video que aparece antes o durante otro contenido.","Por visualización, interacción o cada mil impresiones, según el formato."]
+          ].map(([title,goal,payment],i)=><div key={title}>
+            <dt>
+              <span className={a.mock} aria-hidden="true">
+                {i===0?<span className={a.result}>
+                  <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>panadería cerca de mí</span>
+                  <small>Patrocinado</small>
+                  <b>Pan artesanal en Palermo</b>
+                  <span>Pedí hoy y retirá en el local.</span>
+                </span>:<>
+                  <img alt="" src={path+"/media/portadas/formatos-ads.webp"} width="1620" height="540" loading="lazy" decoding="async"/>
+                  {i===1?<span className={a.product}>Pan de campo<b>$ 4.500</b>500 g</span>:i===2?<span className={a.banner}>Medialunas<br/>recién hechas<small>Reservá tu docena</small></span>:<span className={a.film}>Anuncio · 0:15</span>}
+                </>}
+              </span>
+              {title}
+            </dt>
+            <dd>{goal}</dd>
+            <dd><b>Cómo se paga</b>{payment}</dd>
+          </div>)}</dl>
+        </div>
       </details>
     </div>
   </section>

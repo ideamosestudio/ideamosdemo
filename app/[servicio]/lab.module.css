@@ -397,3 +397,24 @@
 .auditBody details label{display:block;font:700 16px var(--face)}
 .auditBody details a{display:inline-block;margin:14px 0 6px;text-decoration:underline}
 @media(max-width:380px){.score span{font-size:11px}.auditBody>label svg{display:none}.audit .auditBody>label{grid-template-columns:1fr auto}.lab .auditBody>a{padding-inline:8px}}
+.lab[data-kind=ads] .statement{display:grid;grid-template-columns:1fr 1fr;gap:34px 7%;color:white;text-align:left}
+.statement>div{min-width:0}
+.lab .balance .statement h4{font:800 clamp(23px,2vw,30px)/1.14 var(--face);letter-spacing:-.03em;color:#fff;margin-bottom:22px}
+.statement .stage,.statement .line{position:relative;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:13px 0;border-bottom:1px solid #ffffff36}
+.statement .stage{border-bottom:3px solid #fff2}
+.statement .stage i{position:absolute;left:0;bottom:-3px;height:3px;background:#ff802e}
+.statement b{font:800 20px/1.25 var(--face);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.statement .net{padding-top:22px}
+.statement .net b{display:block;color:#ff914b;margin-top:6px;letter-spacing:-.04em;font-size:clamp(34px,3.7vw,60px)}
+.notesAds{grid-column:1/-1}
+.lab .balance .notesAds details{border-top:1px solid #ffffff40;margin:0;padding:0}
+.lab .balance .notesAds summary{display:flex;align-items:center;justify-content:space-between;gap:12px;font:800 17px/1.35 var(--face);color:white;padding:18px 0;list-style:none}
+.notesAds summary::-webkit-details-marker{display:none}
+.lab .balance .notesAds details:first-child summary:after{color:#ff8747;background-color:#ffffff17}
+.lab[data-kind=ads] .balance .notesAds p{max-width:74ch;margin-bottom:16px}
+@media(max-width:850px){
+ .lab[data-kind=ads] .statement{grid-template-columns:100%;gap:32px}
+ :global(#site-root) .lab .statement :is(h4,summary,span,b,p){text-align:left!important;margin-inline:0!important}
+ .statement .line b{font-size:18px}
+}
+@media(prefers-reduced-motion:no-preference){.statement .stage i{transition:width .3s ease}}
