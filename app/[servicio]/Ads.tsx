@@ -75,21 +75,21 @@ export function AdsOverview(){
           <p>Imaginá que tu panadería de Palermo quiere vender desayunos para oficinas. Así decidimos en qué anuncios invertir.</p>
         </div>
       </div>
-      <div className={a.decisions}>
+      <div className={a.decisions} id="gestion-pasos">
         <div>
-          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M31 30l12 12-4 4-12-13" fill="#ff812d"/><path d="M12 15h16l-6 7v5l-4 2v-7z" fill="#ff812d"/></svg>
-          <h3>Filtramos las búsquedas</h3>
-          <p>Si solo vendés desayunos, excluimos “curso” para evitar pagar por clics de personas que quieren aprender a cocinar.</p>
+          <div className={a.stepMark}><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M31 30l12 12-4 4-12-13" fill="#ff812d"/><path d="M12 15h16l-6 7v5l-4 2v-7z" fill="#ff812d"/></svg></div>
+          <h3>Filtramos búsquedas</h3>
+          <p>Si vendés desayunos, excluimos “curso” para que tu presupuesto llegue a quienes quieren comprar.</p>
         </div>
         <div>
-          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="3" width="24" height="42" rx="5"/><path d="M14 8h6m-6 32h6"/><path d="M22 13h18q5 0 5 5v10q0 5-5 5h-9l-7 5v-5h-2q-5 0-5-5V18q0-5 5-5z" fill="#ff812d"/><path d="m25 23 4 4 8-8"/></svg>
+          <div className={a.stepMark}><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="3" width="24" height="42" rx="5"/><path d="M14 8h6m-6 32h6"/><path d="M22 13h18q5 0 5 5v10q0 5-5 5h-9l-7 5v-5h-2q-5 0-5-5V18q0-5 5-5z" fill="#ff812d"/><path d="m25 23 4 4 8-8"/></svg></div>
           <h3>Facilitamos el pedido</h3>
-          <p>Quien busca “desayunos para oficinas en Palermo” ve precios, horarios y zonas de entrega. Puede pedir por WhatsApp desde esa misma página.</p>
+          <p>Mostramos el menú, los precios y las zonas de entrega para que la oficina pida por WhatsApp.</p>
         </div>
         <div>
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 5v37h40M10 33h5v5h-5zm11-9h5v14h-5zm11-7h5v21h-5z" fill="#ff812d"/><path d="m10 24 10-10 6 3L39 4M30 4h9v9"/></svg>
-          <h3>Medimos cuánto cuesta vender</h3>
-          <p>Un clic caro puede convenir si trae pedidos grandes. Comparamos lo que gastás por venta con el margen que te deja y ajustamos la campaña.</p>
+          <div className={a.stepMark}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 5v37h40M10 33h5v5h-5zm11-9h5v14h-5zm11-7h5v21h-5z" fill="#ff812d"/><path d="m10 24 10-10 6 3L39 4M30 4h9v9"/></svg></div>
+          <h3>Medimos cada venta</h3>
+          <p>Comparamos el costo de conseguir cada pedido con el margen que te deja para ajustar la inversión.</p>
         </div>
       </div>
     </section>
