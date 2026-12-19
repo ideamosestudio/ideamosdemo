@@ -703,7 +703,7 @@ test("las siete demos ofrecen una propuesta, una comparación y evidencia accesi
       assert.match(brief,/Editar mi mensaje/);
       assert.match(brief,/Cotizar por WhatsApp/);
     } else assert.match(brief,ads?/Quiero una propuesta por WhatsApp/:/Ver mensaje antes de abrir WhatsApp/);
-    assert.match(main,ads?/Calculadora de inversión.*Desde el segundo mes/s:/Inversión y plazos/);
+    assert.match(main,ads?/Desde el segundo mes.*Calculadora de inversión/s:/Inversión y plazos/);
     if(file.includes("para-medicos")) assert.doesNotMatch(main,/carrusel de logos/);
     else if(!file.startsWith("agencia-google-ads/")) assert.match(main,/carrusel de logos/);
     if(!/^(agencia-google-ads|agencia-posicionamiento-seo|automatizacion-de-procesos-con-ia)/.test(file))assert.match(main,/Testimonio de /);
@@ -766,6 +766,11 @@ test("seis herramientas enlazables y guía comercial en las páginas de servicio
     assert.ok(tools.includes('href="#'+fragment+'"'),fragment);
   for(const path of ["diseno-web-industrial","diseno-web-para-pymes","agencia-google-ads","rediseno-web","desarrollo-tiendas-woocommerce"]){
     const html=await readFile(new URL(path+"/index.html",out),"utf8");
+    if(path==="agencia-google-ads"){
+      assert.doesNotMatch(html,/Antes de firmar|Probar otros escenarios de inversión/);
+      assert.match(html,/Condiciones de la campaña[^]*?Desde el segundo mes[^]*?Calculadora de inversión/);
+      continue;
+    }
     assert.match(html,/Guía de contratación/);
     assert.match(html,/href="\/herramientas\/#/);
     if(path==="diseno-web-industrial"||path==="desarrollo-tiendas-woocommerce")assert.match(html,/Despiece 3D|Girar 360°/);
@@ -838,7 +843,7 @@ test("el estudio aparece solo en las páginas nuevas y sus imágenes están disp
     topics.add(topic);
     if(path.startsWith("blog/")) assert.equal((html.match(/data-practice=""/g)??[]).length,1,path);
     assert.equal((html.match(/id="propuesta-inicial"/g)??[]).length,1,path);
-    assert.match(html,/Armar mi presupuesto/);
+    assert.match(html,topic==="ads"?/Pedir presupuesto/:/Armar mi presupuesto/);
   }
   assert.equal(topics.size,45);
   for(const [,id] of Object.values(projects)){

@@ -65,7 +65,7 @@ test("Los videos de Rediseño tienen archivos, transcripción visible y metadato
 test("Ads integra el presupuesto en la calculadora y el email junto a WhatsApp",async()=>{
  const html=await page("agencia-google-ads");
  const lab=html.split('id="prueba"')[1].split('</section>')[0];
- assert.match(lab,/id="propuesta-inicial"[^]*?Armar mi presupuesto/);
+ assert.match(lab,/id="propuesta-inicial"[^]*?Pedir presupuesto/);
  const contact=html.split('id="propuesta"')[1].split('</section>')[0];
  assert.match(contact,/wa.me[^]*?Consultar por email[^]*?<dialog[^]*?name="mensaje"/);
  assert.doesNotMatch(html,/Prefiero armar un presupuesto paso a paso|Personalizar mi mensaje o consultar por email/);

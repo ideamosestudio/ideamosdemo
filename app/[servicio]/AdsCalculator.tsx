@@ -65,21 +65,21 @@ export default function AdsCalculator(){
    <div className={s.grid}>
     <div className={s.edit}>
      <div className={s.top}><h3>Tus números</h3><button type="button" onClick={()=>set(example)}>Restablecer ejemplo</button></div>
-     <p>{ads?"Cambiá el ejemplo con los datos de un mismo mes.":goal?"Elegí cuántas ventas querés lograr y cuánto querés conservar después de pagar la campaña.":"Probá con tu presupuesto para saber cuántas ventas cubren lo que gastás en anuncios."}</p>
+     <p>{ads?"Cambiá el ejemplo con los datos de un mismo mes.":goal?"Elegí cuántas ventas querés lograr y cuánto querés conservar después de pagar la campaña.":"Cambiá los importes para calcularlo con tus datos."}</p>
      <div className={s.fields}>
       {goal?field("orders","Ventas que querés lograr"):field("budget","Anuncios por mes")}
       {field("margin","Margen por venta")}
      </div>
-     <p className={s.hint}>Para calcular el margen, restá del precio de venta lo que te cuesta el producto o servicio.</p>
+     <p className={s.hint}>El margen es el precio de venta menos el costo del producto o servicio.</p>
      {goal&&field("keep","Cuánto querés conservar al mes")}
      {mode===0&&budget>0&&<details><summary>¿Cuánto sería por día?</summary><p>Presupuesto diario promedio de {money(budget/30.4)}. Google usa 30,4 días por mes y puede gastar más o menos según el día.</p></details>}
      {ads&&<>
       <div className={s.fields}>{field("click","Costo por clic")}{field("fees","Honorarios del mes")}</div>
       <details><summary>¿Cómo calculamos las ventas?</summary>
-       <p>Dividimos el gasto en anuncios por el costo por clic. Después aplicamos estos porcentajes, uno por vez.</p>
+       <p>Por ejemplo, de 100 clics recibís 20 consultas. Si 10 son de tu zona y 5 compran, lográs 5 ventas.</p>
        <div className={s.rates}>
-        {field("contact","De quienes hacen clic, ¿cuántos consultan?")}
-        {field("local","De esas consultas, ¿cuántas son de tu zona?")}
+        {field("contact","¿Qué porcentaje de los clics genera consultas?")}
+        {field("local","¿Qué porcentaje de las consultas viene de tu zona?")}
         {field("close","¿Qué porcentaje de las consultas de tu zona termina en venta?")}
        </div>
       </details>
@@ -89,7 +89,7 @@ export default function AdsCalculator(){
      <div role="status" aria-atomic="true">
       <div className={s.tag}>Estimación mensual</div>
       {!valid?<p>{goal&&margin&&orders&&data.keep!==""&&limit<=0?"Lo que querés conservar alcanza o supera el margen total. Probá con más ventas o un importe menor.":ads?"Completá los importes y revisá los porcentajes de ventas (0 a 100 %). El presupuesto, el margen y el costo por clic deben ser mayores a cero.":"Completá tus datos con un margen y una meta o presupuesto mayores a cero."}</p>:<>
-       <output className={s.figure} aria-live="off">{goal?money(limit):ads?money(Math.abs(net)):count}</output>
+       <output key={mode+":"+data.budget+":"+data.margin+":"+sales+":"+net+":"+limit} className={s.figure} aria-live="off">{goal?money(limit):ads?money(Math.abs(net)):count}</output>
        <h3>{goal?"para anuncios y honorarios":ads?(net<0?"te faltarían para cubrir la campaña":net===0?"cubrís justo la campaña":"te quedarían después de la campaña"):"para recuperar lo invertido en anuncios"}</h3>
        {ads&&<ol>{[[clicks,"Clics"],[contacts,"Consultas"],[local,"En tu zona"],[sales,"Ventas"]].map(([n,label])=><li key={label}><b>{fmt(Number(n))}</b>{label}</li>)}</ol>}
        <dl>

@@ -683,3 +683,51 @@
  .terms dl div{padding-left:14px}
  :global(#site-root) .page .terms dd{margin-top:4px}
 }
+
+/* El recorrido de ejemplo queda como acción secundaria. */
+:global(#site-root) .page .window>button[aria-haspopup]{
+ background:#160f0bbd;color:#fff;border:1px solid #ffffff57;box-shadow:none;backdrop-filter:blur(8px);
+ min-height:44px;padding:8px 16px;gap:10px
+}
+:global(#site-root) .page .window>button[aria-haspopup] span{background:none;color:#ffac74;width:16px;height:16px}
+:global(#site-root) .page .window>button[aria-haspopup]:hover{border-color:#ffae72;background:#26170e}
+.page[data-service=ads]{--ads-space:clamp(48px,4.25vw,78px)}
+.page .hero h1+p{text-wrap:balance}
+.page .service{background:#fffdf9}
+.bakery>div{padding-block:clamp(70px,6.6vw,100px)}
+:global(#site-root) .page .bakery h2{margin:18px 0 0;max-width:17ch;text-wrap:balance}
+.terms{margin-top:36px;padding:28px 32px 32px;border:1px solid #ecdfce;border-radius:22px;background:linear-gradient(120deg,#f8f2e9,#fffaf3)}
+:global(#site-root) .page .terms h3{margin:0 0 22px;font-size:clamp(23px,2vw,32px)}
+.terms dl{gap:24px}
+.terms dl div{border:0;padding:0}
+:global(#site-root) .page .terms dt{font-size:18px;display:flex;align-items:baseline;gap:9px}
+.terms dt:before{content:"";flex:none;width:11px;height:6px;border:solid #d54b00;border-width:0 0 2px 2px;transform:translateY(-4px) rotate(-45deg)}
+:global(#site-root) .page .terms dd{margin:6px 0 0 20px;line-height:1.42}
+.explanation{padding-block:46px}
+.sequence li{padding:16px 0}
+.searchExample{padding-block:clamp(130px,12vw,210px) 48px}
+:global(#site-root) .page .outro h2{max-width:21ch;text-wrap:balance}
+@media(max-width:850px){
+ .page[data-service=ads]{--ads-space:40px}
+ .bakery>div{padding:40px 0 clamp(132px,39vw,225px)}
+ .terms{padding:22px;margin-top:24px}
+ .terms dl{gap:18px}
+ .terms dl div{padding:0}
+ :global(#site-root) .page .terms dd{font-size:15px}
+ .explanation{padding-block:38px 28px}
+ .searchExample{padding-block:110px 32px}
+}
+.page .groups{border-top:1px solid #d0ccc5}
+@media(min-width:851px){
+ .bakery>div{padding-block:clamp(54px,4.5vw,80px)}
+ :global(#site-root) .page .bakery h2{font-size:clamp(40px,3.9vw,64px)}
+ .page .topic summary{padding-block:15px}
+}
+@media(max-width:850px){
+ .page .faqGrid{gap:22px}
+ .page .topic summary{padding-block:11px}
+ :global(#site-root) .page .outro+nav{row-gap:4px;padding-block:14px}
+ :global(#site-root) .page .terms h3{font-size:21px;margin-bottom:16px}
+ :global(#site-root) .page .terms dd{margin-top:3px}
+ .terms dl{gap:14px}
+}

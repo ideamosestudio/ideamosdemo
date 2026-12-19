@@ -1,3 +1,4 @@
+import ReportCrowd from "./ReportCrowd";
 import s from "./report.module.css";
 
 export default function Report({ service }: { service: "seo" | "ads" }) {
@@ -50,7 +51,7 @@ export default function Report({ service }: { service: "seo" | "ads" }) {
 function CampaignReport() {
   const groups = [
     { count: 5, label: "compraron y pagaron", tone: "sale" },
-    { count: 5, label: "estaban en tu zona, pero no compraron", tone: "local" },
+    { count: 5, label: "eran de tu zona y no compraron", tone: "local" },
     { count: 10, label: "estaban fuera de tu zona", tone: "away" },
   ];
   return (
@@ -59,7 +60,7 @@ function CampaignReport() {
         <div className={s.story}>
           <h2 id="titulo-resultados">¿Cómo sabés si tu campaña funciona?</h2>
           <small>Informe de campaña · Ejemplo con datos ficticios</small>
-          <p>Invertiste <b>$100.000</b> en anuncios. De las <b>20 personas</b> que te consultaron, <b>5 compraron</b>.</p>
+          <p>Invertiste <b>$100.000</b> en anuncios. De <b>20 personas</b> que consultaron, <b>5 compraron</b>.</p>
           <div className={s.total}>
             <strong>$20.000</strong>
             <span>de publicidad por venta</span>
@@ -68,25 +69,25 @@ function CampaignReport() {
         </div>
         <figure className={s.people}>
           <figcaption><b>1 de cada 4</b> personas compró.</figcaption>
-          <div className={s.crowd} aria-hidden="true">
+          <ReportCrowd>
             {groups.map(({count,tone})=>Array.from({length:count},(_,i)=>(
               <svg key={tone+i} data-tone={tone} viewBox="0 0 24 30" fill="currentColor">
                 <circle cx="12" cy="7" r="6"/>
                 <path d="M1 25a11 10 0 0 1 22 0v1q0 3-3 3H4q-3 0-3-3Z"/>
               </svg>
             )))}
-          </div>
+          </ReportCrowd>
           <ul>{groups.map(({count,label,tone})=>(
             <li key={tone} data-tone={tone}><b>{count}</b> {label}</li>
           ))}</ul>
         </figure>
         <div className={s.reading}>
-          <h3>¿Cuánto te queda por venta?</h3>
-          <p>Si te quedan $30.000 después de cubrir el costo del producto, restá $20.000 de publicidad. Te quedan <b>$10.000 por venta</b> antes de honorarios e impuestos.</p>
+          <h3><span>$10.000</span> por venta</h3>
+          <p>De los $30.000 de margen restamos $20.000 de publicidad. Todavía faltan los honorarios e impuestos.</p>
         </div>
         <div className={s.reading}>
           <h3>¿Qué cambiaríamos?</h3>
-          <p>La mitad de las consultas llegó de lugares donde no atendés. Ajustaríamos <b>dónde se muestra el anuncio</b> y aclararíamos en el texto qué zonas cubrís.</p>
+          <p>La mitad de las consultas vino de otra zona. Ajustaríamos <b>dónde aparece el anuncio</b>.</p>
         </div>
       </div>
     </section>

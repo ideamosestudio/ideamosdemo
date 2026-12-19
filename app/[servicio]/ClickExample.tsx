@@ -3,9 +3,9 @@ import {useState} from "react";
 import a from "./ads.module.css";
 
 const steps = [
-  ["Alguien busca", "Con la campaña activa y el anuncio aprobado, Sol de Trigo puede aparecer al buscar “desayunos en Palermo”."],
-  ["Google hace una subasta", "Google compara las ofertas por clic y evalúa qué anuncio y qué web responden mejor a la búsqueda."],
-  ["El cliente hace clic", "En esta campaña, la panadería paga por la visita a su web, aunque la persona no compre."]
+  ["Alguien busca", "Con la campaña activa y el anuncio aprobado, puede aparecer al buscar “desayunos en Palermo”."],
+  ["Google hace una subasta", "Google evalúa la oferta por clic y si el anuncio y la web responden a la búsqueda."],
+  ["El cliente hace clic", "La panadería paga por el clic, aunque no haya compra."]
 ];
 const path = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -53,7 +53,7 @@ export function ClickExample(){
       <div className={a.costDemo} id="costo-ejemplo">
         <div aria-live="polite" aria-atomic="true">
           <small>Costo de ejemplo</small>
-          <strong>{clicked?"$750":"$0"}</strong>
+          <strong>{clicked?"$1.000":"$0"}</strong>
           <span>{clicked?"1 clic en el anuncio":"Solo se mostró"}</span>
         </div>
         <button type="button" aria-controls="costo-ejemplo" onClick={()=>setClicked(!clicked)}>

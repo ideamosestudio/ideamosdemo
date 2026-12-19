@@ -1,5 +1,3 @@
-import CampaignMark from "./CampaignMark";
-import {LocalExample} from "./CampaignScope";
 import {ClickExample} from "./ClickExample";
 import {Story} from "./Campaign";
 import Street from "./Street";
@@ -18,8 +16,8 @@ export function AdsHero(){
     <div className={a.layout}>
       <div>
         <h1><span className={a.tag}>Agencia de Google Ads</span>Que te encuentren <span>cuando te buscan.</span></h1>
-        <p>Tu vidriera también está en Google.</p>
-        <p>En Ideamos armamos tu campaña de Google Ads y medimos con vos qué consultas terminan en ventas.</p>
+        <p>Llegá a quienes buscan lo que vendés.</p>
+        <p>En Ideamos configuramos tu campaña y medimos qué consultas terminan en ventas.</p>
         <div className={a.actions}><a href="#contacto-servicio">Planificar mi campaña</a><a href="#prueba">Calcular mi inversión</a></div>
       </div>
       <div className={a.window}>
@@ -51,38 +49,17 @@ export function AdsOverview(){
         <img src={path+"/media/portadas/ads-1440.webp"} width="1440" height="960" loading="lazy" alt=""/>
         <div>
           <span className={a.tag}>Gestión de campañas</span>
-          <h2>¿Qué hacemos con tu presupuesto?</h2>
-          <p><LocalExample step={0}>Elegimos en qué búsquedas mostrar tus anuncios según lo que vendés, dónde atendés y cuánto te deja cada venta.</LocalExample></p>
+          <h2>¿Cómo configuramos tu campaña de Google Ads?</h2>
         </div>
       </div>
-      <div className={a.decisions} id="gestion-pasos">
-        <div>
-          <div className={a.stepMark}><CampaignMark step={1}/><span>Paso 1</span></div>
-          <h3>Filtramos búsquedas</h3>
-          <p><LocalExample step={1}>Si recibís pedidos de empleo, excluimos términos como “trabajo” para evitar pagar por esos clics.</LocalExample></p>
-        </div>
-        <div>
-          <div className={a.stepMark}><CampaignMark step={2}/><span>Paso 2</span></div>
-          <h3>Facilitamos el contacto</h3>
-          <p><LocalExample step={2}>Llevamos a cada persona a la oferta que buscó para que pueda pedir precio o reservar un turno.</LocalExample></p>
-        </div>
-        <div>
-          <div className={a.stepMark}><CampaignMark step={3}/><span>Paso 3</span></div>
-          <h3>Medimos el resultado</h3>
-          <p><LocalExample step={3}>Comparamos cuánto te cuesta conseguir cada venta con el margen que te deja.</LocalExample></p>
-        </div>
-      </div>
+      <CampaignSteps/>
     </section>
   </>
 }
 
-const topics=[
-  {name:"Inversión",icon:"coins",questions:[0,2]},
-  {name:"Consultas y ventas",icon:"chart",questions:[1,4]},
-  {name:"Antes de empezar",icon:"brief",questions:[3,5,6]}
-] as const;
+const questionOrder=[0,2,1,4,3,5,6];
 const links=[
-  ["#propuesta-inicial","Armar mi presupuesto"],
+  ["#propuesta-inicial","Pedir presupuesto"],
   ["#informe-campana","Ver un ejemplo de informe"],
   ["#prueba","Calcular con mis números"],
   ["#propuesta","Consultar por mi cuenta"],
@@ -98,9 +75,8 @@ export function AdsQuestions({faq}:{faq:[string,string][]}){
         <h2 id="ads-questions-title">Inversión y resultados</h2>
       </div>
       <div className={a.groups}>
-        {topics.map(topic=><div className={a.topic} key={topic.name}>
-          <h3><ServiceIcon name={topic.icon} size={42}/>{topic.name}</h3>
-          {topic.questions.map(i=><details key={faq[i][0]} name="dudas">
+        <div className={a.topic}>
+          {questionOrder.map(i=><details key={faq[i][0]} name="dudas">
             <summary>{faq[i][0]}<span aria-hidden="true"/></summary>
             <div>
               <dl className={a.answers}>{answers[i].map(([title,copy,icon])=>
@@ -111,12 +87,7 @@ export function AdsQuestions({faq}:{faq:[string,string][]}){
               </a>
             </div>
           </details>)}
-        </div>)}
-        <aside className={a.hiring} aria-label="Guía de contratación">
-          <h3>Antes de firmar</h3>
-          <p>Pedí los costos por separado, conservá el acceso a tu cuenta y acordá cómo medir las ventas.</p>
-          <a href={path+"/herramientas/#ads"}>Probar otros escenarios de inversión</a>
-        </aside>
+        </div>
       </div>
       <a className={a.guide} href={path+"/blog/diseno-web-profesional/cuanto-invertir-google-ads/"}>
         <img src={path+"/media/portadas/guia-ads.webp"} loading="lazy" width="640" height="360" alt=""/>
@@ -129,18 +100,15 @@ export function AdsQuestions({faq}:{faq:[string,string][]}){
 }
 
 const stages=[
- ["Investigamos","Analizamos qué buscan en tu zona y cuánto cuesta cada clic."],
- ["Configuramos","Definimos dónde y cuándo anunciar y cuánto invertir."],
- ["Publicamos","Cada anuncio lleva a la oferta que buscó la persona."],
- ["Ajustamos","Priorizamos las búsquedas que generan ventas."],
- ["Medimos","Revisamos cuántas consultas terminan en ventas."]
+ ["Investigamos","Vemos qué buscan en tu zona y cuánto cuesta el clic."],
+ ["Configuramos","Definimos el presupuesto, las zonas y los horarios."],
+ ["Publicamos","El anuncio lleva a tu oferta para facilitar la consulta."],
+ ["Ajustamos","Excluimos búsquedas que no te sirven, como pedidos de empleo."],
+ ["Medimos","Calculamos con vos el costo de cada venta."]
 ] as const;
 
-export function Monthly(){
- return <section id="gestion-mensual" className={c.monthly}>
-  <span className={a.tag}>Gestión de campañas</span>
-  <h2>¿Cómo configuramos tu campaña de Google Ads?</h2>
-
+function CampaignSteps(){
+ return <div id="gestion-pasos" className={c.monthly}>
   <ol>{stages.map(([title,copy],index)=><li key={title}>
     <div className={c.stageArt}>
      <img src={path+"/media/edicion/ads-"+title.toLowerCase()+".webp"} alt="" loading="lazy" decoding="async" width="360" height="360"/>
@@ -148,13 +116,13 @@ export function Monthly(){
     <div><span className={c.stepNumber} aria-hidden="true">Paso {index+1}</span><strong>{title}</strong>{copy}</div>
    </li>)}</ol>
   <aside className={a.terms} aria-label="Condiciones de la campaña">
-   <h3>Tu campaña, con las cuentas claras.</h3>
+   <h3>Qué incluye el servicio</h3>
    <dl>
     <div><dt>Tu cuenta es tuya</dt><dd>Conservás el acceso y el control de tu cuenta de Google Ads.</dd></div>
-    <div><dt>Costos por separado</dt><dd>En la propuesta distinguimos lo que pagás a Google de los honorarios de Ideamos.</dd></div>
-    <div><dt>Seguimiento incluido</dt><dd>El primer mes revisamos las búsquedas y ajustamos los anuncios.</dd></div>
-    <div><dt>Continuidad opcional</dt><dd>Desde el segundo mes, el seguimiento es opcional y se cotiza aparte.</dd></div>
+    <div><dt>Costos por separado</dt><dd>Separamos el costo de los anuncios de nuestros honorarios.</dd></div>
+    <div><dt>Seguimiento incluido</dt><dd>El primer mes revisamos búsquedas y ajustamos anuncios.</dd></div>
+    <div><dt>Vos decidís si seguís</dt><dd>Desde el segundo mes, el seguimiento es opcional y se cotiza aparte.</dd></div>
    </dl>
   </aside>
- </section>
+ </div>
 }

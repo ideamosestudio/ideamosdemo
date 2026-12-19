@@ -69,7 +69,7 @@ test("Google Ads explica la gestión, el informe y el presupuesto sin depender d
  assert.match(report,/\$20\.000<\/strong>\s*<span>de publicidad por venta/);
  assert.match(report,/\$100\.000 en anuncios ÷ 5 ventas/);
  assert.match(report,/20 personas.*5 compraron/);
- assert.match(report,/\$30\.000.*\$20\.000 de publicidad.*\$10\.000 por venta/);
+ assert.match(report,/\$10\.000<\/span> por venta[^]*?\$30\.000.*\$20\.000 de publicidad/);
  for(const [tone,count] of Object.entries({sale:5,local:5,away:10})){
   assert.equal(report.match(new RegExp('<svg data-tone="'+tone+'"',"g"))?.length,count);
  }

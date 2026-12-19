@@ -1,6 +1,6 @@
 import {CampaignScope} from "./CampaignScope";
 import {ContactChoice} from "./Campaign";
-import {AdsHero,AdsOverview,AdsQuestions,Monthly} from "./Ads";
+import {AdsHero,AdsOverview,AdsQuestions} from "./Ads";
 import "../house-style.css";
 
 import ads from "./ads.module.css";
@@ -188,7 +188,6 @@ export default async function Landing(props:Props){
        <div className={ads.investment}>
         <Lab art="ads"/>
        </div>
-       <Monthly/>
        <Report service="ads"/>
 
      </>:<>{blocks.decision}{blocks.lab}{d.art!=="seo"&&blocks.work}<More icon={<MedicalIcon name="list" size={34}/>} label="Cómo trabajamos">
@@ -213,8 +212,8 @@ export default async function Landing(props:Props){
      <div className={ads.invitation}>
       <img src={base+"/media/portadas/pymes-1440.webp"} loading="lazy" alt="" width="1440" height="960"/>
       <span className={ads.tag}>Tu campaña de Google Ads</span>
-      <h2>¿Empezamos con <em>tu campaña?</em></h2>
-      <p>Contanos qué vendés y dónde querés conseguir clientes. Te proponemos una estrategia con la inversión estimada y nuestros honorarios por separado.</p>
+      <h2>¿Cuánto te conviene <em>invertir en Google Ads?</em></h2>
+      <p>Contanos qué vendés y dónde querés conseguir clientes. Analizamos tu negocio y te proponemos cómo empezar.</p>
      </div>
      <ContactChoice/>
     </div>:<div className={s.heading}><div><h2>{pyme?<>Vos ocupate de tu negocio. <em>Nosotros, de que te conozcan.</em></>:d.close}</h2><p>{nextStep}</p></div>{pyme?<PymeContact/>:<a className={s.cta} href={contact}>Consultar por WhatsApp</a>}</div>}

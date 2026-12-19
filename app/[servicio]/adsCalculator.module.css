@@ -80,3 +80,13 @@
 }
 .grid+div{margin-top:32px}
 .result a svg{flex:none;margin-left:6px}
+@media(prefers-reduced-motion:no-preference){
+ .figure{animation:updateAmount .24s ease-out}
+ @keyframes updateAmount{from{transform:translateY(3px);color:#ffcc9c}}
+}
+@media(min-width:370px) and (max-width:540px){
+ .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .fields label span{padding:0 8px;gap:5px}
+ :global(#site-root) .calc .fields input{font-size:18px}
+ :global(#site-root) .calc .fields label{font-size:15px}
+}

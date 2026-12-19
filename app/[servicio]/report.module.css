@@ -141,3 +141,15 @@
  .story small:before{width:18px}
 }
 :global(#site-root) .month>details>section{padding:24px 0 48px;background:transparent;color:white}
+.reading h3 span{color:#ff914d}
+@media(prefers-reduced-motion:no-preference){
+ .crowd[data-visible] svg{animation:appear .45s ease-out backwards}
+ .crowd[data-visible] svg:nth-child(n+11){animation-delay:.12s}
+ .crowd[data-visible] svg[data-tone=sale]{animation:appear .45s ease-out backwards,buyer .45s .55s ease-in-out backwards}
+ @keyframes appear{from{opacity:0;transform:translateY(5px)}}
+ @keyframes buyer{from{color:#ffe2c6;filter:none}60%{transform:translateY(-3px)}}
+}
+@media(max-width:540px){
+ .ledger{padding-block:40px;gap:24px}
+ .reading{padding-top:16px}
+}

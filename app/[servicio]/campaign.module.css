@@ -166,3 +166,9 @@
  .movie small{margin-bottom:3px}
  .movie>div svg{width:30px;height:30px}
 }
+:global(#site-root) main .monthly{padding-block:var(--ads-space)}
+@media(max-width:850px){
+ .monthly li{padding-block:15px}
+ .monthly li:first-child{padding-top:0;border:none}
+ .monthly li strong{margin:2px 0 4px}
+}
