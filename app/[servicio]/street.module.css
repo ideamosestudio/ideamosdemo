@@ -54,7 +54,7 @@
  .progress{padding-bottom:19px}
  .street .counter{padding-block:16px 0}
  :global(#site-root) .street .game>button{padding-block:clamp(16px,1.45vw,23px);gap:15px;font:500 clamp(16px,1.22vw,19px)/1.35 "Poppins CTA",Arial!important}
- .feedback{padding-right:54px;padding-top:22px;min-height:119px;text-wrap:pretty}
+ .feedback{padding-right:36px;padding-top:16px;min-height:158px;text-wrap:pretty}
 }
 @media(min-width:851px) and (max-height:740px){
  :global(#site-root) .street{scroll-margin-top:max(0px,96px - var(--ads-space))}
@@ -120,8 +120,29 @@
 .street .block .pin:before{content:"";position:absolute;inset:-7px;border-radius:50%}
 .street .block .pin:after{content:"";position:absolute;top:100%;border:5px solid transparent;border-top-color:white}
 .street .game>button[aria-pressed=true]{background:linear-gradient(90deg,transparent,#ffdfbd5c,transparent)}
-.street .feedback span{display:block;font:14px/1.4 Arial;margin-bottom:3px}
-.street .feedback div{margin-bottom:9px}
+.street .reason{display:flex;gap:11px;align-items:center;font:15px/1.35 Arial;text-align:left}
+.reason+.reason{margin-top:6px}
+.reason span,.advice span{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:800 12px/1 var(--face);background:#dce7e7;color:#1b3131}
+.reason span[data-match=true]{background:#ffdfbf;color:#843500}
+.street .advice{display:flex;align-items:center;gap:14px;background:linear-gradient(116deg,#132729,#254246);border-radius:16px;margin-top:14px;padding:16px 18px;color:#eef6f6;text-align:left;font:14px/1.4 Arial;box-shadow:0 7px 18px #12303212}
+.advice svg{color:#ff913d;flex:none}
+.street .advice strong{display:flex;gap:5px;align-items:center;color:white;font:800 17px/1.2 var(--face);margin-bottom:5px;letter-spacing:-.015em}
+.advice span{background:#ff912f;color:#162021}
+.advice span:first-child{margin-left:6px}
+@media(prefers-reduced-motion:no-preference){
+ .reason,.advice{animation:arrive .32s ease-out}
+}
+@media(max-width:1100px){
+ .street .advice{padding:12px;gap:8px}
+ .advice svg{display:none}
+ .street .advice strong{font-size:15px}
+ .street .reason{font-size:14px}
+}
+@media(max-width:600px){
+ .street .advice{margin-right:-45px;padding-right:52px}
+ .street .advice div{text-align:left!important}
+ .advice span:first-child{margin-left:0}
+}
 .street .progress h3{font-size:clamp(19px,1.73vw,29px);text-wrap:balance}
 @media(prefers-reduced-motion:no-preference){
  .counter strong{animation:arrive .44s ease-out}

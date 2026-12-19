@@ -8,14 +8,13 @@ export default function Street(){
  const [paused,setPaused]=useState(false);
  const [picks,setPicks]=useState<number[]>([]);
  const queries=[
-  ["Curso de panadería","Quiere aprender a hacer pan."],
-  ["Panadería en Palermo","Busca un local cerca para comprar."],
+  ["Curso de panadería","Busca un curso para aprender."],
+  ["Panadería en Palermo","Quiere comprar cerca."],
   ["Trabajo en panadería","Busca empleo en el local."],
-  ["Precio de medialunas","Compara precios antes de hacer un pedido."],
-  ["Cómo hacer pan casero","Quiere una receta para cocinar en casa."]
+  ["Precio de medialunas","Compara precios antes de pedir."],
+  ["Cómo hacer pan casero","Busca una receta para hacer en casa."]
  ];
  const ready=picks.length===2,good=picks.filter(i=>i===1||i===3).length;
- const current=picks[picks.length-1];
  useEffect(()=>{
    if(!picks.length||window.innerWidth>850)return;
    const feedback=board.current?.querySelector("."+s.feedback);
@@ -60,9 +59,20 @@ export default function Street(){
         <span className={s.index} aria-hidden="true">{i+1}</span>
         <span>{q}</span><b aria-hidden="true">{picks.includes(i)?"✓":""}</b>
       </button>)}
-      <div className={s.feedback} aria-live="polite">
-        {ready&&<div>{picks.map(i=><span key={i}>{i+1} · {queries[i][1]}</span>)}</div>}
-        {ready?<><strong>Ideamos elegiría 2 y 4.</strong> Son las búsquedas con más intención de compra.</>:current===undefined?"Tocá un número o una búsqueda para ver quién entra.":queries[current][1]}
+      <div className={s.feedback} aria-live="polite" aria-atomic="true">
+        {!picks.length&&"Tocá un número o una búsqueda para ver quién entra."}
+        {picks.map(i=><div className={s.reason} key={i}>
+          <span data-match={i===1||i===3}>{i+1}</span>{queries[i][1]}
+        </div>)}
+        {ready&&<div className={s.advice}>
+          <svg width="30" height="32" viewBox="0 0 32 34" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="M10 22c0-4-4-5-4-10a10 10 0 1 1 20 0c0 5-4 6-4 10Z" fill="#ff872e" fillOpacity=".14"/>
+            <path d="M11 26h10m-8 4h6M16 22v-7m-4-3 4 3 4-3" />
+            <path d="M10 11q1-4 5-5" stroke="white"/>
+          </svg>
+          <div><strong>La elección de Ideamos <span>2</span><span>4</span></strong>
+          La zona y el precio indican intención de compra.</div>
+        </div>}
       </div>
     </div>
    </div>
