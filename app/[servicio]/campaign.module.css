@@ -24,29 +24,22 @@
  }
 }
 .mode:not([hidden]){display:contents}
-.contact{padding-block:clamp(42px,4.2vw,72px)}
-:global(#site-root) .contact h3{font:800 clamp(28px,2.6vw,42px)/1.08 var(--face);letter-spacing:-.04em;text-align:left!important}
-.contact .business{margin-top:10px;font:16px/1.4 Arial;overflow-wrap:anywhere}
-.contact>div{display:grid;margin:24px 0 28px;border-top:1px solid #dcd3c7}
+.contact{margin-top:23px;max-width:450px}
+:global(#site-root) .contact h3{font:800 20px/1.25 var(--face);letter-spacing:-.02em;text-align:left!important;color:#fff}
+:global(#site-root) .contact .business{margin:6px 0 0;color:#ffd1af!important;font:16px/1.4 Arial;overflow-wrap:anywhere}
+.contact>div{display:grid;margin:6px 0 20px}
 :global(#site-root) .contact button{
- display:grid;grid-template-columns:44px 1fr 25px;align-items:center;gap:18px;padding:13px 0;
- background:none;border:0;border-bottom:1px solid #dcd3c7;cursor:pointer;text-align:left!important;
- font:800 clamp(17px,1.45vw,22px)/1.24 var(--face)!important;color:#453e37;letter-spacing:-.015em
+ display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:44px;padding:8px 0;
+ background:transparent;border:0;border-bottom:1px solid #ffe0c433;cursor:pointer;text-align:left!important;
+ font:600 15px/1.35 "Poppins CTA",Arial!important;color:#e7dbd3;letter-spacing:0
 }
-.contact button .tick{border-radius:50%;border:1px solid #b8ab9d;color:transparent;padding:2px}
-:global(#site-root) .contact button[aria-pressed=true]{border-color:#eb610b;color:#161310}
+.contact .tick{flex:none;width:20px;height:20px;border-radius:50%;border:1px solid #c6b29d;color:transparent;padding:1px}
+:global(#site-root) .contact button[aria-pressed=true]{color:#ffad70}
 .contact button[aria-pressed=true] .tick{color:#15110b;border-color:#ff802e;background:#ff802e}
-.contact button:hover .tick{border-color:#eb610b}
-.contact a{gap:12px}
+.contact button:hover .tick{border-color:#ff802e}
+.contact button:focus-visible{outline:2px solid #ffae77;outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){
- .contact button svg{transition:transform .25s,background-color .25s}
- .contact button:hover svg:first-child{transform:translateY(-2px) rotate(-5deg)}
-}
-@media(max-width:900px){
- .contact{padding:30px 0 38px}
- :global(#site-root) .contact button{gap:10px;grid-template-columns:36px 1fr 25px;padding:10px 0}
- .contact button svg:first-child{width:36px;height:36px}
- .contact>div{margin:18px 0 22px}
+ .contact .tick{transition:background-color .2s,border-color .2s}
 }
 @media(max-width:1050px){
  .benefits>div{flex-direction:column;align-items:flex-start}

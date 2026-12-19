@@ -32,7 +32,7 @@ export default function AdFormats(){
     </div>
     <figure ref={preview} aria-label={"Ejemplo de "+name} id="muestra-anuncio" className={a.showcase} aria-live="polite" aria-atomic="true">
       <div className={a.creative} data-format={selected} key={name}>
-        <div className={a.photo}><img src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/portadas/"+(selected===0?"vidriera-ads":"formatos-ads")+".webp"} width="1620" height="540" alt="" loading="lazy" decoding="async"/></div>
+        <div className={a.photo}><img src={(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/portadas/"+(selected===0?"horno-ads":"formatos-ads")+".webp"} width="1620" height="540" alt="" loading="lazy" decoding="async"/></div>
         <div className={a.adHeading}>
         <span className={a.brand}>
           <svg width="36" height="34" viewBox="0 0 40 36" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">

@@ -84,6 +84,9 @@ test("Google Ads guía de la búsqueda a la consulta sin duplicar el informe",as
  assert.match(main,/Presupuesto diario promedio[^]*?\$2\.960,52/);
  assert.match(main,/¿Cuándo conviene combinar Google Ads y SEO\?/);
  assert.match(main,/campaña activa y el anuncio aprobado/);
+ assert.match(main,/aria-controls="costo-ejemplo"/);
+ assert.equal((main.match(/src="[^"]*vidriera-ads.webp"/g)??[]).length,1);
+ for(const asset of ["cierre-ads","desayuno-ads","guia-ads"])assert.ok(main.includes(asset+".webp"));
  assert.match(main,/Quiero empezar a anunciarme.*Ya invierto y quiero mejorar.*Quiero saber si me conviene/s);
  assert.doesNotMatch(main,/Qué revisamos en el informe mensual/);
 });

@@ -1,4 +1,5 @@
 import {LocalExample} from "./CampaignScope";
+import {ClickExample} from "./ClickExample";
 import {Story} from "./Campaign";
 import Street from "./Street";
 import c from "./campaign.module.css";
@@ -34,29 +35,7 @@ function AdsBasics(){
       <span className={a.tag}>Google Ads en tres pasos</span>
       <h2>¿Cómo llega un cliente desde Google?</h2>
       <p className={a.caseIntro}>Para este ejemplo inventamos una panadería de Palermo, <strong>Sol de Trigo</strong>. Quiere vender desayunos para oficinas. Así puede conseguir un pedido.</p>
-      <div className={a.sequence}>
-        <div>
-          <div className={a.object} aria-hidden="true">
-            <img alt="" loading="lazy" decoding="async" src={path+"/media/portadas/pasos-ads.webp"} width="1440" height="480"/>
-          </div>
-          <h3>Alguien busca</h3>
-          <p>Con la campaña activa y el anuncio aprobado, Sol de Trigo ya puede aparecer como “Patrocinado” cuando alguien busca “desayunos en Palermo”.</p>
-        </div>
-        <div>
-          <div className={a.object} aria-hidden="true">
-            <img alt="" loading="lazy" decoding="async" src={path+"/media/portadas/pasos-ads.webp"} width="1440" height="480"/>
-          </div>
-          <h3>Google hace una subasta</h3>
-          <p>En cada búsqueda, Google decide qué anuncios mostrar y en qué orden. Evalúa la oferta por clic, el anuncio y la página de destino.</p>
-        </div>
-        <div>
-          <div className={a.object} aria-hidden="true">
-            <img alt="" loading="lazy" decoding="async" src={path+"/media/portadas/pasos-ads.webp"} width="1440" height="480"/>
-          </div>
-          <h3>Pagás por el clic</h3>
-          <p>En este ejemplo, la panadería paga cuando alguien hace clic. Después medimos cuántas visitas se convierten en pedidos.</p>
-        </div>
-      </div>
+      <ClickExample/>
       <details className={a.formats}>
         <summary>Cuatro formas de anunciar la misma panadería en Google Ads</summary>
         <AdFormats/>
@@ -142,7 +121,7 @@ export function AdsQuestions({faq}:{faq:[string,string][]}){
         </aside>
       </div>
       <a className={a.guide} href={path+"/blog/diseno-web-profesional/cuanto-invertir-google-ads/"}>
-        <img src={path+"/media/blog/pauta-640.webp"} loading="lazy" width="640" height="360" alt=""/>
+        <img src={path+"/media/portadas/guia-ads.webp"} loading="lazy" width="640" height="360" alt=""/>
         <span>Guía de inversión</span>
         <strong>Cuánto invertir en Google Ads para conseguir clientes</strong>
         <b>Leer la guía <svg width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden="true"><path d="M3 17 16 4M4 4h12v12"/></svg></b>

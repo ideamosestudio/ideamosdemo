@@ -28,7 +28,7 @@ export const plates: Record<string, [string, string, ...string[]]> = {
     "Conseguir un repuesto",
   ],
   ads: [
-    "portadas/vidriera-ads",
+    "portadas/desayuno-ads",
     "Panadería en Palermo",
     "Visita al menú",
     "Presupuesto para 20 personas",

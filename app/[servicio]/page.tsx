@@ -213,7 +213,7 @@ export default async function Landing(props:Props){
     <div className={s.wrap}>
     {d.art==="ads"?<div className={ads.outro}>
      <div className={ads.invitation}>
-      <img src={base+"/media/portadas/vidriera-ads.webp"} loading="lazy" alt="" width="1942" height="809"/>
+      <img src={base+"/media/portadas/cierre-ads.webp"} loading="lazy" alt="" width="1983" height="793"/>
       <span className={ads.tag}>Hablemos de tu campaña</span>
       <h2>Descubramos cuánto <em>te conviene invertir.</em></h2>
       <p>Contanos qué vendés y dónde. Evaluamos las búsquedas en tu zona y te proponemos una estrategia con la inversión sugerida y los honorarios por separado.</p>

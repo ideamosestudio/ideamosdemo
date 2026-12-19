@@ -2,7 +2,7 @@
 import {useState} from "react";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import {useCampaign} from "./CampaignScope";
-import ServiceIcon from "../../components/ServiceIcon";
+
 import c from "./campaign.module.css";
 
 const frames=[
@@ -36,11 +36,9 @@ export function ContactChoice(){
   {business&&<p className={c.business}>{business}</p>}
   <div role="group" aria-label="Tu situación">{messages.map(([label],i)=>
    <button key={label} type="button" aria-pressed={choice===i} onClick={()=>set(i)}>
-    <ServiceIcon name={i===0?"megaphone":i===1?"chart":"search"} size={44}/>
-    {label}
     <svg aria-hidden="true" className={c.tick} width="25" height="25" viewBox="0 0 24 24" fill="none">
       <path d="m6 12 4 4 8-9" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" strokeLinecap="round"/>
-    </svg>
+    </svg>{label}
    </button>)}</div>
   <a className="orange-cta" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. "+messages[choice][1]+note)}>Consultar por WhatsApp
    <svg aria-hidden="true" width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 17 17 3M4 3h13v13"/></svg>
