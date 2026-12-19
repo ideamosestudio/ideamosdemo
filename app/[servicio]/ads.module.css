@@ -93,10 +93,6 @@
 .page[data-service=ads] section[id=contacto-servicio] div p{color:#23190f!important}
 .page[data-service=ads]>details[data-deeper]>summary small{display:block;max-width:54ch;margin-top:6px;line-height:1.4}
 .page[data-service=ads]>details[data-deeper]>summary{padding-block:26px}
-.page[data-service=ads] [data-studio]>div:first-child{background:radial-gradient(ellipse at 65% 35%,#44231088,transparent 67%),#101010}
-.page[data-service=ads] [data-studio]>div:first-child p{margin:20px auto 0;text-align:center;color:#e6dfd8}
-.page[data-service=ads] [data-studio]>div:first-child h2{max-width:20ch;margin-inline:auto;text-align:center;font-size:clamp(36px,4.8vw,74px)}
-.page[data-service=ads] [data-studio]>div:first-child:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 0% 100%,transparent 0 18px,#ff8d432e 19px,transparent 20px);mask-image:linear-gradient(90deg,#000,transparent 40%);pointer-events:none}
 @media(max-width:800px){
 .page .window>button[aria-haspopup]{left:5%;right:auto}
 .page[data-service=ads]>nav{flex-wrap:wrap;gap:0 14px;padding-inline:10px}

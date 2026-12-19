@@ -721,3 +721,33 @@
 }
 
 .studio[data-studio="seo"] .spread .copy p{text-align:center;margin-inline:auto}
+
+.studio[data-studio=ads]{
+  background:radial-gradient(ellipse at 0% 105%,#612b12 0%,transparent 55%),#101011;
+}
+.studio[data-studio=ads] .ambient{display:none}
+.studio[data-studio=ads] .spread{
+  display:grid;grid-template-columns:1fr 1fr;gap:8%;width:min(86%,1230px);
+  max-width:none;text-align:left;padding-block:clamp(76px,8vw,128px);
+}
+.studio[data-studio=ads] .copy .label{justify-content:flex-start;color:#ff995d;font-size:12px;letter-spacing:.15em}
+.studio[data-studio=ads] .copy .label:before{display:block}
+.studio[data-studio=ads] .copy h2{font-size:clamp(48px,4.8vw,74px);text-align:left;line-height:1.02;margin:24px 0}
+.studio[data-studio=ads] .copy h2 span{color:#ff792e}
+.studio[data-studio=ads] .copy p{margin:0 0 28px;text-align:left;max-width:42ch;font:clamp(17px,1.38vw,21px)/1.55 Arial;color:#e7e1de;opacity:1}
+.studio[data-studio=ads] .copy button.action{display:inline-flex;gap:24px;align-items:center;justify-content:center;padding:17px 26px;margin:0}
+.campaignScope{border-top:3px solid #ff792e}
+.studio .campaignScope h3{font:800 clamp(25px,2.2vw,36px)/1.1 var(--face);margin:24px 0 8px;letter-spacing:-.03em}
+.campaignScope dl{margin:0}
+.campaignScope dl>div{position:relative;padding:22px 0 22px 62px;border-bottom:1px solid #ffffff30}
+.campaignScope dt{font:800 21px/1.2 var(--face)}
+.campaignScope dt svg{position:absolute;left:0;top:24px}
+.campaignScope dd{margin:6px 0 0;color:#d1cdca;font:16px/1.48 Arial;max-width:48ch}
+@media(max-width:850px){
+  .studio[data-studio=ads] .spread{grid-template-columns:100%;max-width:590px;gap:44px;padding-block:68px}
+  .studio[data-studio=ads] .copy h2{font-size:clamp(38px,9.5vw,54px);margin:18px 0}
+  .studio[data-studio=ads] .copy button.action{padding:16px 19px;gap:14px}
+  .campaignScope dl>div{padding:20px 0 20px 48px}
+  .campaignScope dt svg{width:32px;height:32px;top:20px}
+  .campaignScope dt{font-size:19px}
+}

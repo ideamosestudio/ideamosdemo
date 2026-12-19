@@ -14,6 +14,20 @@ import s from "./studio.module.css";
 function ResultActions({children}:{children:React.ReactNode}){
   return <div className={s.resultActions}>{children}</div>
 }
+function CampaignScope(){
+  return <div className={s.campaignScope}>
+    <h3>Qué incluye la propuesta</h3>
+    <dl>
+      <div><dt><ServiceIcon name="search" size={40}/>Pauta en Google</dt>
+      <dd>Cuánto destinar a los anuncios según lo que vendés y la zona que atendés.</dd></div>
+      <div><dt><ServiceIcon name="layers" size={40}/>Gestión de Ideamos</dt>
+      <dd>Honorarios por preparar los anuncios, revisar búsquedas y ajustar la campaña.</dd></div>
+      <div><dt><ServiceIcon name="chart" size={40}/>Medición de resultados</dt>
+      <dd>Cómo vamos a saber qué anuncios generan consultas, reservas o ventas.</dd></div>
+    </dl>
+  </div>
+}
+
 const symbols = {
   edit:"M14 5l5 5M4 20l5-1L21 7l-5-5L4 14z",
   save:"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
@@ -111,7 +125,7 @@ const commercialCopy:Record<string,[string,string]>={
   inmobiliarias:["¿Buscás visitas o tasaciones?","Definamos cómo pasar de una ficha a una visita y cómo recibir consultas de propietarios."],
   salud:["¿Cómo van a pedir turno?","Contanos cómo organizás la atención y qué debería poder resolver cada paciente desde el celular."],
   woocommerce:["¿Cómo querés vender online?","Elegí el tamaño de tu catálogo y contanos cómo cobrás y entregás los pedidos."],
-  ads:["¿Cuánto te conviene invertir?","Contanos qué vendés y dónde. Con esos datos podemos plantear una campaña y acordar cómo medir las consultas."],
+  ads:["¿Cuánto te conviene invertir?","Elegí qué querés conseguir y contanos si ya hacés publicidad. Te orientamos sobre cómo empezar y qué medir."],
   seo:["¿Qué servicio querés posicionar?","Elegí el servicio que más te interesa vender. Podemos revisar qué busca tu cliente y a qué página llega."],
   sistemas:["¿Qué te demora una venta?","Identificá dónde se traba un pedido, desde el primer presupuesto hasta la entrega."],
   ia:["¿Qué tarea te quita más tiempo?","Veamos qué parte puede resolver la IA y en qué momento hace falta que alguien revise el resultado."],
@@ -346,7 +360,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
         <div className={s.copy}>
           {commercialCopy[context]?<>
             <span className={s.label}>{guided?"Propuesta personalizada":"Tu presupuesto"}</span>
-            <h2>{commercialCopy[context][0]}</h2>
+            <h2>{topic==="ads"?<>¿Cuánto te conviene <span>invertir?</span></>:commercialCopy[context][0]}</h2>
             <p>{commercialCopy[context][1]}</p>
           </>:<>
           <span className={s.label}>
@@ -407,6 +421,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
             }}
           >
             Armar mi presupuesto
+            {topic==="ads"&&<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>}
           </button>
           {!guided && !["ads","seo","inmobiliarias","rediseno","salud"].includes(topic) && commercialCopy[context]&&<div className={s.examples}>
             <span className={s.label}>{demo?"Demostración de Ideamos":"Ejemplo del portfolio de Ideamos"}</span>
@@ -420,6 +435,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
             <details key={key}><summary>Qué resolvimos en {name}</summary><p>{story}</p></details>
           </div>}
         </div>
+        {topic==="ads"&&<CampaignScope/>}
         {!guided && !["ads","seo","inmobiliarias","rediseno","salud"].includes(topic) && <button type="button" className={s.stage} aria-label={"Ampliar vista de "+name} aria-haspopup="dialog" onClick={()=>{
           setView(mobile && window.matchMedia("(max-width:760px)").matches ? "mobile" : "web");
           viewer.current?.showModal();
