@@ -14,19 +14,19 @@ import { WHATSAPP_URL } from "../lib/whatsapp";
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
 const ecommerceBenefits = [
-  ["Elegí cómo cobrar", "WooCommerce e Ideamos no cobran comisión por venta. El medio de pago sí puede cobrarte."],
-  ["Envíos según tu operación", "Podemos combinar retiros, zonas de reparto y tarifas por peso o monto del pedido."],
-  ["Precios para cada cliente", "Vendé por unidad al público y por caja a distribuidores, con listas y mínimos propios."],
-  ["Tu marca hasta el pago", "Diseñamos desde la ficha del producto hasta el último paso de la compra."],
-  ["Un solo stock", "Si tu sistema lo permite, conectamos el local con la tienda para evitar vender dos veces la última unidad."],
-  ["Libertad de alojamiento", "Elegís dónde alojar tu tienda y podés mudarla a otro servidor sin cambiar de plataforma."],
-  ["Una web, una tienda", "Si ya usás WordPress, evaluamos cómo sumar la tienda y conservar las páginas que te traen visitas."],
-  ["Costos a la vista", "Podés presupuestar por separado el desarrollo, el alojamiento, el mantenimiento y las licencias."],
+  ["Cobrás online sin vueltas", "Aceptá tarjetas, transferencias y billeteras en un checkout rápido y seguro."],
+  ["Opciones de envío", "Mostrá tarifas y tiempos en vivo. Seguimiento para el cliente, sin complicaciones."],
+  ["No nos pagás comisiones", "Ideamos no cobra por venta. Las plataformas y los medios de pago pueden cobrar sus propias tarifas."],
+  ["Transmití confianza", "Pagos seguros y envíos integrados le dan a tu marca el respaldo que necesita."],
+  ["Gestión de catálogo y stock", "Cargá productos, variantes y precios en minutos. Sincronizá inventario y alertas."],
+  ["Diseño estratégico a medida", "Cada elemento guía al usuario, simplifica la compra y aumenta la conversión."],
+  ["Tomá decisiones informadas", "Mirá ventas, conversión y ticket promedio para invertir donde más rinde."],
+  ["Mejor atención en menos tiempo", "Tus clientes ven precios, stock, tiempos y medios de pago sin preguntarte nada."],
 ];
 
 const problems = [
   ["“Quiero vender online sin depender de un marketplace”", "Con tu propio dominio podés llevar a tus clientes directamente al catálogo. Revisamos qué productos conviene publicar primero y cómo vas a mantener el stock si también vendés por otros canales."],
-  ["“No sé cómo arrancar con e-commerce”", "Elegí un producto, su precio y las opciones de entrega. Con ese ejemplo te mostramos cómo comprarían tus clientes en WooCommerce y qué hace falta para cargar el resto."],
+  ["“No sé cómo arrancar con e-commerce”", "Elegí un producto, su precio y las opciones de entrega. Con ese ejemplo podemos definir qué plataforma te conviene y qué información necesitamos para cargar el resto."],
   ["“Cargo cada pedido dos veces”", "Revisamos qué permite tu sistema de gestión. Si admite la conexión, definimos qué datos puede recibir de la tienda y cómo detectar un pedido que quedó sin registrar."],
   ["“Ya tengo una tienda, pero no convierte”", "Revisamos dónde se interrumpe la compra. Puede faltar una medida en la ficha, aparecer el costo de envío demasiado tarde o fallar un medio de pago."],
 ];
@@ -55,8 +55,8 @@ export default function ShopPage() {
       <HeroChrome />
       <div className="hero-center">
         <p className="availability"><i/> DISEÑO DE TIENDAS ONLINE EN ARGENTINA</p>
-        <h1><span>Tiendas online profesionales.</span><span>Diseñadas para vender.</span></h1>
-        <p className="hero-copy shop-hero-copy">Desarrollamos tu tienda en WooCommerce con el diseño de tu marca.<br/>Tus clientes ven el stock, calculan el envío y pagan desde el celular.</p>
+        <h1><span>Vendé con tu tienda online.</span><span>Gestioná cada pedido.</span></h1>
+        <p className="hero-copy shop-hero-copy">Diseñamos el catálogo y configuramos pagos y envíos.<br/>Podés actualizar precios y stock desde tu panel.</p>
         <Actions />
       </div>
     </section>
@@ -90,9 +90,9 @@ export default function ShopPage() {
 
     <section className="shops-ecommerce shops-grid-bg">
       <header className="shops-heading shops-ecommerce-heading">
-        <p>DESARROLLO EN WOOCOMMERCE</p>
-        <h2>¿Estás pensando en Tiendanube?</h2>
-        <span>En Ideamos no armamos tiendas en Tiendanube. Con WooCommerce elegís dónde alojar tu tienda,<br/> cómo cobrar y qué reglas aplicar a cada pedido.</span>
+        <p>ECOMMERCE ESTRATÉGICO</p>
+        <h2>¿Necesitás una tienda online para<br/>automatizar tus ventas?</h2>
+        <span>Desde el cobro hasta el despacho, definimos qué tareas se pueden automatizar<br/> según tu plataforma y los sistemas que ya usás.</span>
       </header>
       <div className="shops-ecommerce-layout">
         <div>{ecommerceBenefits.slice(0, 4).map(([title, copy]) => <article key={title}><i/><h3>{title}</h3><p>{copy}</p></article>)}</div>
@@ -101,7 +101,7 @@ export default function ShopPage() {
       </div>
       <div className="shops-ecommerce-actions">
         <a className="orange-cta" href={WHATSAPP_URL}>QUIERO UNA TIENDA ONLINE</a>
-        <a className="shops-compare" href={asset("/desarrollo-tiendas-woocommerce/#inversion")}>Comparar con Tiendanube</a>
+        <a className="orange-cta" href={asset("/desarrollo-tiendas-woocommerce/")}>CONOCER WOOCOMMERCE</a>
       </div>
     </section>
 

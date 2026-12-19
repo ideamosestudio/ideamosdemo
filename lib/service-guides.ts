@@ -30,7 +30,7 @@ export const serviceGuides = {
     questions: [
       ["¿Qué necesito para pedir un presupuesto de tienda online?", "Contanos cuántos productos y variantes tenés, qué fotos y descripciones están listas, cómo cobrás y dónde entregás. Si usás un sistema de stock o facturación, evaluamos sus integraciones antes de definir el presupuesto de tu tienda online."],
       ["¿Qué significa sin comisiones de Ideamos por venta?", "No te cobramos una comisión por cada venta de tu tienda. Las pasarelas de pago, plataformas, envíos, dominio y otros proveedores pueden tener sus propios cargos. Revisamos esos costos y condiciones por separado según la solución elegida."],
-      ["¿Puedo gestionar productos, stock y pedidos?", "Desde tu panel de WooCommerce podés cambiar precios, actualizar existencias y gestionar pedidos. Si necesitás conectar un sistema externo, primero comprobamos sus posibilidades de integración y acordamos el alcance: la sincronización automática no se da por incluida."],
+      ["¿Puedo gestionar productos, stock y pedidos?", "Definimos cómo vas a administrar productos, stock y pedidos según la plataforma elegida. Si necesitás conectar un sistema externo, primero comprobamos sus posibilidades de integración y acordamos el alcance: la sincronización automática no se da por incluida."],
       ["¿Cómo consigo visitas para mi tienda online?", "Podés combinar posicionamiento SEO, contenido útil y campañas de publicidad para atraer compradores. Después del lanzamiento, la clave es medir compras y consultas reales, además de visitas, para identificar qué canales aportan oportunidades a tu negocio."],
     ],
     related: ["woocommerce", "marketing", "seo"],

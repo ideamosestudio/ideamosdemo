@@ -5,7 +5,7 @@ export default function Page() {
   return <>
     <PageStructuredData
       name="Tiendas online profesionales"
-      description="Creamos tiendas online profesionales en WooCommerce, administrables, con pagos y envíos integrados, sin comisiones de Ideamos por cada venta."
+      description="Creamos tiendas online profesionales, administrables, con pagos y envíos integrados, sin comisiones de Ideamos por cada venta."
       path="/tiendas-online/"
       serviceType="Diseño y desarrollo de tiendas online"
     />

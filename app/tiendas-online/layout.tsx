@@ -2,8 +2,8 @@ import { createPageMetadata } from "../../lib/seo";
 import "./shops.css";
 
 export const metadata = createPageMetadata({
-  title: "Tiendas online profesionales en Argentina | Ideamos",
-  description: "Diseñamos tiendas online profesionales en WooCommerce con pagos, envíos y stock. Mirá tiendas reales y pedí un presupuesto sin comisiones de Ideamos por venta.",
+  title: "Diseño de tiendas online en Argentina | Ideamos",
+  description: "Diseñamos tu tienda online con catálogo, pagos y envíos. Mirá las tiendas de Raisa Joyas y El Pampa Hogar, consultá el precio inicial y pedí un presupuesto.",
   path: "/tiendas-online/",
 });
 
