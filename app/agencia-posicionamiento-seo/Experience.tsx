@@ -5,7 +5,8 @@ import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import c from "../[servicio]/campaign.module.css";
 import a from "../[servicio]/ads.module.css";
 import x from "./organic.module.css";
-import {Ride,Preview} from "./Examples";
+import {Ride} from "./Ride";
+import {Preview} from "./Examples";
 import {Photo,Icon} from "./Art";
 
 export function Reveal(){
@@ -56,6 +57,7 @@ function WorkshopIcon({path}:{path:string}){
  return <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={path}/></svg>
 }
 export function Workshop(){
+ const [paused,pause]=useState(false);
  const [on,update]=useState([false,false,false]);
  const [last,mark]=useState(0);
  const n=on.filter(Boolean).length;
@@ -65,13 +67,13 @@ export function Workshop(){
    <div className={x.route}>
     <h2 id="titulo-taller">¿Cómo llega un cliente desde Google?</h2>
     <p>Julia necesita arreglar los frenos de su bici en Caballito. Ayudala a encontrar el taller.</p>
-    <div id="simulacion" data-focus="" className={x.street} data-count={n}>
+    <div id="simulacion" data-focus="" className={x.street} data-paused={paused} data-count={n}>
      <Photo name="barrio" alt="Julia en bici camino al taller de la vidriera naranja"/>
      <Ride step={n}/>
     </div>
     <div className={x.status}><b>{n} de 3 mejoras</b>
      <span aria-hidden="true">{edits.map(([name],i)=><i key={name} data-lit-step={i<n}/>)}</span>
-     <button className={a.secondaryLink} onClick={()=>update([false,false,false])}>Reiniciar</button>
+     <button className={x.walkPause} aria-label={paused?"Reanudar peatones":"Pausar peatones"} onClick={()=>pause(!paused)}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d={paused?"M4 2 14 8 4 14Z":"M4 2h3v12H4zm5 0h3v12H9z"}/></svg></button><button className={a.secondaryLink} onClick={()=>update([false,false,false])}>Reiniciar</button>
     </div>
    </div>
    <div className={x.workbench}>

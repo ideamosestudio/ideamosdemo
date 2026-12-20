@@ -1,0 +1,15 @@
+.bike{filter:drop-shadow(0 .6px .4px #fff9)}
+@media(prefers-reduced-motion:no-preference){
+ .walk{animation:walk linear infinite}
+ .forward,.back{animation:stride .62s ease-in-out infinite alternate}
+ .back{animation-direction:alternate-reverse}
+ .body{animation:bounce .62s ease-in-out infinite}
+ [data-paused=true] .walk,[data-paused=true] .walk *{animation-play-state:paused}
+}
+@keyframes stride{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
+@keyframes bounce{50%{transform:translateY(-.65px)}}
+@keyframes walk{
+ from{opacity:0;transform:translateX(0)}
+ 10%,90%{opacity:1}
+ to{opacity:0;transform:translateX(var(--walk))}
+}
