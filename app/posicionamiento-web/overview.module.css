@@ -500,3 +500,66 @@
 }
 :global(#site-root) .page .faq details summary:focus-visible{outline:2px solid #af4100;outline-offset:3px;border-radius:12px}
 :global(#site-root) .page .faq .answer dt img{margin:0}
+
+/* Light follows the active question and the selected month. */
+.page .faq details[open]{
+ background:radial-gradient(ellipse 55% 110px at 100% 0,#ffefe0,transparent),white;
+ box-shadow:inset 3px 0 #ff7722,0 2px 5px #50210008,0 22px 42px -24px #60260640
+}
+.page .faq details[open] summary:after{box-shadow:0 0 0 5px #ffa2501a,0 5px 13px #d84b002b}
+.answer dl{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at top left,#ffe5ca88,transparent 60%),linear-gradient(125deg,#fff8ef,#fcfaf8);
+ box-shadow:inset 0 0 0 1px #a84e0717,inset 0 2px 4px #ae530507
+}
+.plot circle[r="6"]{filter:drop-shadow(0 0 4px #ffcf9880)}
+.page .faq .guide,.page .cta{isolation:isolate;overflow:hidden}
+.page .cta{position:relative}
+@media(prefers-reduced-motion:no-preference){
+ .page .faq details{transition:box-shadow .3s,border-radius .3s,margin-block .3s}
+ .page .faq details summary:after{transition:rotate .36s,box-shadow .32s,background-color .25s}
+ .page .faq details[open] summary:after{rotate:180deg}
+ @supports (interpolate-size:allow-keywords) and selector(details::details-content){
+  .faq details::details-content{
+   interpolate-size:allow-keywords;block-size:0;overflow:clip;
+   transition:block-size .32s cubic-bezier(.2,.7,.25,1),content-visibility .32s allow-discrete
+  }
+  .faq details[open]::details-content{block-size:auto}
+ }
+ .page .faq details[open] .answer{animation:answerIn .3s ease-out both}
+ .answer dl:before,.page .faq .guide:before,.page .cta:before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:linear-gradient(112deg,transparent 34%,#fff7de47 46%,#fff9 50%,transparent 66%);
+  transform:translateX(-110%)
+ }
+ .faq details[open] .answer dl:before{animation:reflection .87s .08s ease-out both}
+ .faq details[open] .answer dt img{animation:unfold .55s .09s both}
+ .faq details[open] .answer dl>div+div img{animation-delay:.18s}
+ .page .box .option,.page .cta,.page .faq .guide{transition:translate .25s,box-shadow .3s,background-color .25s,border-color .25s}
+ .page .option img,.answer dt img{transition:scale .3s,rotate .3s}
+ .page .cta:active,.page .option:active{translate:0 2px}
+ .chart .plot circle{transition:cy .35s,r .22s,filter .25s}
+ .plot svg>path{transition:d .3s ease-out}
+ .chart .reading small{animation:answerIn .32s ease-out}
+ @keyframes reflection{to{transform:translateX(110%)}}
+ @keyframes answerIn{from{opacity:.2;transform:translateY(-6px)}}
+ @keyframes unfold{
+  0%{transform:translateY(6px) scale(.74) rotate(-9deg)}
+  60%{transform:translateY(-2px) scale(1.08) rotate(3deg)}
+  100%{transform:none}
+ }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .page .faq .guide:is(:hover,:focus-visible),.page .cta:is(:hover,:focus-visible){
+  translate:0 -3px;box-shadow:0 14px 28px -12px #ba4c006b,0 4px 9px #58290014
+ }
+ .page .faq .guide:is(:hover,:focus-visible):before,.page .cta:is(:hover,:focus-visible):before{
+  animation:reflection .75s ease-out;opacity:.48
+ }
+ .page .option:is(:hover,:focus-visible){translate:0 -2px;box-shadow:0 10px 22px -12px #b9470042}
+ .page .option:is(:hover,:focus-visible) img,.answer dl>div:hover img{scale:1.12;rotate:-5deg}
+ .page .faq details:not([open]) summary:hover:after{rotate:90deg;box-shadow:0 0 0 5px #ff893018}
+}
+@media(prefers-reduced-motion:reduce){
+ .page .faq details[open] .answer,.page .faq summary:after,.page .faq .guide img,.page .card .store{animation:none;transition:none;transform:none}
+}
