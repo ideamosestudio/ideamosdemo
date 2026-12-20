@@ -698,7 +698,7 @@ test("las siete demos ofrecen una propuesta, una comparación y evidencia accesi
     const shop = file.startsWith("desarrollo-tiendas-woocommerce/");
     const ads=file.startsWith("agencia-google-ads/");
     const seo=file.startsWith("agencia-posicionamiento-seo/");
-    assert.equal((brief.match(/<select/g)??[]).length,ads||seo ? 0 : shop ? 3 : 4,file);
+    assert.equal((brief.match(/<select/g)??[]).length,ads ? 0 : seo ? 1 : shop ? 3 : 4,file);
     if (shop) {
       assert.equal((brief.match(/aria-pressed="false"/g)??[]).length,3);
       assert.match(brief,/Editar mi mensaje/);

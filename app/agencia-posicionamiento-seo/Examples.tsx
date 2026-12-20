@@ -41,39 +41,52 @@ const previews=[
  ["Información para asistentes","¿Incluyen embalaje?","Sin especificar","Sí, dentro de CABA"]
 ];
 function Illustration({index,active}:{index:number;active:boolean}){
- const ink=active?"#eb6215":"#8d837b";
+ const ink="url(#tone-"+index+")";
  return <svg className={x.scene} viewBox="0 0 300 74" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" stroke="#392b23">
+  <defs>
+   <linearGradient id={"tone-"+index} x2="35%" y2="100%">
+    <stop stopColor={active?"#ffae52":"#bfb7af"}/><stop offset="1" stopColor={active?"#d84700":"#736c65"}/>
+   </linearGradient>
+  </defs>
   {index===0&&<>
    <path d="M54 38H245" stroke="#ddd5ca" strokeDasharray="4 6"/>
-   <path d={active?"M54 38H245":"M54 38H150"} stroke={ink} pathLength="1"/>
-   {[54,150,245].map(cx=><g key={cx}><rect x={cx-18} y="18" width="36" height="40" rx="6" fill="white"/><path d={`M${cx-10} 29h20m-20 9h12m-12 9h7`}/></g>)}
+   <path className={x.signal} strokeWidth="4" strokeDasharray="1" d={active?"M54 38H245":"M54 38H150"} stroke={ink} pathLength="1"/>
+   {[54,150,245].map(cx=><g key={cx}><rect x={cx-18} y="18" width="36" height="40" rx="6" fill="white"/><rect x={cx-17} y="19" width="34" height="9" rx="4" stroke="none" fill={ink}/><path d={`M${cx-10} 36h20m-20 7h12m-12 7h7`}/></g>)}
    <circle cx="261" cy="54" r="12" fill={ink} stroke="white"/><path d={active?"M255 54l4 4 8-9":"M256 54h10"} stroke="white"/>
   </>}
   {index===1&&<>
    <rect x="27" y="6" width="246" height="62" rx="8" fill="white" stroke="#ebdece"/>
    <circle cx="47" cy="21" r="6" fill={ink} stroke="none"/>
-   <path d="M62 21h61M42 53h177" stroke="#cfc6bd" strokeWidth="5"/>
+   <path d="M62 21h61M42 50h155M42 59h117" stroke="#cfc6bd" strokeWidth="5"/>
    <path d={active?"M42 37H206":"M42 37H98"} pathLength="1" stroke="#2058a3" strokeWidth="7"/>
    {active&&<path d="m220 34 8 28 5-10 11-4z" fill={ink}/>}
   </>}
   {index===2&&<>
-   <rect width="300" height="74" rx="10" fill="#eae6dd" stroke="none"/>
-   <path d="M9 57 290 15M30 0l13 74M120 0l15 74M213 0l15 74M45 0l131 74M218 74l70-50" stroke="white" strokeWidth="7"/>
+   <path fill="#ccbba7" stroke="none" d="M6 55 40 12 286 7 258 74 6 66Z"/>
+   <path fill="#ece6da" stroke="none" d="M6 60 40 6 286 2 258 68Z"/>
+   <path fill="#c9d6b9" stroke="none" d="M175 8h40l-17 22h-39zM68 44h42l-7 16H50Z"/>
+   <path d="M12 55 276 14M63 6 32 60M148 5 115 64M225 3 196 66M63 6l124 58M218 67l50-62" stroke="white" strokeWidth="7"/>
    <path d="M58 49 129 39 126 24 175 49" pathLength="1" stroke={ink} strokeWidth="4" strokeDasharray={active?"1":".05 .05"}/>
-   {active&&<g><path d="M175 49Q145 16 175 7Q205 16 175 49" fill={ink} stroke="white"/><circle cx="175" cy="21" r="5" fill="white" stroke="none"/></g>}
+   {[42,94,214].map((v,i)=><g key={v} transform={"translate("+v+" "+(i===2?37:13)+")"} stroke="none"><path fill="#948571" d="M0 10h24v14H0z"/><path fill="#bdae96" d="M24 10l9-8v14l-9 8z"/><path fill="#fff6e9" d="M0 10 9 2h24l-9 8z"/></g>)}
+   {active&&<g><ellipse cx="175" cy="50" rx="14" ry="4" fill="#a13a0033" stroke="none"/><path d="M175 49Q145 16 175 7Q205 16 175 49" fill={ink} stroke="white"/><circle cx="175" cy="21" r="5" fill="white" stroke="none"/></g>}
   </>}
   {index===3&&<>
-   <path d="M61 25 106 11 151 25 106 41Z" fill="#ffdbb4"/><path d="M61 25v24l45 15 45-15V25l-45 16Z" fill={ink}/><path d="M106 41v23M84 18l44 15v12"/>
-   <path d="M174 24h65m-65 10h40" stroke="#c8bdb2" strokeWidth="5"/>
+   <rect x="34" y="2" width="232" height="70" rx="11" fill="white" stroke="#e3d7c9"/>
+   <rect x="44" y="8" width="106" height="58" rx="6" fill="#f6ede2" stroke="none"/>
+   {[0,1,2].map(i=><g key={i} transform={"translate(0 "+(2-i)*10+")"}>
+    <path d="M62 22 93 12 132 20 102 32Z" fill="#fffaf0" stroke="#b99e86"/>
+    <path d="M62 22v9l40 10 30-12v-9l-30 12Z" fill={["#536571",ink,"#e6cfad"][i]} stroke="#967f6a"/>
+   </g>)}
+   <path d="M174 19h65m-65 11h40" stroke="#86786d" strokeWidth="5"/>
    {active&&[180,204,228].map((cx,i)=><circle key={cx} cx={cx} cy="52" r="8" fill={["#ead9bf","#475760",ink][i]} stroke="none"/>)}
   </>}
   {index===4&&<>
-   {[45,93,207,255].map((cx,i)=><g key={cx}><path d={`M150 37L${cx} ${i%2?55:18}`} pathLength="1" stroke={active?ink:"#ddd6cf"} strokeDasharray={active?"1":".06 .06"}/><circle cx={cx} cy={i%2?55:18} r="10" fill={active?"#ffdab8":"#eee"} stroke={active?ink:"#ddd"}/></g>)}
+   {[45,93,207,255].map((cx,i)=><g key={cx}><path d={`M150 37L${cx} ${i%2?55:18}`} className={x.signal} pathLength="1" stroke={active?ink:"#ddd6cf"} strokeDasharray={active?"1":".06 .06"}/><circle cx={cx} cy={i%2?55:18} r="12" fill={active?"#ffdab8":"#eee"} stroke={active?ink:"#ddd"}/><path d={`M${cx-5} ${i%2?53:16}h10m-10 4h6`} stroke="#786657"/></g>)}
    <circle cx="150" cy="37" r="21" fill="#27221f"/><path d={active?"M139 37l8 8 14-17":"M143 37h14"} stroke="white" strokeWidth="3"/>
   </>}
   {index===5&&<>
-   <path d="M35 9h115v30H60L44 49V39h-9Z" fill="#292624"/><path d="M51 24h80" stroke="white" strokeWidth="5"/>
-   <path d="M164 28h103v29h-8v10l-14-10h-81Z" stroke="none" fill={ink}/>
+   <path d="M43 7h98q9 0 9 9v14q0 9-9 9H60L44 49V39q-9 0-9-9V16q0-9 8-9Z" fill="#292624"/><path d="M51 18h80M51 28h53" stroke="white" strokeWidth="5"/>
+   <path d="M174 26h83q10 0 10 10v12q0 9-8 9v10l-14-10h-71q-10 0-10-10V36q0-10 10-10Z" stroke="none" fill={ink}/>
    <path d={active?"M178 39h75m-75 9h44":"M178 42h5m6 0h5m6 0h5"} pathLength="1" stroke="white" strokeWidth="4"/>
   </>}
  </svg>

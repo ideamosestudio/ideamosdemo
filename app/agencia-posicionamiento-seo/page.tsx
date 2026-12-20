@@ -15,7 +15,7 @@ import PageStructuredData from "../../components/PageStructuredData";
 import LandingSignals from "../../components/LandingSignals";
 import {ServiceEvents} from "../[servicio]/ServiceEvents";
 import {Arrow,Photo,Icon} from "./Art";
-import {Story,Results,Workshop,Areas,Calculator,Contact,Reveal} from "./Experience";
+import {EstimateProvider,Story,Results,Workshop,Areas,Calculator,Contact,Reveal} from "./Experience";
 
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
 const data=solutions.find(d=>d.art==="seo")!;
@@ -85,7 +85,7 @@ export default function SeoPage(){
      </div>
     </div>
    </section>
-   <Calculator/>
+   <EstimateProvider><Calculator/>
    <section id="geo" className={x.geo}>
     <div className={x.split} data-illuminate="">
      <div><span className={a.tag}>SEO y respuestas de IA</span><h2>¿La inteligencia artificial conoce tu negocio?</h2>
@@ -106,17 +106,18 @@ export default function SeoPage(){
     </div>
    </section>
    <section id="contacto-servicio" className={x.end}>
-    <div className={s.wrap}><div className={a.outro}>
+    <div className={s.wrap}><div className={[a.outro,x.closing].join(" ")}>
      <div data-illuminate="" className={a.invitation}>
       <Photo name="equipo"/><span className={a.tag}>Tu estrategia de SEO</span>
-      <h2>Tus próximos clientes ya están buscando. <em>Hagamos que te encuentren.</em></h2>
-      <p>Compartinos tu web y contanos qué te gustaría mejorar.</p>
+      <h2>Hablemos de tu web. <em>Que te encuentren en Google.</em></h2>
+      <p>Contanos tu objetivo. Te proponemos por dónde empezar.</p>
      </div>
      <Contact/>
     </div>
     <nav aria-label="Servicios relacionados"><a href={base+"/posicionamiento-web/"}>Comparar SEO, Ads y Maps</a><a href={base+"/agencia-google-ads/"}>Agencia de Google Ads</a><a href={base+"/desarrollo-tiendas-woocommerce/"}>Tiendas online</a></nav>
     </div>
    </section>
+   </EstimateProvider>
   </main>
   <SharedFooter/>
  </>

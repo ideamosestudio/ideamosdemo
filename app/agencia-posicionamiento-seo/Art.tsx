@@ -4,7 +4,7 @@ export function Icon({name}:{name:string}){
 }
 export function Photo({name,alt="",className}:{name:string;alt?:string;className?:string}){
  const hero=name==="taller",street=name==="barrio",w=street?1600:1254;
- return <img alt={alt} className={className} src={root+name+".webp"} srcSet={root+name+"-720.webp 720w, "+root+name+".webp "+w+"w"} sizes={street?"(max-width:900px) 100vw, 56vw":"100vw"} width={w} height={street?800:412} loading={hero?"eager":"lazy"} fetchPriority={hero?"high":undefined} decoding="async"/>
+ return <img alt={alt} className={className} src={root+name+".webp"} srcSet={root+name+"-720.webp 720w, "+root+name+".webp "+w+"w"} sizes={street?"(max-width:960px) 100vw, 66vw":"1254px"} width={w} height={street?800:412} loading={hero?"eager":"lazy"} fetchPriority={hero?"high":undefined} decoding="async"/>
 }
 
 export function Arrow(){

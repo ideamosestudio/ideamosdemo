@@ -824,3 +824,20 @@
  .page .outro{padding-bottom:clamp(48px,10vw,76px)}
  .page .faqGrid{row-gap:32px}
 }
+
+/* Mantener el detalle de cada pieza aunque el contenedor sea más ancho. */
+.creative:is([data-format="2"],[data-format="3"]) .photo{
+ left:auto;width:min(100%,621px);mask-image:linear-gradient(90deg,transparent,#000 30%)
+}
+.creative[data-format="2"] .photo{width:min(100%,412px)}
+@media(min-width:1372px){
+ :global(#site-root) .page[data-service=ads] .bakery img,
+ :global(#site-root) .page[data-service=ads] section[id=contacto-servicio] .invitation img{
+  width:min(100vw,1440px)!important;animation:none;mask-image:linear-gradient(90deg,transparent,#000 29%)
+ }
+ :global(#site-root) .page[data-service=ads] .bakery img{left:auto;right:0}
+ :global(#site-root) .page[data-service=ads] section[id=contacto-servicio] .invitation img{left:auto;right:calc(50% - 50vw);transform:none}
+}
+@media(min-width:1854px){
+ .page[data-service=ads] .hero .scene{animation:none;left:auto;right:0;max-width:1942px;mask-image:linear-gradient(90deg,transparent,#000 33%)}
+}
