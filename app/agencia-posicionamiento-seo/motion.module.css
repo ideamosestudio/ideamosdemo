@@ -34,3 +34,38 @@
  @keyframes drive{from{transform:translateX(-90px);opacity:0}76%{transform:translateX(5px)}}
  @keyframes dash{from{stroke-dasharray:2 45}to{stroke-dasharray:45 2}}
 }
+.blind,.laser,.radar,.typing{opacity:0}
+.travel{transform:translate(116px,60px)}
+.halt{transform:translate(60px,49px)}
+@media(prefers-reduced-motion:no-preference){
+ .circuit{animation:current 1.3s ease-out}
+ .laser{animation:scan 1.25s .3s ease-in-out}
+ .sun{animation:dawn 1s .25s backwards}
+ .blind{transform-origin:0 15px;animation:open 1s ease-in-out}
+ .travel{animation:trip 1.25s ease-in-out backwards}
+ .halt{animation:partial .72s ease-out backwards}
+ .radar{transform-origin:116px 60px;animation:ping .85s 1.1s 2}
+ .tag{animation:rise .3s 1.1s backwards}
+ .wheel{animation:roll .72s ease-out}
+ .city{animation:pass 1s ease-out}
+ .chat{animation:rise .4s 1.25s backwards}
+ .typing{animation:typing 1.25s}
+ .dot{animation:bounce .5s 2}
+ .stream{transform-box:fill-box;transform-origin:left;animation:pull .6s 1.3s backwards}
+ .hands{transform-origin:206px 63px;animation:roll 1.4s ease-in-out}
+ .star{animation:shimmer .85s backwards}
+ .caret{animation:flash .45s 4 forwards}
+ @keyframes current{from{stroke-dasharray:2 60}to{stroke-dasharray:60 2}}
+ @keyframes scan{0%{opacity:0}20%,80%{opacity:1}100%{opacity:0;transform:translateY(62px)}}
+ @keyframes dawn{from{transform:translateY(18px)}}
+ @keyframes open{0%,20%{opacity:1}95%{opacity:1;transform:scaleY(.06)}100%{transform:scaleY(0)}}
+ @keyframes trip{0%{transform:translate(25px,72px)}24%{transform:translate(48px,69px)}44%{transform:translate(60px,49px)}68%{transform:translate(79px,65px)}}
+ @keyframes partial{0%{transform:translate(25px,72px)}55%{transform:translate(48px,69px)}}
+ @keyframes ping{0%{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.6)}}
+ @keyframes roll{from{transform:rotate(-360deg)}}
+ @keyframes pass{from{transform:translateX(20px);opacity:0}}
+ @keyframes typing{10%,88%{opacity:1}}
+ @keyframes bounce{50%{transform:translateY(-6px)}}
+ @keyframes shimmer{from{opacity:0}50%{filter:brightness(2)}}
+ @keyframes flash{50%,100%{opacity:0}}
+}
