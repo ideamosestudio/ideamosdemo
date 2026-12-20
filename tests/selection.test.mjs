@@ -138,6 +138,9 @@ test("SEO permite comparar resultados, mejorar un taller y calcular oportunidade
  assert.match(main,/Armar mi presupuesto/);
  assert.doesNotMatch(main,/Sol de Trigo|vidriera-ads|panadería|Descargar/);
  const images=[...main.matchAll(/<img[^>]+src="(\/media\/organico\/[^"]+)"/g)].map(m=>m[1]);
- assert.equal(images.length,13);
+ assert.equal(images.length,19);
+ assert.match(main,/cylsa\.mp4/);
+ assert.match(main,/Web genérica.*Web detallada/s);
+ assert.equal((main.match(/name="dudas"/g)??[]).length,10);
  assert.equal(new Set(images).size,images.length);
 });

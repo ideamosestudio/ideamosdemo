@@ -42,8 +42,6 @@
 .street{position:relative;margin:0 -8%;isolation:isolate}
 .street img{width:100%;height:auto;display:block;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 58% 54%,black 78%,transparent 100%)}
 .street svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fa650b;stroke-width:3;stroke-linecap:round}
-.street i{position:absolute;width:clamp(28px,3vw,46px);aspect-ratio:1;border-radius:50% 50% 50% 0;background:linear-gradient(45deg,#eb4901,#ffa536);border:2px solid white;box-shadow:-4px 5px 11px #3e160665;transform:translate(-50%,-100%) rotate(-45deg)}
-.street i:before{content:"";position:absolute;inset:30%;border-radius:50%;background:white}
 .status,.chart span{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .seo.seo .status button,.seo.seo .geo a,.seo.seo .scope a{padding:0;border:none;color:var(--rust);background:none;text-decoration:underline;text-underline-offset:5px}
 .seo.seo .scope a{color:#ffb47c;margin-top:14px}
@@ -58,9 +56,6 @@
 .seo.seo .tabs button{justify-content:center;flex:1;background:none;border:none;padding:14px 6px;border-bottom:3px solid transparent;font-size:18px;color:#605950}
 .seo.seo .tabs button[aria-pressed=true],.seo.seo .tabs button:hover{color:var(--rust);border-bottom-color:var(--fire)}
 .areas .split{width:100%;min-height:260px}
-.compare{background:linear-gradient(130deg,#fff,#fffaf3);border:var(--line);border-radius:20px;box-shadow:0 18px 44px -28px #79391755}
-.compare small{display:block;color:#95501e;font:600 12px "Poppins CTA",Arial;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
-.compare del{color:#666;display:block;border-bottom:var(--line);margin-bottom:20px;padding-bottom:18px}
 .seo.seo section[id=gestion]{padding:0}
 .seo.seo section[id=gestion] h2{color:white;max-width:16ch}
 .scope{border-radius:24px;display:grid;grid-template-columns:28% 1fr;align-items:center;gap:6%;margin-top:40px}
@@ -107,9 +102,6 @@
 .brief{font-size:16px;overflow-wrap:anywhere}
 .brief input{background:white;color:#181512;display:block;width:100%;padding:14px;border-radius:10px;font:16px Arial;margin:6px 0 16px}
 @media(prefers-reduced-motion:no-preference){
- .street svg path{transition:stroke-dasharray .65s}
- .street i{transition:left .65s ease-in-out,top .65s ease-in-out}
- .street[data-count="3"] i{animation:pin .6s ease-out .6s}
  .chart i i{transition:width .6s}
  .seo [data-lit] h2,.seo [data-lit] .row,.calc[data-lit]>div,.chart b,.areas .split{animation:enter .55s ease-out backwards}
  .seo .row:nth-of-type(2),.calc[data-lit]>div+div{animation-delay:.1s}
@@ -117,7 +109,6 @@
  .row img,.guide,.edit i{transition:transform .3s}
  .row:hover img,.guide:hover,.edit:hover i{transform:translateY(-4px)}
  @keyframes enter{from{opacity:.55;transform:translateY(12px)}}
- @keyframes pin{50%{scale:1.16}}
 }
 @media(max-width:960px){
  .seo.seo header h1{font-size:clamp(28px,7.8vw,54px)}
@@ -208,4 +199,85 @@
 }
 @media(prefers-reduced-motion:reduce){
  .seo.seo *,.seo.seo *:before,.seo.seo *:after{transition:none!important;animation:none!important}
+}
+
+/* Portada y recorrido del taller */
+.seo.seo header h1{font-size:clamp(42px,4.12vw,72px);text-wrap:balance;line-height:1.025}
+.seo.seo header h1 span:last-child{text-wrap:balance}
+.seo.seo header>img{object-position:54% 48%}
+.seo.seo header:before{background:linear-gradient(90deg,#070707 3%,#090806ed 30%,#090806b8 45%,#09080632 60%,transparent 73%),linear-gradient(0deg,#090706ae,transparent 26%)}
+.street .ride{stroke:none}
+.glow{fill:#ff9c21;mix-blend-mode:screen;filter:blur(8px)}
+.rider{filter:drop-shadow(0 1px 1px #fff)}
+.complete{transform-origin:200px 65px}
+.seo.seo .areas .tabs button{flex-direction:column;gap:8px;padding-block:16px}
+.areas .tabs img{width:clamp(66px,6.6vw,112px);height:auto;filter:drop-shadow(0 7px 5px #6c340e20)}
+.areas .tabs button[aria-pressed=true] img{transform:translateY(-5px)}
+.preview,.answer{background:linear-gradient(135deg,#fff,#fffaf4);border:var(--line);border-radius:24px;box-shadow:0 16px 50px -32px #732e0f68}
+.preview{padding:clamp(20px,2.25vw,34px)}
+.switches{display:flex;padding:4px;background:#eee9e3;border-radius:28px;gap:4px}
+.seo.seo .switches button{background:none;color:#534940;flex:1;justify-content:center;border:0;border-radius:25px;padding:8px;font-size:16px}
+.seo.seo .switches button[aria-pressed=true]{background:#211d1a;color:white;box-shadow:0 3px 7px #100a0622}
+.sample{min-height:205px;padding-top:24px}
+.sample small,.exchange small,.doubt small,.kicker{display:block;color:var(--rust);font:600 11px/1.45 "Poppins CTA",Arial;letter-spacing:1.2px;text-transform:uppercase}
+.sample strong{font:800 clamp(21px,1.8vw,27px)/1.12 var(--face);display:block;margin:20px 0 8px}
+.sample strong[data-search=true]{color:#185193}
+.sample>span{color:#514942;font:16px/1.45 Arial}
+.sampleLine,.network{display:flex;align-items:center;gap:10px;margin:18px 0;padding-bottom:17px;border-bottom:var(--line);font:16px/1.4 Arial}
+.sampleLine svg{color:#c44c0f;flex:none}
+.network{gap:0}
+.network span{font:800 15px/1.25 var(--face);position:relative;flex:1;padding-top:26px}
+.network span:before{content:"";position:absolute;left:0;top:3px;width:100%;height:2px;background:#db6220}
+.network span:after{content:"";position:absolute;top:-2px;left:0;width:12px;height:12px;background:#f36b19;border-radius:50%}
+.network span:last-child:before{display:none}
+.network span[data-off=true]:after{background:#777}
+.network span[data-off=true]{color:#777;text-decoration:line-through}
+.seo .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0;gap:14px;padding-block:20px;border-block:1px solid #fff3}
+.flow>span{display:flex;flex-direction:column;justify-content:center;gap:5px;color:#fff3e8;font:14px/1.35 Arial;position:relative}
+.flow b{font:800 clamp(19px,1.65vw,27px)/1.1 var(--face);color:#ff9e60;font-variant-numeric:tabular-nums}
+.flow svg{position:absolute;right:0;top:5px;color:#ffae72}
+.seo.seo .total output{width:100%}
+.seo.seo .answer h3{margin-bottom:22px}
+.exchange{margin-top:24px}
+.seo.seo .exchange p{font-size:16px;margin-top:7px}
+.exchange small:nth-of-type(2){margin-top:20px;border-top:var(--line);padding-top:20px}
+.seo.seo .exchange p:last-child{font:800 20px/1.35 var(--face);color:#211d1a}
+.seo.seo .caseStudy{background:radial-gradient(ellipse at 90% 120%,#582314,transparent 56%),#151413;color:white}
+.seo.seo .caseStudy p{color:#e4ded9}
+.seo.seo .caseStudy h2{color:white}
+.caseStudy figure{margin:0}
+.caseStudy video{display:block;width:100%;height:auto;aspect-ratio:634/462;object-fit:contain;border-radius:20px;background:#090807;box-shadow:0 20px 40px -15px #0009}
+.caseStudy figcaption{font:15px/1.45 Arial;color:#e4ded9;margin-top:18px}
+.seo.seo .caseStudy a{margin:18px 20px 0 0;font-size:16px;color:#ffa25e;border-bottom:1px solid #f8752a}
+.seo.seo .doubt summary{display:grid;grid-template-columns:24px 1fr auto;gap:16px;align-items:center}
+.doubt summary svg{color:#bf4908}
+.seo.seo .doubt>div{padding:8px 34px 18px 40px}
+.seo.seo .doubt p{margin-top:9px;padding-bottom:4px;color:#443b33}
+.seo.seo .doubt a{font-size:16px}
+@media(prefers-reduced-motion:no-preference){
+ .rider,.spokes{transition:transform .75s cubic-bezier(.36,.04,.25,1)}
+ .glow{transition:opacity .7s}
+ .ride>path{transition:stroke-dasharray .75s}
+ .complete{animation:arrived .65s .65s both}
+ @keyframes arrived{0%{opacity:0;scale:.4}60%{opacity:1;scale:1.2}100%{opacity:1;scale:1}}
+ .areas .tabs img{transition:transform .3s}
+ .areas .tabs button:hover img{transform:translateY(-7px)}
+ .exchange,.sample{animation:enter .3s ease-out}
+}
+@media(max-width:1160px){
+ .seo .flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ .flow>span:nth-child(2) svg{display:none}
+}
+@media(max-width:960px){
+ .seo.seo header>img{object-position:76% center}
+ .seo.seo header:before{background:linear-gradient(0deg,#09080794,transparent 19%)}
+ .seo.seo header h1{font-size:clamp(27px,7.65vw,52px);max-width:18ch}
+ .seo.seo .areas .tabs button{font-size:14px;gap:6px;padding:12px 0}
+ .areas .tabs img{width:62px}
+ .seo.seo .doubt>div{padding-left:0;padding-right:0}
+ .seo.seo .doubt summary{gap:10px}
+ .seo.seo .switches button{font-size:14px}
+ .seo.seo .caseStudy a{margin:12px 14px 0 0}
+ .seo.seo .sample,.seo.seo .exchange{text-align:left}
+ .seo.seo .network span{font-size:13px}
 }

@@ -1,3 +1,5 @@
+import {Questions} from "./Questions";
+import {AssistantExample} from "./Examples";
 import "../house-style.css";
 import s from "../[servicio]/page.module.css";
 import a from "../[servicio]/ads.module.css";
@@ -42,9 +44,9 @@ export default function SeoPage(){
     <Photo name="taller" className={a.scene} alt="Bicicletería de barrio con una bici naranja en la vidriera"/>
     <div className={a.layout}>
      <div>
-      <h1><span className={a.tag}>Agencia de posicionamiento SEO</span>{" "}Que te encuentren <span>sin saber tu nombre.</span></h1>
+      <h1><span className={a.tag}>Agencia de posicionamiento SEO</span>{" "}Que te encuentren en Google. <span>Aunque no conozcan tu marca.</span></h1>
       <p>Tu cliente ya busca lo que vendés.</p>
-      <p>Con SEO mejoramos tu web para que aparezca en Google por lo que ofrecés, sin pagar por cada clic.</p>
+      <p>Con SEO ayudamos a que tu web aparezca por esas búsquedas, sin pagar por cada clic.</p>
       <div className={a.actions}><a href="#contacto-servicio">Pedir una revisión SEO</a><a href="#ejemplo">Ver cómo funciona</a></div>
      </div>
      <div className={a.window}><Story/></div>
@@ -90,18 +92,29 @@ export default function SeoPage(){
      <div><span className={a.tag}>SEO y respuestas de IA</span><h2>¿Qué puede contar una IA sobre tu negocio?</h2>
       <p>Cuando alguien le pregunta a ChatGPT, Gemini o Perplexity, o ve un resumen de Google AI Overviews, puede decidir a quién consultar antes de entrar a una web.</p>
       <p>El GEO consiste en hacer que tu información sea fácil de encontrar, entender y verificar en esas respuestas. Partimos del SEO y revisamos que los buscadores y asistentes puedan acceder al contenido público.</p>
+      <p>Cada asistente elige sus fuentes. Nadie puede garantizar que te cite.</p>
       <a href="https://developers.google.com/search/docs/appearance/ai-features?hl=es">Cómo lo explica Google <Arrow/></a></div>
-     <div className={x.answer}><Icon name="ia"/><span className={a.tag}>Ejemplo de consulta</span>
-      <h3>“¿Quién instala aire acondicionado en Belgrano y qué incluye la instalación?”</h3>
-      <p>Para responder, hacen falta datos concretos. Publicamos la zona de cobertura, qué materiales incluye el trabajo y qué se cobra aparte, con información que vos confirmás.</p>
-      <strong>Cada asistente decide qué fuentes cita. Nadie puede asegurarte una mención.</strong>
+     <AssistantExample/>
+    </div>
+   </section>
+   <section id="caso" className={x.caseStudy}>
+    <div className={x.split} data-illuminate="">
+     <div><span className={a.tag}>Proyecto de Ideamos · CYL Neumáticos</span>
+      <h2>Cuatro caminos para encontrar una cubierta</h2>
+      <p>Quien equipa un camión busca algo distinto de quien maneja un auto. En CYL organizamos el catálogo por uso, con páginas para automóvil, camioneta, transporte y agro y vial.</p>
+      <p>Así, una búsqueda como «neumáticos para camiones» tiene una página específica donde el comprador puede explorar modelos y pedir una cotización.</p>
+      <a href={base+"/casos-de-exito/cylsa/"}>Ver el proyecto <Arrow/></a>
+      <a href="https://www.cylneumaticos.com.ar/transporte/">Explorar el catálogo <Arrow/></a>
      </div>
+     <figure><video controls playsInline preload="none" poster={base+"/media/testimonials/cylsa-image.webp"} src={base+"/media/testimonials/cylsa.mp4"} aria-label="Pablo cuenta su experiencia con la web de CYL Neumáticos">
+      <track kind="captions" src={base+"/media/testimonials/cylsa.vtt"} srcLang="es" label="Español" default/>
+     </video><figcaption>Pablo, de CYL Neumáticos, sobre los resultados de la web en su conjunto.</figcaption></figure>
     </div>
    </section>
    <section className={a.questions} id="preguntas">
     <div className={a.faqGrid} data-illuminate="">
      <div className={a.faqTitle}><span className={a.tag}>Preguntas frecuentes</span><h2>Antes de contratar SEO</h2></div>
-     <div className={a.groups}><div className={a.topic}>{data.faq.map(([q,answer])=><details key={q} name="dudas"><summary>{q}<span aria-hidden="true"/></summary><div><p>{answer}</p></div></details>)}</div></div>
+     <Questions items={data.faq}/>
      <a className={x.guide} href={base+"/blog/seo/renovacion-de-sitio-web-2026-seo-conversiones/"}><span className={a.tag}>Guía práctica</span><strong>Cómo renovar tu web sin perder posicionamiento</strong>Leer la guía <Arrow/></a>
     </div>
    </section>

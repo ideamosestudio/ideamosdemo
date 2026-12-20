@@ -5,7 +5,8 @@ import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import c from "../[servicio]/campaign.module.css";
 import a from "../[servicio]/ads.module.css";
 import x from "./organic.module.css";
-import {Arrow,Photo} from "./Art";
+import {Ride,Preview} from "./Examples";
+import {Arrow,Photo,Icon} from "./Art";
 
 export function Reveal(){
  useEffect(()=>{
@@ -69,8 +70,7 @@ export function Workshop(){
    <div className={x.route}><span className={a.tag}>Probá con un taller de bicicletas</span><h2>¿Encontrarías este taller?</h2>
     <div className={x.mapPanel}><div id="simulacion" data-focus="" className={x.street} data-count={n}>
      <Photo name="barrio" alt="Maqueta de una calle con el taller de bicicletas en el centro"/>
-     <svg viewBox="0 0 400 200" aria-hidden="true"><path d="M8 168 Q61 194 165 179 T203 148" pathLength="3" strokeDasharray={n+" 4"}/></svg>
-     <i aria-hidden="true" style={{left:[4,21,40,50][n]+"%",top:[80,87,86,69][n]+"%"}}/>
+     <Ride step={n}/>
     </div>
     <div className={x.status}><b>{n} de 3 mejoras</b><button onClick={()=>update([false,false,false])}>Reiniciar</button></div></div>
    </div>
@@ -90,14 +90,15 @@ const areas=[
  ["Autoridad","¿Quién respalda lo que decís?","Revisamos qué sitios relevantes te mencionan y qué pruebas publicás sobre tu trabajo.","Si una marca te reconoce como distribuidor, su directorio oficial puede ayudar a comprobarlo. Evitamos la compra de enlaces.","Somos expertos","Distribuidor en el directorio del fabricante"],
  ["IA y GEO","¿Se puede verificar la respuesta?","Hacemos explícitos los datos que un buscador o asistente necesita para describir tu oferta.","Una empresa de mudanzas puede publicar su cobertura y aclarar si incluye embalaje. Es más útil que una promesa general.","Servicio completo","Mudanzas en CABA con embalaje incluido"]
 ];
+const art=["servidor","texto","local","carrito","respaldo","orbita"];
 export function Areas(){
  const [selected,set]=useState(0);
  return <section id="areas" className={x.areas}><div className={x.wrap}>
   <span className={a.tag}>Servicios de posicionamiento web</span><h2>¿Qué podemos mejorar?</h2>
-  <div className={x.tabs} role="group" aria-label="Áreas de SEO">{areas.map(([label],i)=><button key={label} aria-pressed={selected===i} aria-controls={"area-"+i} onClick={()=>set(i)}>{label}</button>)}</div>
+  <div className={x.tabs} role="group" aria-label="Áreas de SEO">{areas.map(([label],i)=><button key={label} aria-pressed={selected===i} aria-controls={"area-"+i} onClick={()=>set(i)}><Icon name={art[i]}/>{label}</button>)}</div>
   {areas.map(([name,title,copy,example,before,after],i)=><div key={name} hidden={i!==selected} id={"area-"+i}>
    <div className={x.split}><div><h3>{title}</h3><p>{copy}</p><p>{example}</p></div>
-    <div className={x.compare}><small>Antes</small><del>{before}</del><small>Después · Ejemplo</small><strong>{after}</strong></div></div>
+    <Preview index={i} before={before} after={after}/></div>
   </div>)}
  </div></section>
 }
@@ -122,7 +123,13 @@ export function Calculator(){
     {labels.map((label,i)=><label key={label}>{label}<span><input inputMode={i?"decimal":"numeric"} maxLength={12} value={values[i]} onChange={e=>change(values.map((v,k)=>k===i?e.target.value:v))}/>{i>0?"%":""}</span></label>)}
     <details><summary>¿De dónde saco los datos?</summary><p>En Search Console buscá impresiones y porcentaje de clics. Usá tus registros de consultas y ventas del mismo mes. Contamos cada clic como una visita. Multiplicamos las apariciones por cada porcentaje en orden y mostramos un rango si el resultado tiene decimales.</p></details>
    </div>
-   <div className={x.total}><output aria-live="polite">{ok?<><strong>{interval(contacts)}</strong>{contacts>0&&contacts<=1?"consulta estimada":"consultas estimadas"}<p>Con {fmt(views)} apariciones y {fmt(rate)} % de clics, estimamos {interval(clicks)} visitas. Si consulta el {fmt(leads)} % y compra el {fmt(close)} % de quienes consultan, tendrías {interval(sales)} {sales>0&&sales<=1?"venta":"ventas"}.</p></>:"Ingresá apariciones enteras de 0 a 1.000 millones y porcentajes de 0 a 100."}</output>
+   <div className={x.total}><output aria-live="polite">{ok?<><strong>{interval(contacts)}</strong>{contacts>0&&contacts<=1?"consulta estimada":"consultas estimadas"}<span className={x.flow}>
+    {[views,clicks,contacts,sales].map((v,i)=><span key={i}>
+     <b>{interval(v)}</b>{(v>0&&v<=1?["Aparición","Visita","Consulta","Venta"]:["Apariciones","Visitas","Consultas","Ventas"])[i]}
+     {i<3&&<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none"><path d="M1 10h17m-6-6 6 6-6 6"/></svg>}
+    </span>)}
+   </span>
+   <p>De cada 100 visitas, {fmt(leads)} generan consultas. De cada 100 consultas, {fmt(close)} terminan en ventas.</p></>:"Ingresá apariciones enteras de 0 a 1.000 millones y porcentajes de 0 a 100."}</output>
     <Estimate/>
    </div>
   </div>
