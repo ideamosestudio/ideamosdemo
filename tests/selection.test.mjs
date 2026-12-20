@@ -144,6 +144,9 @@ test("SEO permite comparar resultados, mejorar un taller y calcular oportunidade
  const images=[...main.matchAll(/<img[^>]+src="(\/media\/organico\/[^"]+)"/g)].map(m=>m[1]);
  assert.equal(images.length,17);
  assert.match(main,/Ver una auditoría de ejemplo.*12 productos.*8 páginas.*horarios del local/s);
+ assert.match(main,/href="#inversion">Servicios.*href="#geo">SEO e IA/s);
+ assert.match(main,/Usar esta consulta también en el botón flotante de WhatsApp/);
+ assert.equal((main.match(/viewBox="0 0 400 100"/g)??[]).length,1);
  assert.match(main,/Actual.*Simulación.*6 a 7.*5.*sin aumentar las visitas/s);
  assert.match(main,/Inversión y resultados.*Servicio y metodología.*Google e inteligencia artificial/s);
  assert.doesNotMatch(main,/cylsa|CYL Neumáticos|id="caso"|href="#caso"/i);

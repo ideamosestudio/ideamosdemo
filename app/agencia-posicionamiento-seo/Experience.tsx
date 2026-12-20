@@ -1,5 +1,7 @@
 "use client";
 import {createContext,useContext,type ReactNode,useEffect,useRef,useState} from "react";
+import {useBusiness,measure} from "./Journey";
+import LandingSignals from "../../components/LandingSignals";
 import ContactLeadForm from "../../components/ContactLeadForm";
 import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import c from "../[servicio]/campaign.module.css";
@@ -80,7 +82,7 @@ export function Workshop(){
     <h3>Mejorá la página del taller</h3>
     <div className={x.choices}>
      {edits.map(([name,detail],i)=><button key={name} aria-pressed={on[i]} aria-controls="resultado-taller"
-       onClick={()=>{mark(i);update(on.map((v,k)=>k===i?!v:v))}}>
+       onClick={()=>{if(n===2&&!on[i])measure("taller_completo","julia");mark(i);update(on.map((v,k)=>k===i?!v:v))}}>
        <WorkshopIcon path={workshopIcons[i]}/><b>{name}</b><span>{detail}</span>
        <i aria-hidden="true"><WorkshopIcon path={on[i]?"M5 12.5 10 17 19 7":"M5 12h14M12 5v14"}/></i>
      </button>)}
@@ -112,16 +114,18 @@ const areas=[
 const shortAreas=["Tu web","Textos","Maps","Tiendas","Confianza","IA"];
 const art=["servidor","texto","local","carrito","respaldo","orbita"];
 export function Areas(){
- const [selected,set]=useState(0);
+ const {sector}=useBusiness();
+ const [picked,set]=useState<{sector:number|null;area:number}>();
+ const selected=picked?.sector===sector?picked.area:sector===null?0:[1,2,3,5,4][sector];
  return <section id="areas" aria-labelledby="areas-title" className={x.areas}><div className={x.wrap}>
   <div className={x.areaHeading}>
    <h2 id="areas-title">¿Qué podemos mejorar?</h2>
    <span>Elegí un área y compará el antes y el después.</span>
   </div>
-  <div className={x.tabs} role="group" aria-label="Áreas de SEO">{areas.map(([label],i)=><button key={label} aria-label={shortAreas[i]===label?label:shortAreas[i]+" · "+label} aria-pressed={selected===i} aria-controls={"area-"+i} onClick={()=>set(i)}><Icon name={art[i]}/><span className={x.longArea}>{label}</span><span className={x.shortArea}>{shortAreas[i]}</span></button>)}</div>
+  <div className={x.tabs} role="group" aria-label="Áreas de SEO">{areas.map(([label],i)=><button key={label} aria-label={shortAreas[i]===label?label:shortAreas[i]+" · "+label} aria-pressed={selected===i} aria-controls={"area-"+i} onClick={()=>{set({sector,area:i});measure("area",art[i])}}><Icon name={art[i]}/><span className={x.longArea}>{label}</span><span className={x.shortArea}>{shortAreas[i]}</span></button>)}</div>
   {areas.map(([name,title,copy,example,before,after],i)=><div key={name} hidden={i!==selected} data-service-preview="" id={"area-"+i}>
    <div className={x.split}><div className={x.areaCopy}><span className={a.tag}>{["SEO técnico","Contenidos","SEO local","Tiendas online","Confianza y reputación","Visibilidad en IA"][i]}</span><h3>{title}</h3><p>{copy}</p><p>{example}</p></div>
-    <Preview index={i} before={before} after={after}/></div>
+    <Preview visible={selected===i} index={i} before={before} after={after}/></div>
   </div>)}
  </div></section>
 }
@@ -133,8 +137,8 @@ export function EstimateProvider({children}:{children:ReactNode}){
  return <Estimate.Provider value={{summary,share,choice,set}}>{children}</Estimate.Provider>
 }
 const plans=[
- ["diagnostico","Auditoría puntual","Tu equipo hace los cambios","Revisamos tu web y detectamos qué la frena.","Te indicamos qué corregir en cada página y en qué orden.","Pedir una auditoría"],
- ["calendario","Plan mensual","Ideamos hace los cambios","Implementamos las mejoras que acordamos con vos.","Cada mes te mostramos qué búsquedas generan visitas y consultas.","Consultar por el plan mensual"]
+ ["diagnostico","Auditoría puntual","Ideal si tu equipo puede hacer los cambios","Recibís un informe con prioridades por página.","Te indicamos qué corregir y cómo verificarlo.","Pedir una auditoría"],
+ ["calendario","Plan mensual","Ideal si querés delegar el SEO","En Ideamos implementamos los cambios acordados.","Cada mes te mostramos qué búsquedas generan visitas y consultas.","Consultar por el plan mensual"]
 ];
 export function Plans(){
  const {set}=useContext(Estimate);
@@ -143,12 +147,12 @@ export function Plans(){
    <dt><Icon name={icon}/>{term}</dt>
    <dd className={x.owner}>{owner}</dd>
    {[first,second].map(text=><dd key={text} className={x.benefit}><WorkshopIcon path="M5 12.5 10 17 19 7"/>{text}</dd>)}
-   <dd><a className={a.secondaryLink} href="#contacto-servicio" onClick={()=>set(i+3)}>{action}</a></dd>
+   <dd><a className={a.secondaryLink} href="#contacto-servicio" onClick={()=>{set(i+3);measure("plan_elegido",i?"mensual":"auditoria")}}>{action}</a></dd>
   </div>)}</dl>
   <div className={x.offer}>
    <WorkshopIcon path="M6 3h9l4 4v14H5V3h1M14 3v5h5M9 12h6M9 16h4"/>
    <strong>Inversión y plazos</strong>
-   <span>Antes de empezar, te detallamos las tareas, los tiempos y el costo de cada una.</span>
+   <span>Acordamos tareas, plazos, costos y continuidad por escrito. Pedimos accesos por invitación. Las mejoras publicadas quedan en tu web.</span>
   </div>
  </>
 }
@@ -162,10 +166,13 @@ const labels=["Apariciones en Google","Clics cada 100 apariciones","Consultas ca
 export function Calculator(){
  const {summary,share}=useContext(Estimate);
  const [simple,mode]=useState(true);
+ const {sector}=useBusiness();
+ const measured=useRef(false);
  const [visits,editVisits]=useState("500");
  const [values,change]=useState(initial);
  const fields=simple?[visits,...values.slice(1)]:values;
  function updateValue(i:number,field:HTMLInputElement){
+  if(!measured.current){measure("calculadora",simple?"visitas":"search_console");measured.current=true}
   share("");
   let next=field.value.trim();
   if(i===0){
@@ -205,7 +212,7 @@ export function Calculator(){
   <div className={x.calcHead}>
    <div><span className={a.tag}>Calculadora SEO · Ejemplo con datos ficticios</span>
     <h2>¿Cuántas consultas podrías recibir?</h2></div>
-   <p data-simple={simple}>{simple?"Ingresá tus visitas desde Google y ajustá los porcentajes para estimar un mes de actividad.":"Usá las apariciones y la tasa de clics del mismo mes. Contamos cada clic como una visita."}</p>
+   <p data-simple={simple}>{sector!==null&&<b>{["Contá los pedidos de instalación.","Contá los pedidos de turno.","Contá las consultas sobre productos.","Contá las solicitudes de entrevista.","Contá los pedidos de cotización."][sector]} </b>}{simple?"Ingresá tus visitas desde Google y ajustá los porcentajes para estimar un mes de actividad.":"Usá las apariciones y la tasa de clics del mismo mes. Contamos cada clic como una visita."}</p>
   </div>
   <div className={x.calc} data-illuminate="" data-simple={simple}>
    <div><div className={x.status}><h3>Tus números</h3><button className={a.secondaryLink} onClick={()=>{share("");change(initial);editVisits("500");mode(true)}}>Restablecer</button></div>
@@ -256,11 +263,16 @@ export function Calculator(){
 const options=["Quiero más visitas","Quiero más consultas","Quiero revisar mi SEO","Quiero una auditoría puntual","Quiero un plan mensual"];
 export function Contact(){
  const {choice,set}=useContext(Estimate);
+ const {sector}=useBusiness();
  const [site,url]=useState(""),[service,describe]=useState("");
  const {summary,share}=useContext(Estimate);
+ const [sync,authorize]=useState(false);
  const email=useRef<HTMLDialogElement>(null);
  const message=["Hola, Ideamos.",options[choice]+".",site.trim()&&"Mi web es "+site.trim(),service.trim(),summary,"¿Me pueden pasar una propuesta de SEO con prioridades, plazos y presupuesto?"].filter(Boolean).join("\n");
- return <div className={c.contact} id="propuesta">
+ const whatsapp="https://wa.me/"+WHATSAPP_NUMBER+"?text=";
+ const plan=["visitas","consultas","revision","auditoria","mensual"][choice];
+ return <div data-seo-choice={plan} data-sync={sync} className={c.contact} id="propuesta">
+  <LandingSignals url={whatsapp+encodeURIComponent(sync?message:"Hola, Ideamos. ¿Podemos revisar el posicionamiento de mi web?")}/>
   <div id="revisar-consulta" className={x.brief}>
    <label>¿Qué necesitás?
     <select value={choice} onChange={e=>set(Number(e.target.value))}>
@@ -273,8 +285,9 @@ export function Contact(){
      <input inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} value={site} maxLength={160} onChange={e=>url(e.target.value)} placeholder="www.tunegocio.com.ar"/>
     </span>
    </label>
-   <label className={x.serviceZone}>Qué ofrecés y dónde <small>(opcional)</small><input value={service} maxLength={220} onChange={e=>describe(e.target.value)} placeholder="Ej. Muebles a medida en Córdoba"/></label>
+   <label className={x.serviceZone}>Qué ofrecés y dónde <small>(opcional)</small><input value={service} maxLength={220} onChange={e=>describe(e.target.value)} placeholder={sector===null?"Ej. Muebles a medida en Córdoba":["Ej. Instalación de aires en Belgrano","Ej. Taller de bicis en Caballito","Ej. Sábanas con envíos a Rosario","Ej. Contabilidad online en Argentina","Ej. Cajas por mayor en Córdoba"][sector]}/></label>
   </div>
+  <label className={x.sync}><input type="checkbox" checked={sync} onChange={e=>authorize(e.target.checked)}/>Usar esta consulta también en el botón flotante de WhatsApp</label>
   {summary&&<button className={x.remove} onClick={()=>share("")}>Quitar del mensaje los datos de la calculadora ×</button>}
   <div className={c.channels}><a className="orange-cta" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)} aria-label="Quiero mejorar mi posicionamiento por WhatsApp"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 17a10 10 0 1 1 4 4l-6 1z"/><path fill="currentColor" stroke="none" d="M8 6q-4 3 2 9t8 0l-3-2-2 1q-2-1-3-3l1-2-1-3Z"/></svg>Consultar por WhatsApp</a>
    <button className={c.emailLink} aria-haspopup="dialog" onClick={()=>email.current?.showModal()}>Consultar por email</button>

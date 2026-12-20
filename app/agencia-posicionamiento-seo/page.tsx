@@ -1,3 +1,5 @@
+import {Journey} from "./Journey";
+import {Audit} from "./Audit";
 import {Questions} from "./Questions";
 import {AssistantExample} from "./Examples";
 import "../house-style.css";
@@ -8,11 +10,9 @@ import x from "./organic.module.css";
 import {solutions} from "../../lib/solutions";
 import {serviceLinks} from "../../lib/service-guides";
 import {createPageMetadata,SITE_URL} from "../../lib/seo";
-import {WHATSAPP_NUMBER} from "../../lib/whatsapp";
 import SiteHeader from "../../components/SiteHeader";
 import {SharedFooter} from "../../components/SharedHomeSections";
 import PageStructuredData from "../../components/PageStructuredData";
-import LandingSignals from "../../components/LandingSignals";
 import {ServiceEvents} from "../[servicio]/ServiceEvents";
 import {Photo,Icon} from "./Art";
 import {EstimateProvider,Story,Plans,Workshop,Areas,Calculator,Contact,Reveal} from "./Experience";
@@ -38,7 +38,6 @@ export default function SeoPage(){
   <PageStructuredData name={name} path={path} description={data.description} serviceType="Auditoría y posicionamiento SEO" serviceImage={image} parent={{name:parent.label,path:parent.href}}/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faq).replace(/</g,"\\u003c")}}/>
   <main id="inicio" data-landing={data.slug} data-service="seo" data-native-scroll className={[s.page,a.page,x.seo].join(" ")}>
-   <LandingSignals url={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. ¿Podemos revisar el posicionamiento de mi web?")}/>
    <ServiceEvents art="seo"/><Reveal/>
    <header className={a.hero}>
     <Photo name="taller" className={a.scene} alt="Bicicletería de barrio con una bici naranja en la vidriera"/>
@@ -52,17 +51,17 @@ export default function SeoPage(){
     </div>
    </header>
    <nav className={s.toc} aria-label="Accesos de la página">
-    <a href="#ejemplo">Cómo funciona</a><a href="#gestion">Servicios</a><a href="#prueba">Calculadora</a><a href="#preguntas">Preguntas</a><a href="#contacto-servicio">Consultar</a>
+    <a href="#ejemplo">Cómo funciona</a><a href="#inversion">Servicios</a><a href="#prueba">Calculadora</a><a href="#geo">SEO e IA</a><a href="#preguntas">Preguntas</a><a href="#contacto-servicio">Consultar</a>
    </nav>
    <Workshop/>
-   <EstimateProvider>
+   <Journey><EstimateProvider>
    <section id="gestion" className={a.service}>
     <div data-illuminate="" className={`${a.bakery} ${x.precision}`}>
      <Photo name="precision"/>
      <div>
-      <span className={a.tag}>Así trabajamos en Ideamos</span>
-      <h2>Detectamos qué frena tu web. <em>Lo solucionamos.</em></h2>
-      <p>Priorizamos las páginas que pueden traerte clientes y medimos cuántas consultas generan después de los cambios.</p>
+      <span className={a.tag}>Cómo trabajamos en Ideamos</span>
+      <h2>Encontramos qué frena tu web. <em>Y tenemos el equipo para solucionarlo.</em></h2>
+      <p>Nuestros equipos de SEO y desarrollo trabajan juntos. Analizamos tu web, implementamos los cambios acordados y medimos cuántas consultas generan.</p>
       <a className={a.secondaryLink} href="#contacto-servicio">Quiero que revisen mi web</a>
      </div>
     </div>
@@ -71,20 +70,7 @@ export default function SeoPage(){
      <div id="inversion" data-service-scope="" className={x.scope} data-illuminate="">
       <div><span className={a.tag}>Servicios de Ideamos</span><h3>¿Qué tipo de SEO necesita tu negocio?</h3></div>
       <Plans/>
-      <details className={x.audit}>
-       <summary><span>Ver una auditoría de ejemplo</span><small>Datos ficticios</small></summary>
-       <div>
-        <p>Así ordenamos las tareas para una tienda con local a la calle. Abrí cada punto para ver cómo comprobar el cambio.</p>
-        {[
-         ["Alta","Google no encuentra 12 productos","Corregir los enlaces internos y revisar la indexación.","Comprobamos en Search Console si Google puede leer cada ficha y cuáles ya aparecen en el índice."],
-         ["Media","8 páginas tienen títulos genéricos","Escribir títulos que identifiquen cada producto.","Comparamos los clics desde Google antes y después de publicar los títulos, en períodos similares."],
-         ["Media","Faltan los horarios del local","Actualizar la web y el perfil de Google Maps.","Verificamos que la web y Maps muestren el mismo horario, incluidos los sábados."]
-        ].map(([priority,issue,task,check])=><details key={issue} name="hallazgos">
-         <summary><small data-urgent={priority==="Alta"}>Prioridad {priority.toLowerCase()}</small><span><b>{issue}</b>{task}</span></summary>
-         <p>{check}</p>
-        </details>)}
-       </div>
-      </details>
+      <Audit/>
      </div>
     </div>
    </section>
@@ -114,7 +100,7 @@ export default function SeoPage(){
     <nav aria-label="Servicios relacionados"><a href={base+"/posicionamiento-web/"}>Comparar SEO, Ads y Maps</a><a href={base+"/agencia-google-ads/"}>Agencia de Google Ads</a><a href={base+"/desarrollo-tiendas-woocommerce/"}>Tiendas online</a></nav>
     </div>
    </section>
-   </EstimateProvider>
+   </EstimateProvider></Journey>
   </main>
   <SharedFooter/>
  </>

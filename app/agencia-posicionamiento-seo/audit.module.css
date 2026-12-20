@@ -1,0 +1,50 @@
+.top,.grid,.explain{display:grid;grid-template-columns:42% 1fr;gap:24px;align-items:center;font:16px/1.45 Arial;color:#534940;text-align:left}
+.top{margin:6px 0 18px}
+.top label{display:flex;align-items:center;gap:12px;white-space:nowrap;font:700 16px var(--face)}
+.top select{min-width:0;flex:1;padding:12px 9px;border:1px solid #dacbbb;background:white;color:#322821;border-radius:12px;font:16px Arial}
+.grid{align-items:stretch}
+.stage{position:relative;overflow:hidden;border-radius:18px;padding:18px;background:radial-gradient(ellipse at 80% 115%,#aa4d10,transparent 70%),#211b18;display:grid;place-items:center}
+.browser{background:#fffbf5;border-radius:11px;width:100%;max-width:355px;overflow:hidden;box-shadow:0 14px 30px #0005}
+.chrome{background:#eee3d9;display:flex;align-items:center;gap:28px;padding:8px 12px;color:#402b1f;font:700 14px var(--face)}
+.chrome i{background:#e4691a;border-radius:50%;width:6px;height:6px;box-shadow:10px 0 #ba9a80,20px 0 #baa995}
+.mock{display:grid;position:relative;padding:10px;gap:4px}
+.mock svg{position:absolute;right:4%;top:19%;width:24%;filter:drop-shadow(0 6px 4px #521c0029)}
+:global(#site-root) .mock button,:global(#site-root) .findings button{display:flex;align-items:center;justify-content:start;text-align:left;gap:8px;background:transparent;color:#31261e;border:1px solid transparent;border-radius:10px;padding:6px;min-height:44px;width:72%;font:600 14px/1.25 var(--face)}
+:global(#site-root) .mock button:last-child{width:fit-content;background:#28201c;color:white;padding-right:13px}
+.findings{display:grid;gap:8px}
+:global(#site-root) .findings button{width:100%;background:#fff;border-color:#eaded1;font-size:16px;padding:10px 12px}
+:global(#site-root) .grid button[aria-pressed=true]{background:#fff0dc;color:#822c00;border-color:#ef711b;box-shadow:0 3px 12px #b05a1612}
+.grid b{display:grid;place-items:center;width:23px;height:23px;flex:none;border-radius:50%;color:#2c201a;background:#f4e8dc;font:700 13px Arial}
+.grid [aria-pressed=true] b{background:#ff8d39}
+.grid small{margin-left:auto}
+.explain{align-items:start;margin:16px 0 18px;background:#f6efe7;border-radius:14px;padding:17px}
+.explain small,.explain strong{display:block;margin-bottom:4px}
+.explain strong{font:700 17px/1.25 var(--face);color:#211b16}
+@media(prefers-reduced-motion:no-preference){
+ .scan{position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 75%,#ff8e3538 98%,#ff831e 99%,#fff);animation:sweep 1s ease-out both}
+ @keyframes sweep{from{transform:translateY(-100%)}to{transform:translateY(6%);opacity:0}}
+}
+@media(max-width:900px){
+ .top,.grid,.explain{grid-template-columns:1fr;gap:10px}
+ .stage{padding:10px}
+ .top label{display:grid;gap:4px}
+ .top select{width:100%}
+ :global(#site-root) .findings button{font-size:15px;padding:8px}
+ .findings{gap:5px}
+ .explain{font-size:15px;padding:12px}
+ .mock{padding:4px;gap:2px}
+ .mock svg{width:22%}
+ :global(#site-root) .mock button{width:77%;font-size:13px}
+}
+.explain strong{margin:5px 0 0}
+:global(#site-root) .explain small{text-align:left}
+@media(max-width:600px){
+ .top{font-size:14px;line-height:1.3;margin-bottom:10px}
+ .top label{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px}
+ .top select{padding:10px 5px}
+ .explain{margin:10px 0;gap:8px}
+ .stage{padding:7px}
+ .chrome{padding-block:5px}
+ .mock svg{width:20%;top:27%}
+ :global(#site-root) .mock button{width:78%}
+}

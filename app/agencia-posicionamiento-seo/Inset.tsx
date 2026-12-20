@@ -4,7 +4,6 @@ type Props={index:number;active:boolean;title:string;status:string;id:string};
 export function Inset({index,active,title,status,id}:Props){
  const ink="url(#"+id+"ink)", silver="url(#"+id+"steel)", amber="url(#"+id+"amber)";
  const light=active?"#ffb566":"#dbd6d1";
- const code=["HTTP","BUSCAR","HORARIO","STOCK","REGISTRO","IA"][index];
  const second=index===5?75:68;
  return <g className={m.message}>
   {index===0&&<>
@@ -12,7 +11,7 @@ export function Inset({index,active,title,status,id}:Props){
    <path d="M184 24h212" stroke="#545557"/>
    {[193,200,207].map(x=><circle key={x} cx={x} cy="15" r="2" fill={light}/>)}
    <path d="m371 11-4 4 4 4m11-8 4 4-4 4m-8 1 4-10" stroke="#dbd5ce"/>
-   <text x="216" y="19" fill={light} fontSize="11">{code} {active?"200":"403"}</text>
+   <text x="216" y="19" fill={light} fontSize="11">HTTP {active?"200":"403"}</text>
    <g className={m.stream}>{Array.from({length:35},(_,i)=><rect key={i} x={194+i*5.5} y="81" width="3" height="5" fill={active||i<13?light:"#353334"}/>)}</g>
   </>}
   {index===1&&<>

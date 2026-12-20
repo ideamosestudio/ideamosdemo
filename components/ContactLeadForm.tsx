@@ -1,5 +1,6 @@
 "use client";
 
+import {signal} from "../lib/measurement";
 import { getRecaptchaToken, loadRecaptcha } from "../lib/recaptcha";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
@@ -137,6 +138,10 @@ export default function ContactLeadForm({service,context}:{service?:string;conte
       saveRecentSubmission({ fingerprint: payloadFingerprint, submittedAt: Date.now() });
       form.reset();
       startedAt.current = Date.now();
+      if(service==="seo"){
+        const plan=form.closest<HTMLElement>("[data-seo-choice]")?.dataset.seoChoice;
+        if(plan) signal("seo_contacto",{canal:"email",modalidad:plan,ubicacion:"propuesta"});
+      }
       if(service) form.dispatchEvent(new Event("lead-finished",{bubbles:true}));
       setStatus("success");
       setFeedback("Recibimos tu mensaje y te responderemos a la brevedad.");
