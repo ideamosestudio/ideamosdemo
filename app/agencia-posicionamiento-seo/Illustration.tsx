@@ -5,7 +5,7 @@ import m from "./motion.module.css";
 const captions=[
  ["Ficha de producto","Acceso bloqueado","Acceso permitido"],
  ["Ventanas","Sin especificar","Aluminio a medida"],
- ["Veterinaria · Flores","¿Abre el sábado?","Sábados de 9 a 13"],
+ ["Taller Rueda","¿Abre el sábado?","Sábados de 9 a 13"],
  ["Sábanas de algodón","¿Hay de mi medida?","160 × 200 · En stock"],
  ["Distribuidor","Sin referencia","En el directorio"],
  ["¿Incluye embalaje?","Faltan datos","Sí, en CABA"]
@@ -95,8 +95,10 @@ export function Illustration({index,active}:{index:number;active:boolean}){
    <circle cx="25" cy="72" r="6" fill={dark} stroke="white" strokeWidth="2"/>
    <g className={active?m.travel:m.halt}><circle r="5" fill="#ff690b" stroke="#fff8eb" strokeWidth="2"/></g>
    <g className={m.pin}><path d="M116 62C105 50 93 38 93 26a23 23 0 1 1 46 0c0 12-12 24-23 36Z" fill={active?orange:dark} stroke="#ffe1b7" strokeWidth="1.5"/>
-    <path d="M108 33Q116 15 124 33Q125 39 116 36Q107 39 108 33" fill="white"/>
-    {[105,112,120,127].map((cx,j)=><ellipse key={cx} cx={cx} cy={j===0||j===3?24:18} rx="3" ry="4" fill="white"/>)}
+    <g stroke="white" strokeWidth="2.3">
+     <circle cx="106" cy="30" r="6"/><circle cx="126" cy="30" r="6"/>
+     <path d="M106 30l6-10 5 10h-11m11 0 6-10h-11l-2-4h-3m19 14-5-15h5"/>
+    </g>
    </g>
   </>}
   {index===3&&<>

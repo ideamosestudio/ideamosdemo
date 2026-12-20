@@ -61,7 +61,7 @@ export default function SeoPage(){
      <div>
       <span className={a.tag}>Cómo trabajamos en Ideamos</span>
       <h2>Encontramos qué frena tu web. <em>Y tenemos el equipo para solucionarlo.</em></h2>
-      <p>Nuestros equipos de SEO y desarrollo trabajan juntos. Analizamos tu web, implementamos los cambios acordados y medimos cuántas consultas generan.</p>
+      <p>SEO y desarrollo trabajan juntos. Mejoramos tu web y medimos cuántas consultas genera.</p>
       <a className={a.secondaryLink} href="#contacto-servicio">Quiero que revisen mi web</a>
      </div>
     </div>
@@ -83,7 +83,7 @@ export default function SeoPage(){
     <div className={a.faqGrid} data-illuminate="">
      <div className={a.faqTitle}><span className={a.tag}>Preguntas frecuentes</span><h2 id="seo-questions-title">Antes de contratar SEO</h2></div>
      <Questions/>
-     <a className={a.guide} href={base+"/blog/seo/renovacion-de-sitio-web-2026-seo-conversiones/"}>
+     <a className={a.guide+" "+x.readGuide} href={base+"/blog/seo/renovacion-de-sitio-web-2026-seo-conversiones/"}>
       <img src={base+"/media/blog/renovar-sitio-web.webp"} loading="lazy" width="1200" height="686" alt=""/>
       <span>Guía práctica</span><strong>Cómo renovar tu web sin perder posicionamiento</strong><b>Leer la guía</b></a>
     </div>
@@ -91,9 +91,9 @@ export default function SeoPage(){
    <section id="contacto-servicio" className={x.end}>
     <div className={s.wrap}><div className={[a.outro,x.closing].join(" ")}>
      <div data-illuminate="" className={a.invitation}>
-      <Photo name="equipo"/><span className={a.tag}>Tu estrategia de SEO</span>
+      <Photo name="entrega" alt="Una clienta recibe su bicicleta en el taller"/><span className={a.tag}>Tu estrategia de SEO</span>
       <h2>Tu próximo cliente ya está buscando. <em>¿Te encuentra a vos?</em></h2>
-      <p>Pasanos tu web y contanos qué vendés. Revisamos tu situación y te proponemos por dónde empezar.</p>
+      <p>Contanos qué vendés y te proponemos por dónde empezar.</p>
      </div>
      <Contact/>
     </div>

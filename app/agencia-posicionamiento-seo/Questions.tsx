@@ -21,7 +21,11 @@ const groups=[
  ["Google e inteligencia artificial",[2,3,9]]
 ] as const;
 export function Questions(){
- return <div className={a.groups}>{groups.map(([title,indices])=><div className={a.topic} key={title}>
+ return <div className={a.groups+" "+x.faqList}>
+  <fieldset className={x.categories} aria-label="Tema de las preguntas">
+   {groups.map(([title],i)=><label key={title}><input type="radio" name="tema-seo" aria-label={title} defaultChecked={i===0} value={i}/>{["Inversión","Servicio","Google e IA"][i]}</label>)}
+  </fieldset>
+  {groups.map(([title,indices],i)=><div className={a.topic} data-group={i} key={title}>
   <h3 className={x.category}>{title}</h3>
   {indices.map(i=>{
   const {question,lead,points}=questions[i];

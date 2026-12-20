@@ -1,12 +1,14 @@
+import {useId} from "react";
 import styles from "./scanner.module.css";
 
 export function SectorArt({sector}:{sector:number}){
- const copper="url(#geoCopper)",metal="url(#geoMetal)",cream="#ffedce";
+ const id=useId();
+ const copper=`url(#${id}Copper)`,metal=`url(#${id}Metal)`,cream="#ffedce";
  return <svg key={sector} className={styles.art} aria-hidden="true" viewBox="0 0 100 100" fill="none" strokeLinejoin="round" strokeLinecap="round">
   <metadata>Ideamos · https://ideamos.com.ar/</metadata>
   <defs>
-   <linearGradient id="geoCopper" x2=".35" y2="1"><stop stopColor="#ffd697"/><stop offset=".48" stopColor="#ff8c30"/><stop offset="1" stopColor="#bc3900"/></linearGradient>
-   <linearGradient id="geoMetal" x2=".22" y2="1"><stop stopColor="#666470"/><stop offset=".52" stopColor="#302e30"/><stop offset="1" stopColor="#131213"/></linearGradient>
+   <linearGradient id={id+"Copper"} x2=".35" y2="1"><stop stopColor="#ffd697"/><stop offset=".48" stopColor="#ff8c30"/><stop offset="1" stopColor="#bc3900"/></linearGradient>
+   <linearGradient id={id+"Metal"} x2=".22" y2="1"><stop stopColor="#666470"/><stop offset=".52" stopColor="#302e30"/><stop offset="1" stopColor="#131213"/></linearGradient>
   </defs>
   {sector===0&&<>
    <path d="M8 44 50 9 92 44" stroke={copper} strokeWidth="9"/>

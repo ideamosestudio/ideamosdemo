@@ -83,8 +83,7 @@ test("SEO permite personalizar la consulta directa y enviarla por email o WhatsA
  const brief=(await page("agencia-posicionamiento-seo")).split('id="propuesta"')[1].split("</section>")[0];
  assert.match(brief,/id="revisar-consulta".*Tu web.*Qué ofrecés y dónde.*wa\.me.*Consultar por email/s);
  assert.match(brief,/type="hidden" name="empresa"/);
- assert.match(brief,/¿Qué necesitás.*<select.*<\/select>/s);
- assert.equal((brief.match(/<option /g)??[]).length,5);
- assert.match(brief,/Quiero una auditoría puntual.*Quiero un plan mensual/s);
+ assert.doesNotMatch(brief,/<select/);
+ assert.match(brief,/Consultar por WhatsApp.*Consultar por email.*type="checkbox"/s);
  assert.doesNotMatch(brief,/Mi estimación mensual de SEO/);
 });

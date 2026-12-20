@@ -1,5 +1,5 @@
 "use client";
-import {useBusiness,measure,industries} from "./Journey";
+import {useBusiness,measure,industries,brands} from "./Journey";
 import {useState} from "react";
 import a from "../[servicio]/ads.module.css";
 import scan from "./scanner.module.css";
@@ -11,13 +11,15 @@ import {Illustration} from "./Illustration";
 const previews=[
  ["Google","El bloqueo impide que Google lea el producto.","Google ya puede leer la ficha y evaluar si la muestra."],
  ["Búsqueda","El título no aclara qué vende el negocio.","El cliente sabe qué material ofrecés y que trabajás a medida."],
- ["Google Maps","Para saber si abre el sábado, hay que llamar.","Podés planear la visita sin llamar a la veterinaria."],
+ ["Google Maps","Sin dirección ni horarios. Hay que llamar para saber si abre.","Ajuste de frenos · Cerca del Parque Rivadavia, Caballito. Turnos por WhatsApp."],
  ["Producto","Faltan las medidas y la disponibilidad.","La medida elegida está en stock y lista para enviar."],
  ["Directorio","El cliente no tiene cómo confirmar la relación.","El cliente puede consultar tu ficha en el sitio del fabricante."],
  ["Asistentes","La web no aclara si el precio incluye el embalaje.","La web confirma qué incluye el servicio y en qué zona."]
 ];
 export function Preview({visible,index,before,after}:{visible:boolean;index:number;before:string;after:string}){
  const [improved,set]=useState(true);
+ const {sector}=useBusiness();
+ const custom=index===5&&sector!==null?sectors[sector]:null;
  const [label,old,next]=previews[index];
  return <div className={x.preview} data-illuminate="">
   <div className={x.stage} data-active={improved}>
@@ -27,11 +29,15 @@ export function Preview({visible,index,before,after}:{visible:boolean;index:numb
      {["Antes","Después"].map((title,i)=><button key={title} aria-pressed={improved===!!i} onClick={()=>set(!!i)}>{title}</button>)}
     </div>
    </div>
-   {visible&&<Illustration key={String(improved)} index={index} active={improved}/>}
+   {index===2&&<div className={x.searchLocal}>Taller de bicis en Caballito abierto el sábado</div>}
+   {visible&&(custom&&sector!==null?<div className={x.sectorResult} key={sector+String(improved)}>
+    <SectorArt sector={sector}/><div><small>{brands[sector]}</small>{custom.question}</div>
+   </div>:<Illustration key={String(improved)} index={index} active={improved}/>)}
   </div>
   <div className={x.sample} role="status" aria-atomic="true">
-   <strong>{improved?after:before}</strong>
-   <span>{improved?next:old}</span>
+   {custom?<><strong>{improved?"Web detallada":"Web genérica"}</strong><span>{improved?custom.answer:custom.unknown}</span></>:<>
+   <strong>{index===2&&improved?"Taller Rueda · ":index===3?"Casa Lino · ":index===0&&sector===2?"Casa Lino · ":""}{improved?after:before}</strong>
+   <span>{improved?next:old}</span></>}
   </div>
  </div>
 }
@@ -86,8 +92,8 @@ export function AssistantExample(){
   <div className={scan.intro}>
    <span className={a.tag}>SEO y respuestas de IA</span>
    <h2>¿Qué se entiende de tu web?</h2>
-   <p>Elegí tu rubro y compará qué ve un cliente, qué puede mostrar Google y cómo podría responder una IA.</p>
-   <p>Con SEO y GEO aclaramos tu oferta. Cada asistente elige sus fuentes y nadie puede garantizar que te cite.</p>
+   <p>Elegí tu rubro y compará qué entienden un cliente, Google y una IA.</p>
+   <p>Con SEO y GEO aclaramos tu oferta. Cada IA elige qué fuentes citar.</p>
    <a className={a.secondaryLink} href="https://developers.google.com/search/docs/appearance/ai-features?hl=es">Cómo lo explica Google</a>
    <label>Tu rubro
     <select value={sector} onChange={e=>{choose(Number(e.target.value));measure("simulador","rubro")}}>
@@ -97,7 +103,7 @@ export function AssistantExample(){
 
   </div>
   <div className={scan.lab}>
-   <div className={scan.question}><SectorArt sector={sector}/><small>Ejemplo simulado</small><h3>{item.question}</h3></div>
+   <div className={scan.question}><SectorArt sector={sector}/><small>Ejemplo · {brands[sector]}</small><h3>{item.question}</h3></div>
    <div className={scan.versions} role="group" aria-label="Información disponible en la web">
     <button aria-pressed={!full} onClick={()=>{set(false);measure("simulador","generica")}}>Web genérica</button>
     <button aria-pressed={full} onClick={()=>{set(true);measure("simulador","detallada")}}>Web detallada</button>

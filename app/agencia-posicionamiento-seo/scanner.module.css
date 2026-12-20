@@ -71,3 +71,12 @@
  .art{animation:place .45s ease-out}
  @keyframes place{from{transform:translateY(6px) rotate(-7deg);opacity:0}}
 }
+@media(max-width:760px){
+ .intro label{gap:4px;margin:7px 0 0}
+ .intro select{padding:11px}
+ .lab .question{min-height:80px}
+ .lab .source{min-height:132px;padding:11px 13px}
+ .lab .result{min-height:99px}
+ .lab .versions{margin:3px 0 9px}
+ .lab .views{margin:3px 0 8px}
+}
