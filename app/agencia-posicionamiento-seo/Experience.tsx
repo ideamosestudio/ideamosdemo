@@ -96,22 +96,25 @@ export function Workshop(){
  </section>
 }
 const areas=[
- ["Funcionamiento de tu web","¿Google puede leer tu web?","En la revisión de SEO técnico buscamos errores de carga, enlaces rotos y páginas que Google no puede registrar.","Una ficha de producto quedó bloqueada al renovar la tienda. Revisamos el bloqueo y comprobamos en Search Console si Google ya puede leerla.","Ficha bloqueada","Página accesible"],
- ["Contenidos","¿Qué quiere resolver tu cliente?","Buscamos las palabras que usa tu público y organizamos una página para cada necesidad.","Para quien busca «aberturas a medida», mostramos materiales, medidas y cómo pedir una cotización.","Productos","Ventanas de aluminio a medida"],
- ["Google Maps","¿Te encuentran en tu zona?","Comparamos los datos de tu sitio con tu Perfil de Empresa de Google. Revisamos categorías, dirección, horarios y reseñas.","Una veterinaria que atiende los sábados necesita que el horario sea correcto tanto en Maps como en su sitio.","Veterinaria","Veterinaria en Flores · Sábados de 9 a 13"],
- ["Tiendas","¿Es fácil encontrar el producto?","Revisamos categorías, filtros y fichas para que Google distinga productos y no encuentre copias innecesarias.","Una persona que ya conoce la medida de la sábana necesita llegar al producto con sus variantes y disponibilidad.","Ropa de cama","Sábanas de algodón · 160 × 200 cm"],
- ["Confianza y reputación","¿Quién respalda lo que decís?","Para evaluar la autoridad de tu web, revisamos qué sitios relevantes te mencionan y qué pruebas publicás sobre tu trabajo.","Si una marca te reconoce como distribuidor, su directorio oficial puede ayudar a comprobarlo. Evitamos la compra de enlaces.","Somos expertos","Distribuidor en el directorio del fabricante"],
- ["Visibilidad en IA","¿Se puede verificar la respuesta?","Hacemos explícitos los datos que un buscador o asistente necesita para describir tu oferta.","Una empresa de mudanzas puede publicar su cobertura y aclarar si incluye embalaje. Es más útil que una promesa general.","Servicio completo","Mudanzas en CABA con embalaje incluido"]
+ ["Tu web","¿Google puede leer tu web?","Con el SEO técnico verificamos que Google pueda acceder a tus páginas.","Si una ficha quedó bloqueada al renovar tu tienda, corregimos el bloqueo y verificamos el acceso en Search Console.","Ficha bloqueada","Ficha accesible"],
+ ["Contenidos","¿Qué busca tu cliente?","Usamos las palabras de tus clientes para que reconozcan tu oferta en Google.","Si vendés ventanas a medida, aclaramos el material, las opciones y cómo pedir una cotización.","Nuestros productos","Ventanas de aluminio a medida"],
+ ["Google Maps","¿Te encuentran en tu zona?","Revisamos dirección, horarios y categorías en tu Perfil de Empresa de Google.","Si tu veterinaria abre los sábados, hacemos que ese horario figure tanto en tu web como en Maps.","Veterinaria en Flores","Abierto los sábados de 9 a 13"],
+ ["Tiendas","¿Encontrás el producto?","Ordenamos categorías, filtros y fichas para que sea fácil elegir la variante correcta.","En una tienda de ropa de cama, mostramos las medidas y el stock de cada juego de sábanas.","Sábanas de algodón","Sábanas de algodón · 160 × 200 cm"],
+ ["Confianza","¿Quién respalda lo que decís?","Buscamos referencias que tus clientes puedan comprobar antes de elegirte.","Si sos distribuidor oficial, vinculamos tu web con la ficha que publica el fabricante en su directorio.","Somos distribuidores oficiales","Distribuidor oficial de la marca"],
+ ["Visibilidad en IA","¿Qué entiende la IA?","Aclaramos qué ofrecés y dónde trabajás para que la IA pueda consultar esos datos.","Para una empresa de mudanzas, aclaramos en qué zonas el precio incluye el embalaje.","Servicio completo de mudanzas","Mudanzas con embalaje en CABA"]
 ];
 const shortAreas=["Tu web","Textos","Maps","Tiendas","Confianza","IA"];
 const art=["servidor","texto","local","carrito","respaldo","orbita"];
 export function Areas(){
  const [selected,set]=useState(0);
- return <section id="areas" className={x.areas}><div className={x.wrap}>
-  <span className={a.tag}>Servicios de posicionamiento web</span><h2>¿Qué podemos mejorar?</h2>
-  <div className={x.tabs} role="group" aria-label="Áreas de SEO">{areas.map(([label],i)=><button key={label} aria-label={label} aria-pressed={selected===i} aria-controls={"area-"+i} onClick={()=>set(i)}><Icon name={art[i]}/><span className={x.longArea}>{label}</span><span className={x.shortArea}>{shortAreas[i]}</span></button>)}</div>
+ return <section id="areas" aria-labelledby="areas-title" className={x.areas}><div className={x.wrap}>
+  <div className={x.areaHeading}>
+   <h2 id="areas-title">¿Qué podemos mejorar?</h2>
+   <span>Elegí un área y compará el antes y el después.</span>
+  </div>
+  <div className={x.tabs} role="group" aria-label="Áreas de SEO">{areas.map(([label],i)=><button key={label} aria-label={shortAreas[i]===label?label:shortAreas[i]+" · "+label} aria-pressed={selected===i} aria-controls={"area-"+i} onClick={()=>set(i)}><Icon name={art[i]}/><span className={x.longArea}>{label}</span><span className={x.shortArea}>{shortAreas[i]}</span></button>)}</div>
   {areas.map(([name,title,copy,example,before,after],i)=><div key={name} hidden={i!==selected} data-service-preview="" id={"area-"+i}>
-   <div className={x.split}><div><h3>{title}</h3><p>{copy}</p><p>{example}</p></div>
+   <div className={x.split}><div className={x.areaCopy}><span className={a.tag}>{["SEO técnico","Contenidos","SEO local","Tiendas online","Confianza y reputación","Visibilidad en IA"][i]}</span><h3>{title}</h3><p>{copy}</p><p>{example}</p></div>
     <Preview index={i} before={before} after={after}/></div>
   </div>)}
  </div></section>

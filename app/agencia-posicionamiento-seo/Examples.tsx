@@ -33,12 +33,12 @@ export function Ride({step}:{step:number}){
 }
 
 const previews=[
- ["Acceso de Google","Inicio","Catálogo","Ficha del producto"],
- ["Resultado de búsqueda","aberturas a medida","Catálogo general","Materiales, medidas y cotización"],
- ["Perfil de Empresa","Flores, Buenos Aires","Horario sin informar","Abierto el sábado"],
- ["Ficha de producto","Categoría","Medida sin especificar","160 × 200 cm"],
- ["Directorio de la marca","Distribuidor","Sin referencia","Ficha oficial enlazada"],
- ["Información para asistentes","¿Incluyen embalaje?","Sin especificar","Sí, dentro de CABA"]
+ ["Google","El bloqueo impide que Google lea el producto.","Google ya puede leer la ficha y evaluar si la muestra."],
+ ["Búsqueda","El título no aclara qué vende el negocio.","El cliente sabe qué material ofrecés y que trabajás a medida."],
+ ["Google Maps","Para saber si abre el sábado, hay que llamar.","Podés planear la visita sin llamar a la veterinaria."],
+ ["Producto","Faltan las medidas y la disponibilidad.","La medida elegida está en stock y lista para enviar."],
+ ["Directorio","El cliente no tiene cómo confirmar la relación.","El cliente puede consultar tu ficha en el sitio del fabricante."],
+ ["Asistentes","La web no aclara si el precio incluye el embalaje.","La web confirma qué incluye el servicio y en qué zona."]
 ];
 function Illustration({index,active}:{index:number;active:boolean}){
  const ink="url(#tone-"+index+")";
@@ -80,12 +80,18 @@ function Illustration({index,active}:{index:number;active:boolean}){
    <path d="M174 19h65m-65 11h40" stroke="#86786d" strokeWidth="5"/>
    {active&&[180,204,228].map((cx,i)=><circle key={cx} cx={cx} cy="52" r="8" fill={["#ead9bf","#475760",ink][i]} stroke="none"/>)}
   </>}
-  {index===4&&<>
-   {[45,93,207,255].map((cx,i)=><g key={cx}><path d={`M150 37L${cx} ${i%2?55:18}`} className={x.signal} pathLength="1" stroke={active?ink:"#ddd6cf"} strokeDasharray={active?"1":".06 .06"}/><circle cx={cx} cy={i%2?55:18} r="12" fill={active?"#ffdab8":"#eee"} stroke={active?ink:"#ddd"}/><path d={`M${cx-5} ${i%2?53:16}h10m-10 4h6`} stroke="#786657"/></g>)}
-   <circle cx="150" cy="37" r="21" fill="#27221f"/><path d={active?"M139 37l8 8 14-17":"M143 37h14"} stroke="white" strokeWidth="3"/>
-  </>}
+  {index===4&&<g stroke="#ffe7ca">
+   <path d="M75 37H225" stroke={active?ink:"#a9a099"} strokeWidth="3" strokeDasharray={active?"1":".03 .045"} pathLength="1" className={x.signal}/>
+   <g transform="translate(34 14)">
+    <rect width="53" height="46" rx="7" fill="#fff9ef"/>
+    <path d="M0 13h53M9 7h2m4 0h2m-8 15h32M9 29h21M9 36h14" stroke="#735440" strokeWidth="2.6"/>
+   </g>
+   <path d="M211 27 239 10 267 27ZM212 61H266M217 55h44m-38-23v18m11-18v18m11-18v18m11-18v18" strokeWidth="4"/>
+   <path d="M150 6 176 16Q176 53 150 68Q124 53 124 16Z" fill={ink} strokeWidth="1.5"/>
+   <path d={active?"M138 35l8 8 16-17":"M140 35h20"} stroke="white" strokeWidth="4"/>
+  </g>}
   {index===5&&<>
-   <path d="M43 7h98q9 0 9 9v14q0 9-9 9H60L44 49V39q-9 0-9-9V16q0-9 8-9Z" fill="#292624"/><path d="M51 18h80M51 28h53" stroke="white" strokeWidth="5"/>
+   <path d="M43 7h98q9 0 9 9v14q0 9-9 9H60L44 49V39q-9 0-9-9V16q0-9 8-9Z" fill="#484039"/><path d="M51 18h80M51 28h53" stroke="white" strokeWidth="5"/>
    <path d="M174 26h83q10 0 10 10v12q0 9-8 9v10l-14-10h-71q-10 0-10-10V36q0-10 10-10Z" stroke="none" fill={ink}/>
    <path d={active?"M178 39h75m-75 9h44":"M178 42h5m6 0h5m6 0h5"} pathLength="1" stroke="white" strokeWidth="4"/>
   </>}
@@ -94,21 +100,20 @@ function Illustration({index,active}:{index:number;active:boolean}){
 
 export function Preview({index,before,after}:{index:number;before:string;after:string}){
  const [improved,set]=useState(true);
- const [label,note,old,next]=previews[index];
+ const [label,old,next]=previews[index];
  return <div className={x.preview}>
-  <div className={x.switches} role="group" aria-label={"Comparar ejemplo de "+label}>
-   {["Antes","Después"].map((title,i)=><button key={title} aria-pressed={improved===!!i} onClick={()=>set(!!i)}>{title}</button>)}
+  <div className={x.stage} data-active={improved}>
+   <div className={x.compareBar}>
+    <small>Ejemplo · {label}</small>
+    <div className={x.toggle} role="group" aria-label={"Comparar ejemplo de "+label}>
+     {["Antes","Después"].map((title,i)=><button key={title} aria-pressed={improved===!!i} onClick={()=>set(!!i)}>{title}</button>)}
+    </div>
+   </div>
+   <Illustration key={String(improved)} index={index} active={improved}/>
   </div>
-  <div className={x.sample} aria-live="polite" key={String(improved)}>
-   <small>{label} · Ejemplo</small>
-   <Illustration index={index} active={improved}/>
-   {index===0?<div className={x.network}>{[note,old,next].map((v,i)=><span key={v} data-off={i===2&&!improved}>{v}</span>)}</div>:
-    <div className={x.sampleLine}>
-     <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <path d={["","M10 3a7 7 0 1 0 .1 14A7 7 0 0 0 10 3m5 12 6 6","M12 22S4 13 4 9a8 8 0 1 1 16 0q0 5-8 13ZM9 9a3 3 0 1 1 6 0 3 3 0 1 1-6 0","M3 7h18v14H3ZM8 9V6a4 4 0 1 1 8 0v3","M12 2 3 6q0 12 9 16 9-4 9-16ZM8 11l3 3 5-6","M3 4h18v13H9l-6 4ZM7 9h10M7 12h6"][index]}/>
-     </svg>{note}</div>}
-   <strong data-search={index===1}>{improved?after:before}</strong>
-   {index!==0&&<span>{improved?next:old}</span>}
+  <div className={x.sample} role="status" aria-atomic="true">
+   <strong>{improved?after:before}</strong>
+   <span>{improved?next:old}</span>
   </div>
  </div>
 }

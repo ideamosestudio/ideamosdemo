@@ -28,10 +28,6 @@
 .seo.seo .status button,.seo.seo .geo a,.seo.seo .scope a{padding:0;border:none;color:var(--rust);background:none;text-decoration:underline;text-underline-offset:5px}
 .seo.seo .scope a{color:#ffb47c;margin-top:14px}
 .areas,.geo{background:radial-gradient(ellipse at 96% 66%,#ffd8aa75,transparent 48%),#fffcf7}
-.tabs{display:flex;gap:4px;border-bottom:var(--line);margin-bottom:38px}
-.seo.seo .tabs button{justify-content:center;flex:1;background:none;border:none;padding:14px 6px;border-bottom:3px solid transparent;font-size:18px;color:#605950}
-.seo.seo .tabs button[aria-pressed=true],.seo.seo .tabs button:hover{color:var(--rust);border-bottom-color:var(--fire)}
-.areas .split{width:100%;min-height:260px}
 .seo.seo section[id=gestion]{padding:0}
 .seo.seo section[id=gestion] h2{color:white;max-width:16ch}
 .scope{border-radius:24px;display:grid;grid-template-columns:28% 1fr;align-items:center;gap:6%;margin-top:40px}
@@ -74,9 +70,6 @@
  .seo.seo header>div>div:last-child{align-items:center;justify-content:flex-end}
  .split,.scope,.calc{grid-template-columns:minmax(0,1fr);gap:32px}
  .wrap,.split{width:min(89%,660px)}
- .tabs{display:grid;grid-template-columns:repeat(3,1fr)}
- .seo.seo .tabs button{font-size:15px}
- .areas .split{min-height:0}
  .seo.seo .calc label{font-size:16px}
  .seo.seo>nav{justify-content:space-evenly;gap:4px}
  .seo.seo>nav a{font-size:14px}
@@ -89,7 +82,6 @@
  .calc label span{width:90px}
  .seo.seo .status button{font-size:14px}
  .answer img{width:78px;top:-50px}
- .seo.seo .tabs button{font-size:14px}
  .seo.seo .end nav a{font-size:14px}
  .seo.seo .end p{font-size:16px}
 }
@@ -123,28 +115,11 @@
 .glow{fill:#ff9c21;mix-blend-mode:screen;filter:blur(8px)}
 .rider{filter:drop-shadow(0 1px 1px #fff)}
 .complete{transform-origin:200px 65px}
-.seo.seo .areas .tabs button{flex-direction:column;gap:8px;padding-block:16px}
-.areas .tabs img{width:clamp(66px,6.6vw,112px);height:auto;filter:drop-shadow(0 7px 5px #6c340e20)}
-.areas .tabs button[aria-pressed=true] img{transform:translateY(-5px)}
-.preview,.answer{background:linear-gradient(135deg,#fff,#fffaf4);border:var(--line);border-radius:24px;box-shadow:0 16px 50px -32px #732e0f68}
-.preview{padding:clamp(20px,2.25vw,34px)}
+.answer{background:linear-gradient(135deg,#fff,#fffaf4);border:var(--line);border-radius:24px;box-shadow:0 16px 50px -32px #732e0f68}
 .switches{display:flex;padding:4px;background:#eee9e3;border-radius:28px;gap:4px}
 .seo.seo .switches button{background:none;color:#534940;flex:1;justify-content:center;border:0;border-radius:25px;padding:8px;font-size:16px}
 .seo.seo .switches button[aria-pressed=true]{background:#211d1a;color:white;box-shadow:0 3px 7px #100a0622}
-.sample{min-height:205px;padding-top:24px}
-.sample small,.exchange small,.doubt small,.kicker{display:block;color:var(--rust);font:600 11px/1.45 "Poppins CTA",Arial;letter-spacing:1.2px;text-transform:uppercase}
-.sample strong{font:800 clamp(21px,1.8vw,27px)/1.12 var(--face);display:block;margin:20px 0 8px}
-.sample strong[data-search=true]{color:#185193}
-.sample>span{color:#514942;font:16px/1.45 Arial}
-.sampleLine,.network{display:flex;align-items:center;gap:10px;margin:18px 0;padding-bottom:17px;border-bottom:var(--line);font:16px/1.4 Arial}
-.sampleLine svg{color:#c44c0f;flex:none}
-.network{gap:0}
-.network span{font:800 15px/1.25 var(--face);position:relative;flex:1;padding-top:26px}
-.network span:before{content:"";position:absolute;left:0;top:3px;width:100%;height:2px;background:#db6220}
-.network span:after{content:"";position:absolute;top:-2px;left:0;width:12px;height:12px;background:#f36b19;border-radius:50%}
-.network span:last-child:before{display:none}
-.network span[data-off=true]:after{background:#777}
-.network span[data-off=true]{color:#777;text-decoration:line-through}
+.exchange small,.doubt small,.kicker{display:block;color:var(--rust);font:600 11px/1.45 "Poppins CTA",Arial;letter-spacing:1.2px;text-transform:uppercase}
 .seo .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0;gap:14px;padding-block:20px;border-block:1px solid #fff3}
 .flow>span{display:flex;flex-direction:column;justify-content:center;gap:5px;color:#fff3e8;font:14px/1.35 Arial;position:relative}
 .flow b{font:800 clamp(19px,1.65vw,27px)/1.1 var(--face);color:#ff9e60;font-variant-numeric:tabular-nums}
@@ -173,19 +148,14 @@
 @media(max-width:960px){
  .seo.seo header>img{object-position:76% center}
  .seo.seo header:before{background:linear-gradient(0deg,#09080794,transparent 19%)}
- .seo.seo .areas .tabs button{font-size:14px;gap:6px;padding:12px 0}
- .areas .tabs img{width:62px}
  .seo.seo .switches button{font-size:14px}
  .seo.seo .sample,.seo.seo .exchange{text-align:left}
- .seo.seo .network span{font-size:13px}
 }
 
 /* Una búsqueda, desde la vidriera hasta el taller */
 .seo.seo header h1+p{font:400 clamp(17px,1.4vw,21px)/1.5 Arial;color:#f3ede8;max-width:43ch}
 .seo header [data-stop]{position:relative;overflow:hidden}
 .timeline{position:absolute;bottom:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#ff6110,#ffbc73);transform-origin:left;display:none}
-.scene{display:block;width:100%;height:80px;margin-top:14px}
-.sampleLine,.network{margin:12px 0;padding-bottom:12px}
 .seo.seo .scope{gap:28px 5%;background:radial-gradient(ellipse at 10% 120%,#5e2a11,transparent 65%),#181615;box-shadow:0 28px 50px -34px #4c240f80}
 .scope dl>div{border-top:2px solid #ff8739;padding-top:16px}
 .seo.seo .scope dt{font-size:22px;color:#ffac70}
@@ -229,14 +199,11 @@
  .seo.seo header h1+p{font-size:16px;max-width:34ch}
  .seo.seo header a{letter-spacing:.6px}
  .seo.seo .split{gap:20px}
- .seo.seo .areas .tabs{margin-bottom:20px}
- .seo.seo .areas .tabs img{width:54px}
- .seo.seo .areas .tabs button{padding:9px 0}
  .seo.seo .scope{margin-top:22px;padding:22px}
  .seo.seo .scope dt{font-size:20px}
  .seo.seo .calc{gap:16px;margin-top:22px}
  .seo.seo .calc label{padding-block:10px}
- .seo.seo .calc>div,.seo.seo .preview,.seo.seo .answer{padding:20px}
+ .seo.seo .calc>div,.seo.seo .answer{padding:20px}
  .seo.seo .total{gap:20px}
  .seo.seo .answer h3{margin:18px 0!important}
 }
@@ -345,7 +312,6 @@
 :global(#site-root) .seo :is(.areas,.geo,section[id=prueba]) :is(h2,h3,p){
  margin-inline:0!important;text-align:left!important
 }
-:global(#site-root) .seo .areas h2{padding-bottom:16px}
 
 /* Fotos panorámicas. El fondo completa el encuadre en pantallas altas. */
 :global(#site-root) .seo :is(header,section[id=gestion]>div:first-child)>img{
@@ -393,9 +359,6 @@
 :global(#site-root) .seo .total .opt{display:flex;justify-content:start;gap:12px;cursor:pointer;color:#fff;font:16px/1.4 Arial;width:100%;border-color:#ffffff30;padding:12px 0}
 :global(#site-root) .seo .total .opt input{width:21px;height:21px;flex:none;accent-color:#ff863d;appearance:auto;cursor:pointer}
 :global(#site-root) .seo .total p.insight{margin:0;border-left:2px solid #ff873a;padding-left:16px;color:#ffe0c7;text-align:left!important}
-.seo .areas{background:radial-gradient(ellipse at 75% 61%,#ffdfbd6b,transparent 48%),#fffcf7}
-.seo.seo .areas .tabs button{justify-content:flex-start;line-height:1.25;overflow-wrap:anywhere}
-.seo.seo .scene{height:clamp(90px,9vw,130px);filter:drop-shadow(0 6px 5px #44220014)}
 @media(prefers-reduced-motion:no-preference){
  .listing>div{animation:enter .35s ease-out}
  .seo .areas .tabs button[aria-pressed=true] img{animation:gleam .65s ease}
@@ -403,12 +366,6 @@
 }
 @keyframes gleam{45%{filter:brightness(1.2) drop-shadow(0 6px 12px #ff902a63)}}
 @keyframes signal{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.seo .tabs .shortArea{display:none}
-@media(max-width:480px){
- .seo .tabs .shortArea{display:inline}
- .seo .tabs .longArea{display:none}
- .seo.seo .areas .tabs button{font-size:clamp(13px,3.65vw,16px)}
-}
 .seo :is(.brief,.calc) summary{list-style:none;display:flex;align-items:center;gap:12px}
 .seo :is(.brief,.calc) summary::-webkit-details-marker{display:none}
 .seo :is(.brief,.calc) summary::after{content:"+";margin-left:auto;font:22px/1 Arial;color:inherit}
@@ -423,8 +380,6 @@
 .seo.seo .scope dd:last-child{margin-top:auto;padding-top:16px}
 :global(#site-root) .seo .scope dd a{display:inline-flex;align-items:center;min-height:44px;color:#ffba84}
 .seo.seo .scope .offer p{max-width:none}
-.seo .areas{background:radial-gradient(ellipse at 75% 61%,#ffdfbd6b,transparent 48%),linear-gradient(#f9f4ed,#fffdfa 50%,#f7f2eb)}
-.seo.seo .scene{filter:drop-shadow(0 10px 8px #55371621) drop-shadow(0 2px 1px #3c230e0d)}
 .seo.seo .calc label[hidden]{display:none}
 .seo .calc .switches{margin:16px 0 24px}
 :global(#site-root) .seo .calc .switches button{font:600 clamp(13px,1vw,16px)/1.3 "Poppins CTA",Arial;min-height:44px}
@@ -589,4 +544,106 @@
 }
 @media(max-width:850px){
  .seo.seo .precision>img{height:clamp(206px,52vw,310px);object-position:66% center}
+}
+
+/* Comparaciones de servicios */
+:global(#site-root) .seo .areas{
+ scroll-margin-top:74px;padding-block:clamp(22px,5svh,68px);
+ background:radial-gradient(ellipse at 84% 65%,#ffe0bf88,transparent 50%),linear-gradient(165deg,#faf5ed,#fffdf9 65%,#f7eee3)
+}
+.areaHeading,.compareBar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.areaHeading>span{font:16px/1.4 Arial;color:#635b54}
+.areas .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:clamp(18px,3.2svh,36px) 0}
+:global(#site-root) .seo .areas .tabs button{
+ display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:12px 2px;
+ background:#ffffff73;border:1px solid #4b270818;border-radius:16px;color:#4c433c;
+ font:700 clamp(15px,1.25vw,19px)/1.2 var(--face)
+}
+:global(#site-root) .seo .areas .tabs button img{margin:0!important}
+.areas .tabs img{width:clamp(54px,min(5.5vw,9svh),88px);height:auto;filter:drop-shadow(0 5px 4px #62341226)}
+:global(#site-root) .seo .areas .tabs button[aria-pressed=true]{
+ background:radial-gradient(ellipse at top,#ffdbaf80,transparent 75%),#fffcf6;
+ border-color:#f38a40;color:#a13900;box-shadow:0 8px 22px -12px #c05a1770,inset 0 -2px #ff7926
+}
+@media(hover:hover){
+ :global(#site-root) .seo .areas .tabs button:hover{color:#a13900;border-color:#e79a60}
+}
+.tabs .shortArea{display:none}
+.seo.seo .areas .split{width:100%;gap:6%;grid-template-columns:44% 50%}
+:global(#site-root) .seo .areas .areaCopy h3{
+ font:800 clamp(29px,min(2.8vw,5.5svh),44px)/1.08 var(--face);margin:14px 0 0;letter-spacing:-.035em
+}
+:global(#site-root) .seo .areaCopy p{margin:12px 0 0;font:clamp(16px,1.28vw,19px)/1.47 Arial;color:#49423e}
+.seo .areaCopy>span{color:var(--rust)}
+.preview{background:white;border-radius:22px;overflow:hidden;box-shadow:0 22px 46px -25px #5d351b50,0 3px 8px #31150008,0 0 0 1px #43260f14}
+.stage{padding:14px 20px 18px;background:radial-gradient(ellipse at 55% 120%,#644535,transparent 70%),#1b1918}
+.stage[data-active=true]{background:radial-gradient(ellipse at 58% 115%,#894316 0%,transparent 66%),linear-gradient(105deg,#171515,#281f1b)}
+.compareBar small{font:600 11px/1.35 "Poppins CTA",Arial;text-transform:uppercase;letter-spacing:1px;color:#ffd0a7}
+.toggle{display:flex;border-radius:40px;background:#ffffff12;padding:3px;box-shadow:inset 0 0 0 1px #ffffff21}
+:global(#site-root) .seo .toggle button{min-height:40px;padding:0 15px;justify-content:center;border:0;background:none;color:white;font:700 15px/1 var(--face);border-radius:30px}
+:global(#site-root) .seo .toggle button[aria-pressed=true]{background:#ff893d;color:#22160c;box-shadow:0 2px 7px #0002}
+.scene{display:block;width:100%;height:clamp(72px,12svh,130px);margin:12px auto 0;filter:drop-shadow(0 6px 6px #1007004a)}
+.sample{padding:18px 24px;min-height:122px}
+.seo .sample strong{font:800 clamp(19px,1.6vw,25px)/1.18 var(--face);color:#201c19;display:block;letter-spacing:-.025em}
+:global(#site-root) .areas .sample :is(strong,span){text-align:left!important}
+.seo .sample>span{display:block;margin-top:6px;font:16px/1.4 Arial;color:#544c45}
+@media(max-width:1120px){
+ .tabs .shortArea{display:inline}
+ .tabs .longArea{display:none}
+ .areaHeading>span{font-size:14px}
+ .areas .wrap{width:88%;max-width:none}
+ .seo.seo .areas .split{gap:4%;grid-template-columns:46% 50%}
+}
+@media(min-width:901px) and (max-height:720px){
+ :global(#site-root) .seo .areas{padding-block:20px}
+ .areas .tabs{margin:16px 0 20px}
+ :global(#site-root) .seo .areas .tabs button{padding:8px 0;gap:3px;font-size:15px}
+ .areas .tabs img{width:clamp(42px,8svh,56px)}
+ .stage{padding:10px 18px 14px}
+ .scene{margin-top:6px}
+ .sample{min-height:110px;padding:14px 20px}
+ :global(#site-root) .seo .areas h2{font-size:clamp(30px,5.9svh,40px)}
+}
+@media(max-width:900px){
+ :global(#site-root) .seo .areas{padding:24px 0;scroll-margin-top:68px}
+ .areas .wrap{width:min(90%,620px)}
+ .areaHeading>span,.areaCopy>span,.areaCopy p:last-child{display:none}
+ .seo.seo .areas .split{grid-template-columns:100%;gap:16px}
+ .areas .tabs{grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0 20px}
+ :global(#site-root) .seo .areas .tabs button{font-size:14px;padding:6px 0;gap:3px;border-radius:12px}
+ .areas .tabs img{width:44px}
+ :global(#site-root) .seo .areas .tabs button span{flex:none}
+ .areas .areaCopy{min-height:100px}
+ :global(#site-root) .seo .areas .areaCopy h3{font-size:clamp(22px,5.9vw,30px);margin:0}
+ :global(#site-root) .seo .areaCopy p{font:16px/1.35 Arial;margin-top:7px}
+ .stage{padding:10px 14px 14px}
+ .scene{height:clamp(65px,10svh,100px);margin-top:8px}
+ .compareBar small{font-size:10px;max-width:14ch}
+ :global(#site-root) .seo .toggle button{min-height:44px;padding:0 12px;font-size:14px}
+ .sample{padding:14px 16px;min-height:124px}
+ .seo .sample>span{font-size:15px}
+}
+@media(max-width:900px) and (max-height:735px){
+ :global(#site-root) .seo .areas{padding:14px 0}
+ .areas .tabs{margin:10px 0 14px}
+ .areas .tabs img{width:32px}
+ :global(#site-root) .seo .areas .tabs button{flex-direction:row;font-size:13px}
+ .seo.seo .areas .split{gap:10px}
+ .scene{height:58px;margin-top:4px}
+ .sample{padding:12px;min-height:112px}
+}
+@media(max-width:370px){
+ .areas .tabs img{width:21px}
+ :global(#site-root) .seo .areas h2{font-size:23px}
+ :global(#site-root) .seo .areas .areaCopy h3{font-size:19px}
+ :global(#site-root) .seo .areaCopy p{font-size:15px}
+ .areas .areaCopy{min-height:90px}
+ .areas .sample strong{font-size:17px}
+ .areas .sample>span{font-size:14px}
+ .areas .sample{min-height:100px}
+ .areas .stage{padding:7px 10px 9px}
+ .areas .scene{height:49px}
+ .areas .compareBar{gap:4px}
+ :global(#site-root) .seo .areas .tabs button{font-size:12px;min-height:44px;gap:2px}
+ :global(#site-root) .seo .toggle button{padding-inline:9px}
 }
