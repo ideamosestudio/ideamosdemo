@@ -77,14 +77,7 @@ export default function SeoPage(){
    <Areas/>
    <Calculator/>
    <section id="geo" className={x.geo}>
-    <div className={x.split} data-illuminate="">
-     <div><span className={a.tag}>SEO y respuestas de IA</span><h2>Cuando alguien le pregunta a una IA, ¿aparece tu negocio?</h2>
-      <p>Probá las dos versiones del ejemplo. Fijate cómo cambia la respuesta cuando la web aclara la zona de atención y los materiales incluidos.</p>
-      <p>Con SEO y GEO ayudamos a que buscadores y asistentes puedan acceder a tu web y comprobar qué ofrecés, dónde atendés y qué incluye el precio.</p>
-      <p>Cada asistente elige sus fuentes. Nadie puede garantizar que te cite.</p>
-      <a className={a.secondaryLink} href="https://developers.google.com/search/docs/appearance/ai-features?hl=es">Cómo lo explica Google</a></div>
-     <AssistantExample/>
-    </div>
+    <AssistantExample/>
    </section>
    <section className={a.questions} id="preguntas" aria-labelledby="seo-questions-title">
     <div className={a.faqGrid} data-illuminate="">

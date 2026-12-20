@@ -1,5 +1,7 @@
 "use client";
 import {useState} from "react";
+import a from "../[servicio]/ads.module.css";
+import scan from "./scanner.module.css";
 import {Icon} from "./Art";
 import x from "./organic.module.css";
 
@@ -116,21 +118,88 @@ export function Preview({index,before,after}:{index:number;before:string;after:s
  </div>
 }
 
+const sectors=[
+ {
+  label:"Servicios a domicilio",question:"¿Instalan aires en Belgrano? ¿Qué incluye el precio?",
+  generic:"Instalamos equipos de aire acondicionado. Consultanos.",title:"Instalación de aires en Belgrano",
+  detail:"Incluye soportes y 3 metros de cañería. Cada metro extra se cobra aparte.",
+  missing:"Me falta saber si llegan a mi barrio y qué cubre el precio.",clear:"Puedo pedir un presupuesto y avisar si necesito más de 3 metros.",
+  query:"instalación de aire en Belgrano",answer:"Sí. Incluyen soportes y 3 metros de cañería. Si necesitás más, se cotiza aparte.",unknown:"La web ofrece instalación, pero no confirma si llega a Belgrano ni qué incluye."
+ },
+ {
+  label:"Negocio local",question:"¿Arreglan frenos de bici los sábados en Caballito?",
+  generic:"Taller de bicicletas. Atención personalizada.",title:"Frenos de bici en Caballito",
+  detail:"Sábados de 9 a 13. Reservá por WhatsApp.",
+  missing:"Tengo que preguntar si trabajan los sábados y si arreglan frenos.",clear:"Ya sé cuándo abren y cómo reservar mi turno.",
+  query:"taller de bicis en Caballito sábado",answer:"Sí. El taller ajusta frenos los sábados de 9 a 13 en Caballito. Pedí turno por WhatsApp.",unknown:"Es un taller de bicicletas. No publica el barrio, los arreglos ni los horarios."
+ },
+ {
+  label:"Tienda online",question:"¿Envían sábanas de 160 × 200 a Rosario?",
+  generic:"Ropa de cama de primera calidad. Hacemos envíos.",title:"Sábanas de algodón de 160 × 200 cm",
+  detail:"En stock. Entregamos en Rosario en 3 a 5 días hábiles.",
+  missing:"No sé si hay de mi medida ni si llegan a Rosario.",clear:"Encontré la medida que busco y sé cuándo llegaría el pedido.",
+  query:"sábanas 160 × 200 envío a Rosario",answer:"Sí. Hay stock de esa medida y la entrega en Rosario tarda de 3 a 5 días hábiles.",unknown:"La tienda ofrece envíos, pero no indica las medidas, el stock ni los destinos."
+ },
+ {
+  label:"Servicios profesionales",question:"¿Hacen el alta del monotributo online?",
+  generic:"Estudio contable. Soluciones para personas y empresas.",title:"Alta en el monotributo por videollamada",
+  detail:"Atendemos en toda la Argentina. Pedí turno por email.",
+  missing:"Tengo que preguntar si hacen ese trámite a distancia.",clear:"Puedo reservar por email sin tener que ir al estudio.",
+  query:"contador online alta monotributo",answer:"Sí. El estudio ofrece el alta por videollamada en toda la Argentina. Los turnos se piden por email.",unknown:"La página no especifica si el estudio gestiona altas ni si atiende online."
+ },
+ {
+  label:"Industria y venta mayorista",question:"¿Fabrican 500 cajas a medida?",
+  generic:"Fabricamos embalajes para empresas. Pedí tu cotización.",title:"Cajas de cartón a medida desde 300 unidades",
+  detail:"Mandá medidas y cantidad por email. Cotizamos en dos días hábiles.",
+  missing:"No sé si fabrican mi medida ni cuál es el pedido mínimo.",clear:"Mi pedido supera el mínimo. Ya sé qué datos enviar para cotizar.",
+  query:"fabricante de cajas a medida 500 unidades",answer:"Sí. Fabrican desde 300 unidades. Para cotizar las 500, enviá las medidas y la cantidad por email.",unknown:"La web habla de embalajes, pero no confirma medidas especiales ni cantidades mínimas."
+ }
+];
+
 export function AssistantExample(){
+ const [sector,choose]=useState(0);
  const [full,set]=useState(false);
- const response=full?"Sí, instalan en Belgrano. Incluyen los soportes y hasta 3 metros de cañería. Si necesitás más, se cotiza aparte.":"El sitio ofrece instalación, pero no aclara si llega a Belgrano ni qué materiales cubre el precio.";
- return <div className={x.answer}>
-  <Icon name="ia"/><span className={x.kicker}>Ejemplo ilustrativo</span>
-  <h3>¿Instalan aires en Belgrano? ¿Qué incluye el precio?</h3>
-  <div className={x.switches} role="group" aria-label="Información disponible en la web">
-   <button aria-pressed={!full} onClick={()=>set(false)}>Web genérica</button>
-   <button aria-pressed={full} onClick={()=>set(true)}>Web detallada</button>
+ const [view,inspect]=useState(0);
+ const item=sectors[sector];
+ const title=full?item.title:item.generic;
+ const views=["Cliente","Google","IA"];
+ return <div className={x.split} data-illuminate="">
+  <div className={scan.intro}>
+   <span className={a.tag}>SEO y respuestas de IA</span>
+   <h2>¿Qué se entiende de tu web?</h2>
+   <p>Elegí tu rubro y compará qué ve un cliente, qué puede mostrar Google y cómo podría responder una IA.</p>
+   <p>Con SEO y GEO aclaramos tu oferta. Cada asistente elige sus fuentes y nadie puede garantizar que te cite.</p>
+   <a className={a.secondaryLink} href="https://developers.google.com/search/docs/appearance/ai-features?hl=es">Cómo lo explica Google</a>
+   <label>Tu rubro
+    <select value={sector} onChange={e=>choose(Number(e.target.value))}>
+     {sectors.map(({label},i)=><option key={label} value={i}>{label}</option>)}
+    </select>
+   </label>
+
   </div>
-  <div aria-live="polite" key={String(full)} className={x.exchange}>
-   <small>Información de la web</small>
-   <p>{full?"Instalación en Belgrano con soportes y hasta 3 metros de cañería. El metro adicional se cotiza aparte.":"Instalamos equipos de aire acondicionado. Consultanos por nuestros servicios."}</p>
-   <small>Así podría responder la IA</small>
-   <p className={x.reply}><i className={x.typing} aria-hidden="true"><i/><i/><i/></i><span className={x.reader}>{response}</span>{response.split(" ").map((word,i)=><span aria-hidden="true" key={i} className={full&&["Belgrano.","soportes","3","metros","cañería."].includes(word)?x.fact:undefined} style={{animationDelay:550+i*48+"ms"}}>{word} </span>)}</p>
+  <div className={scan.lab}>
+   <div className={scan.question}><Icon name="ia"/><small>Ejemplo simulado</small><h3>{item.question}</h3></div>
+   <div className={scan.versions} role="group" aria-label="Información disponible en la web">
+    <button aria-pressed={!full} onClick={()=>set(false)}>Web genérica</button>
+    <button aria-pressed={full} onClick={()=>set(true)}>Web detallada</button>
+   </div>
+   <div className={scan.source} key={sector+"-"+full+"-"+view}>
+    <small>Lo que dice la web</small>
+    <strong>{title}</strong>{full&&<span>{item.detail}</span>}
+   </div>
+   <div className={scan.views} role="group" aria-label="Ver la página desde la perspectiva de">
+    {views.map((label,i)=><button key={label} aria-pressed={view===i} onClick={()=>inspect(i)}>
+     <svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8">
+      <path d={["M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a8 6 0 0 1 16 0v2Z","M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6","M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H3V6a2 2 0 0 1 2-2ZM8 9h8m-8 4h5"][i]}/>
+     </svg>{label}</button>)}
+   </div>
+   <div className={scan.result} role="status" aria-atomic="true">
+    <div key={sector+"-"+full+"-"+view}>
+     {view===0?<><small>Lo que pienso como cliente</small>{full?item.clear:item.missing}</>:
+      view===1?<><small>Búsqueda simulada</small>«{item.query}»<strong>{full?item.title:item.generic}</strong></>:
+      <><small>Una posible respuesta de IA</small>{full?item.answer:item.unknown}</>}
+    </div>
+   </div>
   </div>
  </div>
 }

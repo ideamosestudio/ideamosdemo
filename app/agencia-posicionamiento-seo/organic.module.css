@@ -1,4 +1,4 @@
-.seo{--ads-space:clamp(54px,5.5vw,90px);--line:1px solid #43260f30;--light:#fffaf4;--rust:#aa4007;--night:#151312}
+.seo{--line:1px solid #43260f30;--light:#fffaf4;--rust:#aa4007;--night:#151312}
 .seo.seo>section{padding-block:var(--ads-space)}
 .seo.seo :is([id],summary){scroll-margin-top:105px}
 .seo.seo button,.seo summary{cursor:pointer}
@@ -8,7 +8,7 @@
 .seo.seo header a,.seo.seo .total a{font:600 11px/1.45 "Poppins CTA",Arial;text-transform:uppercase;letter-spacing:1px}
 .seo.seo header>img{object-position:68% center}
 .seo.seo header:before{background:linear-gradient(90deg,#080707,#090808e6 32%,#0a080777 49%,transparent 70%),linear-gradient(0deg,#0008,transparent 33%)}
-.seo.seo>nav{display:flex;justify-content:center;align-items:center;gap:clamp(18px,4vw,66px);padding:6px 0;background:#fffaf6;color:#211d19;border-bottom:var(--line)}
+.seo.seo>nav{display:flex;justify-content:center;align-items:center;gap:clamp(18px,4vw,66px);padding:0;min-height:63px;background:#fffaf6;color:#211d19;border-bottom:var(--line)}
 .seo.seo>nav a{color:inherit}
 .seo.seo>nav a:last-child{color:#a43800}
 .seo.seo>nav a:is(:hover,:focus-visible,:active){color:#873000;box-shadow:inset 0 -3px #ed6419}
@@ -16,7 +16,7 @@
 .wrap,.split{width:min(86%,1230px);margin:auto}
 .split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%}
 .split>*,.calc>*{min-width:0}
-.answer,.compare{padding:clamp(24px,3vw,46px)}
+.compare{padding:clamp(24px,3vw,46px)}
 .compare strong{display:block;font:800 23px/1.16 var(--face);letter-spacing:-.02em}
 .seo.seo :is(.total,.end) p{color:#e6e1dd}
 .street img{width:100%;height:auto;display:block;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 58% 54%,black 78%,transparent 100%)}
@@ -28,10 +28,6 @@
 .seo.seo section[id=gestion] h2{color:white;max-width:16ch}
 .seo.seo .calc summary,.brief summary{font:800 17px/1.4 var(--face);padding:14px 0}
 .seo.seo .geo a{margin-top:18px}
-.answer{position:relative;background:#ffffffba;border:var(--line);border-radius:24px;margin-top:36px;box-shadow:0 22px 42px -33px #913d0966}
-.answer img{width:108px;height:auto;position:absolute;right:6%;top:-56px;filter:drop-shadow(0 12px 10px #74370834)}
-.answer h3{margin-top:26px!important}
-.answer strong{font:800 17px/1.4 var(--face);display:block;margin-top:22px;border-top:var(--line);padding-top:18px}
 .seo.seo details p{margin:0;padding-bottom:18px}
 .seo.seo .end{padding:0;background:#100905;color:white;overflow:clip}
 .seo.seo .end em{display:block;color:#ff903d;font-style:normal}
@@ -55,10 +51,9 @@
  .seo.seo>nav a{font-size:14px}
 }
 @media(max-width:700px){
- .seo{--ads-space:46px}
+
  .seo.seo>nav a:nth-child(even){display:none}
  .seo.seo .status button{font-size:14px}
- .answer img{width:78px;top:-50px}
  .seo.seo .end nav a{font-size:14px}
  .seo.seo .end p{font-size:16px}
 }
@@ -76,8 +71,7 @@
  .seo.seo header a{font-size:10px}
  .seo.seo .end :is(p,h2,h3,em){text-align:left!important}
 }
-@media(max-height:525px){
-}
+
 @media(prefers-reduced-motion:reduce){
  .seo.seo *,.seo.seo *:before,.seo.seo *:after{transition:none!important;animation:none!important}
 }
@@ -88,16 +82,10 @@
 .street .ride{stroke:none}
 .glow{fill:#ff9c21;mix-blend-mode:screen;filter:blur(8px)}
 .complete{transform-origin:200px 65px}
-.answer{background:linear-gradient(135deg,#fff,#fffaf4);border:var(--line);border-radius:24px;box-shadow:0 16px 50px -32px #732e0f68}
 .switches{display:flex;padding:4px;background:#eee9e3;border-radius:28px;gap:4px}
 .seo.seo .switches button{background:none;color:#534940;flex:1;justify-content:center;border:0;border-radius:25px;padding:8px;font-size:16px}
 .seo.seo .switches button[aria-pressed=true]{background:#211d1a;color:white;box-shadow:0 3px 7px #100a0622}
-.exchange small,.doubt small,.kicker{display:block;color:var(--rust);font:600 11px/1.45 "Poppins CTA",Arial;letter-spacing:1.2px;text-transform:uppercase}
-.seo.seo .answer h3{margin-bottom:22px}
-.exchange{margin-top:24px}
-.seo.seo .exchange p{font-size:16px;margin-top:7px}
-.exchange small:nth-of-type(2){margin-top:20px;border-top:var(--line);padding-top:20px}
-.seo.seo .exchange p:last-child{font:800 20px/1.35 var(--face);color:#211d1a}
+.doubt small{display:block;color:var(--rust);font:600 11px/1.45 "Poppins CTA",Arial;letter-spacing:1.2px;text-transform:uppercase}
 .seo.seo .doubt p{margin-top:9px;padding-bottom:4px;color:#49443f;font:16px/1.48 Arial}
 @media(prefers-reduced-motion:no-preference){
  .glow{transition:opacity .7s}
@@ -105,15 +93,14 @@
  @keyframes arrived{0%{opacity:0;scale:.4}60%{opacity:1;scale:1.2}100%{opacity:1;scale:1}}
  .areas .tabs img{transition:transform .3s}
  .areas .tabs button:hover img{transform:translateY(-7px)}
- .exchange,.sample{animation:enter .3s ease-out}
+ .sample{animation:enter .3s ease-out}
 }
-@media(max-width:1160px){
-}
+
 @media(max-width:960px){
  .seo.seo header>img{object-position:76% center}
  .seo.seo header:before{background:linear-gradient(0deg,#09080794,transparent 19%)}
  .seo.seo .switches button{font-size:14px}
- .seo.seo .sample,.seo.seo .exchange{text-align:left}
+ .seo.seo .sample{text-align:left}
 }
 
 /* Una búsqueda, desde la vidriera hasta el taller */
@@ -125,10 +112,6 @@
 .seo.seo .geo{background:radial-gradient(ellipse at 85% 30%,#51301e,transparent 52%),#141312;color:white}
 .seo.seo .geo :is(a,[class*="tag"]){color:#ffa86b}
 .seo.seo .geo .split>div:first-child p{color:#eee5de}
-.seo .answer{color:#24201d;background:#fffaf5;box-shadow:0 24px 52px -20px #0009}
-.seo.seo .answer h3{font-size:clamp(20px,1.7vw,26px);line-height:1.25;color:#29221d;text-align:left!important}
-.seo.seo .exchange p{text-align:left!important;color:#51463d}
-.seo.seo .exchange .reply:last-child{background:#ffe8d6;padding:16px;border-radius:4px 18px 18px;font:600 17px/1.45 Arial}
 .reader{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 @media(prefers-reduced-motion:no-preference){
  .timeline{display:block;animation:progress 14s linear infinite}
@@ -136,42 +119,18 @@
  @keyframes progress{from{transform:scaleX(0)}}
  .scene path[pathLength]{animation:draw .6s ease-out backwards}
  @keyframes draw{from{stroke-dasharray:0 1}to{stroke-dasharray:1 0}}
- [data-lit] .reply span[aria-hidden]{animation:typeIn .12s backwards}
- @keyframes typeIn{from{opacity:0}}
 }
-@media(max-width:960px){
-}
+
 @media(max-width:700px){
- .seo.seo{--ads-space:40px}
+
  .seo.seo header h1+p{font-size:16px;max-width:34ch}
  .seo.seo header a{letter-spacing:.6px}
  .seo.seo .split{gap:20px}
- .seo.seo .answer{padding:20px}
- .seo.seo .answer h3{margin:18px 0!important}
 }
-:global(#site-root) .seo .calc .status h3,:global(#site-root) .seo .answer .exchange p,:global(#site-root) .seo .answer h3,:global(#site-root) .seo .calc .total output p{ text-align:left!important}
-:global(#site-root) .seo .answer .exchange small{text-align:left!important}
-.seo.seo .answer .kicker{max-width:calc(100% - 56px)}
-@media(max-width:700px){
- .seo.seo .answer .kicker{letter-spacing:.7px}
- .seo.seo .answer img{top:-44px;right:3%}
-}
+:global(#site-root) .seo .calc .status h3,:global(#site-root) .seo .calc .total output p{ text-align:left!important}
 
-/* Alcance de los servicios */
-.seo .reply{position:relative}
-.seo .fact{color:#8a3100;box-shadow:inset 0 -6px #ffac635e}
-.typing{position:absolute;display:flex;gap:5px;top:22px;opacity:0}
-.typing i{width:7px;height:7px;border-radius:100%;background:#bd4c0a}
 .seo.seo .geo{background:radial-gradient(ellipse at 76% 54%,#92421880,transparent 43%),linear-gradient(135deg,#100f0f,#201b18)}
-.seo .answer{box-shadow:0 36px 50px -24px #000a,0 0 72px #f9791217}
-@media(prefers-reduced-motion:no-preference){
- [data-lit] .typing{animation:thinking .55s both}
- [data-lit] .typing i{animation:bounce .32s ease-in-out alternate 2}
- [data-lit] .typing i:nth-child(2){animation-delay:.08s}
- [data-lit] .typing i:last-child{animation-delay:.16s}
- @keyframes thinking{0%,80%{opacity:1}100%{opacity:0}}
- @keyframes bounce{to{transform:translateY(-5px)}}
-}
+
 :global(#site-root) .seo .end .brief{margin:0 0 18px;text-align:left!important}
 :global(#site-root) .seo .end .brief label{display:block;color:#fff;text-align:left!important;font:700 17px/1.45 var(--face)}
 .brief small{font:15px Arial;color:#f1dfd2}
@@ -183,8 +142,7 @@
 :global(#site-root) .seo .end [role=group]{margin-bottom:20px}
 :global(#site-root) .seo .end a[href*="wa.me"]{display:inline-flex;max-width:100%;text-align:center!important;justify-content:center;gap:10px;white-space:normal;align-items:center}
 .seo .end a[href*="wa.me"] svg{flex:none}
-@media(max-width:1080px){
-}
+
 @media(max-width:700px){
  :global(#site-root) .seo .end a[href*="wa.me"]{padding:14px 16px;letter-spacing:.6px}
 }
@@ -203,7 +161,6 @@
 :global(#site-root) .seo :is(.route,.areas) h2{font:800 clamp(30px,3.37vw,56px)/1.04 var(--face);letter-spacing:-.045em;margin:0;text-wrap:balance}
 :global(#site-root) .seo .calc h3{font:800 29px/1.1 var(--face);letter-spacing:-.04em;margin:0}
 :global(#site-root) .seo .geo h2{color:white;font:800 clamp(36px,3.75vw,55px)/1.04 var(--face);letter-spacing:-.045em;text-wrap:balance;margin:18px 0 20px}
-:global(#site-root) .seo .answer h3{font:800 clamp(22px,1.86vw,27px)/1.2 var(--face);letter-spacing:-.03em}
 .seo :is(.route,.areas,section[id=prueba]) span:has(+h2){margin-bottom:18px}
 @media(max-width:850px){
  :global(#site-root) .seo :is(.route,.areas) h2{font-size:clamp(26px,7.4vw,42px)}
@@ -211,8 +168,7 @@
 @media(max-width:540px){
  :global(#site-root) .seo .calc h3{font-size:23px}
 }
-@media(max-width:360px){
-}
+
 :global(#site-root) .seo :is(.areas,.geo,section[id=prueba]) :is(h2,h3,p){
  margin-inline:0!important;text-align:left!important
 }
@@ -228,10 +184,9 @@
   mask-image:linear-gradient(transparent,#000 13%,#000 84%,transparent)
  }
  :global(#site-root) .seo header>img{top:55px;object-position:85% center}
- .seo.seo header>div{min-height:min(87svh,690px)}
+
 }
 :global(#site-root) .seo .end{scroll-margin-top:70px}
-:global(#site-root) .seo .end .closing{padding:clamp(36px,4vw,72px) 0}
 :global(#site-root) .seo .closing img{
  width:min(100vw,1254px)!important;max-height:412px;left:auto;right:calc(50% - 50vw);top:0;bottom:0;
  margin:auto 0;transform:none;animation:none;mask-image:linear-gradient(transparent,#000 15%,#000 80%,transparent)
@@ -250,7 +205,6 @@
 :global(#site-root) .seo .closing summary{padding:10px 0;cursor:pointer}
 :global(#site-root) .seo .closing .remove{background:none;border:0;color:#ffd0a9;font:16px Arial;padding:10px 0;margin-bottom:8px;cursor:pointer}
 @media(max-width:900px){
- :global(#site-root) .seo .end .closing{padding:clamp(106px,28vw,180px) 0 32px}
  :global(#site-root) .seo .end .closing h2{font-size:clamp(26px,7.2vw,41px)}
  :global(#site-root) .seo .closing img{height:clamp(210px,55vw,340px);bottom:auto;object-position:83% center;mask-image:linear-gradient(#000 20%,transparent 92%)}
  :global(#site-root) .seo .closing [id=propuesta]{max-width:100%;margin-top:16px}
@@ -273,21 +227,13 @@
 
 :global(#site-root) .seo section[id=gestion] h2{max-width:20ch;text-wrap:balance}
 .seo section[id=gestion] em{display:block;font-style:normal;color:#ff954e}
-.seo.seo .answer h3{margin-left:auto;max-width:91%;padding:16px 20px;background:#26201d;color:white;border-radius:20px 20px 4px;font-size:clamp(17px,1.4vw,22px)}
-.seo.seo .answer .exchange .reply:last-child{border-radius:4px 20px 20px 20px;background:linear-gradient(135deg,#ffdfc4,#fff0e3);box-shadow:0 10px 22px -15px #7b420e55}
-.seo .exchange .fact{color:#963909}
 :global(#site-root) .seo .end .closing h2{max-width:24ch}
 @media(min-width:961px){
  :global(#site-root) .seo :is(header,section[id=gestion]>div:first-child)>img,:global(#site-root) .seo .closing img{
   mask-image:linear-gradient(transparent,#000 17%,#000 80%,transparent),linear-gradient(90deg,transparent,#000 29%);mask-composite:intersect
  }
 }
-@media(max-width:960px){
-}
-@media(max-width:580px){
- .seo.seo .answer h3{max-width:100%;padding:13px 16px}
- :global(#site-root) .seo .end .closing{padding-top:90px}
-}
+
 @media(prefers-reduced-motion:no-preference){
  .seo .areas .scene{transition:transform .35s}
  .seo .areas .preview:hover .scene{transform:translateY(-3px)}
@@ -295,7 +241,7 @@
 
 /* El taller y las decisiones comparten una pantalla. */
 :global(#site-root) .seo .town{
- scroll-margin-top:74px;padding-block:clamp(18px,3.5svh,48px);color:#211d19;
+ color:#211d19;
  background:radial-gradient(ellipse at 27% 65%,#ffe1b26b,transparent 44%),linear-gradient(155deg,#fffcf7,#f7f3ed 65%,#f2ebe2)
 }
 .journey{width:min(86%,1230px);margin:auto;display:grid;grid-template-columns:56% 40%;gap:4%;align-items:center}
@@ -347,7 +293,6 @@
  :global(#site-root) .seo .choices button span{font-size:13px!important}
 }
 @media(max-width:800px){
- :global(#site-root) .seo .town{scroll-margin-top:64px;padding:clamp(12px,2.5svh,22px) 0}
  .journey{width:min(90%,530px);grid-template-columns:100%;gap:10px}
  :global(#site-root) .seo .town .route h2{font-size:clamp(25px,7vw,32px)}
  :global(#site-root) .seo .town .route p{margin:8px 0 0;font:16px/1.35 Arial}
@@ -367,7 +312,6 @@
 @media(max-width:800px) and (max-height:735px){
  .street{width:min(100%,max(200px,calc(185svh - 970px)))}
  .journey{gap:4px}
- :global(#site-root) .seo .town{padding:10px 0}
  :global(#site-root) .seo .town .route h2{font-size:24px}
  :global(#site-root) .seo .town .route p{font-size:15px;margin-top:5px}
  .listing{padding:10px 12px;font-size:14px;margin-top:8px}
@@ -394,7 +338,7 @@
  radial-gradient(ellipse 16% 42% at 54% 47%,#ffab4826,transparent);
  box-shadow:inset 0 54px 70px -52px #140f0bba,inset 0 -64px 76px -55px #1e0e05cc;
 }
-.seo.seo .precision>div{padding-block:clamp(68px,5.6vw,100px)}
+
 :global(#site-root) .seo.seo .precision h2{
  font-size:clamp(36px,3.42vw,58px);max-width:48%;line-height:1.06;
 }
@@ -409,7 +353,7 @@
 }
 :global(#site-root) .seo.seo .precision a:is(:hover,:focus-visible){color:#ffae75}
 @media(max-width:850px){
- .seo.seo .precision>div{padding:44px 0 clamp(158px,40vw,245px)}
+
  .seo.seo .precision:before{background:linear-gradient(#110d0b 30%,#110d0bd9 52%,transparent 79%)}
  :global(#site-root) .seo.seo .precision h2{font-size:clamp(29px,8vw,43px);max-width:19ch}
  :global(#site-root) .seo.seo .precision p{max-width:47ch;padding-top:16px!important}
@@ -423,7 +367,7 @@
 
 /* Comparaciones de servicios */
 :global(#site-root) .seo .areas{
- scroll-margin-top:74px;padding-block:clamp(22px,5svh,68px);
+ scroll-margin-top:74px;
  background:radial-gradient(ellipse at 84% 65%,#ffe0bf88,transparent 50%),linear-gradient(165deg,#faf5ed,#fffdf9 65%,#f7eee3)
 }
 .areaHeading,.compareBar{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -470,7 +414,6 @@
  .seo.seo .areas .split{gap:4%;grid-template-columns:46% 50%}
 }
 @media(min-width:901px) and (max-height:720px){
- :global(#site-root) .seo .areas{padding-block:20px}
  .areas .tabs{margin:16px 0 20px}
  :global(#site-root) .seo .areas .tabs button{padding:8px 0;gap:3px;font-size:15px}
  .areas .tabs img{width:clamp(42px,8svh,56px)}
@@ -480,7 +423,6 @@
  :global(#site-root) .seo .areas h2{font-size:clamp(30px,5.9svh,40px)}
 }
 @media(max-width:900px){
- :global(#site-root) .seo .areas{padding:24px 0;scroll-margin-top:68px}
  .areas .wrap{width:min(90%,620px)}
  .areaHeading>span,.areaCopy>span,.areaCopy p:last-child{display:none}
  .seo.seo .areas .split{grid-template-columns:100%;gap:16px}
@@ -499,7 +441,6 @@
  .seo .sample>span{font-size:15px}
 }
 @media(max-width:900px) and (max-height:735px){
- :global(#site-root) .seo .areas{padding:14px 0}
  .areas .tabs{margin:10px 0 14px}
  .areas .tabs img{width:32px}
  :global(#site-root) .seo .areas .tabs button{flex-direction:row;font-size:13px}
@@ -525,7 +466,7 @@
 
 /* Dos modalidades de trabajo */
 :global(#site-root) .seo .scope{
- margin-top:clamp(32px,5vw,76px);padding-top:clamp(18px,4svh,42px);border-top:var(--line);scroll-margin-top:74px;text-align:left;color:#1b1918
+ margin-top:clamp(38px,4vw,62px);scroll-margin-top:74px;text-align:left;color:#1b1918
 }
 :global(#site-root) .seo .scope h3{margin:12px 0 clamp(18px,3.4svh,32px);color:inherit;font-size:clamp(32px,3.1vw,48px)}
 .scope dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:0}
@@ -620,7 +561,7 @@
 
 /* Calculadora mensual */
 :global(#site-root) .seo section[id=prueba]{
- scroll-margin-top:74px;padding-block:clamp(24px,5svh,70px);
+ scroll-margin-top:74px;
  background:radial-gradient(ellipse at 10% 40%,#ffe3c7,transparent 52%),#f7f3ed
 }
 .calcHead{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:clamp(18px,3.4svh,34px)}
@@ -673,7 +614,6 @@
 .dataHelp[open] summary:before{content:"−"}
 .seo .dataHelp p{max-width:72ch;margin-top:4px}
 @media(min-width:901px) and (max-height:720px){
- :global(#site-root) .seo section[id=prueba]{padding-block:16px}
  :global(#site-root) .seo .calcHead h2{font-size:clamp(29px,2.9vw,38px)}
  .calcHead{margin-bottom:15px}
  .calc{--pad:18px 26px}
@@ -717,7 +657,6 @@
  :global(#site-root) .seo .total .opt input{appearance:auto}
 }
 @media(max-width:900px){
- :global(#site-root) .seo section[id=prueba]{scroll-margin-top:64px;padding-block:18px}
  .calcHead{margin-bottom:14px}
  .calcHead p[data-simple=true]{display:none}
  :global(#site-root) .seo .calcHead>div>span{font:600 9px/1.4 "Poppins CTA",Arial!important;letter-spacing:.65px!important;margin-bottom:8px;flex-wrap:wrap}
@@ -756,3 +695,14 @@
  @keyframes traverse{from{opacity:0}20%,80%{opacity:1}to{opacity:0;transform:translateX(var(--end))}}
  @keyframes selectText{0%{transform:translate(42px,22px);opacity:0}55%,95%{transform:none}72%{transform:scale(.78)}}
 }
+/* Misma escala vertical que Ads. Al navegar por ancla se descuenta
+   parte del aire superior para dejar visibles los controles. */
+:global(#site-root) .seo :is(.town,.areas,section[id=prueba]){
+ scroll-margin-top:clamp(0px,calc(92px - var(--ads-space)),74px)
+}
+:global(#site-root) .seo section[id=prueba]{padding-bottom:clamp(30px,3vw,48px)}
+@media(max-width:850px){
+ :global(#site-root) .seo :is(.town,.areas,section[id=prueba]){scroll-margin-top:36px}
+ .seo.seo>nav{padding-block:3px;min-height:53px;border-top:0}
+}
+@media(max-width:700px){:global(#site-root) .seo .scope{margin-top:30px}}
