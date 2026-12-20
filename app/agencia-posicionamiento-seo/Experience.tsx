@@ -42,51 +42,46 @@ export function Story(){
  </div>
 }
 
-const search=[
- ["brujula","Patrocinado","Es un anuncio. En este ejemplo, el taller paga por cada clic."],
- ["libro","Orgánico","Google puede mostrar la web del taller porque responde a la búsqueda. El taller no paga por cada clic."],
- ["mensaje","Maps","Julia puede ver qué talleres le quedan cerca, consultar horarios y llamar."]
-];
-function Results(){
- const [active,set]=useState(1);
- return <div data-demo="seo" className={x.sources}>
-  <div role="group" aria-label="Tipos de resultados de Google">
-   {search.map(([icon,label],i)=><button key={label} aria-pressed={active===i} aria-controls="tipo-resultado" onClick={()=>set(i)}><Icon name={icon}/>{label}</button>)}
-  </div>
-  <p id="tipo-resultado" aria-live="polite">{search[active][2]}</p>
- </div>
-}
 const edits=[
- ["Servicio","Arreglamos bicicletas","Ajustamos frenos de disco y cambiamos pastillas","Quien tiene un problema con los frenos ya sabe si atendés su bici."],
- ["Ubicación","Estamos en Buenos Aires","Taller en Caballito, a dos cuadras del Parque Rivadavia","Puede decidir si le queda cerca."],
- ["Turnos","Contactanos","Atendemos de lunes a sábado de 9 a 18. Pedí turno por WhatsApp.","Puede elegir un horario y pedir un turno."]
+ ["Servicio","Reparación de frenos","Julia sabe que arreglan sus frenos."],
+ ["Ubicación","Caballito","Julia sabe que el taller le queda cerca."],
+ ["Turnos","Reserva por WhatsApp","Julia ya sabe cómo pedir turno."]
 ];
 export function Workshop(){
  const [on,update]=useState([false,false,false]);
  const [last,mark]=useState(0);
  const n=on.filter(Boolean).length;
- return <section id="ejemplo" className={x.town}>
-  <div className={x.split}>
-   <div className={x.route} id="recorrido"><span className={a.tag}>Cómo funciona el SEO</span><h2>¿Cómo llega un cliente desde Google?</h2>
-    <p>Julia busca «arreglo de frenos de bici en Caballito». ¿Qué puede encontrar en Google?</p>
-    <Results/>
-    <div className={x.mapPanel}><div id="simulacion" data-focus="" className={x.street} data-count={n}>
-     <Photo name="barrio" alt="Maqueta de una calle con el taller de bicicletas en el centro"/>
+ const [service,local,booking]=on;
+ return <section id="ejemplo" data-demo="seo" aria-labelledby="titulo-taller" className={x.town}>
+  <div className={x.journey} id="recorrido">
+   <div className={x.route}>
+    <h2 id="titulo-taller">¿Cómo llega un cliente desde Google?</h2>
+    <p>Julia necesita arreglar los frenos de su bici en Caballito. Ayudala a encontrar el taller.</p>
+    <div id="simulacion" data-focus="" className={x.street} data-count={n}>
+     <Photo name="barrio" alt="Julia en bici camino al taller de la vidriera naranja"/>
      <Ride step={n}/>
     </div>
-    <div className={x.status}><b>{n} de 3 mejoras</b><button className={a.secondaryLink} onClick={()=>update([false,false,false])}>Reiniciar</button></div></div>
-   </div>
-   <div><h3>Guiá a Julia hasta el taller</h3><p>Tocá cada opción para mejorar la página y mirá qué cambia en el resultado de búsqueda.</p>
-    {edits.map(([name,before,after],i)=><button className={x.edit} key={name} aria-pressed={on[i]} onClick={()=>{mark(i);update(on.map((v,k)=>k===i?!v:v))}}><span><b>{name}</b>{on[i]?after:before}</span><i aria-hidden="true">{on[i]?"✓":"+"}</i></button>)}
-    <div className={x.listing} aria-live="polite" aria-atomic="true">
-     <small>{n ? "Con tus cambios" : "Antes de mejorar la web"} · Ejemplo en Google</small>
-     <div key={on.join("-")}>
-      <strong>{on[0]?"Reparación de frenos de bici":on[1]?"Taller de bicicletas":"Inicio"}{on[1]?" en Caballito":""} | Taller Rueda</strong>
-      {on[0]?"Ajuste de frenos de disco y cambio de pastillas.":n?"Arreglamos bicicletas.":"Bienvenidos a nuestra web. Conocé nuestros servicios."} {on[1]&&"A dos cuadras del Parque Rivadavia."} {on[2]&&"Pedí turno por WhatsApp de lunes a sábado."}
-     </div>
+    <div className={x.status}><b>{n} de 3 mejoras</b>
+     <span aria-hidden="true">{edits.map(([name],i)=><i key={name} data-lit-step={i<n}/>)}</span>
+     <button className={a.secondaryLink} onClick={()=>update([false,false,false])}>Reiniciar</button>
     </div>
-    <div className={x.tip} role="status"><strong>{n===3?"Todo listo para pedir turno":n?"Qué cambia":"¿Qué falta?"}</strong>
-     {n===3?"Julia encontró el taller y ya sabe cómo reservar por WhatsApp.":n?on[last]?edits[last][3]:"Sin ese dato, la persona tiene que preguntar antes de decidir.":"Con «Arreglamos bicicletas» no queda claro si hacen ese trabajo ni dónde."}</div>
+   </div>
+   <div className={x.workbench}>
+    <h3>Mejorá la página del taller</h3>
+    <div className={x.choices}>
+     {edits.map(([name,detail],i)=><button key={name} aria-pressed={on[i]} aria-controls="resultado-taller"
+       onClick={()=>{mark(i);update(on.map((v,k)=>k===i?!v:v))}}>
+       <i aria-hidden="true">{on[i]?"✓":"+"}</i><b>{name}</b><span>{detail}</span>
+     </button>)}
+    </div>
+    <div className={x.listing} id="resultado-taller" role="status" aria-atomic="true" data-done={n===3}>
+     <small>Ejemplo en Google · Taller Rueda</small>
+     <div key={on.join("-")}>
+      <strong>{service?"Frenos de bici":n?"Taller de bicicletas":"Inicio | Taller Rueda"}{local?" en Caballito":""}</strong>
+      {service?"Ajustamos frenos.":n?"Arreglamos bicicletas.":"Bienvenidos a nuestra web. Conocé nuestros servicios."} {local&&"Cerca del Parque Rivadavia."} {booking&&"Pedí turno por WhatsApp."}
+     </div>
+     <span className={x.feedback}>{n===3?<><b>¡Julia encontró el taller!</b> Sabe qué reparan, dónde están y cómo pedir turno. Eso también es hacer SEO.</>:n?on[last]?edits[last][2]:"Falta aclarar un dato para que Julia pueda elegir.":"Tocá las tres opciones para completar el resultado."}</span>
+    </div>
    </div>
   </div>
  </section>

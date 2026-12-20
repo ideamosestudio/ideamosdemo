@@ -46,9 +46,9 @@ export default function SeoPage(){
      <div>
       <h1><span className={a.tag}>Agencia de posicionamiento SEO</span>{" "}Que te encuentren en Google. <span>Que te elijan a vos.</span></h1>
       <p>Mejoramos tu web para que aparezca cuando alguien busca lo que vendés en Google, sin pagar por cada clic.</p>
-      <div className={a.actions}><a href="#contacto-servicio">Quiero mejorar mi posicionamiento</a><a href="#ejemplo">Ver cómo funciona</a></div>
+      <div className={a.actions}><a href="#contacto-servicio">Quiero una propuesta</a><a href="#ejemplo">Probar el ejemplo</a></div>
      </div>
-     <div className={a.window}><Story/></div>
+     <div className={[a.window,x.storyDock].join(" ")}><Story/></div>
     </div>
    </header>
    <nav className={s.toc} aria-label="Accesos de la página">

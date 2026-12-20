@@ -605,7 +605,7 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
     }else{
       assert.match(main,/id="ejemplo"/);
       const example=main.split('id="ejemplo"')[1].split("</section>")[0];
-      assert.equal((example.match(/aria-pressed=/g)??[]).length,file.startsWith("agencia-posicionamiento-seo/") ? 6 : 3);
+      assert.equal((example.match(/aria-pressed=/g)??[]).length,3);
     }
     if(!file.startsWith("diseno-web-para-pymes/")){
       assert.match(main,/href="#prueba"/);

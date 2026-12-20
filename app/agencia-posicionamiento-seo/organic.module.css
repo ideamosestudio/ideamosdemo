@@ -19,23 +19,14 @@
 .calc>div{overflow:hidden;background:#fff;border-radius:24px;box-shadow:0 28px 55px -31px #4c23074a,0 3px 14px #74360009;border:1px solid #d8c1aa66}
 .calc>div,.answer,.compare,.scope{padding:clamp(24px,3vw,46px)}
 .scope,.seo.seo .total{background:radial-gradient(ellipse at 95% 110%,#623015,transparent 65%),var(--night);color:white}
-.tip strong,.scope dt,.compare strong{display:block;font:800 23px/1.16 var(--face);letter-spacing:-.02em}
+.scope dt,.compare strong{display:block;font:800 23px/1.16 var(--face);letter-spacing:-.02em}
 .scope span,.total strong{color:#ff934b}
 .seo.seo :is(.total,.end) p{color:#e6e1dd}
-.seo .town{background:linear-gradient(#e1eaef,#f4f7fa);color:#132628}
-.town .split{grid-template-columns:56% 39%;gap:5%}
-.street{position:relative;margin:0 -8%;isolation:isolate}
 .street img{width:100%;height:auto;display:block;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 58% 54%,black 78%,transparent 100%)}
 .street svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fa650b;stroke-width:3;stroke-linecap:round}
 .status{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .seo.seo .status button,.seo.seo .geo a,.seo.seo .scope a{padding:0;border:none;color:var(--rust);background:none;text-decoration:underline;text-underline-offset:5px}
 .seo.seo .scope a{color:#ffb47c;margin-top:14px}
-.seo.seo .edit{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;text-align:left;font:16px/1.4 Arial;background:none;border:0;border-bottom:var(--line);padding:20px 0}
-.edit b{display:block;font:800 19px/1.5 var(--face)}
-.edit i{font:22px Arial;border-radius:50%;width:32px;height:32px;flex:none;display:grid;place-items:center;border:1px solid #809593}
-.edit[aria-pressed=true] i{background:#ff802e;border-color:transparent}
-.tip{padding:19px 22px;border-radius:15px;margin-top:26px;background:#fff9;font:16px/1.45 Arial;min-height:124px}
-.tip strong{color:var(--rust);margin-bottom:7px;font-size:19px}
 .areas,.geo{background:radial-gradient(ellipse at 96% 66%,#ffd8aa75,transparent 48%),#fffcf7}
 .tabs{display:flex;gap:4px;border-bottom:var(--line);margin-bottom:38px}
 .seo.seo .tabs button{justify-content:center;flex:1;background:none;border:none;padding:14px 6px;border-bottom:3px solid transparent;font-size:18px;color:#605950}
@@ -73,8 +64,6 @@
 @media(prefers-reduced-motion:no-preference){
  .seo [data-lit] h2,.calc[data-lit]>div,.areas .split{animation:enter .55s ease-out backwards}
  .calc[data-lit]>div+div{animation-delay:.1s}
- .edit i{transition:transform .3s}
- .edit:hover i{transform:translateY(-4px)}
  @keyframes enter{from{opacity:.55;transform:translateY(12px)}}
 }
 @media(max-width:960px){
@@ -83,12 +72,11 @@
  .seo.seo header p{text-align:center!important;margin-inline:auto}
  .seo.seo header a{justify-content:center}
  .seo.seo header>div>div:last-child{align-items:center;justify-content:flex-end}
- .split,.town .split,.scope,.calc{grid-template-columns:minmax(0,1fr);gap:32px}
+ .split,.scope,.calc{grid-template-columns:minmax(0,1fr);gap:32px}
  .wrap,.split{width:min(89%,660px)}
  .tabs{display:grid;grid-template-columns:repeat(3,1fr)}
  .seo.seo .tabs button{font-size:15px}
  .areas .split{min-height:0}
- .street{margin:0 -5%}
  .seo.seo .calc label{font-size:16px}
  .seo.seo>nav{justify-content:space-evenly;gap:4px}
  .seo.seo>nav a{font-size:14px}
@@ -110,32 +98,19 @@
 .seo .scope dd{color:#f3ebe2}
 .seo .scope,.seo .compare,.seo .brief{overflow-wrap:anywhere}
 .seo.seo .end dialog p{overflow-wrap:anywhere}
-.seo .edit span,.seo .compare small,.seo .calc output,.seo .calc output p,.seo .scope :is(h3,dt,dd),.seo .end :is(h2,h3,p,span,em){text-align:left!important}
+.seo .compare small,.seo .calc output,.seo .calc output p,.seo .scope :is(h3,dt,dd),.seo .end :is(h2,h3,p,span,em){text-align:left!important}
 @media(max-width:960px){
- .seo.seo .town .edit{scroll-margin-top:140px}
  .seo .end .brief summary{text-align:left}
- .seo.seo .town .edit span{font-weight:400}
- .seo.seo .town .edit b{margin-bottom:4px}
 }
 :global(body):has(.seo dialog[open]) :global(.floating-whatsapp){display:none!important}
 :global(body):has(.seo) :global(header.nav.nav-black){box-shadow:0 6px 21px #10090021!important}
-.seo.seo .edit span{display:block;text-align:left!important;font:16px/1.4 Arial!important}
-.seo.seo .edit b{font:800 19px/1.4 var(--face);text-align:left!important}
 .seo.seo .calc label,.seo.seo .scope dt,.seo.seo .scope dd,.seo.seo .compare small,.seo.seo .compare strong{text-align:left!important}
 @media(max-width:960px){
  :global(body):has(.seo) :global(.floating-whatsapp:not([popover])){inset:8px 80px auto auto;width:44px;height:44px}
- .town .split{display:block}
- .town .route{display:contents}
- .town .mapPanel{position:sticky;top:60px;background:linear-gradient(#e4edf2 90%,#e4edf2ee 98%,transparent);z-index:3;margin:0 -5% 22px;padding:0 5% 8px}
- .town .street{max-width:min(100%,54svh);margin:auto}
- .town .street svg{overflow:visible}
- .seo.seo .town button.edit{scroll-margin-top:calc(130px + 27svh)}
- .seo.seo .town .tip{margin-bottom:10px}
  .seo.seo header a{font-size:10px}
  .seo.seo .end :is(p,h2,h3,em){text-align:left!important}
 }
 @media(max-height:525px){
- .town .mapPanel{position:relative;top:auto}
 }
 @media(prefers-reduced-motion:reduce){
  .seo.seo *,.seo.seo *:before,.seo.seo *:after{transition:none!important;animation:none!important}
@@ -209,8 +184,6 @@
 .seo.seo header h1+p{font:400 clamp(17px,1.4vw,21px)/1.5 Arial;color:#f3ede8;max-width:43ch}
 .seo header [data-stop]{position:relative;overflow:hidden}
 .timeline{position:absolute;bottom:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#ff6110,#ffbc73);transform-origin:left;display:none}
-.seo.seo .town{padding-top:32px;background:linear-gradient(#e1eaef 40%,#fffcf7)}
-.seo.seo .town .split{border-top:1px solid #657b832e;padding-top:clamp(32px,4vw,60px)}
 .scene{display:block;width:100%;height:80px;margin-top:14px}
 .sampleLine,.network{margin:12px 0;padding-bottom:12px}
 .seo.seo .scope{gap:28px 5%;background:radial-gradient(ellipse at 10% 120%,#5e2a11,transparent 65%),#181615;box-shadow:0 28px 50px -34px #4c240f80}
@@ -255,11 +228,7 @@
  .seo.seo{--ads-space:40px}
  .seo.seo header h1+p{font-size:16px;max-width:34ch}
  .seo.seo header a{letter-spacing:.6px}
- .seo.seo .town{padding-block:28px}
  .seo.seo .split{gap:20px}
- .seo.seo .town .mapPanel{margin-bottom:8px}
- .seo.seo .town .edit{padding-block:11px}
- .seo.seo .town .split{padding-top:24px}
  .seo.seo .areas .tabs{margin-bottom:20px}
  .seo.seo .areas .tabs img{width:54px}
  .seo.seo .areas .tabs button{padding:9px 0}
@@ -271,8 +240,6 @@
  .seo.seo .total{gap:20px}
  .seo.seo .answer h3{margin:18px 0!important}
 }
-:global(#site-root) .seo .town button.edit span{font:400 16px/1.4 Arial!important;text-align:left!important}
-:global(#site-root) .seo .town button.edit b{display:block;text-align:left!important;font:800 18px/1.3 var(--face)!important}
 :global(#site-root) .seo .calc .status h3,:global(#site-root) .seo .answer .exchange p,:global(#site-root) .seo .answer h3,:global(#site-root) .seo .calc .total output p{ text-align:left!important}
 :global(#site-root) .seo .answer .exchange small{text-align:left!important}
 .seo.seo .answer .kicker{max-width:calc(100% - 56px)}
@@ -341,8 +308,6 @@
  .seo.seo .calc .status{margin-bottom:6px}
  .seo.seo .calc .total .flow{padding-block:12px;margin:12px 0;gap:12px 22px}
  .seo.seo .calc>div{padding:17px}
- .seo.seo .town{padding-top:0}
- .seo.seo .town .split{padding-top:28px;border:0}
  :global(#site-root) .seo .end a[href*="wa.me"]{padding:14px 16px;letter-spacing:.6px}
 }
 :global(#site-root) .seo .build{padding-top:18px!important;line-height:1.5}
@@ -366,24 +331,20 @@
 :global(#site-root) .seo section:not([id=preguntas]) :is(h2,h3){text-align:left!important}
 :global(#site-root) .seo section:not([id=preguntas]) :is(span:has(+h2),span:has(+h3)){justify-content:flex-start;text-align:left!important}
 :global(#site-root) .seo :is(.route,.areas) h2{font:800 clamp(30px,3.37vw,56px)/1.04 var(--face);letter-spacing:-.045em;margin:0;text-wrap:balance}
-:global(#site-root) .seo .town h3{font:800 clamp(19px,1.73vw,29px)/1.1 var(--face);letter-spacing:-.03em;margin:0}
 :global(#site-root) .seo section[id=prueba] h2{font:800 clamp(38px,3.7vw,57px)/1.04 var(--face);letter-spacing:-.045em;margin:0}
 :global(#site-root) .seo .calc h3{font:800 29px/1.1 var(--face);letter-spacing:-.04em;margin:0}
 :global(#site-root) .seo .geo h2{color:white;font:800 clamp(36px,3.75vw,55px)/1.04 var(--face);letter-spacing:-.045em;text-wrap:balance;margin:18px 0 20px}
 :global(#site-root) .seo .answer h3{font:800 clamp(22px,1.86vw,27px)/1.2 var(--face);letter-spacing:-.03em}
 .seo :is(.route,.areas,.scope,section[id=prueba]) span:has(+h2),.seo .scope span:has(+h3){margin-bottom:18px}
-.seo .route h2{padding-bottom:24px}
 @media(max-width:850px){
  :global(#site-root) .seo :is(.route,.areas) h2{font-size:clamp(26px,7.4vw,42px)}
- :global(#site-root) .seo .town h3{font-size:19px}
 }
 @media(max-width:540px){
  :global(#site-root) .seo .calc h3{font-size:23px}
 }
 @media(max-width:360px){
- :global(#site-root) .seo .town h3{font-size:17px}
 }
-:global(#site-root) .seo :is(.town,.areas,.geo,section[id=prueba]) :is(h2,h3,p){
+:global(#site-root) .seo :is(.areas,.geo,section[id=prueba]) :is(h2,h3,p){
  margin-inline:0!important;text-align:left!important
 }
 :global(#site-root) .seo .areas h2{padding-bottom:16px}
@@ -433,12 +394,7 @@
 :global(#site-root) .seo .total .opt{display:flex;justify-content:start;gap:12px;cursor:pointer;color:#fff;font:16px/1.4 Arial;width:100%;border-color:#ffffff30;padding:12px 0}
 :global(#site-root) .seo .total .opt input{width:21px;height:21px;flex:none;accent-color:#ff863d;appearance:auto;cursor:pointer}
 :global(#site-root) .seo .total p.insight{margin:0;border-left:2px solid #ff873a;padding-left:16px;color:#ffe0c7;text-align:left!important}
-.seo.seo .town{background:radial-gradient(ellipse at 15% 33%,#fff9ef80,transparent 50%),linear-gradient(#e1eaef 27%,#fffcf7)}
 .seo .areas{background:radial-gradient(ellipse at 75% 61%,#ffdfbd6b,transparent 48%),#fffcf7}
-.listing{margin:20px 0 0;padding:18px 22px;background:white;border-radius:16px;box-shadow:0 14px 30px -16px #5a433542,0 2px 4px #29180008;color:#433f3a;font:16px/1.42 Arial}
-.seo .listing :is(small,div,strong){display:block;text-align:left!important}
-.listing strong{font:500 20px/1.24 Arial;color:#1947a4;margin:6px 0}
-.listing small{color:#625a54;font:600 13px/1.4 Arial}
 .seo.seo .areas .tabs button{justify-content:flex-start;line-height:1.25;overflow-wrap:anywhere}
 .seo.seo .scene{height:clamp(90px,9vw,130px);filter:drop-shadow(0 6px 5px #44220014)}
 @media(prefers-reduced-motion:no-preference){
@@ -459,20 +415,6 @@
 .seo :is(.brief,.calc) summary::after{content:"+";margin-left:auto;font:22px/1 Arial;color:inherit}
 .seo :is(.brief,.calc) details[open]>summary::after{content:"−"}
 
-/* Búsqueda y recorrido del cliente */
-.seo.seo .town{background:linear-gradient(#fffaf3,#edf3f4 38%,#e1eaef 78%,#d9e5ea);padding-block:clamp(42px,5vw,90px)}
-.seo.seo .town .split{padding-top:0;border:none}
-.seo .sources{margin:22px 0 8px}
-.sources>div{display:flex;gap:8px}
-:global(#site-root) .seo .sources button{
- display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 12px;min-height:48px;
- border:1px solid #14202522;background:#ffffff69;border-radius:16px;font:600 15px/1.3 "Poppins CTA",Arial;color:#262320
-}
-.sources button img{width:38px;height:auto;filter:drop-shadow(0 4px 4px #562d0f21)}
-:global(#site-root) .seo .sources button[aria-pressed=true]{border-color:#ff914a;background:#fff;box-shadow:0 7px 20px #98542217;color:#a03900}
-:global(#site-root) .seo .sources p{font-size:16px;min-height:3em;max-width:56ch}
-.seo.seo .town .mapPanel{background:transparent}
-.seo .town .street{margin-inline:0}
 :global(#site-root) .seo section[id=gestion] h2{max-width:20ch;text-wrap:balance}
 .seo section[id=gestion] em{display:block;font-style:normal;color:#ff954e}
 .seo.seo .scope{grid-template-columns:1fr;align-items:stretch}
@@ -500,14 +442,8 @@
  }
 }
 @media(max-width:960px){
- .seo.seo .town .mapPanel{background:linear-gradient(#edf3f4 83%,transparent)}
- .seo.seo .town .split{gap:24px}
 }
 @media(max-width:580px){
- .seo.seo .town{padding-block:34px}
- .seo .sources{margin-top:16px}
- :global(#site-root) .seo .sources button{flex:1;flex-direction:column;gap:3px;padding:6px 2px;font-size:clamp(11px,3.2vw,14px)}
- .sources button img{width:32px}
  .seo.seo .scope dl>div{padding:16px}
  .seo.seo .scope dd:last-child{padding-top:6px}
  .seo.seo .calc .total .flow[data-simple=true]{gap:6px;font-size:12px}
@@ -520,4 +456,89 @@
  .scope dl>div:focus-within{transform:translateY(-3px);box-shadow:0 15px 30px #10050033}
  .seo .areas .scene{transition:transform .35s}
  .seo .areas .preview:hover .scene{transform:translateY(-3px)}
+}
+
+/* El taller y las decisiones comparten una pantalla. */
+:global(#site-root) .seo .town{
+ scroll-margin-top:74px;padding-block:clamp(18px,3.5svh,48px);color:#172728;
+ background:radial-gradient(ellipse at 24% 42%,#fff8ed99,transparent 56%),linear-gradient(#fffaf4,#edf3f4 44%,#dce9eb)
+}
+.journey{width:min(86%,1230px);margin:auto;display:grid;grid-template-columns:56% 40%;gap:4%;align-items:center}
+:global(#site-root) .seo .town .route h2{font-size:clamp(32px,min(3.2vw,6.4svh),50px);max-width:25ch;text-align:left!important}
+:global(#site-root) .seo .town .route p{margin:12px 0 0;max-width:51ch;font:clamp(16px,1.25vw,19px)/1.4 Arial;text-align:left!important}
+.street{position:relative;isolation:isolate;width:min(100%,84svh);margin:4px auto 0}
+.route .status{font:800 16px/1.3 var(--face);height:44px}
+.route .status span{display:flex;gap:5px}
+.route .status i{height:5px;width:24px;border-radius:4px;background:#b8cecf}
+.route .status i[data-lit-step=true]{background:#f56a16}
+.route .status button{min-height:44px}
+:global(#site-root) .seo .town h3{font:800 clamp(21px,1.9vw,30px)/1.2 var(--face);letter-spacing:-.03em;margin:0 0 12px;text-align:left!important}
+.choices{border-top:1px solid #20343426}
+:global(#site-root) .seo .choices button{
+ display:flex;align-items:center;gap:12px;min-height:clamp(48px,8svh,64px);padding:6px 0;width:100%;background:none;color:#172728;
+ border:none;border-bottom:1px solid #20343426;font:700 17px/1.25 var(--face)
+}
+.choices button span{margin-left:auto;font:15px/1.3 Arial;color:#455352}
+.choices button i{display:grid;place-items:center;flex:none;border-radius:50%;width:28px;height:28px;border:1px solid #798c89;font:20px Arial}
+.choices button[aria-pressed=true] i{background:#ff842e;border-color:#ff842e}
+.choices button[aria-pressed=true] b,.choices button:hover b{color:#a73c00}
+.listing{margin-top:18px;background:#fff;border-radius:18px;box-shadow:0 15px 30px -18px #243c4240,0 2px 4px #29180008;padding:18px 22px;font:16px/1.4 Arial;color:#3e4244}
+:global(#site-root) .seo .listing :is(small,div,strong,footer,b){display:block;text-align:left!important}
+.listing small{font:600 13px/1.4 Arial;color:#555e60}
+.listing strong{font:500 21px/1.25 Arial;color:#1947a4;margin:6px 0}
+.listing div{min-height:78px}
+.seo .listing .feedback{display:block;border-top:1px solid #e6e2db;margin:10px 0 0;padding:10px 0 0;min-height:78px;background:none;color:#35474a;font:15px/1.36 Arial}
+.listing .feedback b{color:#a73c00;font:800 17px/1.35 var(--face)}
+.listing[data-done=true]{box-shadow:0 12px 34px -14px #c8692355,inset 0 0 0 1px #ffc796}
+@media(min-width:961px){
+ .seo.seo header .storyDock{padding-right:max(0px,126px - 7vw)}
+}
+@media(min-width:801px) and (max-height:650px){
+ .street{width:min(100%,82svh)}
+ .listing{padding:14px 18px;margin-top:14px}
+ .listing div{min-height:78px}
+}
+@media(min-width:801px) and (max-width:1060px){
+ .journey{grid-template-columns:50% 47%;gap:3%}
+ .choices button span{font-size:13px}
+}
+@media(max-width:800px){
+ :global(#site-root) .seo .town{scroll-margin-top:64px;padding:clamp(12px,2.5svh,22px) 0}
+ .journey{width:min(90%,530px);grid-template-columns:100%;gap:10px}
+ :global(#site-root) .seo .town .route h2{font-size:clamp(25px,7vw,32px)}
+ :global(#site-root) .seo .town .route p{margin:8px 0 0;font:16px/1.35 Arial}
+ .street{width:min(100%,48svh);margin:0 auto}
+ .route .status{font-size:14px}
+ .route .status i{width:15px}
+ :global(#site-root) .seo .town h3{font-size:19px;margin:0 0 8px}
+ .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border:0}
+ :global(#site-root) .seo .choices button{justify-content:center;gap:5px;background:#ffffffad;border:1px solid #bfcece;border-radius:12px;font-size:clamp(13px,3.7vw,16px);min-height:46px}
+ :global(#site-root) .seo .choices button[aria-pressed=true]{background:#fff5e9;border-color:#f98b3a}
+ .seo .choices button span{display:none}
+ .choices button i{width:19px;height:19px;font-size:15px}
+ .listing{margin-top:12px;padding:14px 16px;font-size:15px;line-height:1.3}
+ .listing strong{font-size:18px;margin:4px 0}
+ .listing div{min-height:70px}
+ .seo .listing .feedback{min-height:78px;padding-top:8px;margin-top:6px;font-size:14px}
+}
+@media(max-width:800px) and (max-height:735px){
+ .street{width:min(100%,max(200px,calc(185svh - 970px)))}
+ .journey{gap:4px}
+ :global(#site-root) .seo .town{padding:10px 0}
+ :global(#site-root) .seo .town .route h2{font-size:24px}
+ :global(#site-root) .seo .town .route p{font-size:15px;margin-top:5px}
+ .listing{padding:10px 12px;font-size:14px;margin-top:8px}
+ .listing div{min-height:66px}
+}
+@media(max-width:800px) and (max-height:620px){
+ :global(#site-root) .seo .town .route h2{font-size:22px}
+ :global(#site-root) .seo .town .route p{font-size:14px;line-height:1.25}
+ .street{width:175px}
+ .route .status{height:36px}
+ .seo.seo .listing small{display:none!important}
+ .seo .listing .feedback{padding-top:5px;margin-top:4px;min-height:66px;line-height:1.25}
+ .listing .feedback b{font-size:15px}
+ .listing strong{margin:0 0 3px;font-size:16px}
+ .listing div{min-height:60px}
+ .seo.seo .town .workbench h3{font-size:17px;margin-bottom:5px}
 }
