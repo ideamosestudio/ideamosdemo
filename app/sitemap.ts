@@ -19,7 +19,7 @@ const lastModified: Record<string, string> = {
   "/rediseno-web/": "2026-12-17",
   "/tiendas-online/": "2026-12-17",
   "/marketing-digital/": "2026-10-22",
-  "/posicionamiento-web/": "2026-10-22",
+  "/posicionamiento-web/": "2026-12-20",
 };
 const pages: Array<{ path: string; priority: number; changeFrequency: NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]> }> = [
   { path: "/", priority: 1, changeFrequency: "weekly" },

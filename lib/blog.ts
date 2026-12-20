@@ -13,6 +13,38 @@ export const publishedDate = (post: BlogPost) => post.publishedAt ?? BLOG_DATE;
 export const modifiedDate = (post: BlogPost) => post.updatedAt ?? publishedDate(post);
 export const formatBlogDate = (date: string) => new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`));
 export const blogPosts: BlogPost[] = [
+  {
+    slug:"seo/seo-o-google-ads-donde-invertir", category:"diseno-web-profesional",
+    service:{slug:"posicionamiento-web",label:"SEO y Google Ads"},
+    publishedAt:"2026-12-20",
+    image:"/media/blog/elegir-canal.webp",imageAlt:"Lupa, calculadora y anotaciones sobre el mostrador de una panadería",
+    title:"SEO o Google Ads, ¿dónde conviene invertir primero?",
+    description:"Cómo decidir entre SEO y anuncios según tu plazo, tus márgenes y las consultas que ya recibís. Un ejemplo con números simples para ordenar tu presupuesto.",
+    intro:"Una panadería quiere vender desayunos para el Día de la Madre y, durante el año, recibir pedidos de oficinas del barrio. El negocio es el mismo. Lo que cambia es el tiempo que tiene para conseguir cada pedido. Esa diferencia ayuda a decidir dónde invertir primero.",
+    sections:[
+      {title:"¿Cuándo necesitás la primera consulta?",paragraphs:[
+        "Si el pedido tiene fecha de cierre y faltan dos semanas, una campaña de búsqueda puede darte visibilidad a tiempo. Antes de invertir, confirmá que hay búsquedas en tu zona, que podés entregar y que alguien va a responder los mensajes.",
+        "Para los desayunos de oficina, la panadería puede dedicar tiempo a crear una página que explique los menús, la cantidad mínima, los barrios y cómo pedir una factura. Con SEO esa página puede recibir visitas durante el año. Los cambios suelen llevar meses y la posición puede variar."
+      ]},
+      {title:"Revisá el camino hasta el pedido",paragraphs:[
+        "Abrí tu página desde el celular e intentá comprar como si fuera la primera vez. Si para conocer el precio tenés que mandar un mensaje, ¿te contestan antes de que elijas otra opción? Si el botón abre WhatsApp, ¿se entiende qué producto estás consultando?",
+        "Cuando ya recibís visitas y pocos pedidos, corregir una duda frecuente puede ser la primera inversión. Preguntale a quien atiende qué le consultan todos los días. Si siempre le preguntan por el envío a Palermo, agregá la zona, el costo y el horario donde se elige el menú."
+      ]},
+      {title:"¿Cuánto podés pagar por una venta?",paragraphs:[
+        "Tomemos un ejemplo ficticio en pesos argentinos. Por cada desayuno cobrás $50.000 y gastás $30.000 entre ingredientes, envase, entrega y comisiones. Te quedan $20.000 antes de publicidad, impuestos y gastos fijos.",
+        "Si querés conservar $10.000 por pedido para cubrir otros gastos y obtener una ganancia, podés destinar hasta $10.000 a conseguir esa venta. Si una de cada cinco consultas termina en un pedido cobrado, el límite promedio es de $2.000 por consulta. Incluí los honorarios dentro de ese cálculo.",
+        "Repetí la cuenta con tus datos. Un pedido para veinte personas puede tener un margen muy distinto al de una caja individual. Separalos para evitar que un promedio esconda qué producto te conviene promocionar."
+      ]},
+      {title:"Cómo probar los dos canales sin contar ventas dos veces",paragraphs:[
+        "Elegí una oferta y registrá la fecha, el origen de la consulta y el importe de cada pedido cobrado. Asigná un identificador al pedido. Si alguien entra por un anuncio y vuelve desde Google para comprar, contá la venta una sola vez y anotá que participaron los dos canales.",
+        "Los anuncios pueden mostrarte qué palabras usaron quienes compraron. Si varios pedidos llegan por «desayunos para reuniones», probá publicar las opciones para grupos. Comprar anuncios no mejora por sí solo la posición de esa página en los resultados orgánicos."
+      ]},
+      {title:"Qué mirar antes de volver a invertir",paragraphs:[
+        "Compará períodos de demanda parecida. La semana de una fecha especial puede dar una impresión equivocada del resto del año. Revisá por separado el costo de los anuncios, los honorarios y el trabajo dedicado a la web. Para SEO, mirá la evolución durante varios meses."
+      ],checklist:["¿Qué búsquedas trajeron pedidos que pudiste atender?","¿Cuánto te quedó por venta después de conseguir al cliente?","¿Qué duda podrías resolver en la web antes de pagar por más visitas?"]}
+    ],
+    source:{label:"Google Search Central · Guía de SEO para principiantes",url:"https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=es"}
+  },
   ...serviceArticles,
   ...industrialPosts.map(p=>({...p,updatedAt:"2026-12-17"})),
   ...sectorGuides.map(p=>({...p,updatedAt:"2026-12-17"})),

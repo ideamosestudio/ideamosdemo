@@ -2,23 +2,23 @@ import a from "../app/[servicio]/ads.module.css";
 import s from "../app/[servicio]/page.module.css";
 import x from "../app/posicionamiento-web/overview.module.css";
 import {ads,seo,base,media} from "../app/posicionamiento-web/paths";
-import {Street,Search,Advisor} from "../app/posicionamiento-web/Interactions";
+import {Street,Search,Advisor,Trend} from "../app/posicionamiento-web/Interactions";
 import LandingSignals from "./LandingSignals";
 
 const services=[
  {href:seo,title:"Posicionamiento SEO",photo:"organico/taller",size:720,icon:"organico/mapa",cta:"Conocer el servicio de SEO",
- text:"Mejoramos tu web para que aparezca cuando alguien busca lo que ofrecés.",
- benefits:["Sin pagar por cada clic orgánico","Contenido útil para tus clientes","Presencia en Google y Maps"]},
+ text:"Construí visibilidad a largo plazo.",
+ benefits:["Sin pagar por cada clic orgánico","Mejoras en tu web y tus contenidos","Presencia en Google y Maps"]},
  {href:ads,title:"Google Ads",photo:"portadas/vidriera-ads",size:1080,icon:"edicion/ads-publicamos",cta:"Conocer el servicio de Google Ads",
- text:"Creamos anuncios para llegar a quienes ya buscan tus productos o servicios.",
- benefits:["Primeras visitas posibles en días","Control de la inversión y las zonas","Medición del costo por consulta y venta"]}
+ text:"Llegá a quienes te buscan hoy.",
+ benefits:["Anuncios para búsquedas de tu zona","Control del presupuesto diario","Medición del costo por consulta y venta"]}
 ];
 const rows=[
- ["Primeras señales","Los cambios suelen llevar meses.","Podés recibir visitas en días."],
+ ["Primeras señales","Gradual, suele llevar meses.","Rápido, puede traer visitas en días."],
  ["Inversión","Trabajo en tu web y sus contenidos.","Presupuesto para Google y honorarios."],
- ["Cada clic","Google no te cobra el clic orgánico.","En búsqueda, suele tener un costo variable."],
- ["Si frenás","Podés conservar visibilidad. Las posiciones cambian.","Al pausar la campaña, dejan de verse los anuncios."],
- ["Cuándo elegirlo","Para sostener visitas a largo plazo.","Para llegar rápido a quienes ya están buscando."]
+ ["Cada clic","Sin cargo de Google.","En búsqueda, el costo suele variar."],
+ ["Si frenás","Podés mantener visibilidad.","Los anuncios dejan de verse."],
+ ["Cuándo elegirlo","Para crecer a largo plazo.","Para captar demanda ahora."]
 ];
 const faq=[
  ["¿Qué diferencia hay entre SEO y Google Ads?","Con SEO mejoramos tu sitio para aparecer en los resultados orgánicos. Con Ads pagás por publicidad y elegís cuánto invertir. Una misma búsqueda puede mostrar ambos.","#comparar","Ver la búsqueda"],
@@ -37,8 +37,8 @@ export default function Overview({url}:{url:string}){
   <header className={a.hero+" "+x.hero}>
    <img className={a.scene} src={media+"posicionamiento/calle1774.webp"} srcSet={media+"posicionamiento/calle900.webp 900w, "+media+"posicionamiento/calle1774.webp 1774w"} sizes="100vw" fetchPriority="high" width="1774" height="887" alt="Panadería y bicicletería en una calle de Buenos Aires al anochecer"/>
    <div className={a.layout}>
-    <div><h1><span className={a.tag}>Agencia de posicionamiento web</span>{" "}Que te encuentren en Google. <span>Elegí cómo llegar.</span></h1>
-     <p>Con SEO, con Google Ads o con los dos. Te ayudamos a elegir cómo conseguir más clientes.</p>
+    <div><h1><span className={a.tag}>Agencia de posicionamiento web</span>{" "}Tus clientes están buscando. <span>¿Aparece tu negocio?</span></h1>
+     <p>Te ayudamos a aparecer en Google con SEO, con anuncios o combinando los dos.</p>
      <div className={a.actions}><a href="#contacto-servicio">Quiero que me asesoren</a><a href="#comparar">Comparar SEO y Google Ads</a></div>
     </div>
     <Street/>
@@ -57,30 +57,25 @@ export default function Overview({url}:{url:string}){
   </div></section>
   <section id="comparar" className={x.compare}><div className={x.wrap}>
    <div className={x.split}>
-    <div><span className={a.tag}>Simulación de búsqueda</span><h2>Una búsqueda, dos resultados</h2>
-     <p>Tocá cada resultado para ver por qué aparece y cuándo se paga.</p>
+    <div><span className={a.tag}>Simulación de búsqueda</span><h2>¿Cómo aparecer en Google?</h2>
+     <p>Con <strong>SEO</strong> mejoramos tu web para aparecer en los resultados orgánicos. Con <strong>Google Ads</strong> pagás por mostrar anuncios. A la publicidad en buscadores también se la conoce como SEM.</p>
      <p id="google-maps"><strong>¿Y en Google Maps?</strong> Revisar tu perfil, horarios y zona de atención es parte del <a href={seo+"#gestion"}>SEO local</a>.</p>
     </div>
     <Search/>
    </div>
-   <details id="diferencias" className={x.table}>
-    <summary><span>¿SEO o Google Ads?</span>Comparar tiempos y costos</summary>
-    <table id="tabla-seo" aria-label="Diferencias entre SEO y Google Ads"><thead><tr><th scope="col">Qué comparar</th><th scope="col">SEO</th><th scope="col">Google Ads</th></tr></thead>
+   <div id="diferencias" className={x.table}>
+    <h2>¿SEO o Google Ads?</h2>
+    <table id="tabla-seo" aria-label="Diferencias entre SEO y Google Ads"><thead><tr><th scope="col">Qué comparar</th><th scope="col"><img loading="lazy" alt="" src={media+"organico/auditoria.webp"}/>SEO</th><th scope="col"><img loading="lazy" alt="" src={media+"edicion/ads-coins.webp"}/>Google Ads</th></tr></thead>
      <tbody>{rows.map(([label,left,right])=><tr key={label}><th scope="row">{label}</th><td>{left}</td><td>{right}</td></tr>)}</tbody>
     </table>
-   </details>
+   </div>
   </div></section>
   <section className={x.both} id="combinados"><div className={x.wrap+" "+x.split}>
    <div><span className={a.tag}>Estrategia combinada</span><h2>¿Y si usamos los dos?</h2>
-    <p>Si el anuncio de “desayunos a domicilio” genera pedidos, podemos crear una página con el menú, precios y zonas de entrega para esa búsqueda.</p>
-    <p>Los anuncios traen visitas mientras trabajamos el SEO. No mejoran tu posición orgánica por sí solos.</p>
+    <p>Podés atraer visitas con anuncios mientras trabajamos el SEO. Si “desayunos a domicilio” genera pedidos, podemos crear una página con el menú, los precios y las zonas de entrega.</p>
+    <p>Pausá Ads en el ejemplo para ver qué pasa. Pagar publicidad no mejora tu posición orgánica.</p>
    </div>
-   <div className={x.flow} aria-label="SEO y Google Ads pueden generar consultas">
-    <svg viewBox="0 0 400 160" aria-hidden="true"><path d="M70 35C215 35 150 80 255 80H334M70 125C215 125 150 80 255 80H334"/></svg>
-    <div><img src={media+"organico/contenido.webp"} alt="" loading="lazy"/>SEO</div>
-    <div><img src={media+"edicion/ads-configuramos.webp"} alt="" loading="lazy"/>Ads</div>
-    <div><img src={media+"organico/mensaje.webp"} alt="" loading="lazy"/>Consultas</div>
-   </div>
+   <Trend/>
   </div></section>
   <Advisor>
    <section className={a.questions+" "+x.faq} id="preguntas">
@@ -89,13 +84,17 @@ export default function Overview({url}:{url:string}){
      <div className={a.faqTitle+" "+x.faqHeading}><span className={a.tag}>Preguntas frecuentes</span><h2>Antes de elegir</h2>
       <p>¿Tenés otra pregunta?</p><a className={x.link} href="#contacto-servicio">Hablemos</a>
      </div>
+     <a className={a.guide+" "+x.guide} href={base+"/blog/seo/seo-o-google-ads-donde-invertir/"}>
+      <img src={media+"blog/elegir-canal-640.webp"} width="640" height="366" loading="lazy" alt=""/>
+      <span>Guía práctica</span><strong>SEO o Google Ads, ¿dónde invertir primero?</strong><b>Leer la guía</b>
+     </a>
      <div className={a.groups}>
      <fieldset className={x.topics} aria-label="Tema de las preguntas">
       <label><input type="radio" name="tema" defaultChecked/>Cómo elegir</label>
       <label><input type="radio" name="tema"/>Cómo empezar</label>
      </fieldset>
-     <div className={a.topic}>{faq.map(([q,text,href,label])=><details key={q} name="dudas">
-      <summary>{q}<span aria-hidden="true"/></summary><div><p>{text}</p><a className={x.link} href={href}>{label}</a></div>
+     <div className={a.topic}>{faq.map(([q,text,href,label],i)=><details key={q} name="dudas">
+      <summary>{q}<span aria-hidden="true"/></summary><div className={x.answer}><strong>{["Cómo aparecés","Primeros pasos","Costo por venta","Plazos","Trabajo en conjunto","Anuncios y resultados orgánicos","Presencia local","Resultados"][i]}</strong><p>{text}</p><a className={x.link} href={href}>{label}</a></div>
      </details>)}</div></div>
     </div>
    </section>

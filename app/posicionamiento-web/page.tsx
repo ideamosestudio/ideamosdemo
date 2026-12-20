@@ -9,7 +9,7 @@ const path="/posicionamiento-web/";
 const description="¿SEO o Google Ads? Compará tiempos, costos y ejemplos. Respondé tres preguntas y descubrí por dónde empezar para conseguir clientes en Google.";
 const image="/media/posicionamiento/social.webp";
 export const metadata=createPageMetadata({
- title:"Posicionamiento web en Argentina · SEO y Ads | Ideamos",
+ title:"Posicionamiento web, SEO y Google Ads en Argentina | Ideamos",
  description,path,image,imageAlt:"Una panadería y una bicicletería en Buenos Aires"
 });
 export default function Page(){
