@@ -14,11 +14,11 @@ const services=[
  benefits:["Anuncios para búsquedas de tu zona","Control del presupuesto diario","Medición del costo por consulta y venta"]}
 ];
 const rows=[
- ["Primeras señales","Gradual, suele llevar meses.","Rápido, puede traer visitas en días."],
- ["Inversión","Trabajo en tu web y sus contenidos.","Presupuesto para Google y honorarios."],
- ["Cada clic","Sin cargo de Google.","En búsqueda, el costo suele variar."],
- ["Si frenás","Podés mantener visibilidad.","Los anuncios dejan de verse."],
- ["Cuándo elegirlo","Para crecer a largo plazo.","Para captar demanda ahora."]
+ ["Plazos típicos","Meses","Días"],
+ ["Inversión","Mejoras en tu web","Anuncios y honorarios"],
+ ["Por clic","Google no cobra","Costo variable"],
+ ["Si frenás","Podés seguir visible","Se pausan los anuncios"],
+ ["Objetivo","Crecer a largo plazo","Captar demanda hoy"]
 ];
 const faq=[
  ["¿Qué diferencia hay entre SEO y Google Ads?","Con SEO mejoramos tu sitio para aparecer en los resultados orgánicos. Con Ads pagás por publicidad y elegís cuánto invertir. Una misma búsqueda puede mostrar ambos.","#comparar","Ver la búsqueda"],
@@ -44,10 +44,13 @@ export default function Overview({url}:{url:string}){
     <Street/>
    </div>
   </header>
+  <nav className={x.shortcuts} aria-label="En esta página">
+   <a href="#servicios">Servicios</a><a href="#orientacion"><span>Qué me conviene</span><span>Elegir</span></a><a href="#diferencias">Comparar</a><a href="#preguntas"><span>Preguntas</span><span>Dudas</span></a><a href="#contacto-servicio">Consultar</a>
+  </nav>
   <section className={x.paths} id="servicios"><div className={x.wrap}>
-   <span className={a.tag}>Servicios de Ideamos</span><h2>Dos formas de aparecer en Google</h2>
+   <span className={a.tag}>SEO y Google Ads</span><h2>Dos formas de aparecer en Google</h2>
    <div className={x.cards}>{services.map(item=><a className={x.card} key={item.href} href={item.href}>
-    <img loading="lazy" className={x.store} src={media+item.photo+"-"+item.size+".webp"} alt=""/>
+    <img loading="lazy" className={x.store} src={media+item.photo+"-"+item.size+".webp"} srcSet={media+item.photo+"-"+item.size+".webp "+item.size+"w, "+media+item.photo+(item.href===seo?".webp 1254w":"-1500.webp 1500w")} sizes="(max-width:760px) 90vw, 48vw" alt=""/>
     <div><img loading="lazy" className={x.icon} src={media+item.icon+".webp"} alt=""/>
      <h3>{item.title}</h3><p>{item.text}</p>
      <ul>{item.benefits.map(b=><li key={b}><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 10l5 5L17 5" fill="none" stroke="#ff944b" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.4"/></svg>{b}</li>)}</ul>
@@ -55,29 +58,31 @@ export default function Overview({url}:{url:string}){
     </div>
    </a>)}</div>
   </div></section>
+  <Advisor>
   <section id="comparar" className={x.compare}><div className={x.wrap}>
    <div className={x.split}>
     <div><span className={a.tag}>Simulación de búsqueda</span><h2>¿Cómo aparecer en Google?</h2>
-     <p>Con <strong>SEO</strong> mejoramos tu web para aparecer en los resultados orgánicos. Con <strong>Google Ads</strong> pagás por mostrar anuncios. A la publicidad en buscadores también se la conoce como SEM.</p>
-     <p id="google-maps"><strong>¿Y en Google Maps?</strong> Revisar tu perfil, horarios y zona de atención es parte del <a href={seo+"#gestion"}>SEO local</a>.</p>
+     <p>El <strong>SEO</strong> ayuda a que te encuentren sin pagar por cada clic. Con <strong>Google Ads</strong> pagás por publicidad en el buscador (SEM).</p>
+     <p id="google-maps"><strong>¿Y en Google Maps?</strong> Tu perfil, horarios y zona son parte del <a href={seo+"#gestion"}>SEO local</a>.</p>
     </div>
     <Search/>
    </div>
    <div id="diferencias" className={x.table}>
     <h2>¿SEO o Google Ads?</h2>
-    <table id="tabla-seo" aria-label="Diferencias entre SEO y Google Ads"><thead><tr><th scope="col">Qué comparar</th><th scope="col"><img loading="lazy" alt="" src={media+"organico/auditoria.webp"}/>SEO</th><th scope="col"><img loading="lazy" alt="" src={media+"edicion/ads-coins.webp"}/>Google Ads</th></tr></thead>
-     <tbody>{rows.map(([label,left,right])=><tr key={label}><th scope="row">{label}</th><td>{left}</td><td>{right}</td></tr>)}</tbody>
+    <table id="tabla-seo" aria-label="Diferencias entre SEO y Google Ads"><thead><tr><th scope="col">Criterio</th><th scope="col"><img loading="lazy" alt="" src={media+"organico/auditoria.webp"}/>SEO</th><th scope="col"><img loading="lazy" alt="" src={media+"edicion/ads-coins.webp"}/>Google Ads</th></tr></thead>
+     <tbody>{rows.map(([label,left,right],i)=><tr key={label}><th scope="row">{label}</th>
+      {[left,right].map((text,j)=><td key={text}>{text}{(i===0||i===3)&&<span className={x.indicator} aria-hidden="true" data-long={i===0?j===1:j===0}/>}</td>)}
+     </tr>)}</tbody>
     </table>
    </div>
   </div></section>
   <section className={x.both} id="combinados"><div className={x.wrap+" "+x.split}>
    <div><span className={a.tag}>Estrategia combinada</span><h2>¿Y si usamos los dos?</h2>
-    <p>Podés atraer visitas con anuncios mientras trabajamos el SEO. Si “desayunos a domicilio” genera pedidos, podemos crear una página con el menú, los precios y las zonas de entrega.</p>
-    <p>Pausá Ads en el ejemplo para ver qué pasa. Pagar publicidad no mejora tu posición orgánica.</p>
+    <p>Si el anuncio de desayunos genera pedidos, podemos crear una página con el menú y las zonas de entrega.</p>
+    <p>En Ideamos, SEO y desarrollo web trabajan juntos. Si algo dificulta los pedidos, podemos implementar las mejoras que acordemos con vos.</p>
    </div>
    <Trend/>
   </div></section>
-  <Advisor>
    <section className={a.questions+" "+x.faq} id="preguntas">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>
     <div className={a.faqGrid}>

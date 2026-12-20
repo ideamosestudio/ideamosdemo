@@ -7,11 +7,65 @@ import a from "../[servicio]/ads.module.css";
 import c from "../[servicio]/campaign.module.css";
 import x from "./overview.module.css";
 
+import {signal} from "../../lib/measurement";
+
+function track(action:string,detail:string){
+ if(new URLSearchParams(location.search).get("revision_interna")!=="1"){
+  signal("posicionamiento_"+action,{detalle:detail});
+ }
+}
+
+function useServices(){
+ useEffect(()=>{
+  const root=document.querySelector<HTMLElement>('main[data-service="posicionamiento"]');
+  if(!root)return;
+  function follow(e:MouseEvent){
+   const href=e.target instanceof Element?e.target.closest("a")?.getAttribute("href")?.split("#")[0]:null;
+   if(href===seo||href===ads)track("servicio",href===seo?"seo":"ads");
+  }
+  function light(e:PointerEvent){
+   if(e.pointerType!=="mouse"||!(e.target instanceof Element))return;
+   const card=e.target.closest<HTMLElement>("a."+x.card);
+   if(!card)return;
+   const rect=card.getBoundingClientRect();
+   card.style.setProperty("--px",100*(e.clientX-rect.left)/rect.width+"%");
+   card.style.setProperty("--py",100*(e.clientY-rect.top)/rect.height+"%");
+  }
+  root.addEventListener("click",follow);
+  root.addEventListener("pointermove",light);
+  return ()=>{root.removeEventListener("click",follow);root.removeEventListener("pointermove",light)};
+ },[]);
+}
+
+function Brand({kind}:{kind:number}){
+ return <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  {kind===0?<path d="M4 18C-3 12 7 1 14 4s9 9 6 14l-5-4H9Zm2-11 3 7m9-7-3 7M12 4v9"/>:kind===1?<><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 4-8 4 8H5l11-7 3 7-4-12h-3M7 8h4"/></>:<path d="M12 2v20M3 7l18 10M3 17 21 7M8 4l4 4 4-4M8 20l4-4 4 4M3 11l5-2-1-5M21 13l-5 2 1 5"/>}
+ </svg>
+}
+
+function MiniMap({place}:{place:number}){
+ return <span className={x.tile} data-place={place} aria-hidden="true">
+  <svg width="100%" height="100%" viewBox="0 0 160 82" preserveAspectRatio="xMidYMid slice">
+   <rect width="160" height="82" fill="#f3eadb"/>
+   <g transform={"rotate("+[7,-12,17][place]+" 80 41)"}>
+    <path d="M-10 5h42v28h-42zM110 57h34v33h-34z" fill="#aed6b7"/>
+    <path d="M-20 40H180M-10 3H180M-10 70H180M35-20V100M80-20V100M124-20V100" stroke="#fff" strokeWidth="5"/>
+    {Array.from({length:12},(_,i)=><g key={i} transform={"translate("+(40+(i%6)*14)+" "+(i<6?14:53)+")"}>
+     <path d="M0 0 4-5h8v10l-4 5H0z" fill="#c9b7a1"/>
+     <path d="M0 0 4-5h8L8 0" fill="#fffdfa"/><path d="M8 0 12-5V5l-4 5" fill="#957e68"/>
+    </g>)}
+    <path d="M-15 94 170-8" stroke="#fff" strokeWidth="11"/><path d="M-15 94 170-8" stroke="#ffc375" strokeWidth="6"/>
+   </g>
+  </svg><i className={x.pin}/>
+ </span>
+}
+
 function Lens(){
  return <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
 }
 const examples=[["Google Ads","Desayunos a domicilio"],["Resultado orgánico","Arreglo de bicicletas"],["Google Maps","Panadería cerca de mí"]];
 export function Street(){
+ useServices();
  const [frame,next]=useState(0),[paused,pause]=useState(true);
  useEffect(()=>{
   const preference=matchMedia("(prefers-reduced-motion: reduce)");
@@ -41,55 +95,78 @@ const cases=[
 export function Search(){
  const [chosen,pick]=useState(0),[scenario,change]=useState(0);
  const sample=cases[scenario];
+ const [journey,start]=useState(0);
+ function choose(i:number){
+  pick(i);start(n=>n+1);
+  track("simulador",["anuncio","organico","maps"][i]);
+ }
  const notes=[
   "Anuncio. "+sample.name+" participa en una subasta. En este ejemplo paga cuando alguien hace clic.",
   "SEO. Google considera que la página de "+sample.organic+" responde a la búsqueda. El clic orgánico no se paga.",
   "Maps. Google puede mostrar a "+sample.local+" según la búsqueda, la distancia y la popularidad del negocio."
  ];
  return <div className={x.finder}>
-  <div className={x.tabs} role="group" aria-label="Elegí una búsqueda">{cases.map(({tab},i)=><button key={tab} aria-pressed={scenario===i} onClick={()=>change(i)}>{tab}</button>)}</div>
+  <div className={x.tabs} role="group" aria-label="Elegí una búsqueda">{cases.map(({tab},i)=><button key={tab} aria-pressed={scenario===i} onClick={()=>{change(i);start(0);track("simulador",["panaderia","bicicletas","climatizacion"][i])}}>{tab}</button>)}</div>
   <div className={x.browser}>
+   <div className={x.address}><i aria-hidden="true"/>buscador.example · Simulación</div>
    <div><Lens/><span key={scenario} className={x.query}>{sample.query}</span></div>
    {[[sample.name,sample.url,sample.title,sample.copy],[sample.organic,sample.domain,sample.headline,sample.info]].map(([name,url,title,body],i)=>
-    <button key={i} aria-pressed={chosen===i} onClick={()=>pick(i)}>
-     <small><i aria-hidden="true">{name[0]}</i>{i?"Orgánico":"Patrocinado"} · {url}.example</small><strong>{title}</strong>{body}
+    <button key={i} aria-pressed={chosen===i} onClick={()=>choose(i)}>
+     <small><i aria-hidden="true"><Brand kind={scenario}/></i>{i?"Orgánico":"Patrocinado"} · {url}.example</small><strong>{title}</strong><span>{body}</span>
+     {i===0&&<img key={name} src={media+"posicionamiento/busqueda-"+scenario+".webp"} width="82" height="68" alt="" loading="lazy"/>}
     </button>)}
-   <button className={x.map} aria-pressed={chosen===2} onClick={()=>pick(2)}>
-    <span className={x.tile} data-place={scenario} aria-hidden="true"><i className={x.pin}/></span>
+   <button className={x.map} aria-pressed={chosen===2} onClick={()=>choose(2)}>
+    <MiniMap place={scenario}/>
     <small>Maps · {sample.place}</small><strong>{sample.local}</strong>{sample.street}
    </button>
-   <aside aria-live="polite"><div key={scenario+"-"+chosen}>{notes[chosen]}</div></aside>
+   <aside aria-live="polite"><div key={scenario+"-"+chosen}>{notes[chosen]}</div>
+    <div key={journey} className={x.route} data-started={journey>0}>
+     <span>Búsqueda</span><span>{["Anuncio","Web","Mapa"][chosen]}</span><span>{["Pedido","Turno","Presupuesto"][scenario]}</span>
+    </div>
+   </aside>
   </div>
  </div>
 }
 
 const months=["Ene","Feb","Mar","Abr","May","Jun"];
-const traffic=[10,20,40,50,70,90];
+const traffic=[10,30,25,55,75,70];
+const monthlyAds=[60,50,70,60,50,65];
+const names=["Enero","Febrero","Marzo","Abril","Mayo","Junio"];
 export function Trend(){
  const [organic,show]=useState(true),[paid,advertise]=useState(true),[pause,stop]=useState(false);
+ const [month,inspect]=useState(5);
+ function pauseAds(){
+  const next=paid&&!pause;
+  advertise(true);stop(next);inspect(next?3:5);
+  track("grafico",next?"pausar":"activar");
+ }
  const natural=traffic.map(n=>organic?n:0);
- const sponsored=traffic.map((_,i)=>paid&&(!pause||i<3)?60:0);
+ const sponsored=monthlyAds.map((n,i)=>paid&&(!pause||i<3)?n:0);
  const total=natural.map((n,i)=>n+sponsored[i]);
  const points=(values:number[])=>values.map((v,i)=>(38+i*70)+","+(180-v)).join(" ");
  return <div className={x.chart} data-paused={pause}>
   <small>Visitas por mes · Ejemplo ficticio</small>
   <div className={x.legend}>
-   <button aria-pressed={organic} onClick={()=>show(!organic)} disabled={organic&&!paid}>SEO</button>
-   <button aria-pressed={paid} onClick={()=>{advertise(!paid);stop(false)}} disabled={paid&&!organic}>Ads</button>
+   <button aria-pressed={organic} onClick={()=>{show(!organic);track("grafico",organic?"ocultar_seo":"ver_seo")}} disabled={organic&&!paid}>SEO</button>
+   <button aria-pressed={paid} onClick={()=>{advertise(!paid);stop(false);track("grafico",paid?"ocultar_ads":"ver_ads")}} disabled={paid&&!organic}>Ads</button>
    {organic&&paid&&<span>Total</span>}
   </div>
-  <svg viewBox="0 0 414 213" role="img" aria-label={months.map((m,i)=>m+" "+total[i]+" visitas").join(", ")}>
+  <div className={x.plot}><svg viewBox="0 0 414 213" role="img" aria-label={months.map((m,i)=>m+" "+total[i]+" visitas").join(", ")}>
    {[0,50,100,150].map(n=><g key={n}><text x="27" y={185-n} textAnchor="end">{n}</text><path d={"M38 "+(180-n)+"h350"} stroke="#ffffff30"/></g>)}
-   {months.map((m,i)=><text x={38+i*70} y="206" key={m} textAnchor="middle">{m}</text>)}
+   <path d={"M"+(38+month*70)+" 20v165"} stroke="#ffffff80" strokeDasharray="3 4"/>
    {paid&&pause&&<rect x="213" y="20" width="175" height="160" fill="#ff771718"/>}
    {[natural,sponsored,total].map((values,i)=>(i===0?organic:i===1?paid:organic&&paid)&&
     <g key={i} stroke={["#fff1d9","#ff883e","#84dfd0"][i]}>
      <polyline points={points(values)} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={i===2?"7 6":undefined} fill="none"/>
-     {values.map((n,j)=><circle key={j} cx={38+j*70} cy={180-n} r="4" fill="#211c18" strokeWidth="2.5"/>)}
+     {values.map((n,j)=><circle key={j} cx={38+j*70} cy={180-n} r={j===month?6:4} fill="#211c18" strokeWidth="2.5"/>)}
     </g>)}
   </svg>
-  <div className={x.reading} aria-live="polite"><b>Junio · {total[5]} visitas</b>{natural[5]} de SEO y {sponsored[5]} de Ads</div>
-  <button className={x.pause} onClick={()=>{advertise(true);stop(paid?!pause:false)}}>{!paid?"Activar Ads":pause?"Reanudar Ads":"Pausar Ads desde abril"}</button>
+  <div className={x.months}>{months.map((m,i)=><button key={m} aria-label={names[i]} aria-pressed={month===i} onClick={()=>{inspect(i);track("grafico","mes_"+m)}}>{m}</button>)}</div>
+  </div>
+  <div className={x.reading} aria-live="polite"><b>{names[month]} · {total[month]} visitas</b>{natural[month]} de SEO y {sponsored[month]} de Ads
+   {pause&&<small>Ads en pausa desde abril. {organic?"En este ejemplo siguen llegando visitas orgánicas.":"Solo estás viendo las visitas pagas."}</small>}
+  </div>
+  <button className={x.pause} onClick={pauseAds}>{!paid?"Activar Ads":pause?"Reanudar Ads":"Pausar Ads desde abril"}</button>
  </div>
 }
 const questions=[
@@ -133,12 +210,21 @@ export function Advisor({children}:{children:ReactNode}){
    panel.scrollIntoView({block:"start",behavior:"instant"});
   }
  },[step]);
+ const recommendation=answers.length===3?["ads","seo","ambos","asesoria"][recommend(answers)]:"sin_recomendacion";
+ useEffect(()=>{
+  const form=dialog.current;
+  const complete=()=>track("email_enviado",recommendation);
+  form?.addEventListener("lead-finished",complete);
+  return ()=>form?.removeEventListener("lead-finished",complete);
+ },[recommendation]);
  function update(values:number[]){
+  if(values.length===3)track(editing===null?"recomendacion":"recomendacion_editada",["ads","seo","ambos","asesoria"][recommend(values)]);
   select(null);set(values);
   edit(values.length===3?[...values.map((v,i)=>["Plazo","Situación","Inversión"][i]+": "+questions[i][1][v]),"Sugerencia: "+advice[recommend(values)][0]].join("\n"):"");
   heading.current?.focus({preventScroll:true});
  }
  function respond(i:number){
+  if(answers.length===0)track("inicio","recomendador");
   if(editing===null)update([...answers,i]);
   else update(answers.map((v,j)=>j===editing?i:v));
  }
@@ -146,7 +232,7 @@ export function Advisor({children}:{children:ReactNode}){
  return <>
   <section id="orientacion" className={x.quiz}>
    <div className={x.wrap+" "+x.split}>
-    <div><span className={a.tag}>Recomendación en 3 pasos</span><h2>¿Qué le conviene a tu negocio?</h2><p>Contanos tu situación y te sugerimos por dónde empezar.</p></div>
+    <div><span className={a.tag}>Recomendación en 3 pasos</span><h2>¿Qué le conviene a tu negocio?</h2><p>Respondé tres preguntas para saber por dónde empezar.</p></div>
     <div className={x.box} data-result={step===3}>
      <progress value={answers.length} max="3" aria-label="Respuestas completas"/>
      <div><small>{step===3?"Nuestra sugerencia":"Pregunta "+(step+1)+" de 3"}</small>
@@ -170,13 +256,13 @@ export function Advisor({children}:{children:ReactNode}){
    <div className={x.wrap+" "+x.split}>
     <div className={x.invite}>
      <h2>Hablemos de tu negocio. <em>Encontremos tu estrategia.</em></h2>
-     <p>Contanos qué vendés, dónde trabajás y qué querés conseguir. Te ayudamos a decidir si empezar con SEO, Google Ads o ambos.</p>
+     <p>Contanos qué vendés y en qué zona querés conseguir clientes.</p>
     </div>
     <div className={c.contact+" "+x.form} id="propuesta">
      <label>Tu web <small>(opcional)</small><input value={web} onChange={e=>site(e.target.value)} maxLength={160} inputMode="url" autoCapitalize="none" placeholder="www.tunegocio.com.ar"/></label>
      <label>Qué ofrecés y dónde <small>(opcional)</small><input value={offer} onChange={e=>describe(e.target.value)} maxLength={220} placeholder="Ej. Desayunos en Palermo"/></label>
      {answers.length===3&&<label>Tu recomendación <small>(podés editarla)</small><textarea value={note} onChange={e=>edit(e.target.value)} maxLength={500} rows={4}/></label>}
-     <div className={c.channels}><a className={x.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar por WhatsApp</a>
+     <div className={c.channels}><a className={x.cta} onClick={()=>track("whatsapp_clic",recommendation)} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar por WhatsApp</a>
       <button className={c.emailLink} aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}>Consultar por email</button>
      </div>
      <dialog className={c.emailBox} ref={dialog} aria-labelledby="email-title" data-lenis-prevent="">
