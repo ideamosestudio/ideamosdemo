@@ -706,7 +706,7 @@ test("las siete demos ofrecen una propuesta, una comparación y evidencia accesi
     } else assert.match(brief,seo?/Consultar por WhatsApp/:ads?/Quiero una propuesta por WhatsApp/:/Ver mensaje antes de abrir WhatsApp/);
     assert.match(main,ads?/Desde el segundo mes.*Calculadora de inversión/s:/Inversión y plazos/);
     if(file.includes("para-medicos")) assert.doesNotMatch(main,/carrusel de logos/);
-    else if(seo) assert.match(main,/Auditoría puntual.*Plan mensual.*Ventas confirmadas/s);
+    else if(seo) assert.match(main,/Auditoría puntual.*Plan mensual.*consultas estimadas.*Ventas/s);
     else if(!ads) assert.match(main,/carrusel de logos/);
     if(!/^(agencia-google-ads|agencia-posicionamiento-seo|automatizacion-de-procesos-con-ia)/.test(file))assert.match(main,/Testimonio de /);
     assert.match(brief,ads||seo?/Consultar por email/:/Prefiero consultar por email/);
@@ -847,7 +847,8 @@ test("el estudio aparece solo en las páginas nuevas y sus imágenes están disp
     assert.equal((html.match(/id="propuesta-inicial"/g)??[]).length,1,path);
     assert.match(html,topic==="ads"?/Pedir presupuesto/:/Armar mi presupuesto/);
   }
-  assert.equal(topics.size,45);
+  assert.equal(topics.has("seo"),false,"SEO usa el contacto integrado");
+  assert.equal(topics.size,44);
   for(const [,id] of Object.values(projects)){
     for(const size of ["thumb","thumbLarge"])await access(new URL("portfolio/assets/"+size+"-"+id+".webp",out));
   }

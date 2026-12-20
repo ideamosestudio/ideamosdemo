@@ -23,8 +23,8 @@
 .seo.seo .row{display:flex;align-items:center;gap:6%;padding:23px 0;border-top:var(--line)}
 .row img{width:18%;height:auto;filter:drop-shadow(0 10px 6px #8b530e25)}
 .seo.seo .row p{margin-top:6px;font-size:16px}
-.results,.calc>div,.chart{overflow:hidden;background:#fff;border-radius:24px;box-shadow:0 28px 55px -31px #4c23074a,0 3px 14px #74360009;border:1px solid #d8c1aa66}
-.results>div,.calc>div,.chart,.answer,.compare,.scope{padding:clamp(24px,3vw,46px)}
+.results,.calc>div{overflow:hidden;background:#fff;border-radius:24px;box-shadow:0 28px 55px -31px #4c23074a,0 3px 14px #74360009;border:1px solid #d8c1aa66}
+.results>div,.calc>div,.answer,.compare,.scope{padding:clamp(24px,3vw,46px)}
 .query{display:flex;gap:12px;align-items:center;background:#f9f6f1;border:var(--line);padding:15px 22px;border-radius:40px;margin:24px 0 10px;font-size:16px}
 .query svg{color:var(--rust);flex:none}
 .seo.seo .results button{width:100%;background:none;border:0;border-bottom:var(--line);display:grid;gap:4px;padding:17px 34px 17px 0;position:relative;text-align:left;color:#214995;font:600 19px/1.3 Arial}
@@ -35,14 +35,14 @@
 .results>div:last-child,.scope,.seo.seo .total,.guide{background:radial-gradient(ellipse at 95% 110%,#623015,transparent 65%),var(--night);color:white}
 .results>div:last-child{min-height:210px}
 .results strong,.tip strong,.scope dt,.compare strong,.guide strong{display:block;font:800 23px/1.16 var(--face);letter-spacing:-.02em}
-.results strong,.scope span,.chart b,.total strong,.report span:first-child,.guide span{color:#ff934b}
-.seo.seo :is(.results,.total,.report,.end) p{color:#e6e1dd}
+.results strong,.scope span,.total strong,.guide span{color:#ff934b}
+.seo.seo :is(.results,.total,.end) p{color:#e6e1dd}
 .seo .town{background:linear-gradient(#e1eaef,#f4f7fa);color:#132628}
 .town .split{grid-template-columns:56% 39%;gap:5%}
 .street{position:relative;margin:0 -8%;isolation:isolate}
 .street img{width:100%;height:auto;display:block;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 58% 54%,black 78%,transparent 100%)}
 .street svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fa650b;stroke-width:3;stroke-linecap:round}
-.status,.chart span{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.status{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .seo.seo .status button,.seo.seo .geo a,.seo.seo .scope a{padding:0;border:none;color:var(--rust);background:none;text-decoration:underline;text-underline-offset:5px}
 .seo.seo .scope a{color:#ffb47c;margin-top:14px}
 .seo.seo .edit{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;text-align:left;font:16px/1.4 Arial;background:none;border:0;border-bottom:var(--line);padding:20px 0}
@@ -74,18 +74,6 @@
 .total output{font:800 clamp(24px,2.4vw,32px)/1.15 var(--face);overflow-wrap:anywhere;max-width:100%}
 .total strong{font-size:clamp(46px,5.8vw,92px);letter-spacing:-.05em}
 .seo.seo .total a{padding:17px 24px;color:#17130f;background:var(--fire);border-radius:40px}
-.report{color:white;background:radial-gradient(ellipse at 12% 100%,#502413,transparent 55%),#151414}
-.seo.seo .report h3{margin-top:34px;color:#ffac71}
-.seo.seo .report h2,.seo.seo .chart span{color:white}
-.chart{background:#ffffff08;border-color:#fff2}
-.chart .tabs{margin-bottom:22px;border-color:#fff3}
-.seo.seo .chart button{color:#ddd;font-size:16px}
-.seo.seo .chart button:is([aria-pressed=true],:hover){color:#ff9f61}
-.chart div>span{font:16px/1.4 Arial;margin-top:15px}
-.chart b{font:800 22px var(--face)}
-.chart i{display:block;height:8px;background:#fff2;border-radius:8px;margin-top:6px}
-.chart i i{background:linear-gradient(90deg,#ff6410,#ffab65)}
-.chart small{display:block;margin-top:24px;color:#dfd5d0;line-height:1.4}
 .seo.seo .geo a{margin-top:18px}
 .answer{position:relative;background:#ffffffba;border:var(--line);border-radius:24px;margin-top:36px;box-shadow:0 22px 42px -33px #913d0966}
 .answer img{width:108px;height:auto;position:absolute;right:6%;top:-56px;filter:drop-shadow(0 12px 10px #74370834)}
@@ -102,8 +90,7 @@
 .brief{font-size:16px;overflow-wrap:anywhere}
 .brief input{background:white;color:#181512;display:block;width:100%;padding:14px;border-radius:10px;font:16px Arial;margin:6px 0 16px}
 @media(prefers-reduced-motion:no-preference){
- .chart i i{transition:width .6s}
- .seo [data-lit] h2,.seo [data-lit] .row,.calc[data-lit]>div,.chart b,.areas .split{animation:enter .55s ease-out backwards}
+ .seo [data-lit] h2,.seo [data-lit] .row,.calc[data-lit]>div,.areas .split{animation:enter .55s ease-out backwards}
  .seo .row:nth-of-type(2),.calc[data-lit]>div+div{animation-delay:.1s}
  .seo .row:nth-of-type(3){animation-delay:.2s}
  .row img,.guide,.edit i{transition:transform .3s}
@@ -120,7 +107,6 @@
  .split,.town .split,.scope,.calc{grid-template-columns:minmax(0,1fr);gap:32px}
  .wrap,.split{width:min(89%,660px)}
  .tabs{display:grid;grid-template-columns:repeat(3,1fr)}
- .chart .tabs{grid-template-columns:1fr 1fr}
  .seo.seo .tabs button{font-size:15px}
  .areas .split{min-height:0}
  .street{margin:0 -5%}
@@ -147,23 +133,12 @@
  .seo.seo .tabs button{font-size:14px}
  .seo.seo .end nav a{font-size:14px}
  .seo.seo .end p{font-size:16px}
- .seo.seo .chart span{font-size:15px}
 }
 .seo .total strong{display:block;line-height:1.12}
 .seo.seo .scope{padding:clamp(24px,3vw,46px);background:radial-gradient(ellipse at 0 125%,#733316,transparent 52%),#191715;color:white}
 .seo.seo .scope h3{color:white}
 .seo .scope dd{color:#f3ebe2}
-.seo.seo .estimate>button{background:var(--fire);color:#161412;padding:16px 22px;border-radius:28px;font:600 12px/1.4 "Poppins CTA",Arial;text-transform:uppercase;letter-spacing:.6px;border:0}
-.estimate dialog{background:var(--light);color:#191713;width:min(92%,510px);border:0;border-radius:24px;padding:clamp(24px,4vw,42px);max-height:90dvh;margin:auto;box-shadow:0 25px 80px #0006}
-.estimate dialog::backdrop{background:#0f0c09b8}
-.seo.seo .estimate dialog h3{margin:20px 0;color:#171411}
-.seo.seo .estimate dialog p{color:#39342e;margin-bottom:20px}
-.seo.seo .estimate dialog button{border:0;background:none;padding:0;color:#171411}
-.seo.seo .estimate .option{display:flex;justify-content:space-between;width:100%;text-align:left;padding:18px 0;border-bottom:var(--line)}
-.seo.seo .estimate .option:hover{color:var(--rust)}
-.seo.seo .estimate .back{margin-top:20px;color:var(--rust)}
-.estimate progress{accent-color:#f7711a;width:100%;height:8px}
-.seo .row,.seo .scope,.seo .chart,.seo .compare,.seo .brief{overflow-wrap:anywhere}
+.seo .row,.seo .scope,.seo .compare,.seo .brief{overflow-wrap:anywhere}
 .seo.seo .end dialog p{overflow-wrap:anywhere}
 .seo .results button small,.seo .edit span,.seo .compare small,.seo .calc output,.seo .calc output p,.seo .scope :is(h3,dt,dd),.seo .end :is(h2,h3,p,span,em){text-align:left!important}
 @media(max-width:960px){
@@ -175,9 +150,6 @@
 }
 :global(body):has(.seo dialog[open]) :global(.floating-whatsapp){display:none!important}
 :global(body):has(.seo) :global(header.nav.nav-black){box-shadow:0 6px 21px #10090021!important}
-.seo.seo .chart b span{display:inline;margin:0;font:inherit;color:inherit}
-.seo .estimate .status button{white-space:nowrap}
-.seo .estimate h3:focus-visible{outline:none}
 .seo.seo .edit span{display:block;text-align:left!important;font:16px/1.4 Arial!important}
 .seo.seo .edit b{font:800 19px/1.4 var(--face);text-align:left!important}
 .seo.seo .calc label,.seo.seo .results button small,.seo.seo .scope dt,.seo.seo .scope dd,.seo.seo .compare small,.seo.seo .compare strong{text-align:left!important}
@@ -272,4 +244,103 @@
  .seo.seo .switches button{font-size:14px}
  .seo.seo .sample,.seo.seo .exchange{text-align:left}
  .seo.seo .network span{font-size:13px}
+}
+
+/* Una búsqueda, desde la vidriera hasta el taller */
+.seo.seo header h1+p{font:400 clamp(17px,1.4vw,21px)/1.5 Arial;color:#f3ede8;max-width:43ch}
+.seo header [data-stop]{position:relative;overflow:hidden}
+.timeline{position:absolute;bottom:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#ff6110,#ffbc73);transform-origin:left;display:none}
+.seo.seo .start{background:linear-gradient(#fffcf7 45%,#e1eaef);padding-bottom:28px}
+.seo.seo .town{padding-top:32px;background:linear-gradient(#e1eaef 40%,#fffcf7)}
+.seo.seo .town .split{border-top:1px solid #657b832e;padding-top:clamp(32px,4vw,60px)}
+.scene{display:block;width:100%;height:80px;margin-top:14px}
+.sampleLine,.network{margin:12px 0;padding-bottom:12px}
+.seo.seo .scope{gap:28px 5%;background:radial-gradient(ellipse at 10% 120%,#5e2a11,transparent 65%),#181615;box-shadow:0 28px 50px -34px #4c240f80}
+.scope dl>div{border-top:2px solid #ff8739;padding-top:16px}
+.seo.seo .scope dt{font-size:22px;color:#ffac70}
+.offer{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #fff3;padding-top:22px}
+.seo.seo .offer p{font-size:16px;color:#f4eae2;margin:0}
+.seo.seo .scope .offer a,.seo.seo .total a{display:inline-flex;align-items:center;justify-content:center;gap:10px;max-width:100%;padding:16px 21px;margin:0;background:#ff8b3f;color:#16120f;border-radius:36px;text-decoration:none;text-align:center}
+.offer a,.total a{flex:none}
+.offer svg,.total svg{flex:none}
+.seo.seo .scope .offer a:hover,.seo.seo .total a:hover{background:#ffb574}
+.seo.seo .geo{background:radial-gradient(ellipse at 85% 30%,#51301e,transparent 52%),#141312;color:white}
+.seo.seo .geo h2{color:#fff;font-size:clamp(32px,3.1vw,52px);text-wrap:balance}
+.seo.seo .geo :is(a,[class*="tag"]){color:#ffa86b}
+.seo.seo .geo .split>div:first-child p{color:#eee5de}
+.seo .answer{color:#24201d;background:#fffaf5;box-shadow:0 24px 52px -20px #0009}
+.seo.seo .answer h3{font-size:clamp(20px,1.7vw,26px);line-height:1.25;color:#29221d;text-align:left!important}
+.seo.seo .exchange p{text-align:left!important;color:#51463d}
+.seo.seo .exchange .reply:last-child{background:#ffe8d6;padding:16px;border-radius:4px 18px 18px;font:600 17px/1.45 Arial}
+.reader{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.seo.seo .flow svg{right:-10px}
+.seo.seo .flow b{overflow-wrap:anywhere;padding-right:6px}
+@media(prefers-reduced-motion:no-preference){
+ .timeline{display:block;animation:progress 14s linear infinite}
+ [data-stop=true] .timeline{animation-play-state:paused}
+ @keyframes progress{from{transform:scaleX(0)}}
+ .scene path[pathLength]{animation:draw .6s ease-out backwards}
+ @keyframes draw{from{stroke-dasharray:0 1}to{stroke-dasharray:1 0}}
+ .scene g,.scene circle,.flow>span{animation:enter .42s ease-out backwards}
+ .flow>span:nth-child(2){animation-delay:.09s}
+ .flow>span:nth-child(3){animation-delay:.18s}
+ .flow>span:nth-child(4){animation-delay:.27s}
+ [data-lit] .reply span[aria-hidden]{animation:typeIn .12s backwards}
+ @keyframes typeIn{from{opacity:0}}
+ .ride>g>g{animation:pedal .65s ease-in-out}
+ @keyframes pedal{50%{translate:0 -1px}}
+ .seo [data-lit] .row:nth-of-type(2){animation-delay:.1s}
+ .seo [data-lit] .row:nth-of-type(3){animation-delay:.2s}
+}
+@media(max-width:960px){
+ .seo.seo .offer{flex-direction:column;align-items:start}
+ .seo.seo .offer p{text-align:left!important}
+ .seo.seo .scope{gap:20px}
+ .seo.seo .end h2{font-size:clamp(26px,7.1vw,41px)}
+ .seo.seo .geo h2{font-size:clamp(28px,7vw,38px)}
+}
+@media(max-width:700px){
+ .seo.seo{--ads-space:40px}
+ .seo.seo header h1+p{font-size:16px;max-width:34ch}
+ .seo.seo header a{letter-spacing:.6px}
+ .seo.seo .start,.seo.seo .town{padding-block:28px}
+ .seo.seo .start{padding-bottom:0}
+ .seo.seo .row{padding:15px 0;gap:12px}
+ .row img{width:17%}
+ .seo.seo .row p{line-height:1.4}
+ .seo.seo .split{gap:20px}
+ .seo.seo .town .mapPanel{margin-bottom:8px}
+ .seo.seo .town .edit{padding-block:11px}
+ .seo.seo .town .split{padding-top:24px}
+ .seo.seo .areas .tabs{margin-bottom:20px}
+ .seo.seo .areas .tabs img{width:54px}
+ .seo.seo .areas .tabs button{padding:9px 0}
+ .seo.seo section[id=gestion] ol{--art:62px}
+ .seo.seo section[id=gestion] li{padding-block:12px;line-height:1.4;gap:14px}
+ .seo.seo section[id=gestion] li strong{font-size:20px;margin:0 0 4px}
+ .seo.seo .scope{margin-top:22px;padding:22px}
+ .seo.seo .scope h3{font-size:27px}
+ .seo.seo .scope dt{font-size:20px}
+ .seo.seo .calc{gap:16px;margin-top:22px}
+ .seo.seo .calc label{padding-block:10px}
+ .seo.seo .calc>div,.seo.seo .results>div,.seo.seo .preview,.seo.seo .answer{padding:20px}
+ .seo.seo .total{gap:20px}
+ .seo.seo .answer h3{margin:18px 0!important}
+ .seo.seo .doubt summary{font-size:16px;line-height:1.3}
+}
+:global(#site-root) .seo .town button.edit span{font:400 16px/1.4 Arial!important;text-align:left!important}
+:global(#site-root) .seo .town button.edit b{display:block;text-align:left!important;font:800 18px/1.3 var(--face)!important}
+:global(#site-root) .seo .calc .status h3,:global(#site-root) .seo .answer .exchange p,:global(#site-root) .seo .answer h3,:global(#site-root) .seo .calc .total output p{ text-align:left!important}
+:global(#site-root) .seo .answer .exchange small{text-align:left!important}
+.seo.seo .answer .kicker{max-width:calc(100% - 56px)}
+.seo.seo .calc .total .flow b{font-size:clamp(18px,1.5vw,25px)}
+@media(max-width:700px){
+ :global(#site-root) main.seo section[id=prueba] h2{font-size:clamp(28px,7.5vw,38px);text-wrap:balance;margin:14px auto 16px}
+ :global(#site-root) main.seo .doubt summary{padding-block:13px;min-height:56px;line-height:1.28}
+ .seo .calc .total .flow{margin:16px 0;gap:16px 24px;padding-block:16px}
+ .seo .calc .total .flow svg{right:-16px}
+ .seo.seo .calc .total output p{font-size:16px;line-height:1.45}
+ .seo.seo .calc .total a,.seo.seo .scope .offer a{letter-spacing:.5px;width:100%;padding:15px 12px}
+ .seo.seo .answer .kicker{letter-spacing:.7px}
+ .seo.seo .answer img{top:-44px;right:3%}
 }

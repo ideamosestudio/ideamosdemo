@@ -5,8 +5,8 @@ import { createPageMetadata } from "../../lib/seo";
 import "./posicionamiento.css";
 
 export const metadata = createPageMetadata({
-  title: "Posicionamiento web SEO y Google Ads | Ideamos",
-  description: "Posicionamiento web para empresas con SEO, Google Ads y Google Maps. Conocé las diferencias, cómo medimos resultados y consultá por tu estrategia.",
+  title: "Posicionamiento web con SEO, Google Ads o Maps | Ideamos",
+  description: "Compará SEO, Google Ads y Google Maps. Conocé cómo funciona cada opción, cuándo conviene usarla y qué resultados medir en tu negocio.",
   path: "/posicionamiento-web/",
 });
 

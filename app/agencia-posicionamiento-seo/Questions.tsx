@@ -5,7 +5,7 @@ const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
 const links=[
  ["Presupuesto","M3 4h18v16H3ZM3 9h18m-6 7h3","#contacto-servicio","Consultar por mi web"],
  ["Plazos","M12 3a9 9 0 1 0 .01 18A9 9 0 0 0 12 3m0 4v5l4 2","#gestion","Conocer las etapas"],
- ["Posiciones","M12 2 3 6q0 12 9 16 9-4 9-16ZM8 11l3 3 5-6","#informe","Ver qué medimos"],
+ ["Posiciones","M12 2 3 6q0 12 9 16 9-4 9-16ZM8 11l3 3 5-6","#prueba","Ver cómo estimar consultas"],
  ["Canales","M3 7h17l-4-4M21 17H4l4 4",base+"/posicionamiento-web/","Comparar SEO y publicidad"],
  ["Sitio actual","M3 4h18v16H3ZM3 9h18M6 6.5h2","#areas","Explorar las mejoras"],
  ["Alcance","M4 4h16v16H4ZM7 9l2 2 3-4m2 3h3M7 15h10","#inversion","Ver qué incluye"],

@@ -40,6 +40,45 @@ const previews=[
  ["Directorio de la marca","Distribuidor","Sin referencia","Ficha oficial enlazada"],
  ["Información para asistentes","¿Incluyen embalaje?","Sin especificar","Sí, dentro de CABA"]
 ];
+function Illustration({index,active}:{index:number;active:boolean}){
+ const ink=active?"#eb6215":"#8d837b";
+ return <svg className={x.scene} viewBox="0 0 300 74" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" stroke="#392b23">
+  {index===0&&<>
+   <path d="M54 38H245" stroke="#ddd5ca" strokeDasharray="4 6"/>
+   <path d={active?"M54 38H245":"M54 38H150"} stroke={ink} pathLength="1"/>
+   {[54,150,245].map(cx=><g key={cx}><rect x={cx-18} y="18" width="36" height="40" rx="6" fill="white"/><path d={`M${cx-10} 29h20m-20 9h12m-12 9h7`}/></g>)}
+   <circle cx="261" cy="54" r="12" fill={ink} stroke="white"/><path d={active?"M255 54l4 4 8-9":"M256 54h10"} stroke="white"/>
+  </>}
+  {index===1&&<>
+   <rect x="27" y="6" width="246" height="62" rx="8" fill="white" stroke="#ebdece"/>
+   <circle cx="47" cy="21" r="6" fill={ink} stroke="none"/>
+   <path d="M62 21h61M42 53h177" stroke="#cfc6bd" strokeWidth="5"/>
+   <path d={active?"M42 37H206":"M42 37H98"} pathLength="1" stroke="#2058a3" strokeWidth="7"/>
+   {active&&<path d="m220 34 8 28 5-10 11-4z" fill={ink}/>}
+  </>}
+  {index===2&&<>
+   <rect width="300" height="74" rx="10" fill="#eae6dd" stroke="none"/>
+   <path d="M9 57 290 15M30 0l13 74M120 0l15 74M213 0l15 74M45 0l131 74M218 74l70-50" stroke="white" strokeWidth="7"/>
+   <path d="M58 49 129 39 126 24 175 49" pathLength="1" stroke={ink} strokeWidth="4" strokeDasharray={active?"1":".05 .05"}/>
+   {active&&<g><path d="M175 49Q145 16 175 7Q205 16 175 49" fill={ink} stroke="white"/><circle cx="175" cy="21" r="5" fill="white" stroke="none"/></g>}
+  </>}
+  {index===3&&<>
+   <path d="M61 25 106 11 151 25 106 41Z" fill="#ffdbb4"/><path d="M61 25v24l45 15 45-15V25l-45 16Z" fill={ink}/><path d="M106 41v23M84 18l44 15v12"/>
+   <path d="M174 24h65m-65 10h40" stroke="#c8bdb2" strokeWidth="5"/>
+   {active&&[180,204,228].map((cx,i)=><circle key={cx} cx={cx} cy="52" r="8" fill={["#ead9bf","#475760",ink][i]} stroke="none"/>)}
+  </>}
+  {index===4&&<>
+   {[45,93,207,255].map((cx,i)=><g key={cx}><path d={`M150 37L${cx} ${i%2?55:18}`} pathLength="1" stroke={active?ink:"#ddd6cf"} strokeDasharray={active?"1":".06 .06"}/><circle cx={cx} cy={i%2?55:18} r="10" fill={active?"#ffdab8":"#eee"} stroke={active?ink:"#ddd"}/></g>)}
+   <circle cx="150" cy="37" r="21" fill="#27221f"/><path d={active?"M139 37l8 8 14-17":"M143 37h14"} stroke="white" strokeWidth="3"/>
+  </>}
+  {index===5&&<>
+   <path d="M35 9h115v30H60L44 49V39h-9Z" fill="#292624"/><path d="M51 24h80" stroke="white" strokeWidth="5"/>
+   <path d="M164 28h103v29h-8v10l-14-10h-81Z" stroke="none" fill={ink}/>
+   <path d={active?"M178 39h75m-75 9h44":"M178 42h5m6 0h5m6 0h5"} pathLength="1" stroke="white" strokeWidth="4"/>
+  </>}
+ </svg>
+}
+
 export function Preview({index,before,after}:{index:number;before:string;after:string}){
  const [improved,set]=useState(true);
  const [label,note,old,next]=previews[index];
@@ -49,6 +88,7 @@ export function Preview({index,before,after}:{index:number;before:string;after:s
   </div>
   <div className={x.sample} aria-live="polite" key={String(improved)}>
    <small>{label} · Ejemplo</small>
+   <Illustration index={index} active={improved}/>
    {index===0?<div className={x.network}>{[note,old,next].map((v,i)=><span key={v} data-off={i===2&&!improved}>{v}</span>)}</div>:
     <div className={x.sampleLine}>
      <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -61,7 +101,8 @@ export function Preview({index,before,after}:{index:number;before:string;after:s
 }
 
 export function AssistantExample(){
- const [full,set]=useState(true);
+ const [full,set]=useState(false);
+ const response=full?"Sí, instalan en Belgrano. El precio incluye soportes y hasta 3 metros de cañería. Si necesitás más, se cotiza aparte.":"El sitio ofrece instalación, pero no aclara si llega a Belgrano ni qué materiales cubre el precio.";
  return <div className={x.answer}>
   <Icon name="ia"/><span className={x.kicker}>Ejemplo ilustrativo</span>
   <h3>“¿Instalan aires en Belgrano? ¿Qué incluye el precio?”</h3>
@@ -73,7 +114,7 @@ export function AssistantExample(){
    <small>Lo que dice la web</small>
    <p>{full?"Instalación en Belgrano con soportes y hasta 3 metros de cañería. El metro adicional se cotiza aparte.":"Instalamos equipos de aire acondicionado. Consultanos por nuestros servicios."}</p>
    <small>Una posible respuesta de IA</small>
-   <p>{full?"Sí, trabajan en Belgrano. El precio incluye soportes y 3 metros de cañería. Si necesitás más, pedí una cotización adicional.":"El sitio ofrece instalación, pero no aclara si llega a Belgrano ni qué materiales cubre el precio."}</p>
+   <p className={x.reply}><span className={x.reader}>{response}</span>{response.split(" ").map((word,i)=><span aria-hidden="true" key={i} style={{animationDelay:i*48+"ms"}}>{word} </span>)}</p>
   </div>
  </div>
 }
