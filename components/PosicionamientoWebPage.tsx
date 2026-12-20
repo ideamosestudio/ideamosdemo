@@ -21,17 +21,73 @@ const rows=[
  ["Objetivo","Crecer a largo plazo","Captar demanda hoy"]
 ];
 const faq=[
- ["¿Qué diferencia hay entre SEO y Google Ads?","Con SEO mejoramos tu sitio para aparecer en los resultados orgánicos. Con Ads pagás por publicidad y elegís cuánto invertir. Una misma búsqueda puede mostrar ambos.","#comparar","Ver la búsqueda"],
- ["¿Cuál me conviene si recién empiezo?","Si ya tenés una oferta clara y necesitás consultas pronto, podés probar con Ads. Si todavía estás armando la web, conviene trabajar el SEO desde el inicio.","#orientacion","Responder tres preguntas"],
- ["¿Cuál cuesta menos?","Depende de la competencia, tu web y lo que ganás por venta. Sumá el costo del trabajo y la publicidad de cada canal y dividilo por las ventas que generó en el mismo período.","#tabla-seo","Comparar la inversión"],
- ["¿Cuánto tardan en llegar los resultados?","Un anuncio aprobado puede traer visitas en días si hay búsquedas y presupuesto. En SEO suele llevar meses ver cambios sostenidos. Una visita no garantiza una venta.",ads,"Cómo funciona Google Ads"],
- ["¿Puedo contratar los dos servicios juntos?","Sí. Podemos empezar con los anuncios más urgentes y acordar qué páginas mejorar primero. Medimos las consultas de cada canal por separado.","#combinados","Ver cómo se complementan"],
- ["¿Pagar anuncios mejora mi posición orgánica?","No. Google separa la publicidad de los resultados orgánicos. Lo que aprendemos de las campañas puede ayudarnos a escribir páginas más útiles.",seo,"Conocer el trabajo de SEO"],
- ["¿Necesito tener una página web?","Para posicionar tu sitio, sí. Un negocio local que cumple los requisitos de Google puede aparecer en Maps con su Perfil de Empresa. Para anuncios de búsqueda conviene tener una página donde la persona pueda consultar.","#google-maps","Ver el ejemplo local"],
- ["¿Cómo sé si la inversión está funcionando?","Identificamos qué búsquedas generan consultas y revisamos con vos cuáles terminaron en ventas. Comparamos lo que te dejó cada venta con lo que costó conseguirla.","#contacto-servicio","Hablar de mi negocio"]
+ {
+  question:"¿Qué diferencia hay entre SEO y Google Ads?", lead:"Con SEO buscás aparecer sin pagar por cada clic. Con Google Ads pagás por mostrar anuncios.",
+  points:[
+   {icon:"organico/brujula",title:"Posicionamiento SEO",copy:"Mejoramos tu web para que aparezca en los resultados orgánicos. Google no te cobra por cada clic."},
+   {icon:"edicion/ads-publicamos",title:"Google Ads",copy:"Elegís cuánto invertir en anuncios. En las campañas de búsqueda con pago por clic, Google te cobra cuando alguien hace clic en tu anuncio."}
+  ],
+  href:"#comparar", label:"Ver la búsqueda"
+ },
+ {
+  question:"¿Cuál me conviene si recién empiezo?", lead:"Si estás creando tu web, empezá con SEO. Si ya está lista y necesitás consultas pronto, probá con Ads.",
+  points:[
+   {icon:"edicion/ads-ajustamos",title:"Estás armando tu web",copy:"Organizá las páginas según lo que buscan tus clientes."},
+   {icon:"edicion/ads-consulta",title:"Ya podés recibir pedidos",copy:"Elegí una oferta concreta, definí tu presupuesto y verificá que sea fácil contactarte."}
+  ],
+  href:"#orientacion", label:"Responder tres preguntas"
+ },
+ {
+  question:"¿Cuál cuesta menos?", lead:"Depende de tu negocio. Para comparar, calculá cuánto te cuesta conseguir una venta en cada canal.",
+  points:[
+   {icon:"edicion/ads-coins",title:"Sumá los costos",copy:"Incluí los honorarios y lo que pagaste en anuncios. Usá el mismo período para ambos canales."},
+   {icon:"edicion/ads-ventas",title:"Dividí por las ventas",copy:"Si invertiste $100.000 y lograste 10 ventas, conseguir cada venta te costó $10.000 en promedio."}
+  ],
+  href:"#tabla-seo", label:"Comparar la inversión"
+ },
+ {
+  question:"¿Cuánto tardan en llegar los resultados?", lead:"Con Ads podés recibir visitas en días. Con SEO, los cambios suelen llevar meses.",
+  points:[
+   {icon:"organico/calendario",title:"Posicionamiento SEO",copy:"Google necesita tiempo para revisar los cambios. Las mejoras sostenidas suelen verse después de varios meses."},
+   {icon:"edicion/ads-ajustamos",title:"Google Ads",copy:"Un anuncio aprobado puede traer visitas en pocos días si hay búsquedas y presupuesto disponible."}
+  ],
+  href:ads, label:"Cómo funciona Google Ads"
+ },
+ {
+  question:"¿Puedo contratar los dos servicios juntos?", lead:"Sí. Podemos combinar SEO y Google Ads y medir las consultas de cada canal por separado.",
+  points:[
+   {icon:"edicion/ads-publicamos",title:"Con los anuncios",copy:"Promocionamos el servicio que más te interesa vender ahora, en las zonas que atendés."},
+   {icon:"organico/contenido",title:"Con tu web",copy:"Mejoramos la página de ese servicio para que responda las dudas que aparecen en las búsquedas."}
+  ],
+  href:"#combinados", label:"Ver cómo se complementan"
+ },
+ {
+  question:"¿Pagar anuncios mejora mi posición orgánica?", lead:"No. Pagar anuncios no mejora tu posición en los resultados orgánicos.",
+  points:[
+   {icon:"edicion/ads-investigamos",title:"Qué podés aprender",copy:"Los anuncios te ayudan a identificar qué palabras usan las personas que te consultan."},
+   {icon:"organico/texto",title:"Cómo aprovecharlo",copy:"Usamos esas búsquedas para explicar mejor tus servicios y responder preguntas en tu web."}
+  ],
+  href:seo, label:"Conocer el trabajo de SEO"
+ },
+ {
+  question:"¿Necesito tener una página web?", lead:"Para posicionar tu sitio, sí. En Google Maps también podés tener presencia sin una web.",
+  points:[
+   {icon:"organico/local",title:"Google Maps",copy:"Si tu negocio cumple los requisitos de Google, podés crear un Perfil de Empresa con ubicación, teléfono y horarios."},
+   {icon:"edicion/ads-home",title:"Tu página web",copy:"Para SEO y anuncios de búsqueda, conviene que cada servicio tenga una página que explique la oferta y facilite el contacto."}
+  ],
+  href:"#google-maps", label:"Ver el ejemplo local"
+ },
+ {
+  question:"¿Cómo sé si la inversión está funcionando?", lead:"Compará lo que te deja cada venta con lo que te costó conseguirla.",
+  points:[
+   {icon:"organico/mensaje",title:"De la consulta a la venta",copy:"Revisamos con vos qué consultas llegaron por SEO o por anuncios y cuáles terminaron en ventas cobradas."},
+   {icon:"organico/medicion",title:"Lo que te queda",copy:"Si una venta te deja $30.000 antes de marketing y conseguirla cuesta $10.000, te quedan $20.000."}
+  ],
+  href:"#contacto-servicio", label:"Hablar de mi negocio"
+ }
 ];
 export default function Overview({url}:{url:string}){
- const schema={"@context":"https://schema.org","@type":"FAQPage","@id":url+"#preguntas",inLanguage:"es-AR",mainEntity:faq.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
+ const schema={"@context":"https://schema.org","@type":"FAQPage","@id":url+"#preguntas",inLanguage:"es-AR",mainEntity:faq.map(({question:name,lead:text})=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
  return <main id="inicio" data-native-scroll="" data-landing="posicionamiento-web" data-service="posicionamiento" className={[s.page,a.page,x.page].join(" ")}>
   <LandingSignals/>
   <header className={a.hero+" "+x.hero}>
@@ -98,8 +154,16 @@ export default function Overview({url}:{url:string}){
       <label><input type="radio" name="tema" defaultChecked/>Cómo elegir</label>
       <label><input type="radio" name="tema"/>Cómo empezar</label>
      </fieldset>
-     <div className={a.topic}>{faq.map(([q,text,href,label],i)=><details key={q} name="dudas">
-      <summary>{q}<span aria-hidden="true"/></summary><div className={x.answer}><strong>{["Cómo aparecés","Primeros pasos","Costo por venta","Plazos","Trabajo en conjunto","Anuncios y resultados orgánicos","Presencia local","Resultados"][i]}</strong><p>{text}</p><a className={x.link} href={href}>{label}</a></div>
+     <div className={a.topic}>{faq.map(({question,lead,points,href,label})=><details key={question} name="dudas">
+      <summary>{question}<span aria-hidden="true"/></summary>
+      <div className={x.answer}>
+       <p>{lead}</p>
+       <dl>{points.map(({icon,title,copy})=><div key={title}>
+        <dt><img loading="lazy" src={media+icon+".webp"} width="42" height="42" alt=""/>{title}</dt>
+        <dd>{copy}</dd>
+       </div>)}</dl>
+       <a className={x.link} href={href}>{label}</a>
+      </div>
      </details>)}</div></div>
     </div>
    </section>
