@@ -15,7 +15,7 @@ import PageStructuredData from "../../components/PageStructuredData";
 import LandingSignals from "../../components/LandingSignals";
 import {ServiceEvents} from "../[servicio]/ServiceEvents";
 import {Photo,Icon} from "./Art";
-import {EstimateProvider,Story,Results,Workshop,Areas,Calculator,Contact,Reveal} from "./Experience";
+import {EstimateProvider,Story,Plans,Workshop,Areas,Calculator,Contact,Reveal} from "./Experience";
 
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
 const data=solutions.find(d=>d.art==="seo")!;
@@ -52,47 +52,29 @@ export default function SeoPage(){
     </div>
    </header>
    <nav className={s.toc} aria-label="Accesos de la página">
-    <a href="#ejemplo">Cómo funciona</a><a href="#areas">Servicios</a><a href="#prueba">Calculadora</a><a href="#preguntas">Preguntas</a><a href="#contacto-servicio">Consultar</a>
+    <a href="#ejemplo">Cómo funciona</a><a href="#gestion">Servicios</a><a href="#prueba">Calculadora</a><a href="#preguntas">Preguntas</a><a href="#contacto-servicio">Consultar</a>
    </nav>
-   <section id="ejemplo" className={a.basics+" "+x.start}>
-    <div className={x.split}>
-     <div data-illuminate="" data-service-title=""><span className={a.tag}>Cómo funciona el SEO</span>
-      <h2>¿Cómo llega un cliente desde Google?</h2>
-      {[
-       ["brujula","Julia busca un taller","Le fallan los frenos de la bici y quiere arreglarlos en Caballito."],
-       ["libro","Google muestra opciones","Tiene en cuenta la ubicación y qué tan bien responde cada página a la búsqueda."],
-       ["mensaje","¿Qué la ayuda a elegir?","Necesita saber si reparan sus frenos, dónde queda el taller y cómo pedir turno."]
-      ].map(([name,title,copy])=><div data-service-step="" className={x.row} key={name}><Icon name={name}/><div><h3>{title}</h3><p>{copy}</p></div></div>)}
-     </div>
-     <Results/>
-    </div>
-   </section>
    <Workshop/>
-   <Areas/>
+   <EstimateProvider>
    <section id="gestion" className={a.service}>
-    <div data-illuminate="" className={a.bakery}><Photo name="precision"/><div><span className={a.tag}>Así trabajamos en Ideamos</span><h2>Sabemos de SEO. Y también de desarrollo web.</h2><p className={x.build}>Detectamos qué frena tu posicionamiento y podemos implementar las mejoras acordadas en tu web o tienda online.</p></div></div>
+    <div data-illuminate="" className={a.bakery}><Photo name="precision"/><div><span className={a.tag}>Así trabajamos en Ideamos</span><h2>Encontramos qué está frenando tu web. <em>Y podemos solucionarlo.</em></h2><p className={x.build}>En Ideamos, los equipos de SEO y desarrollo web trabajan juntos. Detectamos los problemas, implementamos las mejoras acordadas y medimos qué consultas generan.</p></div></div>
     <div className={c.monthly}>
-     <ol data-illuminate="">{steps.map(([icon,title,text],i)=><li key={icon}><div className={c.stageArt}><Icon name={icon}/></div><div><span className={c.stepNumber}>Paso {i+1}</span><strong>{title}</strong>{text}</div></li>)}</ol>
+     <ol data-illuminate="">{steps.map(([icon,title,text],i)=><li key={icon}><div className={c.stageArt}><Icon name={icon}/></div><div><span className={c.stepNumber} aria-hidden="true">Paso {i+1}</span><strong>{title}</strong>{text}</div></li>)}</ol>
      <div id="inversion" data-service-scope="" className={x.scope} data-illuminate="">
       <div><span className={a.tag}>Servicios de Ideamos</span><h3>¿Qué tipo de SEO necesita tu negocio?</h3></div>
-      <dl>{[
-       ["diagnostico","Auditoría puntual","Para saber qué está fallando.","Te indicamos qué corregir en cada página, cómo hacerlo y por dónde empezar."],
-       ["calendario","Plan mensual","Para mejorar tu web mes a mes.","Hacemos los cambios acordados y medimos qué consultas generan."]
-      ].map(([icon,term,goal,desc])=><div key={term}><dt><Icon name={icon}/>{term}</dt><dd><strong>{goal}</strong>{desc}</dd></div>)}</dl>
-      <div className={x.offer}><p><strong>Inversión y plazos</strong>Te detallamos costos, responsables y plazos en la propuesta.</p>
-       <a href="#contacto-servicio">Quiero mejorar mi posicionamiento</a>
-      </div>
+      <Plans/>
      </div>
     </div>
    </section>
-   <EstimateProvider><Calculator/>
+   <Areas/>
+   <Calculator/>
    <section id="geo" className={x.geo}>
     <div className={x.split} data-illuminate="">
-     <div><span className={a.tag}>SEO y respuestas de IA</span><h2>¿La inteligencia artificial conoce tu negocio?</h2>
-      <p>Si alguien le pregunta a ChatGPT por un servicio como el tuyo, ¿qué puede averiguar en tu web?</p>
+     <div><span className={a.tag}>SEO y respuestas de IA</span><h2>Cuando alguien le pregunta a una IA, ¿aparece tu negocio?</h2>
+      <p>Probá las dos versiones del ejemplo. Fijate cómo cambia la respuesta cuando la web aclara la zona de atención y los materiales incluidos.</p>
       <p>Con SEO y GEO ayudamos a que buscadores y asistentes puedan acceder a tu web y comprobar qué ofrecés, dónde atendés y qué incluye el precio.</p>
       <p>Cada asistente elige sus fuentes. Nadie puede garantizar que te cite.</p>
-      <a href="https://developers.google.com/search/docs/appearance/ai-features?hl=es">Cómo lo explica Google</a></div>
+      <a className={a.secondaryLink} href="https://developers.google.com/search/docs/appearance/ai-features?hl=es">Cómo lo explica Google</a></div>
      <AssistantExample/>
     </div>
    </section>
@@ -109,8 +91,8 @@ export default function SeoPage(){
     <div className={s.wrap}><div className={[a.outro,x.closing].join(" ")}>
      <div data-illuminate="" className={a.invitation}>
       <Photo name="equipo"/><span className={a.tag}>Tu estrategia de SEO</span>
-      <h2>Hablemos de tu web. <em>Que te encuentren en Google.</em></h2>
-      <p>Contanos tu objetivo. Te proponemos por dónde empezar.</p>
+      <h2>Hablemos de tu negocio. <em>Descubramos cómo posicionarlo.</em></h2>
+      <p>Contanos qué vendés, dónde trabajás y qué te gustaría conseguir. Revisamos tu situación y te proponemos por dónde empezar.</p>
      </div>
      <Contact/>
     </div>

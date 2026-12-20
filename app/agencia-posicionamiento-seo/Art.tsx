@@ -1,6 +1,6 @@
 const root=(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/organico/";
 export function Icon({name}:{name:string}){
- return <img src={root+name+".webp"} width="270" height="270" loading="lazy" decoding="async" alt=""/>
+ return <img src={root+name+".webp"} width="360" height="360" loading="lazy" decoding="async" alt=""/>
 }
 export function Photo({name,alt="",className}:{name:string;alt?:string;className?:string}){
  const hero=name==="taller",street=name==="barrio",w=street?1600:1254;

@@ -43,18 +43,17 @@ export function Story(){
 }
 
 const search=[
- ["Patrocinado","Bici Urbana · Reservá tu turno","El taller participa en una subasta de anuncios. En este ejemplo, paga a Google cuando hacés clic."],
- ["Orgánico","Frenos de bici en Caballito","Google puede mostrar esta página porque explica la reparación y dónde se hace. El taller no le paga a Google por el clic."],
- ["Maps","Taller Rueda · Cómo llegar","Para los resultados locales importan la cercanía, la relevancia y qué tan conocido es el negocio. El perfil permite ver horarios y llamar."]
+ ["brujula","Patrocinado","Es un anuncio. En este ejemplo, el taller paga por cada clic."],
+ ["libro","Orgánico","Google puede mostrar la web del taller porque responde a la búsqueda. El taller no paga por cada clic."],
+ ["mensaje","Maps","Julia puede ver qué talleres le quedan cerca, consultar horarios y llamar."]
 ];
-export function Results(){
+function Results(){
  const [active,set]=useState(1);
- return <div data-demo="seo" className={x.results}>
-  <div><span className={a.tag}>Ejemplo de búsqueda</span>
-   <div className={x.query}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>arreglo de frenos de bici en Caballito</div>
-   {search.map(([label,name],i)=><button key={label} aria-pressed={active===i} aria-controls="tipo-resultado" onClick={()=>set(i)}><small>{label}</small>{name}</button>)}
+ return <div data-demo="seo" className={x.sources}>
+  <div role="group" aria-label="Tipos de resultados de Google">
+   {search.map(([icon,label],i)=><button key={label} aria-pressed={active===i} aria-controls="tipo-resultado" onClick={()=>set(i)}><Icon name={icon}/>{label}</button>)}
   </div>
-  <div id="tipo-resultado" aria-live="polite"><strong>{["Publicidad en Google","Resultado sin anuncios","Búsqueda local"][active]}</strong><p>{search[active][2]}</p></div>
+  <p id="tipo-resultado" aria-live="polite">{search[active][2]}</p>
  </div>
 }
 const edits=[
@@ -66,16 +65,18 @@ export function Workshop(){
  const [on,update]=useState([false,false,false]);
  const [last,mark]=useState(0);
  const n=on.filter(Boolean).length;
- return <section id="recorrido" className={x.town}>
+ return <section id="ejemplo" className={x.town}>
   <div className={x.split}>
-   <div className={x.route}><span className={a.tag}>Del resultado al turno</span><h2>Guiá a Julia hasta el taller</h2>
+   <div className={x.route} id="recorrido"><span className={a.tag}>Cómo funciona el SEO</span><h2>¿Cómo llega un cliente desde Google?</h2>
+    <p>Julia busca «arreglo de frenos de bici en Caballito». ¿Qué puede encontrar en Google?</p>
+    <Results/>
     <div className={x.mapPanel}><div id="simulacion" data-focus="" className={x.street} data-count={n}>
      <Photo name="barrio" alt="Maqueta de una calle con el taller de bicicletas en el centro"/>
      <Ride step={n}/>
     </div>
-    <div className={x.status}><b>{n} de 3 mejoras</b><button onClick={()=>update([false,false,false])}>Reiniciar</button></div></div>
+    <div className={x.status}><b>{n} de 3 mejoras</b><button className={a.secondaryLink} onClick={()=>update([false,false,false])}>Reiniciar</button></div></div>
    </div>
-   <div><h3>Mejorá la página del taller</h3><p>Julia necesita arreglar los frenos en Caballito. Tocá cada opción para darle una pista.</p>
+   <div><h3>Guiá a Julia hasta el taller</h3><p>Tocá cada opción para mejorar la página y mirá qué cambia en el resultado de búsqueda.</p>
     {edits.map(([name,before,after],i)=><button className={x.edit} key={name} aria-pressed={on[i]} onClick={()=>{mark(i);update(on.map((v,k)=>k===i?!v:v))}}><span><b>{name}</b>{on[i]?after:before}</span><i aria-hidden="true">{on[i]?"✓":"+"}</i></button>)}
     <div className={x.listing} aria-live="polite" aria-atomic="true">
      <small>{n ? "Con tus cambios" : "Antes de mejorar la web"} · Ejemplo en Google</small>
@@ -112,10 +113,27 @@ export function Areas(){
  </div></section>
 }
 
-const Estimate=createContext<{summary:string;share:(value:string)=>void}>({summary:"",share:()=>{}});
+const Estimate=createContext<{summary:string;share:(value:string)=>void;choice:number;set:(value:number)=>void}>({summary:"",share:()=>{},choice:0,set:()=>{}});
 export function EstimateProvider({children}:{children:ReactNode}){
  const [summary,share]=useState("");
- return <Estimate.Provider value={{summary,share}}>{children}</Estimate.Provider>
+ const [choice,set]=useState(0);
+ return <Estimate.Provider value={{summary,share,choice,set}}>{children}</Estimate.Provider>
+}
+const plans=[
+ ["diagnostico","Auditoría puntual","Si tenés quién haga los cambios y necesitás saber por dónde empezar.","Revisamos tu sitio y te entregamos una lista de mejoras por página, ordenadas por prioridad.","Tu equipo hace los cambios con nuestras indicaciones.","Pedir una auditoría"],
+ ["calendario","Plan mensual","Si querés que nos ocupemos de mejorar tu web y medir los resultados.","Definimos prioridades, optimizamos páginas y revisamos qué búsquedas generan visitas y consultas.","En Ideamos implementamos los cambios acordados y te mostramos los resultados cada mes.","Consultar por el plan mensual"]
+];
+export function Plans(){
+ const {set}=useContext(Estimate);
+ return <>
+  <dl>{plans.map(([icon,term,goal,desc,owner,action],i)=><div key={term}>
+   <dt><Icon name={icon}/>{term}</dt>
+   <dd><strong>{goal}</strong>{desc}</dd>
+   <dd>{owner}</dd>
+   <dd><a className={a.secondaryLink} href="#contacto-servicio" onClick={()=>set(i+3)}>{action}</a></dd>
+  </div>)}</dl>
+  <div className={x.offer}><p><strong>Inversión y plazos</strong>Antes de empezar, te detallamos las tareas, quién las hace, cuánto cuestan y cuánto tiempo llevan.</p></div>
+ </>
 }
 const initial=["10000","5","4","25"];
 const fmt=new Intl.NumberFormat("es-AR",{maximumFractionDigits:10}).format;
@@ -126,7 +144,11 @@ function interval(n:number){
 const labels=["Veces que aparece tu web en Google","Clics cada 100 apariciones","Consultas cada 100 visitas","Ventas cada 100 consultas"];
 export function Calculator(){
  const {summary,share}=useContext(Estimate);
+ const [custom,adjust]=useState(false);
+ const [simple,mode]=useState(true);
+ const [visits,editVisits]=useState("500");
  const [values,change]=useState(initial);
+ const fields=simple?[visits,...values.slice(1)]:values;
  function updateValue(i:number,field:HTMLInputElement){
   share("");
   let next=field.value.trim();
@@ -144,26 +166,33 @@ export function Calculator(){
     field.setSelectionRange(caret,caret);
    }
   }
+  if(simple&&i===0){editVisits(next);return}
   change(values.map((v,k)=>k===i?next:v));
  }
- const [views,rate,leads,close]=values.map(v=>Number(v.replace(",",".")));
- const ok=values.every((v,i)=>(i?/^\d+([.,]\d+)?$/:/^\d+$/).test(v)&&Number(v.replace(",","."))<=(i?100:1e9))&&Number.isInteger(views);
- const clicks=views*rate/100,contacts=clicks*leads/100,sales=contacts*close/100;
+ const [views,rate,leads,close]=fields.map(v=>Number(v.replace(",",".")));
+ const valid=fields.map((v,i)=>simple&&i===1||(i?/^\d+([.,]\d+)?$/:/^\d+$/).test(v)&&Number(v.replace(",","."))<=(i?100:1e9));
+ const ok=valid.every(Boolean)&&Number.isInteger(views);
+ const expanded=custom||!valid[2]||!valid[3];
+ const clicks=simple?views:views*rate/100,contacts=clicks*leads/100,sales=contacts*close/100;
  const extra=clicks/100;
  const estimate=[
   "Mi estimación mensual de SEO",
-  "Apariciones en Google · "+fmt(views),
-  "Visitas · "+interval(clicks)+" ("+fmt(rate)+" % de las apariciones)",
+  ...(simple?[]:["Apariciones en Google · "+fmt(views)]),
+  "Visitas · "+interval(clicks)+(simple?"":" ("+fmt(rate)+" % de las apariciones)"),
   "Consultas · "+interval(contacts)+" ("+fmt(leads)+" % de las visitas)",
   "Ventas · "+interval(sales)+" ("+fmt(close)+" % de las consultas)"
  ].join("\n");
  return <section id="prueba" className={a.investment}><div className={x.wrap}>
   <span className={a.tag}>Calculadora SEO · Ejemplo mensual</span><h2>¿Cuántas consultas podrías recibir?</h2>
-  <p>Ejemplo con datos ficticios. Probá con tus números para estimar las ventas del mes.</p>
+  <p>Ejemplo con datos ficticios. {simple?"Ingresá las visitas que llegan desde Google en un mes. Podés ajustar los porcentajes del ejemplo.":"Ingresá las apariciones y el porcentaje de clics de un mismo mes. Tomamos cada clic como una visita."}</p>
   <div className={x.calc} data-illuminate="">
-   <div><div className={x.status}><h3>Tus números</h3><button onClick={()=>{share("");change(initial)}}>Restablecer</button></div>
-    {labels.map((label,i)=><label key={label}>{label}<span><input inputMode={i?"decimal":"numeric"} maxLength={i?12:16}
-      value={i===0&&/^\d+$/.test(values[i])?fmt(Number(values[i])):values[i]}
+   <div><div className={x.status}><h3>Tus números</h3><button className={a.secondaryLink} onClick={()=>{share("");change(initial);editVisits("500");mode(true);adjust(false)}}>Restablecer</button></div>
+    <div className={x.switches} role="group" aria-label="Datos de partida">
+     <button aria-pressed={simple} onClick={()=>{share("");mode(true)}}>Visitas mensuales</button>
+     <button aria-pressed={!simple} onClick={()=>{share("");mode(false)}}>Search Console</button>
+    </div>
+    {labels.map((label,i)=>simple&&i===1?null:<label key={label} hidden={simple&&!expanded&&i>1}>{simple&&i===0?"Visitas desde Google":label}<span><input inputMode={i?"decimal":"numeric"} maxLength={i?12:16}
+      value={i===0&&/^\d+$/.test(fields[i])?fmt(Number(fields[i])):fields[i]}
       onChange={e=>updateValue(i,e.currentTarget)}
       onKeyDown={e=>{
        const el=e.currentTarget,pos=el.selectionStart;
@@ -171,15 +200,17 @@ export function Calculator(){
        if(e.key==="Backspace"&&el.value[pos-1]===".")el.setSelectionRange(pos-2,pos);
        if(e.key==="Delete"&&el.value[pos]===".")el.setSelectionRange(pos,pos+2);
       }}/>{i>0?"%":""}</span></label>)}
-    <details><summary>¿De dónde saco los datos?</summary><p>En Search Console buscá impresiones y porcentaje de clics. Usá tus registros de consultas y ventas del mismo mes. Contamos cada clic como una visita. Multiplicamos las apariciones por cada porcentaje en orden y mostramos un rango si el resultado tiene decimales.</p></details>
+    {simple&&<>{ok&&<p className={x.rates}>En este ejemplo, el {fmt(leads)} % de las visitas genera una consulta y el {fmt(close)} % de las consultas termina en venta.</p>}
+     <button className={[x.adjust,a.secondaryLink].join(" ")} aria-expanded={expanded} disabled={!valid[2]||!valid[3]} onClick={()=>adjust(!expanded)}>{expanded?"Ocultar porcentajes":"Ajustar porcentajes"}</button></>}
+    <details><summary>¿De dónde saco los datos?</summary><p>En Google Analytics, buscá las visitas de búsqueda orgánica de Google. En Search Console, buscá las impresiones y el porcentaje de clics. Usá tus registros del mismo mes para ver cuántas visitas terminaron en mensajes o llamadas y cuántas consultas se convirtieron en ventas.</p></details>
    </div>
-   <div id="informe" className={x.total}><output aria-live="polite">{ok?<><strong>{interval(contacts)}</strong>{contacts===1?"consulta estimada":"consultas estimadas"}<span className={x.flow} key={values.join("|")}>
-    {[views,clicks,contacts,sales].map((v,i)=><span key={i}>
+   <div id="informe" className={x.total}><output aria-live="polite">{ok?<><strong>{interval(contacts)}</strong>{contacts===1?"consulta estimada":"consultas estimadas"}<span className={x.flow} data-simple={simple} key={String(simple)+fields.join("|")}>
+    {[views,clicks,contacts,sales].map((v,i)=>simple&&i===0?null:<span key={i}>
      <b>{interval(v)}</b>{(v===1?["Aparición","Visita","Consulta","Venta"]:["Apariciones","Visitas","Consultas","Ventas"])[i]}
      {i<3&&<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none"><path d="M1 10h17m-6-6 6 6-6 6"/></svg>}
     </span>)}
    </span>
-   <p>{!views?"Sin apariciones en Google, no hay visitas desde la búsqueda.":!clicks?"Sin clics, nadie llega desde Google. Revisá si el título responde a lo que buscan.":!contacts?"Hay visitas, pero faltan consultas. Revisá si se entiende tu oferta y cómo contactarte.":contacts<1?"Con estos datos, algunos meses podrías recibir una consulta y otros ninguna.":!sales?"Hay consultas, pero ninguna termina en venta. Revisá qué necesitan quienes te escriben.":sales<1?"Podrías tener meses sin ventas. Compará varios meses para ver la tendencia.":<>Con {interval(clicks).toLowerCase()} {clicks<=1?"visita":"visitas"}, si compra el {fmt(close)} % de quienes consultan, tendrías {interval(sales).toLowerCase()} {sales<=1?"venta":"ventas"} al mes. Compará con tus ventas reales.</>}</p></>:"Ingresá apariciones enteras de 0 a 1.000 millones y porcentajes de 0 a 100."}</output>
+   <p>{!views?(simple?"Sin visitas, no se generan consultas desde Google.":"Sin apariciones en Google, no hay visitas desde la búsqueda."):!clicks?"Sin clics, nadie llega desde Google. Revisá si el título responde a lo que buscan.":!contacts?"Hay visitas, pero faltan consultas. Revisá si se entiende tu oferta y cómo contactarte.":contacts<1?"Con estos datos, algunos meses podrías recibir una consulta y otros ninguna.":!sales?"Hay consultas, pero ninguna termina en venta. Revisá qué necesitan quienes te escriben.":sales<1?"Podrías tener meses sin ventas. Compará varios meses para ver la tendencia.":<>Con {interval(clicks).toLowerCase()} {clicks<=1?"visita":"visitas"}, si compra el {fmt(close)} % de quienes consultan, tendrías {interval(sales).toLowerCase()} {sales<=1?"venta":"ventas"} al mes. Compará con tus ventas reales.</>}</p></>:simple?"Ingresá visitas enteras de 0 a 1.000 millones y porcentajes de 0 a 100.":"Ingresá apariciones enteras de 0 a 1.000 millones y porcentajes de 0 a 100."}</output>
     {ok&&<>
     {extra>=1&&leads<=99&&<p className={x.insight}>Si en lugar del {fmt(leads)} % te escribiera el {fmt(leads+1)} % de quienes visitan tu web, podrías recibir {interval(extra)} {extra===1?"consulta más":"consultas más"} al mes con las mismas visitas.</p>}
     <label className={x.opt}><input type="checkbox" checked={!!summary} onChange={e=>share(e.target.checked?estimate:"")}/>Incluir estos números en mi consulta a Ideamos</label>
@@ -189,9 +220,10 @@ export function Calculator(){
   </div>
  </div></section>
 }
-const options=["Quiero más visitas","Quiero más consultas","Quiero revisar mi SEO"];
+const options=["Quiero más visitas","Quiero más consultas","Quiero revisar mi SEO","Quiero una auditoría puntual","Quiero un plan mensual"];
 export function Contact(){
- const [choice,set]=useState(0),[site,url]=useState(""),[service,describe]=useState("");
+ const {choice,set}=useContext(Estimate);
+ const [site,url]=useState(""),[service,describe]=useState("");
  const {summary,share}=useContext(Estimate);
  const email=useRef<HTMLDialogElement>(null);
  const message=["Hola, Ideamos.",options[choice]+".",site.trim()&&"Mi web es "+site.trim(),service.trim(),summary,"¿Me pueden pasar una propuesta de SEO con prioridades, plazos y presupuesto?"].filter(Boolean).join("\n");

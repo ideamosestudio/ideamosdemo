@@ -403,6 +403,7 @@
  .page .decisions p{grid-column:1/-1;margin-top:12px}
 }
 /* Misma tipografía para las acciones principales y secundarias. */
+:global(#site-root) .page .secondaryLink,
 :global(#site-root) :is(.page[data-service=ads],.page .questions) :is(
  .actions a,.hiring a,.faqGrid details a,
  a[href="#revisar-consulta"],a[href="#propuesta"],a[href*="wa.me"],

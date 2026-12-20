@@ -135,7 +135,8 @@ test("SEO permite comparar resultados, mejorar un taller y calcular oportunidade
  assert.equal((main.match(/aria-controls="tipo-resultado"/g)??[]).length,3);
  assert.equal((main.match(/aria-controls="area-\d"/g)??[]).length,6);
  assert.match(main,/id="simulacion".*Calculadora SEO.*Ejemplo con datos ficticios.*GEO/s);
- assert.equal((main.match(/href="#contacto-servicio"[^>]*>Quiero mejorar mi posicionamiento/g)??[]).length,3);
+ assert.equal((main.match(/href="#contacto-servicio"[^>]*>Quiero mejorar mi posicionamiento/g)??[]).length,2);
+ assert.match(main,/Pedir una auditoría.*Consultar por el plan mensual.*Visitas mensuales.*Search Console/s);
  assert.match(main,/id="prueba".*id="informe".*consultas estimadas.*Ventas/s);
  assert.doesNotMatch(main,/Armar mi presupuesto|Mes anterior|informe SEO · ejemplo/i);
  assert.doesNotMatch(main,/Sol de Trigo|vidriera-ads|panadería|Descargar/);

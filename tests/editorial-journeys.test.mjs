@@ -84,6 +84,7 @@ test("SEO permite personalizar la consulta directa y enviarla por email o WhatsA
  assert.match(brief,/id="revisar-consulta".*Tu web.*Qué ofrecés y dónde.*wa\.me.*Consultar por email/s);
  assert.match(brief,/type="hidden" name="empresa"/);
  assert.match(brief,/¿Qué necesitás.*<select.*<\/select>/s);
- assert.equal((brief.match(/<option /g)??[]).length,3);
+ assert.equal((brief.match(/<option /g)??[]).length,5);
+ assert.match(brief,/Quiero una auditoría puntual.*Quiero un plan mensual/s);
  assert.doesNotMatch(brief,/Mi estimación mensual de SEO/);
 });

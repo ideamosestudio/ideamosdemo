@@ -118,15 +118,15 @@ export function AssistantExample(){
  const response=full?"Sí, instalan en Belgrano. Incluyen los soportes y hasta 3 metros de cañería. Si necesitás más, se cotiza aparte.":"El sitio ofrece instalación, pero no aclara si llega a Belgrano ni qué materiales cubre el precio.";
  return <div className={x.answer}>
   <Icon name="ia"/><span className={x.kicker}>Ejemplo ilustrativo</span>
-  <h3>“¿Instalan aires en Belgrano? ¿Qué incluye el precio?”</h3>
+  <h3>¿Instalan aires en Belgrano? ¿Qué incluye el precio?</h3>
   <div className={x.switches} role="group" aria-label="Información disponible en la web">
    <button aria-pressed={!full} onClick={()=>set(false)}>Web genérica</button>
    <button aria-pressed={full} onClick={()=>set(true)}>Web detallada</button>
   </div>
   <div aria-live="polite" key={String(full)} className={x.exchange}>
-   <small>Lo que dice la web</small>
+   <small>Información de la web</small>
    <p>{full?"Instalación en Belgrano con soportes y hasta 3 metros de cañería. El metro adicional se cotiza aparte.":"Instalamos equipos de aire acondicionado. Consultanos por nuestros servicios."}</p>
-   <small>Una posible respuesta de IA</small>
+   <small>Así podría responder la IA</small>
    <p className={x.reply}><i className={x.typing} aria-hidden="true"><i/><i/><i/></i><span className={x.reader}>{response}</span>{response.split(" ").map((word,i)=><span aria-hidden="true" key={i} className={full&&["Belgrano.","soportes","3","metros","cañería."].includes(word)?x.fact:undefined} style={{animationDelay:550+i*48+"ms"}}>{word} </span>)}</p>
   </div>
  </div>
