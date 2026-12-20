@@ -254,7 +254,6 @@
 }
 
 /* Alcance de los servicios */
-.seo.seo .build{color:#fff6ee;max-width:44ch;text-shadow:0 1px 7px #100804}
 .seo.seo .scope{grid-template-columns:29% 1fr;gap:24px 4%}
 .scope dl>div{border:1px solid #ffffff1c;border-radius:18px;background:linear-gradient(135deg,#ffffff0d,#ffffff04);padding:20px}
 .seo .scope dl{gap:16px}
@@ -310,7 +309,6 @@
  .seo.seo .calc>div{padding:17px}
  :global(#site-root) .seo .end a[href*="wa.me"]{padding:14px 16px;letter-spacing:.6px}
 }
-:global(#site-root) .seo .build{padding-top:18px!important;line-height:1.5}
 :global(#site-root) .seo .end a[href*="wa.me"] svg{margin-right:9px!important}
 :global(#site-root) .seo .doubt :is(small,p){text-align:left!important}
 @media(max-width:700px){
@@ -351,8 +349,9 @@
 
 /* Fotos panorámicas. El fondo completa el encuadre en pantallas altas. */
 :global(#site-root) .seo :is(header,section[id=gestion]>div:first-child)>img{
- max-height:412px!important;animation:none
+ max-height:412px!important
 }
+:global(#site-root) .seo header>img{animation:none}
 @media(min-width:961px){
  :global(#site-root) .seo :is(header,section[id=gestion]>div:first-child)>img{
   inset:0 0 0 auto;margin:auto 0;width:min(100%,1254px)!important;
@@ -541,4 +540,41 @@
  .listing strong{margin:0 0 3px;font-size:16px}
  .listing div{min-height:60px}
  .seo.seo .town .workbench h3{font-size:17px;margin-bottom:5px}
+}
+
+/* SEO y desarrollo. La foto comparte el movimiento de profundidad de Ads. */
+.seo.seo .precision{
+ background:#110d0b;
+ box-shadow:0 -18px 35px -22px #22170f80,0 24px 46px -28px #632b0d85;
+}
+.seo.seo .precision::before{
+ background:linear-gradient(90deg,#0d0b0afc 3%,#100d0bf5 26%,#110e0acd 38%,#140c0633 59%,transparent 73%),
+ radial-gradient(ellipse 16% 42% at 54% 47%,#ffab4826,transparent);
+ box-shadow:inset 0 54px 70px -52px #140f0bba,inset 0 -64px 76px -55px #1e0e05cc;
+}
+.seo.seo .precision>div{padding-block:clamp(68px,5.6vw,100px)}
+:global(#site-root) .seo.seo .precision h2{
+ font-size:clamp(36px,3.42vw,58px);max-width:48%;line-height:1.06;
+}
+.seo .precision h2 em{display:block;color:#ff954f}
+:global(#site-root) .seo.seo .precision p{
+ padding-top:20px!important;max-width:min(43%,46ch);color:#eee7e0;
+ font:400 clamp(16px,1.28vw,19px)/1.55 Arial,sans-serif;
+}
+:global(#site-root) .seo.seo .precision a{
+ display:inline-flex;align-items:center;min-height:44px;margin-top:12px;
+ color:white;text-decoration:none;border-bottom:1px solid #ff8035;
+}
+:global(#site-root) .seo.seo .precision a:is(:hover,:focus-visible){color:#ffae75}
+@media(max-width:850px){
+ .seo.seo .precision>div{padding:44px 0 clamp(158px,40vw,245px)}
+ .seo.seo .precision:before{background:linear-gradient(#110d0b 30%,#110d0bd9 52%,transparent 79%)}
+ :global(#site-root) .seo.seo .precision h2{font-size:clamp(29px,8vw,43px);max-width:19ch}
+ :global(#site-root) .seo.seo .precision p{max-width:47ch;padding-top:16px!important}
+}
+@media(min-width:851px) and (max-width:960px){
+ .seo.seo .precision>img{margin:auto 0;mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent)}
+}
+@media(max-width:850px){
+ .seo.seo .precision>img{height:clamp(206px,52vw,310px);object-position:66% center}
 }

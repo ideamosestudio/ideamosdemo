@@ -57,7 +57,15 @@ export default function SeoPage(){
    <Workshop/>
    <EstimateProvider>
    <section id="gestion" className={a.service}>
-    <div data-illuminate="" className={a.bakery}><Photo name="precision"/><div><span className={a.tag}>Así trabajamos en Ideamos</span><h2>Encontramos qué está frenando tu web. <em>Y podemos solucionarlo.</em></h2><p className={x.build}>En Ideamos, los equipos de SEO y desarrollo web trabajan juntos. Detectamos los problemas, implementamos las mejoras acordadas y medimos qué consultas generan.</p></div></div>
+    <div data-illuminate="" className={`${a.bakery} ${x.precision}`}>
+     <Photo name="precision"/>
+     <div>
+      <span className={a.tag}>Así trabajamos en Ideamos</span>
+      <h2>Detectamos qué frena tu web. <em>Lo solucionamos.</em></h2>
+      <p>Nuestros equipos de SEO y desarrollo web trabajan juntos. Identificamos qué mejorar, hacemos los cambios acordados y medimos si generan más consultas.</p>
+      <a className={a.secondaryLink} href="#contacto-servicio">Quiero que revisen mi web</a>
+     </div>
+    </div>
     <div className={c.monthly}>
      <ol data-illuminate="">{steps.map(([icon,title,text],i)=><li key={icon}><div className={c.stageArt}><Icon name={icon}/></div><div><span className={c.stepNumber} aria-hidden="true">Paso {i+1}</span><strong>{title}</strong>{text}</div></li>)}</ol>
      <div id="inversion" data-service-scope="" className={x.scope} data-illuminate="">
