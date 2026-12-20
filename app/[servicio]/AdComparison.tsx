@@ -45,7 +45,6 @@ export default function AdComparison({scope,cost,compare,action,extra}:Props){
       <div data-ads-actions="" className={s.actions}>
         <a href="#contacto-servicio">{action}</a>
         <button type="button" aria-haspopup="dialog" onClick={()=>document.querySelector<HTMLDialogElement>('header dialog[data-demo="ads"]')?.showModal()}>Explorar anuncio
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
         </button>
       </div>
     </div>

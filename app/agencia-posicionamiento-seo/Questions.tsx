@@ -19,7 +19,7 @@ export function Questions({items}:{items:[string,string][]}){
   const [label,href,link]=links[i];
   return <details key={q} name="dudas" className={x.doubt}>
    <summary>{q}<span aria-hidden="true"/></summary>
-   <div><small>{label}</small><p>{answer}</p><a href={href}>{link} <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></div>
+   <div><small>{label}</small><p>{answer}</p><a href={href}>{link}</a></div>
   </details>
  })}</div></div>
 }

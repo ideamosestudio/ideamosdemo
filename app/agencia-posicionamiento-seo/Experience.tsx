@@ -6,7 +6,7 @@ import c from "../[servicio]/campaign.module.css";
 import a from "../[servicio]/ads.module.css";
 import x from "./organic.module.css";
 import {Ride,Preview} from "./Examples";
-import {Arrow,Photo,Icon} from "./Art";
+import {Photo,Icon} from "./Art";
 
 export function Reveal(){
  useEffect(()=>{
@@ -184,7 +184,7 @@ export function Calculator(){
     {extra>=1&&leads<=99&&<p className={x.insight}>Si en lugar del {fmt(leads)} % te escribiera el {fmt(leads+1)} % de quienes visitan tu web, podrías recibir {interval(extra)} {extra===1?"consulta más":"consultas más"} al mes con las mismas visitas.</p>}
     <label className={x.opt}><input type="checkbox" checked={!!summary} onChange={e=>share(e.target.checked?estimate:"")}/>Incluir estos números en mi consulta a Ideamos</label>
    </>}
-   <a href="#contacto-servicio">Quiero mejorar mi posicionamiento <Arrow/></a>
+   <a href="#contacto-servicio">Quiero mejorar mi posicionamiento</a>
    </div>
   </div>
  </div></section>

@@ -141,7 +141,7 @@ export default function AdsCalculator(){
       </>}
      </div>
      <div className={s.actions}>
-      {valid&&<a className="orange-cta" target="_blank" rel="noreferrer" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. ¿Podemos revisar este cálculo mensual en pesos? "+message+(scope?.note??""))}><span>Revisar por WhatsApp</span><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" strokeWidth="2"/></svg></a>}
+      {valid&&<a className="orange-cta" target="_blank" rel="noreferrer" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. ¿Podemos revisar este cálculo mensual en pesos? "+message+(scope?.note??""))}><span>Revisar por WhatsApp</span></a>}
       <Studio topic="ads" editorial compact estimate={valid&&Object.keys(example).some(key=>data[key as Key]!==example[key as Key])?message:""}/>
      </div>
     </div>

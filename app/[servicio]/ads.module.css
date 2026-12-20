@@ -88,7 +88,6 @@
 .guide span{color:#ff9b59;font:800 12px/1.3 var(--face);letter-spacing:.13em;text-transform:uppercase;margin-top:116px}
 .guide strong{font:800 clamp(23px,1.95vw,30px)/1.12 var(--face);letter-spacing:-.025em;text-wrap:balance}
 .guide b{display:flex;align-items:center;gap:11px;font:800 16px var(--face);padding-top:5px}
-.guide svg{color:#ff8b43}
 @media(prefers-reduced-motion:no-preference){
 .guide img,.topic summary span:after{transition:transform .35s}
 .guide:hover img{transform:scale(1.045)}
@@ -118,7 +117,6 @@
 .page .window>button[aria-haspopup]{position:static;color:#161513;background:#fff;border-color:white;box-shadow:0 6px 16px #0004}
 .page .window>button:hover{background:#ffdfc2}
 .page .window>button span{color:#141414}
-.page .hero .actions a:first-child:after{content:"";box-sizing:border-box;flex:none;width:.7em;height:.7em;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);margin:-.3em .15em 0 0}
 .page .hero .actions a:first-child{gap:1em;box-shadow:0 6px 28px #e0671829}
 @media(max-width:960px){
 .hero .layout{grid-template-columns:100%;gap:0;padding:108px 0 28px;min-height:0}
@@ -133,7 +131,6 @@
 .hero .layout{padding-top:96px}
 .page .hero .actions{gap:5px 12px}
 .page .hero .actions a:first-child{padding:14px 16px}
-.page .hero .actions a:first-child:after{display:none}
 }
 
 /* De la búsqueda a la venta */
@@ -458,7 +455,6 @@
 :global(#site-root) .page .outro+nav{margin:0;padding-block:22px;display:flex;gap:14px 32px;flex-wrap:wrap;border:none;position:relative;isolation:isolate}
 .outro+nav:before{content:"";position:absolute;inset:0 -50vw;background:#f3ede5;border-block:1px solid #e6ded3;z-index:-1}
 :global(#site-root) .page .outro+nav a{display:flex;align-items:center;gap:10px;font:800 16px/1.4 var(--face)}
-.outro+nav a:after{content:"";width:7px;height:7px;border:solid #c74500;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
 @media(max-width:900px){
  .page .outro{padding:clamp(154px,48vw,326px) 0 var(--ads-space)}
  :global(#site-root) .page .invitation img{height:clamp(248px,61vw,410px);object-position:right top;mask-image:linear-gradient(#000 44%,transparent 100%)}
@@ -654,7 +650,6 @@
 :global(#site-root) .page[data-service=ads] .topic h3{font-size:clamp(22px,1.8vw,27px);margin:0}
 :global(#site-root) .page .questions .topic summary{font-size:clamp(16px,1.26vw,19px);line-height:1.4}
 :global(#site-root) .page .questions .topic details:not([open]) summary:after{border-color:#e1d6c9;background:linear-gradient(#92410d 0 0) center/12px 1.5px no-repeat,linear-gradient(#92410d 0 0) center/1.5px 12px no-repeat}
-.page .guide b svg{width:1.1em;height:1.1em}
 @media(min-width:881px){
  .page .guide{min-height:285px;gap:10px;padding:26px}
  .page .guide span{margin-top:102px}

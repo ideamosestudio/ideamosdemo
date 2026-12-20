@@ -14,7 +14,7 @@ import {SharedFooter} from "../../components/SharedHomeSections";
 import PageStructuredData from "../../components/PageStructuredData";
 import LandingSignals from "../../components/LandingSignals";
 import {ServiceEvents} from "../[servicio]/ServiceEvents";
-import {Arrow,Photo,Icon} from "./Art";
+import {Photo,Icon} from "./Art";
 import {EstimateProvider,Story,Results,Workshop,Areas,Calculator,Contact,Reveal} from "./Experience";
 
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
@@ -80,7 +80,7 @@ export default function SeoPage(){
        ["calendario","Plan mensual","Para mejorar tu web mes a mes.","Hacemos los cambios acordados y medimos qué consultas generan."]
       ].map(([icon,term,goal,desc])=><div key={term}><dt><Icon name={icon}/>{term}</dt><dd><strong>{goal}</strong>{desc}</dd></div>)}</dl>
       <div className={x.offer}><p><strong>Inversión y plazos</strong>Te detallamos costos, responsables y plazos en la propuesta.</p>
-       <a href="#contacto-servicio">Quiero mejorar mi posicionamiento <Arrow/></a>
+       <a href="#contacto-servicio">Quiero mejorar mi posicionamiento</a>
       </div>
      </div>
     </div>
@@ -92,7 +92,7 @@ export default function SeoPage(){
       <p>Si alguien le pregunta a ChatGPT por un servicio como el tuyo, ¿qué puede averiguar en tu web?</p>
       <p>Con SEO y GEO ayudamos a que buscadores y asistentes puedan acceder a tu web y comprobar qué ofrecés, dónde atendés y qué incluye el precio.</p>
       <p>Cada asistente elige sus fuentes. Nadie puede garantizar que te cite.</p>
-      <a href="https://developers.google.com/search/docs/appearance/ai-features?hl=es">Cómo lo explica Google <Arrow/></a></div>
+      <a href="https://developers.google.com/search/docs/appearance/ai-features?hl=es">Cómo lo explica Google</a></div>
      <AssistantExample/>
     </div>
    </section>
@@ -102,7 +102,7 @@ export default function SeoPage(){
      <Questions items={data.faq}/>
      <a className={a.guide} href={base+"/blog/seo/renovacion-de-sitio-web-2026-seo-conversiones/"}>
       <img src={base+"/media/blog/renovar-sitio-web.webp"} loading="lazy" width="1200" height="686" alt=""/>
-      <span>Guía práctica</span><strong>Cómo renovar tu web sin perder posicionamiento</strong><b>Leer la guía <Arrow/></b></a>
+      <span>Guía práctica</span><strong>Cómo renovar tu web sin perder posicionamiento</strong><b>Leer la guía</b></a>
     </div>
    </section>
    <section id="contacto-servicio" className={x.end}>

@@ -45,7 +45,6 @@ export function ContactChoice(){
    </button>)}</div>
   <div className={c.channels} id="revisar-consulta">
   <a className="orange-cta" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)} aria-label="Quiero una propuesta por WhatsApp">Quiero una propuesta
-   <svg aria-hidden="true" width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 17 17 3M4 3h13v13"/></svg>
   </a>
   <button type="button" className={c.emailLink} aria-haspopup="dialog" onClick={()=>email.current?.showModal()}>Consultar por email</button>
   </div>

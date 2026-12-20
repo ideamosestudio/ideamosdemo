@@ -58,9 +58,9 @@ export function ClickExample(){
         </div>
         <button type="button" aria-controls="costo-ejemplo" onClick={()=>setClicked(!clicked)}>
           {clicked?"Reiniciar":"Probar un clic"}
-          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <path d={clicked?"M3 9a7 7 0 1 1 1 5M3 3v6h6":"M3 17 17 3M4 3h13v13"}/>
-          </svg>
+          {clicked&&<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M3 9a7 7 0 1 1 1 5M3 3v6h6"/>
+          </svg>}
         </button>
       </div>
     </div>

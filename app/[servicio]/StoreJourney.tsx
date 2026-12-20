@@ -101,7 +101,6 @@ export default function StoreJourney(){
           else go(0);
         }}>
           {step===0?"Elegir entrega y pago":step===1?"Simular compra":!paid?"Confirmar transferencia":sent?"Volver al catálogo":pickup?"Marcar listo para retirar":"Marcar como enviado"}
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
         </button>
       </div>
       <a className={s.margin} href="#prueba">Calculá tu margen con envío gratis</a>

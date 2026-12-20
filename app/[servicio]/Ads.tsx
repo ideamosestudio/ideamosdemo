@@ -87,7 +87,6 @@ export function AdsQuestions({faq}:{faq:[string,string][]}){
                 <div key={title}><dt><ServiceIcon name={icon} size={38}/>{title}</dt><dd>{copy}</dd></div>
               )}</dl>
               <a href={links[i][0]}>{links[i][1]}
-                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
               </a>
             </div>
           </details>)}
@@ -97,7 +96,7 @@ export function AdsQuestions({faq}:{faq:[string,string][]}){
         <img src={path+"/media/portadas/guia-ads.webp"} loading="lazy" width="640" height="360" alt=""/>
         <span>Guía práctica</span>
         <strong>Cuánto invertir en Google Ads</strong>
-        <b>Leer la guía <svg width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden="true"><path d="M3 17 16 4M4 4h12v12"/></svg></b>
+        <b>Leer la guía</b>
       </a>
     </div>
   </section>

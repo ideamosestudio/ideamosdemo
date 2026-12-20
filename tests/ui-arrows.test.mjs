@@ -13,6 +13,7 @@ async function checkHtml(directory) {
     else if (entry.name.endsWith(".html")) {
       const html = await readFile(url,"utf8");
       assert.doesNotMatch(html,textArrows,url.pathname);
+      assert.doesNotMatch(html, /<path [^>]*d="M[234] [0-9]+ [0-9]+ [234]M[345] [234]h[0-9]+v[0-9]+"/, url.pathname);
       assert.doesNotMatch(html,/class="(?:site-arrow|arrow-icon|service-directory__arrow)/,url.pathname);
       assert.doesNotMatch(html,/<a [^>]*>(?:(?!<\/a>)[\s\S])*?class="carousel-control-icon"/,url.pathname);
     }

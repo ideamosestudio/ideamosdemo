@@ -28,7 +28,6 @@ export default function SearchComparison({scope,cost,compare,action,extra}:Props
    <div className={s.options} role="group" aria-label="Objetivo de posicionamiento">
     {examples.map(({icon,choice},i)=><button key={choice} type="button" aria-pressed={i===index} aria-controls="respuesta-inversion" onClick={()=>setIndex(i)}>
      <ServiceIcon name={icon} size={32}/>{choice}
-     <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="2" fill="none"><path d="M3 10h13m-6-6 6 6-6 6"/></svg></span>
     </button>)}
    </div>
    <Opportunity/>

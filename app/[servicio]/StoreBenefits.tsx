@@ -16,7 +16,7 @@ export default function StoreBenefits(){
     <div className={s.inner}>
       <div className={s.heading}>
         <h2 id="store-title">¿Qué podés hacer con tu tienda online?</h2>
-        <a href="#simular-compra">Simulá una compra <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
+        <a href="#simular-compra">Simulá una compra</a>
       </div>
       <ul>{features.map(([icon,title,detail])=><li key={title}>
         <span aria-hidden="true">{icon}</span><h3>{title}</h3><p>{detail}</p>

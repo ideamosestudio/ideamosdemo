@@ -60,7 +60,6 @@ export default function Check({onResult}:{onResult:(text:string)=>void}){
    <h3 ref={title} tabIndex={-1}>¿Qué tipo de web tenés?</h3>
    <div className={s.kinds}>{profiles.map((item,i)=><button key={item.name} onClick={()=>{if(draft.type>=0 && (item.name==="Tienda online")!==(draft.type===1))edit({type:-1,pages:""});pick(item);change([]);measure("check_start",{profile:i})}}>
      <ServiceIcon name={types[i][0]} size={38}/>
-     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
      <span>{item.name}</span><small>{types[i][1]}</small>
    </button>)}</div>
  </div>;

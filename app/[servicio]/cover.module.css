@@ -41,17 +41,14 @@
  box-shadow:0 12px 40px #0003;font:20px var(--face);cursor:pointer
 }
 .appointment svg:first-child{color:#ff995f}
-.appointment svg:last-child{margin-left:18px}
 .appointment small{display:block;font:11px var(--face);color:#edede8;text-transform:uppercase;letter-spacing:.12em;margin-bottom:5px}
 @media(max-width:800px){
  .appointment.appointment{left:5.5%;right:auto;bottom:26px;font-size:17px;padding:14px 16px;gap:12px}
- .appointment svg:last-child{margin-left:2px}
  .appointment small{font-size:10px}
 }
 @media(prefers-reduced-motion:no-preference){
  .appointment,.appointment svg{transition:translate .35s,background .35s}
  .appointment:hover{translate:0 -4px;background:#10201b}
- .appointment:hover svg:last-child{translate:3px -3px}
  @supports(animation-timeline:view()){
   .appointment{animation:depart linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
   @keyframes depart{to{translate:0 -20px}}

@@ -24,11 +24,6 @@ const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
 const title="Rediseño de Páginas Web en Argentina | Ideamos";
 const description="¿Tu web quedó desactualizada o recibe pocas consultas? Rediseñamos tu sitio para ayudarte a vender más y cuidar tu posición en Google. Pedí presupuesto.";
 export const metadata=createPageMetadata({title,description,path,image:"/media/rediseno/social.jpg",imageAlt:"Rediseño web de Ideamos"});
-function FaqArrow(){
-  return <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M4 16 16 4M5 4h11v11"/>
-  </svg>
-}
 const faqIcons=["brief","layers","flow","search","home","shop"] as const;
 const faq=[
  ["¿Cuánto cuesta rediseñar mi web en Argentina?","El precio depende de cuántas páginas renovemos, qué funciones necesites y qué podamos conservar. Si nos pasás tu web, te cotizamos en pesos y detallamos el costo y el plazo de cada etapa.", "Ver qué incluye el presupuesto", "#detalle-presupuesto"],
@@ -80,18 +75,18 @@ export default function Redesign(){
               <p className={s.label}>Preguntas frecuentes</p>
               <h2 id="faq-redisenio">Antes de contratar un rediseño web</h2>
               <p>Pasanos tu web y contanos qué querés mejorar. Te orientamos sobre qué cambiar y qué conservar.</p>
-              <a className={s.cta} href="#consulta-web">Consultar por mi web <FaqArrow/></a>
+              <a className={s.cta} href="#consulta-web">Consultar por mi web</a>
             </div>
             <div className={s.faqList}>
               {faq.map(([q,a,label,href],i)=><details key={q} open={i===0}>
                 <summary><ServiceIcon name={faqIcons[i]} size={29}/>{q}</summary>
-                <div><p>{a}</p>{href && <a href={href}>{label}<FaqArrow/></a>}</div>
+                <div><p>{a}</p>{href && <a href={href}>{label}</a>}</div>
               </details>)}
             </div>
             <nav className={s.faqLinks} aria-label="Servicios relacionados">
-              <a href={base+"/diseno-web-autoadministrable/"}>Diseño web para empresas <FaqArrow/></a>
-              <a href={base+"/desarrollo-tiendas-woocommerce/"}>Tiendas WooCommerce <FaqArrow/></a>
-              <a href={base+"/agencia-posicionamiento-seo/#prueba"}>Evaluá tu visibilidad en Google <FaqArrow/></a>
+              <a href={base+"/diseno-web-autoadministrable/"}>Diseño web para empresas</a>
+              <a href={base+"/desarrollo-tiendas-woocommerce/"}>Tiendas WooCommerce</a>
+              <a href={base+"/agencia-posicionamiento-seo/#prueba"}>Evaluá tu visibilidad en Google</a>
             </nav>
           </article>
         </section>

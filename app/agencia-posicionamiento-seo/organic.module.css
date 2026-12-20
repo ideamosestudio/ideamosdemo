@@ -237,7 +237,6 @@
 .seo.seo .offer p{font-size:16px;color:#f4eae2;margin:0}
 .seo.seo .scope .offer a,.seo.seo .total a{display:inline-flex;align-items:center;justify-content:center;gap:10px;max-width:100%;padding:16px 21px;margin:0;background:#ff8b3f;color:#16120f;border-radius:36px;text-decoration:none;text-align:center}
 .offer a,.total a{flex:none}
-.offer svg,.total svg{flex:none}
 .seo.seo .scope .offer a:hover,.seo.seo .total a:hover{background:#ffb574}
 .seo.seo .geo{background:radial-gradient(ellipse at 85% 30%,#51301e,transparent 52%),#141312;color:white}
 .seo.seo .geo :is(a,[class*="tag"]){color:#ffa86b}
@@ -485,3 +484,7 @@
  .seo .tabs .longArea{display:none}
  .seo.seo .areas .tabs button{font-size:clamp(13px,3.65vw,16px)}
 }
+.seo :is(.brief,.calc) summary{list-style:none;display:flex;align-items:center;gap:12px}
+.seo :is(.brief,.calc) summary::-webkit-details-marker{display:none}
+.seo :is(.brief,.calc) summary::after{content:"+";margin-left:auto;font:22px/1 Arial;color:inherit}
+.seo :is(.brief,.calc) details[open]>summary::after{content:"−"}

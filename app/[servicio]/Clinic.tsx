@@ -19,7 +19,7 @@ export default function Clinic(){
         <h2>¿Cómo organizás los turnos?</h2>
         <div role="group" aria-label="Tipo de establecimiento">
           {paths.map(({name},i)=><button key={name} type="button" aria-pressed={selected===i} onClick={()=>set(i)}><MedicalIcon name={(["office","doctors","clinic"] as const)[i]}/><span>{name}</span>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d={i===selected?"M4 12h16m-7-7 7 7-7 7":"M6 12h12m-6-6v12"}/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d={i===selected?"M5 12l5 5 9-10":"M6 12h12m-6-6v12"}/></svg>
           </button>)}
         </div>
       </div>

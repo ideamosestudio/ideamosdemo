@@ -69,8 +69,7 @@ export default function AdsProposal(p:Props){
   <div className={s.bottom}>
    {(p.ready||p.step>0)&&<button className={s.back} type="button" onClick={p.onBack}>{p.ready?"Cambiar respuestas":"Volver"}</button>}
    {p.ready?p.message.trim()?<a className="orange-cta" target="_blank" rel="noreferrer" onClick={p.onSend}
-    href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(p.message.trim())}>Abrir WhatsApp
-    <svg width="12" height="12" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.8" fill="none" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+    href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(p.message.trim())}>Abrir WhatsApp</a>
     :<button disabled type="button">Abrir WhatsApp</button>
     :<button type="button" className={p.picked?"orange-cta":undefined} disabled={!p.picked} onClick={p.onNext}>{last?"Ver recomendación":"Continuar"}</button>}
   </div>
