@@ -42,7 +42,7 @@ test("solo los controles del carrusel conservan indicadores de dirección", asyn
   }
   for (const slug of ["diseno-web-autoadministrable", "tiendas-online", "posicionamiento-web", "marketing-digital", "diseno-web-industrial"]) {
     const page = await readFile(new URL(`${slug}/index.html`, out), "utf8");
-    const faq = page.match(/<section class="service-guide service-faq"[\s\S]*?<\/section>/)?.[0];
+    const faq = slug==="posicionamiento-web" ? page.split('id="preguntas"')[1]?.split("</section>")[0] : page.match(/<section class="service-guide service-faq"[\s\S]*?<\/section>/)?.[0];
     assert.ok(faq, slug);
     assert.doesNotMatch(faq,/site-arrow|carousel-control-icon/);
   }

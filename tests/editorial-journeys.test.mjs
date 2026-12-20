@@ -20,10 +20,10 @@ test("El cálculo inicial de Ads muestra el mínimo de ventas y permite consulta
 });
 
 test("Los recorridos comerciales se limitan a las nuevas páginas",async()=>{
-  for(const route of ["blog","contacto","casos-de-exito","tiendas-online","portfolio","precios","marketing-digital","posicionamiento-web","diseno-web-autoadministrable"]){
+  for(const route of ["blog","contacto","casos-de-exito","tiendas-online","portfolio","precios","marketing-digital","diseno-web-autoadministrable"]){
     assert.doesNotMatch(await page(route),/<main[^>]+data-landing=/);
   }
-  for(const route of ["agencia-google-ads","diseno-web-industrial/constructoras","casos-de-exito/raisa-joyas","rediseno-web","herramientas","diseno-web-industrial"]){
+  for(const route of ["posicionamiento-web","agencia-google-ads","diseno-web-industrial/constructoras","casos-de-exito/raisa-joyas","rediseno-web","herramientas","diseno-web-industrial"]){
     assert.match(await page(route),/<main[^>]+data-landing=/);
   }
 });

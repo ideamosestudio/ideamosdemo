@@ -66,6 +66,22 @@ test("las guías comerciales son HTML indexable y enlazan recursos reales", asyn
     assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, file);
     assert.match(html, /aria-label="(?:Servicios y recursos relacionados|Explorar servicios de Ideamos)"/, file);
     if (file !== "index.html") {
+      if(file==="posicionamiento-web/index.html"){
+        const faq=html.split('id="preguntas"')[1].split("</section>")[0];
+        const schema=JSON.parse(faq.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+        assert.equal(schema["@type"],"FAQPage");
+        assert.equal(schema.mainEntity.length,8);
+        assert.equal((faq.match(/<details name="dudas"/g)??[]).length,8);
+        for(const q of schema.mainEntity){
+          assert.ok(faq.includes("<summary>"+q.name));
+          assert.ok(faq.includes("<p>"+q.acceptedAnswer.text+"</p>"));
+        }
+        for(const slug of ["agencia-google-ads","agencia-posicionamiento-seo","testimonios","contacto","casos-de-exito"]){
+          assert.ok(html.includes("/"+slug+"/"));
+        }
+        assert.ok(faq.includes('href="#contacto-servicio"')&&faq.includes("Hablemos"));
+        continue;
+      }
       const count = file === "diseno-web-industrial/index.html" ? 7 : 4;
       assert.equal((html.match(/<details class="service-faq__item"/g) ?? []).length, count, file);
       assert.equal((html.match(/<details class="service-faq__resource-toggle"/g) ?? []).length, 1, file);
@@ -104,7 +120,7 @@ test("las FAQ compactas mantienen contenido temático y contacto contextual", as
     "diseno-web-autoadministrable/index.html": /diseño web para empresas/,
     "tiendas-online/index.html": /tiendas online/,
     "marketing-digital/index.html": /marketing digital/,
-    "posicionamiento-web/index.html": /posicionamiento web/,
+
   };
   const headings = new Set();
   for (const [file, topic] of Object.entries(topics)) {

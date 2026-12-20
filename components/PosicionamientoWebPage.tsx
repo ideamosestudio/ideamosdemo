@@ -1,149 +1,107 @@
-"use client";
+import a from "../app/[servicio]/ads.module.css";
+import s from "../app/[servicio]/page.module.css";
+import x from "../app/posicionamiento-web/overview.module.css";
+import {ads,seo,base,media} from "../app/posicionamiento-web/paths";
+import {Street,Search,Advisor} from "../app/posicionamiento-web/Interactions";
+import LandingSignals from "./LandingSignals";
 
-import { useEffect } from "react";
-import ServiceGuide from "./ServiceGuide";
-import ManagedBackgroundVideo from "../app/components/ManagedBackgroundVideo";
-import { HeroChrome, HomeAdvisorySection, HomeClosingSections } from "./SharedHomeSections";
-import LightGridFrame from "./LightGridFrame";
-import SiteHeader from "./SiteHeader";
-import { WHATSAPP_URL as whatsapp } from "../lib/whatsapp";
-
-const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
-
-const adsBenefits = [
-  ["Llegá a tu público objetivo", "Google Ads te permite segmentar tus anuncios de forma precisa y mostrar tus productos o servicios a las personas adecuadas en el momento oportuno."],
-  ["Resultados rápidos", "A diferencia del SEO, con Google Ads podés aparecer de inmediato en los primeros resultados y ganar visibilidad frente a potenciales clientes."],
-  ["Control total sobre tu presupuesto", "Establecé un presupuesto diario y pagá solo por los clics que recibas, con control claro sobre tus gastos publicitarios."],
-  ["Medición y optimización precisa", "Rastreamos el rendimiento y ajustamos las campañas en tiempo real para mejorar el retorno de inversión con datos concretos."],
-  ["Complementá tu estrategia de SEO", "Google Ads y SEO trabajando juntos permiten ocupar más espacio en los resultados de búsqueda y aumentar el rendimiento comercial."],
+const services=[
+ {href:seo,title:"Posicionamiento SEO",photo:"organico/taller",size:720,icon:"organico/mapa",cta:"Conocer el servicio de SEO",
+ text:"Mejoramos tu web para que aparezca cuando alguien busca lo que ofrecés.",
+ benefits:["Sin pagar por cada clic orgánico","Contenido útil para tus clientes","Presencia en Google y Maps"]},
+ {href:ads,title:"Google Ads",photo:"portadas/vidriera-ads",size:1080,icon:"edicion/ads-publicamos",cta:"Conocer el servicio de Google Ads",
+ text:"Creamos anuncios para llegar a quienes ya buscan tus productos o servicios.",
+ benefits:["Primeras visitas posibles en días","Control de la inversión y las zonas","Medición del costo por consulta y venta"]}
 ];
-
-const seoBenefits = [
-  ["Aumentá tu visibilidad en línea... ¡y tus ventas!", "Tu sitio se mostrará en los primeros resultados de búsqueda y ganará visibilidad ante potenciales clientes."],
-  ["Generá tráfico orgánico", "Atraé visitas de calidad de forma natural, sin pagar por anuncios, y construí una fuente constante de oportunidades."],
-  ["Mejorá la credibilidad y confianza", "Una buena posición transmite autoridad en tu sector e influye positivamente en la decisión de compra."],
-  ["Optimizá la experiencia del usuario", "Mejoramos la navegación y la experiencia del sitio para aumentar las posibilidades de conversión."],
-  ["Costo efectivo a largo plazo", "El SEO construye resultados duraderos que se mantienen en el tiempo y generan un retorno de inversión sostenido."],
+const rows=[
+ ["Primeras señales","Los cambios suelen llevar meses.","Podés recibir visitas en días."],
+ ["Inversión","Trabajo en tu web y sus contenidos.","Presupuesto para Google y honorarios."],
+ ["Cada clic","Google no te cobra el clic orgánico.","En búsqueda, suele tener un costo variable."],
+ ["Si frenás","Podés conservar visibilidad. Las posiciones cambian.","Al pausar la campaña, dejan de verse los anuncios."],
+ ["Cuándo elegirlo","Para sostener visitas a largo plazo.","Para llegar rápido a quienes ya están buscando."]
 ];
-
-const mapsServices = [
-  ["Configuración y optimización de la página de tu negocio", "Completamos y optimizamos nombre, dirección, teléfono, horarios, sitio web y categorías para mejorar tu presencia local."],
-  ["Análisis y seguimiento", "Seguimos visualizaciones, clics y acciones de los usuarios para tomar decisiones informadas y mejorar tus resultados."],
-  ["Optimización de la ficha de Google Maps", "Hacemos que tu negocio aparezca en búsquedas relevantes con información precisa, atractiva y fácil de encontrar."],
+const faq=[
+ ["¿Qué diferencia hay entre SEO y Google Ads?","Con SEO mejoramos tu sitio para aparecer en los resultados orgánicos. Con Ads pagás por publicidad y elegís cuánto invertir. Una misma búsqueda puede mostrar ambos.","#comparar","Ver la búsqueda"],
+ ["¿Cuál me conviene si recién empiezo?","Si ya tenés una oferta clara y necesitás consultas pronto, podés probar con Ads. Si todavía estás armando la web, conviene trabajar el SEO desde el inicio.","#orientacion","Responder tres preguntas"],
+ ["¿Cuál cuesta menos?","Depende de la competencia, tu web y lo que ganás por venta. Sumá el costo del trabajo y la publicidad de cada canal y dividilo por las ventas que generó en el mismo período.","#tabla-seo","Comparar la inversión"],
+ ["¿Cuánto tardan en llegar los resultados?","Un anuncio aprobado puede traer visitas en días si hay búsquedas y presupuesto. En SEO suele llevar meses ver cambios sostenidos. Una visita no garantiza una venta.",ads,"Cómo funciona Google Ads"],
+ ["¿Puedo contratar los dos servicios juntos?","Sí. Podemos empezar con los anuncios más urgentes y acordar qué páginas mejorar primero. Medimos las consultas de cada canal por separado.","#combinados","Ver cómo se complementan"],
+ ["¿Pagar anuncios mejora mi posición orgánica?","No. Google separa la publicidad de los resultados orgánicos. Lo que aprendemos de las campañas puede ayudarnos a escribir páginas más útiles.",seo,"Conocer el trabajo de SEO"],
+ ["¿Necesito tener una página web?","Para posicionar tu sitio, sí. Un negocio local que cumple los requisitos de Google puede aparecer en Maps con su Perfil de Empresa. Para anuncios de búsqueda conviene tener una página donde la persona pueda consultar.","#google-maps","Ver el ejemplo local"],
+ ["¿Cómo sé si la inversión está funcionando?","Identificamos qué búsquedas generan consultas y revisamos con vos cuáles terminaron en ventas. Comparamos lo que te dejó cada venta con lo que costó conseguirla.","#contacto-servicio","Hablar de mi negocio"]
 ];
-
-function Action({ children }: { children: React.ReactNode }) {
-  return <a className="orange-cta pw-action" href={whatsapp}>{children}</a>;
-}
-
-function Intro({ eyebrow, title, children }: { eyebrow: string; title: React.ReactNode; children: React.ReactNode }) {
-  return <header className="pw-intro" data-reveal>
-    <p>{eyebrow}</p>
-    <h2>{title}</h2>
-    <span>{children}</span>
-  </header>;
-}
-
-export default function PosicionamientoWebPage() {
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) entry.target.classList.add("in-view");
-    }), { threshold: 0.08 });
-    document.querySelectorAll("[data-reveal]").forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, []);
-
-  return <main className="internal-page posicionamiento-page">
-    <SiteHeader />
-
-    <section className="hero internal-home-hero matches-home-hero pw-hero" id="inicio">
-      <ManagedBackgroundVideo eager className="hero-video" src={asset("/media/hero.mp4")} poster={asset("/media/hero-poster.webp")} />
-      <div className="hero-overlay" /><div className="hero-aurora" />
-      <HeroChrome />
-      <div className="hero-center">
-        <p className="availability"><i/> POSICIONAMIENTO EN GOOGLE</p>
-        <h1><span>Escalá en Google</span><span>y potenciá tus ventas hoy</span></h1>
-        <p className="hero-copy"><span><b>Sé la primera opción cuando tus clientes buscan las soluciones que ofrecés.</b><br/>Ponemos a tu empresa en los primeros puestos y hacemos crecer tus ventas.</span></p>
-        <div className="hero-actions internal-actions">
-          <a className="cta-glow primary" href={whatsapp}><span>Quiero una asesoría sin cargo</span></a>
-          <a className="cta-glow secondary" href={whatsapp}><span>Quiero aparecer primero en Google</span></a>
-        </div>
-      </div>
-    </section>
-
-    <LightGridFrame className="positioning-light-grid">
-    <section className="pw-section pw-strategy">
-      <Intro eyebrow="POSICIONAMIENTO EN GOOGLE" title={<>Elegí la estrategia adecuada:<br/>¿Google Ads, SEO o ambas?</>}>
-        En Ideamos somos expertos en las dos estrategias clave para posicionar tu web en Google y obtener los mayores resultados.
-      </Intro>
-      <div className="pw-split">
-        <div className="pw-copy" data-reveal>
-          <p>POSICIONAMIENTO</p>
-          <h3>Descubrí las diferencias entre Google Ads y SEO y elegí la estrategia que se ajuste mejor a tu plan de crecimiento</h3>
-          <div>El posicionamiento web puede lograrse de dos formas principales: Google Ads y SEO. Ambas estrategias aumentan la visibilidad de tu sitio en los motores de búsqueda, pero utilizan enfoques diferentes.</div>
-          <Action>Quiero agendar una asesoría</Action>
-        </div>
-        <div className="pw-media pw-landscape"><ManagedBackgroundVideo src={asset("/media/posicionamiento-video-ads.mp4")} /></div>
-      </div>
-    </section>
-
-    <section className="pw-section pw-google">
-      <Intro eyebrow="POSICIONAMIENTO EN GOOGLE" title={<>Google Ads: la forma más rápida de<br/>obtener resultados</>}>
-        Llegá a quienes ya están buscando lo que ofrecés y convertí esa intención en consultas, clientes y ventas.
-      </Intro>
-      <div className="pw-split">
-        <div className="pw-copy" data-reveal>
-          <p>GOOGLE ADS</p>
-          <h3>Tu web se mostrará en los primeros resultados de búsqueda de Google, haciendo volar tus ventas</h3>
-          <div>Google Ads es una forma rápida de mostrar tu web en las primeras búsquedas. Segmentamos por ubicación, intereses e intención para llegar a tu público objetivo de manera precisa. Solo pagás cuando alguien hace clic.</div>
-          <Action>Quiero agendar una asesoría</Action>
-        </div>
-        <div className="pw-media pw-landscape"><ManagedBackgroundVideo src={asset("/media/posicionamiento-google.webm")} /></div>
-      </div>
-    </section>
-
-    <section className="pw-section pw-ads-benefits">
-      <div className="pw-benefits-copy" data-reveal>
-        <p>POSICIONAMIENTO</p>
-        <h2>Ventajas de Google Ads</h2>
-        <div className="pw-benefit-list">{adsBenefits.map(([title, copy]) => <article key={title}><i/><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div>
-        <Action>Chateá con un experto</Action>
-      </div>
-      <div className="pw-phone" data-reveal><img src={asset("/media/posicionamiento-phone.webp")} alt="Panel de rendimiento de campañas de Google Ads en un teléfono" width="729" height="1251" loading="lazy" decoding="async" /></div>
-    </section>
-
-    <section className="pw-section pw-seo">
-      <Intro eyebrow="POSICIONAMIENTO EN GOOGLE" title={<>Posicionamiento SEO:<br/>dominá los resultados de búsqueda</>}>
-        Construí visibilidad duradera, atraé tráfico de calidad y convertí tu sitio en un activo que trabaja todos los días.
-      </Intro>
-      <div className="pw-seo-lead">
-        <div className="pw-copy" data-reveal>
-          <p>POSICIONAMIENTO ORGÁNICO</p>
-          <h3>¿Qué servicio busca tu próximo cliente?</h3>
-          <div>Revisamos qué páginas de tu sitio aparecen cuando alguien busca lo que ofrecés. Si ya tenés una web, podemos evaluar qué conviene corregir primero y cómo medir las consultas que llegan desde Google.</div>
-          <a className="orange-cta pw-action" href={asset("/agencia-posicionamiento-seo/")}>Ver auditoría y gestión SEO</a>
-        </div>
-        <div className="pw-tablet"><img src={asset("/media/posicionamiento-tablet.webp")} alt="Tablet con panel de posicionamiento SEO en Google" width="1312" height="932" loading="lazy" decoding="async" /></div>
-      </div>
-      <div className="pw-seo-benefits">
-        <div className="pw-seo-summary" data-reveal><h2>Ventajas del<br/>posicionamiento SEO:</h2><p>Dominá los resultados de búsqueda, aumentá la visibilidad de tu negocio y generá más oportunidades sin depender de pagar por cada visita.</p><Action>Quiero asesoramiento</Action></div>
-        <div className="pw-benefit-list">{seoBenefits.map(([title, copy]) => <article key={title}><i/><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div>
-      </div>
-    </section>
-
-    <section id="google-maps" className="pw-section pw-maps">
-      <div className="pw-maps-lead">
-        <div className="pw-copy" data-reveal><p>BÚSQUEDAS LOCALES</p><h2>Posicionamiento en Google Maps<br/><span>¿Te encuentran en tu zona?</span></h2><div>Cuando alguien busca un servicio cerca, necesita saber si atendés en su barrio, en qué horario y cómo contactarte. Revisamos tu Perfil de Empresa en Google, las categorías, las fotos y las zonas de atención. Después medimos llamadas, pedidos de indicaciones y visitas a tu web.</div></div>
-        <div className="pw-maps-image"><img src={asset("/media/posicionamiento-maps.webp")} alt="Teléfono con mapa de Google y marcador de ubicación" width="2048" height="1417" loading="lazy" decoding="async" /></div>
-      </div>
-      <div className="pw-maps-grid">{mapsServices.map(([title, copy]) => <article key={title}><i/><h3>{title}</h3><p>{copy}</p></article>)}</div>
-      <div className="pw-center-action"><Action>Chateá con un experto</Action><Action>Quiero que me asesoren</Action></div>
-    </section>
-
-    <HomeAdvisorySection />
-    </LightGridFrame>
-
-    <ServiceGuide service="seo" />
-    <HomeClosingSections showAdvisory={false} darkGrid />
-  </main>;
+export default function Overview({url}:{url:string}){
+ const schema={"@context":"https://schema.org","@type":"FAQPage","@id":url+"#preguntas",inLanguage:"es-AR",mainEntity:faq.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
+ return <main id="inicio" data-native-scroll="" data-landing="posicionamiento-web" data-service="posicionamiento" className={[s.page,a.page,x.page].join(" ")}>
+  <LandingSignals/>
+  <header className={a.hero+" "+x.hero}>
+   <img className={a.scene} src={media+"posicionamiento/calle1774.webp"} srcSet={media+"posicionamiento/calle900.webp 900w, "+media+"posicionamiento/calle1774.webp 1774w"} sizes="100vw" fetchPriority="high" width="1774" height="887" alt="Panadería y bicicletería en una calle de Buenos Aires al anochecer"/>
+   <div className={a.layout}>
+    <div><h1><span className={a.tag}>Agencia de posicionamiento web</span>{" "}Que te encuentren en Google. <span>Elegí cómo llegar.</span></h1>
+     <p>Con SEO, con Google Ads o con los dos. Te ayudamos a elegir cómo conseguir más clientes.</p>
+     <div className={a.actions}><a href="#contacto-servicio">Quiero que me asesoren</a><a href="#comparar">Comparar SEO y Google Ads</a></div>
+    </div>
+    <Street/>
+   </div>
+  </header>
+  <section className={x.paths} id="servicios"><div className={x.wrap}>
+   <span className={a.tag}>Servicios de Ideamos</span><h2>Dos formas de aparecer en Google</h2>
+   <div className={x.cards}>{services.map(item=><a className={x.card} key={item.href} href={item.href}>
+    <img loading="lazy" className={x.store} src={media+item.photo+"-"+item.size+".webp"} alt=""/>
+    <div><img loading="lazy" className={x.icon} src={media+item.icon+".webp"} alt=""/>
+     <h3>{item.title}</h3><p>{item.text}</p>
+     <ul>{item.benefits.map(b=><li key={b}><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 10l5 5L17 5" fill="none" stroke="#ff944b" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.4"/></svg>{b}</li>)}</ul>
+     <b>{item.cta}</b>
+    </div>
+   </a>)}</div>
+  </div></section>
+  <section id="comparar" className={x.compare}><div className={x.wrap}>
+   <div className={x.split}>
+    <div><span className={a.tag}>Simulación de búsqueda</span><h2>Una búsqueda, dos resultados</h2>
+     <p>Tocá cada resultado para ver por qué aparece y cuándo se paga.</p>
+     <p id="google-maps"><strong>¿Y en Google Maps?</strong> Revisar tu perfil, horarios y zona de atención es parte del <a href={seo+"#gestion"}>SEO local</a>.</p>
+    </div>
+    <Search/>
+   </div>
+   <details id="diferencias" className={x.table}>
+    <summary><span>¿SEO o Google Ads?</span>Comparar tiempos y costos</summary>
+    <table id="tabla-seo" aria-label="Diferencias entre SEO y Google Ads"><thead><tr><th scope="col">Qué comparar</th><th scope="col">SEO</th><th scope="col">Google Ads</th></tr></thead>
+     <tbody>{rows.map(([label,left,right])=><tr key={label}><th scope="row">{label}</th><td>{left}</td><td>{right}</td></tr>)}</tbody>
+    </table>
+   </details>
+  </div></section>
+  <section className={x.both} id="combinados"><div className={x.wrap+" "+x.split}>
+   <div><span className={a.tag}>Estrategia combinada</span><h2>¿Y si usamos los dos?</h2>
+    <p>Si el anuncio de “desayunos a domicilio” genera pedidos, podemos crear una página con el menú, precios y zonas de entrega para esa búsqueda.</p>
+    <p>Los anuncios traen visitas mientras trabajamos el SEO. No mejoran tu posición orgánica por sí solos.</p>
+   </div>
+   <div className={x.flow} aria-label="SEO y Google Ads pueden generar consultas">
+    <svg viewBox="0 0 400 160" aria-hidden="true"><path d="M70 35C215 35 150 80 255 80H334M70 125C215 125 150 80 255 80H334"/></svg>
+    <div><img src={media+"organico/contenido.webp"} alt="" loading="lazy"/>SEO</div>
+    <div><img src={media+"edicion/ads-configuramos.webp"} alt="" loading="lazy"/>Ads</div>
+    <div><img src={media+"organico/mensaje.webp"} alt="" loading="lazy"/>Consultas</div>
+   </div>
+  </div></section>
+  <Advisor>
+   <section className={a.questions+" "+x.faq} id="preguntas">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>
+    <div className={a.faqGrid}>
+     <div className={a.faqTitle+" "+x.faqHeading}><span className={a.tag}>Preguntas frecuentes</span><h2>Antes de elegir</h2>
+      <p>¿Tenés otra pregunta?</p><a className={x.link} href="#contacto-servicio">Hablemos</a>
+     </div>
+     <div className={a.groups}>
+     <fieldset className={x.topics} aria-label="Tema de las preguntas">
+      <label><input type="radio" name="tema" defaultChecked/>Cómo elegir</label>
+      <label><input type="radio" name="tema"/>Cómo empezar</label>
+     </fieldset>
+     <div className={a.topic}>{faq.map(([q,text,href,label])=><details key={q} name="dudas">
+      <summary>{q}<span aria-hidden="true"/></summary><div><p>{text}</p><a className={x.link} href={href}>{label}</a></div>
+     </details>)}</div></div>
+    </div>
+   </section>
+  </Advisor>
+  <nav className="service-faq__related" aria-label="Servicios y recursos relacionados">
+   <a href={seo}>Posicionamiento SEO</a><a href={ads}>Google Ads</a><a href={base+"/portfolio/"}>Portfolio</a><a href={base+"/marketing-digital/"}>Marketing digital</a><a href={base+"/testimonios/"}>Testimonios</a>
+  </nav>
+ </main>
 }
