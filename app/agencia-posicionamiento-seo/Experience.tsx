@@ -89,7 +89,11 @@ export function Workshop(){
       <strong>{service?"Frenos de bici":n?"Taller de bicicletas":"Inicio | Taller Rueda"}{local?" en Caballito":""}</strong>
       {service?"Ajustamos frenos.":n?"Arreglamos bicicletas.":"Bienvenidos a nuestra web. Conocé nuestros servicios."} {local&&"Cerca del Parque Rivadavia."} {booking&&"Pedí turno por WhatsApp."}
      </div>
-     <span className={x.feedback}>{n===3?<><b>¡Julia encontró el taller!</b> Ya sabe qué reparan, dónde están y cómo pedir turno.</>:n?on[last]?edits[last][2]:"Volvé a sumar el dato para que Julia lo vea.":"Elegí una opción y mirá cómo cambia el resultado."}</span>
+     <span className={x.feedback}>
+      <WorkshopIcon path={n===3?"M5 12.5 10 17 19 7":n&&on[last]?workshopIcons[last]:"M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18Zm0-10v5m0-9v.2"}/>
+      <b>{n===3?"¡Julia encontró el taller!":n&&on[last]?["Servicio identificado","Ubicación confirmada","Turnos por WhatsApp"][last]:"¿Qué cambia?"}</b>
+      {n===3?"Ya sabe qué reparan, dónde están y cómo pedir turno.":n?on[last]?edits[last][2]:"Volvé a sumar el dato para que Julia lo vea.":"Elegí una opción y mirá cómo cambia el resultado."}
+     </span>
     </div>
    </div>
   </div>
@@ -127,19 +131,23 @@ export function EstimateProvider({children}:{children:ReactNode}){
  return <Estimate.Provider value={{summary,share,choice,set}}>{children}</Estimate.Provider>
 }
 const plans=[
- ["diagnostico","Auditoría puntual","Si tenés quién haga los cambios y necesitás saber por dónde empezar.","Revisamos tu sitio y te entregamos una lista de mejoras por página, ordenadas por prioridad.","Tu equipo hace los cambios con nuestras indicaciones.","Pedir una auditoría"],
- ["calendario","Plan mensual","Si querés que nos ocupemos de mejorar tu web y medir los resultados.","Definimos prioridades, optimizamos páginas y revisamos qué búsquedas generan visitas y consultas.","En Ideamos implementamos los cambios acordados y te mostramos los resultados cada mes.","Consultar por el plan mensual"]
+ ["diagnostico","Auditoría puntual","Tu equipo hace los cambios","Revisamos tu web y detectamos qué la frena.","Te indicamos qué corregir en cada página y en qué orden.","Pedir una auditoría"],
+ ["calendario","Plan mensual","Ideamos hace los cambios","Implementamos las mejoras que acordamos con vos.","Cada mes te mostramos qué búsquedas generan visitas y consultas.","Consultar por el plan mensual"]
 ];
 export function Plans(){
  const {set}=useContext(Estimate);
  return <>
-  <dl>{plans.map(([icon,term,goal,desc,owner,action],i)=><div key={term}>
+  <dl>{plans.map(([icon,term,owner,first,second,action],i)=><div key={term}>
    <dt><Icon name={icon}/>{term}</dt>
-   <dd><strong>{goal}</strong>{desc}</dd>
-   <dd>{owner}</dd>
+   <dd className={x.owner}>{owner}</dd>
+   {[first,second].map(text=><dd key={text} className={x.benefit}><WorkshopIcon path="M5 12.5 10 17 19 7"/>{text}</dd>)}
    <dd><a className={a.secondaryLink} href="#contacto-servicio" onClick={()=>set(i+3)}>{action}</a></dd>
   </div>)}</dl>
-  <div className={x.offer}><p><strong>Inversión y plazos</strong>Antes de empezar, te detallamos las tareas, quién las hace, cuánto cuestan y cuánto tiempo llevan.</p></div>
+  <div className={x.offer}>
+   <WorkshopIcon path="M6 3h9l4 4v14H5V3h1M14 3v5h5M9 12h6M9 16h4"/>
+   <strong>Inversión y plazos</strong>
+   <span>Antes de empezar, te detallamos las tareas, los tiempos y el costo de cada una.</span>
+  </div>
  </>
 }
 const initial=["10000","5","4","25"];
