@@ -96,11 +96,13 @@ export default function SeoPage(){
      <AssistantExample/>
     </div>
    </section>
-   <section className={a.questions} id="preguntas">
+   <section className={a.questions} id="preguntas" aria-labelledby="seo-questions-title">
     <div className={a.faqGrid} data-illuminate="">
-     <div className={a.faqTitle}><span className={a.tag}>Preguntas frecuentes</span><h2>Antes de contratar SEO</h2></div>
+     <div className={a.faqTitle}><span className={a.tag}>Preguntas frecuentes</span><h2 id="seo-questions-title">Antes de contratar SEO</h2></div>
      <Questions items={data.faq}/>
-     <a className={x.guide} href={base+"/blog/seo/renovacion-de-sitio-web-2026-seo-conversiones/"}><span className={a.tag}>Guía práctica</span><strong>Cómo renovar tu web sin perder posicionamiento</strong><b>Leer la guía <Arrow/></b></a>
+     <a className={a.guide} href={base+"/blog/seo/renovacion-de-sitio-web-2026-seo-conversiones/"}>
+      <img src={base+"/media/blog/renovar-sitio-web.webp"} loading="lazy" width="1200" height="686" alt=""/>
+      <span>Guía práctica</span><strong>Cómo renovar tu web sin perder posicionamiento</strong><b>Leer la guía <Arrow/></b></a>
     </div>
    </section>
    <section id="contacto-servicio" className={x.end}>

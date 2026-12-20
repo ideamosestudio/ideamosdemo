@@ -216,18 +216,18 @@
 .page .hiring a{color:#973b04;text-decoration:underline;text-underline-offset:4px}
 /* Controles compartidos de los desplegables de Google Ads */
 :global(#site-root) .page[data-service=ads] details{scroll-margin-top:92px}
-:global(#site-root) .page[data-service=ads] details>summary{
+:global(#site-root) :is(.page[data-service=ads],.page .questions) details>summary{
  display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;min-height:56px;
  text-align:left!important;scroll-margin-top:92px;text-decoration:none
 }
 .page details>summary::-webkit-details-marker{display:none}
 .page .topic details>summary>span{display:none}
-:global(#site-root) .page[data-service=ads] details>summary:after{
+:global(#site-root) :is(.page[data-service=ads],.page .questions) details>summary:after{
  content:"";display:block;box-sizing:border-box;flex:none;width:34px;height:34px;
  border:1px solid #d374395c;border-radius:50%;margin:0;transform:none;
  background:linear-gradient(currentColor 0 0) center/13px 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 13px no-repeat,#ee883412;
 }
-:global(#site-root) .page[data-service=ads] details[open]>summary:after{
+:global(#site-root) :is(.page[data-service=ads],.page .questions) details[open]>summary:after{
  border-color:transparent;background:linear-gradient(#171312 0 0) center/13px 2px no-repeat,#ff812e
 }
 .page summary:focus-visible,.choices button:focus-visible{outline:3px solid #df6617;outline-offset:3px}
@@ -240,7 +240,7 @@
 .page section[id=propuesta] details[open] :is(input,textarea){border-radius:10px}
 .page details[open]>dl{padding-block:16px}
 @media(hover:hover){
- :global(#site-root) .page[data-service=ads] details>summary:hover:after{background-color:#ff812e;color:#141414;border-color:#ff812e}
+ :global(#site-root) :is(.page[data-service=ads],.page .questions) details>summary:hover:after{background-color:#ff812e;color:#141414;border-color:#ff812e}
 }
 @media(prefers-reduced-motion:no-preference){
  .page summary:after{transition:background-color .2s,border-color .2s}
@@ -248,8 +248,8 @@
  @keyframes revealContent{from{opacity:.55;translate:0 5px}}
 }
 @media(max-width:760px){
- :global(#site-root) .page[data-service=ads] details>summary{gap:12px}
- :global(#site-root) .page[data-service=ads] details>summary:after{width:30px;height:30px}
+ :global(#site-root) :is(.page[data-service=ads],.page .questions) details>summary{gap:12px}
+ :global(#site-root) :is(.page[data-service=ads],.page .questions) details>summary:after{width:30px;height:30px}
 }
 .page .alternate{display:grid;grid-template-columns:50% 50%;align-items:center;background:linear-gradient(#101010 68px,#faf4e9 68px);color:#171310;padding:0;min-height:0}
 .copy{padding:132px 6% 74px max(14%,50vw - 615px)}
@@ -406,7 +406,7 @@
  .page .decisions p{grid-column:1/-1;margin-top:12px}
 }
 /* Misma tipografía para las acciones principales y secundarias. */
-:global(#site-root) .page[data-service=ads] :is(
+:global(#site-root) :is(.page[data-service=ads],.page .questions) :is(
  .actions a,.hiring a,.faqGrid details a,
  a[href="#revisar-consulta"],a[href="#propuesta"],a[href*="wa.me"],
  header button[aria-haspopup=dialog],header dialog button,header dialog a,
@@ -467,10 +467,10 @@
  :global(#site-root) .page .invitation p{font-size:16px;max-width:50ch}
  :global(#site-root) .page .outro+nav{padding-right:45px;gap:12px 32px}
 }
-:global(#site-root) .page[data-service=ads] :is([data-studio=ads] button[aria-haspopup=dialog],.outro a,.faqGrid details a):has(>svg){
+:global(#site-root) :is(.page[data-service=ads],.page .questions) :is([data-studio=ads] button[aria-haspopup=dialog],.outro a,.faqGrid details a):has(>svg){
  gap:1em
 }
-:global(#site-root) .page[data-service=ads] :is([data-studio=ads] button[aria-haspopup=dialog],.outro a,.faqGrid details a)>svg{
+:global(#site-root) :is(.page[data-service=ads],.page .questions) :is([data-studio=ads] button[aria-haspopup=dialog],.outro a,.faqGrid details a)>svg{
  width:1.15em;height:1.15em;flex:none;stroke-width:2.3
 }
 .page[data-service=ads]{background:#fffdf8;--ads-space:clamp(72px,7vw,116px)}
@@ -544,7 +544,7 @@
 .page [data-ad-comparison] [aria-label="Comparar resultados"] button:last-child{text-align:right}
 :global(#site-root) .page [data-ad-comparison] [data-ads-actions] a{padding:15px 24px}
 .page [data-ads-actions] button:hover{color:#ffae70}
-:global(#site-root) .page[data-service=ads] :is(.tag,[id=gestion-mensual]>span,[data-ad-comparison]>div:first-child>span:first-child){
+:global(#site-root) :is(.page[data-service=ads],.page .questions) :is(.tag,[id=gestion-mensual]>span,[data-ad-comparison]>div:first-child>span:first-child){
  font:600 11px/1.5 "Poppins CTA",Arial,sans-serif!important;letter-spacing:1.55px!important
 }
 @media(max-width:600px){
@@ -650,10 +650,10 @@
 }
 
 :global(#site-root) .page[data-service=ads] aside[id=inversion]{padding:clamp(40px,4vw,65px) 0;background:linear-gradient(#f8f4ec,#fffdf8)}
-:global(#site-root) .page[data-service=ads] .faqTitle h2{font-size:clamp(36px,3.6vw,58px);line-height:1.04}
+:global(#site-root) .page .questions .faqTitle h2{margin-block:20px 0;font-size:clamp(36px,3.6vw,58px);line-height:1.04}
 :global(#site-root) .page[data-service=ads] .topic h3{font-size:clamp(22px,1.8vw,27px);margin:0}
-:global(#site-root) .page[data-service=ads] .topic summary{font-size:clamp(16px,1.26vw,19px);line-height:1.4}
-:global(#site-root) .page[data-service=ads] .topic details:not([open]) summary:after{border-color:#e1d6c9;background:linear-gradient(#92410d 0 0) center/12px 1.5px no-repeat,linear-gradient(#92410d 0 0) center/1.5px 12px no-repeat}
+:global(#site-root) .page .questions .topic summary{font-size:clamp(16px,1.26vw,19px);line-height:1.4}
+:global(#site-root) .page .questions .topic details:not([open]) summary:after{border-color:#e1d6c9;background:linear-gradient(#92410d 0 0) center/12px 1.5px no-repeat,linear-gradient(#92410d 0 0) center/1.5px 12px no-repeat}
 .page .guide b svg{width:1.1em;height:1.1em}
 @media(min-width:881px){
  .page .guide{min-height:285px;gap:10px;padding:26px}
@@ -679,7 +679,7 @@
 }
 :global(#site-root) .page .window>button[aria-haspopup] span{background:none;color:#ffac74;width:16px;height:16px}
 :global(#site-root) .page .window>button[aria-haspopup]:hover{border-color:#ffae72;background:#26170e}
-.page[data-service=ads]{--ads-space:clamp(48px,4.25vw,78px)}
+.page[data-service=ads],.page .questions{--ads-space:clamp(48px,4.25vw,78px)}
 .page .hero h1+p{text-wrap:balance}
 .page .service{background:#fffdf9}
 .bakery>div{padding-block:clamp(70px,6.6vw,100px)}
@@ -689,7 +689,7 @@
 .searchExample{padding-block:clamp(130px,12vw,210px) 48px}
 :global(#site-root) .page .outro h2{max-width:21ch;text-wrap:balance}
 @media(max-width:850px){
- .page[data-service=ads]{--ads-space:40px}
+ .page[data-service=ads],.page .questions{--ads-space:40px}
  .bakery>div{padding:40px 0 clamp(132px,39vw,225px)}
  .explanation{padding-block:38px 28px}
  .searchExample{padding-block:110px 32px}

@@ -32,10 +32,10 @@
 .results button[aria-pressed=true]:after{background:#ff7326;box-shadow:inset 0 0 0 4px white;border-color:#df5d05}
 .results small{color:#50473d;font:600 13px/1.3 Arial}
 .seo.seo .results button:hover,.seo.seo .results button[aria-pressed=true] small{color:var(--rust)}
-.results>div:last-child,.scope,.seo.seo .total,.guide{background:radial-gradient(ellipse at 95% 110%,#623015,transparent 65%),var(--night);color:white}
+.results>div:last-child,.scope,.seo.seo .total{background:radial-gradient(ellipse at 95% 110%,#623015,transparent 65%),var(--night);color:white}
 .results>div:last-child{min-height:210px}
-.results strong,.tip strong,.scope dt,.compare strong,.guide strong{display:block;font:800 23px/1.16 var(--face);letter-spacing:-.02em}
-.results strong,.scope span,.total strong,.guide span{color:#ff934b}
+.results strong,.tip strong,.scope dt,.compare strong{display:block;font:800 23px/1.16 var(--face);letter-spacing:-.02em}
+.results strong,.scope span,.total strong{color:#ff934b}
 .seo.seo :is(.results,.total,.end) p{color:#e6e1dd}
 .seo .town{background:linear-gradient(#e1eaef,#f4f7fa);color:#132628}
 .town .split{grid-template-columns:56% 39%;gap:5%}
@@ -79,8 +79,6 @@
 .answer img{width:108px;height:auto;position:absolute;right:6%;top:-56px;filter:drop-shadow(0 12px 10px #74370834)}
 .answer h3{margin-top:26px!important}
 .answer strong{font:800 17px/1.4 var(--face);display:block;margin-top:22px;border-top:var(--line);padding-top:18px}
-.seo.seo .guide{display:flex;flex-direction:column;align-items:flex-start;gap:24px;border-radius:18px;padding:32px;color:white}
-.seo.seo .guide strong{font-size:27px}
 .seo.seo details p{margin:0;padding-bottom:18px}
 .seo.seo .end{padding:0;background:#100905;color:white;overflow:clip}
 .seo.seo .end h2{color:white;max-width:100%;font-size:clamp(33px,3.4vw,56px)}
@@ -93,8 +91,8 @@
  .seo [data-lit] h2,.seo [data-lit] .row,.calc[data-lit]>div,.areas .split{animation:enter .55s ease-out backwards}
  .seo .row:nth-of-type(2),.calc[data-lit]>div+div{animation-delay:.1s}
  .seo .row:nth-of-type(3){animation-delay:.2s}
- .row img,.guide,.edit i{transition:transform .3s}
- .row:hover img,.guide:hover,.edit:hover i{transform:translateY(-4px)}
+ .row img,.edit i{transition:transform .3s}
+ .row:hover img,.edit:hover i{transform:translateY(-4px)}
  @keyframes enter{from{opacity:.55;transform:translateY(12px)}}
 }
 @media(max-width:960px){
@@ -214,11 +212,7 @@
 .seo.seo .exchange p{font-size:16px;margin-top:7px}
 .exchange small:nth-of-type(2){margin-top:20px;border-top:var(--line);padding-top:20px}
 .seo.seo .exchange p:last-child{font:800 20px/1.35 var(--face);color:#211d1a}
-.seo.seo .doubt summary{display:grid;grid-template-columns:24px 1fr auto;gap:16px;align-items:center}
-.doubt summary svg{color:#bf4908}
-.seo.seo .doubt>div{padding:8px 34px 18px 40px}
-.seo.seo .doubt p{margin-top:9px;padding-bottom:4px;color:#443b33}
-.seo.seo .doubt a{font-size:16px}
+.seo.seo .doubt p{margin-top:9px;padding-bottom:4px;color:#49443f;font:16px/1.48 Arial}
 @media(prefers-reduced-motion:no-preference){
  .rider,.spokes{transition:transform .75s cubic-bezier(.36,.04,.25,1)}
  .glow{transition:opacity .7s}
@@ -239,8 +233,6 @@
  .seo.seo header h1{font-size:clamp(27px,7.65vw,52px);max-width:18ch}
  .seo.seo .areas .tabs button{font-size:14px;gap:6px;padding:12px 0}
  .areas .tabs img{width:62px}
- .seo.seo .doubt>div{padding-left:0;padding-right:0}
- .seo.seo .doubt summary{gap:10px}
  .seo.seo .switches button{font-size:14px}
  .seo.seo .sample,.seo.seo .exchange{text-align:left}
  .seo.seo .network span{font-size:13px}
@@ -326,7 +318,6 @@
  .seo.seo .calc>div,.seo.seo .results>div,.seo.seo .preview,.seo.seo .answer{padding:20px}
  .seo.seo .total{gap:20px}
  .seo.seo .answer h3{margin:18px 0!important}
- .seo.seo .doubt summary{font-size:16px;line-height:1.3}
 }
 :global(#site-root) .seo .town button.edit span{font:400 16px/1.4 Arial!important;text-align:left!important}
 :global(#site-root) .seo .town button.edit b{display:block;text-align:left!important;font:800 18px/1.3 var(--face)!important}
@@ -336,7 +327,6 @@
 .seo.seo .calc .total .flow b{font-size:clamp(18px,1.5vw,25px)}
 @media(max-width:700px){
  :global(#site-root) main.seo section[id=prueba] h2{font-size:clamp(28px,7.5vw,38px);text-wrap:balance;margin:14px auto 16px}
- :global(#site-root) main.seo .doubt summary{padding-block:13px;min-height:56px;line-height:1.28}
  .seo .calc .total .flow{margin:16px 0;gap:16px 24px;padding-block:16px}
  .seo .calc .total .flow svg{right:-16px}
  .seo.seo .calc .total output p{font-size:16px;line-height:1.45}
@@ -404,21 +394,15 @@
  .seo.seo .calc>div{padding:17px}
  .seo.seo .town{padding-top:0}
  .seo.seo .town .split{padding-top:28px;border:0}
- :global(#site-root) .seo.seo .doubt summary{padding-block:10px;min-height:50px}
  :global(#site-root) .seo .end a[href*="wa.me"]{padding:14px 16px;letter-spacing:.6px}
 }
 :global(#site-root) .seo .build{padding-top:18px!important;line-height:1.5}
 :global(#site-root) .seo .end a[href*="wa.me"] svg{margin-right:9px!important}
-.seo.seo .guide b{display:inline-flex;align-items:center;gap:10px}
-:global(#site-root) .seo .doubt :is(small,p),:global(#site-root) .seo .guide strong{text-align:left!important}
+:global(#site-root) .seo .doubt :is(small,p){text-align:left!important}
 @media(max-width:700px){
- :global(#site-root) main.seo .guide{gap:12px;padding:20px;align-items:flex-start}
- :global(#site-root) main.seo .guide strong{font-size:21px}
- :global(#site-root) main.seo .guide b{font-size:15px}
  .seo.seo section[id=gestion] li div:last-child>span{display:none}
  .seo.seo section[id=gestion] ol{--art:54px}
  .seo.seo section[id=gestion] li{gap:10px;padding-block:11px}
- .seo.seo .doubt>div{padding-bottom:10px}
  .seo.seo .scope dl{gap:10px}
  .seo.seo .scope dl>div{padding:11px 14px 15px}
  .seo.seo .scope dt img{width:50px}
