@@ -56,13 +56,13 @@ export default function SeoPage(){
    </nav>
    <section id="ejemplo" className={a.basics+" "+x.start}>
     <div className={x.split}>
-     <div data-illuminate=""><span className={a.tag}>Cómo funciona el SEO</span>
+     <div data-illuminate="" data-service-title=""><span className={a.tag}>Cómo funciona el SEO</span>
       <h2>¿Cómo llega un cliente desde Google?</h2>
       {[
        ["brujula","Julia busca un taller","Le fallan los frenos de la bici y quiere arreglarlos en Caballito."],
        ["libro","Google muestra opciones","Tiene en cuenta la ubicación y qué tan bien responde cada página a la búsqueda."],
        ["mensaje","¿Qué la ayuda a elegir?","Necesita saber si reparan sus frenos, dónde queda el taller y cómo pedir turno."]
-      ].map(([name,title,copy])=><div className={x.row} key={name}><Icon name={name}/><div><h3>{title}</h3><p>{copy}</p></div></div>)}
+      ].map(([name,title,copy])=><div data-service-step="" className={x.row} key={name}><Icon name={name}/><div><h3>{title}</h3><p>{copy}</p></div></div>)}
      </div>
      <Results/>
     </div>
@@ -73,7 +73,7 @@ export default function SeoPage(){
     <div data-illuminate="" className={a.bakery}><Photo name="precision"/><div><span className={a.tag}>Así trabajamos en Ideamos</span><h2>Sabemos de SEO. Y también de desarrollo web.</h2><p className={x.build}>Detectamos qué frena tu posicionamiento y podemos implementar las mejoras acordadas en tu web o tienda online.</p></div></div>
     <div className={c.monthly}>
      <ol data-illuminate="">{steps.map(([icon,title,text],i)=><li key={icon}><div className={c.stageArt}><Icon name={icon}/></div><div><span className={c.stepNumber}>Paso {i+1}</span><strong>{title}</strong>{text}</div></li>)}</ol>
-     <div id="inversion" className={x.scope} data-illuminate="">
+     <div id="inversion" data-service-scope="" className={x.scope} data-illuminate="">
       <div><span className={a.tag}>Servicios de Ideamos</span><h3>¿Qué tipo de SEO necesita tu negocio?</h3></div>
       <dl>{[
        ["diagnostico","Auditoría puntual","Para saber qué está fallando.","Te indicamos qué corregir en cada página, cómo hacerlo y por dónde empezar."],

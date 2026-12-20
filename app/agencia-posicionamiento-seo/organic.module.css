@@ -3,11 +3,7 @@
 .seo.seo :is([id],summary){scroll-margin-top:105px}
 .seo.seo button,.seo summary{cursor:pointer}
 .seo.seo :focus-visible{outline:3px solid #ee752f;outline-offset:4px}
-.seo.seo h2{font:800 clamp(38px,3.8vw,61px)/1.045 var(--face);letter-spacing:-.042em;margin:20px 0 30px}
-.seo.seo h3{font:800 clamp(23px,2vw,32px)/1.13 var(--face);letter-spacing:-.028em}
 .seo.seo p{font:clamp(16px,1.26vw,19px)/1.53 Arial;margin:14px 0 0;text-wrap:pretty}
-.seo.seo header h1{font-size:clamp(44px,4.5vw,77px)}
-.seo.seo header h1+p{font:800 clamp(19px,1.7vw,26px)/1.2 var(--face);color:white}
 .seo.seo header p{color:#eee}
 .seo.seo header a,.seo.seo .total a,.seo.seo .scope a{font:600 11px/1.45 "Poppins CTA",Arial;text-transform:uppercase;letter-spacing:1px}
 .seo.seo header>img{object-position:68% center}
@@ -59,7 +55,6 @@
 .seo.seo section[id=gestion]{padding:0}
 .seo.seo section[id=gestion] h2{color:white;max-width:16ch}
 .scope{border-radius:24px;display:grid;grid-template-columns:28% 1fr;align-items:center;gap:6%;margin-top:40px}
-.seo.seo .scope h3{color:white;font-size:clamp(32px,3vw,48px);margin-top:14px}
 .scope dl{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;margin:0}
 .scope dd{margin:7px 0 0;color:#ddd6d1;font:16px/1.48 Arial}
 .scope dt{font-size:20px;color:#ffb17e}
@@ -81,7 +76,6 @@
 .answer strong{font:800 17px/1.4 var(--face);display:block;margin-top:22px;border-top:var(--line);padding-top:18px}
 .seo.seo details p{margin:0;padding-bottom:18px}
 .seo.seo .end{padding:0;background:#100905;color:white;overflow:clip}
-.seo.seo .end h2{color:white;max-width:100%;font-size:clamp(33px,3.4vw,56px)}
 .seo.seo .end em{display:block;color:#ff903d;font-style:normal}
 .seo.seo .end nav a{color:#25180d}
 .seo.seo .end dialog p{color:#453c31}
@@ -96,11 +90,10 @@
  @keyframes enter{from{opacity:.55;transform:translateY(12px)}}
 }
 @media(max-width:960px){
- .seo.seo header h1{font-size:clamp(28px,7.8vw,54px)}
  .seo.seo header>img{object-position:76% center}
  .seo.seo header:before{background:linear-gradient(0deg,#09080795,transparent 18%)}
- .seo.seo header :is(h1,p){text-align:center!important;margin-inline:auto}
- .seo.seo header h1 span,.seo.seo header a{justify-content:center}
+ .seo.seo header p{text-align:center!important;margin-inline:auto}
+ .seo.seo header a{justify-content:center}
  .seo.seo header>div>div:last-child{align-items:center;justify-content:flex-end}
  .split,.town .split,.scope,.calc{grid-template-columns:minmax(0,1fr);gap:32px}
  .wrap,.split{width:min(89%,660px)}
@@ -114,18 +107,14 @@
 }
 @media(max-width:700px){
  .seo{--ads-space:46px}
- .seo.seo h2{font-size:clamp(30px,8vw,42px);margin:16px 0 23px}
- .seo.seo .end h2{font-size:clamp(23px,6.6vw,38px)}
  .seo.seo>nav a:nth-child(even){display:none}
  .seo.seo .scope dl{grid-template-columns:1fr;gap:18px}
  .seo.seo .calc label{gap:14px}
  .calc label span{width:90px}
- .seo.seo .calc .status h3{font-size:20px}
  .seo.seo .status button{font-size:14px}
  .answer img{width:78px;top:-50px}
  .seo.seo .row{gap:16px;align-items:start}
  .row img{width:20%}
- .seo.seo .row h3{font-size:21px}
  .seo.seo .results button{font-size:17px}
  .seo.seo .query{font-size:14px}
  .seo.seo .tabs button{font-size:14px}
@@ -134,14 +123,12 @@
 }
 .seo .total strong{display:block;line-height:1.12}
 .seo.seo .scope{padding:clamp(24px,3vw,46px);background:radial-gradient(ellipse at 0 125%,#733316,transparent 52%),#191715;color:white}
-.seo.seo .scope h3{color:white}
 .seo .scope dd{color:#f3ebe2}
 .seo .row,.seo .scope,.seo .compare,.seo .brief{overflow-wrap:anywhere}
 .seo.seo .end dialog p{overflow-wrap:anywhere}
 .seo .results button small,.seo .edit span,.seo .compare small,.seo .calc output,.seo .calc output p,.seo .scope :is(h3,dt,dd),.seo .end :is(h2,h3,p,span,em){text-align:left!important}
 @media(max-width:960px){
  .seo.seo .town .edit{scroll-margin-top:140px}
- .seo.seo .end h2{font-size:clamp(20px,6vw,44px)}
  .seo .end .brief summary{text-align:left}
  .seo.seo .town .edit span{font-weight:400}
  .seo.seo .town .edit b{margin-bottom:4px}
@@ -162,7 +149,6 @@
  .seo.seo .town .tip{margin-bottom:10px}
  .seo.seo header a{font-size:10px}
  .seo.seo .end :is(p,h2,h3,em){text-align:left!important}
- .seo .end h2{width:auto}
 }
 @media(max-height:525px){
  .town .mapPanel{position:relative;top:auto}
@@ -172,8 +158,6 @@
 }
 
 /* Portada y recorrido del taller */
-.seo.seo header h1{font-size:clamp(42px,4.12vw,72px);text-wrap:balance;line-height:1.025}
-.seo.seo header h1 span:last-child{text-wrap:balance}
 .seo.seo header>img{object-position:54% 48%}
 .seo.seo header:before{background:linear-gradient(90deg,#070707 3%,#090806ed 30%,#090806b8 45%,#09080632 60%,transparent 73%),linear-gradient(0deg,#090706ae,transparent 26%)}
 .street .ride{stroke:none}
@@ -230,7 +214,6 @@
 @media(max-width:960px){
  .seo.seo header>img{object-position:76% center}
  .seo.seo header:before{background:linear-gradient(0deg,#09080794,transparent 19%)}
- .seo.seo header h1{font-size:clamp(27px,7.65vw,52px);max-width:18ch}
  .seo.seo .areas .tabs button{font-size:14px;gap:6px;padding:12px 0}
  .areas .tabs img{width:62px}
  .seo.seo .switches button{font-size:14px}
@@ -257,7 +240,6 @@
 .offer svg,.total svg{flex:none}
 .seo.seo .scope .offer a:hover,.seo.seo .total a:hover{background:#ffb574}
 .seo.seo .geo{background:radial-gradient(ellipse at 85% 30%,#51301e,transparent 52%),#141312;color:white}
-.seo.seo .geo h2{color:#fff;font-size:clamp(32px,3.1vw,52px);text-wrap:balance}
 .seo.seo .geo :is(a,[class*="tag"]){color:#ffa86b}
 .seo.seo .geo .split>div:first-child p{color:#eee5de}
 .seo .answer{color:#24201d;background:#fffaf5;box-shadow:0 24px 52px -20px #0009}
@@ -288,8 +270,6 @@
  .seo.seo .offer{flex-direction:column;align-items:start}
  .seo.seo .offer p{text-align:left!important}
  .seo.seo .scope{gap:20px}
- .seo.seo .end h2{font-size:clamp(26px,7.1vw,41px)}
- .seo.seo .geo h2{font-size:clamp(28px,7vw,38px)}
 }
 @media(max-width:700px){
  .seo.seo{--ads-space:40px}
@@ -311,7 +291,6 @@
  .seo.seo section[id=gestion] li{padding-block:12px;line-height:1.4;gap:14px}
  .seo.seo section[id=gestion] li strong{font-size:20px;margin:0 0 4px}
  .seo.seo .scope{margin-top:22px;padding:22px}
- .seo.seo .scope h3{font-size:27px}
  .seo.seo .scope dt{font-size:20px}
  .seo.seo .calc{gap:16px;margin-top:22px}
  .seo.seo .calc label{padding-block:10px}
@@ -326,7 +305,6 @@
 .seo.seo .answer .kicker{max-width:calc(100% - 56px)}
 .seo.seo .calc .total .flow b{font-size:clamp(18px,1.5vw,25px)}
 @media(max-width:700px){
- :global(#site-root) main.seo section[id=prueba] h2{font-size:clamp(28px,7.5vw,38px);text-wrap:balance;margin:14px auto 16px}
  .seo .calc .total .flow{margin:16px 0;gap:16px 24px;padding-block:16px}
  .seo .calc .total .flow svg{right:-16px}
  .seo.seo .calc .total output p{font-size:16px;line-height:1.45}
@@ -375,7 +353,6 @@
 .seo.seo .calc label:first-of-type input{font-variant-numeric:tabular-nums;font-size:16px}
 @media(max-width:1080px){
  .seo.seo .scope{grid-template-columns:1fr;gap:18px}
- .seo.seo .scope h3{margin-top:9px}
  .seo.seo section[id=gestion] li{padding-block:10px}
 }
 @media(max-width:700px){
@@ -413,3 +390,31 @@
  .seo.seo .end .brief{margin-bottom:10px}
 }
 :global(#site-root) .seo .scope dt img{margin:0!important;flex:none}
+
+/* Misma jerarquía de títulos que en la página de Google Ads. */
+:global(#site-root) .seo header h1{font:800 clamp(42px,4.45vw,72px)/1.03 var(--face);text-wrap:balance}
+:global(#site-root) .seo .end h2{color:white}
+:global(#site-root) .seo section:not([id=preguntas]) :is(h2,h3){text-align:left!important}
+:global(#site-root) .seo section:not([id=preguntas]) :is(span:has(+h2),span:has(+h3)){justify-content:flex-start;text-align:left!important}
+:global(#site-root) .seo :is(.route,.areas) h2{font:800 clamp(30px,3.37vw,56px)/1.04 var(--face);letter-spacing:-.045em;margin:0;text-wrap:balance}
+:global(#site-root) .seo .town h3{font:800 clamp(19px,1.73vw,29px)/1.1 var(--face);letter-spacing:-.03em;margin:0}
+:global(#site-root) .seo section[id=prueba] h2{font:800 clamp(38px,3.7vw,57px)/1.04 var(--face);letter-spacing:-.045em;margin:0}
+:global(#site-root) .seo .calc h3{font:800 29px/1.1 var(--face);letter-spacing:-.04em;margin:0}
+:global(#site-root) .seo .geo h2{color:white;font:800 clamp(36px,3.75vw,55px)/1.04 var(--face);letter-spacing:-.045em;text-wrap:balance;margin:18px 0 20px}
+:global(#site-root) .seo .answer h3{font:800 clamp(22px,1.86vw,27px)/1.2 var(--face);letter-spacing:-.03em}
+.seo :is(.route,.areas,.scope,section[id=prueba]) span:has(+h2),.seo .scope span:has(+h3){margin-bottom:18px}
+.seo .route h2{padding-bottom:24px}
+@media(max-width:850px){
+ :global(#site-root) .seo :is(.route,.areas) h2{font-size:clamp(26px,7.4vw,42px)}
+ :global(#site-root) .seo .town h3{font-size:19px}
+}
+@media(max-width:540px){
+ :global(#site-root) .seo .calc h3{font-size:23px}
+}
+@media(max-width:360px){
+ :global(#site-root) .seo .town h3{font-size:17px}
+}
+:global(#site-root) .seo :is(.town,.areas,.geo,section[id=prueba]) :is(h2,h3,p){
+ margin-inline:0!important;text-align:left!important
+}
+:global(#site-root) .seo .areas h2{padding-bottom:16px}

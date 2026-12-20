@@ -97,7 +97,7 @@ export function Areas(){
  return <section id="areas" className={x.areas}><div className={x.wrap}>
   <span className={a.tag}>Servicios de posicionamiento web</span><h2>¿Qué podemos mejorar?</h2>
   <div className={x.tabs} role="group" aria-label="Áreas de SEO">{areas.map(([label],i)=><button key={label} aria-pressed={selected===i} aria-controls={"area-"+i} onClick={()=>set(i)}><Icon name={art[i]}/>{label}</button>)}</div>
-  {areas.map(([name,title,copy,example,before,after],i)=><div key={name} hidden={i!==selected} id={"area-"+i}>
+  {areas.map(([name,title,copy,example,before,after],i)=><div key={name} hidden={i!==selected} data-service-preview="" id={"area-"+i}>
    <div className={x.split}><div><h3>{title}</h3><p>{copy}</p><p>{example}</p></div>
     <Preview index={i} before={before} after={after}/></div>
   </div>)}
