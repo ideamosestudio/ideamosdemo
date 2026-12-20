@@ -1,25 +1,33 @@
+import {questions} from "../../lib/seoQuestions";
 import a from "../[servicio]/ads.module.css";
 import x from "./organic.module.css";
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
 const links=[
- ["Presupuesto","#contacto-servicio","Consultar por mi web"],
- ["Plazos","#gestion","Conocer las etapas"],
- ["Posiciones","#prueba","Ver cómo estimar consultas"],
- ["Canales",base+"/posicionamiento-web/","Comparar SEO y publicidad"],
- ["Sitio actual","#areas","Explorar las mejoras"],
- ["Alcance","#inversion","Ver qué incluye"],
- ["Implementación","#inversion","Comparar las dos opciones"],
- ["Continuidad","#contacto-servicio","Consultar por el seguimiento"],
- ["Resultados","#prueba","Calcular oportunidades"],
- ["Inteligencia artificial","#geo","Comparar respuestas"],
- ["Primer paso","#contacto-servicio","Contarnos tu proyecto"]
+ ["#contacto-servicio","Consultar por mi web"],
+ ["#gestion","Conocer las etapas"],
+ ["#prueba","Ver cómo estimar consultas"],
+ [base+"/posicionamiento-web/","Comparar SEO y publicidad"],
+ ["#areas","Explorar las mejoras"],
+ ["#inversion","Ver qué incluye"],
+ ["#inversion","Comparar las dos opciones"],
+ ["#contacto-servicio","Consultar por el seguimiento"],
+ ["#prueba","Calcular oportunidades"],
+ ["#geo","Comparar respuestas"],
+ ["#contacto-servicio","Contarnos tu proyecto"]
 ];
-export function Questions({items}:{items:[string,string][]}){
- return <div className={a.groups}><div className={a.topic}>{items.map(([q,answer],i)=>{
-  const [label,href,link]=links[i];
-  return <details key={q} name="dudas" className={x.doubt}>
-   <summary>{q}<span aria-hidden="true"/></summary>
-   <div><small>{label}</small><p>{answer}</p><a href={href}>{link}</a></div>
+export function Questions(){
+ return <div className={a.groups}><div className={a.topic}>{questions.map(({question,lead,points},i)=>{
+  const [href,link]=links[i];
+  return <details key={question} name="dudas" className={x.doubt}>
+   <summary>{question}<span aria-hidden="true"/></summary>
+   <div className={x.answer}>
+    <p>{lead}</p>
+    <dl>{points.map(([icon,title,text])=><div key={title}>
+     <dt><span aria-hidden="true" style={{backgroundImage:"url("+base+"/media/organico/"+icon+".webp)"}}/>{title}</dt>
+     <dd>{text}</dd>
+    </div>)}</dl>
+    <a href={href}>{link}</a>
+   </div>
   </details>
  })}</div></div>
 }

@@ -1,0 +1,36 @@
+.message text{font-family:Arial,sans-serif}
+.unlock{transform:translateY(-10px)}
+@media(prefers-reduced-motion:no-preference){
+ .stack,.fold,.pack,.pin,.seal,.message,.band,.extend,.lock{transform-box:fill-box;transform-origin:center}
+ .stack{animation:rack .54s ease-out backwards}
+ .led{animation:light .4s .65s ease-in-out 2}
+ .lock,.pin{animation:drop .59s .5s cubic-bezier(.22,1.4,.44,1) backwards}
+ .unlock{animation:unlock .35s 1s ease-out backwards}
+ .tape{animation:slide .6s ease-out backwards}
+ .extend{transform-origin:right;animation:pull .74s .5s ease-in-out backwards}
+ .measure{animation:rise .45s 1s backwards}
+ .route,.wire{stroke-dasharray:1;animation:trace .83s ease-in-out backwards}
+ .wire{animation-delay:1s}
+ .fold{animation:fold .58s cubic-bezier(.19,1,.33,1) backwards}
+ .band{animation:wrap .54s .86s ease-out backwards}
+ .page{animation:slide .45s ease-out backwards}
+ .seal{animation:press .5s .94s ease-out backwards}
+ .truck{animation:drive .72s ease-out backwards}
+ .speed{animation:dash .68s ease-out}
+ .pack{animation:drop .48s cubic-bezier(.25,1.25,.5,1) backwards}
+ .message{animation:rise .46s ease-out backwards}
+ .response{animation:rise .38s 1.36s ease-out backwards}
+ @keyframes rack{from{transform:translateX(-30px);opacity:0}}
+ @keyframes light{50%{fill:white;filter:drop-shadow(0 0 4px orange)}}
+ @keyframes drop{from{transform:translateY(-23px) scale(.74);opacity:0}}
+ @keyframes unlock{from{transform:none}}
+ @keyframes slide{from{transform:translateX(25px);opacity:0}}
+ @keyframes pull{from{transform:scaleX(0)}}
+ @keyframes rise{from{transform:translateY(7px);opacity:0}}
+ @keyframes trace{from{stroke-dashoffset:1}}
+ @keyframes fold{from{transform:translateY(-25px) rotate(-14deg);opacity:0}70%{transform:scale(1.06,.88)}}
+ @keyframes wrap{from{transform:scaleY(0);opacity:0}}
+ @keyframes press{from{transform:scale(1.6) rotate(-24deg);opacity:0}64%{transform:scale(.86)}}
+ @keyframes drive{from{transform:translateX(-90px);opacity:0}76%{transform:translateX(5px)}}
+ @keyframes dash{from{stroke-dasharray:2 45}to{stroke-dasharray:45 2}}
+}
