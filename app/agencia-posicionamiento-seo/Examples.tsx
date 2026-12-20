@@ -25,9 +25,9 @@ export function Ride({step}:{step:number}){
    </g>
   </g>
   {step===3&&<g className={x.complete} transform="translate(200 65)">
-   <circle r="14" fill="#fa7015" stroke="white" strokeWidth="2"/>
-   <path d="m-6 0 4 4 8-9" stroke="white" strokeWidth="3" fill="none"/>
-   {Array.from({length:10},(_,i)=><path key={i} d="M0-20V-27" transform={"rotate("+36*i+")"} stroke="#e36004" strokeWidth="2.2" strokeLinecap="round"/>)}
+   <circle r="19" fill="#ff812a" opacity=".22"/>
+   <circle r="14" fill="#e75d0a" stroke="white" strokeWidth="2"/>
+   <path d="M-6.3 0.45 -1.8 4.5 6.3 -4.5" stroke="white" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
   </g>}
  </svg>
 }

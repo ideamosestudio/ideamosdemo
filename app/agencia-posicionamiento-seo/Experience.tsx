@@ -45,8 +45,16 @@ export function Story(){
 const edits=[
  ["Servicio","Reparación de frenos","Julia sabe que arreglan sus frenos."],
  ["Ubicación","Caballito","Julia sabe que el taller le queda cerca."],
- ["Turnos","Reserva por WhatsApp","Julia ya sabe cómo pedir turno."]
+ ["Turnos","Por WhatsApp","Julia ya sabe cómo pedir turno."]
 ];
+const workshopIcons=[
+ "M21 6.6a6 6 0 0 1-7.8 7.6l-6.7 6.7a2.4 2.4 0 0 1-3.4-3.4l6.7-6.7A6 6 0 0 1 17.4 3l-4 4 3.6 3.6z",
+ "M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
+ "M7 2v4m10-4v4M3 9h18M6 4h12q3 0 3 3v11q0 3-3 3H6q-3 0-3-3V7q0-3 3-3ZM8 15l2.5 2.5L16 12"
+];
+function WorkshopIcon({path}:{path:string}){
+ return <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={path}/></svg>
+}
 export function Workshop(){
  const [on,update]=useState([false,false,false]);
  const [last,mark]=useState(0);
@@ -71,16 +79,17 @@ export function Workshop(){
     <div className={x.choices}>
      {edits.map(([name,detail],i)=><button key={name} aria-pressed={on[i]} aria-controls="resultado-taller"
        onClick={()=>{mark(i);update(on.map((v,k)=>k===i?!v:v))}}>
-       <i aria-hidden="true">{on[i]?"✓":"+"}</i><b>{name}</b><span>{detail}</span>
+       <WorkshopIcon path={workshopIcons[i]}/><b>{name}</b><span>{detail}</span>
+       <i aria-hidden="true"><WorkshopIcon path={on[i]?"M5 12.5 10 17 19 7":"M5 12h14M12 5v14"}/></i>
      </button>)}
     </div>
     <div className={x.listing} id="resultado-taller" role="status" aria-atomic="true" data-done={n===3}>
-     <small>Ejemplo en Google · Taller Rueda</small>
+     <small><WorkshopIcon path="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/>Ejemplo en Google · Taller Rueda</small>
      <div key={on.join("-")}>
       <strong>{service?"Frenos de bici":n?"Taller de bicicletas":"Inicio | Taller Rueda"}{local?" en Caballito":""}</strong>
       {service?"Ajustamos frenos.":n?"Arreglamos bicicletas.":"Bienvenidos a nuestra web. Conocé nuestros servicios."} {local&&"Cerca del Parque Rivadavia."} {booking&&"Pedí turno por WhatsApp."}
      </div>
-     <span className={x.feedback}>{n===3?<><b>¡Julia encontró el taller!</b> Sabe qué reparan, dónde están y cómo pedir turno. Eso también es hacer SEO.</>:n?on[last]?edits[last][2]:"Falta aclarar un dato para que Julia pueda elegir.":"Tocá las tres opciones para completar el resultado."}</span>
+     <span className={x.feedback}>{n===3?<><b>¡Julia encontró el taller!</b> Ya sabe qué reparan, dónde están y cómo pedir turno.</>:n?on[last]?edits[last][2]:"Volvé a sumar el dato para que Julia lo vea.":"Elegí una opción y mirá cómo cambia el resultado."}</span>
     </div>
    </div>
   </div>

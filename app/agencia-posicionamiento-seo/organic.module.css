@@ -459,36 +459,48 @@
 
 /* El taller y las decisiones comparten una pantalla. */
 :global(#site-root) .seo .town{
- scroll-margin-top:74px;padding-block:clamp(18px,3.5svh,48px);color:#172728;
- background:radial-gradient(ellipse at 24% 42%,#fff8ed99,transparent 56%),linear-gradient(#fffaf4,#edf3f4 44%,#dce9eb)
+ scroll-margin-top:74px;padding-block:clamp(18px,3.5svh,48px);color:#211d19;
+ background:radial-gradient(ellipse at 27% 65%,#ffe1b26b,transparent 44%),linear-gradient(155deg,#fffcf7,#f7f3ed 65%,#f2ebe2)
 }
 .journey{width:min(86%,1230px);margin:auto;display:grid;grid-template-columns:56% 40%;gap:4%;align-items:center}
 :global(#site-root) .seo .town .route h2{font-size:clamp(32px,min(3.2vw,6.4svh),50px);max-width:25ch;text-align:left!important}
 :global(#site-root) .seo .town .route p{margin:12px 0 0;max-width:51ch;font:clamp(16px,1.25vw,19px)/1.4 Arial;text-align:left!important}
 .street{position:relative;isolation:isolate;width:min(100%,84svh);margin:4px auto 0}
 .route .status{font:800 16px/1.3 var(--face);height:44px}
-.route .status span{display:flex;gap:5px}
-.route .status i{height:5px;width:24px;border-radius:4px;background:#b8cecf}
+.route .status span{display:flex;gap:4px;margin-right:auto}
+.route .status i{height:4px;width:24px;border-radius:4px;background:#d9cec0}
 .route .status i[data-lit-step=true]{background:#f56a16}
 .route .status button{min-height:44px}
 :global(#site-root) .seo .town h3{font:800 clamp(21px,1.9vw,30px)/1.2 var(--face);letter-spacing:-.03em;margin:0 0 12px;text-align:left!important}
-.choices{border-top:1px solid #20343426}
+.choices{display:grid;gap:6px}
 :global(#site-root) .seo .choices button{
- display:flex;align-items:center;gap:12px;min-height:clamp(48px,8svh,64px);padding:6px 0;width:100%;background:none;color:#172728;
- border:none;border-bottom:1px solid #20343426;font:700 17px/1.25 var(--face)
+ display:flex;align-items:center;gap:11px;min-height:clamp(44px,7.6svh,58px);padding:6px 14px;width:100%;
+ background:#ffffffab;color:#211d19;border:1px solid #50301220;border-radius:13px;
+ font:700 16px/1.2 var(--face);box-shadow:0 3px 8px -6px #3a271629
 }
-.choices button span{margin-left:auto;font:15px/1.3 Arial;color:#455352}
-.choices button i{display:grid;place-items:center;flex:none;border-radius:50%;width:28px;height:28px;border:1px solid #798c89;font:20px Arial}
-.choices button[aria-pressed=true] i{background:#ff842e;border-color:#ff842e}
-.choices button[aria-pressed=true] b,.choices button:hover b{color:#a73c00}
-.listing{margin-top:18px;background:#fff;border-radius:18px;box-shadow:0 15px 30px -18px #243c4240,0 2px 4px #29180008;padding:18px 22px;font:16px/1.4 Arial;color:#3e4244}
-:global(#site-root) .seo .listing :is(small,div,strong,footer,b){display:block;text-align:left!important}
-.listing small{font:600 13px/1.4 Arial;color:#555e60}
-.listing strong{font:500 21px/1.25 Arial;color:#1947a4;margin:6px 0}
+.choices button>svg{flex:none;color:#ad460b}
+:global(#site-root) .seo .choices button span{margin-left:auto;font:400 15px/1.25 Arial!important;color:#605851}
+.choices button i{display:grid;place-items:center;flex:none;border-radius:50%;width:24px;height:24px;background:#f7f2eb;color:#684730}
+.choices button i svg{display:block;width:74%;height:74%;stroke-width:2.5}
+:global(#site-root) .seo .choices button[aria-pressed=true]{background:linear-gradient(105deg,#fff4e5,#fffdf9);border-color:#dc813c70}
+.choices button[aria-pressed=true] i{background:linear-gradient(145deg,#fa781c,#ce4800);color:white;box-shadow:0 2px 5px #bc480021}
+@media(hover:hover){
+ :global(#site-root) .seo .choices button:hover{border-color:#e17d32;background:#fff9f2}
+}
+@media(prefers-reduced-motion:no-preference){
+ .choices button{transition:border-color .2s,background-color .2s}
+ .choices button[aria-pressed=true] i path{animation:checkIn .28s ease-out}
+ @keyframes checkIn{from{stroke-dasharray:0 28}to{stroke-dasharray:28 28}}
+}
+.listing{margin-top:16px;background:#fff;border-radius:19px;box-shadow:0 15px 35px -18px #5a381b40,0 0 0 1px #53341612;padding:18px 20px;font:16px/1.4 Arial;color:#464340}
+:global(#site-root) .seo .listing :is(div,strong,b,.feedback){display:block;text-align:left!important}
+:global(#site-root) .seo .listing small{display:flex;align-items:center;gap:7px;font:600 13px/1.4 Arial;color:#605953}
+.listing small svg{width:16px;height:16px;color:#ac4308}
+.listing strong{font:500 21px/1.25 Arial;color:#1849af;margin:6px 0}
 .listing div{min-height:78px}
-.seo .listing .feedback{display:block;border-top:1px solid #e6e2db;margin:10px 0 0;padding:10px 0 0;min-height:78px;background:none;color:#35474a;font:15px/1.36 Arial}
+.seo .listing .feedback{display:block;border-top:1px solid #ebe5dd;margin:10px 0 0;padding:10px 0 0;min-height:76px;text-align:left;color:#504941;font:15px/1.36 Arial}
 .listing .feedback b{color:#a73c00;font:800 17px/1.35 var(--face)}
-.listing[data-done=true]{box-shadow:0 12px 34px -14px #c8692355,inset 0 0 0 1px #ffc796}
+.listing[data-done=true]{background:linear-gradient(white 54%,#fff8ee)}
 @media(min-width:961px){
  .seo.seo header .storyDock{padding-right:max(0px,126px - 7vw)}
 }
@@ -499,7 +511,7 @@
 }
 @media(min-width:801px) and (max-width:1060px){
  .journey{grid-template-columns:50% 47%;gap:3%}
- .choices button span{font-size:13px}
+ :global(#site-root) .seo .choices button span{font-size:13px!important}
 }
 @media(max-width:800px){
  :global(#site-root) .seo .town{scroll-margin-top:64px;padding:clamp(12px,2.5svh,22px) 0}
@@ -510,11 +522,11 @@
  .route .status{font-size:14px}
  .route .status i{width:15px}
  :global(#site-root) .seo .town h3{font-size:19px;margin:0 0 8px}
- .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border:0}
- :global(#site-root) .seo .choices button{justify-content:center;gap:5px;background:#ffffffad;border:1px solid #bfcece;border-radius:12px;font-size:clamp(13px,3.7vw,16px);min-height:46px}
+ .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border:0}
+ :global(#site-root) .seo .choices button{justify-content:center;gap:4px;padding:6px 1px;background:#ffffffad;border:1px solid #bfcece;border-radius:12px;font-size:clamp(13px,3.7vw,16px);min-height:46px}
  :global(#site-root) .seo .choices button[aria-pressed=true]{background:#fff5e9;border-color:#f98b3a}
- .seo .choices button span{display:none}
- .choices button i{width:19px;height:19px;font-size:15px}
+ :global(#site-root) .seo .choices button span,.choices button>svg{display:none}
+ .choices button i{width:clamp(16px,4.6vw,19px);height:clamp(16px,4.6vw,19px);order:-1}
  .listing{margin-top:12px;padding:14px 16px;font-size:15px;line-height:1.3}
  .listing strong{font-size:18px;margin:4px 0}
  .listing div{min-height:70px}
@@ -534,7 +546,7 @@
  :global(#site-root) .seo .town .route p{font-size:14px;line-height:1.25}
  .street{width:175px}
  .route .status{height:36px}
- .seo.seo .listing small{display:none!important}
+ :global(#site-root) .seo .listing small{display:none}
  .seo .listing .feedback{padding-top:5px;margin-top:4px;min-height:66px;line-height:1.25}
  .listing .feedback b{font-size:15px}
  .listing strong{margin:0 0 3px;font-size:16px}
