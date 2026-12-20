@@ -25,11 +25,11 @@ const name="Agencia de posicionamiento SEO en Argentina";
 export const metadata=createPageMetadata({title:name+" | Ideamos",description:data.description,path,image,imageAlt:"Taller de bicicletas en Buenos Aires al anochecer"});
 const faq={"@context":"https://schema.org","@type":"FAQPage","@id":SITE_URL+path+"#preguntas",inLanguage:"es-AR",mainEntity:data.faq.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
 const steps=[
- ["auditoria","Revisamos","Verificamos que Google pueda leer tu web."],
- ["mapa","Investigamos","Vemos qué busca tu cliente."],
- ["contenido","Escribimos","Aclaramos dudas frecuentes."],
+ ["auditoria","Revisamos","¿Google puede leer tu web?"],
+ ["mapa","Investigamos","¿Qué busca tu cliente?"],
+ ["contenido","Escribimos","Respondemos sus dudas."],
  ["enlaces","Conectamos","Enlazamos guías y servicios."],
- ["medicion","Medimos","Vemos qué visitas generan consultas y ventas."]
+ ["medicion","Medimos","Contamos consultas y ventas."]
 ];
 export default function SeoPage(){
  const parent=serviceLinks.seo;
@@ -45,8 +45,8 @@ export default function SeoPage(){
     <div className={a.layout}>
      <div>
       <h1><span className={a.tag}>Agencia de posicionamiento SEO</span>{" "}Que te encuentren en Google. <span>Que te elijan a vos.</span></h1>
-      <p>Mejoramos tu web para que aparezca cuando alguien busca lo que vendés en Google, sin pagar por cada clic.</p>
-      <div className={a.actions}><a href="#contacto-servicio">Quiero una propuesta</a><a href="#ejemplo">Probar el ejemplo</a></div>
+      <p>Mejoramos tu web para que más personas encuentren tu negocio en Google y se conviertan en clientes. Nuestro equipo de SEO y desarrollo implementa los cambios.</p>
+      <div className={a.actions}><a href="#contacto-servicio">Quiero que revisen mi web</a><a href="#ejemplo">Probar el ejemplo</a></div>
      </div>
      <div className={[a.window,x.storyDock].join(" ")}><Story/></div>
     </div>
@@ -62,15 +62,29 @@ export default function SeoPage(){
      <div>
       <span className={a.tag}>Así trabajamos en Ideamos</span>
       <h2>Detectamos qué frena tu web. <em>Lo solucionamos.</em></h2>
-      <p>Nuestros equipos de SEO y desarrollo web trabajan juntos. Identificamos qué mejorar, hacemos los cambios acordados y medimos si generan más consultas.</p>
+      <p>Priorizamos las páginas que pueden traerte clientes y medimos cuántas consultas generan después de los cambios.</p>
       <a className={a.secondaryLink} href="#contacto-servicio">Quiero que revisen mi web</a>
      </div>
     </div>
     <div className={c.monthly}>
-     <ol data-illuminate="">{steps.map(([icon,title,text],i)=><li key={icon}><div className={c.stageArt}><Icon name={icon}/></div><div><span className={c.stepNumber} aria-hidden="true">Paso {i+1}</span><strong>{title}</strong>{text}</div></li>)}</ol>
+     <ol className={x.steps} data-illuminate="">{steps.map(([icon,title,text],i)=><li key={icon}><div className={c.stageArt}><Icon name={icon}/></div><div><span className={c.stepNumber} aria-hidden="true">Paso {i+1}</span><strong>{title}</strong>{text}</div></li>)}</ol>
      <div id="inversion" data-service-scope="" className={x.scope} data-illuminate="">
       <div><span className={a.tag}>Servicios de Ideamos</span><h3>¿Qué tipo de SEO necesita tu negocio?</h3></div>
       <Plans/>
+      <details className={x.audit}>
+       <summary><span>Ver una auditoría de ejemplo</span><small>Datos ficticios</small></summary>
+       <div>
+        <p>Así ordenamos las tareas para una tienda con local a la calle. Abrí cada punto para ver cómo comprobar el cambio.</p>
+        {[
+         ["Alta","Google no encuentra 12 productos","Corregir los enlaces internos y revisar la indexación.","Comprobamos en Search Console si Google puede leer cada ficha y cuáles ya aparecen en el índice."],
+         ["Media","8 páginas tienen títulos genéricos","Escribir títulos que identifiquen cada producto.","Comparamos los clics desde Google antes y después de publicar los títulos, en períodos similares."],
+         ["Media","Faltan los horarios del local","Actualizar la web y el perfil de Google Maps.","Verificamos que la web y Maps muestren el mismo horario, incluidos los sábados."]
+        ].map(([priority,issue,task,check])=><details key={issue} name="hallazgos">
+         <summary><small data-urgent={priority==="Alta"}>Prioridad {priority.toLowerCase()}</small><span><b>{issue}</b>{task}</span></summary>
+         <p>{check}</p>
+        </details>)}
+       </div>
+      </details>
      </div>
     </div>
    </section>
@@ -92,8 +106,8 @@ export default function SeoPage(){
     <div className={s.wrap}><div className={[a.outro,x.closing].join(" ")}>
      <div data-illuminate="" className={a.invitation}>
       <Photo name="equipo"/><span className={a.tag}>Tu estrategia de SEO</span>
-      <h2>Hablemos de tu negocio. <em>Descubramos cómo posicionarlo.</em></h2>
-      <p>Contanos qué vendés, dónde trabajás y qué te gustaría conseguir. Revisamos tu situación y te proponemos por dónde empezar.</p>
+      <h2>Tu próximo cliente ya está buscando. <em>¿Te encuentra a vos?</em></h2>
+      <p>Pasanos tu web y contanos qué vendés. Revisamos tu situación y te proponemos por dónde empezar.</p>
      </div>
      <Contact/>
     </div>

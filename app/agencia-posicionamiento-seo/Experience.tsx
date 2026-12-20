@@ -129,7 +129,7 @@ export function Areas(){
 const Estimate=createContext<{summary:string;share:(value:string)=>void;choice:number;set:(value:number)=>void}>({summary:"",share:()=>{},choice:0,set:()=>{}});
 export function EstimateProvider({children}:{children:ReactNode}){
  const [summary,share]=useState("");
- const [choice,set]=useState(0);
+ const [choice,set]=useState(2);
  return <Estimate.Provider value={{summary,share,choice,set}}>{children}</Estimate.Provider>
 }
 const plans=[
@@ -189,13 +189,17 @@ export function Calculator(){
  const valid=fields.map((v,i)=>simple&&i===1||(i?/^\d+([.,]\d+)?$/:/^\d+$/).test(v)&&Number(v.replace(",","."))<=(i?100:1e9));
  const ok=valid.every(Boolean)&&Number.isInteger(views);
  const clicks=simple?views:views*rate/100,contacts=clicks*leads/100,sales=contacts*close/100;
- const extra=clicks/100;
+ const nextRate=Math.min(100,leads+1);
+ const projected=clicks*nextRate/100;
+ const extra=clicks*(nextRate-leads)/100;
+ const compare=ok&&clicks>0&&leads<100;
  const estimate=[
   "Mi estimación mensual de SEO",
   ...(simple?[]:["Apariciones en Google · "+fmt(views)]),
   "Visitas · "+interval(clicks)+(simple?"":" ("+fmt(rate)+" % de las apariciones)"),
   "Consultas · "+interval(contacts)+" ("+fmt(leads)+" % de las visitas)",
-  "Ventas · "+interval(sales)+" ("+fmt(close)+" % de las consultas)"
+  "Ventas · "+interval(sales)+" ("+fmt(close)+" % de las consultas)",
+  ...(compare?["Simulación al "+fmt(nextRate)+" % · "+interval(projected)+" consultas y "+interval(projected*close/100)+" ventas"]:[])
  ].join("\n");
  return <section id="prueba" className={a.investment}><div className={x.wrap}>
   <div className={x.calcHead}>
@@ -225,19 +229,25 @@ export function Calculator(){
      <strong>{interval(contacts)}</strong>
      <span>{contacts===1?"consulta estimada":"consultas estimadas"} <small>por mes</small></span>
     </span>
-    <span className={x.flow} data-simple={simple} data-long={[views,clicks,contacts,sales].some(v=>interval(v).length>8)}>
+    {compare?<span className={x.comparison} data-wide={[contacts,projected,sales].some(v=>interval(v).length>9)}>
+     <span>{simple?"":interval(views)+" apariciones · "}{interval(clicks)} {clicks===1?"visita":"visitas"} en ambos escenarios</span>
+     <span><b>Por mes</b><b>Actual</b><b>Simulación</b></span>
+     <span><span>Te escribe</span><b>{fmt(leads)} %</b><b>{fmt(nextRate)} %</b></span>
+     <span><span>Consultas</span><b>{interval(contacts)}</b><b>{interval(projected)}</b></span>
+     <span><span>Ventas</span><b>{interval(sales)}</b><b>{interval(projected*close/100)}</b></span>
+    </span>:<span className={x.flow} data-simple={simple} data-long={[views,clicks,contacts,sales].some(v=>interval(v).length>8)}>
      {[views,clicks,contacts,sales].map((v,i)=>simple&&i===0?null:<span key={i}>
       <span>{(v===1?["Aparición","Visita","Consulta","Venta"]:["Apariciones","Visitas","Consultas","Ventas"])[i]}</span>
       <b>{interval(v)}</b>
      </span>)}
-    </span>
+    </span>}
     <span className={x.insight}>
      <WorkshopIcon path="M9 18h6m-5 3h4M9 15c0-3-4-3-4-7a7 7 0 0 1 14 0c0 4-4 4-4 7Z"/>
-     <span>{!views?(simple?"Sin visitas, no hay consultas desde Google.":"Sin apariciones en Google, no hay visitas desde la búsqueda."):!clicks?"Revisá si el título de tu página responde a lo que buscan.":!contacts?"Revisá si se entiende tu oferta y cómo contactarte.":contacts<1?"Algunos meses podrías recibir una consulta y otros ninguna.":!sales?"Ninguna consulta termina en venta. Revisá qué necesitan quienes te escriben.":sales<1?"Podrías tener meses sin ventas. Compará varios meses para ver la tendencia.":extra>=1&&leads<=99?<>Si te escribe el {fmt(leads+1)} % en vez del {fmt(leads)} %, podrías recibir <b>{interval(extra)} {extra===1?"consulta más":"consultas más"}</b> con las mismas visitas.</>:<>Con una tasa de cierre del {fmt(close)} %, podrías lograr {interval(sales)} {sales===1?"venta":"ventas"} al mes.</>}</span>
+     <span>{compare?<><b>{interval(extra)} {interval(extra)==="1"?"consulta adicional":"consultas adicionales"}</b> sin aumentar las visitas.</>:!views?(simple?"Sin visitas, no hay consultas desde Google.":"Sin apariciones en Google, no hay visitas desde la búsqueda."):!clicks?"Revisá si el título de tu página responde a lo que buscan.":"En este escenario, todas las visitas ya generan una consulta."}</span>
     </span>
    </>:<span className={x.invalid}>{!valid[0]?"Ingresá un número entero entre 0 y 1.000 millones.":"Ingresá un porcentaje entre 0 y 100."}</span>}</output>
    {ok&&<label className={x.opt}><input type="checkbox" checked={!!summary} onChange={e=>share(e.target.checked?estimate:"")}/>Incluir estos números en mi consulta</label>}
-   <a href="#contacto-servicio">Quiero mejorar mi posicionamiento</a>
+   <a href="#contacto-servicio">Quiero que revisen mi web</a>
    </div>
   </div>
     <details className={x.dataHelp}><summary>¿De dónde saco los datos?</summary><p>En Google Analytics, buscá las visitas de búsqueda orgánica de Google. En Search Console, buscá las impresiones y el porcentaje de clics. Usá tus registros del mismo mes para ver cuántas visitas terminaron en mensajes o llamadas y cuántas consultas se convirtieron en ventas.</p></details>
@@ -263,9 +273,7 @@ export function Contact(){
      <input inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} value={site} maxLength={160} onChange={e=>url(e.target.value)} placeholder="www.tunegocio.com.ar"/>
     </span>
    </label>
-   <details><summary>Agregar servicio y zona</summary>
-    <label>Qué ofrecés y dónde<input value={service} maxLength={220} onChange={e=>describe(e.target.value)} placeholder="Ej. Muebles a medida en Córdoba"/></label>
-   </details>
+   <label className={x.serviceZone}>Qué ofrecés y dónde <small>(opcional)</small><input value={service} maxLength={220} onChange={e=>describe(e.target.value)} placeholder="Ej. Muebles a medida en Córdoba"/></label>
   </div>
   {summary&&<button className={x.remove} onClick={()=>share("")}>Quitar del mensaje los datos de la calculadora ×</button>}
   <div className={c.channels}><a className="orange-cta" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)} aria-label="Quiero mejorar mi posicionamiento por WhatsApp"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 17a10 10 0 1 1 4 4l-6 1z"/><path fill="currentColor" stroke="none" d="M8 6q-4 3 2 9t8 0l-3-2-2 1q-2-1-3-3l1-2-1-3Z"/></svg>Consultar por WhatsApp</a>

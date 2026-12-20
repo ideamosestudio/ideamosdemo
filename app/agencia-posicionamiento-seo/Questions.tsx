@@ -15,8 +15,16 @@ const links=[
  ["#geo","Comparar respuestas"],
  ["#contacto-servicio","Contarnos tu proyecto"]
 ];
+const groups=[
+ ["Inversión y resultados",[0,1,8]],
+ ["Servicio y metodología",[4,5,6,7,10]],
+ ["Google e inteligencia artificial",[2,3,9]]
+] as const;
 export function Questions(){
- return <div className={a.groups}><div className={a.topic}>{questions.map(({question,lead,points},i)=>{
+ return <div className={a.groups}>{groups.map(([title,indices])=><div className={a.topic} key={title}>
+  <h3 className={x.category}>{title}</h3>
+  {indices.map(i=>{
+  const {question,lead,points}=questions[i];
   const [href,link]=links[i];
   return <details key={question} name="dudas" className={x.doubt}>
    <summary>{question}<span aria-hidden="true"/></summary>
@@ -29,5 +37,5 @@ export function Questions(){
     <a href={href}>{link}</a>
    </div>
   </details>
- })}</div></div>
+ })}</div>)}</div>
 }

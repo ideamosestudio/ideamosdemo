@@ -2,7 +2,7 @@
 import {useState} from "react";
 import a from "../[servicio]/ads.module.css";
 import scan from "./scanner.module.css";
-import {Icon} from "./Art";
+import {SectorArt} from "./SectorArt";
 import x from "./organic.module.css";
 import {Illustration} from "./Illustration";
 
@@ -95,13 +95,13 @@ export function AssistantExample(){
 
   </div>
   <div className={scan.lab}>
-   <div className={scan.question}><Icon name="ia"/><small>Ejemplo simulado</small><h3>{item.question}</h3></div>
+   <div className={scan.question}><SectorArt sector={sector}/><small>Ejemplo simulado</small><h3>{item.question}</h3></div>
    <div className={scan.versions} role="group" aria-label="Información disponible en la web">
     <button aria-pressed={!full} onClick={()=>set(false)}>Web genérica</button>
     <button aria-pressed={full} onClick={()=>set(true)}>Web detallada</button>
    </div>
    <div className={scan.source} key={sector+"-"+full+"-"+view}>
-    <small>Lo que dice la web</small>
+    <small>{["Servicio a domicilio","Ubicación y horarios","Ficha de producto","Turnos del estudio","Ficha técnica"][sector]}</small>
     <strong>{title}</strong>{full&&<span>{item.detail}</span>}
    </div>
    <div className={scan.views} role="group" aria-label="Ver la página desde la perspectiva de">

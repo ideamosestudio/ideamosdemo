@@ -704,3 +704,65 @@
  .answer dt span{width:29px;height:29px}
  :global(#site-root) .answer dd{font-size:15px;margin-top:4px}
 }
+
+/* Lectura y servicios */
+@supports (animation-timeline:scroll()){
+ :global(body):has(.seo) :global(header.nav)::after{
+  content:"";position:absolute;inset:auto 0 -2px;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,#db4e00,#ffa852);transform-origin:left;
+  animation:reading linear both;animation-timeline:scroll(root block)
+ }
+ @keyframes reading{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+.seo .steps{--art:clamp(90px,8vw,122px)}
+.seo .steps li>div:first-child{margin-bottom:10px}
+.seo .steps li strong{margin:4px 0 6px}
+@media(max-width:1080px){
+ .seo .steps{--art:68px}
+ .seo .steps li{padding-block:9px}
+ .seo .steps li>div:first-child{margin-bottom:0}
+ .seo .steps li strong{margin:1px 0 3px}
+}
+.audit{margin-top:20px;background:linear-gradient(110deg,#fffaf3,#fff);border:1px solid #ead9c8;border-radius:16px;box-shadow:0 10px 26px -22px #50290070}
+.audit summary{display:flex;align-items:center;gap:15px;cursor:pointer;padding:17px 22px;list-style:none;text-align:left}
+.audit summary::-webkit-details-marker{display:none}
+.audit summary:after{content:"+";margin-left:auto;display:grid;place-items:center;border-radius:50%;width:30px;height:30px;flex:none;background:#ffead8;color:#943700;font:22px/1 Arial}
+.audit[open]>summary:after,.audit details[open]>summary:after{content:"−";color:#17110a;background:#ff8c40}
+:global(#site-root) .seo .audit>summary span{font:750 19px/1.25 var(--face);color:#211a16}
+.audit small{font:600 11px/1.3 "Poppins CTA",Arial;letter-spacing:.06em;color:#91400b;text-transform:uppercase}
+.audit>div{padding:0 22px 8px}
+:global(#site-root) .seo .audit p{font:16px/1.45 Arial;margin:0 0 16px;color:#55493f;text-align:left!important}
+.audit details{border-top:1px solid #eadfd1}
+.audit details summary{padding:15px 0;font:16px/1.4 Arial;color:#49413a}
+.audit details b{display:block;font:700 17px/1.4 var(--face);color:#231f1c}
+.audit details small{background:#eeeae5;color:#554639;border-radius:7px;padding:7px 9px;min-width:144px;text-align:center}
+.audit small[data-urgent=true]{background:#ffe4cd;color:#9e3700}
+:global(#site-root) .seo .audit details p{border-left:2px solid #ff803b;padding-left:13px;margin-left:159px}
+:global(#site-root) .seo .category{font:800 clamp(20px,1.65vw,25px)/1.2 var(--face);margin:23px 0 0;padding:0 0 14px;color:#211d1a;letter-spacing:-.025em}
+:global(#site-root) .seo .category:before{content:"";width:22px;flex:none;height:2px;background:#ff7826}
+:global(#site-root) .seo .closing .serviceZone{grid-column:1/-1}
+:global(#site-root) .seo .closing .serviceZone input{margin:8px 0 4px;height:50px;border-radius:12px}
+.comparison{display:grid;margin:14px 0;font:15px/1.35 Arial;color:#eee3da;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.comparison>span:first-child{margin-bottom:7px}
+.comparison>span+span{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:6px;align-items:center;border-bottom:1px solid #ffffff24}
+.comparison b{padding:6px 3px;color:white;font-size:16px}
+.comparison b:not(:first-child){text-align:center}
+.comparison b:last-child{color:#ffb374;background:#ff8a251a}
+.comparison>span:nth-child(2) b{font:600 14px/1.4 Arial}
+.comparison[data-wide=true]>span+span{grid-template-columns:1fr 1fr}
+.comparison[data-wide=true]>span+span>:first-child{grid-column:1/-1}
+@media(max-width:640px){
+ .audit summary{display:grid;grid-template-columns:1fr auto;padding:14px;gap:6px}
+ .audit summary:after{grid-area:1/2/3/3}
+ .audit>div{padding:0 14px 6px}
+ .audit details small{justify-self:start;padding:5px 7px;min-width:0}
+ :global(#site-root) .seo .audit details p{margin-left:0}
+ .comparison,.comparison>span:nth-child(2) b{font-size:13px}
+ .comparison b{font-size:15px}
+}
+@media(min-width:1081px) and (max-height:650px){
+ :global(#site-root) .seo>header>div:first-of-type{padding-block:100px 36px}
+ :global(#site-root) .seo header h1{font-size:clamp(44px,9.4svh,58px)}
+ :global(#site-root) .seo header h1+p{margin-top:16px}
+ :global(#site-root) .seo header h1+p+div{margin-top:20px}
+}

@@ -4,7 +4,7 @@
 .lab small,.lab strong,.source span,.result div{display:block;text-align:left!important}
 .lab small{font:600 10.5px/1.4 "Poppins CTA",Arial;color:#a0400b;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:7px}
 .question{padding-right:72px;min-height:90px}
-.question img{position:absolute;top:12px;right:3%;width:17%;height:auto;filter:drop-shadow(0 9px 8px #5e260735)}
+.question .art{position:absolute;top:12px;right:3%;width:17%;height:auto;filter:drop-shadow(0 9px 8px #5e260735)}
 :global(#site-root) .lab .question h3{font:800 clamp(19px,1.65vw,25px)/1.18 var(--face);letter-spacing:-.025em;color:inherit;margin:0}
 .versions,.views{display:flex}
 .versions{background:#eee9e2;border-radius:33px;padding:4px;margin:16px 0}
@@ -66,4 +66,8 @@
 @media(min-width:961px) and (max-width:1150px){
  .lab .source{min-height:150px}
  .lab .question{min-height:90px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .art{animation:place .45s ease-out}
+ @keyframes place{from{transform:translateY(6px) rotate(-7deg);opacity:0}}
 }
