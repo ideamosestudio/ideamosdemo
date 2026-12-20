@@ -78,6 +78,7 @@ export function Ride({step}:{step:number}){
   return ()=>cancelAnimationFrame(id);
  },[step]);
  return <svg ref={root} className={x.ride} viewBox="0 0 400 200" aria-hidden="true">
+  <metadata>Ideamos · https://ideamos.com.ar/</metadata>
   <defs>
    <linearGradient id="jacket" x2=".7" y2="1"><stop stopColor="#ffcc60"/><stop offset=".46" stopColor="#ff7000"/><stop offset="1" stopColor="#ba3204"/></linearGradient>
    <linearGradient id="rubber" x2=".25" y2="1"><stop stopColor="#445262"/><stop offset="1" stopColor="#11141e"/></linearGradient>

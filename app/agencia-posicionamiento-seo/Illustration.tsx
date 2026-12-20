@@ -18,6 +18,7 @@ export function Illustration({index,active}:{index:number;active:boolean}){
  const light=active?"#ff943c":"#bfb7ae";
  const [title,before,after]=captions[index];
  return <svg className={x.scene} viewBox="0 0 400 100" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
+  <metadata>Ideamos · https://ideamos.com.ar/</metadata>
   <defs>
    {Object.entries({
     amber:["#fff0bc","#ffad4a","#f16a0a","#a33804"],
