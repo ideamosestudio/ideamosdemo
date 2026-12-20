@@ -57,7 +57,7 @@ export function ServiceEvents({ art }: { art: string }) {
       if (e.type === "click" && link?.hostname === "wa.me") {
         if(art==="seo"){
           const contact=document.getElementById("propuesta");
-          const personalized=source!=="flotante"||contact?.dataset.sync==="true";
+          const personalized=source!=="flotante";
           signal("seo_contacto",{canal:"whatsapp",modalidad:personalized?contact?.dataset.seoChoice??"general":"general",ubicacion:source});
         }
         window.dataLayer?.push({ event: "servicio_whatsapp_click", servicio: art, ubicacion: source });

@@ -758,8 +758,6 @@
  :global(#site-root) .seo header h1+p{margin-top:16px}
  :global(#site-root) .seo header h1+p+div{margin-top:20px}
 }
-:global(#site-root) .seo .closing .sync{display:flex;align-items:center;gap:10px;text-align:left!important;color:#f8ebe1;font:15px/1.4 Arial;cursor:pointer;min-height:44px;margin:2px 0 10px}
-.sync input{flex:none;width:20px;height:20px;accent-color:#ff872f}
 .seo .scope{scroll-margin-top:86px}
 .seo .steps li{line-height:1.35}
 .seo .steps li>div:last-child>span{display:none}
@@ -792,7 +790,6 @@
 :global(#site-root) .seo .closing .brief{grid-template-columns:1fr 1.35fr}
 :global(#site-root) .seo .closing .serviceZone{grid-column:auto}
 :global(#site-root) .seo .closing [id=propuesta]{max-width:min(620px,53%);margin-top:16px}
-:global(#site-root) .seo .closing .sync{font-size:14px;margin:7px 0 0}
 :global(#site-root) .seo .end .closing h2{max-width:52%;font-size:clamp(32px,3.1vw,47px);margin:12px 0}
 :global(#site-root) .seo .end .closing{padding-block:34px}
 :global(#site-root) .seo .closing img{object-position:76% center;max-height:100%;width:94vw!important}
@@ -806,13 +803,11 @@
  :global(#site-root) .seo .closing .brief{gap:6px}
  :global(#site-root) .seo .closing .brief input{height:45px!important;margin-top:5px!important}
  :global(#site-root) .seo .end .closing p{font:16px/1.35 Arial;margin:0}
- :global(#site-root) .seo .closing .sync{margin-top:4px}
  :global(#site-root) .seo .end .closing [class*="tag"]{display:none}
  :global(#site-root) .seo .end{scroll-margin-top:58px}
 }
 @media(max-width:680px){
  :global(#site-root) .seo .closing .brief{grid-template-columns:100%}
- :global(#site-root) .seo .closing .sync{font:13px/1.35 Arial}
  :global(#site-root) .seo .end{scroll-margin-top:clamp(-150px,100svh - 690px,58px)}
 }
 @media(max-width:760px){

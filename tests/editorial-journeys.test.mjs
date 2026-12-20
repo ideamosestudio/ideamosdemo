@@ -84,6 +84,7 @@ test("SEO permite personalizar la consulta directa y enviarla por email o WhatsA
  assert.match(brief,/id="revisar-consulta".*Tu web.*Qué ofrecés y dónde.*wa\.me.*Consultar por email/s);
  assert.match(brief,/type="hidden" name="empresa"/);
  assert.doesNotMatch(brief,/<select/);
- assert.match(brief,/Consultar por WhatsApp.*Consultar por email.*type="checkbox"/s);
+ assert.match(brief,/Consultar por WhatsApp.*Consultar por email/s);
+ assert.doesNotMatch(brief,/type="checkbox"/);
  assert.doesNotMatch(brief,/Mi estimación mensual de SEO/);
 });

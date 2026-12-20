@@ -267,13 +267,12 @@ export function Contact(){
  const {sector}=useBusiness();
  const [site,url]=useState(""),[service,describe]=useState("");
  const {summary,permit}=useContext(Estimate);
- const [sync,authorize]=useState(false);
  const email=useRef<HTMLDialogElement>(null);
  const message=["Hola, Ideamos.",options[choice]+".",site.trim()&&"Mi web es "+site.trim(),service.trim(),summary,"¿Me pueden pasar una propuesta de SEO con prioridades, plazos y presupuesto?"].filter(Boolean).join("\n");
  const whatsapp="https://wa.me/"+WHATSAPP_NUMBER+"?text=";
  const plan=["visitas","consultas","revision","auditoria","mensual"][choice];
- return <div data-seo-choice={plan} data-sync={sync} className={c.contact} id="propuesta">
-  <LandingSignals url={whatsapp+encodeURIComponent(sync?message:"Hola, Ideamos. ¿Podemos revisar el posicionamiento de mi web?")}/>
+ return <div data-seo-choice={plan} className={c.contact} id="propuesta">
+  <LandingSignals url={whatsapp+encodeURIComponent("Hola, Ideamos. ¿Podemos revisar el posicionamiento de mi web?")}/>
   <div id="revisar-consulta" className={x.brief}>
    <label>Tu web <small>(opcional)</small>
     <span className={x.webField}>
@@ -290,7 +289,6 @@ export function Contact(){
   <div className={c.channels}><a className="orange-cta" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)} aria-label="Quiero mejorar mi posicionamiento por WhatsApp"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 17a10 10 0 1 1 4 4l-6 1z"/><path fill="currentColor" stroke="none" d="M8 6q-4 3 2 9t8 0l-3-2-2 1q-2-1-3-3l1-2-1-3Z"/></svg>Consultar por WhatsApp</a>
    <button className={c.emailLink} aria-haspopup="dialog" onClick={()=>email.current?.showModal()}>Consultar por email</button>
   </div>
-  <label className={x.sync}><input type="checkbox" checked={sync} onChange={e=>authorize(e.target.checked)}/>Usar esta consulta también en el botón flotante de WhatsApp</label>
   <dialog ref={email} className={c.emailBox} data-lenis-prevent="" aria-labelledby="email-title">
    <button aria-label="Cerrar" className={c.closeEmail} onClick={()=>email.current?.close()}>×</button>
    <h3 id="email-title">Consultar por email</h3><p>{message}</p>
