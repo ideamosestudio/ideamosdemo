@@ -108,29 +108,55 @@ const initial=["10000","5","4","25"];
 const fmt=new Intl.NumberFormat("es-AR",{maximumFractionDigits:10}).format;
 function interval(n:number){
  const rounded=Math.abs(n-Math.round(n))<Number.EPSILON*Math.max(1,n)*3?Math.round(n):n;
- return Number.isInteger(rounded)?fmt(rounded):rounded<1?"Menos de 1":fmt(Math.floor(rounded))+" a "+fmt(Math.ceil(rounded));
+ return Number.isInteger(rounded)?fmt(rounded):rounded<1?"0 a 1":fmt(Math.floor(rounded))+" a "+fmt(Math.ceil(rounded));
 }
-const labels=["Apariciones en Google","De cada 100, ¿cuántos hacen clic?","De cada 100 visitas, ¿cuántas consultan?","De cada 100 consultas, ¿cuántas compran?"];
+const labels=["Apariciones en Google","Clics cada 100 apariciones","Consultas cada 100 visitas","Ventas cada 100 consultas"];
 export function Calculator(){
  const [values,change]=useState(initial);
+ function updateValue(i:number,field:HTMLInputElement){
+  let next=field.value.trim();
+  if(i===0){
+   // Count digits, not separators, when restoring the caret after regrouping.
+   const end=field.selectionStart??next.length;
+   const remaining=field.value.slice(end).replace(/\D/g,"").length;
+   next=next.replace(/[.\s]/g,"");
+   if(/^\d+$/.test(next)){
+    next=next.replace(/^0+(?=\d)/,"");
+    const display=fmt(Number(next));
+    let caret=display.length;
+    for(let n=remaining;n>0&&caret>0;)if(display[--caret]!==".")n--;
+    field.value=display;
+    field.setSelectionRange(caret,caret);
+   }
+  }
+  change(values.map((v,k)=>k===i?next:v));
+ }
  const [views,rate,leads,close]=values.map(v=>Number(v.replace(",",".")));
- const ok=values.every((v,i)=>/^\d+([.,]\d+)?$/.test(v)&&Number(v.replace(",","."))<=(i?100:1e9))&&Number.isInteger(views);
+ const ok=values.every((v,i)=>(i?/^\d+([.,]\d+)?$/:/^\d+$/).test(v)&&Number(v.replace(",","."))<=(i?100:1e9))&&Number.isInteger(views);
  const clicks=views*rate/100,contacts=clicks*leads/100,sales=contacts*close/100;
  return <section id="prueba" className={a.investment}><div className={x.wrap}>
   <span className={a.tag}>Calculadora SEO · Ejemplo mensual</span><h2>¿Cuántas consultas podrías recibir?</h2>
-  <p>Ejemplo con datos ficticios. Cambiá los valores para estimar cuántas visitas, consultas y ventas podrías tener en un mes.</p>
+  <p>Ejemplo con datos ficticios. Probá con tus números para estimar las ventas del mes.</p>
   <div className={x.calc} data-illuminate="">
    <div><div className={x.status}><h3>Tus números</h3><button onClick={()=>change(initial)}>Restablecer</button></div>
-    {labels.map((label,i)=><label key={label}>{label}<span><input inputMode={i?"decimal":"numeric"} maxLength={12} value={values[i]} onChange={e=>change(values.map((v,k)=>k===i?e.target.value:v))}/>{i>0?"%":""}</span></label>)}
+    {labels.map((label,i)=><label key={label}>{label}<span><input inputMode={i?"decimal":"numeric"} maxLength={i?12:16}
+      value={i===0&&/^\d+$/.test(values[i])?fmt(Number(values[i])):values[i]}
+      onChange={e=>updateValue(i,e.currentTarget)}
+      onKeyDown={e=>{
+       const el=e.currentTarget,pos=el.selectionStart;
+       if(i||pos===null||pos!==el.selectionEnd)return;
+       if(e.key==="Backspace"&&el.value[pos-1]===".")el.setSelectionRange(pos-2,pos);
+       if(e.key==="Delete"&&el.value[pos]===".")el.setSelectionRange(pos,pos+2);
+      }}/>{i>0?"%":""}</span></label>)}
     <details><summary>¿De dónde saco los datos?</summary><p>En Search Console buscá impresiones y porcentaje de clics. Usá tus registros de consultas y ventas del mismo mes. Contamos cada clic como una visita. Multiplicamos las apariciones por cada porcentaje en orden y mostramos un rango si el resultado tiene decimales.</p></details>
    </div>
-   <div id="informe" className={x.total}><output aria-live="polite">{ok?<><strong>{interval(contacts)}</strong>{contacts>0&&contacts<=1?"consulta estimada":"consultas estimadas"}<span className={x.flow} key={values.join("|")}>
+   <div id="informe" className={x.total}><output aria-live="polite">{ok?<><strong>{interval(contacts)}</strong>{contacts===1?"consulta estimada":"consultas estimadas"}<span className={x.flow} key={values.join("|")}>
     {[views,clicks,contacts,sales].map((v,i)=><span key={i}>
-     <b>{interval(v)}</b>{(v>0&&v<=1?["Aparición","Visita","Consulta","Venta"]:["Apariciones","Visitas","Consultas","Ventas"])[i]}
+     <b>{interval(v)}</b>{(v===1?["Aparición","Visita","Consulta","Venta"]:["Apariciones","Visitas","Consultas","Ventas"])[i]}
      {i<3&&<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none"><path d="M1 10h17m-6-6 6 6-6 6"/></svg>}
     </span>)}
    </span>
-   <p>{!views?"Sin apariciones en Google, no hay visitas desde la búsqueda.":!clicks?"Sin clics, nadie llega desde Google. Revisá si el título responde a lo que buscan.":!contacts?"Hay visitas, pero faltan consultas. Revisá si se entiende tu oferta y cómo contactarte.":!sales?"Hay consultas, pero ninguna termina en venta. Revisá qué necesitan quienes te escriben.":<>Con {interval(clicks).toLowerCase()} {clicks<=1?"visita":"visitas"}, si compra el {fmt(close)} % de quienes consultan, tendrías {interval(sales).toLowerCase()} {sales<=1?"venta":"ventas"} al mes. Contrastá la estimación con tus ventas cobradas.</>}</p></>:"Ingresá apariciones enteras de 0 a 1.000 millones y porcentajes de 0 a 100."}</output>
+   <p>{!views?"Sin apariciones en Google, no hay visitas desde la búsqueda.":!clicks?"Sin clics, nadie llega desde Google. Revisá si el título responde a lo que buscan.":!contacts?"Hay visitas, pero faltan consultas. Revisá si se entiende tu oferta y cómo contactarte.":contacts<1?"Con estos datos, algunos meses podrías recibir una consulta y otros ninguna.":!sales?"Hay consultas, pero ninguna termina en venta. Revisá qué necesitan quienes te escriben.":sales<1?"Podrías tener meses sin ventas. Compará varios meses para ver la tendencia.":<>Con {interval(clicks).toLowerCase()} {clicks<=1?"visita":"visitas"}, si compra el {fmt(close)} % de quienes consultan, tendrías {interval(sales).toLowerCase()} {sales<=1?"venta":"ventas"} al mes. Compará con tus ventas reales.</>}</p></>:"Ingresá apariciones enteras de 0 a 1.000 millones y porcentajes de 0 a 100."}</output>
     <a href="#contacto-servicio">Quiero mejorar mi posicionamiento <Arrow/></a>
    </div>
   </div>
@@ -140,16 +166,22 @@ const options=["Quiero que encuentren mi web","Recibo visitas, pero pocas consul
 export function Contact(){
  const [choice,set]=useState(0),[site,url]=useState(""),[service,describe]=useState("");
  const email=useRef<HTMLDialogElement>(null);
- const message=["Hola, Ideamos.",options[choice]+".",site.trim(),service.trim(),"¿Me pueden pasar una propuesta de SEO con prioridades, plazos y presupuesto?"].filter(Boolean).join("\n");
+ const message=["Hola, Ideamos.",options[choice]+".",site.trim()&&"Mi web es "+site.trim(),service.trim(),"¿Me pueden pasar una propuesta de SEO con prioridades, plazos y presupuesto?"].filter(Boolean).join("\n");
  return <div className={c.contact} id="propuesta">
   <div><h3>¿En qué punto estás?</h3></div>
   <div role="group" aria-label="Tu situación">{options.map((label,i)=><button key={label} aria-pressed={choice===i} onClick={()=>set(i)}><svg aria-hidden="true" className={c.tick} width="25" height="25" viewBox="0 0 24 24" fill="none"><path d="m6 12 4 4 8-9" stroke="currentColor" strokeWidth="2.3"/></svg>{label}</button>)}</div>
-  <details id="revisar-consulta" className={x.brief}><summary>Agregar mi web y mi zona</summary>
-   <label>Tu web<input inputMode="url" value={site} maxLength={160} onChange={e=>url(e.target.value)} placeholder="tusitio.com.ar"/></label>
-   <label>Qué ofrecés y dónde<input value={service} maxLength={220} onChange={e=>describe(e.target.value)} placeholder="Ej. Muebles a medida en Córdoba"/></label>
-   <p>{message}</p>
-  </details>
-  <div className={c.channels}><a className="orange-cta" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar por WhatsApp <Arrow/></a>
+  <div id="revisar-consulta" className={x.brief}>
+   <label>Tu web <small>(opcional)</small>
+    <span className={x.webField}>
+     <svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+     <input inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} value={site} maxLength={160} onChange={e=>url(e.target.value)} placeholder="www.tunegocio.com.ar"/>
+    </span>
+   </label>
+   <details><summary>Agregar servicio y zona</summary>
+    <label>Qué ofrecés y dónde<input value={service} maxLength={220} onChange={e=>describe(e.target.value)} placeholder="Ej. Muebles a medida en Córdoba"/></label>
+   </details>
+  </div>
+  <div className={c.channels}><a className="orange-cta" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)} aria-label="Quiero mejorar mi posicionamiento por WhatsApp"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 17a10 10 0 1 1 4 4l-6 1z"/><path fill="currentColor" stroke="none" d="M8 6q-4 3 2 9t8 0l-3-2-2 1q-2-1-3-3l1-2-1-3Z"/></svg>Quiero mejorar mi posicionamiento</a>
    <button className={c.emailLink} aria-haspopup="dialog" onClick={()=>email.current?.showModal()}>Consultar por email</button>
   </div>
   <dialog ref={email} className={c.emailBox} data-lenis-prevent="" aria-labelledby="email-title">

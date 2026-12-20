@@ -615,7 +615,7 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
     }
     const faq=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m=>JSON.parse(m[1])).find(a=>a["@type"]==="FAQPage");
     const pyme=file.startsWith("diseno-web-para-pymes/");
-    assert.equal(faq.mainEntity.length,file.startsWith("agencia-")?10:6);
+    assert.equal(faq.mainEntity.length,file.startsWith("agencia-posicionamiento-seo/")?11:file.startsWith("agencia-google-ads/")?10:6);
     if(pyme){
       assert.match(main,/href="#presupuesto"/);
       assert.match(main,/Ejemplo de mensaje que te llegaría/);
@@ -686,7 +686,7 @@ test("los ocho servicios tienen recursos, ejemplos y preguntas visibles propias"
     }
     for(const [,src] of imgs) await access(new URL(src.slice(1),out));
   }
-  assert.equal(unique.size,56);
+  assert.equal(unique.size,57);
 });
 
 test("las siete demos ofrecen una propuesta, una comparación y evidencia accesible",async()=>{
@@ -703,7 +703,7 @@ test("las siete demos ofrecen una propuesta, una comparación y evidencia accesi
       assert.equal((brief.match(/aria-pressed="false"/g)??[]).length,3);
       assert.match(brief,/Editar mi mensaje/);
       assert.match(brief,/Cotizar por WhatsApp/);
-    } else assert.match(brief,seo?/Consultar por WhatsApp/:ads?/Quiero una propuesta por WhatsApp/:/Ver mensaje antes de abrir WhatsApp/);
+    } else assert.match(brief,seo?/Quiero mejorar mi posicionamiento por WhatsApp/:ads?/Quiero una propuesta por WhatsApp/:/Ver mensaje antes de abrir WhatsApp/);
     assert.match(main,ads?/Desde el segundo mes.*Calculadora de inversión/s:/Inversión y plazos/);
     if(file.includes("para-medicos")) assert.doesNotMatch(main,/carrusel de logos/);
     else if(seo) assert.match(main,/Auditoría puntual.*Plan mensual.*consultas estimadas.*Ventas/s);

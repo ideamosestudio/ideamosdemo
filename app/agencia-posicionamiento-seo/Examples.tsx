@@ -102,7 +102,7 @@ export function Preview({index,before,after}:{index:number;before:string;after:s
 
 export function AssistantExample(){
  const [full,set]=useState(false);
- const response=full?"Sí, instalan en Belgrano. El precio incluye soportes y hasta 3 metros de cañería. Si necesitás más, se cotiza aparte.":"El sitio ofrece instalación, pero no aclara si llega a Belgrano ni qué materiales cubre el precio.";
+ const response=full?"Sí, instalan en Belgrano. Incluyen los soportes y hasta 3 metros de cañería. Si necesitás más, se cotiza aparte.":"El sitio ofrece instalación, pero no aclara si llega a Belgrano ni qué materiales cubre el precio.";
  return <div className={x.answer}>
   <Icon name="ia"/><span className={x.kicker}>Ejemplo ilustrativo</span>
   <h3>“¿Instalan aires en Belgrano? ¿Qué incluye el precio?”</h3>
@@ -114,7 +114,7 @@ export function AssistantExample(){
    <small>Lo que dice la web</small>
    <p>{full?"Instalación en Belgrano con soportes y hasta 3 metros de cañería. El metro adicional se cotiza aparte.":"Instalamos equipos de aire acondicionado. Consultanos por nuestros servicios."}</p>
    <small>Una posible respuesta de IA</small>
-   <p className={x.reply}><span className={x.reader}>{response}</span>{response.split(" ").map((word,i)=><span aria-hidden="true" key={i} style={{animationDelay:i*48+"ms"}}>{word} </span>)}</p>
+   <p className={x.reply}><i className={x.typing} aria-hidden="true"><i/><i/><i/></i><span className={x.reader}>{response}</span>{response.split(" ").map((word,i)=><span aria-hidden="true" key={i} className={full&&["Belgrano.","soportes","3","metros","cañería."].includes(word)?x.fact:undefined} style={{animationDelay:550+i*48+"ms"}}>{word} </span>)}</p>
   </div>
  </div>
 }

@@ -25,11 +25,11 @@ const name="Agencia de posicionamiento SEO en Argentina";
 export const metadata=createPageMetadata({title:name+" | Ideamos",description:data.description,path,image,imageAlt:"Taller de bicicletas en Buenos Aires al anochecer"});
 const faq={"@context":"https://schema.org","@type":"FAQPage","@id":SITE_URL+path+"#preguntas",inLanguage:"es-AR",mainEntity:data.faq.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
 const steps=[
- ["auditoria","Revisamos","Revisamos el acceso de Google y la carga en celulares."],
- ["mapa","Investigamos","Estudiamos qué busca tu cliente y quién aparece hoy."],
- ["contenido","Escribimos","Respondemos las dudas que recibe tu equipo."],
- ["enlaces","Conectamos","Unimos guías y servicios con enlaces útiles."],
- ["medicion","Medimos","Relacionamos visitas, consultas y ventas."]
+ ["auditoria","Revisamos","Verificamos que Google pueda leer tu web."],
+ ["mapa","Investigamos","Vemos qué busca tu cliente."],
+ ["contenido","Escribimos","Aclaramos dudas frecuentes."],
+ ["enlaces","Conectamos","Enlazamos guías y servicios."],
+ ["medicion","Medimos","Vemos qué visitas generan consultas y ventas."]
 ];
 export default function SeoPage(){
  const parent=serviceLinks.seo;
@@ -45,7 +45,7 @@ export default function SeoPage(){
     <div className={a.layout}>
      <div>
       <h1><span className={a.tag}>Agencia de posicionamiento SEO</span>{" "}Que te encuentren en Google. <span>Que te elijan a vos.</span></h1>
-      <p>Posicionamos tu web para que te encuentren quienes buscan lo que vendés, aunque todavía no conozcan tu marca.</p>
+      <p>Mejoramos tu web para que aparezca cuando alguien busca lo que vendés en Google, sin pagar por cada clic.</p>
       <div className={a.actions}><a href="#contacto-servicio">Quiero mejorar mi posicionamiento</a><a href="#ejemplo">Ver cómo funciona</a></div>
      </div>
      <div className={a.window}><Story/></div>
@@ -70,17 +70,16 @@ export default function SeoPage(){
    <Workshop/>
    <Areas/>
    <section id="gestion" className={a.service}>
-    <div data-illuminate="" className={a.bakery}><Photo name="precision"/><div><span className={a.tag}>Así trabajamos en Ideamos</span><h2>¿Cómo mejoramos tu posición en Google?</h2></div></div>
+    <div data-illuminate="" className={a.bakery}><Photo name="precision"/><div><span className={a.tag}>Así trabajamos en Ideamos</span><h2>Sabemos de SEO. Y también de desarrollo web.</h2><p className={x.build}>Detectamos qué frena tu posicionamiento y podemos implementar las mejoras acordadas en tu web o tienda online.</p></div></div>
     <div className={c.monthly}>
      <ol data-illuminate="">{steps.map(([icon,title,text],i)=><li key={icon}><div className={c.stageArt}><Icon name={icon}/></div><div><span className={c.stepNumber}>Paso {i+1}</span><strong>{title}</strong>{text}</div></li>)}</ol>
      <div id="inversion" className={x.scope} data-illuminate="">
-      <div><span className={a.tag}>Inversión y plazos</span><h3>¿Qué te conviene contratar?</h3></div>
+      <div><span className={a.tag}>Servicios de Ideamos</span><h3>¿Qué tipo de SEO necesita tu negocio?</h3></div>
       <dl>{[
-       ["Auditoría puntual","Si tu equipo puede hacer los cambios, te indicamos qué corregir en cada página, en qué orden y cómo comprobarlo."],
-       ["Plan mensual","Si buscás acompañamiento, acordamos mejoras de contenido y ajustes técnicos. Revisamos los resultados para decidir qué sigue."],
-
-      ].map(([term,desc])=><div key={term}><dt>{term}</dt><dd>{desc}</dd></div>)}</dl>
-      <div className={x.offer}><p>En el presupuesto detallamos las tareas, los plazos y qué hace cada equipo.</p>
+       ["diagnostico","Auditoría puntual","Para saber qué está fallando.","Te indicamos qué corregir en cada página, cómo hacerlo y por dónde empezar."],
+       ["calendario","Plan mensual","Para mejorar tu web mes a mes.","Hacemos los cambios acordados y medimos qué consultas generan."]
+      ].map(([icon,term,goal,desc])=><div key={term}><dt><Icon name={icon}/>{term}</dt><dd><strong>{goal}</strong>{desc}</dd></div>)}</dl>
+      <div className={x.offer}><p><strong>Inversión y plazos</strong>Te detallamos costos, responsables y plazos en la propuesta.</p>
        <a href="#contacto-servicio">Quiero mejorar mi posicionamiento <Arrow/></a>
       </div>
      </div>
@@ -89,8 +88,8 @@ export default function SeoPage(){
    <Calculator/>
    <section id="geo" className={x.geo}>
     <div className={x.split} data-illuminate="">
-     <div><span className={a.tag}>SEO y respuestas de IA</span><h2>¿Qué pasa si le preguntan a ChatGPT por un negocio como el tuyo?</h2>
-      <p>Una persona puede elegir a quién consultar antes de entrar a tu web. ¿Qué datos encontraría un asistente para recomendar tu servicio?</p>
+     <div><span className={a.tag}>SEO y respuestas de IA</span><h2>¿La inteligencia artificial conoce tu negocio?</h2>
+      <p>Si alguien le pregunta a ChatGPT por un servicio como el tuyo, ¿qué puede averiguar en tu web?</p>
       <p>Con SEO y GEO ayudamos a que buscadores y asistentes puedan acceder a tu web y comprobar qué ofrecés, dónde atendés y qué incluye el precio.</p>
       <p>Cada asistente elige sus fuentes. Nadie puede garantizar que te cite.</p>
       <a href="https://developers.google.com/search/docs/appearance/ai-features?hl=es">Cómo lo explica Google <Arrow/></a></div>
@@ -101,7 +100,7 @@ export default function SeoPage(){
     <div className={a.faqGrid} data-illuminate="">
      <div className={a.faqTitle}><span className={a.tag}>Preguntas frecuentes</span><h2>Antes de contratar SEO</h2></div>
      <Questions items={data.faq}/>
-     <a className={x.guide} href={base+"/blog/seo/renovacion-de-sitio-web-2026-seo-conversiones/"}><span className={a.tag}>Guía práctica</span><strong>Cómo renovar tu web sin perder posicionamiento</strong>Leer la guía <Arrow/></a>
+     <a className={x.guide} href={base+"/blog/seo/renovacion-de-sitio-web-2026-seo-conversiones/"}><span className={a.tag}>Guía práctica</span><strong>Cómo renovar tu web sin perder posicionamiento</strong><b>Leer la guía <Arrow/></b></a>
     </div>
    </section>
    <section id="contacto-servicio" className={x.end}>
@@ -109,7 +108,7 @@ export default function SeoPage(){
      <div data-illuminate="" className={a.invitation}>
       <Photo name="equipo"/><span className={a.tag}>Tu estrategia de SEO</span>
       <h2>Tus próximos clientes ya están buscando. <em>Hagamos que te encuentren.</em></h2>
-      <p>Contanos qué vendés, compartinos tu web y veamos qué oportunidades tiene tu negocio en Google.</p>
+      <p>Compartinos tu web y contanos qué te gustaría mejorar.</p>
      </div>
      <Contact/>
     </div>

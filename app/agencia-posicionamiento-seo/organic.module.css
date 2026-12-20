@@ -344,3 +344,88 @@
  .seo.seo .answer .kicker{letter-spacing:.7px}
  .seo.seo .answer img{top:-44px;right:3%}
 }
+
+/* Alcance de los servicios */
+.seo.seo .build{color:#fff6ee;max-width:44ch;text-shadow:0 1px 7px #100804}
+.seo.seo .scope{grid-template-columns:29% 1fr;gap:24px 4%}
+.scope dl>div{border:1px solid #ffffff1c;border-radius:18px;background:linear-gradient(135deg,#ffffff0d,#ffffff04);padding:20px}
+.seo .scope dl{gap:16px}
+.seo.seo .scope dt{display:flex;align-items:center;gap:12px;line-height:1.15}
+.scope dt img{width:clamp(64px,6vw,92px);height:auto;filter:drop-shadow(0 8px 6px #0005)}
+.scope dd strong,.scope .offer strong{display:block;color:#fff;margin:12px 0 6px;font:800 17px/1.3 var(--face)}
+.scope .offer strong{margin-top:0}
+.seo.seo .scope .offer p{color:#e0d9d3}
+.seo .reply{position:relative}
+.seo .fact{color:#8a3100;box-shadow:inset 0 -6px #ffac635e}
+.typing{position:absolute;display:flex;gap:5px;top:22px;opacity:0}
+.typing i{width:7px;height:7px;border-radius:100%;background:#bd4c0a}
+.seo.seo .geo{background:radial-gradient(ellipse at 76% 54%,#92421880,transparent 43%),linear-gradient(135deg,#100f0f,#201b18)}
+.seo .answer{box-shadow:0 36px 50px -24px #000a,0 0 72px #f9791217}
+@media(prefers-reduced-motion:no-preference){
+ [data-lit] .typing{animation:thinking .55s both}
+ [data-lit] .typing i{animation:bounce .32s ease-in-out alternate 2}
+ [data-lit] .typing i:nth-child(2){animation-delay:.08s}
+ [data-lit] .typing i:last-child{animation-delay:.16s}
+ @keyframes thinking{0%,80%{opacity:1}100%{opacity:0}}
+ @keyframes bounce{to{transform:translateY(-5px)}}
+ .scope[data-lit] dt img{animation:enter .48s backwards}
+}
+:global(#site-root) .seo .end .brief{margin:0 0 18px;text-align:left!important}
+:global(#site-root) .seo .end .brief label{display:block;color:#fff;text-align:left!important;font:700 17px/1.45 var(--face)}
+.brief small{font:15px Arial;color:#f1dfd2}
+.webField{position:relative;display:block;margin:9px 0 0}
+.webField svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:#a63f09}
+:global(#site-root) .seo .end .brief input{box-sizing:border-box;border:1px solid #ecdbce;font:16px/1.45 Arial;text-align:left!important;color:#171413;background:#fffcf8}
+:global(#site-root) .seo .brief .webField input{margin:0;padding:15px 15px 15px 52px;border-radius:14px}
+:global(#site-root) .seo .brief summary{color:#ffc18d;text-align:left!important;font:600 15px/1.4 Arial;min-height:44px}
+:global(#site-root) .seo .end [role=group]{margin-bottom:20px}
+:global(#site-root) .seo .end a[href*="wa.me"]{display:inline-flex;max-width:100%;text-align:center!important;justify-content:center;gap:10px;white-space:normal;align-items:center}
+.seo .end a[href*="wa.me"] svg{flex:none}
+.seo .calc label:first-of-type span{width:150px}
+.seo.seo .calc label:first-of-type input{font-variant-numeric:tabular-nums;font-size:16px}
+@media(max-width:1080px){
+ .seo.seo .scope{grid-template-columns:1fr;gap:18px}
+ .seo.seo .scope h3{margin-top:9px}
+ .seo.seo section[id=gestion] li{padding-block:10px}
+}
+@media(max-width:700px){
+ .seo .scope dl>div{padding:14px 16px}
+ .seo.seo .scope dl{gap:12px}
+ .seo.seo .scope dt img{width:58px}
+ .seo.seo .scope dd{line-height:1.4;margin:0}
+ .seo.seo .scope dd strong{margin-top:6px}
+ .seo.seo .scope .offer{gap:12px;padding-top:14px}
+ .seo.seo .scope{padding:18px}
+ .seo.seo .calc label{gap:8px;padding-block:7px}
+ .seo .calc label:first-of-type span{width:min(47%,148px);padding-inline:7px}
+ .seo.seo .calc input{padding-block:12px}
+ .seo.seo .calc .status{margin-bottom:6px}
+ .seo.seo .calc .total .flow{padding-block:12px;margin:12px 0;gap:12px 22px}
+ .seo.seo .calc>div{padding:17px}
+ .seo.seo .town{padding-top:0}
+ .seo.seo .town .split{padding-top:28px;border:0}
+ :global(#site-root) .seo.seo .doubt summary{padding-block:10px;min-height:50px}
+ :global(#site-root) .seo .end a[href*="wa.me"]{padding:14px 16px;letter-spacing:.6px}
+}
+:global(#site-root) .seo .build{padding-top:18px!important;line-height:1.5}
+:global(#site-root) .seo .end a[href*="wa.me"] svg{margin-right:9px!important}
+.seo.seo .guide b{display:inline-flex;align-items:center;gap:10px}
+:global(#site-root) .seo .doubt :is(small,p),:global(#site-root) .seo .guide strong{text-align:left!important}
+@media(max-width:700px){
+ :global(#site-root) main.seo .guide{gap:12px;padding:20px;align-items:flex-start}
+ :global(#site-root) main.seo .guide strong{font-size:21px}
+ :global(#site-root) main.seo .guide b{font-size:15px}
+ .seo.seo section[id=gestion] li div:last-child>span{display:none}
+ .seo.seo section[id=gestion] ol{--art:54px}
+ .seo.seo section[id=gestion] li{gap:10px;padding-block:11px}
+ .seo.seo .doubt>div{padding-bottom:10px}
+ .seo.seo .scope dl{gap:10px}
+ .seo.seo .scope dl>div{padding:11px 14px 15px}
+ .seo.seo .scope dt img{width:50px}
+ .seo.seo .scope dt{font-size:19px;gap:9px}
+ .seo.seo .scope dd strong{margin:4px 0}
+ .seo.seo .scope{gap:14px}
+ .seo.seo .areas .split{gap:16px}
+ .seo.seo .end .brief{margin-bottom:10px}
+}
+:global(#site-root) .seo .scope dt img{margin:0!important;flex:none}
