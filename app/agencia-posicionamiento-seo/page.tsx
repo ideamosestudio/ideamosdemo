@@ -97,20 +97,6 @@ export default function SeoPage(){
      <AssistantExample/>
     </div>
    </section>
-   <section id="caso" className={x.caseStudy}>
-    <div className={x.split} data-illuminate="">
-     <div><span className={a.tag}>Proyecto de Ideamos · CYL Neumáticos</span>
-      <h2>Cuatro caminos para encontrar una cubierta</h2>
-      <p>Quien equipa un camión busca algo distinto de quien maneja un auto. En CYL organizamos el catálogo por uso, con páginas para automóvil, camioneta, transporte y agro y vial.</p>
-      <p>Así, una búsqueda como «neumáticos para camiones» tiene una página específica donde el comprador puede explorar modelos y pedir una cotización.</p>
-      <a href={base+"/casos-de-exito/cylsa/"}>Ver el proyecto <Arrow/></a>
-      <a href="https://www.cylneumaticos.com.ar/transporte/">Explorar el catálogo <Arrow/></a>
-     </div>
-     <figure><video controls playsInline preload="none" poster={base+"/media/testimonials/cylsa-image.webp"} src={base+"/media/testimonials/cylsa.mp4"} aria-label="Pablo cuenta su experiencia con la web de CYL Neumáticos">
-      <track kind="captions" src={base+"/media/testimonials/cylsa.vtt"} srcLang="es" label="Español" default/>
-     </video><figcaption>Pablo, de CYL Neumáticos, sobre los resultados de la web en su conjunto.</figcaption></figure>
-    </div>
-   </section>
    <section className={a.questions} id="preguntas">
     <div className={a.faqGrid} data-illuminate="">
      <div className={a.faqTitle}><span className={a.tag}>Preguntas frecuentes</span><h2>Antes de contratar SEO</h2></div>

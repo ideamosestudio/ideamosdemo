@@ -9,7 +9,7 @@ const links=[
  ["Canales","M3 7h17l-4-4M21 17H4l4 4",base+"/posicionamiento-web/","Comparar SEO y publicidad"],
  ["Sitio actual","M3 4h18v16H3ZM3 9h18M6 6.5h2","#areas","Explorar las mejoras"],
  ["Alcance","M4 4h16v16H4ZM7 9l2 2 3-4m2 3h3M7 15h10","#inversion","Ver qué incluye"],
- ["Continuidad","M4 10a8 8 0 1 1 1 6M4 4v6h6","#caso","Conocer un proyecto"],
+ ["Continuidad","M4 10a8 8 0 1 1 1 6M4 4v6h6","#contacto-servicio","Consultar por el seguimiento"],
  ["Resultados","M3 3v18h18M7 16l5-6 4 2 5-7","#prueba","Calcular oportunidades"],
  ["Inteligencia artificial","M12 2q0 10-10 10 10 0 10 10 0-10 10-10-10 0-10-10Z","#geo","Comparar respuestas"],
  ["Primer paso","M4 4h16v13H9l-5 4ZM8 9h8m-8 4h5","#contacto-servicio","Contarnos tu proyecto"]
