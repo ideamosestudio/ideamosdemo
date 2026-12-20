@@ -837,3 +837,71 @@
 @media(min-width:1854px){
  .page[data-service=ads] .hero .scene{animation:none;left:auto;right:0;max-width:1942px;mask-image:linear-gradient(90deg,transparent,#000 33%)}
 }
+
+/* Shared finishing touches for the two individual search services. */
+.page:is([data-service=ads],[data-service=seo]) .topic details[open]{
+ background:radial-gradient(ellipse 55% 110px at 100% 0,#ffefe0,transparent),white;
+ box-shadow:inset 3px 0 #ff7722,0 2px 5px #50210008,0 22px 42px -24px #60260640
+}
+.page:is([data-service=ads],[data-service=seo]) .topic details[open] summary:after{
+ box-shadow:0 0 0 5px #ffa2501a,0 5px 13px #d84b002b
+}
+.page:is([data-service=ads],[data-service=seo]) .topic details dl{
+ position:relative;isolation:isolate;overflow:hidden;border-radius:16px;
+ background:radial-gradient(ellipse at top left,#ffe5ca88,transparent 60%),linear-gradient(125deg,#fff8ef,#fcfaf8);
+ box-shadow:inset 0 0 0 1px #a84e0717,inset 0 2px 4px #ae530507
+}
+.page[data-service=ads] .topic .answers{padding:18px clamp(14px,1.35vw,22px);margin:4px 0}
+.page[data-service=ads] .answers dt img{filter:drop-shadow(0 4px 4px #64300026)}
+@media(prefers-reduced-motion:no-preference){
+ .page:is([data-service=ads],[data-service=seo]){
+  & .topic details{transition:box-shadow .3s,border-radius .3s,margin-block .3s}
+  & .topic summary:after{transition:rotate .36s,box-shadow .32s,background-color .25s}
+  & .topic details[open] summary:after{rotate:180deg}
+  @supports (interpolate-size:allow-keywords) and selector(details::details-content){
+   & .topic details::details-content{
+    interpolate-size:allow-keywords;block-size:0;overflow:clip;
+    transition:block-size .32s cubic-bezier(.2,.7,.25,1),content-visibility .32s allow-discrete
+   }
+   & .topic details[open]::details-content{block-size:auto}
+  }
+  & :is(header a[href="#contacto-servicio"],section[id=prueba] a[href="#contacto-servicio"],button[aria-controls="costo-ejemplo"]){
+   position:relative;overflow:hidden;isolation:isolate;transition:translate .25s,box-shadow .3s,background-color .25s
+  }
+  & :is(.topic dl,header a[href="#contacto-servicio"],section[id=prueba] a[href="#contacto-servicio"],button[aria-controls="costo-ejemplo"]):before{
+   content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+   background:linear-gradient(112deg,transparent 34%,#fff7de47 46%,#fff9 50%,transparent 66%);
+   transform:translateX(-110%)
+  }
+  & .topic details[open] dl:before{animation:serviceLight .87s .08s ease-out both}
+  & .topic details[open] dt :is(img,span){animation:serviceIconIn .55s .09s both}
+  & .topic details[open] dl>div+div dt :is(img,span){animation-delay:.18s}
+  & .topic dt :is(img,span),& button[aria-controls^="area-"] img{transition:scale .3s,rotate .3s}
+  & section[id=prueba] input:not([type=checkbox],[type=radio]):focus-visible{box-shadow:0 0 0 4px #ff84341f}
+  @media(hover:hover) and (pointer:fine){
+   & .topic details:not([open]) summary:hover:after{rotate:90deg;box-shadow:0 0 0 5px #ff893018}
+   & .topic dl>div:hover dt :is(img,span),& button[aria-controls^="area-"]:hover img{scale:1.12;rotate:-5deg}
+   & :is(header a[href="#contacto-servicio"],section[id=prueba] a[href="#contacto-servicio"],button[aria-controls="costo-ejemplo"]):is(:hover,:focus-visible){
+    translate:0 -3px;box-shadow:0 14px 28px -12px #ba4c006b,0 4px 9px #58290014
+   }
+   & :is(header a[href="#contacto-servicio"],section[id=prueba] a[href="#contacto-servicio"],button[aria-controls="costo-ejemplo"]):is(:hover,:focus-visible):before{
+    animation:serviceLight .75s ease-out;opacity:.48
+   }
+   & .guide:is(:hover,:focus-visible){box-shadow:0 22px 36px -18px #8c37005c}
+  }
+ }
+ @keyframes serviceLight{to{transform:translateX(110%)}}
+ @keyframes serviceIconIn{
+  0%{transform:translateY(6px) scale(.74) rotate(-9deg)}
+  60%{transform:translateY(-2px) scale(1.08) rotate(3deg)}
+  100%{transform:none}
+ }
+}
+:global(#site-root) .page:is([data-service=ads],[data-service=seo]) .topic summary:focus-visible{
+ outline:2px solid #af4100;outline-offset:3px;border-radius:12px
+}
+@media(max-width:380px){
+ .page[data-service=ads] .answers>div{padding-left:0}
+ .page[data-service=ads] .answers dt{display:flex;gap:9px;align-items:center;font-size:17px}
+ .page[data-service=ads] .answers dt img{position:static;flex:none;width:30px;height:30px;margin:0!important;}
+}
