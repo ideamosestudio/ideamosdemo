@@ -166,9 +166,9 @@ export function Advisor({children}:{children:ReactNode}){
   </section>
   {children}
   <section id="contacto-servicio" className={x.end} data-included={answers.length===3}>
+   <img className={x.backdrop} src={media+"posicionamiento/puerta1774.webp"} srcSet={media+"posicionamiento/puerta900.webp 900w, "+media+"posicionamiento/puerta1774.webp 1774w"} sizes="100vw" alt="Un ciclista recibe pan en la puerta de la panadería" width="1774" height="887" loading="lazy"/>
    <div className={x.wrap+" "+x.split}>
     <div className={x.invite}>
-     <img src={media+"posicionamiento/puerta1774.webp"} srcSet={media+"posicionamiento/puerta900.webp 900w, "+media+"posicionamiento/puerta1774.webp 1774w"} sizes="(max-width:760px) 100vw, 60vw" alt="Un ciclista recibe pan en la puerta de la panadería" width="1774" height="887" loading="lazy"/>
      <h2>Hablemos de tu negocio. <em>Encontremos tu estrategia.</em></h2>
      <p>Contanos qué vendés, dónde trabajás y qué querés conseguir. Te ayudamos a decidir si empezar con SEO, Google Ads o ambos.</p>
     </div>

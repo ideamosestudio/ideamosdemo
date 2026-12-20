@@ -66,9 +66,6 @@
 .result{display:grid;justify-items:start;gap:8px}
 .faq{border-top:1px solid var(--line)}
 :global(#site-root) .faq details p{margin-top:0}
-.end{background:#141211}
-.invite{isolation:isolate;position:relative;overflow:hidden;border-radius:24px;padding:clamp(130px,15vw,230px) 6% 28px;background:#211916}
-.invite img{position:absolute;inset:0;width:100%;height:90%;object-fit:cover;object-position:15% center;z-index:-1;mask-image:linear-gradient(black 30%,transparent 95%)}
 :global(#site-root) .invite h2{font-size:clamp(28px,2.6vw,43px);text-wrap:pretty}
 .invite em{display:block}
 :global(#site-root) .end .form{display:grid;gap:18px;padding:0;background:none;color:white;border:0}
@@ -122,7 +119,6 @@
  .table thead th:first-child{position:absolute;clip-path:inset(100%)}
  .box{min-height:330px}
  :global(#site-root) .page .form{gap:12px}
- .invite{padding:112px 18px 20px}
  :global(#site-root) .end .invite h2{font-size:25px}
  :global(body):has(.page) :global(.floating-whatsapp:not([popover])){inset:8px 80px auto auto;width:44px;height:44px}
 }
@@ -146,7 +142,7 @@
  .page .faqHeading>span{justify-content:start}
  :global(#site-root) .page .faq details summary{font-size:16px;padding-block:13px}
  :global(#site-root) .page .end:has(.form>label textarea) .invite{padding:0;background:none}
- .end:has(.form>label textarea) .invite :is(img,p){display:none}
+ .end:has(.form>label textarea) .invite p{display:none}
  .page .end .form{margin-top:0}
  .page .end .form>label textarea{height:100px}
  .page .quiz .box{min-height:auto}
@@ -166,8 +162,6 @@
  .card ul{margin:10px 0 14px;padding-top:10px;gap:6px}
  .card li{font-size:15px}
  :global(#site-root) .page .end .form{margin:0;gap:12px}
- .page .end .invite{padding-top:96px}
- .page .end:has(.form>label textarea) .invite{padding-top:0}
  .page .end .split{gap:12px}
  :global(#site-root) .page .form>label{font-size:16px}
  :global(#site-root) .page .invite p{margin-top:8px;line-height:1.35}
@@ -176,7 +170,7 @@
 }
 @media(max-width:760px) and (max-height:690px){
  :global(#site-root) .page .end{padding-block:16px;scroll-margin-top:60px}
- .page .invite img,.page .invite p{display:none}
+ .page .invite p{display:none}
  .page .end .invite{padding:0;background:none}
  :global(#site-root) .page .invite h2{font-size:22px;margin-top:0}
  :global(#site-root) .page .form>label :is(input,textarea){margin-top:4px;padding:10px}
@@ -279,9 +273,20 @@
 
 /* Cierre de página */
 .page .end{position:relative;isolation:isolate;background:#12100f;overflow:hidden}
-.page .end .invite{position:static;isolation:auto;background:none;border-radius:0;overflow:visible;padding:clamp(144px,15vw,230px) 0 0}
-.page .end .invite img{height:100%;width:69%;mask-image:linear-gradient(90deg,#000 42%,transparent 98%);object-position:25% 40%}
-.end:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#12100f 0%,#12100fe6 27%,transparent 76%);pointer-events:none}
+:global(#site-root) .page .end>.backdrop{position:absolute;inset:0;width:100%!important;max-width:none!important;margin:0!important;height:100%;object-fit:cover;object-position:50% 30%;z-index:-2}
+.end:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 28%,#100c09a8 56%,#100c095c),linear-gradient(0deg,#100c09ed,#100c09bb 32%,transparent 65%);pointer-events:none}
+@media(max-width:960px){
+ :global(#site-root) .page .end>.backdrop{object-position:13% 36%}
+}
+@media(max-width:760px){
+ :global(#site-root) .page .end>.backdrop{height:clamp(290px,76vw,380px);object-position:12% 30%}
+ .end:after{background:linear-gradient(transparent 50px,#12100fba 165px,#12100f 285px)}
+ .end[data-included=true]:after{background:linear-gradient(#12100fa8,#12100f 285px)}
+}
+@media(max-width:760px) and (max-height:690px){
+ .end:after{background:linear-gradient(#12100fba,#12100f 285px)}
+}
+.page .end .invite{padding:clamp(144px,15vw,230px) 0 0}
 :global(#site-root) .page .end .invite h2{font-size:clamp(30px,3vw,46px)}
 :global(#site-root):has(.page) :global(.editorial-footer .ef-intro){display:none}
 @media(max-width:960px){
@@ -320,7 +325,6 @@
  :global(#site-root) .page .faq .guide{min-height:172px;padding:16px}
  .page .faq .guide span{margin-top:34px}
  .page .end .invite{padding-top:128px}
- .page .end .invite img{width:100%;height:280px;mask-image:linear-gradient(#000 22%,transparent 88%)}
  :global(#site-root) .page .end .invite h2{font-size:25px}
  .page .end .form{margin-top:10px}
 }
