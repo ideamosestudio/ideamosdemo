@@ -2,6 +2,7 @@ import { serviceGuides, serviceLinks, type ServiceGuideKey } from "../lib/servic
 import "../app/service-guide.css";
 import { SITE_URL } from "../lib/seo";
 import { blogPosts } from "../lib/blog";
+import { WHATSAPP_URL } from "../lib/whatsapp";
 
 const href = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
@@ -36,7 +37,7 @@ export default function ServiceGuide({ service, topics }: { service: ServiceGuid
           {topics}
           <div className="service-faq__help">
             <p>¿Tenés otra pregunta?</p>
-            <a className={`service-faq__contact site-cta site-cta-outline${service === "industrial" ? " site-cta-outline-light" : ""}`} href={href("/contacto/")}>Hablemos</a>
+            <a className={`service-faq__contact site-cta site-cta-outline${service === "industrial" ? " site-cta-outline-light" : ""}`} href={service === "web" ? WHATSAPP_URL : href("/contacto/")}>{service === "web" ? "Chateá con un experto" : "Hablemos"}</a>
           </div>
         </header>
         <div className="service-faq__questions" id="preguntas-frecuentes">

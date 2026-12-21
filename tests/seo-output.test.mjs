@@ -150,7 +150,11 @@ test("las FAQ compactas mantienen contenido temático y contacto contextual", as
     assert.match(intro, topic, file);
     assert.doesNotMatch(section, /service-faq__number|aria-hidden="true">[^<]*\?/, file);
     assert.match(section, /¿Tenés otra pregunta\?/, file);
-    assert.match(section, /class="service-faq__contact site-cta site-cta-outline(?: site-cta-outline-light)?"[^>]*>Hablemos<\/a>/, file);
+    if (file === "diseno-web-autoadministrable/index.html") {
+      assert.match(section, /class="service-faq__contact site-cta site-cta-outline" href="https:\/\/wa\.me\/5491168758285\?[^\"]+">Chateá con un experto<\/a>/, file);
+    } else {
+      assert.match(section, /class="service-faq__contact site-cta site-cta-outline(?: site-cta-outline-light)?"[^>]*>Hablemos<\/a>/, file);
+    }
     assert.equal((section.match(/<script\b/g) ?? []).length, 1, file);
     assert.match(section, /<script type="application\/ld\+json">/, file);
   }

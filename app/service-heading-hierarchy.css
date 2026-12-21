@@ -109,4 +109,8 @@
   #site-root .design-web-page #ejemplos summary {
     text-align: center;
   }
+
+  #site-root .design-web-page .service-faq__help > .service-faq__contact {
+    margin-top: 18px !important;
+  }
 }

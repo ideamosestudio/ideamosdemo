@@ -39,9 +39,9 @@ export default function ServiceExamples({kind}:{kind:keyof typeof examples}) {
         <p><b>Sistemas</b> valida con nosotros los permisos, el acceso al CRM y las pruebas de integración antes de publicar.</p>
         <a className="site-cta site-cta-outline" href={base+"/desarrollo-de-sistemas-a-medida/"}>Ver un sistema de gestión de pedidos</a></>}
     </details></div>
-    <div>
+    {shop && <div>
       <a className="site-cta site-cta-outline" href={base+"/casos-de-exito/"}>Ver todos los casos de éxito</a>
-    </div>
+    </div>}
     <div className={s.nextSteps}>
       <article>
         <h3>{shop ? "¿Vendés por talle o color?" : "¿Ya tenés una web?"}</h3>

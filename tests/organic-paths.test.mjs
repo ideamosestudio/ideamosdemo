@@ -27,8 +27,14 @@ test("los módulos de casos presentan eyebrow, título y bajada antes de sus pro
     assert.match(heading, /<p>CASOS DE ÉXITO<\/p><h2 id="examples-heading">[^<]+<\/h2><h3>[^<]+<\/h3>/);
     assert.doesNotMatch(heading, /<a\b/);
     const cta = section.match(/<a class="site-cta site-cta-outline" href="[^"\s]*\/casos-de-exito\/">Ver todos los casos de éxito<\/a>/);
-    assert.ok(cta, route);
-    assert.ok(cta.index > section.lastIndexOf("<img "), route);
+    if (route === "tiendas-online/") {
+      assert.ok(cta, route);
+      assert.ok(cta.index > section.lastIndexOf("<img "), route);
+    } else {
+      assert.doesNotMatch(section, /Ver todos los casos de éxito/);
+      assert.match(section, /Ver opciones de rediseño/);
+      assert.match(section, /Consultar por este plan/);
+    }
   }
   const benefits = (await page("diseno-web-autoadministrable/")).match(/<section class="service-section[^"\n]*service-benefits[^"\n]*">([\s\S]*?)<\/section>/)?.[1];
   assert.ok(benefits);
