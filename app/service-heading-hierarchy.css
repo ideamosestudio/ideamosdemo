@@ -1,0 +1,74 @@
+/* Escala editorial de la página de Diseño Web. */
+@layer ideamos-service-heading-hierarchy {
+  .design-web-page {
+    --service-section-title: clamp(38px, 2.8vw, 53px);
+    --service-support-title: clamp(30px, 2.4vw, 43px);
+    --service-card-title: clamp(20px, 1.5vw, 26px);
+    --service-section-line-height: 1.02;
+    --service-lead-size: 21px;
+    --service-body-size: 16px;
+  }
+
+  @media (max-width: 980px) {
+    .design-web-page {
+      --service-section-title: clamp(30px, 4.4vw, 36px);
+      --service-support-title: clamp(27px, 4vw, 32px);
+      --service-card-title: 20px;
+      --service-section-line-height: 1.08;
+      --service-lead-size: 18px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .design-web-page {
+      --service-section-title: clamp(22px, 6.8vw, 27px);
+      --service-support-title: clamp(20px, 6.2vw, 24px);
+      --service-card-title: clamp(17px, 5vw, 20px);
+      --service-section-line-height: 1.22;
+      --service-lead-size: 16px;
+      --service-body-size: 14.5px;
+    }
+  }
+
+  /* H2 de contenido: mismo tamaño que los módulos del manual tipográfico. */
+  #site-root .design-web-page h2 {
+    font-family: "Gilroy ExtraBold", Arial, sans-serif !important;
+    font-size: var(--service-section-title) !important;
+    font-weight: 800 !important;
+    line-height: var(--service-section-line-height) !important;
+    letter-spacing: -.045em !important;
+  }
+
+  /* Testimonios, preguntas frecuentes, formulario y cierre son de apoyo. */
+  #site-root .design-web-page :is(.home-testimonials, .service-faq, .contact-main, .editorial-footer) h2 {
+    font-size: var(--service-support-title) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.035em !important;
+  }
+
+  #site-root .design-web-page :is(.design-problems-list, .service-items, #ejemplos, .contact-card) h3 {
+    font-family: "Gilroy ExtraBold", Arial, sans-serif !important;
+    font-size: var(--service-card-title) !important;
+    font-weight: 800 !important;
+    line-height: 1.22 !important;
+    letter-spacing: -.025em !important;
+  }
+
+  /* Las bajadas son texto editorial y tienen una jerarquía propia. */
+  #site-root .design-web-page .service-heading > h3 {
+    font-family: "Roboto", Arial, sans-serif !important;
+    font-size: var(--service-lead-size) !important;
+    font-weight: 400 !important;
+    line-height: 1.45 !important;
+    letter-spacing: normal !important;
+  }
+
+  #site-root .design-web-page .design-problems .service-heading > h3 {
+    font-size: var(--service-body-size) !important;
+    font-weight: 300 !important;
+    line-height: 1.65 !important;
+  }
+  #site-root .design-web-page #ejemplos strong {
+    font-size: var(--service-card-title) !important;
+  }
+}

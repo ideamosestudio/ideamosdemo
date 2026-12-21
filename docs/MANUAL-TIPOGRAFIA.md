@@ -1,5 +1,13 @@
 # Manual tipográfico de Ideamos
 
+## Jerarquía de las páginas internas
+
+- El H1 de la portada ocupa el nivel principal de lectura. Los títulos de sección son siempre menores que el H1 visible en el mismo ancho de pantalla.
+- Los H2 de contenido utilizan Gilroy ExtraBold, peso 800, 38–53 px en desktop, 30–36 px en tablet y 22–27 px en mobile. La altura de línea es de 1,02, 1,08 y 1,22 respectivamente.
+- Los H2 de apoyo, como testimonios, preguntas frecuentes, contacto y pie de página, utilizan 30–43 px en desktop, 27–32 px en tablet y 20–24 px en mobile.
+- Los H3 de tarjetas y proyectos utilizan Gilroy ExtraBold, 20–26 px en desktop, 20 px en tablet y 17–20 px en mobile. Las bajadas editoriales utilizan Roboto, con un tamaño menor al del título.
+- La escala se verifica con tamaños calculados en el navegador, incluyendo pantallas de 320 px. La implementación de Diseño Web se encuentra en `app/service-heading-hierarchy.css` y la del módulo de casos compartido con Tiendas Online en `components/service-examples.module.css`.
+
 ## Puntuación de títulos
 
 - Los títulos y subtítulos de portadas, secciones, tarjetas, proyectos y páginas editoriales se escriben sin punto final.

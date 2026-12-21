@@ -1,5 +1,6 @@
 import InternalPage, { ServicePage } from "../../components/InternalPage";
 import "../cover-style.css";
+import "../service-heading-hierarchy.css";
 import PageStructuredData from "../../components/PageStructuredData";
 import { createPageMetadata } from "../../lib/seo";
 import cover from "../navigation-cover.module.css";
