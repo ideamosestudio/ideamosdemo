@@ -25,7 +25,6 @@
 .story em{display:block;color:#ff954f;font-style:normal}
 .channels,.method ol{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:32px 0 0}
 .channels article{display:flex;flex-direction:column;align-items:flex-start}
-.channels article>a:first-of-type{margin-top:auto}
 :global(#site-root) .marketing :is(.method,.channels) img{margin:0 0 12px;filter:drop-shadow(0 9px 7px #3819002a);object-fit:contain}
 .marketing .method{margin-top:36px;padding:clamp(24px,3vw,50px)}
 :global(#site-root) .marketing .method h2{font-size:clamp(28px,2.7vw,43px);margin:0}
@@ -99,12 +98,9 @@
 :global(#site-root) .marketing section[id=preguntas-frecuentes] details[open]{box-shadow:inset 3px 0 #ff7722,0 18px 38px -23px #77340045}
 :global(#site-root) .marketing section[id=preguntas-frecuentes] details[open] dl{grid-template-columns:100%}
 .projects{border-top:1px solid #ffffff30;margin-top:21px}
-.projects summary{cursor:pointer;padding:18px 0 0;font:800 18px/1.4 var(--face);color:#ffbc89}
 .projects>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:18px 0}
 .projects figure{margin:0}
-:global(#site-root) .marketing .method .projects img{width:100%;height:auto;aspect-ratio:1.4;object-fit:contain;background:white;border-radius:12px;margin:0 0 8px;filter:none;float:none}
 .projects figcaption{font-size:15px;line-height:1.3}
-:global(#site-root) .marketing .method .projects a{color:#ffb67c}
 @media(max-width:960px){
  .projects>div{grid-template-columns:1fr 1fr}
  .story:after{background:linear-gradient(90deg,#100b08fa,#100c09d9 44%,transparent)}
@@ -115,4 +111,113 @@
  :global(#site-root) .marketing section[id=preguntas-frecuentes] h2{text-align:left!important;font-size:32px}
  :global(#site-root) .marketing section[id=preguntas-frecuentes] a:has(img){min-height:155px;gap:7px}
  :global(#site-root) .marketing section[id=preguntas-frecuentes] a:has(img) span{margin:0}
+}
+.trust{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;color:#f4eae1;margin-top:22px;font:600 clamp(12px,1vw,15px)/1.3 Arial}
+.trust span+span{border-left:1px solid #ffab687a;margin-left:14px;padding-left:14px}
+:global(#site-root) .marketing header picture img{object-position:65% 53%}
+:global(#site-root) .marketing .channels article{display:block}
+.mini{height:120px;display:flex;gap:6%;align-items:center;margin-bottom:22px;background:radial-gradient(ellipse at 20% 70%,#ffc78f7d,transparent 60%),linear-gradient(120deg,#fff6eb,#f3e9e0);border:1px solid #efdbc9;border-radius:19px;padding:0 5%;overflow:hidden}
+:global(#site-root) .marketing .mini>img{width:29%;height:auto;float:none;margin:0;filter:drop-shadow(0 12px 7px #51250538)}
+.mini>div{background:#fffefa;border-radius:12px;box-shadow:0 12px 19px -10px #51250555;padding:12px;flex:1;position:relative;font:700 14px/1.3 var(--face)}
+.mini small{display:block;color:#564437;font:12px/1.3 Arial;margin-top:4px}
+.mini small:last-child{color:#984107}
+:global(#site-root) .marketing .mini div img{float:left;width:37px;height:44px;object-fit:cover;border-radius:6px;margin:0 9px 0 0}
+:global(#site-root) .marketing .channels a{margin:6px 14px 0 0;display:inline-flex}
+.marketing .work{background:#fffaf4}
+.marketing .method{margin:0}
+.method li{position:relative}
+:global(#site-root) .marketing .method li img{width:104px;height:104px;filter:drop-shadow(0 5px 17px #ff882d5c)}
+.method li:not(:last-child):after{position:absolute;content:"";height:1px;top:52px;left:110px;right:-5%;background:linear-gradient(90deg,#f8873630,#ffac62,#f8873630);transform-origin:left}
+.marketing .projects{margin-top:clamp(36px,4vw,68px);scroll-margin-top:100px}
+:global(#site-root) .marketing .projects h2{font-size:clamp(28px,2.7vw,43px)}
+:global(#site-root) .marketing .projects figure img{width:100%;height:auto;aspect-ratio:1.4;object-fit:contain;background:white;border-radius:14px;box-shadow:0 10px 22px -14px #43200666}
+.projects figure{cursor:zoom-in}
+.projects figcaption{display:flex;align-items:center;justify-content:space-between;font:700 16px/1.2 var(--face);color:#291f18;margin:12px 0}
+.projects svg{color:#af4505;flex:none}
+.marketing .journey{background:linear-gradient(140deg,#fcf2e5,#fffaf6 70%);border-block:1px solid #976b4326}
+.sector{margin-top:22px;display:flex;gap:14px;align-items:center;font:700 17px var(--face)}
+.sector select{flex:1;min-width:0;padding:10px;border-radius:12px;border:1px solid #cdb7a5;background:white;color:#261c17;font:16px Arial;min-height:46px}
+.step{min-height:105px}
+.picture [data-step="2"] span{display:block;font:14px Arial;color:#ffdabc;margin-top:6px}
+.picture [data-step="3"] svg{vertical-align:middle;margin-left:8px;color:#ff9b53}
+.progress{height:4px;background:#fff3}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#ff6412,#ffbe70)}
+.caption{min-height:133px}
+:global(#site-root) .marketing .balance label{font:700 16px/1.4 var(--face);display:flex;justify-content:space-between;padding-bottom:0;flex-wrap:wrap;overflow-wrap:anywhere}
+.track{position:relative;display:grid;align-items:center;height:42px}
+.track:before,.track i,.track em{content:"";position:absolute;height:7px;border-radius:7px;background:#ffffff30;width:100%}
+.track i{background:linear-gradient(90deg,#ff6c20,#ffb96b)}
+.track em{width:2px;height:19px;background:white}
+:global(#site-root) .marketing .track input{position:relative;appearance:none;width:100%;height:40px;margin:0;padding:0;cursor:pointer;background:none;border:none}
+.track input::-webkit-slider-thumb{appearance:none;background:#fff;box-shadow:0 1px 10px #210d00a1;border:4px solid #ff892e;width:24px;height:24px;border-radius:50%}
+.track input::-moz-range-thumb{background:white;border:4px solid #ff892e;border-radius:50%}
+.balance output{display:block;font:800 20px/1.3 var(--face);color:#ffb675;overflow-wrap:anywhere}
+.balance small{display:block;color:#f2dfce;font:14px/1.4 Arial;margin-top:6px}
+:global(#site-root) .marketing section[id=contacto-servicio]>img{transform:scaleX(-1);object-position:50% center}
+:global(#site-root) .marketing :global(#propuesta) h3{color:white}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair label{font:800 17px/1.35 var(--face);color:white;min-width:0}
+:global(#site-root) .marketing :global(#propuesta) select{margin-top:6px}
+.suggestion{padding:9px 14px;border-left:2px solid #ff862e;background:#120b076e}
+.suggestion b{display:block;color:#ffab6b}
+@media(prefers-reduced-motion:no-preference){
+ .progress i,.track i,.projects img{transition:width .32s,transform .35s}
+ .projects a:hover img{transform:translateY(-4px)}
+ .picture [data-step="0"] strong,.picture [data-step="1"] strong{display:block;animation:reveal .85s steps(18) both}
+ .picture [data-step="2"] span,.picture [data-step="3"] svg{animation:lift .45s .35s both}
+ @supports(animation-timeline:view()){
+  .method li,.mini>div,.mini small,.method li:after{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 88%}
+  .method li:after{animation-name:connect}
+  .mini small{animation-range:entry 0% cover 24%}
+ }
+}
+@keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes connect{from{transform:scaleX(0)}}
+@media(max-width:960px){
+ .method li:after{display:none}
+ .mini{padding:0 3%;gap:3%}
+ .mini>div{padding:8px}
+ .pair{grid-template-columns:100%}
+}
+@media(max-width:760px){
+ .trust{justify-content:center;font-size:12px;margin-top:15px}
+ .trust span+span{margin-left:8px;padding-left:8px}
+ .trust span:last-child{display:none}
+ .mini{height:90px;justify-content:center;gap:8%;margin-bottom:15px}
+ :global(#site-root) .marketing .mini>img{width:70px}
+ .mini>div{max-width:195px}
+ :global(#site-root) .marketing .method li img{width:72px;height:72px}
+ .projects figcaption{font-size:14px}
+ .sector{font-size:15px;gap:8px}
+ :global(#site-root) .marketing .tabs button{font-size:clamp(11px,3.4vw,15px);padding:0}
+ .caption{min-height:125px}
+ .step{min-height:96px}
+ :global(#site-root) .marketing section[id=contacto-servicio]>img{object-position:79% top}
+ :global(#site-root) .marketing section[id=contacto-servicio] h2{margin-top:24px}
+}
+:global(#site-root) .marketing .mini>div>img{margin-right:10px;object-fit:cover;float:left}
+:global(#site-root) .marketing .mini div{line-height:1.25}
+:global(#site-root) .marketing .mini b{font-size:14px}
+:global(#site-root) .marketing .mini small{font-size:12px}
+:global(#site-root) .marketing :global(#propuesta) h3{text-align:left!important}
+@media(min-width:961px){
+ .marketing .channels article{display:flex;flex-direction:column}
+ .mini{width:100%}
+ .marketing .channels article>p{flex:1}
+}
+@media(max-width:760px){
+ :global(#site-root) .marketing section:global(#contacto-servicio)>img{object-position:82% 25%!important}
+ :global(#site-root) .marketing :global(#propuesta){gap:10px}
+ .pair{gap:10px}
+ .pair label{font-size:16px}
+ :global(#site-root) .marketing :global(#propuesta) select{min-height:44px}
+ :global(#site-root) .marketing .tabs button{min-width:0}
+ .projects>div{gap:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .mini>div,.method li img{transition:transform .35s ease}
+ .mini:hover>div{transform:translateY(-3px)}
+ .method li:nth-child(2):hover img{transform:rotateY(18deg) translateY(-5px)}
+ .method li:nth-child(3):hover img{transform:rotate(-12deg) scale(1.09)}
+ .method li:nth-child(4):hover img{transform:translateY(-6px) scale(1.1)}
 }

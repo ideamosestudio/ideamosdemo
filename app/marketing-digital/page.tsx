@@ -7,8 +7,8 @@ import {createPageMetadata} from "../../lib/seo";
 
 const path="/marketing-digital/";
 const description="Agencia de marketing digital para pymes y empresas en Argentina. Combinamos redes sociales, Meta Ads, Google Ads, SEO y diseño web. Pedí una asesoría sin cargo.";
-const image="/media/floreria/social.webp";
-export const metadata=createPageMetadata({title:"Agencia de marketing digital en Argentina | Ideamos",description,path,image,imageAlt:"Una florista prepara un pedido al atardecer en Buenos Aires"});
+const image="/media/marketing/social.webp";
+export const metadata=createPageMetadata({title:"Agencia de marketing digital en Argentina | Ideamos",description,path,image,imageAlt:"Estudio creativo al atardecer en Buenos Aires"});
 export default function Page(){
  return <>
   <SiteHeader solid/>

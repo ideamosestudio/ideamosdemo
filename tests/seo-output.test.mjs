@@ -97,7 +97,7 @@ test("las guías comerciales son HTML indexable y enlazan recursos reales", asyn
         assert.ok(faq.includes('href="#contacto-servicio"')&&faq.includes("Hablemos"));
         continue;
       }
-      const count = file === "diseno-web-industrial/index.html" ? 7 : 4;
+      const count = file === "diseno-web-industrial/index.html" ? 7 : file === "marketing-digital/index.html" ? 8 : 4;
       assert.equal((html.match(/<details class="service-faq__item"/g) ?? []).length, count, file);
       assert.equal((html.match(/<details class="service-faq__resource-toggle"/g) ?? []).length, 1, file);
       assert.equal((html.match(/<details\b[^>]*\bopen=""/g) ?? []).length, 1, file);

@@ -17,9 +17,13 @@ const steps=[
 ];
 const answers=[
  ["ads-configuramos","Probá el recorrido","Abrí tu anuncio desde el celular. ¿Podés encontrar el producto y pedirlo sin volver atrás?","#ejemplo","Ver el ejemplo"],
- ["ads-publicamos","Un ejemplo","Mostrá un ramo de temporada en Instagram y usá Google para llegar a quien busca entrega hoy.",base+"/posicionamiento-web/","Comparar SEO y Google Ads"],
+ ["ads-publicamos","Un ejemplo","Las redes sirven para presentar una novedad. Google permite llegar a quien ya busca un proveedor.",base+"/posicionamiento-web/","Comparar SEO y Google Ads"],
  ["ads-coins","La cuenta","Si cada venta te deja $20.000 antes de marketing, necesitás 5 ventas para cubrir $100.000.","#inversion","Calcular con mis datos"],
- ["ads-brief","Para empezar","Si todavía no tenés esos datos, alcanza con que nos cuentes qué querés mejorar.","#contacto-servicio","Pedir una asesoría"]
+ ["ads-brief","Para empezar","Si todavía no tenés esos datos, alcanza con que nos cuentes qué querés mejorar.","#contacto-servicio","Pedir una asesoría"],
+ ["ads-coins","Dos importes","Pedí que te detallen cuánto va a los anuncios y cuánto al trabajo del equipo.","#inversion","Estimar mi inversión"],
+ ["ads-chart","Qué medir","Compará las consultas que llegaron con los pedidos que realmente cobraste.","#trabajos","Ver ejemplos de informes"],
+ ["ads-configuramos","Un punto de partida","Si ya tenés una tienda, podemos empezar por revisar cómo llegan los clientes y dónde abandonan la compra.","#servicios-marketing","Explorar servicios"],
+ ["ads-consulta","Para aprovecharla","Contanos qué querés vender y a qué zona querés llegar.","#contacto-servicio","Coordinar mi asesoría"]
 ];
 function Questions(){
  const guide=serviceGuides.marketing;
@@ -43,7 +47,7 @@ function Questions(){
      <p>¿Tenés otra pregunta? <a className="service-faq__contact site-cta site-cta-outline site-cta-outline-light" href="#contacto-servicio">Hablemos</a></p>
     </div></div>
     <a className={a.guide+" "+x.guide} href={base+"/blog/seo/seo-o-google-ads-donde-invertir/"}>
-     <img src={media+"floreria/local-mini.webp"} alt="" width="608" height="411" loading="lazy"/>
+     <img src={media+"posicionamiento/calle900.webp"} alt="" width="608" height="411" loading="lazy"/>
      <span>Guía práctica</span><strong>SEO o Google Ads, ¿dónde invertir primero?</strong><b>Leer la guía</b>
     </a>
    </div>
@@ -52,43 +56,49 @@ function Questions(){
 }
 export default function MarketingDigitalPage(){
  return <main id="inicio" data-native-scroll="" data-service="marketing" className={[s.page,a.page,x.page,m.marketing].join(" ")}>
+  <link rel="preload" as="image" href={media+"marketing/movil.webp"} media="(max-width: 760px)" fetchPriority="high"/>
+  <link rel="preload" as="image" href={media+"marketing/estudio.webp"} media="(width > 760px)" fetchPriority="high"/>
   <LandingSignals/>
   <header className={a.hero+" "+x.hero}>
-   <picture><source media="(max-width: 760px)" srcSet={media+"floreria/movil.webp"}/>
-    <img className={a.scene} src={media+"floreria/vidriera.webp"} width="1672" height="941" fetchPriority="high" alt="Florista preparando un ramo en su local de Buenos Aires"/>
+   <picture><source media="(max-width: 760px)" srcSet={media+"marketing/movil.webp"}/>
+    <img className={a.scene} src={media+"marketing/estudio.webp"} width="1672" height="941" fetchPriority="high" alt="Un equipo de marketing trabaja en un estudio creativo"/>
    </picture>
    <div className={a.layout}>
     <div><h1><span className={a.tag}>Agencia de marketing digital</span>{" "}Que te descubran. <span>Que te compren</span></h1>
-     <p>Unimos redes, publicidad y diseño web para que más personas conozcan tu negocio, te consulten y te elijan.</p>
-     <div className={a.actions}><a className="site-cta" href="#contacto-servicio">Quiero una asesoría sin cargo</a><a className="site-cta site-cta-outline" href="#ejemplo">Ver cómo funciona</a></div>
+     <p>Conectamos tu web, tus redes y tu publicidad para convertir visitas en consultas y consultas en ventas.</p>
+     <div className={a.actions}><a className="site-cta" href="#contacto-servicio">Quiero una asesoría sin cargo</a><a className="site-cta site-cta-outline" href="#servicios-marketing">Ver servicios</a></div>
+     <div className={m.trust}><span>+2.000 clientes</span><span>+10 años de experiencia</span><span>Asesoría sin cargo</span></div>
     </div>
     <Showcase/>
    </div>
   </header>
-  <nav className={x.shortcuts} aria-label="En esta página"><a href="#ejemplo">Ejemplo</a><a href="#servicios-marketing">Servicios</a><a href="#inversion">Inversión</a><a href="#preguntas-frecuentes">Dudas</a><a href="#contacto-servicio">Consultar</a></nav>
+  <nav className={x.shortcuts} aria-label="En esta página"><a href="#servicios-marketing">Servicios</a><a href="#ejemplo">Ejemplos</a><a href="#inversion">Inversión</a><a href="#preguntas-frecuentes">Dudas</a><a href="#contacto-servicio">Consultar</a></nav>
   <Campaign questions={<Questions/>}>
-   <section className={m.story}>
-    <img src={media+"floreria/ramo.webp"} width="1254" height="411" loading="lazy" alt="Preparación de un ramo para entregar"/>
-    <div className={x.wrap}><span className={a.tag}>Más de 2.000 clientes</span>
-     <h2>Vos conocés tu negocio. <em>Nosotros conectamos las piezas</em></h2>
-     <p>En Ideamos, diseño, desarrollo y marketing trabajan juntos. Si un anuncio atrae visitas pero nadie pide presupuesto, revisamos también la página y el formulario.</p>
-    </div>
-   </section>
    <section id="servicios-marketing" className={x.paths+" "+m.services}><div className={x.wrap}>
     <span className={a.tag}>Marketing digital para pymes y empresas</span>
     <h2>¿Dónde están tus próximos clientes?</h2>
     <div className={m.channels}>
-     <article><Icon name="ads-investigamos"/><h3>Buscan en Google</h3><p>Con SEO mejoramos tu presencia en los resultados orgánicos. Con Google Ads publicamos anuncios para búsquedas de tu rubro y tu zona.</p><a className={x.link} href={base+"/agencia-posicionamiento-seo/"}>Conocer SEO</a> <a className={x.link} href={base+"/agencia-google-ads/"}>Ver Google Ads</a></article>
-     <article><Icon name="ads-video"/><h3>Exploran las redes</h3><p>Gestionamos tus redes sociales, creamos contenido con la identidad de tu marca y armamos campañas de Meta Ads en Instagram y Facebook. Medimos qué publicaciones generan consultas.</p><a className={x.link+" site-cta site-cta-outline site-cta-outline-light"} href="#contacto-servicio" data-redes="">Consultar por redes</a></article>
-     <article><Icon name="ads-shop"/><h3>Deciden en tu web</h3><p>Diseñamos páginas para cada campaña y tiendas online. Mostramos lo que vendés, facilitamos la compra y medimos llamadas, mensajes y pedidos.</p><a className={x.link} href={base+"/diseno-web-autoadministrable/"}>Diseño web</a> <a className={x.link} href={base+"/tiendas-online/"}>Tiendas online</a></article>
+     <article><div className={m.mini} aria-hidden="true"><Icon name="ads-investigamos"/><div><b>Servicios cerca de mí</b><small>Patrocinado · Pedí tu presupuesto</small><small>Orgánico · Ver servicios</small></div></div><h3>Buscan en Google</h3><p>Con SEO mejoramos tu presencia en los resultados orgánicos. Con Google Ads publicamos anuncios para búsquedas de tu rubro y tu zona.</p><a className={x.link} href={base+"/agencia-posicionamiento-seo/"}>Conocer SEO</a> <a className={x.link} href={base+"/agencia-google-ads/"}>Ver Google Ads</a></article>
+     <article><div className={m.mini} aria-hidden="true"><Icon name="ads-video"/><div><img src={media+"servicios/coral.webp"} width="74" height="74" alt="" loading="lazy"/><b>Nueva colección</b><small>Publicación guardada</small></div></div><h3>Exploran las redes</h3><p>Gestionamos tus redes sociales, creamos contenido con la identidad de tu marca y armamos campañas de Meta Ads en Instagram y Facebook. Medimos qué publicaciones generan consultas.</p><a className={x.link} href="#contacto-servicio" data-redes="">Consultar por redes</a></article>
+     <article><div className={m.mini} aria-hidden="true"><Icon name="ads-shop"/><div><b>Tienda online</b><small>Pago recibido</small><small>Pedido confirmado</small></div></div><h3>Deciden en tu web</h3><p>Diseñamos páginas para cada campaña y tiendas online. Mostramos lo que vendés, facilitamos la compra y medimos llamadas, mensajes y pedidos.</p><a className={x.link} href={base+"/diseno-web-autoadministrable/"}>Diseño web</a> <a className={x.link} href={base+"/tiendas-online/"}>Tiendas online</a></article>
     </div>
+   </div></section>
+   <section className={m.story}>
+    <img src={media+"blog/diseno-web-profesional.webp"} width="1254" height="411" loading="lazy" alt="Diseño de una marca en distintas pantallas"/>
+    <div className={x.wrap}><span className={a.tag}>Diseño, desarrollo y marketing</span>
+     <h2>Vos conocés tu negocio. <em>Nosotros conectamos las piezas</em></h2>
+     <p>Si un anuncio atrae visitas pero nadie pide presupuesto, revisamos también la página y el formulario. Un mismo equipo puede detectar el problema y resolverlo.</p>
+    </div>
+   </section>
+   <section className={m.work}><div className={x.wrap}>
     <div className={m.method}><h2>Así trabajamos en Ideamos</h2>
      <ol>{steps.map(([icon,title,text])=><li key={title}><Icon name={"ads-"+icon}/><h3>{title}</h3><p>{text}</p></li>)}</ol>
-     <details className={m.projects}><summary>Ver proyectos y ejemplos de informes</summary>
-      <div>{[["img-002","Xtreme D10"],["modulo","Grupo Módulo"],["google-000","Ejemplo de informe de Google"],["google-001","Ejemplo de informe de redes"]].map(([file,label])=>
-       <figure key={file}><img src={media+"marketing-"+file+".webp"} width="300" height="210" loading="lazy" alt={label}/><figcaption>{label}</figcaption></figure>)}</div>
-      <a className={x.link+" site-cta site-cta-outline"} href={base+"/portfolio/"}>Ver portfolio</a>
-     </details>
+     </div>
+    <div className={m.projects} id="trabajos">
+      <span className={a.tag}>Proyectos e informes</span><h2>Así se ve nuestro trabajo</h2>
+      <div>{[["img-002","Xtreme D10"],["modulo","Grupo Módulo"],["google-000","Informe SEO · Ejemplo"],["google-001","Informe de redes · Ejemplo"]].map(([file,label])=>
+       <a key={file} href={media+"marketing-"+file+".webp"} aria-label={"Ampliar "+label}><figure><img src={media+"marketing-"+file+".webp"} width="300" height="210" loading="lazy" alt=""/><figcaption>{label}<svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></figcaption></figure></a>)}</div>
+      <a className={x.link} href={base+"/portfolio/"}>Ver portfolio</a>
     </div>
    </div></section>
   </Campaign>
