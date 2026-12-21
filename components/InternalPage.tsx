@@ -3,7 +3,7 @@
 import ServiceIcon from "./ServiceIcon";
 import { Fragment, useEffect, useState } from "react";
 import ManagedBackgroundVideo from "../app/components/ManagedBackgroundVideo";
-import { DarkGridBackground, HeroChrome, HomeClosingSections } from "./SharedHomeSections";
+import { DarkGridBackground, HeroChrome, HeroLogoTrack, HomeClosingSections } from "./SharedHomeSections";
 import SiteHeader from "./SiteHeader";
 import LightGridFrame from "./LightGridFrame";
 import HomeTestimonials from "./HomeTestimonials";
@@ -61,7 +61,7 @@ function Actions({ examples = false, compactMobile = false }: { examples?: boole
   </div>;
 }
 
-export default function InternalPage({ page }: { page: ServicePage }) {
+export default function InternalPage({ page, coverClassName = "" }: { page: ServicePage; coverClassName?: string }) {
   const [wildeFrame, setWildeFrame] = useState(0);
   const sections = page.sections ?? [
     { eyebrow: "ESTRATEGIA + DISEÑO + TECNOLOGÍA", title: page.sectionTitle ?? "", paragraphs: [page.sectionCopy ?? ""], items: page.items?.map(([title, copy]) => ({ title, copy })) },
@@ -94,10 +94,10 @@ export default function InternalPage({ page }: { page: ServicePage }) {
     return () => observer.disconnect();
   }, []);
 
-  return <main className={`internal-page${matchesHomeCover ? " design-web-page" : ""}`}>
+  return <main className={`internal-page${matchesHomeCover ? ` design-web-page navigation-page ${coverClassName}` : ""}`}>
     <SiteHeader />
 
-    <section className="hero internal-home-hero matches-home-hero" id="inicio">
+    <section className={`hero internal-home-hero matches-home-hero${matchesHomeCover ? " navigation-hero" : ""}`} id="inicio">
       <ManagedBackgroundVideo
         eager
         className="hero-video"
@@ -125,6 +125,7 @@ export default function InternalPage({ page }: { page: ServicePage }) {
               </div>
             </a>
           </div>
+          <div className="hero-clients navigation-hero-clients desktop-only"><HeroLogoTrack /></div>
         </>}
       </div>
     </section>

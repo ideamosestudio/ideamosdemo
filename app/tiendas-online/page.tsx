@@ -1,5 +1,7 @@
 import ShopPage from "../../components/ShopPage";
+import "../cover-style.css";
 import PageStructuredData from "../../components/PageStructuredData";
+import cover from "../navigation-cover.module.css";
 
 export default function Page() {
   return <>
@@ -9,6 +11,6 @@ export default function Page() {
       path="/tiendas-online/"
       serviceType="Diseño y desarrollo de tiendas online"
     />
-    <ShopPage />
+    <ShopPage coverClassName={cover.navigationPage}/>
   </>;
 }

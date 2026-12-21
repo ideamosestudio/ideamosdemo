@@ -2,6 +2,7 @@ import InternalPage, { ServicePage } from "../../components/InternalPage";
 import "../cover-style.css";
 import PageStructuredData from "../../components/PageStructuredData";
 import { createPageMetadata } from "../../lib/seo";
+import cover from "../navigation-cover.module.css";
 
 export const metadata = createPageMetadata({
   title: "Diseño web profesional para empresas | Ideamos",
@@ -41,5 +42,5 @@ export default function Page(){ return <>
     path="/diseno-web-autoadministrable/"
     serviceType="Diseño y desarrollo web"
   />
-  <InternalPage page={page}/>
+  <InternalPage page={page} coverClassName={cover.navigationPage}/>
 </>; }

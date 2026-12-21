@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import ServiceExamples from "./ServiceExamples";
 import ServiceGuide from "./ServiceGuide";
 import ManagedBackgroundVideo from "../app/components/ManagedBackgroundVideo";
-import { DarkGridBackground, HeroChrome, HomeAdvisorySection, HomeClosingSections } from "./SharedHomeSections";
+import { DarkGridBackground, HeroChrome, HeroLogoTrack, HomeAdvisorySection, HomeClosingSections } from "./SharedHomeSections";
 import HomeTestimonials from "./HomeTestimonials";
 import LightGridFrame from "./LightGridFrame";
 import SiteHeader from "./SiteHeader";
@@ -39,7 +39,7 @@ function Actions() {
   </div>;
 }
 
-export default function ShopPage() {
+export default function ShopPage({ coverClassName = "" }: { coverClassName?: string }) {
   useEffect(() => {
     const onScroll = () => document.documentElement.style.setProperty("--scroll", String(window.scrollY));
     onScroll();
@@ -47,10 +47,10 @@ export default function ShopPage() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  return <main className="internal-page shops-page">
+  return <main className={`internal-page shops-page navigation-page ${coverClassName}`}>
     <SiteHeader />
 
-    <section className="hero internal-home-hero matches-home-hero shop-hero" id="inicio">
+    <section className="hero internal-home-hero matches-home-hero shop-hero navigation-hero" id="inicio">
       <ManagedBackgroundVideo eager className="hero-video" src={asset("/media/hero.mp4")} poster={asset("/media/hero-poster.webp")} />
       <div className="hero-overlay" /><div className="hero-aurora" />
       <HeroChrome />
@@ -59,6 +59,7 @@ export default function ShopPage() {
         <h1><span>Vendé con tu tienda online.</span><span>Gestioná cada pedido.</span></h1>
         <p className="hero-copy shop-hero-copy">Diseñamos el catálogo y configuramos pagos y envíos.<br/>Podés actualizar precios y stock desde tu panel.</p>
         <Actions />
+        <div className="hero-clients navigation-hero-clients desktop-only"><HeroLogoTrack /></div>
       </div>
     </section>
 

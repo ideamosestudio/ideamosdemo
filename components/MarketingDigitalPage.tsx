@@ -4,7 +4,7 @@ import ServiceIcon from "./ServiceIcon";
 import { useEffect } from "react";
 import ServiceGuide from "./ServiceGuide";
 import ManagedBackgroundVideo from "../app/components/ManagedBackgroundVideo";
-import { DarkGridBackground, HeroChrome, HomeAdvisorySection, HomeClosingSections } from "./SharedHomeSections";
+import { DarkGridBackground, HeroChrome, HeroLogoTrack, HomeAdvisorySection, HomeClosingSections } from "./SharedHomeSections";
 import LightGridFrame from "./LightGridFrame";
 import SiteHeader from "./SiteHeader";
 import { WHATSAPP_URL as whatsapp } from "../lib/whatsapp";
@@ -57,7 +57,7 @@ const problems = [
   ["“Quiero aparecer primero en Google”", "Simplificamos SEO y Google Ads en un plan realista para ganar visibilidad y resultados."],
 ];
 
-export default function MarketingDigitalPage() {
+export default function MarketingDigitalPage({ coverClassName = "" }: { coverClassName?: string }) {
   useEffect(() => {
     const reveal = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (entry.isIntersecting) entry.target.classList.add("in-view");
@@ -66,10 +66,10 @@ export default function MarketingDigitalPage() {
     return () => reveal.disconnect();
   }, []);
 
-  return <main className="internal-page marketing-page">
+  return <main className={`internal-page marketing-page navigation-page ${coverClassName}`}>
     <SiteHeader />
 
-    <section className="hero internal-home-hero matches-home-hero md-hero" id="inicio">
+    <section className="hero internal-home-hero matches-home-hero md-hero navigation-hero" id="inicio">
       <ManagedBackgroundVideo eager className="hero-video" src={asset("/media/hero.mp4")} poster={asset("/media/hero-poster.webp")} />
       <div className="hero-overlay" /><div className="hero-aurora" />
       <HeroChrome />
@@ -81,6 +81,7 @@ export default function MarketingDigitalPage() {
           <a className="cta-glow primary" href={whatsapp}><span>Quiero una asesoría sin cargo</span></a>
           <a className="cta-glow secondary" href={whatsapp}><span>Quiero contactar un experto</span></a>
         </div>
+        <div className="hero-clients navigation-hero-clients desktop-only"><HeroLogoTrack /></div>
       </div>
     </section>
 

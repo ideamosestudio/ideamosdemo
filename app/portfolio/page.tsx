@@ -6,13 +6,14 @@ import ManagedBackgroundVideo from "../components/ManagedBackgroundVideo";
 import SiteHeader from "../../components/SiteHeader";
 import HomeTestimonials from "../../components/HomeTestimonials";
 import LightGridFrame from "../../components/LightGridFrame";
-import { HeroChrome, HomeAdvisorySection, HomeClosingSections } from "../../components/SharedHomeSections";
+import { HeroChrome, HeroLogoTrack, HomeAdvisorySection, HomeClosingSections } from "../../components/SharedHomeSections";
 import PortfolioScripts from "./PortfolioScripts";
 import { WHATSAPP_URL } from "../../lib/whatsapp";
 import PageStructuredData from "../../components/PageStructuredData";
 import { createPageMetadata } from "../../lib/seo";
 import "./catalogue.css";
 import "./portfolio.css";
+import cover from "../navigation-cover.module.css";
 
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
@@ -32,11 +33,11 @@ export default function PortfolioPage() {
   const work = legacyFragment(/<section class="work"[\s\S]*?<\/section>/);
   const dialog = legacyFragment(/<dialog id="project-dialog"[\s\S]*?<\/dialog>/);
 
-  return <main className="portfolio-page">
+  return <main className={`portfolio-page navigation-page ${cover.navigationPage}`}>
     <PageStructuredData name="Portfolio de diseño web y tiendas online" description={description} path="/portfolio/" pageType="CollectionPage" />
     <SiteHeader />
 
-    <section className="hero internal-home-hero matches-home-hero" id="inicio">
+    <section className="hero internal-home-hero matches-home-hero navigation-hero" id="inicio">
       <ManagedBackgroundVideo eager className="hero-video" src={asset("/media/hero.mp4")} poster={asset("/media/hero-poster.webp")} />
       <div className="hero-overlay"/><div className="hero-aurora"/>
       <HeroChrome />
@@ -48,6 +49,7 @@ export default function PortfolioPage() {
           <a className="cta-glow primary" href="#trabajos"><span>Explorá el portfolio</span></a>
           <a className="cta-glow secondary" href={WHATSAPP_URL}><span>Hablemos de tu proyecto</span></a>
         </div>
+        <div className="hero-clients navigation-hero-clients desktop-only"><HeroLogoTrack /></div>
       </div>
     </section>
 

@@ -4,6 +4,7 @@ import x from "../app/posicionamiento-web/overview.module.css";
 import {ads,seo,base,media} from "../app/posicionamiento-web/paths";
 import {Street,Search,Advisor,Trend} from "../app/posicionamiento-web/Interactions";
 import LandingSignals from "./LandingSignals";
+import {HeroChrome,HeroLogoTrack} from "./SharedHomeSections";
 
 const services=[
  {href:seo,title:"Posicionamiento SEO",photo:"organico/taller",size:720,icon:"organico/mapa",cta:"Conocer el servicio de SEO",
@@ -86,18 +87,20 @@ const faq=[
   href:"#contacto-servicio", label:"Hablar de mi negocio"
  }
 ];
-export default function Overview({url}:{url:string}){
+export default function Overview({url,coverClassName=""}:{url:string;coverClassName?:string}){
  const schema={"@context":"https://schema.org","@type":"FAQPage","@id":url+"#preguntas",inLanguage:"es-AR",mainEntity:faq.map(({question:name,lead:text})=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
- return <main id="inicio" data-native-scroll="" data-landing="posicionamiento-web" data-service="posicionamiento" className={[s.page,a.page,x.page].join(" ")}>
+ return <main id="inicio" data-native-scroll="" data-landing="posicionamiento-web" data-service="posicionamiento" className={[s.page,a.page,x.page,"navigation-page positioning-navigation-page",coverClassName].join(" ")}>
   <LandingSignals/>
-  <header className={a.hero+" "+x.hero}>
+  <header className={a.hero+" "+x.hero+" navigation-hero positioning-navigation-hero"}>
    <img className={a.scene} src={media+"posicionamiento/calle1774.webp"} srcSet={media+"posicionamiento/calle900.webp 900w, "+media+"posicionamiento/calle1774.webp 1774w"} sizes="100vw" fetchPriority="high" width="1774" height="887" alt="Panadería y bicicletería en una calle de Buenos Aires al anochecer"/>
-   <div className={a.layout}>
-    <div><h1><span className={a.tag}>Agencia de posicionamiento web</span>{" "}Tus clientes están buscando. <span>¿Aparece tu negocio?</span></h1>
+   <HeroChrome/>
+   <div className={a.layout+" positioning-navigation-layout"}>
+    <div className="positioning-navigation-copy"><h1><span className={a.tag}>Agencia de posicionamiento web</span><span>Tus clientes están buscando.</span><span>¿Aparece tu negocio?</span></h1>
      <p>Te ayudamos a aparecer en Google con SEO, con anuncios o combinando los dos.</p>
-     <div className={a.actions}><a href="#contacto-servicio">Quiero que me asesoren</a><a href="#comparar">Comparar SEO y Google Ads</a></div>
+     <div className={a.actions+" hero-actions internal-actions positioning-navigation-actions"}><a className="cta-glow primary" href="#contacto-servicio">Quiero que me asesoren</a><a className="cta-glow secondary" href="#comparar">Comparar SEO y Google Ads</a></div>
+     <div className="hero-clients navigation-hero-clients desktop-only"><HeroLogoTrack/></div>
     </div>
-    <Street/>
+    <div className="positioning-navigation-visual"><Street/></div>
    </div>
   </header>
   <nav className={x.shortcuts} aria-label="En esta página">

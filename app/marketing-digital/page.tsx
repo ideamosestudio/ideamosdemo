@@ -3,6 +3,7 @@ import "../cover-style.css";
 import PageStructuredData from "../../components/PageStructuredData";
 import { createPageMetadata } from "../../lib/seo";
 import "./marketing.css";
+import cover from "../navigation-cover.module.css";
 
 export const metadata = createPageMetadata({
   title: "Marketing digital para empresas en Argentina | Ideamos",
@@ -18,6 +19,6 @@ export default function Page() {
       path="/marketing-digital/"
       serviceType="Marketing digital"
     />
-    <MarketingDigitalPage />
+    <MarketingDigitalPage coverClassName={cover.navigationPage}/>
   </>;
 }
