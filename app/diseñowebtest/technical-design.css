@@ -1,0 +1,594 @@
+/*
+ * Prueba de composición editorial. Todos los ajustes están limitados a esta
+ * ruta. La unidad de ritmo es 8px; las medidas se adaptan al ancho de lectura.
+ */
+@layer ideamos-navigation-desktop {
+  #site-root main.design-web-page.design-web-test {
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 40px;
+    --space-6: 48px;
+    --space-8: 64px;
+    --space-12: 96px;
+    --content-max: 1280px;
+    --gutter: clamp(32px, 5vw, 80px);
+    --content-inset: max(var(--gutter), calc((100% - var(--content-max)) / 2));
+    --section-space: var(--space-12);
+    --column-gap: clamp(var(--space-4), 4.5vw, var(--space-8));
+    --title-size: clamp(34px, 3.3vw, 48px);
+    --subheading-size: clamp(21px, 1.8vw, 26px);
+    --body-size: 17px;
+    --lead-size: 20px;
+    --heading-font: "Gilroy ExtraBold", Arial, sans-serif;
+    --body-font: "Roboto", Arial, sans-serif;
+    --light-ink: #303030;
+    --light-secondary: #454545;
+    --dark-secondary: #d2d2d2;
+    --header-height: 68px;
+    --optical-offset: 16px;
+  }
+
+  /* Center the information group in the area below the fixed navigation. */
+  #site-root main.design-web-page.design-web-test .navigation-hero {
+    height: auto !important;
+    min-height: clamp(600px, 84svh, 920px) !important;
+    padding: var(--header-height) 0 0 !important;
+    display: flex !important;
+    align-items: stretch !important;
+  }
+
+  #site-root main.design-web-page.design-web-test .navigation-hero .hero-center {
+    width: 100% !important;
+    max-width: var(--content-max) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    padding: var(--space-8) var(--gutter) calc(var(--space-8) + 2 * var(--optical-offset)) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    transform: none !important;
+    text-align: center !important;
+  }
+
+  #site-root main.design-web-page.design-web-test .navigation-hero .availability {
+    margin: 0 auto var(--space-3) !important;
+    font: 700 12px/1.5 var(--body-font) !important;
+    letter-spacing: .16em !important;
+    color: #e2e2e2 !important;
+    width: auto !important;
+    max-width: 100% !important;
+  }
+
+  #site-root main.design-web-page.design-web-test .navigation-hero .hero-center h1 {
+    margin: 0 auto var(--space-3) !important;
+    padding: 0 !important;
+    font: 800 clamp(52px, 6.2vw, 64.8px)/1.06 var(--heading-font) !important;
+    letter-spacing: -.035em !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+  }
+
+  #site-root main.design-web-page.design-web-test .navigation-hero .hero-copy {
+    margin: 0 auto !important;
+    font: 400 17px/1.55 var(--body-font) !important;
+    letter-spacing: normal !important;
+    color: #e2e2e2 !important;
+    width: max-content !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+    opacity: 1 !important;
+  }
+
+  #site-root main.design-web-page.design-web-test .navigation-hero .hero-actions {
+    margin: var(--space-4) auto 0 !important;
+    gap: var(--space-2) !important;
+    justify-content: center !important;
+  }
+
+  /* A common page grid and symmetrical section spacing. */
+  #site-root main.design-web-test :is(.service-section, .home-testimonials, #ejemplos, .contact-form) {
+    padding: var(--section-space) var(--content-inset) !important;
+    min-height: 0 !important;
+  }
+
+  #site-root main.design-web-test .service-faq {
+    padding-block: var(--section-space) !important;
+  }
+
+  #site-root main.design-web-test .service-faq__inner {
+    width: min(var(--content-max), calc(100% - 2 * var(--gutter))) !important;
+  }
+
+  #site-root main.design-web-test .light-grid-frame__border {
+    inset-inline: max(calc(var(--gutter) / 2), calc((100% - var(--content-max)) / 2 - var(--space-3))) !important;
+  }
+
+  #site-root main.design-web-test :is(.service-heading h2, .home-testimonials__copy h2,
+      #ejemplos h2, .service-faq h2, .human-copy h2, .contact-main h2, .editorial-footer h2) {
+    font: 800 var(--title-size)/1.1 var(--heading-font) !important;
+    letter-spacing: -.035em !important;
+    text-wrap: balance;
+    margin-block: 0 var(--space-3) !important;
+  }
+
+  #site-root main.design-web-test :is(.service-heading>p:first-child,
+      .home-testimonials__copy>p:first-child, .service-faq__eyebrow,
+      .human-copy>p:first-child, .contact-main>p:first-child, .contact-card>span:first-child,
+      .editorial-footer .ef-eyebrow) {
+    font: 700 12px/1.5 var(--body-font) !important;
+    letter-spacing: .16em !important;
+    margin-block: 0 var(--space-3) !important;
+    text-transform: uppercase;
+  }
+
+  #site-root main.design-web-test :is(.service-xtreme, .design-problems, .home-testimonials, .home-advisory)
+      :is(.service-heading>p:first-child, .home-testimonials__copy>p:first-child, .human-copy>p:first-child) {
+    color: #a63b00 !important;
+  }
+
+  #site-root main.design-web-test :is(.service-heading>h3, .contact-main>span) {
+    font: 400 var(--lead-size)/1.5 var(--body-font) !important;
+    letter-spacing: normal !important;
+    margin-block: 0 var(--space-2) !important;
+    max-width: 52ch !important;
+    text-wrap: pretty;
+  }
+
+  #site-root main.design-web-test :is(.design-problems-list h3, .service-benefits-grid h3,
+      #ejemplos h3, .contact-card h3) {
+    font: 800 var(--subheading-size)/1.2 var(--heading-font) !important;
+    letter-spacing: -.02em !important;
+    margin-block: 0 var(--space-1) !important;
+    text-wrap: balance;
+  }
+
+  #site-root main.design-web-test :is(.service-copy, .design-problems-list p,
+      .service-benefits-grid article p, #ejemplos p, .service-faq__description,
+      .service-faq__answer p, .human-copy>span) {
+    font: 400 var(--body-size)/1.65 var(--body-font) !important;
+    letter-spacing: normal !important;
+    max-width: 65ch !important;
+    opacity: 1 !important;
+    text-wrap: pretty;
+  }
+
+  #site-root main.design-web-test :is(.service-copy, .design-problems-list p, .home-advisory .human-copy>span) {
+    color: var(--light-ink) !important;
+  }
+
+  #site-root main.design-web-test .service-xtreme .service-heading>h3,
+  #site-root main.design-web-test .design-problems .service-heading>h3 {
+    color: var(--light-secondary) !important;
+  }
+
+  #site-root main.design-web-test :is(.service-benefits-grid article p, #ejemplos p,
+      .service-faq__description, .service-faq__answer p, .contact-main>span) {
+    color: var(--dark-secondary) !important;
+  }
+
+  #site-root main.design-web-test .service-xtreme {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: var(--column-gap) !important;
+    align-items: center !important;
+  }
+
+  #site-root main.design-web-test .service-xtreme .service-heading {
+    width: 100% !important;
+    max-width: 65ch !important;
+    margin: 0 !important;
+    grid-column: 1 !important;
+  }
+
+  #site-root main.design-web-test .service-xtreme .service-visual-media {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
+
+  #site-root main.design-web-test .service-xtreme .internal-actions {
+    margin-top: var(--space-4) !important;
+    gap: var(--space-2) !important;
+    width: 100% !important;
+    flex-flow: row wrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+  }
+
+  #site-root main.design-web-test .service-xtreme .internal-actions :is(.cta-glow, .portfolio-link) {
+    margin: 0 !important;
+  }
+
+  #site-root main.design-web-test .service-showcase-video {
+    aspect-ratio: 1920 / 570;
+  }
+
+  #site-root main.design-web-test :is(.design-problems, .service-benefits) .service-heading {
+    width: 100% !important;
+    max-width: 880px !important;
+    margin: 0 auto var(--space-6) !important;
+  }
+
+  #site-root main.design-web-test :is(.design-problems, .service-benefits) .service-heading h2 {
+    margin-inline: auto !important;
+  }
+
+  #site-root main.design-web-test .design-problems .service-heading>h3 {
+    margin: 0 auto !important;
+    max-width: 65ch !important;
+  }
+
+  /* Let the list grow with its text; the image is aligned to the same grid. */
+  #site-root main.design-web-test .design-problems-layout {
+    width: 100% !important;
+    max-width: 1088px !important;
+    margin: 0 auto !important;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) !important;
+    gap: var(--column-gap) !important;
+    align-items: center !important;
+  }
+
+  #site-root main.design-web-test .design-problems-list {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    grid-template-rows: auto !important;
+    align-content: center !important;
+    align-self: center !important;
+    gap: 0 !important;
+  }
+
+  #site-root main.design-web-test .design-problems-list article {
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: var(--space-3) 0 !important;
+    align-items: start !important;
+    gap: var(--space-2) !important;
+    grid-template-columns: 24px minmax(0, 1fr) !important;
+    border-bottom: 1px solid #d6d0c8 !important;
+  }
+
+  #site-root main.design-web-test .design-problems-list article:first-child {
+    padding-top: 0 !important;
+  }
+
+  #site-root main.design-web-test .design-problems-list article:last-child {
+    padding-bottom: 0 !important;
+    border-bottom: 0 !important;
+  }
+
+  #site-root main.design-web-test .design-problems-list article>div {
+    width: 100% !important;
+    max-width: 65ch !important;
+    gap: 0 !important;
+    margin: 0 !important;
+  }
+
+  #site-root main.design-web-test .design-phone-video {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    aspect-ratio: auto !important;
+  }
+
+  #site-root main.design-web-test .design-phone-sequence img {
+    width: min(100%, 340px) !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 525 / 1080 !important;
+    object-fit: contain !important;
+  }
+
+  #site-root main.design-web-test :is(.design-problems, .service-benefits)>.internal-actions {
+    margin: var(--space-4) auto 0 !important;
+    gap: var(--space-2) !important;
+  }
+
+  #site-root main.design-web-test .service-benefits-grid {
+    margin: 0 auto !important;
+    gap: var(--space-3) !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+  }
+
+  #site-root main.design-web-test .service-benefits-grid article {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    min-height: 0 !important;
+    height: auto !important;
+    gap: 0 !important;
+    padding: var(--space-4) var(--space-3) !important;
+    text-align: left !important;
+  }
+
+  #site-root main.design-web-test .service-benefits-grid .benefit-motion {
+    position: relative !important;
+    inset: auto !important;
+    margin: 0 0 var(--space-3) !important;
+    flex: 0 0 56px !important;
+    translate: none !important;
+  }
+
+  #site-root main.design-web-test .service-benefits-grid article :is(h3, p) {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+    text-align: left !important;
+  }
+
+  #site-root main.design-web-test .home-testimonials__slide {
+    gap: var(--column-gap) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  #site-root main.design-web-test .home-testimonials__copy h2 {
+    max-width: 100% !important;
+  }
+
+  #site-root main.design-web-test .home-testimonials__actions {
+    margin-top: var(--space-4) !important;
+    gap: var(--space-2) !important;
+  }
+
+  #site-root main.design-web-test #ejemplos {
+    gap: var(--space-4) var(--column-gap) !important;
+  }
+
+  #site-root main.design-web-test #ejemplos h3 {
+    margin-top: var(--space-3) !important;
+  }
+
+  #site-root main.design-web-test .service-faq__layout {
+    gap: var(--column-gap) !important;
+  }
+
+  #site-root main.design-web-test .service-faq__description {
+    margin-top: 0 !important;
+  }
+
+  #site-root main.design-web-test .service-faq__question {
+    font: 700 var(--body-size)/1.45 var(--body-font) !important;
+  }
+
+  #site-root main.design-web-test .service-faq__help {
+    margin-top: var(--space-4) !important;
+  }
+
+  #site-root main.design-web-test .home-advisory .human-copy {
+    padding: var(--section-space) var(--column-gap) var(--section-space)
+      max(var(--gutter), calc((100vw - var(--content-max)) / 2)) !important;
+  }
+
+  #site-root main.design-web-test .home-advisory .orange-cta {
+    margin-top: var(--space-4) !important;
+  }
+
+  #site-root main.design-web-test .contact-form {
+    gap: var(--column-gap) !important;
+  }
+
+  #site-root main.design-web-test .contact-main label:not(.contact-honeypot) {
+    font: 700 12px/1.5 var(--body-font) !important;
+    letter-spacing: .08em !important;
+    color: var(--dark-secondary) !important;
+  }
+
+  #site-root main.design-web-test .contact-main :is(input, textarea) {
+    font: 400 16px/1.5 var(--body-font) !important;
+  }
+
+  #site-root main.design-web-test .contact-card small {
+    font: 400 14px/1.5 var(--body-font) !important;
+    color: #c4c4c4 !important;
+  }
+
+  #site-root main.design-web-test .contact-card b {
+    font: 500 15px/1.5 var(--body-font) !important;
+  }
+
+  #site-root main.design-web-test .editorial-footer :is(.ef-inner, .ef-signature, .ef-bottom) {
+    max-width: none !important;
+    padding-inline: var(--content-inset) !important;
+  }
+
+  #site-root main.design-web-test .editorial-footer .ef-inner {
+    padding-top: var(--section-space) !important;
+  }
+
+  #site-root main.design-web-test .editorial-footer .ef-intro {
+    padding-bottom: var(--space-4) !important;
+    gap: var(--space-4) !important;
+  }
+
+  #site-root main.design-web-test .editorial-footer h2 {
+    margin-bottom: 0 !important;
+  }
+
+  #site-root main.design-web-test .editorial-footer .ef-grid {
+    padding-block: var(--space-4) !important;
+    gap: var(--space-3) !important;
+  }
+
+  #site-root main.design-web-test .editorial-footer h3 {
+    font: 700 12px/1.5 var(--body-font) !important;
+    letter-spacing: .12em !important;
+  }
+
+  #site-root main.design-web-test .editorial-footer :is(.ef-grid a, .ef-brand p, .ef-contact p) {
+    font: 400 15px/1.6 var(--body-font) !important;
+    color: var(--dark-secondary) !important;
+  }
+
+  #site-root main.design-web-test .editorial-footer .ef-grid a:is(:hover, :focus-visible) {
+    color: #ffad78 !important;
+  }
+
+  #site-root main.design-web-test .editorial-footer .ef-bottom {
+    font: 400 12px/1.5 var(--body-font) !important;
+    padding-block: var(--space-3) !important;
+  }
+
+  @media (max-width: 1200px) {
+    #site-root main.design-web-page.design-web-test {
+      --section-space: 80px;
+    }
+
+    #site-root main.design-web-test .service-benefits-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+
+  @media (max-width: 959px) {
+    #site-root main.design-web-page.design-web-test {
+      --gutter: 32px;
+      --section-space: 64px;
+      --title-size: clamp(32px, 5vw, 42px);
+      --subheading-size: 24px;
+    }
+
+    #site-root main.design-web-page.design-web-test .navigation-hero .hero-center h1 {
+      font-size: clamp(40px, 6.4vw, 56px) !important;
+    }
+
+    #site-root main.design-web-test :is(.service-xtreme, .home-testimonials__slide) {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    #site-root main.design-web-test .service-xtreme .service-visual-media {
+      grid-column: 1 !important;
+      grid-row: auto !important;
+      width: min(100%, 640px) !important;
+      margin-inline: auto !important;
+    }
+
+    #site-root main.design-web-test .home-advisory .human-copy {
+      padding: var(--section-space) var(--gutter) !important;
+    }
+  }
+
+  @media (max-width: 700px) {
+    #site-root main.design-web-page.design-web-test {
+      --gutter: 24px;
+      --section-space: 64px;
+      --column-gap: 32px;
+      --title-size: 32px;
+      --subheading-size: 22px;
+      --body-size: 16px;
+      --lead-size: 18px;
+      --header-height: 62px;
+    }
+
+    /* On mobile keep the message and the project preview in natural flow. */
+    #site-root main.design-web-page.design-web-test .navigation-hero {
+      min-height: 0 !important;
+    }
+
+    #site-root main.design-web-page.design-web-test .navigation-hero .hero-center {
+      padding: var(--space-5) var(--gutter) var(--space-3) !important;
+    }
+
+    #site-root main.design-web-page.design-web-test .navigation-hero .availability {
+      font-size: 10px !important;
+      margin-bottom: var(--space-2) !important;
+      letter-spacing: .12em !important;
+    }
+
+    #site-root main.design-web-page.design-web-test .navigation-hero .hero-center h1 {
+      font-size: clamp(30px, 8.5vw, 38px) !important;
+      margin-bottom: var(--space-2) !important;
+    }
+
+    #site-root main.design-web-page.design-web-test .navigation-hero .hero-copy {
+      font-size: clamp(13px, 3.6vw, 15px) !important;
+    }
+
+    #site-root main.design-web-page.design-web-test .navigation-hero .hero-copy-line {
+      white-space: normal !important;
+    }
+
+    #site-root main.design-web-page.design-web-test .navigation-hero .hero-actions {
+      margin-top: var(--space-3) !important;
+      gap: var(--space-2) !important;
+    }
+
+    #site-root main.design-web-test .hero-work-mobile {
+      width: 100% !important;
+      margin: var(--space-3) auto 0 !important;
+    }
+
+    #site-root main.design-web-test :is(.service-heading, .service-heading>*, .service-copy,
+        .design-problems-list article>div, .design-problems-list article :is(h3,p),
+        .human-copy, .human-copy :is(h2,p,span), .contact-main :is(h2,p,span)) {
+      text-align: left !important;
+      margin-inline: 0 !important;
+      max-width: 100% !important;
+    }
+
+    #site-root main.design-web-test :is(.service-xtreme, .design-problems, .service-benefits)
+        .service-heading {
+      margin-bottom: var(--space-4) !important;
+    }
+
+    #site-root main.design-web-test .service-xtreme .service-heading {
+      margin-bottom: 0 !important;
+    }
+
+    #site-root main.design-web-test :is(.design-problems-layout, .service-benefits-grid, #ejemplos) {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    #site-root main.design-web-test .design-problems-list article {
+      grid-template-columns: 24px minmax(0, 1fr) !important;
+      justify-items: start !important;
+    }
+
+    #site-root main.design-web-test .design-problems-list article>i {
+      grid-column: 1 !important;
+      grid-row: 1 !important;
+      margin: 3px 0 0 !important;
+    }
+
+    #site-root main.design-web-test .design-problems-list article>div {
+      grid-column: 2 !important;
+    }
+
+    #site-root main.design-web-test .design-phone-sequence img {
+      width: min(80%, 280px) !important;
+    }
+
+    #site-root main.design-web-test .service-benefits-grid article {
+      padding: var(--space-3) !important;
+    }
+
+    #site-root main.design-web-test #ejemplos>div {
+      justify-content: flex-start !important;
+      text-align: left !important;
+    }
+
+    #site-root main.design-web-test #ejemplos :is(h2,h3,p,summary) {
+      text-align: left !important;
+      margin-inline: 0 !important;
+    }
+
+    #site-root main.design-web-test .home-advisory .human-copy {
+      align-items: flex-start !important;
+    }
+
+    #site-root main.design-web-test .editorial-footer .ef-grid {
+      gap: var(--space-2) !important;
+    }
+
+    #site-root main.design-web-test .service-xtreme .internal-actions {
+      justify-content: flex-start !important;
+      align-items: flex-start !important;
+    }
+  }
+}
