@@ -30,7 +30,7 @@ const page: ServicePage = {
     {
       eyebrow: "DISEÑO WEB PROFESIONAL",
       title: "Creamos webs que generan\nconfianza y oportunidades",
-      lead: "**Diseño con identidad.** Un camino al contacto.",
+      lead: "**Diseño con identidad.** Un camino al contacto",
       paragraphs: [
         "Tu web debe **mostrar qué hacés** y guiar al próximo paso. Diseñamos a medida para **presentar tus servicios** y facilitar consultas.",
         "Definimos contenidos y acordamos **qué partes serán autoadministrables**. Coordinemos una asesoría para preparar **una propuesta a tu medida**.",
@@ -51,7 +51,7 @@ const page: ServicePage = {
     {
       eyebrow: "DISEÑO WEB A TU MEDIDA",
       title: "¿Qué problemas resuelve\nun sitio web para tu empresa?",
-      lead: "Una presencia profesional para mostrar tu valor, resolver dudas y abrir nuevas oportunidades.\nEmpezamos por lo que necesita tu negocio.",
+      lead: "Una presencia profesional para mostrar tu valor, resolver dudas y abrir nuevas oportunidades.\nEmpezamos por lo que necesita tu negocio",
       visual: "wilde", actions: true, hideItemNumbers: true,
       items: [
         { title: "“Mi web ya no representa a mi empresa”", copy: "Renovamos el diseño y organizamos tus servicios, proyectos y diferenciales. Si ya tenés una web, revisamos qué contenido conservar y qué URLs redirigir para evitar perder información útil o dejar enlaces rotos." },

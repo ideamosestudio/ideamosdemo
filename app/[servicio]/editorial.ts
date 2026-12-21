@@ -37,7 +37,7 @@ export const editorial = {
   },
   salud: {
     label: "Simulá un turno",
-    hook: "De la búsqueda al turno.",
+    hook: "De la búsqueda al turno",
     copy: "Probá la agenda como paciente. Elegí un horario y mirá qué información recibe tu equipo para confirmar el turno.",
     logos: [],
     voice: 4,
@@ -91,7 +91,7 @@ export const editorial = {
   },
   ia: {
     label: "Calculá el ahorro",
-    hook: "El tiempo que perdés copiando pedidos.",
+    hook: "El tiempo que perdés copiando pedidos",
     copy: "Una respuesta rápida sirve si corregirla lleva menos tiempo que escribirla. Sumá los minutos de revisión y comprobá si vale la pena automatizar.",
     logos: ["ivess", "exelsia-logo", "logo-29bis-dark", "byte-logo", "bgh", "uba"],
     voice: 3,

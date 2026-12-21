@@ -7,10 +7,10 @@ import page from "./page.module.css";
 
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
 const needs=[
- ["seleccion/pyme-0","Solo tengo Instagram","De tus redes a un pedido.","Reunimos tus trabajos, condiciones y contacto en un enlace propio. Tu cliente puede decidir si le sirve lo que ofrecés sin buscar entre publicaciones.","#proyectos","Ver un ejemplo"],
- ["seleccion/pyme-1","En Google aparece mi competencia","Una página para cada búsqueda.","Explicamos qué hacés y dónde atendés. Así, quien busca un servicio en tu zona puede llegar a la página que lo ofrece y consultar desde ahí.","#busquedas","Ver cómo lo hacemos"],
- ["seleccion/pyme-2","Me consultan, pero no compran","Menos idas y vueltas para cotizar.","Mostramos qué incluye tu servicio y pedimos los datos necesarios para pasar un precio. Tu equipo recibe una consulta más concreta.","#ejemplo","Probar una consulta"],
- ["seleccion/pyme-3","Mi empresa creció y mi web quedó atrás","Mostrá lo que vendés hoy.","Revisamos qué páginas ya te traen clientes y destacamos los nuevos servicios sin perder de vista los enlaces que funcionan.",base+"/rediseno-web/","Conocer el rediseño web"]
+ ["seleccion/pyme-0","Solo tengo Instagram","De tus redes a un pedido","Reunimos tus trabajos, condiciones y contacto en un enlace propio. Tu cliente puede decidir si le sirve lo que ofrecés sin buscar entre publicaciones.","#proyectos","Ver un ejemplo"],
+ ["seleccion/pyme-1","En Google aparece mi competencia","Una página para cada búsqueda","Explicamos qué hacés y dónde atendés. Así, quien busca un servicio en tu zona puede llegar a la página que lo ofrece y consultar desde ahí.","#busquedas","Ver cómo lo hacemos"],
+ ["seleccion/pyme-2","Me consultan, pero no compran","Menos idas y vueltas para cotizar","Mostramos qué incluye tu servicio y pedimos los datos necesarios para pasar un precio. Tu equipo recibe una consulta más concreta.","#ejemplo","Probar una consulta"],
+ ["seleccion/pyme-3","Mi empresa creció y mi web quedó atrás","Mostrá lo que vendés hoy","Revisamos qué páginas ya te traen clientes y destacamos los nuevos servicios sin perder de vista los enlaces que funcionan.",base+"/rediseno-web/","Conocer el rediseño web"]
 ];
 export function Needs(){
  const [selected,pick]=useState(0);

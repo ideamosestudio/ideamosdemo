@@ -56,7 +56,7 @@ export default function ShopPage({ coverClassName = "" }: { coverClassName?: str
       <HeroChrome />
       <div className="hero-center">
         <p className="availability"><i/> DISEÑO DE TIENDAS ONLINE EN ARGENTINA</p>
-        <h1><span>Vendé con tu tienda.</span><span>Gestioná cada pedido.</span></h1>
+        <h1><span>Vendé con tu tienda.</span><span>Gestioná cada pedido</span></h1>
         <p className="hero-copy shop-hero-copy"><span className="hero-copy-line">Vendé online con pagos y envíos configurados.</span><span className="hero-copy-line">Actualizá precios y stock desde tu panel.</span></p>
         <Actions />
       </div>

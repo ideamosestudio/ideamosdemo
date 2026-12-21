@@ -40,7 +40,7 @@ test('propuesta de diseño aislada, no indexable y sin enlaces de promoción', a
     html,
     /<span class="review-title-accent">Creamos<\/span> webs que generan<br\/>confianza <span class="review-title-accent">y oportunidades<\/span>/,
   );
-  assert.match(html, /<strong>Diseño con identidad\.<\/strong> Un camino al contacto\./);
+  assert.match(html, /<strong>Diseño con identidad\.<\/strong> Un camino al contacto<\/h3>/);
   assert.doesNotMatch(html, /Diseño con identidad\. Contenido claro\./);
   for (const emphasis of [
     'mostrar qué hacés',
@@ -56,7 +56,7 @@ test('propuesta de diseño aislada, no indexable y sin enlaces de promoción', a
   assert.doesNotMatch(html, /por qué elegirte y cómo dar el próximo paso/);
   assert.match(
     html,
-    /centered-lead-line[^>]*>Una presencia profesional para mostrar tu valor, resolver dudas y abrir nuevas oportunidades\.<\/span><span class="centered-lead-line"[^>]*>Empezamos por lo que necesita tu negocio\.<\/span>/,
+    /centered-lead-line[^>]*>Una presencia profesional para mostrar tu valor, resolver dudas y abrir nuevas oportunidades\.<\/span><span class="centered-lead-line"[^>]*>Empezamos por lo que necesita tu negocio<\/span>/,
   );
   assert.match(html, /¿Qué materiales necesito para empezar el diseño de mi web\?/);
   assert.match(html, /id="project-evidence-title"/);

@@ -17,12 +17,12 @@ const page: ServicePage = {
   hideSectionIndexes: true,
   sharedSectionBackground: true,
   homeTestimonials: true,
-  eyebrow: "DISEÑO WEB PROFESIONAL · ARGENTINA",
-  title: "Diseño web para\nempresas",
-  intro: "Mostrá qué hacés y los proyectos resueltos.\nUna web clara para recibir más consultas.",
+  eyebrow: "SITIOS WEB A MEDIDA · ARGENTINA",
+  title: "Expertos en diseño web\npara captar clientes",
+  intro: "Creamos webs que transmiten confianza y\nconvierten visitas en oportunidades comerciales.",
   sections: [
-    { eyebrow: "DISEÑO WEB PROFESIONAL", title: "¿Qué necesita ver tu cliente antes de pedirte precio?", lead: "Una obra terminada puede responder más preguntas que una lista de servicios.", paragraphs: ["Si instalás aberturas, por ejemplo, tu cliente quiere ver cómo queda un cerramiento parecido al suyo. Organizamos los trabajos por ambiente y preparamos una consulta que indique qué modelo vio, dónde vive y qué medidas tiene."], visual: "xtreme", actions: true, afterVideo: "/media/tablet-animated-final.webm" },
-    { eyebrow: "ALCANCE DEL PROYECTO", title: "¿Qué tipo de web necesita tu empresa?", lead: "La decisión depende de cómo te compran y de qué información cambia con frecuencia.", visual: "wilde", actions: true, hideItemNumbers: true, items: [
+    { eyebrow: "DISEÑO WEB PROFESIONAL", title: "¿Qué necesita ver tu cliente antes de pedirte precio?", lead: "Una obra terminada puede responder más preguntas que una lista de servicios", paragraphs: ["Si instalás aberturas, por ejemplo, tu cliente quiere ver cómo queda un cerramiento parecido al suyo. Organizamos los trabajos por ambiente y preparamos una consulta que indique qué modelo vio, dónde vive y qué medidas tiene."], visual: "xtreme", actions: true, afterVideo: "/media/tablet-animated-final.webm" },
+    { eyebrow: "ALCANCE DEL PROYECTO", title: "¿Qué tipo de web necesita tu empresa?", lead: "La decisión depende de cómo te compran y de qué información cambia con frecuencia", visual: "wilde", actions: true, hideItemNumbers: true, items: [
       { title: "Una página para una campaña", copy: "Si promocionás un solo servicio, reunimos la propuesta, un trabajo realizado y el formulario en una landing. El visitante puede consultar sin recorrer todo el sitio." },
       { title: "Un sitio institucional", copy: "Si atendés públicos distintos, cada servicio puede tener su propia página con cobertura, ejemplos y condiciones de contratación." },
       { title: "Un catálogo para cotizar", copy: "Si trabajás a pedido, el cliente puede elegir un producto y enviarte el modelo, las medidas y la cantidad que necesita." },

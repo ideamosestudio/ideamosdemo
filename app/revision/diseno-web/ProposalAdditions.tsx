@@ -27,7 +27,7 @@ export default function ProposalAdditions() {
         <div className={s.scopeLayout}>
           <header className={s.intro}>
             <p className={s.eyebrow}>QUÉ INCLUYE EL PROYECTO</p>
-            <h2 id="proposal-scope">Diseño web a medida.<br /><em>Un alcance claro.</em></h2>
+            <h2 id="proposal-scope">Diseño web a medida.<br /><em>Un alcance claro</em></h2>
             <p>Definimos qué necesita tu web, qué vas a recibir y cómo vamos a trabajar. Todo acordado antes de empezar.</p>
             <a className={s.link+" site-cta site-cta-outline site-cta-outline-light"} href={WHATSAPP_URL}>Definamos tu próxima web</a>
           </header>
@@ -54,7 +54,7 @@ export default function ProposalAdditions() {
     <section className={`${s.process} dark`} aria-labelledby="proposal-process" id="proceso-diseno-web">
       <div className={s.inner}>
         <header className={s.processHead}>
-          <div><p className={s.eyebrow}>CÓMO TRABAJAMOS</p><h2 id="proposal-process">De la primera charla<br /><em>a tu próxima web.</em></h2></div>
+          <div><p className={s.eyebrow}>CÓMO TRABAJAMOS</p><h2 id="proposal-process">De la primera charla<br /><em>a tu próxima web</em></h2></div>
           <p>Cuatro etapas para avanzar con claridad.<br />Sin necesitar que tengas todo resuelto desde el principio.</p>
         </header>
         <ol className={s.steps}>{steps.map(([title, copy, outcome]) => <li key={title}>

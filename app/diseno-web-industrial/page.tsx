@@ -66,7 +66,7 @@ export default function IndustrialPage() {
         <div className={s.wrap}>
           <div className={s.intro}>
             <Sector />
-            <h1>Diseño web <br/><em>industrial.</em></h1>
+            <h1>Diseño web <br/><em>industrial</em></h1>
             <Pitch />
             <div className={s.actions}>
               <a className={s.button+" site-cta"} href={contact} title="Quiero más consultas comerciales"><span>Quiero más consultas<span className={s.qualifier}> comerciales</span></span></a>
@@ -118,7 +118,7 @@ export default function IndustrialPage() {
         <div className={s.wrap}>
           <div>
             <p className={s.label}>Catálogo técnico interactivo</p>
-            <h2>De «¿cuánto sale?» a un pedido completo.</h2>
+            <h2>De «¿cuánto sale?» a un pedido completo</h2>
             <p className={s.body}>Cambiá el largo, el material o la cantidad y leé el pedido que recibiría ventas.</p>
             <p className={s.note}>Producto ficticio. La consulta no se envía.</p>
           </div>
@@ -165,7 +165,7 @@ export default function IndustrialPage() {
           <Assembly />
           <div>
             <p className={s.label}>Qué incluye</p>
-            <h2>Tu web industrial, <br/>pieza por pieza.</h2>
+            <h2>Tu web industrial, <br/>pieza por pieza</h2>
             {scope.map(([title, copy]) => <details key={title} name="industrial-scope">
               <summary>{title}</summary>
               <p>{copy}</p>
@@ -181,7 +181,7 @@ export default function IndustrialPage() {
         <div className={s.wrap}>
           <Comparison />
           <p className={s.label}>Más de 10 años de experiencia en diseño web</p>
-          <h2 id="voces">En palabras de nuestros clientes.</h2>
+          <h2 id="voces">En palabras de nuestros clientes</h2>
           <div className={s.quotes}>
             {testimonials.filter(person => ["Pablo Avila", "Rodolfo Merino"].includes(person.name)).map(person =>
               <Film key={person.name} person={person}/>)}
@@ -200,7 +200,7 @@ export default function IndustrialPage() {
           srcSet={asset("/media/industrial-cnc-960.webp") + " 960w, " + asset("/media/industrial-cnc-1920.webp") + " 1920w"}
           sizes="100vw" width="1920" height="800" alt="" loading="lazy" decoding="async" />
         <div className={s.wrap}>
-          <h2>Mostranos qué fabricás.<br/><em>Te ayudamos a venderlo online.</em></h2>
+          <h2>Mostranos qué fabricás.<br/><em>Te ayudamos a venderlo online</em></h2>
           <p>Contanos qué hacés, a quién le vendés y qué te gustaría conseguir con tu próxima web.</p>
           <a className={s.button+" site-cta"} href="#cotizador" data-origin="cierre">Hablemos de tu proyecto</a>
         </div>

@@ -16,7 +16,7 @@ export function AdsHero(){
      sizes="(max-width: 540px) 800px, (max-width: 960px) 1250px, 1942px" width="1942" height="809" fetchPriority="high"/>
     <div className={a.layout}>
       <div>
-        <h1><span className={a.tag}>Agencia de Google Ads</span>{" "}Que te encuentren <span>cuando te buscan.</span></h1>
+        <h1><span className={a.tag}>Agencia de Google Ads</span>{" "}Que te encuentren <span>cuando te buscan</span></h1>
         <p>Llegá a quienes buscan lo que vendés.</p>
         <p>En Ideamos configuramos tu campaña de Google Ads en Argentina. El primer mes de seguimiento está incluido.</p>
         <div className={a.actions}><a className="site-cta" href="#contacto-servicio">Planificar mi campaña</a><a className="site-cta site-cta-outline" href="#prueba">Calcular mi inversión</a></div>

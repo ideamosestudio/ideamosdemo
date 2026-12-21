@@ -255,7 +255,7 @@ export function Advisor({children}:{children:ReactNode}){
    <img className={x.backdrop} src={media+"posicionamiento/puerta1774.webp"} srcSet={media+"posicionamiento/puerta900.webp 900w, "+media+"posicionamiento/puerta1774.webp 1774w"} sizes="100vw" alt="Un ciclista recibe pan en la puerta de la panadería" width="1774" height="887" loading="lazy"/>
    <div className={x.wrap+" "+x.split}>
     <div className={x.invite}>
-     <h2>Hablemos de tu negocio. <em>Encontremos tu estrategia.</em></h2>
+     <h2>Hablemos de tu negocio. <em>Encontremos tu estrategia</em></h2>
      <p>Contanos qué vendés y en qué zona querés conseguir clientes.</p>
     </div>
     <div className={c.contact+" "+x.form} id="propuesta">

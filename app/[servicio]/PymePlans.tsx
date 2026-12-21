@@ -14,21 +14,21 @@ const formats=[
  {
   problem:"Repito lo mismo por WhatsApp",
   goal:"Recibir pedidos de presupuesto",scope:"Una página",
-  title:"Recibí consultas que puedas cotizar.",
+  title:"Recibí consultas que puedas cotizar",
   text:"Reunimos tus trabajos, precios de referencia y zona de atención en un link para tus redes. Cuando te escriben, ya sabés qué necesitan y dónde.",
   edit:"Si cambiás fotos o textos seguido, podemos cotizar un panel para que los edites."
  },
  {
   problem:"Mis clientes no conocen todos mis servicios",
   goal:"Dar a conocer mis servicios",scope:"Hasta 4 páginas",
-  title:"Que te encuentren por cada servicio.",
+  title:"Que te encuentren por cada servicio",
   text:"Creamos una página por especialidad con ejemplos y un contacto directo. Quien busca ese trabajo en Google puede llegar a la página que lo explica y pedirte precio.",
   edit:"Podemos incluir un panel para publicar proyectos y actualizar servicios. Te detallamos el costo en la propuesta."
  },
  {
   problem:"Pierdo ventas cuando no respondo",
   goal:"Vender y cobrar online",scope:"Hasta 10 categorías",
-  title:"Seguí vendiendo cuando cerrás.",
+  title:"Seguí vendiendo cuando cerrás",
   text:"Desarrollamos tu tienda profesional en WooCommerce con productos, precios y medios de pago. Tus clientes pueden elegir, pagar y dejar sus datos de entrega sin esperar una respuesta.",
   edit:"Podés gestionar productos, precios, stock y pedidos desde el panel de la tienda."
  }

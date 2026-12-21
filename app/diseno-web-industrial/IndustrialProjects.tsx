@@ -170,7 +170,7 @@ export default function IndustrialProjects() {
           </div>
           <div className={s.caption} inert={ready && position !== 0}>
             <span className={s.category}>{project.category}</span>
-            <h3>{project.name}<em>.</em></h3>
+            <h3>{project.name}</h3>
             <strong>{project.headline}</strong>
             <p>{project.copy}</p>
             <div className={s.links}>

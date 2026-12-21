@@ -20,7 +20,7 @@ export function Migration(){
    <div className={s.wrap+" "+m.layout}>
      <div className={m.intro}>
        <p className={s.label}>Migración web y SEO</p>
-       <h2>Renová tu web.<br/>Conservá lo que <em>funciona.</em></h2>
+       <h2>Renová tu web.<br/>Conservá lo que <em>funciona</em></h2>
      </div>
      <div className={m.questions}>{safeguards.map(([image,title,text],i)=>
        <details name="proteccion" key={image} open={i===0}>

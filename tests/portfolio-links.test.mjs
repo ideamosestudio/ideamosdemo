@@ -46,6 +46,11 @@ test("los servicios enlazan el portfolio junto a sus ejemplos, sin depender de J
 
 test("Diseño Web reúne el contacto y el portfolio en un máximo de dos CTA", async () => {
   const html = await readPage("diseno-web-autoadministrable");
+  const hero = html.match(/<section class="hero internal-home-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(hero);
+  assert.match(hero, /Expertos en diseño web<\/span><span[^>]*>para captar clientes<\/span>/);
+  assert.match(hero, /Pedí tu asesoría sin cargo/);
+  assert.match(hero, /class="cta-glow secondary" href="[^\"]*\/portfolio\/"[^>]*><span>Ver proyectos<\/span>/);
   const section = html.match(/<section class="service-section service-visual service-xtreme[^"]*"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(section);
   const actions = section.match(/<div class="hero-actions internal-actions">([\s\S]*?)<\/div>/)?.[1];

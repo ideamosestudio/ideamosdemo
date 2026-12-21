@@ -55,7 +55,7 @@ export default function GoogleAdsPage(){
      <div data-illuminate="" className={ads.invitation}>
       <img src={base+"/media/portadas/pymes-1440.webp"} srcSet={base+"/media/portadas/pymes-720.webp 720w, "+base+"/media/portadas/pymes-1440.webp 1440w"} sizes="100vw" loading="lazy" decoding="async" alt="" width="1440" height="960"/>
       <span className={ads.tag}>Tu campaña de Google Ads</span>
-      <h2>Hablemos de tu negocio. <em>Diseñemos tu campaña.</em></h2>
+      <h2>Hablemos de tu negocio. <em>Diseñemos tu campaña</em></h2>
       <p>Contanos qué vendés y dónde querés conseguir clientes. Analizamos las oportunidades y te proponemos cómo empezar.</p>
      </div>
      <ContactChoice/>

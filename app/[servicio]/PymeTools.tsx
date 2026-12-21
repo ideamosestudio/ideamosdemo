@@ -107,7 +107,7 @@ export function PreviewEditor(){
  const [time,setTime]=useState("Entregas en 20 días");
  return <div className={s.editor}>
   <div>
-    <small>Edición en vivo</small><h3>Tu web, al día.</h3>
+    <small>Edición en vivo</small><h3>Tu web, al día</h3>
     <p>Probá cambiar el servicio o el plazo y mirá cómo lo verían tus clientes. Acordamos con vos qué vas a poder editar.</p>
     <label>Servicio<input value={title} maxLength={65} onChange={e=>setTitle(e.target.value)}/></label>
     <label>Disponibilidad<input value={time} maxLength={56} onChange={e=>setTime(e.target.value)}/></label>

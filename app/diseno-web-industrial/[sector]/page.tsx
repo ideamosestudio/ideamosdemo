@@ -109,7 +109,7 @@ export default async function Sector(props:Props){
   const discovery=(
       <section id="busquedas" className={s.discovery}>
         <div className={s.split}>
-          <div><p className={s.rubric}>Búsquedas en Google y con IA</p><h2>{{metalurgicas:"Que te encuentren por material y espesor.",constructoras:"Antecedentes que se pueden verificar.","empresas-de-ingenieria":"Que se entienda qué calculó tu estudio.","fabricantes-de-maquinaria":"Cuando buscan el repuesto por modelo.","proveedores-industriales":"Cada código lleva a una ficha.",logistica:"Que se sepa hasta dónde llegás."}[slug]}</h2>
+          <div><p className={s.rubric}>Búsquedas en Google y con IA</p><h2>{{metalurgicas:"Que te encuentren por material y espesor",constructoras:"Antecedentes que se pueden verificar","empresas-de-ingenieria":"Que se entienda qué calculó tu estudio","fabricantes-de-maquinaria":"Cuando buscan el repuesto por modelo","proveedores-industriales":"Cada código lleva a una ficha",logistica:"Que se sepa hasta dónde llegás"}[slug]}</h2>
           <div className={s.prompt}>“{copy.search}”</div>
           <Visibility sector={slug}/>
             <a href={asset("/blog/"+industrialPosts[2].slug+"/")}>Cómo revisar tu visibilidad</a>
@@ -127,12 +127,12 @@ export default async function Sector(props:Props){
           <Showcase id={item.project} name={name}/>
           <div><p className={s.rubric}>Cómo te ayudamos a vender</p>
             <h2>{({
-              metalurgicas:"Que te manden el plano correcto.",
-              constructoras:"Que tus obras te traigan consultas.",
-              "fabricantes-de-maquinaria":"Cada pedido al equipo indicado.",
-              "empresas-de-ingenieria":"Mostrá por qué elegir a tu equipo.",
-              "proveedores-industriales":"Que encuentren el producto correcto.",
-              logistica:"Recibí los datos para cotizar."
+              metalurgicas:"Que te manden el plano correcto",
+              constructoras:"Que tus obras te traigan consultas",
+              "fabricantes-de-maquinaria":"Cada pedido al equipo indicado",
+              "empresas-de-ingenieria":"Mostrá por qué elegir a tu equipo",
+              "proveedores-industriales":"Que encuentren el producto correcto",
+              logistica:"Recibí los datos para cotizar"
             })[slug]}</h2>
             <p>{({
               metalurgicas:"Mostramos qué materiales y espesores trabajás. Al pedir precio, el comprador puede indicar el proceso, la cantidad y las medidas que necesitás para cotizar.",

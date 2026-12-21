@@ -75,7 +75,7 @@ export function HomePage({ testCopy = false }: { testCopy?: boolean } = {}) {
             <span>Diseño web y</span>
             <span>tiendas online</span>
             <span>para <span className="hero-title-accent">hacer crecer</span></span>
-            <span className="hero-title-accent">tu negocio.</span>
+            <span className="hero-title-accent">tu negocio</span>
           </span>
         </h1>
         <p className="hero-copy"><span className="desktop-only"><b>Sitios web, tiendas online y marketing digital</b> para que tu empresa venda más y más fácil.</span><span className="mobile-only">Combinamos diseño y estrategia para convertir visitas en consultas y ventas.</span></p>
@@ -104,7 +104,7 @@ export function HomePage({ testCopy = false }: { testCopy?: boolean } = {}) {
       <div className="service-directory__inner">
         <div className="service-directory__intro">
           <p className="service-directory__eyebrow">SOLUCIONES DIGITALES</p>
-          <h2 id="explorar-servicios">Diseño web y marketing digital para <span>tu empresa{testCopy ? "" : "."}</span></h2>
+          <h2 id="explorar-servicios">Diseño web y marketing digital para <span>tu empresa</span></h2>
           <p className="service-directory__description">Desde Buenos Aires, acompañamos a empresas de Argentina con diseño, estrategia y tecnología. Encontrá la solución para el próximo paso de tu negocio.</p>
           <a className="service-directory__contact cta-glow secondary" href={WHATSAPP_URL}>
             <span className="desktop-only">QUIERO ASESORAMIENTO PARA MI PROYECTO</span>
@@ -161,7 +161,7 @@ export function HomePage({ testCopy = false }: { testCopy?: boolean } = {}) {
           <span className="happy-clients-label">MÁS DE 2000 CLIENTES FELICES</span>
         </div>
         <h2><span>Webs de alto impacto</span><em>ideadas para generar{" "}<br className="statement-title-desktop-break"/><b>confianza y resultados</b></em></h2>
-        {!testCopy && <h3><b>Más confianza. Más consultas. Más ventas.</b></h3>}
+        {!testCopy && <h3><b>Más confianza. Más consultas. Más ventas</b></h3>}
         <p className="statement-copy module-base-copy">
           <span className="module-base-copy__group">
             <span className="module-base-copy__line">{testCopy

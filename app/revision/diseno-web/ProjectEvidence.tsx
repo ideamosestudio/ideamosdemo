@@ -16,7 +16,7 @@ const caseDetails = {
 export default function ProjectEvidence() {
   return <section className={s.evidence} aria-labelledby="project-evidence-title">
     <div className={s.inner}>
-      <header><p className={s.eyebrow}>DISEÑO APLICADO A NEGOCIOS REALES</p><h2 id="project-evidence-title">Cada empresa, <em>una solución propia.</em></h2></header>
+      <header><p className={s.eyebrow}>DISEÑO APLICADO A NEGOCIOS REALES</p><h2 id="project-evidence-title">Cada empresa, <em>una solución propia</em></h2></header>
       <div className={s.caseGrid}>{cases.map(item => {
         const testimonial = testimonials.find(person => person.site === item.url);
         const details = caseDetails[item.id as keyof typeof caseDetails];

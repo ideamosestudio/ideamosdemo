@@ -30,7 +30,7 @@ test('ecommerce review preserves original sections and stays outside indexing', 
   const live = await read('tiendas-online/index.html');
   assert.doesNotMatch(live, /shop-scope-title|shop-questions-title|PROPUESTA EN REVISIÓN/);
   assert.match(live, /Vendé con tu tienda\./);
-  assert.match(live, /Gestioná cada pedido\./);
+  assert.match(live, /Gestioná cada pedido<\/span>/);
   assert.match(live, /automatizar tus ventas/);
   assert.doesNotMatch(live, /¿Estás pensando en Tiendanube|Comparar con Tiendanube/);
   const woo = await read("desarrollo-tiendas-woocommerce/index.html");
@@ -52,7 +52,7 @@ test('design review has its own sharing metadata, not inherited home metadata', 
 
 test('WooCommerce shows the buying and management journey in the initial HTML', async () => {
   const html = await read('desarrollo-tiendas-woocommerce/index.html');
-  for (const text of ['Tu local, abierto las 24 horas.', 'href="#como-funciona"', 'id="como-funciona"', 'Elige del catálogo', 'envío a domicilio', 'panel de WooCommerce', 'Elegir entrega y pago']) assert.ok(html.includes(text), text);
+  for (const text of ['Tu local, abierto las 24 horas', 'href="#como-funciona"', 'id="como-funciona"', 'Elige del catálogo', 'envío a domicilio', 'panel de WooCommerce', 'Elegir entrega y pago']) assert.ok(html.includes(text), text);
   assert.ok(!(await read('tiendas-online/index.html')).includes('id="como-funciona"'));
 });
 

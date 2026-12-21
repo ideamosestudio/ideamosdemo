@@ -95,7 +95,7 @@ test("Google Ads guía de la búsqueda a la consulta sin duplicar el informe",as
  assert.doesNotMatch(main,/Probá con tu negocio|mi-plan-google-ads\.txt|Descargar plan \(\.txt\)/i);
  assert.match(main,/Pausar secuencia/);
  assert.match(await read("agencia-google-ads"),/<title>Agencia de Google Ads en Argentina \| Ideamos<\/title>/);
- assert.match(main,/Hablemos de tu negocio\. <em>Diseñemos tu campaña\./);
+ assert.match(main,/Hablemos de tu negocio\. <em>Diseñemos tu campaña<\/em>/);
  for(const q of ["¿Cuánto tarda en empezar a funcionar una campaña?","¿Puedo pausar la publicidad cuando quiera?","¿Qué pasa cuando termina el primer mes?"])assert.ok(main.includes(q));
  assert.match(main,/Presupuesto diario promedio[^]*?aproximadamente \$3\.300/);
  assert.match(main,/¿Cuándo conviene combinar Google Ads y SEO\?/);

@@ -185,7 +185,7 @@ export default function BlogView({
               <>
                 Ideas para tu
                 <br />
-                <em>próxima web.</em>
+                <em>próxima web</em>
               </>
             )}
           </h1>

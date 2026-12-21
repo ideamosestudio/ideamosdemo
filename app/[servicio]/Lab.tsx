@@ -618,12 +618,12 @@ const tools = {
   ...scenarios,
   inmobiliarias: {
     tag: "Buscador de propiedades",
-    title: "Un barrio, dos ambientes y una visita.",
+    title: "Un barrio, dos ambientes y una visita",
     body: "Filtrá la cartera de muestra. En un sitio conectado a Tokko Broker, primero comprobamos que operación, moneda, disponibilidad y referencia coincidan con el CRM.",
   },
   salud: {
     tag: "Reserva desde el celular",
-    title: "De elegir profesional a pedir turno.",
+    title: "De elegir profesional a pedir turno",
     body: "Una agenda útil muestra dónde atiende cada especialista y distingue un horario solicitado de uno confirmado. Probá el recorrido que haría un paciente.",
   },
   seo: {
@@ -633,7 +633,7 @@ const tools = {
   },
   sistemas: {
     tag: "Demo de gestión",
-    title: "Un pedido cambia de manos. Los datos viajan con él.",
+    title: "Un pedido cambia de manos. Los datos viajan con él",
     body: "Seguí una orden de impresión desde la aprobación hasta la entrega. Cada paso habilita la siguiente tarea sin copiar otra vez los datos del cliente.",
   },
 };

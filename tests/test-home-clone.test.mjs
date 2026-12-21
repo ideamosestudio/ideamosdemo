@@ -40,9 +40,9 @@ test("la home de prueba existe, replica la home y permanece oculta", async () =>
   assert.match(clone, /Convertimos búsquedas en Google en <b>consultas y ventas\.<\/b>/);
   assert.match(clone, /<b>Contactanos hoy y te asesoramos\.<\/b>/);
   assert.doesNotMatch(home, /Creamos sitios webs/);
-  assert.match(home, /Diseño web y marketing digital para <span>tu empresa(?:<!-- -->)?\.<\/span>/);
+  assert.match(home, /Diseño web y marketing digital para <span>tu empresa<\/span>/);
   assert.match(home, /Creamos webs que <b>transmiten autoridad<\/b> y convierten visitas en consultas\./);
-  assert.match(home, /Más confianza\. Más consultas\. Más ventas\./);
+  assert.match(home, /Más confianza\. Más consultas\. Más ventas<\/b>/);
   assert.match(home, /Liderá Google/);
   assert.match(home, /Convertimos tu web en una máquina de generar tráfico, leads y ventas/);
   assert.doesNotMatch(home, /Llegamos a <b>quienes ya buscan/);

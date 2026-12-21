@@ -10,7 +10,7 @@ export default function EditorialFooter({ socials }: { socials: ReactNode }) {
     <div className="ef-inner">
       <div className="ef-intro">
         <div><p className="ef-eyebrow"><span /> SIGAMOS CONECTADOS</p>
-          <h2>Hagamos algo<br/><em>que se destaque.</em></h2></div>
+          <h2>Hagamos algo<br/><em>que se destaque</em></h2></div>
         <a className="ef-cta" href={WHATSAPP_URL}>Contanos tu idea</a>
       </div>
       <div className="ef-grid">

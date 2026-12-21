@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises";
 import {addCredit, originals} from "../scripts/credit-assets.mjs";
 
 test("las imágenes originales conservan la autoría al publicarse", async () => {
-  const files = await originals();
+  const files = (await originals()).map((file) => file.replaceAll("\\", "/"));
   assert.ok(files.includes("public/media/organico/barrio.webp"));
   for (const file of files) {
     const image = await readFile(file.replace(/^public\//, "out/"));

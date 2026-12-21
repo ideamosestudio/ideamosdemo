@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, readFile, stat } from "node:fs/promises";
+import { access, readFile, readdir, stat } from "node:fs/promises";
 import test from "node:test";
 
 const root = new URL("../", import.meta.url);
@@ -26,6 +26,21 @@ const pagePaths = [
   ["automatizacion-de-procesos-con-ia/index.html", "https://ideamos.com.ar/automatizacion-de-procesos-con-ia/"],
   ["rediseno-web/index.html", "https://ideamos.com.ar/rediseno-web/"],
 ];
+
+test("los títulos del sitio completo no terminan en punto", async () => {
+  const files = (await readdir(out, { recursive: true })).filter((file) => file.endsWith(".html"));
+  assert.ok(files.length >= pagePaths.length);
+  const violations = [];
+  for (const file of files) {
+    const html = await readFile(new URL(file.replaceAll("\\", "/"), out), "utf8");
+    const markup = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+    for (const match of markup.matchAll(/<(h[1-6])\b[^>]*>([\s\S]*?)<\/\1>/gi)) {
+      const title = match[2].replace(/<!--[^]*?-->/g, "").replace(/<[^>]*>/g, "").trim();
+      if (/(?:\.|&#0*46;|&#x0*2e;|&period;)$/i.test(title)) violations.push(`${file}: ${title}`);
+    }
+  }
+  assert.deepEqual(violations, []);
+});
 
 test("cada página pública tiene título, descripción y canonical", async () => {
   for (const [file, canonical] of pagePaths) {
@@ -297,7 +312,7 @@ test("reCAPTCHA no superpone el badge y conserva su aviso visible y protección"
 test("la página industrial presenta el ejemplo y metadatos propios en HTML", async () => {
   const html = await readFile(new URL("diseno-web-industrial/index.html", out), "utf8");
   const main = html.split("<main")[1].split("</main>")[0];
-  assert.match(main, /<h1>Diseño web .*industrial\./);
+  assert.match(main, /<h1>Diseño web .*industrial<\/em>/);
   assert.match(main, /id="catalogo"/);
   assert.match(main, /Vista previa del pedido/);
   assert.match(main, /href="[^"]*\/posicionamiento-web\/"/);

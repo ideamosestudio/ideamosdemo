@@ -42,9 +42,8 @@ const rules = `
    padding-bottom:0!important;
   }
   #site-root main.design-web-page .navigation-hero .hero-center h1{
-   flex-direction:row!important;
-   flex-wrap:nowrap!important;
-   gap:.22em!important;
+   flex-direction:column!important;
+   gap:0!important;
    min-height:0!important;
   }
   #site-root main.marketing-page .navigation-hero .hero-center h1{
@@ -71,6 +70,12 @@ const rules = `
  #site-root#site-root main.navigation-page .navigation-hero .hero-actions .cta-glow{display:flex!important;width:100%!important;min-height:48px!important;justify-content:center!important;padding:0 20px!important}
  #site-root#site-root main.positioning-navigation-page .navigation-hero h1>span:not(:first-child){white-space:nowrap!important}
  #site-root#site-root main.positioning-navigation-page .positioning-navigation-copy h1{font-size:clamp(30px,8vw,32px)!important;line-height:1.03!important}
+}
+@layer ideamos-navigation-narrow{
+ @media(max-width:360px){
+  #site-root main.design-web-page .navigation-hero .hero-center h1{font-size:clamp(25px,8vw,30px)!important}
+  #site-root main.design-web-page .navigation-hero .hero-copy{font-size:clamp(12px,3.5vw,14px)!important}
+ }
 }
 `;
 

@@ -78,7 +78,7 @@ export default function Check({onResult}:{onResult:(text:string)=>void}){
    </> : <>
      <div className={s.priority}>
        <p className={s.label}>{missed.length?"Prioridad de mejora":unsure.length?"Para comprobar primero":"Tu plan de mejoras"}</p>
-       <h3 key={n} tabIndex={-1} ref={title}>{next?next[0]:"La base está bien encaminada."}</h3>
+       <h3 key={n} tabIndex={-1} ref={title}>{next?next[0]:"La base está bien encaminada"}</h3>
        <p>{next?next[2]:"¿Qué conviene preservar? "+profile.goal}</p>
      </div>
      <div className={s.breakdown}>

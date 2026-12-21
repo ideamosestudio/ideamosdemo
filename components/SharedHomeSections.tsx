@@ -102,7 +102,7 @@ export function HomeClosingSections({ showAdvisory = true, darkGrid = false }: {
       </div>
       <aside className="contact-card">
         <span>ESTAMOS PARA AYUDARTE</span>
-        <h3><span className="contact-greeting">Hola. </span>Conversemos sobre lo que querés lograr.</h3>
+        <h3><span className="contact-greeting">Hola. </span>Conversemos sobre lo que querés lograr</h3>
         <a href="tel:+5491168758285"><i><ContactIcon name="phone" /></i><div><small>Teléfono</small><b>+54 9 11 6875-8285</b></div></a>
         <a href="mailto:hola@ideamos.com.ar"><i><ContactIcon name="email" /></i><div><small>Email</small><b>hola@ideamos.com.ar</b></div></a>
         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><i><ContactIcon name="whatsapp" /></i><div><small>WhatsApp</small><b>Escribinos ahora</b></div></a>

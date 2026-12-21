@@ -56,7 +56,7 @@ export default function ShopPage() {
       <HeroChrome />
       <div className="hero-center">
         <p className="availability"><i/> ECOMMERCE PROFESIONAL</p>
-        <h1><span>Diseño de tiendas online.</span><span>Tu negocio, listo para crecer.</span></h1>
+        <h1><span>Diseño de tiendas online.</span><span>Tu negocio, listo para crecer</span></h1>
         <p className="hero-copy shop-hero-copy">Desarrollamos tiendas online para empresas de Argentina.<br/>Diseño, catálogo, pagos y envíos según tu operación. Sin comisiones de Ideamos por venta.</p>
         <Actions portfolio />
       </div>

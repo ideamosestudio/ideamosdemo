@@ -38,7 +38,7 @@ const goals = [
   {
     art: "busqueda",
     need: "Quiero atraer más clientes desde Google.",
-    title: "Que te encuentren por lo que fabricás.",
+    title: "Que te encuentren por lo que fabricás",
     plan: "Tu cliente quizás no conoce tu marca, pero sabe qué pieza necesita. Diseñamos páginas para las búsquedas por aplicación, medida y material.",
     action: "Pedir una propuesta de SEO",
     subject: "atraer compradores industriales desde Google",
@@ -46,7 +46,7 @@ const goals = [
   {
     art: "pedido",
     need: "Quiero recibir pedidos listos para cotizar.",
-    title: "Del «¿precio?» al pedido completo.",
+    title: "Del «¿precio?» al pedido completo",
     plan: "En vez de pedir los datos por partes, recibí el modelo, las medidas y la cantidad en un solo mensaje. Diseñamos el catálogo a partir de lo que ventas necesita para cotizar.",
     action: "Cotizar mi catálogo",
     subject: "armar un catálogo industrial con pedidos de cotización",
@@ -54,7 +54,7 @@ const goals = [
   {
     art: "rediseno",
     need: "Quiero renovar la web de mi empresa.",
-    title: "Que tu web esté a la altura de tu planta.",
+    title: "Que tu web esté a la altura de tu planta",
     plan: "Mostrá qué podés fabricar, en qué escala y para quién. Rediseñamos tu sitio con procesos y trabajos reales para que el comprador pueda evaluarte como proveedor.",
     action: "Cotizar el rediseño",
     subject: "rediseñar la web de mi empresa industrial",

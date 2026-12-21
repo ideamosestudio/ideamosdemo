@@ -52,11 +52,9 @@ const wildeFrames = [
   "/media/wilde-cell-001.png",
 ];
 
-function Actions({ secondary, compactMobile = false }: { secondary?: ReactNode; compactMobile?: boolean } = {}) {
+function Actions({ secondary, primaryLabel = "Quiero una asesoría sin cargo" }: { secondary?: ReactNode; primaryLabel?: string } = {}) {
   return <div className="hero-actions internal-actions">
-    <a className="cta-glow primary" href={WHATSAPP_URL}>{compactMobile
-      ? <><span className="desktop-only">Quiero una asesoría sin cargo</span><span className="mobile-only">Quiero una asesoría</span></>
-      : <span>Quiero una asesoría sin cargo</span>}</a>
+    <a className="cta-glow primary" href={WHATSAPP_URL}><span>{primaryLabel}</span></a>
     {secondary}
   </div>;
 }
@@ -110,13 +108,11 @@ export default function InternalPage({ page, coverClassName = "" }: { page: Serv
         <p className="availability"><i/> {page.eyebrow}</p>
         <h1>{page.title.split("\n").map((line, index) => <span className="hero-title-line" key={`${line}-${index}`}>{line}</span>)}</h1>
         <p className="hero-copy">{page.intro.split("\n").map((line,index)=><span className="hero-copy-line" key={`${line}-${index}`}>{line}</span>)}</p>
-        <Actions compactMobile={matchesHomeCover} secondary={
-          <a className="cta-glow secondary" href={page.guide === "web" ? "#ejemplos" : "#contacto"}>
-            <span>{page.guide === "web" ? "Ver proyectos y precios" : "Enviar una consulta"}</span>
-          </a>
+        <Actions primaryLabel={page.guide === "web" ? "Pedí tu asesoría sin cargo" : undefined} secondary={
+          page.guide === "web" ? <PortfolioLink button>Ver proyectos</PortfolioLink> :
+            <a className="cta-glow secondary" href="#contacto"><span>Enviar una consulta</span></a>
         } />
         {matchesHomeCover && <>
-          <p className="hero-assurance mobile-only">Sin cargo</p>
           <div className="hero-work-mobile">
             <a className="hero-work-scene" href={asset("/portfolio/")} aria-label="Ver nuestro portfolio de diseño web">
               <div className="hero-work-laptop">

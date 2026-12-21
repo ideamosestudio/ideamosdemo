@@ -13,7 +13,7 @@ export default function ShopScope() {
     <div className={s.inner}>
       <header className={s.heading}>
         <p className={s.eyebrow}>QUÉ INCLUYE TU PROYECTO</p>
-        <h2 id="shop-scope-title">Tu tienda. Tu operación.<br/><em>Un alcance claro.</em></h2>
+        <h2 id="shop-scope-title">Tu tienda. Tu operación.<br/><em>Un alcance claro</em></h2>
         <p>No elegimos funciones por cantidad. Definimos lo que necesitás para vender, administrar y acompañar a tus clientes.</p>
       </header>
       <div className={s.cards}>{scope.map(([title, description]) => <article key={title}>
@@ -25,7 +25,7 @@ export default function ShopScope() {
         <a href={href("/blog/tiendas-online/tienda-online-a-medida-o-plataforma/")}>Compará las opciones para tu tienda</a></div>
       </details>
       <div className={s.next}>
-        <div><h3>Empecemos por tu catálogo.</h3><p>Traé una muestra de productos, cómo vendés hoy y qué querés simplificar. Si ya tenés tienda, revisamos qué conservar antes de migrar.</p></div>
+        <div><h3>Empecemos por tu catálogo</h3><p>Traé una muestra de productos, cómo vendés hoy y qué querés simplificar. Si ya tenés tienda, revisamos qué conservar antes de migrar.</p></div>
         <a className="cta-glow primary" href={href("/contacto/")}><span>Contanos tu proyecto</span></a>
       </div>
       <nav className={s.resources} aria-label="Recursos para tu tienda online">

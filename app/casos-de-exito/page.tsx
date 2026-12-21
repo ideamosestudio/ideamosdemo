@@ -45,7 +45,7 @@ export default function Page() {
         <p className="availability"><i/> SITIOS WEB Y TIENDAS ONLINE</p>
         <h1>
           <span className="hero-title-line">Casos de éxito</span>
-          <span className="hero-title-line">en diseño web.</span>
+          <span className="hero-title-line">en diseño web</span>
         </h1>
         <p className="hero-copy">Mirá qué necesitaba cada empresa, qué cambiamos en su sitio y cómo se usa desde el celular.</p>
         <div className="hero-actions internal-actions">
@@ -60,7 +60,7 @@ export default function Page() {
       <div className="cases-intro-copy">
         <p className="cases-kicker"><i/> TIENDA ONLINE · TRÉBOL CAFÉ</p>
         <h2 id="cases-intro-title">¿Cómo elegís un café sin probarlo?</h2>
-        <h3>La decisión empieza <b>en la ficha del producto.</b></h3>
+        <h3>La decisión empieza <b>en la ficha del producto</b></h3>
         <p>Para quien compra café por internet, saber si sirve para su cafetera puede ser tan importante como el precio. Al diseñar una tienda, revisamos qué necesita comparar el cliente antes de sumar un producto al carrito.</p>
         <a className="cases-action" href={asset("/tiendas-online/")}>Cómo diseñamos tiendas online</a>
       </div>

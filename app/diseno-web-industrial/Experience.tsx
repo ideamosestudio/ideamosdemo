@@ -39,7 +39,7 @@ export function Comparison() {
   return <div id="comparador" className={s.compare}>
     <div>
       <p className={s.label}>Rediseño para un cliente de Ideamos</p>
-      <h2>Que pedir precio sea fácil.</h2>
+      <h2>Que pedir precio sea fácil</h2>
       <p>Para Redmix, proveedor de la construcción, pusimos el servicio y el botón de presupuesto a la vista. Compará las dos portadas y fijate dónde harías clic para consultar.</p>
       <a href={base+"/casos-de-exito/redmix/"} className={s.link}>Ver el caso completo</a>
     </div>

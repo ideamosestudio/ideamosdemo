@@ -132,7 +132,7 @@ const samples: Record<string, Sample> = {
     ],
   ],
   rediseno: [
-    "Qué conservar al cambiar de web.",
+    "Qué conservar al cambiar de web",
     "Migración",
     "Situación de una página",
     ["Trae pedidos", "Cambió de dirección", "Dejamos de ofrecerlo"],
@@ -144,7 +144,7 @@ const samples: Record<string, Sample> = {
     ],
   ],
   constructoras: [
-    "Una misma obra para dos lectores.",
+    "Una misma obra para dos lectores",
     "Antecedente de obra",
     "Quién evalúa",
     ["Comitente", "Equipo de licitaciones"],
@@ -155,7 +155,7 @@ const samples: Record<string, Sample> = {
     ],
   ],
   "empresas-de-ingenieria": [
-    "Lo que no se ve en la foto.",
+    "Lo que no se ve en la foto",
     "Nave industrial",
     "Abrir el expediente",
     ["Restricción", "Decisión", "Entregables"],
@@ -447,10 +447,10 @@ samples.pdf = [
   ],
 ];
 const titles: Record<string, string> = {
-  metalurgicas: "Del plano al lote.",
-  logistica: "Una caja liviana también ocupa lugar.",
-  "fabricantes-de-maquinaria": "Dos máquinas casi iguales.",
-  "proveedores-industriales": "Probá buscar X-90.",
+  metalurgicas: "Del plano al lote",
+  logistica: "Una caja liviana también ocupa lugar",
+  "fabricantes-de-maquinaria": "Dos máquinas casi iguales",
+  "proveedores-industriales": "Probá buscar X-90",
   tiendas: "Dos años de operación.",
   sistema: "Dónde empezar.",
   presupuesto: "La carga también cuesta.",

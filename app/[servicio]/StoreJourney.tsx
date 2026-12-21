@@ -53,7 +53,7 @@ export default function StoreJourney(){
     <div className={s.grid}>
       <div>
         <span className={s.label}>Una venta fuera de horario</span>
-        <h2 id="journey-title">Cerrás a las 19.<br/>Te compran a las 23.</h2>
+        <h2 id="journey-title">Cerrás a las 19.<br/>Te compran a las 23</h2>
         <p>Si alguien ve tu producto en Instagram a la noche, puede pasar de la publicación a la compra sin esperar hasta mañana.</p>
         <div className={s.steps}>
           {stages.map(([time,title,body],i)=><button key={time} type="button" aria-pressed={step===i} onClick={event=>{

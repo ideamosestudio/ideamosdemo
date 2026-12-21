@@ -75,7 +75,7 @@ export default function MarketingDigitalPage({ coverClassName = "" }: { coverCla
       <HeroChrome />
       <div className="hero-center">
         <p className="availability"><i/> HOLA, SOMOS IDEAMOS</p>
-        <h1><span>Estrategias digitales</span><span>para generar más ventas.</span></h1>
+        <h1><span>Estrategias digitales</span><span>para generar más ventas</span></h1>
         <p className="hero-copy"><span className="hero-copy-line">Estrategia y campañas para generar demanda.</span><span className="hero-copy-line">Más consultas calificadas y más ventas.</span></p>
         <div className="hero-actions internal-actions">
           <a className="cta-glow primary" href={whatsapp}><span>Quiero una asesoría sin cargo</span></a>
@@ -120,7 +120,7 @@ export default function MarketingDigitalPage({ coverClassName = "" }: { coverCla
         <div className="md-copy" data-reveal>
           <p>POSICIONAMIENTO</p>
           <h3>Llegá a los primeros puestos de Google con estrategias de SEO y Google Ads</h3>
-          <h4><b>Con Ideamos</b> generás más tráfico, leads y ventas.</h4>
+          <h4><b>Con Ideamos</b> generás más tráfico, leads y ventas</h4>
           <div><b>Traemos a tu web personas que ya buscan lo que ofrecés</b> y las convertimos en consultas. Con Google Ads te mostramos primero cuando te buscan y con SEO hacemos que te encuentren sin pagar cada clic. Medimos llamadas y mensajes para invertir donde rinde más.</div>
           <Action>Quiero estar primero en Google</Action>
         </div>
@@ -132,7 +132,7 @@ export default function MarketingDigitalPage({ coverClassName = "" }: { coverCla
       <div className="md-copy" data-reveal>
         <p>MARKETING DIGITAL</p>
         <h3>Hacemos crecer tu marca en redes con contenido y Meta Ads</h3>
-        <h4><b>Gestión de redes</b> que trabaja para tus objetivos.</h4>
+        <h4><b>Gestión de redes</b> que trabaja para tus objetivos</h4>
         <div><b>Creamos contenido alineado a tu marca, gestionamos tus redes sociales con criterio y activamos campañas en Meta para alcanzar a nuevos públicos.</b> Medimos impacto, afinamos la pauta y enfocamos el mensaje para atraer consultas reales, no solo likes.</div>
         <Action>Quiero hacer crecer mis redes</Action>
       </div>

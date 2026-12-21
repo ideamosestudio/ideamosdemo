@@ -112,7 +112,6 @@ export default async function Page(props: Props) {
 
             <h1>
               {p.name}
-              <em>.</em>
             </h1>
             <p>{goal}</p>
             <a className={s.request+" site-cta"} href={contact}>{request}</a>
@@ -181,7 +180,7 @@ export default async function Page(props: Props) {
             </div>
             <div>
               <h2>
-                De «Contactanos» a «Solicitar presupuesto».
+                De «Contactanos» a «Solicitar presupuesto»
               </h2>
               <a href={asset("/rediseno-web/#redmix")}>
                 Ver el antes y después del rediseño web

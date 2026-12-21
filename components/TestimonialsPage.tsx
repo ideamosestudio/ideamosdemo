@@ -38,7 +38,7 @@ export default function TestimonialsPage() {
       <HeroChrome />
       <div className="hero-center">
         <p className="availability"><i/> TESTIMONIOS DE CLIENTES</p>
-        <h1><span>Historias reales.</span><span>Resultados que se sienten.</span></h1>
+        <h1><span>Historias reales.</span><span>Resultados que se sienten</span></h1>
         <p className="hero-copy">Conocé la experiencia de quienes confiaron en Ideamos para transformar su presencia digital y hacer crecer sus negocios.</p>
         <div className="hero-actions internal-actions">
           <a className="cta-glow primary" href="#testimonios"><span>Ver testimonios</span></a>
