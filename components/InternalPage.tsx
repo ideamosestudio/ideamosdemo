@@ -3,7 +3,7 @@
 import ServiceIcon from "./ServiceIcon";
 import { Fragment, useEffect, useState } from "react";
 import ManagedBackgroundVideo from "../app/components/ManagedBackgroundVideo";
-import { DarkGridBackground, HeroChrome, HeroLogoTrack, HomeClosingSections } from "./SharedHomeSections";
+import { DarkGridBackground, HeroChrome, HomeClosingSections } from "./SharedHomeSections";
 import SiteHeader from "./SiteHeader";
 import LightGridFrame from "./LightGridFrame";
 import HomeTestimonials from "./HomeTestimonials";
@@ -109,7 +109,7 @@ export default function InternalPage({ page, coverClassName = "" }: { page: Serv
       <div className="hero-center">
         <p className="availability"><i/> {page.eyebrow}</p>
         <h1>{page.title.split("\n").map((line, index) => <span className="hero-title-line" key={`${line}-${index}`}>{line}</span>)}</h1>
-        <p className="hero-copy">{page.intro}</p>
+        <p className="hero-copy">{page.intro.split("\n").map((line,index)=><span className="hero-copy-line" key={`${line}-${index}`}>{line}</span>)}</p>
         <Actions examples={page.guide === "web"} compactMobile={matchesHomeCover} />
         {matchesHomeCover && <>
           <p className="hero-assurance mobile-only">Sin cargo</p>
@@ -125,7 +125,6 @@ export default function InternalPage({ page, coverClassName = "" }: { page: Serv
               </div>
             </a>
           </div>
-          <div className="hero-clients navigation-hero-clients desktop-only"><HeroLogoTrack /></div>
         </>}
       </div>
     </section>

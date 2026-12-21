@@ -3,6 +3,7 @@ import "../cover-style.css";
 import PageStructuredData from "../../components/PageStructuredData";
 import { createPageMetadata } from "../../lib/seo";
 import cover from "../navigation-cover.module.css";
+import NavigationHeroRules from "../../components/NavigationHeroRules";
 
 export const metadata = createPageMetadata({
   title: "Diseño web profesional para empresas | Ideamos",
@@ -18,7 +19,7 @@ const page: ServicePage = {
   homeTestimonials: true,
   eyebrow: "DISEÑO WEB PROFESIONAL · ARGENTINA",
   title: "Diseño web para\nempresas",
-  intro: "Mostrá qué hacés, dónde trabajás y qué proyectos ya resolviste. Diseñamos tu web para que sea fácil pedirte un presupuesto desde el celular.",
+  intro: "Mostrá qué hacés y los proyectos resueltos.\nUna web clara para recibir más consultas.",
   sections: [
     { eyebrow: "DISEÑO WEB PROFESIONAL", title: "¿Qué necesita ver tu cliente antes de pedirte precio?", lead: "Una obra terminada puede responder más preguntas que una lista de servicios.", paragraphs: ["Si instalás aberturas, por ejemplo, tu cliente quiere ver cómo queda un cerramiento parecido al suyo. Organizamos los trabajos por ambiente y preparamos una consulta que indique qué modelo vio, dónde vive y qué medidas tiene."], visual: "xtreme", actions: true, afterVideo: "/media/tablet-animated-final.webm" },
     { eyebrow: "ALCANCE DEL PROYECTO", title: "¿Qué tipo de web necesita tu empresa?", lead: "La decisión depende de cómo te compran y de qué información cambia con frecuencia.", visual: "wilde", actions: true, hideItemNumbers: true, items: [
@@ -36,6 +37,7 @@ const page: ServicePage = {
   ],
 };
 export default function Page(){ return <>
+  <NavigationHeroRules/>
   <PageStructuredData
     name="Diseño web profesional"
     description="Diseñamos sitios para empresas en Argentina con páginas de servicios, catálogos y formularios de presupuesto."

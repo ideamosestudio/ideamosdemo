@@ -4,7 +4,7 @@ import ServiceIcon from "./ServiceIcon";
 import { useEffect } from "react";
 import ServiceGuide from "./ServiceGuide";
 import ManagedBackgroundVideo from "../app/components/ManagedBackgroundVideo";
-import { DarkGridBackground, HeroChrome, HeroLogoTrack, HomeAdvisorySection, HomeClosingSections } from "./SharedHomeSections";
+import { DarkGridBackground, HeroChrome, HomeAdvisorySection, HomeClosingSections } from "./SharedHomeSections";
 import LightGridFrame from "./LightGridFrame";
 import SiteHeader from "./SiteHeader";
 import { WHATSAPP_URL as whatsapp } from "../lib/whatsapp";
@@ -75,13 +75,12 @@ export default function MarketingDigitalPage({ coverClassName = "" }: { coverCla
       <HeroChrome />
       <div className="hero-center">
         <p className="availability"><i/> HOLA, SOMOS IDEAMOS</p>
-        <h1><span>Estrategias digitales</span><span>que potencian leads y ventas</span></h1>
-        <p className="hero-copy">Sitios web, tiendas online y marketing digital para que tu empresa venda más y más fácil.</p>
+        <h1><span>Estrategias digitales</span><span>para generar más ventas.</span></h1>
+        <p className="hero-copy"><span className="hero-copy-line">Estrategia y campañas para generar demanda.</span><span className="hero-copy-line">Más consultas calificadas y más ventas.</span></p>
         <div className="hero-actions internal-actions">
           <a className="cta-glow primary" href={whatsapp}><span>Quiero una asesoría sin cargo</span></a>
           <a className="cta-glow secondary" href={whatsapp}><span>Quiero contactar un experto</span></a>
         </div>
-        <div className="hero-clients navigation-hero-clients desktop-only"><HeroLogoTrack /></div>
       </div>
     </section>
 

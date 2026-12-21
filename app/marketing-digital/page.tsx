@@ -4,6 +4,7 @@ import PageStructuredData from "../../components/PageStructuredData";
 import { createPageMetadata } from "../../lib/seo";
 import "./marketing.css";
 import cover from "../navigation-cover.module.css";
+import NavigationHeroRules from "../../components/NavigationHeroRules";
 
 export const metadata = createPageMetadata({
   title: "Marketing digital para empresas en Argentina | Ideamos",
@@ -13,6 +14,7 @@ export const metadata = createPageMetadata({
 
 export default function Page() {
   return <>
+    <NavigationHeroRules/>
     <PageStructuredData
       name="Marketing digital para generar ventas"
       description="Estrategias de marketing digital, contenidos y campañas para atraer leads calificados, optimizar resultados y hacer crecer tus ventas."

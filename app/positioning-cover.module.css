@@ -30,5 +30,4 @@
  :global(#site-root) .navigationPage :global(.positioning-navigation-copy h1){font-size:40px!important}
  :global(#site-root) .navigationPage :global(.positioning-navigation-actions){flex-direction:column;width:100%}
  :global(#site-root) .navigationPage :global(.positioning-navigation-actions a){width:min(100%,360px);min-height:50px;padding:0 24px}
- :global(#site-root) .navigationPage :global(.positioning-navigation-actions a:nth-child(2)){display:none}
 }
