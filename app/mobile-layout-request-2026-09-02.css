@@ -86,17 +86,12 @@
     letter-spacing:.12em;
     text-align:center;
   }
-  /* Portadas: una pantalla completa y contenido centrado en el espacio bajo el header. */
+  /* Ancho de la portada y posición base del contenido. */
   #site-root main>section.hero{
     width:100%!important;
-    height:100svh!important;
-    min-height:100svh!important;
   }
 
   #site-root main>section.hero>.hero-center{
-    height:100%!important;
-    padding:104px 30px 36px!important;
-    justify-content:center!important;
     transform:none!important;
   }
 
@@ -136,17 +131,8 @@
   #site-root .home-page .hero-clients .logo-track{--logo-gap:34px;height:64px;animation-duration:28s}
   #site-root .home-page .hero-clients img{width:90px!important;max-width:90px!important;height:30px;max-height:30px;object-fit:contain;opacity:.72}
 
-  /* Diseño Web shares Home's compact mobile cover and visual proof. */
-  #site-root main.internal-page.design-web-page>section.hero{
-    height:auto!important;
-    min-height:0!important;
-    padding:0!important;
-  }
+  /* Diseño Web retains the mobile project preview. */
   #site-root main.internal-page.design-web-page>section.hero>.hero-center{
-    height:auto!important;
-    min-height:0!important;
-    padding:104px 24px 20px!important;
-    justify-content:flex-start!important;
     gap:0!important;
   }
   #site-root .design-web-page .internal-home-hero .availability{

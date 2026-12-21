@@ -853,3 +853,29 @@
  .page .sample .roller{animation:appearRoller .55s ease-out}
  @keyframes appearRoller{from{opacity:0;transform:translateX(-14px)}}
 }
+
+@layer ideamos-compact-cover {
+  @media (min-width: 761px) {
+    .page .hero .wrap {
+      min-height: var(--compact-cover-height) !important;
+      height: auto !important;
+      padding-block: calc(var(--compact-cover-header) + var(--compact-cover-dense-top)) var(--compact-cover-dense-bottom) !important;
+    }
+    .page .hero .art:not(:has([data-open=true])) {
+      max-width: calc(var(--compact-cover-height) - var(--compact-cover-header) - 96px);
+    }
+  }
+  @media (max-width: 760px) {
+    .page .hero .wrap {
+      height: auto !important;
+      min-height: 0 !important;
+      padding-block: calc(var(--compact-cover-header) + 24px) 24px !important;
+      gap: 12px !important;
+    }
+    .page .hero .art:not(:has([data-open=true])) {
+      width: 100%;
+      height: clamp(180px, 25svh, 240px) !important;
+      flex: none !important;
+    }
+  }
+}

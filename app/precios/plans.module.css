@@ -207,3 +207,55 @@
  .page .sheet .content[data-selected=true] ul{animation-delay:.16s}
  @keyframes planText{from{opacity:0;transform:translateY(10px)}}
 }
+
+@layer ideamos-compact-cover {
+  .page .hero {
+    padding-block: calc(var(--compact-cover-header) + 24px) 40px !important;
+  }
+  .page .hero .intro {
+    padding-bottom: 24px !important;
+  }
+  .page .hero .lineup {
+    margin-top: 24px !important;
+  }
+  @media (min-width: 901px) {
+    .page .hero .art {
+      margin-bottom: 20px !important;
+    }
+    .page .hero .art img {
+      height: clamp(125px, 21svh, 220px) !important;
+    }
+    .page .hero .lineup a {
+      margin-top: 16px !important;
+    }
+  }
+  @media (max-width: 900px) {
+    .page .hero {
+      padding-bottom: 24px !important;
+    }
+    .page .hero .lineup {
+      row-gap: 24px !important;
+    }
+  }
+  @media (max-width: 600px) {
+    .page .hero {
+      padding-block: calc(var(--compact-cover-header) + 16px) 16px !important;
+    }
+    .page .hero .intro {
+      padding-bottom: 16px !important;
+    }
+    .page .hero .lineup {
+      margin-top: 16px !important;
+      row-gap: 16px !important;
+    }
+    .page .hero .art {
+      margin-bottom: 8px !important;
+    }
+    .page .hero .art img {
+      height: 20vw !important;
+    }
+    .page .hero .lineup a {
+      margin-top: 8px !important;
+    }
+  }
+}

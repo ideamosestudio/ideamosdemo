@@ -513,8 +513,6 @@ footer .footer-top a:hover{color:#fff!important}
 .phone-stage.phone-swap img.active{opacity:1}
 .google-visual i{display:none!important}
 .google-visual img{background:transparent!important}
-.internal-home-hero{height:100svh;min-height:760px}
-.internal-home-hero .hero-center{padding-bottom:70px}
 .internal-home-hero .hero-copy{max-width:780px}
 .internal-home-hero h1{max-width:1120px}
 .internal-home-hero .internal-actions{justify-content:center}
@@ -536,7 +534,6 @@ footer .footer-top a:hover{color:#fff!important}
   .phone-stage.phone-swap{height:690px!important;min-height:690px!important}
 }
 @media(max-width:600px){
-  .internal-home-hero{min-height:720px}
   .phone-stage.phone-swap{height:570px!important;min-height:570px!important}
   .happy-clients{width:min(390px,100%)}
 }
@@ -1692,11 +1689,7 @@ h1,h2,h3,
   }
 }
 
-/* Diseño Web uses the exact same cover rhythm as the home. */
-.internal-home-hero.matches-home-hero .hero-center{
-  padding-bottom:80px;
-}
-
+/* Shared internal cover content. */
 .internal-home-hero.matches-home-hero .hero-copy{
   max-width:720px;
 }
@@ -1711,10 +1704,6 @@ h1,h2,h3,
 }
 
 @media(min-width:1401px){
-  .internal-home-hero.matches-home-hero>.hero-center{
-    transform:translateY(-30px);
-  }
-
   .internal-home-hero.matches-home-hero .internal-actions .cta-glow{
     min-height:50px!important;
     padding:0 51px!important;

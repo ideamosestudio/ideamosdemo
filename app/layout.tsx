@@ -29,6 +29,7 @@ import "./mobile-layout-request-2026-09-02.css";
 import "./desktop-button-typography.css";
 import "./icons.css";
 import "./portfolio-links.css";
+import "./compact-cover.css";
 import "./editorial-footer.css";
 import "./site-cta.css";
 

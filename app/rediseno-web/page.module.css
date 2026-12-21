@@ -1085,3 +1085,22 @@
  .page .finale .advanced .filePicker{grid-template-columns:auto 1fr}
  .filePicker b{grid-column:1/-1}
 }
+
+@layer ideamos-compact-cover {
+  @media (min-width: 851px) {
+    .page .hero {
+      padding-block: calc(var(--compact-cover-header) + var(--compact-cover-dense-top)) var(--compact-cover-dense-bottom) !important;
+    }
+    .page .hero .grid {
+      min-height: calc(var(--compact-cover-height) - var(--compact-cover-header) - var(--compact-cover-dense-top) - var(--compact-cover-dense-bottom)) !important;
+    }
+  }
+  @media (max-width: 850px) {
+    .page .hero {
+      padding-top: calc(var(--compact-cover-header) + 20px) !important;
+    }
+    .page .hero .renew {
+      height: clamp(200px, 29svh, 300px) !important;
+    }
+  }
+}

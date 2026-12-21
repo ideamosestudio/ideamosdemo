@@ -96,14 +96,9 @@
   letter-spacing:.42em!important;
 }
 
-/* Every internal cover follows the exact typography and spacing rhythm of Home. */
-#site-root .internal-home-hero{
-  height:100svh!important;
-  min-height:760px!important;
-}
-
+/* Shared internal cover typography; vertical composition lives in compact-cover.css. */
 #site-root .internal-home-hero>.hero-center{
-  padding:120px 20px 80px!important;
+  padding-inline:20px!important;
 }
 
 #site-root .internal-home-hero .availability{
@@ -148,11 +143,6 @@
 }
 
 @media(min-width:1401px){
-  #site-root .internal-home-hero>.hero-center{
-    /* Compensate for the removed 88px logo rail, then balance the two edge gaps. */
-    transform:translateY(-62px)!important;
-  }
-
   #site-root .internal-home-hero h1{
     min-height:127px;
     display:flex;
@@ -435,14 +425,6 @@
 }
 
 @media(max-width:700px){
-  #site-root .internal-home-hero{
-    min-height:720px!important;
-  }
-
-  #site-root .internal-home-hero>.hero-center{
-    padding:150px 22px 70px!important;
-  }
-
   #site-root .internal-home-hero h1{
     font-size:40px!important;
   }

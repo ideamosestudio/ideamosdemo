@@ -26,7 +26,7 @@
  :global(#site-root) .navigationPage :global(.positioning-navigation-visual){display:none}
 }
 @media(max-width:700px){
- :global(#site-root) .navigationPage :global(.positioning-navigation-layout){padding:104px 24px 36px!important}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-hero)::before{background:linear-gradient(180deg,#050505a6,#050505a6 47%,#050505bf)!important}
  :global(#site-root) .navigationPage :global(.positioning-navigation-copy h1){font-size:40px!important}
  :global(#site-root) .navigationPage :global(.positioning-navigation-actions){flex-direction:column;width:100%}
  :global(#site-root) .navigationPage :global(.positioning-navigation-actions a){width:min(100%,360px);min-height:50px;padding:0 24px}

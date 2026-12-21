@@ -43,7 +43,6 @@ type ServicePage = {
   hideSectionIndexes?: boolean;
   sharedSectionBackground?: boolean;
   homeTestimonials?: boolean;
-  simplifyContactActions?: boolean;
 };
 
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
@@ -53,18 +52,12 @@ const wildeFrames = [
   "/media/wilde-cell-001.png",
 ];
 
-function Actions({ examples = false, compactMobile = false, singleContact = false, portfolio = false }: {
-  examples?: boolean;
-  compactMobile?: boolean;
-  singleContact?: boolean;
-  portfolio?: boolean;
-} = {}) {
+function Actions({ examples = false, compactMobile = false }: { examples?: boolean; compactMobile?: boolean } = {}) {
   return <div className="hero-actions internal-actions">
     <a className="cta-glow primary" href={WHATSAPP_URL}>{compactMobile
       ? <><span className="desktop-only">Quiero una asesoría sin cargo</span><span className="mobile-only">Quiero una asesoría</span></>
       : <span>Quiero una asesoría sin cargo</span>}</a>
-    {(examples || !singleContact) && <a className="cta-glow secondary" href={examples ? "#ejemplos" : WHATSAPP_URL}><span>{examples ? "Ver proyectos y precios" : "Quiero contactar un experto"}</span></a>}
-    {portfolio && <PortfolioLink>Ver proyectos de diseño web</PortfolioLink>}
+    <a className="cta-glow secondary" href={examples ? "#ejemplos" : WHATSAPP_URL}><span>{examples ? "Ver proyectos y precios" : "Quiero contactar un experto"}</span></a>
   </div>;
 }
 
@@ -158,8 +151,8 @@ export default function InternalPage({ page, coverClassName = "" }: { page: Serv
             <h2>{section.title}</h2>
             {section.lead && <h3>{section.lead}</h3>}
             {section.paragraphs?.map((copy, index) => <div className="service-copy" key={index}>{copy}</div>)}
-            {section.actions && <Actions singleContact={page.simplifyContactActions} portfolio={page.simplifyContactActions && page.guide === "web"}/>}
-            {page.guide === "web" && (!page.simplifyContactActions || !section.actions) && <PortfolioLink>Ver proyectos de diseño web</PortfolioLink>}
+            {section.actions && <Actions />}
+            {page.guide === "web" && <PortfolioLink>Ver proyectos de diseño web</PortfolioLink>}
           </header>
           <div className="service-visual-media">
             <img src={asset("/media/xtreme-service.webp")} alt="Sitio web Xtreme desarrollado por Ideamos" width="1300" height="987" loading="lazy" decoding="async" />
@@ -193,7 +186,7 @@ export default function InternalPage({ page, coverClassName = "" }: { page: Serv
               <img src={asset(wildeFrames[wildeFrame])} alt="Tienda online Wilde visualizada en un teléfono" width="525" height="1080" loading="lazy" decoding="async" />
             </div>
           </div>
-          {section.actions && <Actions singleContact={page.simplifyContactActions} />}
+          {section.actions && <Actions />}
         </section>
         </Fragment>;
       }
@@ -214,7 +207,7 @@ export default function InternalPage({ page, coverClassName = "" }: { page: Serv
               <h3>{item.title}</h3><p>{item.copy}</p>
             </article>)}
           </div>}
-          {(section.contact || section.actions) && <Actions singleContact={page.simplifyContactActions} />}
+          {(section.contact || section.actions) && <Actions />}
         </section>;
     })}
     {page.homeTestimonials && <HomeTestimonials />}

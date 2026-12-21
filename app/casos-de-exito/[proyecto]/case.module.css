@@ -251,3 +251,17 @@
  .follow:hover img{transform:scale(1.035)}
  .follow:hover span:last-child{transform:translate(4px,-4px)}
 }
+
+@layer ideamos-compact-cover {
+  @media (min-width: 901px) {
+    .story[data-project] > header {
+      min-height: min(80svh, 860px, var(--compact-cover-height)) !important;
+      padding-block: calc(var(--compact-cover-header) + var(--compact-cover-dense-top)) var(--compact-cover-dense-bottom) !important;
+    }
+  }
+  @media (max-width: 900px) {
+    .story[data-project] > header {
+      padding-block: calc(var(--compact-cover-header) + 24px) 32px !important;
+    }
+  }
+}

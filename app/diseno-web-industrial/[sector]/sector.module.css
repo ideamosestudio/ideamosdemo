@@ -838,3 +838,21 @@
 
 .sector[data-sector] .solutions .inner>h2+.steps{margin-top:clamp(32px,4vw,68px)}
 .sector[data-sector] .insight h2+details{margin-top:30px}
+
+@layer ideamos-compact-cover {
+  @media (min-width: 851px) {
+    .sector[data-sector] .hero .inner {
+      min-height: var(--compact-cover-height) !important;
+      padding-block: calc(var(--compact-cover-header) + var(--compact-cover-dense-top)) var(--compact-cover-dense-bottom) !important;
+    }
+  }
+  @media (max-width: 850px) {
+    .sector[data-sector] .hero .inner {
+      min-height: 0 !important;
+      padding-top: calc(var(--compact-cover-header) + 20px) !important;
+    }
+    .sector[data-sector] .hero .art {
+      height: clamp(200px, 30svh, 340px) !important;
+    }
+  }
+}

@@ -726,3 +726,34 @@
  .page[data-service=salud] .hero.hero .wrap .promise{margin-top:22px}
  .page[data-service=salud] .hero.hero .wrap .actions{margin-top:24px}
 }
+
+@layer ideamos-compact-cover {
+  @media (min-width: 801px) {
+    .page[data-service] .hero.hero .wrap {
+      min-height: calc(var(--compact-cover-height) - var(--compact-cover-header)) !important;
+      padding-block: var(--compact-cover-dense-top) var(--compact-cover-dense-bottom) !important;
+    }
+    .page[data-service=pymes] .hero .shop>div {
+      width: min(100%, calc(var(--compact-cover-height) - 140px));
+    }
+  }
+  @media (max-width: 800px) {
+    .page[data-service] .hero.hero .wrap {
+      min-height: 0 !important;
+      padding-top: 24px !important;
+    }
+    .page[data-service] .hero.hero .plate {
+      height: clamp(210px, 57vw, 335px) !important;
+    }
+    .page[data-service=salud] .hero.hero .plate {
+      height: clamp(245px, 68vw, 400px) !important;
+    }
+    .page[data-service=pymes] .hero .shop {
+      width: min(74vw, 340px) !important;
+      margin-bottom: 8px !important;
+    }
+    .page[data-service=pymes] .hero .shop>div {
+      margin-bottom: 16px !important;
+    }
+  }
+}
