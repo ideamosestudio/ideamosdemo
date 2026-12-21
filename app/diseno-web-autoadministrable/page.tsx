@@ -16,7 +16,7 @@ const page: ServicePage = {
   sharedSectionBackground: true,
   homeTestimonials: true,
   eyebrow: "DISEÑO WEB PROFESIONAL · ARGENTINA",
-  title: "Diseño web para empresas",
+  title: "Diseño web para\nempresas",
   intro: "Mostrá qué hacés, dónde trabajás y qué proyectos ya resolviste. Diseñamos tu web para que sea fácil pedirte un presupuesto desde el celular.",
   sections: [
     { eyebrow: "DISEÑO WEB PROFESIONAL", title: "¿Qué necesita ver tu cliente antes de pedirte precio?", lead: "Una obra terminada puede responder más preguntas que una lista de servicios.", paragraphs: ["Si instalás aberturas, por ejemplo, tu cliente quiere ver cómo queda un cerramiento parecido al suyo. Organizamos los trabajos por ambiente y preparamos una consulta que indique qué modelo vio, dónde vive y qué medidas tiene."], visual: "xtreme", actions: true, afterVideo: "/media/tablet-animated-final.webm" },

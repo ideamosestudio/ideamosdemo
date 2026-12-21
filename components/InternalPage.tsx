@@ -52,10 +52,12 @@ const wildeFrames = [
   "/media/wilde-cell-001.png",
 ];
 
-function Actions({examples=false}:{examples?:boolean}) {
+function Actions({ examples = false, compactMobile = false }: { examples?: boolean; compactMobile?: boolean } = {}) {
   return <div className="hero-actions internal-actions">
-    <a className="cta-glow primary" href={WHATSAPP_URL}><span>Quiero una asesoría sin cargo</span></a>
-    <a className="cta-glow secondary" href={examples?"#ejemplos":WHATSAPP_URL}><span>{examples?"Ver proyectos y precios":"Quiero contactar un experto"}</span></a>
+    <a className="cta-glow primary" href={WHATSAPP_URL}>{compactMobile
+      ? <><span className="desktop-only">Quiero una asesoría sin cargo</span><span className="mobile-only">Quiero una asesoría</span></>
+      : <span>Quiero una asesoría sin cargo</span>}</a>
+    <a className="cta-glow secondary" href={examples ? "#ejemplos" : WHATSAPP_URL}><span>{examples ? "Ver proyectos y precios" : "Quiero contactar un experto"}</span></a>
   </div>;
 }
 
@@ -66,6 +68,7 @@ export default function InternalPage({ page }: { page: ServicePage }) {
     { eyebrow: "SOLUCIONES A TU MEDIDA", title: page.darkTitle ?? "", paragraphs: [page.darkCopy ?? ""], dark: true, contact: true },
   ];
   const hasWildeSequence = sections.some((section) => section.visual === "wilde");
+  const matchesHomeCover = page.guide === "web" && page.matchHomeHero;
 
   useEffect(() => {
     if (!hasWildeSequence) return;
@@ -91,7 +94,7 @@ export default function InternalPage({ page }: { page: ServicePage }) {
     return () => observer.disconnect();
   }, []);
 
-  return <main className="internal-page">
+  return <main className={`internal-page${matchesHomeCover ? " design-web-page" : ""}`}>
     <SiteHeader />
 
     <section className="hero internal-home-hero matches-home-hero" id="inicio">
@@ -107,7 +110,22 @@ export default function InternalPage({ page }: { page: ServicePage }) {
         <p className="availability"><i/> {page.eyebrow}</p>
         <h1>{page.title.split("\n").map((line, index) => <span className="hero-title-line" key={`${line}-${index}`}>{line}</span>)}</h1>
         <p className="hero-copy">{page.intro}</p>
-        <Actions examples={page.guide==="web"} />
+        <Actions examples={page.guide === "web"} compactMobile={matchesHomeCover} />
+        {matchesHomeCover && <>
+          <p className="hero-assurance mobile-only">Sin cargo</p>
+          <div className="hero-work-mobile">
+            <a className="hero-work-scene" href={asset("/portfolio/")} aria-label="Ver nuestro portfolio de diseño web">
+              <div className="hero-work-laptop">
+                <div className="hero-work-screen">
+                  <img src={asset("/media/hero-concept-architecture.webp")} width="1000" height="667" alt="Concepto visual de un sitio de arquitectura premium" loading="eager" decoding="async" />
+                </div>
+              </div>
+              <div className="hero-work-phone">
+                <img src={asset("/media/hero-concept-fashion.webp")} width="420" height="887" alt="Concepto visual de tienda de moda ÉLAN" loading="eager" decoding="async" />
+              </div>
+            </a>
+          </div>
+        </>}
       </div>
     </section>
 

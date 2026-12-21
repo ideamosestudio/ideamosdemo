@@ -7,8 +7,8 @@
   #site-root .service-benefits .benefit-motion{position:relative!important;display:flex;top:auto!important;left:auto!important;right:auto!important;margin:0 auto 28px!important;translate:none!important;flex-shrink:0}
   #site-root .service-benefits .service-benefits-grid article h3{margin-top:0!important}
 }
-.home-page .hero-assurance{display:none}
-.home-page .hero-work-mobile{display:none}
+:is(.home-page,.design-web-page) .hero-assurance,
+:is(.home-page,.design-web-page) .hero-work-mobile{display:none}
 @media(max-width:700px){
   /* Home only: compact first screen without changing internal-page covers. */
   #site-root main.home-page>section.hero{
@@ -41,18 +41,18 @@
   #site-root main.home-page>section.hero .hero-actions{margin-top:26px!important}
   #site-root .home-page .hero-actions .cta-glow.primary{box-shadow:0 5px 18px #ff62001a!important}
   #site-root .home-page .hero-actions .cta-glow.primary::before{content:none!important;animation:none!important}
-  #site-root .home-page .hero-assurance{display:block;margin:12px 0 0;color:#bdbdc1;font:400 12px/1.5 "Roboto",Arial,sans-serif;letter-spacing:.04em}
-  #site-root .home-page .hero-work-mobile{display:block;width:calc(100% + 32px);max-width:492px;margin:10px -16px 0}
-  #site-root .home-page .hero-work-scene{display:block;position:relative;width:100%;aspect-ratio:1.16;isolation:isolate;perspective:1000px}
-  #site-root .home-page .hero-work-scene::before{content:"";position:absolute;inset:0 -20px;background:radial-gradient(ellipse at 55% 65%,#ff650025,transparent 70%);z-index:-1;pointer-events:none}
+  #site-root :is(.home-page,.design-web-page) .hero-assurance{display:block;margin:12px 0 0;color:#bdbdc1;font:400 12px/1.5 "Roboto",Arial,sans-serif;letter-spacing:.04em}
+  #site-root :is(.home-page,.design-web-page) .hero-work-mobile{display:block;width:calc(100% + 32px);max-width:492px;margin:10px -16px 0}
+  #site-root :is(.home-page,.design-web-page) .hero-work-scene{display:block;position:relative;width:100%;aspect-ratio:1.16;isolation:isolate;perspective:1000px}
+  #site-root :is(.home-page,.design-web-page) .hero-work-scene::before{content:"";position:absolute;inset:0 -20px;background:radial-gradient(ellipse at 55% 65%,#ff650025,transparent 70%);z-index:-1;pointer-events:none}
   /* Transform the complete devices, never the image independently: screen,
      content and border share precisely the same perspective plane. */
-  #site-root .home-page .hero-work-laptop{position:absolute;left:2%;top:8%;width:88%;transform:rotateY(5deg) rotateZ(-3deg);transform-origin:center;filter:drop-shadow(0 12px 18px #0008)}
-  #site-root .home-page .hero-work-screen{overflow:hidden;border:6px solid #171719;border-radius:12px 12px 5px 5px;background:#111;box-shadow:0 0 0 1px #777,0 0 0 2px #242426}
-  #site-root .home-page .hero-work-laptop::after{content:"";display:block;height:7px;margin:0 -5%;background:linear-gradient(#8b8b8e,#29292c);border-radius:1px 1px 50% 50%}
-  #site-root .home-page .hero-work-phone{position:absolute;width:34%;right:0;top:16%;overflow:hidden;border:4px solid #19191b;border-radius:15px;transform:rotateY(-5deg) rotateZ(3deg);box-shadow:0 0 0 1px #89898b,0 10px 24px #0009;background:#111}
-  #site-root .home-page .hero-work-scene img{display:block;width:100%;height:auto;max-width:100%;transform:none;border-radius:0}
-  #site-root .home-page .hero-work-scene:focus-visible{outline:2px solid #ff741f;outline-offset:6px}
+  #site-root :is(.home-page,.design-web-page) .hero-work-laptop{position:absolute;left:2%;top:8%;width:88%;transform:rotateY(5deg) rotateZ(-3deg);transform-origin:center;filter:drop-shadow(0 12px 18px #0008)}
+  #site-root :is(.home-page,.design-web-page) .hero-work-screen{overflow:hidden;border:6px solid #171719;border-radius:12px 12px 5px 5px;background:#111;box-shadow:0 0 0 1px #777,0 0 0 2px #242426}
+  #site-root :is(.home-page,.design-web-page) .hero-work-laptop::after{content:"";display:block;height:7px;margin:0 -5%;background:linear-gradient(#8b8b8e,#29292c);border-radius:1px 1px 50% 50%}
+  #site-root :is(.home-page,.design-web-page) .hero-work-phone{position:absolute;width:34%;right:0;top:16%;overflow:hidden;border:4px solid #19191b;border-radius:15px;transform:rotateY(-5deg) rotateZ(3deg);box-shadow:0 0 0 1px #89898b,0 10px 24px #0009;background:#111}
+  #site-root :is(.home-page,.design-web-page) .hero-work-scene img{display:block;width:100%;height:auto;max-width:100%;transform:none;border-radius:0}
+  #site-root :is(.home-page,.design-web-page) .hero-work-scene:focus-visible{outline:2px solid #ff741f;outline-offset:6px}
 }
 @media (max-width:700px){
   /* The shop badge uses individual portraits, not one full-width banner. */
@@ -135,6 +135,46 @@
   }
   #site-root .home-page .hero-clients .logo-track{--logo-gap:34px;height:64px;animation-duration:28s}
   #site-root .home-page .hero-clients img{width:90px!important;max-width:90px!important;height:30px;max-height:30px;object-fit:contain;opacity:.72}
+
+  /* Diseño Web shares Home's compact mobile cover and visual proof. */
+  #site-root main.internal-page.design-web-page>section.hero{
+    height:auto!important;
+    min-height:0!important;
+    padding:0!important;
+  }
+  #site-root main.internal-page.design-web-page>section.hero>.hero-center{
+    height:auto!important;
+    min-height:0!important;
+    padding:104px 24px 20px!important;
+    justify-content:flex-start!important;
+    gap:0!important;
+  }
+  #site-root .design-web-page .internal-home-hero .availability{
+    max-width:330px;
+    font-size:9px!important;
+    line-height:1.5!important;
+    letter-spacing:.13em!important;
+  }
+  #site-root .design-web-page .internal-home-hero h1{
+    width:100%!important;
+    max-width:390px!important;
+    margin:24px auto 20px!important;
+    font-size:clamp(30px,10vw,44px)!important;
+    line-height:1.06!important;
+    letter-spacing:-.035em!important;
+  }
+  #site-root .design-web-page .internal-home-hero h1 .hero-title-line:last-child{
+    color:#ff741f!important;
+    -webkit-text-fill-color:#ff741f!important;
+  }
+  #site-root .design-web-page .internal-home-hero .hero-copy{
+    max-width:330px!important;
+    font-size:15px!important;
+    color:#c4c4c6!important;
+  }
+  #site-root .design-web-page .internal-home-hero .internal-actions{
+    margin-top:26px!important;
+  }
   @media(prefers-reduced-motion:reduce){
     #site-root .home-page .hero-clients{overflow-x:auto;mask-image:none}
     #site-root .home-page .hero-clients .logo-track{animation:none!important}
