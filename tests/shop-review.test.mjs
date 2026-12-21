@@ -29,7 +29,8 @@ test('ecommerce review preserves original sections and stays outside indexing', 
   }
   const live = await read('tiendas-online/index.html');
   assert.doesNotMatch(live, /shop-scope-title|shop-questions-title|PROPUESTA EN REVISIÓN/);
-  assert.match(live, /Vendé con tu tienda online/);
+  assert.match(live, /Vendé con tu tienda\./);
+  assert.match(live, /Gestioná cada pedido\./);
   assert.match(live, /automatizar tus ventas/);
   assert.doesNotMatch(live, /¿Estás pensando en Tiendanube|Comparar con Tiendanube/);
   const woo = await read("desarrollo-tiendas-woocommerce/index.html");
