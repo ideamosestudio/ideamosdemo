@@ -163,7 +163,6 @@
     padding-inline:clamp(16px,1.6vw,28px)!important;
     font-size:clamp(9px,.72vw,12px)!important;
   }
-  #site-root .service-xtreme .internal-actions>*:nth-child(2){display:none!important}
   #site-root .design-problems-layout{
     grid-template-columns:minmax(0,1.08fr) minmax(250px,.72fr)!important;
     gap:clamp(38px,6vw,110px)!important;

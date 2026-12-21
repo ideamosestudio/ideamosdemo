@@ -320,6 +320,13 @@ export default function BlogView({
                   Fuente técnica · <a href={post.source.url}>{post.source.label}</a>.
                 </p>
               )}
+              {(id === "diseno-web-profesional" || !note) && (
+                <p className="blog-source">
+                  {id === "diseno-web-profesional"
+                    ? <a href={href("/casos-de-exito/")}>Ver casos de diseño web para empresas</a>
+                    : <a href={href("/portfolio/")}>Explorá proyectos de nuestro portfolio</a>}
+                </p>
+              )}
               <aside className="blog-cta">
                 {id === "como-aparecer-en-chatgpt" && (
                   <a href={href("/diseno-web-para-medicos-y-clinicas/")}>
@@ -361,7 +368,6 @@ export default function BlogView({
                     {post.category === "tiendas-online" ? "tiendas online" : "diseño web"}
                   </a>
                 )}
-                {id === "diseno-web-profesional" ? <a href={href("/casos-de-exito/")}>Ver casos de diseño web para empresas</a> : !note&&<a href={href("/portfolio/")}>Explorá proyectos de nuestro portfolio</a>}
                 {!note&&<a href={href("/contacto/")}>Hablemos de tu proyecto</a>}
               </aside>
             </article>

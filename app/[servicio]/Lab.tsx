@@ -865,7 +865,7 @@ export function Brief({ art, name }: { art: string; name: string }) {
           />
 
   </>;
-  const quickEdit = <a className={s.resume+" site-cta site-cta-outline"} href="#revisar-consulta" onClick={()=>{const panel=document.querySelector<HTMLDetailsElement>("#revisar-consulta");if(panel)panel.open=true}}>{done.length?"Revisar mi consulta":"Prefiero escribir mi consulta"}</a>;
+  const quickEdit = <a className={s.resume} href="#revisar-consulta" onClick={()=>{const panel=document.querySelector<HTMLDetailsElement>("#revisar-consulta");if(panel)panel.open=true}}>{done.length?"Revisar mi consulta":"Prefiero escribir mi consulta"}</a>;
   return (
     <section id="propuesta" className={s.brief} data-shop={shop||undefined}>
       <div className={p.wrap}>
@@ -877,7 +877,6 @@ export function Brief({ art, name }: { art: string; name: string }) {
           {!shop && done.length>0 && <aside className={s.recap} aria-label="Resumen de tu consulta">
             <span>Tu consulta</span>
             <ul>{[story.today[today],items[choice],story.goals[goal],dates[time]].map((text,i)=>done.includes(i)&&<li key={i}>{text}</li>)}</ul>
-            <a className={p.cta+" site-cta"} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar con estos datos</a>
           </aside>}
         </div>
         <div>

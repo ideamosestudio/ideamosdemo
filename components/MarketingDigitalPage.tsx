@@ -79,13 +79,13 @@ export default function MarketingDigitalPage({ coverClassName = "" }: { coverCla
         <p className="hero-copy"><span className="hero-copy-line">Estrategia y campañas para generar demanda.</span><span className="hero-copy-line">Más consultas calificadas y más ventas.</span></p>
         <div className="hero-actions internal-actions">
           <a className="cta-glow primary" href={whatsapp}><span>Quiero una asesoría sin cargo</span></a>
-          <a className="cta-glow secondary" href={whatsapp}><span>Quiero contactar un experto</span></a>
+          <a className="cta-glow secondary" href="#servicios-marketing"><span>Ver servicios de marketing</span></a>
         </div>
       </div>
     </section>
 
     <LightGridFrame className="marketing-light-grid">
-    <section className="md-section md-growth md-centered-intro">
+    <section className="md-section md-growth md-centered-intro" id="servicios-marketing">
       <header data-reveal>
         <p>MÁS DE 2000 CLIENTES FELICES</p>
         <h2>Growth para Pymes:<br/>atraé, convertí y escalá</h2>
@@ -149,7 +149,7 @@ export default function MarketingDigitalPage({ coverClassName = "" }: { coverCla
         <DeviceMedia src="/media/marketing-modulo.webp" alt="Sitio institucional de Grupo Módulo" contain />
         <div className="md-method-list">{method.map(([title, copy]) => <article key={title}><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div>
       </div>
-      <div className="md-double-actions"><Action>Quiero una asesoría sin cargo</Action><Action>Quiero contactar un experto</Action></div>
+      <div className="md-double-actions"><Action>Quiero una asesoría sin cargo</Action></div>
     </section>
 
     <section className="service-section service-benefits md-problems">
@@ -165,7 +165,7 @@ export default function MarketingDigitalPage({ coverClassName = "" }: { coverCla
           <h3>{title}</h3><p>{copy}</p>
         </article>)}
       </div>
-      <div className="md-double-actions"><Action>Quiero una asesoría sin cargo</Action><Action>Quiero contactar un experto</Action></div>
+      <div className="md-double-actions"><Action>Quiero una asesoría sin cargo</Action></div>
     </section>
 
     <HomeAdvisorySection />

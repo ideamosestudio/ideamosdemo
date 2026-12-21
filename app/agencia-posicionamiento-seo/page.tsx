@@ -62,7 +62,6 @@ export default function SeoPage(){
       <span className={a.tag}>Cómo trabajamos en Ideamos</span>
       <h2>Encontramos qué frena tu web. <em>Y tenemos el equipo para solucionarlo.</em></h2>
       <p>SEO y desarrollo trabajan juntos. Mejoramos tu web y medimos cuántas consultas genera.</p>
-      <a className={a.secondaryLink+" site-cta site-cta-outline"} href="#contacto-servicio">Quiero que revisen mi web</a>
      </div>
     </div>
     <div className={c.monthly}>
