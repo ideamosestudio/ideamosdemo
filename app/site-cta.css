@@ -1,0 +1,183 @@
+/* Opción 02 · Barrido extremo · 32 px por lado.
+   Important layered declarations override older page-specific CTA styles. */
+@property --cta-start {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #ff3d00;
+}
+@property --cta-middle {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #ff7a00;
+}
+@property --cta-end {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #b51f00;
+}
+@property --cta-midpoint {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 44%;
+}
+@property --cta-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 90deg;
+}
+
+@layer ideamos-cta {
+  /* State tokens are consumed only by the CTA selectors below. */
+  #site-root :where(a,button) {
+    --cta-start: #ff3d00;
+    --cta-middle: #ff7a00;
+    --cta-end: #b51f00;
+    --cta-midpoint: 44%;
+    --cta-angle: 90deg;
+    --cta-shadow: 0 14px 32px -20px rgba(255,87,0,.8);
+    --cta-focus: none;
+  }
+  #site-root :where(a,button):is(:hover,:focus-visible):not(:disabled,[aria-disabled="true"]) {
+    --cta-start: #771000;
+    --cta-middle: #ff2900;
+    --cta-end: #ffad3e;
+    --cta-midpoint: 45%;
+    --cta-shadow: 0 17px 38px -20px rgba(255,87,0,.9),inset 0 1px rgba(255,255,255,.18);
+  }
+  #site-root :where(a,button):active:not(:disabled,[aria-disabled="true"]) {
+    --cta-start: #6c0c00;
+    --cta-middle: #a61900;
+    --cta-end: #dc3a00;
+    --cta-midpoint: 55%;
+    --cta-shadow: 0 8px 20px -16px rgba(255,87,0,.72);
+  }
+  #site-root :where(a,button):focus-visible { --cta-focus: 2px solid #ff8a42; }
+
+  #site-root :where(
+    .site-cta,.portfolio-link,.portfolio-page .project-link,.blog-cta a,
+    .nav-contact,.cta-glow,.orange-cta,.cases-action,.shops-red-cta,.md-action,
+    .pw-action,.price-cta,.price-more,.contact-main button[type="submit"],
+    .contact-submit,.ideamos-footer__whatsapp,.editorial-footer .ef-cta,
+    footer .footer-brand > a,#project-dialog .dialog-actions .contact
+  ) {
+    box-sizing: border-box !important;
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 52px !important;
+    padding: 0 32px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    border: 1px solid rgba(255,139,76,.72) !important;
+    border-radius: 999px !important;
+    background: linear-gradient(var(--cta-angle),var(--cta-start) 0%,var(--cta-middle) var(--cta-midpoint),var(--cta-end) 100%) !important;
+    color: #fff !important;
+    font: 600 11px/1.2 "Poppins CTA",Arial,sans-serif !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    text-align: center !important;
+    white-space: normal !important;
+    box-shadow: var(--cta-shadow) !important;
+    outline: var(--cta-focus) !important;
+    outline-offset: 4px !important;
+    text-shadow: none !important;
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: var(--cta-transition,--cta-start .22s ease,--cta-middle .22s ease,--cta-end .22s ease,
+      --cta-midpoint .22s ease,--cta-angle .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease) !important;
+    cursor: pointer;
+  }
+
+  #site-root :where(.site-cta,.portfolio-link,.portfolio-page .project-link):not([hidden]) { display: inline-flex !important; }
+  #site-root .nav-contact { white-space: nowrap !important; }
+  #site-root .site-cta-card-link { gap: .25em !important; }
+  #site-root .blog-cta a { display: flex !important; margin-block: 10px; }
+  #site-root .portfolio-page .project-link svg { background: transparent; }
+
+  /* Keep nested labels in the same typography; retire old decorative sweeps. */
+  #site-root :where(.site-cta,.portfolio-link,.portfolio-page .project-link,.blog-cta a,
+    .nav-contact,.cta-glow,.orange-cta,.cases-action,.shops-red-cta,.md-action,
+    .pw-action,.price-cta,.price-more,.contact-submit,.editorial-footer .ef-cta,
+    #project-dialog .dialog-actions .contact) :is(span,strong,b) {
+    font: inherit !important;
+    letter-spacing: inherit !important;
+    color: inherit !important;
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    animation: none !important;
+  }
+  #site-root :where(.site-cta,.nav-contact,.cta-glow,.orange-cta,.cases-action,
+    .shops-red-cta,.md-action,.pw-action,.price-cta,.price-more,.contact-submit,
+    .ideamos-footer__whatsapp,.editorial-footer .ef-cta,footer .footer-brand > a,
+    #project-dialog .dialog-actions .contact)::before,
+  #site-root :where(.site-cta,.nav-contact,.cta-glow,.orange-cta,.cases-action,
+    .shops-red-cta,.md-action,.pw-action,.price-cta,.price-more,.contact-submit,
+    .ideamos-footer__whatsapp,.editorial-footer .ef-cta,footer .footer-brand > a,
+    #project-dialog .dialog-actions .contact):not(.site-cta-card-link)::after {
+    content: none !important;
+    animation: none !important;
+  }
+
+  /* Secondary and previously non-capsule CTAs are outlined. */
+  #site-root :where(.site-cta-outline,.portfolio-link,.portfolio-page .project-link,.blog-cta a,
+    .nav-contact,.cta-glow.secondary,.home-testimonials__site,.editorial-footer .ef-cta,
+    footer .footer-brand > a,.price-more,#project-dialog .dialog-actions .contact:not(.project-consult)) {
+    --cta-start: rgba(255,98,0,.02);
+    --cta-middle: rgba(255,98,0,.02);
+    --cta-end: rgba(255,98,0,.02);
+    border: 2px solid #ff6509 !important;
+    color: #fff !important;
+    box-shadow: none !important;
+  }
+  #site-root :where(.site-cta-outline,.portfolio-link,.portfolio-page .project-link,.blog-cta a,
+    .nav-contact,.cta-glow.secondary,.home-testimonials__site,.editorial-footer .ef-cta,
+    footer .footer-brand > a,.price-more,#project-dialog .dialog-actions .contact:not(.project-consult)):is(:hover,:focus-visible):not(:disabled,[aria-disabled="true"]) {
+    --cta-start: rgba(119,16,0,.90);
+    --cta-middle: rgba(255,54,0,.64);
+    --cta-end: rgba(255,140,24,.38);
+    --cta-midpoint: 50%;
+    border-color: #ff9a5a !important;
+  }
+  #site-root :where(.site-cta-outline,.portfolio-link,.portfolio-page .project-link,.blog-cta a,
+    .nav-contact,.cta-glow.secondary,.home-testimonials__site,.editorial-footer .ef-cta,
+    footer .footer-brand > a,.price-more,#project-dialog .dialog-actions .contact:not(.project-consult)):active:not(:disabled,[aria-disabled="true"]) {
+    --cta-start: rgba(114,14,0,.94);
+    --cta-middle: color-mix(in srgb,rgba(114,14,0,.94),rgba(190,39,0,.72));
+    --cta-end: rgba(190,39,0,.72);
+    --cta-angle: 108deg;
+    --cta-midpoint: 50%;
+    border-color: #e94b00 !important;
+  }
+
+  /* Outline contrast on light backgrounds. */
+  #site-root :where(.site-cta-outline-light,.portfolio-link,.portfolio-page .project-link,
+    .blog-cta a,.white-section .cta-glow.secondary,.service-xtreme .cta-glow.secondary,
+    .design-problems .cta-glow.secondary,.service-contact .cta-glow.secondary,
+    .review-project-actions .cta-glow.secondary,.home-testimonials__site) {
+    color: #171717 !important;
+  }
+  #site-root :where(.site-cta-outline-light,.portfolio-link,.portfolio-page .project-link,
+    .blog-cta a,.white-section .cta-glow.secondary,.service-xtreme .cta-glow.secondary,
+    .design-problems .cta-glow.secondary,.service-contact .cta-glow.secondary,
+    .review-project-actions .cta-glow.secondary,.home-testimonials__site):is(:hover,:focus-visible,:active):not(:disabled,[aria-disabled="true"]) {
+    --cta-start: #771000;
+    --cta-middle: #d92e00;
+    --cta-end: #a52c00;
+    color: #fff !important;
+  }
+
+  #site-root :where(.site-cta,.contact-submit,.orange-cta):is(:disabled,[aria-disabled="true"]) {
+    opacity: .6 !important;
+    cursor: not-allowed !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #site-root { --cta-transition: none; }
+  }
+}

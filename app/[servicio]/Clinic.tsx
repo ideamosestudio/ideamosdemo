@@ -33,8 +33,8 @@ export default function Clinic(){
           </div>
           <details key={current.name}><summary><MedicalIcon name="quote" size={30}/>Inversión y plazos</summary><p>{current.scope} Te pasamos el precio y la fecha prevista antes de empezar.</p></details>
           <div className={s.links}>
-            <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Quiero cotizar una web para "+current.message)} target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a>
-            <a href="#prueba">Ver la agenda</a>
+            <a className="site-cta site-cta-outline site-cta-outline-light" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Quiero cotizar una web para "+current.message)} target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a>
+            <a className="site-cta site-cta-outline site-cta-outline-light" href="#prueba">Ver la agenda</a>
           </div>
         </div>
       </article>

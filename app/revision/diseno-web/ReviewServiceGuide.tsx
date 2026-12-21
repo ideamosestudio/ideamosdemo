@@ -45,7 +45,7 @@ export default function ServiceGuide({ service }: { service: ServiceGuideKey }) 
           <p className="service-faq__description">{guide.intro}</p>
           <div className="service-faq__help">
             <p>¿Tenés otra pregunta?</p>
-            <a className="service-faq__contact" href={href("/contacto/")}>Hablemos</a>
+            <a className="service-faq__contact site-cta site-cta-outline" href={href("/contacto/")}>Hablemos</a>
           </div>
         </header>
         <div className="service-faq__questions" id="preguntas-frecuentes">

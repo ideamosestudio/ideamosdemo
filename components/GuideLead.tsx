@@ -42,5 +42,5 @@ export default function GuideLead({id,url}:{id:string;url:string}){
  const item=leads[id]
  if(!item)return null
  return <aside className="guide-lead" aria-label="En pocas palabras">
- <p>{item[0]}</p><div><a href="#practica">{item[1]}</a><a href={url}>{item[2]}</a></div></aside>
+ <p>{item[0]}</p><div><a className="site-cta" href="#practica">{item[1]}</a><a className="site-cta site-cta-outline site-cta-outline-light" href={url}>{item[2]}</a></div></aside>
 }

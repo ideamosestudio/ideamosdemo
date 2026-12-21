@@ -47,7 +47,7 @@ export default function Brief({title,slug,options}:{title:string;slug:string;opt
         <fieldset><legend>¿Qué necesitás?</legend>
           {options.map(o=><label key={o}><input type="checkbox" checked={selected.includes(o)} onChange={e=>setSelected(e.target.checked?[...selected,o]:selected.filter(v=>v!==o))}/>{o}</label>)}
         </fieldset><Estimate plan={plan} choose={choose} features={selected}/></>}
-    <button className={s.cta}>{review?"Pedir análisis gratis":"Pedir presupuesto"} por WhatsApp</button>
+    <button className={s.cta+" site-cta"}>{review?"Pedir análisis gratis":"Pedir presupuesto"} por WhatsApp</button>
     <small>El mensaje se abre para que lo revises. El equipo te responde cuando lo envíes.</small>
   </form>;
 }

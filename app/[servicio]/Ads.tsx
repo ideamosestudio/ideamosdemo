@@ -19,7 +19,7 @@ export function AdsHero(){
         <h1><span className={a.tag}>Agencia de Google Ads</span>{" "}Que te encuentren <span>cuando te buscan.</span></h1>
         <p>Llegá a quienes buscan lo que vendés.</p>
         <p>En Ideamos configuramos tu campaña de Google Ads en Argentina. El primer mes de seguimiento está incluido.</p>
-        <div className={a.actions}><a href="#contacto-servicio">Planificar mi campaña</a><a href="#prueba">Calcular mi inversión</a></div>
+        <div className={a.actions}><a className="site-cta" href="#contacto-servicio">Planificar mi campaña</a><a className="site-cta site-cta-outline" href="#prueba">Calcular mi inversión</a></div>
       </div>
       <div className={a.window}>
         <Story/>
@@ -86,7 +86,7 @@ export function AdsQuestions({faq}:{faq:[string,string][]}){
               <dl className={a.answers}>{answers[i].map(([title,copy,icon])=>
                 <div key={title}><dt><ServiceIcon name={icon} size={38}/>{title}</dt><dd>{copy}</dd></div>
               )}</dl>
-              <a href={links[i][0]}>{links[i][1]}
+              <a className="site-cta site-cta-outline site-cta-outline-light" href={links[i][0]}>{links[i][1]}
               </a>
             </div>
           </details>)}

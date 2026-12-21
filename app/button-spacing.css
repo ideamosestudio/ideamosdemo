@@ -22,8 +22,8 @@
   width:fit-content!important;
   min-width:0!important;
   max-width:100%;
-  padding-left:35px!important;
-  padding-right:35px!important;
+  padding-left:32px!important;
+  padding-right:32px!important;
 }
 
 /*
@@ -201,7 +201,7 @@
 
 #site-root .service-xtreme .internal-actions .cta-glow{
   min-height:50px!important;
-  padding:0 35px!important;
+  padding:0 32px!important;
   border-radius:999px!important;
   font-family:"Poppins",Arial,sans-serif!important;
   font-size:10px!important;

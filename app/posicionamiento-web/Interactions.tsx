@@ -245,7 +245,7 @@ export function Advisor({children}:{children:ReactNode}){
        <p>{tips[answers[1]]} {answers[0]===0&&answers[2]===1?"Si necesitás consultas ya, evaluemos una campaña corta mientras trabajamos el SEO.":result[1]}</p>
        <div className={x.edit}>Editar{["Plazo","Situación","Inversión"].map((label,i)=><button key={label} onClick={()=>{select(i);heading.current?.focus({preventScroll:true})}}>{label}</button>)}</div>
        {result[2]!=="#contacto-servicio"&&<a className={x.link} href={result[2]}>{result[2]==="#servicios"?"Ver ambos servicios":"Ver el servicio"}</a>}
-       <a className={x.cta} href="#contacto-servicio">Consultar con Ideamos</a>
+       <a className={x.cta+" site-cta"} href="#contacto-servicio">Consultar con Ideamos</a>
       </div>}
     </div>
    </div>
@@ -262,8 +262,8 @@ export function Advisor({children}:{children:ReactNode}){
      <label>Tu web <small>(opcional)</small><input value={web} onChange={e=>site(e.target.value)} maxLength={160} inputMode="url" autoCapitalize="none" placeholder="www.tunegocio.com.ar"/></label>
      <label>Qué ofrecés y dónde <small>(opcional)</small><input value={offer} onChange={e=>describe(e.target.value)} maxLength={220} placeholder="Ej. Desayunos en Palermo"/></label>
      {answers.length===3&&<label>Tu recomendación <small>(podés editarla)</small><textarea value={note} onChange={e=>edit(e.target.value)} maxLength={500} rows={4}/></label>}
-     <div className={c.channels}><a className={x.cta} onClick={()=>track("whatsapp_clic",recommendation)} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar por WhatsApp</a>
-      <button className={c.emailLink} aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}>Consultar por email</button>
+     <div className={c.channels}><a className={x.cta+" site-cta"} onClick={()=>track("whatsapp_clic",recommendation)} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar por WhatsApp</a>
+      <button className={c.emailLink+" site-cta site-cta-outline"} aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}>Consultar por email</button>
      </div>
      <dialog className={c.emailBox} ref={dialog} aria-labelledby="email-title" data-lenis-prevent="">
       <button className={c.closeEmail} aria-label="Cerrar" onClick={()=>dialog.current?.close()}>×</button>

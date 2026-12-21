@@ -148,7 +148,7 @@ export function Plans(){
    <dt><Icon name={icon}/>{term}</dt>
    <dd className={x.owner}>{owner}</dd>
    {[first,second].map(text=><dd key={text} className={x.benefit}><WorkshopIcon path="M5 12.5 10 17 19 7"/>{text}</dd>)}
-   <dd><a className={a.secondaryLink} href="#contacto-servicio" onClick={()=>{set(i+3);measure("plan_elegido",i?"mensual":"auditoria")}}>{action}</a></dd>
+   <dd><a className={a.secondaryLink+" site-cta site-cta-outline site-cta-outline-light"} href="#contacto-servicio" onClick={()=>{set(i+3);measure("plan_elegido",i?"mensual":"auditoria")}}>{action}</a></dd>
   </div>)}</dl>
   <div className={x.offer}>
    <WorkshopIcon path="M6 3h9l4 4v14H5V3h1M14 3v5h5M9 12h6M9 16h4"/>
@@ -287,7 +287,7 @@ export function Contact(){
    {summary&&<button onClick={()=>permit(false)}>Estimación ×</button>}
   </div>}
   <div className={c.channels}><a className="orange-cta" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)} aria-label="Quiero mejorar mi posicionamiento por WhatsApp"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 17a10 10 0 1 1 4 4l-6 1z"/><path fill="currentColor" stroke="none" d="M8 6q-4 3 2 9t8 0l-3-2-2 1q-2-1-3-3l1-2-1-3Z"/></svg>Consultar por WhatsApp</a>
-   <button className={c.emailLink} aria-haspopup="dialog" onClick={()=>email.current?.showModal()}>Consultar por email</button>
+   <button className={c.emailLink+" site-cta site-cta-outline"} aria-haspopup="dialog" onClick={()=>email.current?.showModal()}>Consultar por email</button>
   </div>
   <dialog ref={email} className={c.emailBox} data-lenis-prevent="" aria-labelledby="email-title">
    <button aria-label="Cerrar" className={c.closeEmail} onClick={()=>email.current?.close()}>×</button>

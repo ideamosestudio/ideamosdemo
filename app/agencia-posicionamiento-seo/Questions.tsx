@@ -38,7 +38,7 @@ export function Questions(){
      <dt><span aria-hidden="true" style={{backgroundImage:"url("+base+"/media/organico/"+icon+".webp)"}}/>{title}</dt>
      <dd>{text}</dd>
     </div>)}</dl>
-    <a href={href}>{link}</a>
+    <a className="site-cta site-cta-outline site-cta-outline-light" href={href}>{link}</a>
    </div>
   </details>
  })}</div>)}</div>

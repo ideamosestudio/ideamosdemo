@@ -43,8 +43,8 @@ export default function AdComparison({scope,cost,compare,action,extra}:Props){
 
       </div>
       <div data-ads-actions="" className={s.actions}>
-        <a href="#contacto-servicio">{action}</a>
-        <button type="button" aria-haspopup="dialog" onClick={()=>document.querySelector<HTMLDialogElement>('header dialog[data-demo="ads"]')?.showModal()}>Explorar anuncio
+        <a className="site-cta site-cta-outline" href="#contacto-servicio">{action}</a>
+        <button className="site-cta site-cta-outline" type="button" aria-haspopup="dialog" onClick={()=>document.querySelector<HTMLDialogElement>('header dialog[data-demo="ads"]')?.showModal()}>Explorar anuncio
         </button>
       </div>
     </div>

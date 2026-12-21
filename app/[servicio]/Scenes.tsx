@@ -630,7 +630,7 @@ export function Compare({kind,scope,cost,compare,action,extra}:{kind:keyof typeo
       {kind==="inmobiliarias"&&<p>Si usás Tokko Broker, verificamos el acceso y probamos cómo se refleja una baja antes de sincronizar tu cartera.</p>}
       {extra}
      </details>
-     <a className={a.action} href="#propuesta-inicial">{action}</a>
+     <a className={a.action+" site-cta site-cta-outline"} href="#propuesta-inicial">{action}</a>
     </div>
    </div>
  </div>

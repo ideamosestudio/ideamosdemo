@@ -77,7 +77,7 @@ export function CaseAngle({ slug }: { slug: string }) {
 }
 export function CaseInvite({ slug }: { slug: string }) {
   return (
-    <a className={s.intent} href="#propuesta-inicial">
+    <a className={s.intent+" site-cta site-cta-outline site-cta-outline-light"} href="#propuesta-inicial">
       {insights[slug][2]}
     </a>
   );

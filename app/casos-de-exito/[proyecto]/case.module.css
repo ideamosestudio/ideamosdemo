@@ -155,13 +155,14 @@
 }
 .story header a.request{display:flex;width:fit-content;max-width:100%;border-radius:30px;background:#ff7326;color:#111;padding:14px 22px;text-decoration:none;font:16px/1.3 "Gilroy ExtraBold",Arial;align-items:center;min-height:46px}
 .story header a.request:hover{background:#fff}
-.story header .request+a{font:16px/1.35 "Gilroy ExtraBold",Arial;min-height:44px}
+.story header .request+a{font:16px/1.35 "Gilroy ExtraBold",Arial;min-height:44px;margin-inline-start:12px}
 @media(prefers-reduced-motion:no-preference){
  .story header .request{transition:background .2s}
  .story .devices>img{transition:scale .55s cubic-bezier(.22,.7,.2,1)}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.story .devices:hover>img:first-child{scale:1.018}}
 @media(max-width:600px){.story header a.request,.story header .request+a{font-size:15px}.story header h1{margin:20px 0 14px}.story header{row-gap:15px}}
+@media(max-width:600px){.story header .request+a{margin:10px 0 0}}
 
 .story[data-project] header h1{margin-bottom:12px}
 .story[data-project] header h1+p{margin:0 0 24px;text-wrap:balance;color:#edeae6}

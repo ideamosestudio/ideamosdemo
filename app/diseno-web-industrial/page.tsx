@@ -69,8 +69,8 @@ export default function IndustrialPage() {
             <h1>Diseño web <br/><em>industrial.</em></h1>
             <Pitch />
             <div className={s.actions}>
-              <a className={s.button} href={contact} title="Quiero más consultas comerciales"><span>Quiero más consultas<span className={s.qualifier}> comerciales</span></span></a>
-              <a className={s.link} href="#catalogo">Probar el catálogo</a>
+              <a className={s.button+" site-cta"} href={contact} title="Quiero más consultas comerciales"><span>Quiero más consultas<span className={s.qualifier}> comerciales</span></span></a>
+              <a className={s.link+" site-cta site-cta-outline"} href="#catalogo">Probar el catálogo</a>
             </div>
           </div>
           <Surface>
@@ -202,7 +202,7 @@ export default function IndustrialPage() {
         <div className={s.wrap}>
           <h2>Mostranos qué fabricás.<br/><em>Te ayudamos a venderlo online.</em></h2>
           <p>Contanos qué hacés, a quién le vendés y qué te gustaría conseguir con tu próxima web.</p>
-          <a className={s.button} href="#cotizador" data-origin="cierre">Hablemos de tu proyecto</a>
+          <a className={s.button+" site-cta"} href="#cotizador" data-origin="cierre">Hablemos de tu proyecto</a>
         </div>
       </section>
     </main></Personalize>

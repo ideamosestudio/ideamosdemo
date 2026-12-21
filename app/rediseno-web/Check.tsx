@@ -98,7 +98,7 @@ export default function Check({onResult}:{onResult:(text:string)=>void}){
        </button>)}
      </details>
      <div className={s.planActions}>
-       <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Quiero cotizar el rediseño de mi web."+brief)} className={s.cta}>Pedir presupuesto por WhatsApp</a>
+       <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Quiero cotizar el rediseño de mi web."+brief)} className={s.cta+" site-cta"}>Pedir presupuesto por WhatsApp</a>
      </div>
      <button type="button" className={s.back} onClick={()=>{change([])}}>Volver a empezar</button>
    </>}

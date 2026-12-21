@@ -52,7 +52,7 @@ export default function PricesPage(){
            <h2>{plan.name}</h2>
            <p>{plan.scope}</p>
            <div className={s.amount}><small>Desde</small> {plan.price}</div>
-           <a href="#alcance" onClick={()=>{choose(i);enter("")}} aria-label={"Ver qué incluye el plan "+plan.name}>Ver <span>qué incluye</span><b>plan</b></a>
+           <a className="site-cta site-cta-outline site-cta-card-link" href="#alcance" onClick={()=>{choose(i);enter("")}} aria-label={"Ver qué incluye el plan "+plan.name}>Ver <span>qué incluye</span><b>plan</b></a>
          </article>)}
        </div>
      </div>
@@ -75,7 +75,7 @@ export default function PricesPage(){
              <input type="number" inputMode="numeric" value={amount} min={1} max={100000} placeholder={shop?"Ej. 15":"Ej. 3"} onChange={e=>enter(e.target.value)}/>
            </label>
            <div aria-live="polite">{!amount?null:!valid?"Ingresá una cantidad entera entre 1 y 100.000.":recommended<0?
-             <a href={chat("Hola, Ideamos. Necesito cotizar un proyecto a medida con "+size+".")}>Pedir una propuesta a medida</a>:
+             <a className="site-cta site-cta-outline site-cta-outline-light" href={chat("Hola, Ideamos. Necesito cotizar un proyecto a medida con "+size+".")}>Pedir una propuesta a medida</a>:
              recommended===choice?"El plan seleccionado cubre esa cantidad.":<button type="button" onClick={()=>choose(recommended)}>Ver {plans[recommended].name} · Desde {plans[recommended].price}</button>}</div>
          </details>
        </div>
@@ -94,13 +94,13 @@ export default function PricesPage(){
              <summary>Incluido en todos los planes</summary>
              <ul>{shared.map(text=><li key={text}>{text}</li>)}</ul>
            </details>
-           <a href={chat("Hola, Ideamos. Me interesa el plan "+selected.name+" para "+selected.goal.toLowerCase()+(size&&recommended===choice?". Necesito "+size:"")+". ¿Me pasan un presupuesto y el plazo de entrega?")}>Cotizar por WhatsApp</a>
+           <a className="site-cta" href={chat("Hola, Ideamos. Me interesa el plan "+selected.name+" para "+selected.goal.toLowerCase()+(size&&recommended===choice?". Necesito "+size:"")+". ¿Me pasan un presupuesto y el plazo de entrega?")}>Cotizar por WhatsApp</a>
          </div>
        </div>
      </div>
      <aside className={s.wrap}>
        <p>¿Tenés dudas o necesitás algo a medida?</p>
-       <a href={chat("Hola, Ideamos. Quiero coordinar una asesoría sin cargo para elegir el plan para mi proyecto.")}>Agendar una asesoría sin cargo</a>
+       <a className="site-cta site-cta-outline site-cta-outline-light" href={chat("Hola, Ideamos. Quiero coordinar una asesoría sin cargo para elegir el plan para mi proyecto.")}>Agendar una asesoría sin cargo</a>
      </aside>
    </section>
    <HomeClosingSections showAdvisory={false} darkGrid/>

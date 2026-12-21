@@ -145,7 +145,7 @@ export default function Overview({url,coverClassName=""}:{url:string;coverClassN
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>
     <div className={a.faqGrid}>
      <div className={a.faqTitle+" "+x.faqHeading}><span className={a.tag}>Preguntas frecuentes</span><h2>Antes de elegir</h2>
-      <p>¿Tenés otra pregunta?</p><a className={x.link} href="#contacto-servicio">Hablemos</a>
+      <p>¿Tenés otra pregunta?</p><a className={x.link+" site-cta site-cta-outline site-cta-outline-light"} href="#contacto-servicio">Hablemos</a>
      </div>
      <a className={a.guide+" "+x.guide} href={base+"/blog/seo/seo-o-google-ads-donde-invertir/"}>
       <img src={media+"blog/elegir-canal-640.webp"} width="640" height="366" loading="lazy" alt=""/>

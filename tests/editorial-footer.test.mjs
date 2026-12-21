@@ -21,7 +21,8 @@ test("footer preserves a static WhatsApp alternative and balanced vector signatu
   assert.match(css, /border-left:1px solid #ffffff12/);
   assert.match(css, /min-height:48px;padding:12px 8px/);
   assert.match(css, /content:"EMAIL"/);
-  assert.match(css, /font:600 11px\/1 "Poppins CTA"/);
+  const cta = await readFile(new URL("../app/site-cta.css", import.meta.url), "utf8");
+  assert.match(cta, /font: 600 11px\/1\.2 "Poppins CTA"/);
   assert.doesNotMatch(css, /\.ef-cta\{font-size:14px/);
   assert.match(css, /\.ef-eyebrow\{[^}]*font-family:"Poppins"[^}]*letter-spacing:\.16em/);
   assert.match(css, /editorial-footer h2\{[^}]*font-size:clamp\(36px,3\.2vw,52px\)!important/);

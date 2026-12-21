@@ -68,7 +68,7 @@ export default function PymePlans(){
       </label>}
       <div className={p.price}>Desde <strong>{plan.price}</strong> ARS</div>
       <details><summary>¿Qué puedo administrar?</summary><p>{edit}</p></details>
-      <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Cotizar por WhatsApp</a>
+      <a className={s.cta+" site-cta"} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Cotizar por WhatsApp</a>
      </article>
     })}
    </div>
@@ -130,7 +130,7 @@ export function PymeContact(){
   {project&&<div className={p.chosen}><span>{choice.index!=null?planPrices[choice.index].name:"Propuesta a medida"}</span><button type="button" onClick={()=>update({index:null,summary:""})}>Quitar</button></div>}
   <label>¿Qué ofrecés?<input placeholder="Ej. Muebles a medida" maxLength={120} value={activity} onChange={e=>setActivity(e.target.value)}/></label>
   <label>¿En qué zona?<input placeholder="Ej. Rosario y alrededores" maxLength={100} value={area} onChange={e=>setArea(e.target.value)}/></label>
-  <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Quiero una propuesta</a>
+  <a className={s.cta+" site-cta"} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Quiero una propuesta</a>
   <small>Se abre WhatsApp. Podés revisar el mensaje antes de enviarlo.</small>
  </div>
 }

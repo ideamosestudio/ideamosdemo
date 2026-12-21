@@ -16,7 +16,7 @@ export default function CoverOption({children}:{children:ReactNode}){
       <span className={a.tag}>Agencia de Google Ads</span>
       <h1>¿Cuánto te cuesta <span>ganar un cliente?</span></h1>
       <p>Mostramos tu negocio a quienes buscan lo que vendés. Seguimos cada consulta con tu equipo para saber qué anuncios generan ventas.</p>
-      <div className={a.actions}><a className="orange-cta" href="#prueba">Calcular mi inversión</a><a href="#contacto-servicio" onClick={()=>campaign?.setChoice(1)}>Consultar por mi campaña</a></div>
+      <div className={a.actions}><a className="orange-cta" href="#prueba">Calcular mi inversión</a><a className="site-cta site-cta-outline" href="#contacto-servicio" onClick={()=>campaign?.setChoice(1)}>Consultar por mi campaña</a></div>
     </div>
     <div className={a.store}>
       <CoverDemo art="ads"/>

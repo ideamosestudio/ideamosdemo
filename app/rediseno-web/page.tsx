@@ -75,7 +75,7 @@ export default function Redesign(){
               <p className={s.label}>Preguntas frecuentes</p>
               <h2 id="faq-redisenio">Antes de contratar un rediseño web</h2>
               <p>Pasanos tu web y contanos qué querés mejorar. Te orientamos sobre qué cambiar y qué conservar.</p>
-              <a className={s.cta} href="#consulta-web">Consultar por mi web</a>
+              <a className={s.cta+" site-cta"} href="#consulta-web">Consultar por mi web</a>
             </div>
             <div className={s.faqList}>
               {faq.map(([q,a,label,href],i)=><details key={q} open={i===0}>

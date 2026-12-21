@@ -180,8 +180,8 @@ export default async function Sector(props:Props){
           <p className={s.headline}>{copy.headline} <em>{copy.accent}</em></p>
           <p className={s.lead}>{item.lead}</p>
           <div className={s.actions}>
-            <a className={s.cta} href="#cotizador">{call}</a>
-            <a href="#demo">{{metalurgicas:"Probar un pedido",constructoras:"Comparar etapas","fabricantes-de-maquinaria":"Explorar el motor","empresas-de-ingenieria":"Ver la estructura","proveedores-industriales":"Buscar por código",logistica:"Simular un flete"}[slug]}</a>
+            <a className={s.cta+" site-cta"} href="#cotizador">{call}</a>
+            <a className={`site-cta site-cta-outline${slug==="constructoras"?" site-cta-outline-light":""}`} href="#demo">{{metalurgicas:"Probar un pedido",constructoras:"Comparar etapas","fabricantes-de-maquinaria":"Explorar el motor","empresas-de-ingenieria":"Ver la estructura","proveedores-industriales":"Buscar por código",logistica:"Simular un flete"}[slug]}</a>
           </div>
         </div>
       </header>
@@ -237,7 +237,7 @@ export default async function Sector(props:Props){
       </div><Checklist/></section></More>
       <section id="cotizador" className={s.contact}><div className={s.split}>
         <div><p className={s.rubric}>Hablá con el equipo de Ideamos</p><h2>{copy.close}</h2><p>{copy.invite}</p>
-          <a href={chat}>Consultar por WhatsApp</a>
+          <a className="site-cta site-cta-outline" href={chat}>Consultar por WhatsApp</a>
         </div>
         <Brief title={item.title} slug={slug} options={copy.options}/>
       </div></section>

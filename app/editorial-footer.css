@@ -6,8 +6,7 @@
 .ef-eyebrow span{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#ff6500;box-shadow:0 0 16px #ff650088}
 #site-root .editorial-footer h2{font-family:"Gilroy ExtraBold",Arial,sans-serif!important;font-size:clamp(36px,3.2vw,52px)!important;line-height:1.06!important;letter-spacing:-.035em;margin:0!important;color:#fafafa}
 #site-root .editorial-footer h2 em{font:inherit!important;color:#ff6a15!important;background:none!important}
-#site-root .editorial-footer .ef-cta{display:inline-flex;align-items:center;justify-content:center;gap:16px;border:1px solid #ff6500;border-radius:999px;min-height:52px;padding:15px 28px;white-space:nowrap;font:600 11px/1 "Poppins CTA",Arial,sans-serif;text-transform:uppercase;letter-spacing:1px;color:#fff;transition:background .2s,border-color .2s}
-#site-root .editorial-footer .ef-cta:hover{background:#ff6500;border-color:#ff6500;color:#0a0a0a}
+#site-root .editorial-footer .ef-cta{display:inline-flex}
 .ef-cta .site-arrow{width:18px;height:18px;flex-shrink:0}
 #site-root .editorial-footer .ef-grid{display:grid;grid-template-columns:1.1fr 1fr .8fr 1.25fr;gap:30px;padding:36px 0 20px}
 #site-root .editorial-footer .ef-grid>nav,#site-root .editorial-footer .ef-contact{display:flex;flex-direction:column;align-items:flex-start;gap:13px;padding-left:26px;border-left:1px solid #ffffff12}
@@ -40,7 +39,7 @@
 .ef-bottom a{display:inline-flex;align-items:center;gap:14px;margin-right:0;text-transform:uppercase}
 #site-root .editorial-footer a:focus-visible{outline:2px solid #ff914d;outline-offset:6px}
 @media(max-width:1000px){#site-root .editorial-footer .ef-intro{align-items:flex-start;flex-direction:column}#site-root .editorial-footer .ef-grid{grid-template-columns:1fr 1fr;gap:32px}#site-root .editorial-footer .ef-grid>nav,#site-root .editorial-footer .ef-contact{padding-left:0;border:0}}
-@media(max-width:600px){#site-root .editorial-footer .ef-inner{padding-top:52px}#site-root .editorial-footer .ef-intro{padding-bottom:36px;gap:26px}#site-root .editorial-footer .ef-cta{font-size:11px;padding:15px 20px}#site-root .editorial-footer .ef-grid{gap:32px 20px;padding-top:34px}#site-root .editorial-footer .ef-brand{grid-column:1/-1}#site-root .editorial-footer .ef-contact{grid-column:1/-1}#site-root .editorial-footer .ef-bottom{align-items:flex-start;flex-direction:column;padding-bottom:35px}.ef-bottom a{margin-right:0}#site-root .editorial-footer .ef-signature{margin-bottom:0}}
+@media(max-width:600px){#site-root .editorial-footer .ef-inner{padding-top:52px}#site-root .editorial-footer .ef-intro{padding-bottom:36px;gap:26px}#site-root .editorial-footer .ef-grid{gap:32px 20px;padding-top:34px}#site-root .editorial-footer .ef-brand{grid-column:1/-1}#site-root .editorial-footer .ef-contact{grid-column:1/-1}#site-root .editorial-footer .ef-bottom{align-items:flex-start;flex-direction:column;padding-bottom:35px}.ef-bottom a{margin-right:0}#site-root .editorial-footer .ef-signature{margin-bottom:0}}
 .ef-column-content{display:flex;flex-direction:column;align-items:flex-start;gap:13px;width:100%}
 .ef-column-toggle{display:none}
 @media(max-width:600px){
@@ -74,65 +73,4 @@
   #site-root .editorial-footer .ef-socials{justify-content:center;width:100%;padding-top:16px;border-top:1px solid #ffffff0d;margin-top:0;gap:12px}
   #site-root .editorial-footer .ef-socials a{background:#ffffff03}
   #site-root .editorial-footer .ef-bottom{align-items:center;gap:20px;font-size:10px;letter-spacing:.08em}
-}
-@media(max-width:700px){#site-root .editorial-footer .ef-cta{font-family:"Poppins",Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.04em;min-height:46px;padding:15px 20px}}
-
-/* Site-wide CTA interaction contract. The navigation CTA stays locked separately. */
-#site-root#site-root#site-root :is(
-  .cta-glow,.orange-cta,.cases-action,.shops-red-cta,
-  .md-action,.pw-action,.price-cta,.price-more,.contact-main button,
-  .contact-submit,.ideamos-footer__whatsapp,.editorial-footer .ef-cta,
-  footer .footer-brand > a
-){
-  letter-spacing:1px!important;
-  transition:letter-spacing .28s ease,background .28s ease,background-color .28s ease,border-color .28s ease,color .28s ease,box-shadow .28s ease!important;
-}
-
-#site-root#site-root#site-root :is(
-  .cta-glow,.orange-cta,.cases-action,.shops-red-cta,
-  .md-action,.pw-action,.price-cta,.price-more,.contact-main button,
-  .contact-submit,.ideamos-footer__whatsapp,.editorial-footer .ef-cta,
-  footer .footer-brand > a
-) :is(span,strong){color:inherit!important;letter-spacing:inherit!important}
-
-/* Orange-filled buttons become darker. */
-#site-root#site-root#site-root :is(
-  .cta-glow,.orange-cta,.cases-action,.shops-red-cta,.md-action,.pw-action,
-  .price-cta,.price-more,.contact-main button,.contact-submit,.ideamos-footer__whatsapp
-):is(:hover,:focus-visible):not(:disabled){
-  background:linear-gradient(105deg,#d84400,#8f1900)!important;
-  border-color:#d84400!important;
-  color:#fff!important;
-  letter-spacing:2px!important;
-  box-shadow:0 0 18px rgba(196,55,0,.34),0 0 38px rgba(143,25,0,.18)!important;
-  transform:none!important;
-}
-
-/* Outlined buttons gain the regular brand-orange fill and white type. */
-#site-root#site-root#site-root :is(
-  .hero .hero-actions .cta-glow.secondary,
-  .review-project-actions .cta-glow.secondary,.editorial-footer .ef-cta,
-  footer .footer-brand > a
-):is(:hover,:focus-visible):not(:disabled){
-  background:linear-gradient(105deg,#ff6200,#c82400)!important;
-  border-color:#ff6200!important;
-  color:#fff!important;
-  letter-spacing:2px!important;
-  box-shadow:0 0 18px rgba(255,78,0,.35),0 0 38px rgba(255,78,0,.18)!important;
-  transform:none!important;
-}
-
-/* The navigation CTA deliberately keeps its current interaction unchanged. */
-#site-root#site-root#site-root .nav .nav-contact{
-  letter-spacing:1px!important;
-  transition:background .28s ease,background-color .28s ease,border-color .28s ease,color .28s ease,box-shadow .28s ease!important;
-}
-
-#site-root#site-root#site-root .nav .nav-contact:is(:hover,:focus-visible):not(:disabled){
-  background:linear-gradient(105deg,#ff6200,#c82400)!important;
-  border-color:#ff6200!important;
-  color:#fff!important;
-  letter-spacing:1px!important;
-  box-shadow:0 0 18px rgba(255,78,0,.35),0 0 38px rgba(255,78,0,.18)!important;
-  transform:none!important;
 }

@@ -79,7 +79,7 @@ export function Advisor(){
     <label>¿Cuánto te queda por venta? (ARS)<input type="text" inputMode="numeric" maxLength={12} value={margin} placeholder="Ej. 40000" onChange={e=>setMargin(e.target.value)} aria-invalid={!!margin&&!valid}/></label>
     <output aria-live="polite">{valid?<><b>{sales.toLocaleString("es-AR")}</b>{sales===1?"venta adicional":"ventas adicionales"}</>:margin?"Ingresá un monto mayor a cero, sin decimales.":"Ingresá tu ganancia para calcular."}</output>
     <p>Dividimos el costo inicial de la web por lo que te queda de cada venta. Redondeamos hacia arriba. El cálculo no incluye gastos mensuales ni predice ventas.</p>
-    {valid&&<a className={s.consult} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Estuve evaluando el plan "+planPrices[selected].name+". ¿Me cuentan qué incluye y cuánto cuesta para mi negocio?")}>Consultar por este plan</a>}
+    {valid&&<a className={s.consult+" site-cta"} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Estuve evaluando el plan "+planPrices[selected].name+". ¿Me cuentan qué incluye y cuánto cuesta para mi negocio?")}>Consultar por este plan</a>}
    </div>
   </div>
  </div>

@@ -38,6 +38,7 @@ export default function ContextLink({ kind }: { kind: string }) {
         Ver proyecto relacionado
       </a>
       <a
+        className="site-cta site-cta-outline site-cta-outline-light"
         href={
           "https://wa.me/" +
           WHATSAPP_NUMBER +

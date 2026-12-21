@@ -45,7 +45,7 @@ export default function SeoPage(){
      <div>
       <h1><span className={a.tag}>Agencia de posicionamiento SEO</span>{" "}Que te encuentren en Google. <span>Que te elijan a vos.</span></h1>
       <p>Mejoramos tu web para que más personas encuentren tu negocio en Google y se conviertan en clientes. Nuestro equipo de SEO y desarrollo implementa los cambios.</p>
-      <div className={a.actions}><a href="#contacto-servicio">Quiero que revisen mi web</a><a href="#ejemplo">Probar el ejemplo</a></div>
+      <div className={a.actions}><a className="site-cta" href="#contacto-servicio">Quiero que revisen mi web</a><a className="site-cta site-cta-outline" href="#ejemplo">Probar el ejemplo</a></div>
      </div>
      <div className={[a.window,x.storyDock].join(" ")}><Story/></div>
     </div>
@@ -62,7 +62,7 @@ export default function SeoPage(){
       <span className={a.tag}>Cómo trabajamos en Ideamos</span>
       <h2>Encontramos qué frena tu web. <em>Y tenemos el equipo para solucionarlo.</em></h2>
       <p>SEO y desarrollo trabajan juntos. Mejoramos tu web y medimos cuántas consultas genera.</p>
-      <a className={a.secondaryLink} href="#contacto-servicio">Quiero que revisen mi web</a>
+      <a className={a.secondaryLink+" site-cta site-cta-outline"} href="#contacto-servicio">Quiero que revisen mi web</a>
      </div>
     </div>
     <div className={c.monthly}>

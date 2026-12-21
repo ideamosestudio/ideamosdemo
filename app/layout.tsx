@@ -30,6 +30,7 @@ import "./desktop-button-typography.css";
 import "./icons.css";
 import "./portfolio-links.css";
 import "./editorial-footer.css";
+import "./site-cta.css";
 
 const homeMetadata = createPageMetadata({
   title: "Diseño web para empresas en Argentina | Ideamos",

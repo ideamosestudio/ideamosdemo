@@ -156,7 +156,7 @@ export function Contact(){
  <label htmlFor="web">Dirección de tu web (opcional)</label>
  <input id="web" placeholder="tuempresa.com.ar" type="text" autoComplete="url" inputMode="url" maxLength={400} value={url} aria-invalid={state==="invalid"} onChange={e=>{try{edit({raw:e.target.value,url:clean(e.target.value)})}catch{edit({raw:e.target.value,url:""})}status("idle");result(undefined)}} aria-describedby={state==="invalid"?"web-error":undefined}/>
  {state==="invalid"&&<p id="web-error" role="alert">Revisá la dirección. Por ejemplo, ideamos.com.ar</p>}
- <button className={s.cta} type="submit">Quiero que revisen mi web</button>
+ <button className={s.cta+" site-cta"} type="submit">Quiero que revisen mi web</button>
  <small>Se abre WhatsApp{draft.report?" con tu autoevaluación":""}. Vos decidís si enviás el mensaje.</small>
  <details id="opciones-avanzadas" className={s.advanced}><summary>Opciones avanzadas</summary>
  <p className={s.label}>Diagnóstico móvil</p>
@@ -207,7 +207,7 @@ export function QuickReview(){
  buttonContact("rediseno");window.location.assign(contactDestination(wa("Hola, Ideamos. Quiero rediseñar "+url+". ¿Podemos revisar qué conviene cambiar y qué mantener?"+brief.replace(" Mi web es "+draft.url+"\n",""))))
  }}>
  <label htmlFor="site">¿Qué web te gustaría renovar?</label>
- <div><input type="text" name="site" id="site" value={draft.raw} autoComplete="url" inputMode="url" required maxLength={400} placeholder="tuempresa.com.ar" aria-describedby={error&&!draft.url?"site-error":undefined} aria-invalid={error&& !draft.url} onChange={e=>{show(false);try{edit({raw:e.target.value,url:clean(e.target.value)})}catch{edit({raw:e.target.value,url:""})}}}/><button type="submit" aria-label="Quiero renovar mi web por WhatsApp">Quiero renovar mi web</button></div>
+ <div><input type="text" name="site" id="site" value={draft.raw} autoComplete="url" inputMode="url" required maxLength={400} placeholder="tuempresa.com.ar" aria-describedby={error&&!draft.url?"site-error":undefined} aria-invalid={error&& !draft.url} onChange={e=>{show(false);try{edit({raw:e.target.value,url:clean(e.target.value)})}catch{edit({raw:e.target.value,url:""})}}}/><button className="site-cta" type="submit" aria-label="Quiero renovar mi web por WhatsApp">Quiero renovar mi web</button></div>
  {error&&!draft.url&&<small id="site-error" role="alert">Revisá el dominio. Por ejemplo, ideamos.com.ar</small>}
  <a href="#revision">Hacer la autoevaluación</a>
  </form>
