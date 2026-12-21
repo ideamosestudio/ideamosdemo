@@ -11,7 +11,7 @@
   /* Keep the desktop navigation available on compact desktop screens. */
   #site-root .nav{
     display:grid;
-    grid-template-columns:minmax(138px,170px) minmax(0,1fr) clamp(178px,18vw,260px);
+    grid-template-columns:minmax(138px,170px) minmax(0,1fr) clamp(234px,18vw,260px);
     gap:clamp(12px,1.7vw,28px);
     padding-inline:clamp(18px,2vw,34px);
   }
@@ -163,7 +163,6 @@
     padding-inline:clamp(16px,1.6vw,28px)!important;
     font-size:clamp(9px,.72vw,12px)!important;
   }
-  #site-root .service-xtreme .internal-actions>*:nth-child(2){display:none!important}
   #site-root .design-problems-layout{
     grid-template-columns:minmax(0,1.08fr) minmax(250px,.72fr)!important;
     gap:clamp(38px,6vw,110px)!important;
@@ -296,8 +295,8 @@
 }
 
 @media (min-width:981px) and (max-width:1199px){
-  #site-root .nav{grid-template-columns:138px minmax(0,1fr) 190px}
-  #site-root .nav .desktop-navigation{gap:12px;font-size:9px}
+  #site-root .nav{grid-template-columns:126px minmax(0,1fr) 234px;gap:10px}
+  #site-root .nav .desktop-navigation{gap:10px;font-size:9px}
   #site-root .nav .nav-contact{font-size:9px}
 
   #site-root .home-page .section-heading>span,

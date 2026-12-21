@@ -285,7 +285,7 @@ export function Calculator({ kind,send,initial }: { kind: keyof typeof scenarios
       <p>{config.note}</p>
       {valid && extraOk && (
         <a
-          className={s.send}
+          className={s.send+" site-cta site-cta-outline site-cta-outline-light"}
           href={
             "https://wa.me/" +
             WHATSAPP_NUMBER +
@@ -475,7 +475,7 @@ export function Audit({send,initial}:Channel={}) {
           <b>{next ? "Por dónde empezar" : "Completaste la revisión"}</b>
           <p>{next?.[1] ?? "Compará los clics desde Google con los presupuestos del mes. Si subieron las visitas y no las consultas, probá pedir precio desde tu celular."}</p>
         </div>
-        {!send && <a className={p.cta} href="#propuesta">Quiero que revisen mi web</a>}
+        {!send && <a className={p.cta+" site-cta"} href="#propuesta">Quiero que revisen mi web</a>}
         <SeoCheck />
       </div>
     </div>
@@ -716,7 +716,7 @@ export function Lab({ art }: { art: string }) {
           </details>
           <Decision kind={kind}/>
           {kind === "sistemas" && <Manual />}
-          {kind!=="seo" && <a href="#propuesta">Preparar mi consulta</a>}
+          {kind!=="seo" && <a className={kind==="salud"?"site-cta":"site-cta site-cta-outline site-cta-outline-light"} href="#propuesta">Preparar mi consulta</a>}
         </div>
         {kind === "inmobiliarias" ? (
           <Search />
@@ -877,7 +877,6 @@ export function Brief({ art, name }: { art: string; name: string }) {
           {!shop && done.length>0 && <aside className={s.recap} aria-label="Resumen de tu consulta">
             <span>Tu consulta</span>
             <ul>{[story.today[today],items[choice],story.goals[goal],dates[time]].map((text,i)=>done.includes(i)&&<li key={i}>{text}</li>)}</ul>
-            <a className={p.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar con estos datos</a>
           </aside>}
         </div>
         <div>
@@ -947,7 +946,7 @@ export function Brief({ art, name }: { art: string; name: string }) {
           </details>
           {!shop && <p className={s.preview}>Si cambiás tus respuestas, se vuelve a preparar el mensaje.</p>}
           <a
-            className={p.cta}
+            className={p.cta+" site-cta"}
             href={"https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message)}
           >
             {shop?"Cotizar por WhatsApp":"Consultar por WhatsApp"}

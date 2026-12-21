@@ -905,3 +905,23 @@
  .page[data-service=ads] .answers dt{display:flex;gap:9px;align-items:center;font-size:17px}
  .page[data-service=ads] .answers dt img{position:static;flex:none;width:30px;height:30px;margin:0!important;}
 }
+
+@layer ideamos-compact-cover {
+  @media (min-width: 961px) {
+    .page:is([data-service=ads],[data-service=seo]) .hero .layout {
+      min-height: var(--compact-cover-height) !important;
+      padding-block: calc(var(--compact-cover-header) + var(--compact-cover-dense-top)) var(--compact-cover-dense-bottom) !important;
+    }
+  }
+  @media (max-width: 960px) {
+    .page:is([data-service=ads],[data-service=seo]) .hero .layout {
+      min-height: 0 !important;
+      padding-block: calc(var(--compact-cover-header) + 24px) 24px !important;
+    }
+  }
+  @media (min-width: 701px) and (max-width: 960px) {
+    .page:is([data-service=ads],[data-service=seo]) .hero .window {
+      height: clamp(280px, 34svh, 350px) !important;
+    }
+  }
+}

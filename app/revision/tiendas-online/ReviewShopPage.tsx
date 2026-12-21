@@ -32,10 +32,10 @@ const problems = [
   ["“Ya tengo una tienda, pero no convierte”", "Revisamos el recorrido de compra, la información de productos y las dificultades para pagar o recibir pedidos. Priorizamos mejoras con los datos disponibles; ningún rediseño garantiza ventas por sí solo."],
 ];
 
-function Actions() {
+function Actions({ portfolio = false }: { portfolio?: boolean } = {}) {
   return <div className="hero-actions internal-actions">
     <a className="cta-glow primary" href={WHATSAPP_URL}><span>Quiero una asesoría sin cargo</span></a>
-    <a className="cta-glow secondary" href={WHATSAPP_URL}><span>Quiero contactar un experto</span></a>
+    {portfolio && <PortfolioLink button>Ver proyectos de tiendas online</PortfolioLink>}
   </div>;
 }
 
@@ -58,7 +58,7 @@ export default function ShopPage() {
         <p className="availability"><i/> ECOMMERCE PROFESIONAL</p>
         <h1><span>Diseño de tiendas online.</span><span>Tu negocio, listo para crecer.</span></h1>
         <p className="hero-copy shop-hero-copy">Desarrollamos tiendas online para empresas de Argentina.<br/>Diseño, catálogo, pagos y envíos según tu operación. Sin comisiones de Ideamos por venta.</p>
-        <Actions />
+        <Actions portfolio />
       </div>
     </section>
 
@@ -102,7 +102,6 @@ export default function ShopPage() {
       </div>
       <div className="shops-ecommerce-actions">
         <a className="orange-cta" href={WHATSAPP_URL}>QUIERO UNA TIENDA ONLINE</a>
-        <a className="orange-cta" href={WHATSAPP_URL}>QUIERO HABLAR CON UN EXPERTO</a>
       </div>
     </section>
 

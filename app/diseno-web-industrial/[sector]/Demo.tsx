@@ -322,7 +322,7 @@ function Route(){
 const demos={metalurgicas:Metal,constructoras:Works,"fabricantes-de-maquinaria":Motor,"empresas-de-ingenieria":Structure,"proveedores-industriales":Cart,logistica:Route};
 export default function Demo({slug,offer}:{slug:keyof typeof demos;offer?:string}){
   const Panel=demos[slug];
-  return <div className={s.panel}><Panel/>{offer && <a href="#cotizador" className={s.fromDemo} onClick={()=>{
+  return <div className={s.panel}><Panel/>{offer && <a href="#cotizador" className={s.fromDemo+" site-cta site-cta-outline"+(["constructoras","metalurgicas","proveedores-industriales"].includes(slug)?" site-cta-outline-light":"")} onClick={()=>{
     window.dispatchEvent(new CustomEvent("ideamos:feature",{detail:offer}))
   }}>{{metalurgicas:"Quiero recibir pedidos por lote",constructoras:"Quiero mostrar mis obras","fabricantes-de-maquinaria":"Quiero un despiece para mi catálogo","empresas-de-ingenieria":"Quiero mostrar modelos por capas","proveedores-industriales":"Quiero recibir pedidos de varios códigos",logistica:"Quiero un simulador de fletes"}[slug]}</a>}</div>;
 }

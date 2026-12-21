@@ -35,6 +35,6 @@ export default function Visibility({sector}:{sector:keyof typeof examples}) {
       </div>
     </div>
     <div className={s.note}>Simulación con datos ficticios. No consulta buscadores ni garantiza menciones.</div>
-    <a href={sector==="industrial"?"#diagnostico":"#revision"} data-origin="ia">{sector==="industrial"?"Pedir diagnóstico gratuito":"Evaluar mi web"}</a>
+    <a className="site-cta site-cta-outline" href={sector==="industrial"?"#diagnostico":"#revision"} data-origin="ia">{sector==="industrial"?"Pedir diagnóstico gratuito":"Evaluar mi web"}</a>
   </div>;
 }

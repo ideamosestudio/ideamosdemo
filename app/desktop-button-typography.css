@@ -6,7 +6,7 @@
   font-display:swap;
 }
 
-/* One shared CTA appearance on desktop, including hover and keyboard focus. */
+/* Desktop navigation and layout rules. CTA styling lives in site-cta.css. */
 @media (min-width:981px){
   #site-root#site-root .nav{
     background:linear-gradient(180deg,rgba(9,9,12,.28),rgba(5,5,8,.12))!important;
@@ -17,7 +17,7 @@
     transition:background-color .35s ease,background .35s ease,border-color .35s ease,box-shadow .35s ease!important;
   }
 
-  #site-root#site-root .nav.nav-scrolled{
+  #site-root#site-root .nav:is(.nav-scrolled,.nav-black){
     background:rgba(3,3,3,.96)!important;
     border-bottom-color:rgba(255,255,255,.12)!important;
     box-shadow:0 12px 34px rgba(0,0,0,.32)!important;
@@ -34,161 +34,15 @@
   ){
     display:inline-flex!important;
     position:relative;
-    align-items:center!important;
-    justify-content:center!important;
-    box-sizing:border-box!important;
-    width:fit-content!important;
-    min-width:0!important;
-    max-width:100%!important;
-    height:52px!important;
-    min-height:52px!important;
-    padding:0 35px!important;
-    gap:0!important;
-    border:1px solid rgba(255,125,55,.7)!important;
-    border-radius:999px!important;
-    background:linear-gradient(105deg,#ff6200,#c82400)!important;
-    color:#fff!important;
-    font-family:"Poppins CTA",Arial,sans-serif!important;
-    font-size:11px!important;
-    font-weight:600!important;
-    line-height:1!important;
-    letter-spacing:1px!important;
-    text-transform:uppercase!important;
-    text-decoration:none!important;
-    text-align:center!important;
-    white-space:nowrap!important;
-    box-shadow:0 0 25px rgba(255,78,0,.28)!important;
-    transform:none!important;
-    filter:none!important;
-    animation:none!important;
-    transition:background .28s ease,border-color .28s ease,color .28s ease,box-shadow .28s ease!important;
-    cursor:pointer;
   }
 
-  /* Reset the single-button tablet margins when both desktop CTAs are visible. */
   #site-root#site-root .home-page .ecommerce-actions > .cta-glow{
     margin-inline:0!important;
-  }
-  /* The header CTA is the only outlined variant. */
-  #site-root#site-root .nav .nav-contact{
-    border:2px solid #ff5a00!important;
-    background:rgba(0,0,0,.08)!important;
-    box-shadow:none!important;
-  }
-
-  #site-root#site-root :is(
-    .nav-contact,.cta-glow,.orange-cta,.cases-action,
-    .shops-red-cta,.md-action,.pw-action,.price-cta,.price-more,
-    .contact-submit,.ideamos-footer__whatsapp,footer .footer-brand>a
-  ) :is(span,strong){
-    color:inherit!important;
-    font:inherit!important;
-    letter-spacing:inherit!important;
-  }
-
-  #site-root#site-root :is(
-    .nav-contact,.cta-glow,.orange-cta,.cases-action,
-    .shops-red-cta,.md-action,.pw-action,.price-cta,.price-more,
-    .contact-submit,.ideamos-footer__whatsapp,footer .footer-brand>a
-  )::before,
-  #site-root#site-root :is(
-    .nav-contact,.cta-glow,.orange-cta,.cases-action,
-    .shops-red-cta,.md-action,.pw-action,.price-cta,.price-more,
-    .contact-submit,.ideamos-footer__whatsapp,footer .footer-brand>a
-  )::after{
-    content:none!important;
-  }
-
-  #site-root#site-root :is(
-    .nav-contact,.cta-glow,.orange-cta,.cases-action,
-    .shops-red-cta,.md-action,.pw-action,.price-cta,.price-more,
-    .contact-submit,.ideamos-footer__whatsapp,footer .footer-brand>a
-  ):is(:hover,:focus-visible):not(:disabled){
-    letter-spacing:1px!important;
-    background:linear-gradient(105deg,#d84400,#8f1900)!important;
-    box-shadow:
-      0 0 18px rgba(255,78,0,.35),
-      0 0 42px rgba(255,78,0,.18),
-      inset 0 0 18px rgba(255,190,120,.12)!important;
-    transform:none!important;
-  }
-
-  #site-root#site-root .nav .nav-contact:is(:hover,:focus-visible){
-    background:linear-gradient(105deg,#ff6200,#c82400)!important;
-    color:#fff!important;
-    box-shadow:
-      0 0 18px rgba(255,78,0,.28),
-      0 0 38px rgba(255,78,0,.14),
-      inset 0 0 18px rgba(255,90,0,.07)!important;
-  }
-
-  #site-root#site-root :is(
-    .nav-contact,.cta-glow,.orange-cta,.cases-action,
-    .shops-red-cta,.md-action,.pw-action,.price-cta,.price-more,
-    .contact-submit,.ideamos-footer__whatsapp,footer .footer-brand>a
-  ):focus-visible{
-    outline:2px solid #ff6200;
-    outline-offset:4px;
-  }
-
-  #site-root#site-root .contact-submit:disabled{
-    opacity:.6;
-    cursor:wait;
   }
 
   #site-root#site-root .case-lightbox-close,
   #site-root#site-root .case-lightbox-close span{
     font-size:11px!important;
     font-weight:600!important;
-  }
-
-  /* Cover CTAs only: outlined secondary and a slow light drift on primary. */
-  #site-root#site-root .hero .hero-actions .cta-glow.primary{
-    isolation:isolate;
-    overflow:hidden;
-  }
-
-  #site-root#site-root .hero .hero-actions .cta-glow.primary::before{
-    position:absolute;
-    z-index:0;
-    inset:0;
-    border-radius:inherit;
-    background:linear-gradient(
-      110deg,
-      transparent 20%,
-      rgba(255,230,205,.14) 42%,
-      rgba(255,255,255,.2) 50%,
-      rgba(255,230,205,.12) 58%,
-      transparent 80%
-    );
-    background-position:125% 0;
-    background-size:220% 100%;
-    content:""!important;
-    opacity:.35;
-    pointer-events:none;
-    animation:cover-cta-light-drift 7s ease-in-out infinite!important;
-  }
-
-  #site-root#site-root .hero .hero-actions .cta-glow.primary>span{
-    position:relative;
-    z-index:1;
-  }
-
-  #site-root#site-root .hero .hero-actions .cta-glow.secondary{
-    border:2px solid #ff5a00!important;
-    background:transparent!important;
-  }
-}
-@keyframes cover-cta-light-drift{
-  0%,18%{background-position:125% 0;opacity:.22}
-  50%{opacity:.48}
-  82%,100%{background-position:-125% 0;opacity:.22}
-}
-
-@media (min-width:981px) and (prefers-reduced-motion:reduce){
-  #site-root#site-root .hero .hero-actions .cta-glow.primary::before{
-    background-position:50% 0;
-    opacity:.25;
-    animation:none!important;
   }
 }

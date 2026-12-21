@@ -39,7 +39,7 @@ function Actions() {
   </div>;
 }
 
-export default function ShopPage() {
+export default function ShopPage({ coverClassName = "" }: { coverClassName?: string }) {
   useEffect(() => {
     const onScroll = () => document.documentElement.style.setProperty("--scroll", String(window.scrollY));
     onScroll();
@@ -47,17 +47,17 @@ export default function ShopPage() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  return <main className="internal-page shops-page">
+  return <main className={`internal-page shops-page navigation-page ${coverClassName}`}>
     <SiteHeader />
 
-    <section className="hero internal-home-hero matches-home-hero shop-hero" id="inicio">
+    <section className="hero internal-home-hero matches-home-hero shop-hero navigation-hero" id="inicio">
       <ManagedBackgroundVideo eager className="hero-video" src={asset("/media/hero.mp4")} poster={asset("/media/hero-poster.webp")} />
       <div className="hero-overlay" /><div className="hero-aurora" />
       <HeroChrome />
       <div className="hero-center">
         <p className="availability"><i/> DISEÑO DE TIENDAS ONLINE EN ARGENTINA</p>
-        <h1><span>Vendé con tu tienda online.</span><span>Gestioná cada pedido.</span></h1>
-        <p className="hero-copy shop-hero-copy">Diseñamos el catálogo y configuramos pagos y envíos.<br/>Podés actualizar precios y stock desde tu panel.</p>
+        <h1><span>Vendé con tu tienda.</span><span>Gestioná cada pedido.</span></h1>
+        <p className="hero-copy shop-hero-copy"><span className="hero-copy-line">Vendé online con pagos y envíos configurados.</span><span className="hero-copy-line">Actualizá precios y stock desde tu panel.</span></p>
         <Actions />
       </div>
     </section>

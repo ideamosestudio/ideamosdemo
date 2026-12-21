@@ -29,6 +29,6 @@ export default function Example({name,title,options,art}:Props){
     {art==="pymes"&&<p className={s.sample}><strong>Ejemplo de mensaje que te llegaría</strong>{inquiries[selected]}</p>}
    </div>
   </div>
-  <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Consultar por mi caso</a>
+  <a className="site-cta site-cta-outline site-cta-outline-light" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Consultar por mi caso</a>
  </div>
 }

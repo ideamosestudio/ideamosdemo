@@ -115,8 +115,8 @@ export default async function Page(props: Props) {
               <em>.</em>
             </h1>
             <p>{goal}</p>
-            <a className={s.request} href={contact}>{request}</a>
-            <a href="#recorrido">
+            <a className={s.request+" site-cta"} href={contact}>{request}</a>
+            <a className={`site-cta site-cta-outline${["almat","vanesa-klimaszewski","el-pampa-hogar"].includes(p.slug)?" site-cta-outline-light":""}`} href="#recorrido">
               {tourLabel}
             </a>
           </div>
@@ -217,7 +217,7 @@ export default async function Page(props: Props) {
             } as Record<string,string>)[p.service]||"Conocé el servicio"}</a>
             <a href={asset("/casos-de-exito/#proyectos")}>Ver proyectos por rubro</a>
           </div>
-          <a href={contact}>{request}</a>
+          <a className="site-cta site-cta-outline" href={contact}>{request}</a>
           <a className={s.follow} href={asset("/casos-de-exito/" + next.slug + "/")}>
             <img loading="lazy" width="480" height="333" alt="" src={asset("/portfolio/assets/thumb-"+next.image+".webp")}/>
             <span><small>Siguiente proyecto</small>{next.name}</span>

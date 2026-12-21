@@ -1,0 +1,14 @@
+.navigationPage{}
+@media(min-width:960px){
+ :global(#site-root#site-root) .navigationPage :global(.navigation-hero .hero-center){width:100%!important;max-width:none!important;align-items:center!important;transform:none!important}
+ :global(#site-root#site-root) .navigationPage :global(.navigation-hero .hero-center) :global(:is(h1,.hero-copy,.hero-actions,.availability)){margin-inline:auto!important;text-align:center!important;justify-content:center!important}
+ :global(#site-root#site-root) .navigationPage :global(.navigation-hero .hero-center h1){font-size:64.8px!important;line-height:.98!important}
+ :global(#site-root#site-root) .navigationPage :global(.navigation-hero .hero-overlay){background:linear-gradient(180deg,#05050585,#05050522 48%,#050505c9),radial-gradient(circle at 50% 50%,transparent,#0505058f 88%)!important}
+}
+@media(max-width:959px){
+ :global(#site-root) .navigationPage :global(.navigation-hero .hero-center h1){max-width:760px!important;margin:26px auto 22px!important;font-size:clamp(42px,6.4vw,56px)!important;line-height:1.02!important;letter-spacing:-.04em!important}
+ :global(#site-root) .navigationPage :global(.navigation-hero .hero-copy){max-width:600px!important;font-size:15px!important}
+}
+@media(max-width:700px){
+ :global(#site-root) .navigationPage :global(.navigation-hero .hero-center h1){font-size:40px!important}
+}

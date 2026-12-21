@@ -2,22 +2,33 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const cssUrl = new URL("../app/editorial-footer.css", import.meta.url);
+const cssUrl = new URL("../app/site-cta.css", import.meta.url);
 const layoutUrl = new URL("../app/layout.tsx", import.meta.url);
 
 test("the global CTA interaction layer is loaded last", async () => {
   const layout = await readFile(layoutUrl, "utf8");
-  assert.match(layout, /import "\.\/portfolio-links\.css";\s*import "\.\/editorial-footer\.css";/);
+  assert.match(layout, /import "\.\/editorial-footer\.css";\s*import "\.\/site-cta\.css";/);
 });
 
-test("CTA hover states add one pixel of tracking while navigation stays fixed", async () => {
+test("all CTA states follow the approved capsule, 32px padding and fixed geometry", async () => {
   const css = await readFile(cssUrl, "utf8");
 
-  assert.match(css, /letter-spacing:1px!important/);
-  assert.match(css, /transition:letter-spacing \.28s ease/);
-  assert.match(css, /letter-spacing:2px!important/);
-  assert.match(css, /\.nav \.nav-contact:is\(:hover,:focus-visible\):not\(:disabled\)[^{]*\{[^}]*letter-spacing:1px!important/s);
-  assert.match(css, /linear-gradient\(105deg,#d84400,#8f1900\)!important/);
-  assert.match(css, /linear-gradient\(105deg,#ff6200,#c82400\)!important/);
-  assert.match(css, /color:#fff!important/);
+  assert.match(css, /@layer ideamos-cta/);
+  assert.match(css, /padding: 0 32px !important/);
+  assert.match(css, /min-height: 52px !important/);
+  assert.match(css, /border-radius: 999px !important/);
+  assert.match(css, /letter-spacing: 1px !important/);
+  assert.doesNotMatch(css, /letter-spacing: 2px/);
+  assert.match(css, /--cta-start: #ff3d00;[\s\S]*?--cta-middle: #ff7a00;[\s\S]*?--cta-end: #b51f00;/);
+  assert.match(css, /--cta-start: #771000;[\s\S]*?--cta-middle: #ff2900;[\s\S]*?--cta-end: #ffad3e;/);
+  assert.match(css, /transform: none !important/);
+  assert.match(css, /scale: none !important/);
+  assert.match(css, /border: 2px solid #ff6509 !important/);
+});
+
+test("standalone service, price and case pages opt into the shared CTA family", async () => {
+  for (const route of ["diseno-web-industrial", "diseno-web-industrial/metalurgicas", "diseno-web-para-pymes", "agencia-google-ads", "agencia-posicionamiento-seo", "rediseno-web", "precios", "casos-de-exito/almat", "herramientas"]) {
+    const html = await readFile(new URL(`../out/${route}/index.html`, import.meta.url), "utf8");
+    assert.match(html, /class="[^"]*\bsite-cta\b[^"]*"/, route);
+  }
 });

@@ -94,7 +94,7 @@ export function Campaign({children,questions}:{children:ReactNode;questions:Reac
      <p>{fmt.format(sales)} × ${fmt.format(unit)} de margen = ${fmt.format(sales*unit)}.</p>
      <p>Con una venta más te quedarían ${fmt.format((sales+1)*unit-amount)} después de descontar marketing, antes de gastos fijos e impuestos.</p></>:<p>Ingresá dos importes mayores que cero.</p>}</div>
     <label><input type="checkbox" disabled={!valid} checked={include&&valid} onChange={e=>toggle(e.target.checked)}/>Incluir los importes en mi consulta</label>
-    <a className={x.cta} href="#contacto-servicio">Revisar mi inversión</a>
+    <a className={x.cta+" site-cta"} href="#contacto-servicio">Revisar mi inversión</a>
    </div>
   </div></section>
   {questions}
@@ -108,8 +108,8 @@ export function Campaign({children,questions}:{children:ReactNode;questions:Reac
      {goal&&<p aria-live="polite">{goals.find(([name])=>name===goal)?.[1]}</p>}
      <label>Qué vendés y dónde <small>(opcional)</small><input value={offer} maxLength={220} onChange={e=>describe(e.target.value)} placeholder="Ej. Ramos de flores en Palermo"/></label>
      {include&&valid&&<p>{estimate} <button className={x.link} onClick={()=>toggle(false)}>Quitar</button></p>}
-     <div className={c.channels}><a className={x.cta} onClick={()=>signal("marketing_whatsapp_clic",{ubicacion:"propuesta"})} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar por WhatsApp</a>
-      <button className={c.emailLink} aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}>Consultar por email</button></div>
+     <div className={c.channels}><a className={x.cta+" site-cta"} onClick={()=>signal("marketing_whatsapp_clic",{ubicacion:"propuesta"})} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar por WhatsApp</a>
+      <button className={c.emailLink+" site-cta site-cta-outline"} aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}>Consultar por email</button></div>
      <dialog className={c.emailBox} ref={dialog} aria-labelledby="email-title" data-lenis-prevent="">
       <button className={c.closeEmail} aria-label="Cerrar" onClick={()=>dialog.current?.close()}>×</button>
       <h3 id="email-title">Consultar por email</h3><p>{message}</p><ContactLeadForm service="marketing-digital" context={message}/>

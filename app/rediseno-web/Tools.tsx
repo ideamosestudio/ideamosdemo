@@ -126,7 +126,7 @@ export function Guide(){
     <div data-parallax-zone="" className={s.answer} id="recomendacion"><Depth/>
       <img data-pan="" key={photo} src={base+"/media/edicion/"+photo+".webp"} alt="" loading="lazy" width="621" height="621" data-shot={photo}/>
       <div aria-live="polite" aria-atomic="true"><div key={title}><h3>{title}</h3><p>{description}</p></div></div>
-      <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Hablar de mi web</a>
+      <a className={s.cta+" site-cta"} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Hablar de mi web</a>
     </div>
   </div></section>
 }

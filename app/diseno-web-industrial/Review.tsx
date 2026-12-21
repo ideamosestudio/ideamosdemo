@@ -65,7 +65,7 @@ export default function Review({slug="industrial",title="empresas industriales",
      <div className={s.problems}>
        <strong>Elegí lo que te pasa hoy</strong>
        {problems.map(([issue,solution]) =><details key={issue} name="problema">
-         <summary>{issue}</summary><p>{solution} <a className={s.tryIt} href="#revision" >Probar con mi web</a></p>
+         <summary>{issue}</summary><p>{solution} <a className={s.tryIt+" site-cta site-cta-outline"} href="#revision" >Probar con mi web</a></p>
        </details>)}
      </div>
    </div>
@@ -95,7 +95,7 @@ export default function Review({slug="industrial",title="empresas industriales",
            <h3>{questions[step][0]}</h3>
          </>}
        </div>
-       {done?<button className={s.send} onClick={share}>Revisar respuestas en WhatsApp</button>
+       {done?<button className={s.send+" site-cta"} onClick={share}>Revisar respuestas en WhatsApp</button>
          :
          <div className={s.choices}>{["Sí","No","No sé"].map(a=><button key={a} onClick={()=>go([...answers,a])}>{a}</button>)}</div>}
        {step>0&&<button onClick={()=>go(answers.slice(0,-1))}>Anterior</button>}

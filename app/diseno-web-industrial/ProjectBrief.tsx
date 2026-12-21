@@ -103,7 +103,7 @@ export default function ProjectBrief() {
           </div>
           <p>{profile?.ideas[index] ?? goal.plan}</p>
         </div>
-        <a className={s.button} href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`}>{goal.action}</a>
+        <a className={s.button+" site-cta"} href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`}>{goal.action}</a>
         <small>Se abre WhatsApp con tu consulta lista para enviar.</small>
       </div>
     </div>

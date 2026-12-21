@@ -619,6 +619,7 @@ export default function Workshop({
       )}
       {!compact && <div className={s.actions}>
           <a
+            className="site-cta"
             target="_blank"
             rel="noreferrer"
             href={

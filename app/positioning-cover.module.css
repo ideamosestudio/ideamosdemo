@@ -1,0 +1,33 @@
+.navigationPage{}
+@media(min-width:960px){
+ :global(#site-root) .navigationPage :global(.positioning-navigation-hero){display:flex;align-items:center;width:100%;height:100svh;min-height:760px;padding:0!important}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-hero)::before{background:linear-gradient(180deg,#05050585,#05050522 48%,#050505c9),radial-gradient(circle at 50% 50%,transparent,#0505058f 88%)!important}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-layout){display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:none!important;min-height:100%!important;padding:120px 20px 80px!important}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-copy){display:flex;flex-direction:column;align-items:center;width:100%;text-align:center}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-copy h1){display:flex;flex-direction:column;align-items:center;max-width:1120px;margin:26px auto 24px!important;color:#fff;font:800 64.8px/.98 "Gilroy ExtraBold",Arial,sans-serif!important;letter-spacing:-.045em!important}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-copy h1>span:not(:first-child)){display:block}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-copy h1>span:first-child){display:flex;align-items:center;gap:10px;margin:0 0 26px!important;color:#d1d2d7!important;font:700 11px/1.5 "Roboto",Arial,sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-copy h1>span:first-child)::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff5a00;box-shadow:0 0 16px #ff5a00}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-copy>p){max-width:720px!important;margin:0 auto!important;color:#c4c4c6!important;font:300 16px/1.55 "Roboto",Arial,sans-serif!important;text-align:center}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-actions){justify-content:center!important;margin-top:34px!important}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-actions a){display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 51px;border:2px solid #e64a00;border-radius:999px;font:600 11px/1 "Poppins CTA",Arial,sans-serif!important;letter-spacing:1px}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-visual){display:none}
+}
+@media(max-width:959px){
+ :global(#site-root) .navigationPage :global(.positioning-navigation-hero){display:flex;align-items:flex-start;min-height:max(720px,100svh);padding:0!important}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-layout){display:flex!important;align-items:flex-start!important;justify-content:center!important;width:100%!important;max-width:none!important;min-height:max(720px,100svh)!important;padding:104px 30px 36px!important}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-copy){display:flex;flex-direction:column;align-items:center;width:100%;text-align:center}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-copy h1){display:flex;flex-direction:column;align-items:center;max-width:760px;margin:26px auto 22px!important;color:#fff;font:800 clamp(42px,6.4vw,56px)/1.02 "Gilroy ExtraBold",Arial,sans-serif!important;letter-spacing:-.04em!important}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-copy h1>span:not(:first-child)){display:block}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-copy h1>span:first-child){display:flex;align-items:center;gap:10px;margin:0 0 20px!important;color:#d1d2d7!important;font:700 10px/1.5 "Roboto",Arial,sans-serif!important;letter-spacing:.13em!important;text-transform:uppercase}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-copy h1>span:first-child)::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff5a00;box-shadow:0 0 16px #ff5a00}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-copy>p){max-width:600px!important;margin:0 auto!important;color:#c4c4c6!important;font:300 15px/1.55 "Roboto",Arial,sans-serif!important;text-align:center}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-actions){justify-content:center!important;margin-top:28px!important}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-visual){display:none}
+}
+@media(max-width:700px){
+ :global(#site-root) .navigationPage :global(.positioning-navigation-hero)::before{background:linear-gradient(180deg,#050505a6,#050505a6 47%,#050505bf)!important}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-copy h1){font-size:40px!important}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-actions){flex-direction:column;width:100%}
+ :global(#site-root) .navigationPage :global(.positioning-navigation-actions a){width:min(100%,360px);min-height:50px;padding:0 24px}
+}

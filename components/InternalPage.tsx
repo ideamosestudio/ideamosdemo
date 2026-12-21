@@ -1,7 +1,7 @@
 "use client";
 
 import ServiceIcon from "./ServiceIcon";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import ManagedBackgroundVideo from "../app/components/ManagedBackgroundVideo";
 import { DarkGridBackground, HeroChrome, HomeClosingSections } from "./SharedHomeSections";
 import SiteHeader from "./SiteHeader";
@@ -52,20 +52,23 @@ const wildeFrames = [
   "/media/wilde-cell-001.png",
 ];
 
-function Actions({examples=false}:{examples?:boolean}) {
+function Actions({ secondary, compactMobile = false }: { secondary?: ReactNode; compactMobile?: boolean } = {}) {
   return <div className="hero-actions internal-actions">
-    <a className="cta-glow primary" href={WHATSAPP_URL}><span>Quiero una asesoría sin cargo</span></a>
-    <a className="cta-glow secondary" href={examples?"#ejemplos":WHATSAPP_URL}><span>{examples?"Ver proyectos y precios":"Quiero contactar un experto"}</span></a>
+    <a className="cta-glow primary" href={WHATSAPP_URL}>{compactMobile
+      ? <><span className="desktop-only">Quiero una asesoría sin cargo</span><span className="mobile-only">Quiero una asesoría</span></>
+      : <span>Quiero una asesoría sin cargo</span>}</a>
+    {secondary}
   </div>;
 }
 
-export default function InternalPage({ page }: { page: ServicePage }) {
+export default function InternalPage({ page, coverClassName = "" }: { page: ServicePage; coverClassName?: string }) {
   const [wildeFrame, setWildeFrame] = useState(0);
   const sections = page.sections ?? [
     { eyebrow: "ESTRATEGIA + DISEÑO + TECNOLOGÍA", title: page.sectionTitle ?? "", paragraphs: [page.sectionCopy ?? ""], items: page.items?.map(([title, copy]) => ({ title, copy })) },
     { eyebrow: "SOLUCIONES A TU MEDIDA", title: page.darkTitle ?? "", paragraphs: [page.darkCopy ?? ""], dark: true, contact: true },
   ];
   const hasWildeSequence = sections.some((section) => section.visual === "wilde");
+  const matchesHomeCover = page.guide === "web" && page.matchHomeHero;
 
   useEffect(() => {
     if (!hasWildeSequence) return;
@@ -91,10 +94,10 @@ export default function InternalPage({ page }: { page: ServicePage }) {
     return () => observer.disconnect();
   }, []);
 
-  return <main className="internal-page">
+  return <main className={`internal-page${matchesHomeCover ? ` design-web-page navigation-page ${coverClassName}` : ""}`}>
     <SiteHeader />
 
-    <section className="hero internal-home-hero matches-home-hero" id="inicio">
+    <section className={`hero internal-home-hero matches-home-hero${matchesHomeCover ? " navigation-hero" : ""}`} id="inicio">
       <ManagedBackgroundVideo
         eager
         className="hero-video"
@@ -106,8 +109,27 @@ export default function InternalPage({ page }: { page: ServicePage }) {
       <div className="hero-center">
         <p className="availability"><i/> {page.eyebrow}</p>
         <h1>{page.title.split("\n").map((line, index) => <span className="hero-title-line" key={`${line}-${index}`}>{line}</span>)}</h1>
-        <p className="hero-copy">{page.intro}</p>
-        <Actions examples={page.guide==="web"} />
+        <p className="hero-copy">{page.intro.split("\n").map((line,index)=><span className="hero-copy-line" key={`${line}-${index}`}>{line}</span>)}</p>
+        <Actions compactMobile={matchesHomeCover} secondary={
+          <a className="cta-glow secondary" href={page.guide === "web" ? "#ejemplos" : "#contacto"}>
+            <span>{page.guide === "web" ? "Ver proyectos y precios" : "Enviar una consulta"}</span>
+          </a>
+        } />
+        {matchesHomeCover && <>
+          <p className="hero-assurance mobile-only">Sin cargo</p>
+          <div className="hero-work-mobile">
+            <a className="hero-work-scene" href={asset("/portfolio/")} aria-label="Ver nuestro portfolio de diseño web">
+              <div className="hero-work-laptop">
+                <div className="hero-work-screen">
+                  <img src={asset("/media/hero-concept-architecture.webp")} width="1000" height="667" alt="Concepto visual de un sitio de arquitectura premium" loading="eager" decoding="async" />
+                </div>
+              </div>
+              <div className="hero-work-phone">
+                <img src={asset("/media/hero-concept-fashion.webp")} width="420" height="887" alt="Concepto visual de tienda de moda ÉLAN" loading="eager" decoding="async" />
+              </div>
+            </a>
+          </div>
+        </>}
       </div>
     </section>
 
@@ -133,8 +155,8 @@ export default function InternalPage({ page }: { page: ServicePage }) {
             <h2>{section.title}</h2>
             {section.lead && <h3>{section.lead}</h3>}
             {section.paragraphs?.map((copy, index) => <div className="service-copy" key={index}>{copy}</div>)}
-            {section.actions && <Actions />}
-            {page.guide === "web" && <PortfolioLink>Ver proyectos de diseño web</PortfolioLink>}
+            {section.actions && <Actions secondary={page.guide === "web" && <PortfolioLink>Ver proyectos de diseño web</PortfolioLink>} />}
+            {!section.actions && page.guide === "web" && <PortfolioLink>Ver proyectos de diseño web</PortfolioLink>}
           </header>
           <div className="service-visual-media">
             <img src={asset("/media/xtreme-service.webp")} alt="Sitio web Xtreme desarrollado por Ideamos" width="1300" height="987" loading="lazy" decoding="async" />

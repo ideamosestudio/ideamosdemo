@@ -44,7 +44,7 @@ export default function ServiceExamples({kind}:{kind:keyof typeof examples}) {
     </div>
     <div>
       <p><strong>{plan.name} <span>desde {plan.price} ARS</span></strong><br/>{plan.detail}. {shop ? "Para cotizar, contanos cuántos productos y variantes tenés." : "Para cotizar, contanos qué servicios ofrecés y qué querés poder editar."}</p>
-      <a href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Vi el plan "+plan.name+" y quisiera saber qué incluye y cuánto costaría mi proyecto.")}>Consultar por este plan</a>
+      <a className="site-cta site-cta-outline" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Vi el plan "+plan.name+" y quisiera saber qué incluye y cuánto costaría mi proyecto.")}>Consultar por este plan</a>
     </div>
   </section>;
 }

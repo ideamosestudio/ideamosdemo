@@ -48,6 +48,9 @@ test("el blog es discreto, estático, indexable y enlaza artículos válidos", a
       assert.match(html, /href="[^"]*\/portfolio\/"/);
       const body = html.match(/<article class="blog-article"[\s\S]*?<\/article>/)?.[0] ?? "";
       assert.ok(body.replace(/<[^>]+>/g, " ").split(/\s+/).length > 400);
+      const actions = html.match(/<aside class="blog-cta">([\s\S]*?)<\/aside>/)?.[1];
+      assert.ok(actions, url);
+      assert.ok((actions.match(/<a\s/g) ?? []).length <= 2, url);
     }
     for (const [, path] of html.matchAll(/href="(\/blog\/[^"#]*)"/g)) await access(new URL(path.slice(1) + "index.html", out));
     assert.doesNotMatch(html, /href="[^"\s]*\/precios\//);

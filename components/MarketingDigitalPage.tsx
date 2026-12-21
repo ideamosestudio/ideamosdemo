@@ -40,7 +40,7 @@ function Questions(){
         <a href={href} className={x.link}>{label}</a></div>
       </details>
      })}
-     <p>¿Tenés otra pregunta? <a className="service-faq__contact" href="#contacto-servicio">Hablemos</a></p>
+     <p>¿Tenés otra pregunta? <a className="service-faq__contact site-cta site-cta-outline site-cta-outline-light" href="#contacto-servicio">Hablemos</a></p>
     </div></div>
     <a className={a.guide+" "+x.guide} href={base+"/blog/seo/seo-o-google-ads-donde-invertir/"}>
      <img src={media+"floreria/local-mini.webp"} alt="" width="608" height="411" loading="lazy"/>
@@ -60,12 +60,12 @@ export default function MarketingDigitalPage(){
    <div className={a.layout}>
     <div><h1><span className={a.tag}>Agencia de marketing digital</span>{" "}Que te descubran. <span>Que te compren.</span></h1>
      <p>Unimos redes, publicidad y diseño web para que más personas conozcan tu negocio, te consulten y te elijan.</p>
-     <div className={a.actions}><a href="#contacto-servicio">Quiero una asesoría sin cargo</a><a href="#ejemplo">Ver cómo funciona</a></div>
+     <div className={a.actions}><a className="site-cta" href="#contacto-servicio">Quiero una asesoría sin cargo</a><a className="site-cta site-cta-outline" href="#ejemplo">Ver cómo funciona</a></div>
     </div>
     <Showcase/>
    </div>
   </header>
-  <nav className={x.shortcuts} aria-label="En esta página"><a href="#ejemplo">Ejemplo</a><a href="#servicios">Servicios</a><a href="#inversion">Inversión</a><a href="#preguntas-frecuentes">Dudas</a><a href="#contacto-servicio">Consultar</a></nav>
+  <nav className={x.shortcuts} aria-label="En esta página"><a href="#ejemplo">Ejemplo</a><a href="#servicios-marketing">Servicios</a><a href="#inversion">Inversión</a><a href="#preguntas-frecuentes">Dudas</a><a href="#contacto-servicio">Consultar</a></nav>
   <Campaign questions={<Questions/>}>
    <section className={m.story}>
     <img src={media+"floreria/ramo.webp"} width="1254" height="411" loading="lazy" alt="Preparación de un ramo para entregar"/>
@@ -74,12 +74,12 @@ export default function MarketingDigitalPage(){
      <p>En Ideamos, diseño, desarrollo y marketing trabajan juntos. Si un anuncio atrae visitas pero nadie pide presupuesto, revisamos también la página y el formulario.</p>
     </div>
    </section>
-   <section id="servicios" className={x.paths+" "+m.services}><div className={x.wrap}>
+   <section id="servicios-marketing" className={x.paths+" "+m.services}><div className={x.wrap}>
     <span className={a.tag}>Marketing digital para pymes y empresas</span>
     <h2>¿Dónde están tus próximos clientes?</h2>
     <div className={m.channels}>
      <article><Icon name="ads-investigamos"/><h3>Buscan en Google</h3><p>Con SEO mejoramos tu presencia en los resultados orgánicos. Con Google Ads publicamos anuncios para búsquedas de tu rubro y tu zona.</p><a className={x.link} href={base+"/agencia-posicionamiento-seo/"}>Conocer SEO</a> <a className={x.link} href={base+"/agencia-google-ads/"}>Ver Google Ads</a></article>
-     <article><Icon name="ads-video"/><h3>Exploran las redes</h3><p>Gestionamos tus redes sociales, creamos contenido con la identidad de tu marca y armamos campañas de Meta Ads en Instagram y Facebook. Medimos qué publicaciones generan consultas.</p><a className={x.link} href="#contacto-servicio" data-redes="">Consultar por redes</a></article>
+     <article><Icon name="ads-video"/><h3>Exploran las redes</h3><p>Gestionamos tus redes sociales, creamos contenido con la identidad de tu marca y armamos campañas de Meta Ads en Instagram y Facebook. Medimos qué publicaciones generan consultas.</p><a className={x.link+" site-cta site-cta-outline site-cta-outline-light"} href="#contacto-servicio" data-redes="">Consultar por redes</a></article>
      <article><Icon name="ads-shop"/><h3>Deciden en tu web</h3><p>Diseñamos páginas para cada campaña y tiendas online. Mostramos lo que vendés, facilitamos la compra y medimos llamadas, mensajes y pedidos.</p><a className={x.link} href={base+"/diseno-web-autoadministrable/"}>Diseño web</a> <a className={x.link} href={base+"/tiendas-online/"}>Tiendas online</a></article>
     </div>
     <div className={m.method}><h2>Así trabajamos en Ideamos</h2>
@@ -87,7 +87,7 @@ export default function MarketingDigitalPage(){
      <details className={m.projects}><summary>Ver proyectos y ejemplos de informes</summary>
       <div>{[["img-002","Xtreme D10"],["modulo","Grupo Módulo"],["google-000","Ejemplo de informe de Google"],["google-001","Ejemplo de informe de redes"]].map(([file,label])=>
        <figure key={file}><img src={media+"marketing-"+file+".webp"} width="300" height="210" loading="lazy" alt={label}/><figcaption>{label}</figcaption></figure>)}</div>
-      <a className={x.link} href={base+"/portfolio/"}>Ver portfolio</a>
+      <a className={x.link+" site-cta site-cta-outline"} href={base+"/portfolio/"}>Ver portfolio</a>
      </details>
     </div>
    </div></section>

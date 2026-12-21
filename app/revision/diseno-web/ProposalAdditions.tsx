@@ -29,7 +29,7 @@ export default function ProposalAdditions() {
             <p className={s.eyebrow}>QUÉ INCLUYE EL PROYECTO</p>
             <h2 id="proposal-scope">Diseño web a medida.<br /><em>Un alcance claro.</em></h2>
             <p>Definimos qué necesita tu web, qué vas a recibir y cómo vamos a trabajar. Todo acordado antes de empezar.</p>
-            <a className={s.link} href={WHATSAPP_URL}>Definamos tu próxima web</a>
+            <a className={s.link+" site-cta site-cta-outline site-cta-outline-light"} href={WHATSAPP_URL}>Definamos tu próxima web</a>
           </header>
           <div className={s.deliverables}>{scope.map(([title, copy], i) => <article key={title}>
             <span className={s.scopeIcon}><ScopeIcon index={i} /></span>

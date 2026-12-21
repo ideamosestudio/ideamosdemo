@@ -135,7 +135,7 @@ test("las FAQ compactas mantienen contenido temático y contacto contextual", as
     assert.match(intro, topic, file);
     assert.doesNotMatch(section, /service-faq__number|aria-hidden="true">[^<]*\?/, file);
     assert.match(section, /¿Tenés otra pregunta\?/, file);
-    assert.match(section, /class="service-faq__contact"[^>]*>Hablemos<\/a>/, file);
+    assert.match(section, /class="service-faq__contact site-cta site-cta-outline(?: site-cta-outline-light)?"[^>]*>Hablemos<\/a>/, file);
     assert.equal((section.match(/<script\b/g) ?? []).length, 1, file);
     assert.match(section, /<script type="application\/ld\+json">/, file);
   }

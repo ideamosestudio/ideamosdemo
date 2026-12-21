@@ -22,8 +22,8 @@
   width:fit-content!important;
   min-width:0!important;
   max-width:100%;
-  padding-left:35px!important;
-  padding-right:35px!important;
+  padding-left:32px!important;
+  padding-right:32px!important;
 }
 
 /*
@@ -96,14 +96,9 @@
   letter-spacing:.42em!important;
 }
 
-/* Every internal cover follows the exact typography and spacing rhythm of Home. */
-#site-root .internal-home-hero{
-  height:100svh!important;
-  min-height:760px!important;
-}
-
+/* Shared internal cover typography; vertical composition lives in compact-cover.css. */
 #site-root .internal-home-hero>.hero-center{
-  padding:120px 20px 80px!important;
+  padding-inline:20px!important;
 }
 
 #site-root .internal-home-hero .availability{
@@ -148,11 +143,6 @@
 }
 
 @media(min-width:1401px){
-  #site-root .internal-home-hero>.hero-center{
-    /* Compensate for the removed 88px logo rail, then balance the two edge gaps. */
-    transform:translateY(-62px)!important;
-  }
-
   #site-root .internal-home-hero h1{
     min-height:127px;
     display:flex;
@@ -194,14 +184,17 @@
 #site-root .service-xtreme .internal-actions{
   display:flex;
   align-items:center;
+  flex-wrap:wrap;
   justify-content:flex-start!important;
   gap:16px!important;
   margin-top:34px!important;
 }
 
+#site-root .service-xtreme .internal-actions .portfolio-link{margin:0!important}
+
 #site-root .service-xtreme .internal-actions .cta-glow{
   min-height:50px!important;
-  padding:0 35px!important;
+  padding:0 32px!important;
   border-radius:999px!important;
   font-family:"Poppins",Arial,sans-serif!important;
   font-size:10px!important;
@@ -435,14 +428,6 @@
 }
 
 @media(max-width:700px){
-  #site-root .internal-home-hero{
-    min-height:720px!important;
-  }
-
-  #site-root .internal-home-hero>.hero-center{
-    padding:150px 22px 70px!important;
-  }
-
   #site-root .internal-home-hero h1{
     font-size:40px!important;
   }

@@ -73,7 +73,7 @@ export function Simulator(){
         <output aria-live="polite">{valid?money.format(extra*ticket):"Revisá los valores"}</output>
         <p>{valid ? "Con "+(inquiries*growth/100).toLocaleString("es-AR")+" consultas más al mes y el mismo porcentaje de cierre, sumarías en promedio "+extra.toLocaleString("es-AR",{maximumFractionDigits:3})+" ventas por mes." : "Completá los cuatro campos con enteros positivos o cero. El cierre admite hasta 100% y el aumento hasta 500%."}</p>
         <small>Ejemplo hipotético. Sin descontar costos ni impuestos. Los datos se calculan en tu dispositivo.</small>
-        <a href="#cotizador" data-origin="simulador">Cotizar mi web</a>
+        <a className="site-cta site-cta-outline" href="#cotizador" data-origin="simulador">Cotizar mi web</a>
       </div>
     </div>
   </details>;

@@ -46,7 +46,7 @@ export function ContactChoice(){
   <div className={c.channels} id="revisar-consulta">
   <a className="orange-cta" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)} aria-label="Quiero una propuesta por WhatsApp">Quiero una propuesta
   </a>
-  <button type="button" className={c.emailLink} aria-haspopup="dialog" onClick={()=>email.current?.showModal()}>Consultar por email</button>
+  <button type="button" className={c.emailLink+" site-cta site-cta-outline"} aria-haspopup="dialog" onClick={()=>email.current?.showModal()}>Consultar por email</button>
   </div>
   <dialog ref={email} className={c.emailBox} data-lenis-prevent="" aria-labelledby="email-title">
    <button type="button" aria-label="Cerrar" className={c.closeEmail} onClick={()=>email.current?.close()}>×</button>

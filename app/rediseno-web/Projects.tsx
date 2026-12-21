@@ -45,7 +45,7 @@ export function Scope(){
        <span><strong>{name}</strong><small>{detail}</small></span>
      </label>)}
    </div>
-   <a className={s.cta} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Cotizar por WhatsApp</a>
+   <a className={s.cta+" site-cta"} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg)}>Cotizar por WhatsApp</a>
   </div>
  </div>
  <BudgetDetail/>

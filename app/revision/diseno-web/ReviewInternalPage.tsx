@@ -49,10 +49,10 @@ const wildeFrames = [
   "/media/wilde-cell-001.png",
 ];
 
-function Actions() {
+function Actions({ portfolio = false }: { portfolio?: boolean } = {}) {
   return <div className="hero-actions internal-actions">
     <a className="cta-glow primary" href={WHATSAPP_URL}><span>Quiero una asesoría sin cargo</span></a>
-    <a className="cta-glow secondary" href={WHATSAPP_URL}><span>Quiero contactar un experto</span></a>
+    {portfolio && <PortfolioLink button>Ver proyectos realizados</PortfolioLink>}
   </div>;
 }
 
@@ -137,7 +137,7 @@ export default function ReviewInternalPage({ page, additions, evidence, guideCon
         <p className="availability"><i/> {page.eyebrow}</p>
         <h1>{page.title.split("\n").map((line, index) => <span className="hero-title-line" key={`${line}-${index}`}>{line}</span>)}</h1>
         <p className="hero-copy">{page.intro}</p>
-        <Actions />
+        <Actions portfolio />
       </div>
     </section>
 

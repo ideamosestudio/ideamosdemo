@@ -351,7 +351,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
   }
   const launch = <button
             type="button"
-            className={compact?s.quick:s.action}
+            className={(compact?s.quick:s.action)+" site-cta"}
             aria-haspopup="dialog"
             onClick={() => {
               if(compact && estimate!==previousEstimate.current){
@@ -555,7 +555,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
                 )}
                 <button
                   type="button"
-                  className={topic==="ads"&&picked?s.action+" orange-cta":s.action}
+                  className={s.action+" site-cta"}
                   disabled={!picked}
                   onClick={() => (last ? switchView(true) : go(step + 1))}
                 >
@@ -603,7 +603,7 @@ export default function Studio({ topic, context = topic, selectedPlan, onProposa
               </details>
               <Footer>
               <a
-                className={topic==="ads"?s.action+" orange-cta":s.action}
+                className={s.action+" site-cta"}
                 href={"https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message)}
                 onClick={() => track("clic_whatsapp_propuesta")}
                 target="_blank"

@@ -108,10 +108,10 @@ export default function Planner({profiles, goals, company, selected}: Props) {
         </>}
         <div className={s.controls}>
           {step > 0 && <button onClick={() => move(step - 1)}>Atrás</button>}
-          {step < 4 ? <button className={s.button} disabled={step < 3 && indices[step] < 0}
+          {step < 4 ? <button className={s.button+" site-cta"} disabled={step < 3 && indices[step] < 0}
             onClick={() => {setAnswers(indices.map((v,i) => i <= step ? v : answers[i])); move(step + 1);}}>
             {step === 3 ? "Ver recomendación" : "Continuar"}</button>
-            : <button className={s.button} onClick={() => {stage.current=0; measure("planner_request",{placement:source.current,company:profiles[who].name,goal:why,scope:count}); consult("cotizador",[
+            : <button className={s.button+" site-cta"} onClick={() => {stage.current=0; measure("planner_request",{placement:source.current,company:profiles[who].name,goal:why,scope:count}); consult("cotizador",[
               "Hola, Ideamos. Quisiera un presupuesto para mi web industrial.", profiles[who].name,
               goals[why].need, "Módulo sugerido: "+modulesByProfile[who], "Productos o servicios: " + sizes[count], "Funciones: " + featuresText,reference(plan),
               "¿Qué inversión y plazos estiman?",
@@ -140,7 +140,7 @@ export default function Planner({profiles, goals, company, selected}: Props) {
           <input id="industrial-url" ref={address} required inputMode="url" autoComplete="url" placeholder="tuempresa.com.ar" maxLength={300}
             aria-invalid={error} aria-describedby="site-info" onChange={() => setError(false)} />
           <small id="site-info" role="status">{error ? "Ingresá un dominio público válido, sin usuario ni contraseña." : "Abrimos WhatsApp con el enlace. Enviá el mensaje para que nuestro equipo revise tu sitio."}</small>
-          <button className={s.button}>Quiero un diagnóstico gratuito</button>
+          <button className={s.button+" site-cta"}>Quiero un diagnóstico gratuito</button>
         </form>
       </div>
     </div>

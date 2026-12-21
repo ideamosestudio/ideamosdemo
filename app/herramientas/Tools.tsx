@@ -265,11 +265,11 @@ export default function Tools() {
                 ][i]
               }{" "}
             </p>
-            <a href={base + "/" + path + "/" + (i===0?"#presupuesto":i===1?"#orientacion":i===5?"#inversion":"")}>{i===5&&feed?.fraction===1?"Evaluar el seguimiento mensual":i===4&&feed?.value==="0 h"?"Revisar el proceso con Ideamos":i===2&&feed?.value==="0"?"Revisar las búsquedas de mi campaña":cta}</a>
+            <a className="site-cta site-cta-outline site-cta-outline-light" href={base + "/" + path + "/" + (i===0?"#presupuesto":i===1?"#orientacion":i===5?"#inversion":"")}>{i===5&&feed?.fraction===1?"Evaluar el seguimiento mensual":i===4&&feed?.value==="0 h"?"Revisar el proceso con Ideamos":i===2&&feed?.value==="0"?"Revisar las búsquedas de mi campaña":cta}</a>
             {feed?.report && [2,3,4].includes(i) && <details className={s.share}>
               <summary>Consultar por este resultado</summary>
               <p>{feed.label} · {feed.value}. {feed.detail}</p>
-              <a target="_blank" rel="noreferrer" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Usé la herramienta «"+label+"». ¿Podemos revisar este resultado? "+feed.label+" · "+feed.value+". "+feed.detail)}>Abrir WhatsApp con este resumen</a>
+              <a className="site-cta site-cta-outline site-cta-outline-light" target="_blank" rel="noreferrer" href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hola, Ideamos. Usé la herramienta «"+label+"». ¿Podemos revisar este resultado? "+feed.label+" · "+feed.value+". "+feed.detail)}>Abrir WhatsApp con este resumen</a>
             </details>}
             <button
               onClick={async () => {
@@ -332,7 +332,7 @@ export default function Tools() {
           )}
         </div>
       </section>
-      <div style={{textAlign:"center",padding:"28px 6% 46px",background:"#111"}}><a href="#propuesta-inicial" style={{color:"#ff894e",fontWeight:700}}>Pedir una propuesta para mi empresa</a></div>
+      <div style={{textAlign:"center",padding:"28px 6% 46px",background:"#111"}}><a className="site-cta site-cta-outline" href="#propuesta-inicial" style={{color:"#ff894e",fontWeight:700}}>Pedir una propuesta para mi empresa</a></div>
       <Studio editorial key={i} topic="herramientas" context={["pymes", "rediseno", "ads", "woocommerce", "ia", "seo"][i]} />
     </main>
   );

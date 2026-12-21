@@ -20,6 +20,6 @@
 }
 .scene video {opacity:0;transition:opacity .23s ease}
 @media(max-width:800px) {
-  .scene[data-art] {position:relative;order:2;inset:auto;transform:none;width:min(89vw,43svh,420px);margin:0 auto 76px}
+  .scene[data-art] {position:relative;order:2;inset:auto;transform:none;width:min(80vw,38svh,360px);margin:0 auto 64px}
 }
 @media(prefers-reduced-motion:reduce){.scene video{display:none}}

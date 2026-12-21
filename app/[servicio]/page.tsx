@@ -162,7 +162,7 @@ export default async function Landing(props:Props){
       <h1>{d.title} <em>{d.accent}</em></h1>
       {(pyme||d.promise)&&<strong className={s.promise}>{pyme?"Tu próximo cliente ya te está buscando.":d.promise}</strong>}
       <p>{d.intro}</p>
-      <div className={s.actions}><a className={s.cta} href={pyme?contact:"#propuesta-inicial"}>{pyme?"Quiero cotizar mi web":actions[d.art as Service]}</a><a href={d.art==="pymes"?"#presupuesto":d.art==="salud"?"#inversion":d.art==="woocommerce"?"#como-funciona":"#prueba"}>{d.art==="pymes"?"Ver precios":d.art==="salud"?"Ver opciones":d.art==="woocommerce"?"Ver cómo funciona":story?.label}</a></div>
+      <div className={s.actions}><a className={s.cta+" site-cta"} href={pyme?contact:"#propuesta-inicial"}>{pyme?"Quiero cotizar mi web":actions[d.art as Service]}</a><a className="site-cta site-cta-outline" href={d.art==="pymes"?"#presupuesto":d.art==="salud"?"#inversion":d.art==="woocommerce"?"#como-funciona":"#prueba"}>{d.art==="pymes"?"Ver precios":d.art==="salud"?"Ver opciones":d.art==="woocommerce"?"Ver cómo funciona":story?.label}</a></div>
      </div>
     </div>
     {pyme&&<Shop/>}
@@ -194,7 +194,7 @@ export default async function Landing(props:Props){
      srcSet={base+"/media/portadas/pedido-pyme-950.webp 950w, "+base+"/media/portadas/pedido-pyme.webp 1750w"}
      sizes="100vw" alt="" width="1750" height="700" loading="lazy" decoding="async"/>}
     <div className={s.wrap}>
-    <div className={s.heading}><div><h2>{pyme?<>Vos ocupate de tu negocio. <em>Nosotros, de que te conozcan.</em></>:d.close}</h2><p>{nextStep}</p></div>{pyme?<PymeContact/>:<a className={s.cta} href={contact}>Consultar por WhatsApp</a>}</div>
+    <div className={s.heading}><div><h2>{pyme?<>Vos ocupate de tu negocio. <em>Nosotros, de que te conozcan.</em></>:d.close}</h2><p>{nextStep}</p></div>{pyme?<PymeContact/>:<a className={s.cta+" site-cta"} href={contact}>Consultar por WhatsApp</a>}</div>
     <nav aria-label="Servicios relacionados">{related.map(item=><a key={item.slug} href={base+"/"+item.slug+"/"}>{item.title} {item.accent}</a>)}</nav>
    </div></section>
   </main></Provider>

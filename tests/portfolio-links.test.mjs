@@ -43,3 +43,15 @@ test("los servicios enlazan el portfolio junto a sus ejemplos, sin depender de J
   }
   assert.ok((await readFile(new URL("portfolio/index.html", out), "utf8")).includes('rel="canonical" href="https://ideamos.com.ar/portfolio/"'));
 });
+
+test("Diseño Web reúne el contacto y el portfolio en un máximo de dos CTA", async () => {
+  const html = await readPage("diseno-web-autoadministrable");
+  const section = html.match(/<section class="service-section service-visual service-xtreme[^"]*"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  const actions = section.match(/<div class="hero-actions internal-actions">([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(actions);
+  assert.equal((section.match(/<a\s/g) ?? []).length, 2);
+  assert.equal((actions.match(/<a\s/g) ?? []).length, 2);
+  assert.match(actions, /href="https:\/\/wa\.me\//);
+  assert.match(actions, /class="portfolio-link"[^>]*href="[^"]*\/portfolio\/"/);
+});
