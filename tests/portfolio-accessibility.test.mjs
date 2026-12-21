@@ -1,6 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+
+test('portfolio opens directly on the catalogue without a cover', async () => {
+  const html = await readFile(new URL('../out/portfolio/index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(html, /navigation-hero|internal-home-hero|Cada marca, un mundo/);
+  assert.match(html, /<header class="nav nav-black/);
+  assert.match(html, /<section class="work" id="trabajos"/);
+});
+
 test('portfolio project links use matching visible and accessible labels', async () => {
   const html = await readFile(new URL('../out/portfolio/index.html', import.meta.url), 'utf8');
   const links = [...html.matchAll(/<a class="project-link"[^>]*>[\s\S]*?<\/a>/g)];

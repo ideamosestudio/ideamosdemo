@@ -1,6 +1,6 @@
-/* The portfolio catalogue keeps its existing card system; every shared site
-   module (header, cover, testimonials, advisory, contact and footer) is the
-   actual Home component and therefore uses the global design system. */
+/* The portfolio opens directly on its catalogue; every shared site module
+   (header, testimonials, advisory, contact and footer) is the actual Home
+   component and therefore uses the global design system. */
 .portfolio-page .client-stories,
 .portfolio-page .cta{display:none!important}
 
@@ -27,24 +27,11 @@
 .portfolio-page .extension-product div>span{color:#645470}
 .portfolio-page .work .project-link span{white-space:nowrap}
 
-.portfolio-page .internal-home-hero{padding:76px 0 0}
-.portfolio-page .internal-home-hero>.hero-center{padding:120px 20px 80px}
-.portfolio-page .internal-home-hero h1{margin:26px 0 24px}
-
-@media(min-width:1401px){
-  .portfolio-page .internal-home-hero>.hero-center{transform:translateY(-62px)}
-}
-
-@media(max-width:980px){
-  .portfolio-page .internal-home-hero{padding:76px 0 0}
-  .portfolio-page .internal-home-hero>.hero-center{padding:104px 30px 36px;transform:none}
-}
-
 /* Portfolio catalogue introduction — same editorial hierarchy as the site's
    light internal sections, with no action competing with the work itself. */
 .portfolio-page .work{
   padding:
-    clamp(84px,7vw,128px)
+    clamp(136px,10vw,168px)
     clamp(20px,4.2vw,84px)
     clamp(80px,7vw,120px);
   background-color:#f5f6f9;
@@ -318,7 +305,7 @@
 
 @media(max-width:600px){
   .portfolio-page .work{
-    padding:64px 20px 72px;
+    padding:124px 20px 72px;
     background-size:72px 72px;
   }
 
