@@ -1,0 +1,118 @@
+.marketing{color:#1c1815}
+.marketing header picture{display:contents}
+:global(#site-root) .marketing header picture img{object-position:60% 31%}
+:global(#site-root) .marketing h3{font:800 clamp(22px,1.85vw,30px)/1.13 var(--face);letter-spacing:-.03em;margin:0}
+:global(#site-root) .marketing :is(.channels,.method,.caption) p{margin:10px 0;font-size:16px}
+.tabs{display:flex;gap:4px;background:#efe6dd;padding:5px;border-radius:40px;margin:25px 0}
+:global(#site-root) .marketing .tabs button{flex:1;border:none;border-radius:36px;background:none;color:#51483f;font:800 16px var(--face);min-height:46px;padding:0 6px;justify-content:center}
+:global(#site-root) .marketing .tabs button[aria-pressed=true]{background:#1e1916;color:white;box-shadow:0 4px 9px #47200033,inset 0 -2px #ff7d2c}
+.preview,.result,.method{background:radial-gradient(ellipse at right bottom,#663218,#191514 73%);color:#fff;border-radius:26px;overflow:hidden;box-shadow:0 20px 45px -24px #5529097a}
+.picture{position:relative;height:clamp(230px,21vw,320px);overflow:hidden}
+:global(#site-root) .marketing .picture img{width:100%;height:100%;object-fit:cover}
+.picture div{position:absolute;bottom:18px;left:5%;max-width:90%;background:#171412ed;color:white;padding:14px 21px;border-radius:18px;box-shadow:0 6px 22px #0003;border:1px solid #fff4;font:800 20px/1.25 var(--face)}
+.picture small{color:#ffaf71;text-transform:uppercase;letter-spacing:1px;font:600 11px "Poppins CTA",Arial;display:block;margin-bottom:5px}
+.picture [data-step="1"]{background:white;color:#1f1f1f;border-radius:30px}
+.picture [data-step="1"] small{color:#a43900}
+.picture [data-step="2"]{left:auto;right:5%;border-radius:18px 18px 3px 18px}
+.caption{padding:22px 6% 17px}
+:global(#site-root) .marketing :is(.caption,.story,.result,.method) span[class]{color:#ffab6b}
+:global(#site-root) .marketing :is(.caption,.story,.result,.method) p{color:#f2eae4}
+:global(#site-root) .marketing :is(.story,.method) :is(h2,h3){color:#fff}
+.marketing .story{position:relative;isolation:isolate;background:#151210;color:white;overflow:hidden}
+:global(#site-root) .marketing .story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center;z-index:-2}
+.story:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100b08fa,#100c09cf 40%,transparent 77%);z-index:-1}
+.story h2,.story p{max-width:49%}
+.story em{display:block;color:#ff954f;font-style:normal}
+.channels,.method ol{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:32px 0 0}
+.channels article{display:flex;flex-direction:column;align-items:flex-start}
+.channels article>a:first-of-type{margin-top:auto}
+:global(#site-root) .marketing :is(.method,.channels) img{margin:0 0 12px;filter:drop-shadow(0 9px 7px #3819002a);object-fit:contain}
+.marketing .method{margin-top:36px;padding:clamp(24px,3vw,50px)}
+:global(#site-root) .marketing .method h2{font-size:clamp(28px,2.7vw,43px);margin:0}
+.method ol{grid-template-columns:repeat(4,1fr);padding:0;list-style:none}
+:global(#site-root) .marketing .method img{width:72px;height:72px;filter:drop-shadow(0 4px 9px #ff883340)}
+.marketing .calc{background:linear-gradient(90deg,#e5c9ab30 1px,transparent 1px),linear-gradient(#e5c9ab30 1px,transparent 1px),linear-gradient(135deg,#fff1df,#f7f3ef 68%);background-size:52px 52px,52px 52px,cover}
+.calc label{display:flex;align-items:center;gap:12px;font:700 17px var(--face);margin:16px 0 0}
+.calc label span{display:flex;align-items:center;gap:6px;padding:0 12px;background:white;border-radius:12px;border:1px solid #dccbbd;margin-left:auto;width:44%}
+:global(#site-root) .calc input:not([type]){width:100%;min-width:0;background:transparent;color:#261d17;border:none;height:48px;padding:0;font:700 17px Arial;outline:none}
+.calc label span:focus-within{box-shadow:0 0 0 2px #d44f00}
+.result{padding:clamp(24px,3.3vw,48px)}
+.result strong{display:block;margin:22px 0 15px;font:800 clamp(40px,4.6vw,74px)/1 var(--face);color:#ff9449;letter-spacing:-.04em;overflow-wrap:anywhere}
+:global(#site-root) .result label{color:white;font:16px Arial;border-top:1px solid #fff3;padding:17px 0;margin:20px 0 4px;cursor:pointer}
+.result input{width:21px;height:21px;accent-color:#ff852b;flex:none}
+:global(#site-root) .marketing section[id=preguntas-frecuentes]{padding:0}
+:global(#site-root) .marketing details summary:focus-visible{outline:2px solid #b04300;outline-offset:2px;border-radius:14px}
+:global(#site-root) .marketing details summary>span:global(.service-faq__question){display:inline;position:static;width:auto;height:auto;flex:1;background:none;border:none;box-shadow:none;border-radius:0}
+.marketing details summary>span:global(.service-faq__question):before,.marketing details summary>span:global(.service-faq__question):after{display:none}
+.marketing details[open] dl{grid-template-columns:1fr}
+:global(#site-root) .marketing details[open] div>p{font:16px/1.55 Arial}
+:global(#site-root) .marketing :global(.service-faq__contact){color:#a23700}
+:global(#site-root) .marketing :global(#propuesta) select{width:100%;min-height:50px;border-radius:12px;border:0;padding:0 12px;background:#fffbf6;color:#211b18;font:16px Arial}
+:global(#site-root) .marketing :global(#propuesta)>p{color:white;margin:0;font-size:16px}
+:global(#site-root) .marketing :global(#propuesta)>p button{color:#ffb685}
+.marketing>details{background:#171413;color:white;text-align:center;padding:16px 6%}
+.marketing>details summary{cursor:pointer;padding:12px;font:800 17px var(--face)}
+.marketing>details nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px}
+:global(#site-root) .marketing>details nav a{color:#ffb47b}
+@media(prefers-reduced-motion:no-preference){
+ .picture div,.result strong{animation:lift .45s ease-out}
+ .picture img{animation:frame .6s ease-out}
+ .tabs button,.method img,.channels img{transition:background .25s,transform .35s}
+ .channels article:hover img,.method li:hover img{transform:translateY(-5px) rotate(-4deg)}
+ @supports(animation-timeline:view()){
+  .story img{animation:depth linear both;animation-timeline:view()}
+ }
+}
+@keyframes lift{from{opacity:.2;transform:translateY(9px)}}
+@keyframes frame{from{opacity:.5;transform:scale(1.05)}}
+@keyframes depth{from{transform:scale(1.1) translateY(-4%)}to{transform:scale(1.1) translateY(4%)}}
+@media(max-width:960px){
+ .method ol{grid-template-columns:1fr 1fr;gap:24px}
+ .channels{gap:20px}
+ .story h2,.story p{max-width:67%}
+}
+@media(max-width:760px){
+ :global(#site-root) .marketing header picture img{object-position:54% 15%}
+ .tabs{margin:15px 0}
+ :global(#site-root) .marketing .tabs button{font-size:14px;padding:0 3px}
+ .picture{height:185px}
+ .picture div{padding:10px 15px;font-size:17px;bottom:12px}
+ .caption{padding:17px 18px 10px}
+ :global(#site-root) .marketing .story{padding-top:170px}
+ :global(#site-root) .marketing .story img{height:260px;object-position:80% center}
+ .story:after{background:linear-gradient(transparent 65px,#151210 245px)}
+ .story h2,.story p{max-width:none}
+ .channels,.method ol{grid-template-columns:100%;gap:20px;margin-top:22px}
+ .channels article,.method li{position:relative;display:block;border-top:1px solid #be99794d;padding-top:18px}
+ :global(#site-root) .marketing :is(.method,.channels) img{width:52px;height:52px;float:right;margin:0 0 4px 10px}
+ :global(#site-root) .marketing .channels a{margin-right:8px}
+ .method li:first-child{border:none;padding-top:0}
+ :global(#site-root) .marketing .method p{margin-bottom:0}
+ .calc label{font-size:15px}
+ .calc label span{width:49%;flex:none}
+ :global(#site-root) .marketing section[id=contacto-servicio]>img{object-position:50% center}
+}
+
+/* Keep the FAQ rail inside the same vertical rhythm as the service sections. */
+:global(#site-root) .marketing section[id=preguntas-frecuentes]>div{padding-block:var(--space)}
+:global(#site-root) .marketing section[id=preguntas-frecuentes] summary>span:global(.service-faq__question){text-align:left!important}
+:global(#site-root) .marketing section[id=preguntas-frecuentes] details[open]{box-shadow:inset 3px 0 #ff7722,0 18px 38px -23px #77340045}
+:global(#site-root) .marketing section[id=preguntas-frecuentes] details[open] dl{grid-template-columns:100%}
+.projects{border-top:1px solid #ffffff30;margin-top:21px}
+.projects summary{cursor:pointer;padding:18px 0 0;font:800 18px/1.4 var(--face);color:#ffbc89}
+.projects>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:18px 0}
+.projects figure{margin:0}
+:global(#site-root) .marketing .method .projects img{width:100%;height:auto;aspect-ratio:1.4;object-fit:contain;background:white;border-radius:12px;margin:0 0 8px;filter:none;float:none}
+.projects figcaption{font-size:15px;line-height:1.3}
+:global(#site-root) .marketing .method .projects a{color:#ffb67c}
+@media(max-width:960px){
+ .projects>div{grid-template-columns:1fr 1fr}
+ .story:after{background:linear-gradient(90deg,#100b08fa,#100c09d9 44%,transparent)}
+}
+@media(max-width:760px){
+ .story:after{background:linear-gradient(transparent 65px,#151210 245px)}
+ :global(#site-root) .marketing section[id=preguntas-frecuentes]>div{padding-block:36px}
+ :global(#site-root) .marketing section[id=preguntas-frecuentes] h2{text-align:left!important;font-size:32px}
+ :global(#site-root) .marketing section[id=preguntas-frecuentes] a:has(img){min-height:155px;gap:7px}
+ :global(#site-root) .marketing section[id=preguntas-frecuentes] a:has(img) span{margin:0}
+}

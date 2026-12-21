@@ -18,7 +18,7 @@ const lastModified: Record<string, string> = {
   "/precios/": "2026-12-18",
   "/rediseno-web/": "2026-12-17",
   "/tiendas-online/": "2026-12-17",
-  "/marketing-digital/": "2026-10-22",
+  "/marketing-digital/": "2026-12-21",
   "/posicionamiento-web/": "2026-12-20",
 };
 const pages: Array<{ path: string; priority: number; changeFrequency: NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]> }> = [
