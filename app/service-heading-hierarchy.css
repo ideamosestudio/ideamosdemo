@@ -46,7 +46,8 @@
     letter-spacing: -.035em !important;
   }
 
-  #site-root .design-web-page :is(.design-problems-list, .service-items, #ejemplos, .contact-card) h3 {
+  #site-root .design-web-page :is(.design-problems-list, .service-items, .contact-card) h3,
+  #site-root .design-web-page #ejemplos :is(a, article) h3 {
     font-family: "Gilroy ExtraBold", Arial, sans-serif !important;
     font-size: var(--service-card-title) !important;
     font-weight: 800 !important;
@@ -63,43 +64,46 @@
     letter-spacing: normal !important;
   }
 
-  #site-root .design-web-page .design-problems .service-heading > h3 {
+  #site-root .design-web-page :is(.design-problems, .service-benefits, #ejemplos) .service-heading > h3 {
     font-size: var(--service-body-size) !important;
     font-weight: 300 !important;
     line-height: 1.65 !important;
   }
-  #site-root .design-web-page #ejemplos strong {
-    font-size: var(--service-card-title) !important;
+  /* Los módulos de ancho completo comparten eyebrow, H2 y bajada centrados. */
+  #site-root .design-web-page :is(.design-problems, .service-benefits, #ejemplos) .service-heading {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    text-align: center !important;
   }
 
-  /* Los casos siguen el encabezado centrado de los módulos de contenido. */
+  #site-root .design-web-page :is(.design-problems, .service-benefits, #ejemplos) .service-heading :is(h2, h3, p) {
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+
+  #site-root .design-web-page :is(.design-problems, .service-benefits, #ejemplos) .service-heading h2 {
+    max-width: none !important;
+  }
+
+  #site-root .design-web-page :is(.service-benefits, #ejemplos) .service-heading > h3 {
+    max-width: 900px !important;
+    color: #ddd !important;
+  }
+
+  /* Encabezado, galería, información complementaria y acciones al pie. */
   #site-root .design-web-page #ejemplos {
     row-gap: clamp(24px, 2.4vw, 36px) !important;
   }
 
-  #site-root .design-web-page #ejemplos > div:first-child {
-    flex-direction: column !important;
-    justify-content: center !important;
-    gap: 8px !important;
-    text-align: center !important;
-  }
-
-  #site-root .design-web-page #examples-heading {
-    font-size: var(--service-support-title) !important;
-    line-height: 1.12 !important;
-    letter-spacing: -.035em !important;
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    text-align: center !important;
-  }
-
-  #site-root .design-web-page #ejemplos > div:nth-child(2) {
-    justify-content: center !important;
-  }
-
   #site-root .design-web-page #ejemplos details {
     width: min(100%, 760px);
+  }
+
+  #site-root .design-web-page #ejemplos details p {
+    max-width: none;
+    margin: 0 auto 12px;
+    text-align: left;
   }
 
   #site-root .design-web-page #ejemplos summary {

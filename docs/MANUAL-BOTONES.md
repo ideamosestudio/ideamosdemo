@@ -12,6 +12,7 @@
 
 - Máximo dos CTA comerciales simultáneos por bloque de contenido, en desktop, tablet y mobile.
 - Un CTA principal y, si aporta una alternativa concreta, un CTA secundario. Se eliminan las acciones repetidas de contacto al resolver grupos con exceso de botones.
+- En módulos completos, los CTA aparecen al pie del contenido que los justifica, después del encabezado, la bajada y la grilla o el desarrollo. Las acciones de exploración, como «Ver todos los casos de éxito», usan la cápsula de borde aprobada.
 - Los enlaces editoriales, la navegación, las tarjetas independientes de un catálogo y los controles de interacción conservan su función.
 
 ## Interacción

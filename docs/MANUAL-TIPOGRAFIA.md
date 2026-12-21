@@ -7,7 +7,8 @@
 - Los H2 de apoyo, como testimonios, preguntas frecuentes, contacto y pie de página, utilizan 30–43 px en desktop, 27–32 px en tablet y 20–24 px en mobile.
 - Los H3 de tarjetas y proyectos utilizan Gilroy ExtraBold, 20–26 px en desktop, 20 px en tablet y 17–20 px en mobile. Las bajadas editoriales utilizan Roboto, con un tamaño menor al del título.
 - La escala se verifica con tamaños calculados en el navegador, incluyendo pantallas de 320 px. La implementación de Diseño Web se encuentra en `app/service-heading-hierarchy.css` y la del módulo de casos compartido con Tiendas Online en `components/service-examples.module.css`.
-- Los módulos de casos de Diseño Web usan el nivel de apoyo, centrado sobre la grilla. El título ocupa el ancho disponible y se lee en una línea en desktop cuando el texto cabe; el enlace editorial se dispone inmediatamente debajo y los proyectos mantienen su propio nivel de título.
+- Los módulos completos de contenido utilizan el mismo encabezado editorial: eyebrow naranja en Poppins, H2 principal en Gilroy ExtraBold de peso 800 y bajada en Roboto. En módulos de ancho completo, los tres elementos se centran sobre el contenido. Los casos de éxito usan la misma escala de H2 que los demás módulos principales y sus proyectos conservan el nivel H3.
+- El encabezado presenta el contenido. Los CTA se sitúan debajo de la grilla o del desarrollo del módulo, con el formato aprobado en el manual de botones. En módulos de dos columnas, la acción se ubica después del texto de su columna.
 
 ## Puntuación de títulos
 

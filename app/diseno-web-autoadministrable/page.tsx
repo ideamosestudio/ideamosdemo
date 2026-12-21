@@ -29,7 +29,7 @@ const page: ServicePage = {
       { title: "Un catálogo para cotizar", copy: "Si trabajás a pedido, el cliente puede elegir un producto y enviarte el modelo, las medidas y la cantidad que necesita." },
       { title: "Un rediseño", copy: "Si ya tenés una web, revisamos qué páginas reciben visitas y consultas. Así sabemos qué conservar y qué conviene cambiar." },
     ]},
-    { eyebrow: "WEB AUTOADMINISTRABLE", title: "¿Qué podés actualizar desde tu panel?", variant: "benefits", actions: true, hideItemNumbers: true, items: [
+    { eyebrow: "WEB AUTOADMINISTRABLE", title: "¿Qué podés actualizar desde tu panel?", lead: "Definimos qué contenidos podés editar y cómo los administra tu equipo", variant: "benefits", actions: true, hideItemNumbers: true, items: [
       { title: "Servicios y zonas", copy: "Podés pedir que los textos, las zonas de atención y los horarios queden editables para tu equipo." },
       { title: "Trabajos realizados", copy: "Una plantilla de proyecto te permite publicar fotos, ubicación y detalles del trabajo sin volver a diseñar la página." },
       { title: "Productos y fichas", copy: "Acordamos qué campos vas a editar y cuántos productos cargamos para la publicación inicial." },

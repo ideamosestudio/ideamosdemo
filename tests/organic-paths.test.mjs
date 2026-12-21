@@ -18,6 +18,23 @@ test("cada ejemplo comercial lleva a un caso del directorio visible y estructura
     }
   }
 });
+
+test("los módulos de casos presentan eyebrow, título y bajada antes de sus proyectos y CTA", async () => {
+  for (const route of ["diseno-web-autoadministrable/", "tiendas-online/"]) {
+    const section = (await page(route)).split('id="ejemplos"')[1].split("</section>")[0];
+    const heading = section.match(/<header class="service-heading">([\s\S]*?)<\/header>/)?.[1];
+    assert.ok(heading, route);
+    assert.match(heading, /<p>CASOS DE ÉXITO<\/p><h2 id="examples-heading">[^<]+<\/h2><h3>[^<]+<\/h3>/);
+    assert.doesNotMatch(heading, /<a\b/);
+    const cta = section.match(/<a class="site-cta site-cta-outline" href="[^"\s]*\/casos-de-exito\/">Ver todos los casos de éxito<\/a>/);
+    assert.ok(cta, route);
+    assert.ok(cta.index > section.lastIndexOf("<img "), route);
+  }
+  const benefits = (await page("diseno-web-autoadministrable/")).match(/<section class="service-section[^"\n]*service-benefits[^"\n]*">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(benefits);
+  assert.match(benefits, /<header class="service-heading"><p>WEB AUTOADMINISTRABLE<\/p><h2>¿Qué podés actualizar desde tu panel\?<\/h2><h3>[^<]+<\/h3><\/header>/);
+  assert.ok(benefits.indexOf('class="hero-actions internal-actions"') > benefits.lastIndexOf("</article>"));
+});
 test("los accesos anteriores resuelven sin JavaScript y quedan fuera del sitemap",async()=>{
   const xml=await readFile(new URL("../out/sitemap.xml",import.meta.url),"utf8");
   for(const [old,target] of [["home/",""],["portfoliotest/","portfolio/"]]){

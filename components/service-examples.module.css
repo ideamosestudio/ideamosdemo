@@ -1,13 +1,14 @@
 .examples{background:#101011;color:white;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,58px) 5%;padding:clamp(50px,7vw,110px) max(7vw,(100vw - 1200px)/2);scroll-margin-top:76px;text-align:left}
-.examples>div{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+.examples>header,.examples>div{grid-column:1/-1;text-align:center}
+.examples>header{width:100%;max-width:none;margin:auto}
+.examples>div{display:flex;flex-direction:column;align-items:center;gap:16px}
 .examples>div:last-child{border-top:1px solid #ffffff36;padding-top:28px}
-.examples h2,.examples h3{font:clamp(27px,2.8vw,53px)/1.04 "Gilroy ExtraBold",Arial;letter-spacing:-.04em;max-width:19ch;margin:0;text-wrap:balance;color:white}
-.examples h3{font-size:clamp(19px,1.5vw,26px);margin:20px 0 8px}
+.examples>a h3,.nextSteps h3{font:clamp(19px,1.5vw,26px)/1.22 "Gilroy ExtraBold",Arial;letter-spacing:-.025em;margin:20px 0 8px;color:white}
 .examples p{font:16px/1.6 Roboto,Arial;color:#ddd;max-width:54ch;margin:0;text-wrap:pretty}
-.examples strong{color:#fff;font:20px/1.4 "Gilroy ExtraBold",Arial}
 .examples a{color:white;text-decoration:none}
-.examples>div a{font:16px/1.4 "Gilroy ExtraBold",Arial;text-decoration:underline #ff681d;text-underline-offset:6px;padding-block:12px}
 .example img{width:100%;height:auto;display:block}
 .examples a:hover,.example:hover h3{color:#ff8845}
-.examples strong span{display:inline-block;white-space:nowrap}
-@media(max-width:720px){.examples{grid-template-columns:100%}.examples>div{gap:10px;justify-content:center;text-align:center}.examples>div:last-child p{width:100%}.examples strong span{display:block}.examples p{font-size:14.5px}}
+.examples>.nextSteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:32px}
+.nextSteps article{display:flex;align-items:center;flex-direction:column;gap:12px}
+.nextSteps h3{margin:0}.nextSteps a{margin-top:auto}
+@media(max-width:720px){.examples,.examples>.nextSteps{grid-template-columns:100%}.examples>div{gap:10px}.examples p{font-size:14.5px}}
