@@ -3,7 +3,7 @@ import DeferredAnalytics from "../components/DeferredAnalytics";
 import SmoothScroll from "../components/SmoothScroll";
 import FloatingWhatsApp from "../components/FloatingWhatsApp";
 import { GTM_CONTAINER_ID } from "../lib/analytics";
-import { createPageMetadata, SITE_URL } from "../lib/seo";
+import { createPageMetadata, DEFAULT_SOCIAL_IMAGE, SITE_URL } from "../lib/seo";
 import "./globals.css";
 import "./refinement.css";
 import "./iteration.css";
@@ -117,7 +117,7 @@ const structuredData = {
       "@id": `${SITE_URL}/#service`,
       name: "Ideamos",
       url: `${SITE_URL}/`,
-      image: `${SITE_URL}/og-ideamos.jpg`,
+      image: `${SITE_URL}${DEFAULT_SOCIAL_IMAGE}`,
       description: "Estudio de diseño web, ecommerce, marketing digital, SEO y Google Ads.",
       priceRange: "$$",
       telephone: "+54 9 11 6875-8285",
