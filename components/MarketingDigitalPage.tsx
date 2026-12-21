@@ -1,3 +1,4 @@
+import c from "../app/[servicio]/campaign.module.css";
 import s from "../app/[servicio]/page.module.css";
 import a from "../app/[servicio]/ads.module.css";
 import x from "../app/posicionamiento-web/overview.module.css";
@@ -10,10 +11,11 @@ import LandingSignals from "./LandingSignals";
 const base=process.env.NEXT_PUBLIC_BASE_PATH??"";
 const media=base+"/media/";
 const steps=[
- ["investigamos","Diagnóstico","Revisamos tu oferta, tus márgenes y dónde se pierden consultas."],
- ["configuramos","Estrategia","Elegimos los canales, el presupuesto y qué vamos a medir."],
- ["publicamos","Ejecución","Diseñamos las páginas y activamos las campañas y los contenidos acordados."],
- ["medimos","Optimización","Te mostramos qué funcionó y ajustamos la inversión según las ventas."]
+ ["investigamos","Investigamos","Vemos cómo buscan tus clientes y qué ofrece tu competencia."],
+ ["configuramos","Planificamos","Elegimos los canales y el presupuesto con vos."],
+ ["catalog","Creamos","Preparamos contenidos y páginas para tu propuesta."],
+ ["publicamos","Publicamos","Activamos las campañas y los contenidos acordados."],
+ ["medimos","Medimos","Revisamos consultas y ventas para ajustar el plan."]
 ];
 const answers=[
  ["ads-configuramos","Probá el recorrido","Abrí tu anuncio desde el celular. ¿Podés encontrar el producto y pedirlo sin volver atrás?","#ejemplo","Ver el ejemplo"],
@@ -47,7 +49,7 @@ function Questions(){
      <p>¿Tenés otra pregunta? <a className="service-faq__contact site-cta site-cta-outline site-cta-outline-light" href="#contacto-servicio">Hablemos</a></p>
     </div></div>
     <a className={a.guide+" "+x.guide} href={base+"/blog/seo/seo-o-google-ads-donde-invertir/"}>
-     <img src={media+"posicionamiento/calle900.webp"} alt="" width="608" height="411" loading="lazy"/>
+     <img src={media+"blog/diseno-web-profesional.webp"} alt="" width="608" height="411" loading="lazy"/>
      <span>Guía práctica</span><strong>SEO o Google Ads, ¿dónde invertir primero?</strong><b>Leer la guía</b>
     </a>
    </div>
@@ -65,42 +67,42 @@ export default function MarketingDigitalPage(){
    </picture>
    <div className={a.layout}>
     <div><h1><span className={a.tag}>Agencia de marketing digital</span>{" "}Que te descubran. <span>Que te compren</span></h1>
-     <p>Conectamos tu web, tus redes y tu publicidad para convertir visitas en consultas y consultas en ventas.</p>
-     <div className={a.actions}><a className="site-cta" href="#contacto-servicio">Quiero una asesoría sin cargo</a><a className="site-cta site-cta-outline" href="#servicios-marketing">Ver servicios</a></div>
+     <p>Combinamos redes sociales, publicidad y diseño web para que más personas conozcan tu negocio y te contacten.</p>
+     <div className={a.actions}><a className="site-cta" href="#contacto-servicio">Quiero una asesoría sin cargo</a><a className="site-cta site-cta-outline" href="#servicios-marketing">Ver cómo funciona</a></div>
      <div className={m.trust}><span>+2.000 clientes</span><span>+10 años de experiencia</span><span>Asesoría sin cargo</span></div>
     </div>
     <Showcase/>
    </div>
   </header>
-  <nav className={x.shortcuts} aria-label="En esta página"><a href="#servicios-marketing">Servicios</a><a href="#ejemplo">Ejemplos</a><a href="#inversion">Inversión</a><a href="#preguntas-frecuentes">Dudas</a><a href="#contacto-servicio">Consultar</a></nav>
+  <nav className={x.shortcuts} aria-label="En esta página"><a href="#servicios-marketing">Servicios</a><a href="#gestion">Proceso</a><a href="#inversion">Inversión</a><a href="#preguntas-frecuentes">Dudas</a><a href="#contacto-servicio">Consultar</a></nav>
   <Campaign questions={<Questions/>}>
-   <section id="servicios-marketing" className={x.paths+" "+m.services}><div className={x.wrap}>
-    <span className={a.tag}>Marketing digital para pymes y empresas</span>
-    <h2>¿Dónde están tus próximos clientes?</h2>
-    <div className={m.channels}>
-     <article><div className={m.mini} aria-hidden="true"><Icon name="ads-investigamos"/><div><b>Servicios cerca de mí</b><small>Patrocinado · Pedí tu presupuesto</small><small>Orgánico · Ver servicios</small></div></div><h3>Buscan en Google</h3><p>Con SEO mejoramos tu presencia en los resultados orgánicos. Con Google Ads publicamos anuncios para búsquedas de tu rubro y tu zona.</p><a className={x.link} href={base+"/agencia-posicionamiento-seo/"}>Conocer SEO</a> <a className={x.link} href={base+"/agencia-google-ads/"}>Ver Google Ads</a></article>
-     <article><div className={m.mini} aria-hidden="true"><Icon name="ads-video"/><div><img src={media+"servicios/coral.webp"} width="74" height="74" alt="" loading="lazy"/><b>Nueva colección</b><small>Publicación guardada</small></div></div><h3>Exploran las redes</h3><p>Gestionamos tus redes sociales, creamos contenido con la identidad de tu marca y armamos campañas de Meta Ads en Instagram y Facebook. Medimos qué publicaciones generan consultas.</p><a className={x.link} href="#contacto-servicio" data-redes="">Consultar por redes</a></article>
-     <article><div className={m.mini} aria-hidden="true"><Icon name="ads-shop"/><div><b>Tienda online</b><small>Pago recibido</small><small>Pedido confirmado</small></div></div><h3>Deciden en tu web</h3><p>Diseñamos páginas para cada campaña y tiendas online. Mostramos lo que vendés, facilitamos la compra y medimos llamadas, mensajes y pedidos.</p><a className={x.link} href={base+"/diseno-web-autoadministrable/"}>Diseño web</a> <a className={x.link} href={base+"/tiendas-online/"}>Tiendas online</a></article>
+   <section className={a.service+" "+m.work} id="gestion">
+    <div className={m.story}>
+     <img src={media+"marketing/estrategia.webp"} srcSet={media+"marketing/estrategia-800.webp 800w, "+media+"marketing/estrategia.webp 1672w"} sizes="100vw" width="1672" height="941" loading="lazy" alt="Selección de imágenes para una campaña"/>
+     <div className={x.wrap}><span className={a.tag}>Así trabajamos en Ideamos</span>
+      <h2>¿Qué pasa después <em>del primer clic?</em></h2>
+      <p>Si un anuncio trae visitas pero nadie pide presupuesto, revisamos también la página y el formulario. En Ideamos, diseño, desarrollo y marketing trabajan juntos.</p>
+     </div>
     </div>
-   </div></section>
-   <section className={m.story}>
-    <img src={media+"blog/diseno-web-profesional.webp"} width="1254" height="411" loading="lazy" alt="Diseño de una marca en distintas pantallas"/>
-    <div className={x.wrap}><span className={a.tag}>Diseño, desarrollo y marketing</span>
-     <h2>Vos conocés tu negocio. <em>Nosotros conectamos las piezas</em></h2>
-     <p>Si un anuncio atrae visitas pero nadie pide presupuesto, revisamos también la página y el formulario. Un mismo equipo puede detectar el problema y resolverlo.</p>
+    <div className={c.monthly}>
+     <ol data-illuminate="">{steps.map(([icon,title,text],i)=><li key={icon}>
+      <div className={c.stageArt}><img src={media+"edicion/ads-"+icon+".webp"} alt="" width="360" height="360" loading="lazy"/></div>
+      <div><span className={c.stepNumber}>Paso {i+1}</span><strong>{title}</strong>{text}</div>
+     </li>)}</ol>
+     <aside className={a.terms} aria-label="Alcance del trabajo">
+      <h3>Qué incluye <em>tu plan</em></h3>
+      <svg className={a.contours} viewBox="0 0 360 140" fill="none" aria-hidden="true" preserveAspectRatio="none">
+       {Array.from({length:17},(_,i)=><path key={i} d={`M-10 ${14+i*7} C115 ${8+i*12} 160 ${210-i*7} 370 ${70+i*8}`}/>)}
+      </svg>
+      <dl>{[
+       ["M4 6h24v20H4zM9 12h14M9 18h8","Prioridades","Te proponemos por dónde empezar y qué medir."],
+       ["M5 23 20 8l5 5-15 15H5zM20 8l3-3 5 5-3 3","Implementación","Creamos las piezas, campañas y páginas que acordemos."],
+       ["M6 3h20v26l-5-3-5 3-5-3-5 3zM11 11h10M11 17h7","Costos claros","Separamos nuestros honorarios de lo que pagás en anuncios."],
+       ["M4 4v24h24M10 21v-6M17 21V7M24 21v-9","Resultados","Revisamos con vos qué consultas terminaron en ventas."]
+      ].map(([path,title,copy])=><div key={title}><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d={path}/></svg>{title}</dt><dd>{copy}</dd></div>)}</dl>
+     </aside>
     </div>
    </section>
-   <section className={m.work}><div className={x.wrap}>
-    <div className={m.method}><h2>Así trabajamos en Ideamos</h2>
-     <ol>{steps.map(([icon,title,text])=><li key={title}><Icon name={"ads-"+icon}/><h3>{title}</h3><p>{text}</p></li>)}</ol>
-     </div>
-    <div className={m.projects} id="trabajos">
-      <span className={a.tag}>Proyectos e informes</span><h2>Así se ve nuestro trabajo</h2>
-      <div>{[["img-002","Xtreme D10"],["modulo","Grupo Módulo"],["google-000","Informe SEO · Ejemplo"],["google-001","Informe de redes · Ejemplo"]].map(([file,label])=>
-       <a key={file} href={media+"marketing-"+file+".webp"} aria-label={"Ampliar "+label}><figure><img src={media+"marketing-"+file+".webp"} width="300" height="210" loading="lazy" alt=""/><figcaption>{label}<svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></figcaption></figure></a>)}</div>
-      <a className={x.link} href={base+"/portfolio/"}>Ver portfolio</a>
-    </div>
-   </div></section>
   </Campaign>
   <details className="service-faq__resource-toggle"><summary>Seguí explorando</summary>
    <nav className="service-faq__related" aria-label="Servicios y recursos relacionados">
@@ -109,7 +111,4 @@ export default function MarketingDigitalPage(){
    </nav>
   </details>
  </main>
-}
-function Icon({name}:{name:string}){
- return <img src={media+"edicion/"+name+".webp"} alt="" width="100" height="100" loading="lazy"/>
 }
