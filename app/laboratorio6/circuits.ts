@@ -56,7 +56,39 @@ function path(context: CanvasRenderingContext2D, points: Point[]) {
   points.forEach((point, index) => index ? context.lineTo(point.x, point.y) : context.moveTo(point.x, point.y));
 }
 
-export function drawCircuit(context: CanvasRenderingContext2D, points: Point[], progress: number, elapsed: number, index: number, color: string, light: boolean, highlighted: boolean, stopped: boolean, angular: boolean) {
+function drawQuietPulse(context: CanvasRenderingContext2D, points: Point[], cumulative: number[], progress: number, time: number, index: number, color: string, highlighted: boolean) {
+  // One alternating photon stream per connection, with a quiet interval
+  // before the next trip. The stagger keeps the entire field from flashing.
+  const cycle = time * (.095 + index % 3 * .008) + index * .237;
+  const trip = Math.floor(cycle);
+  const phase = cycle - trip;
+  if (phase < .12 || phase > .82) return;
+  const t = (phase - .12) / .70;
+  const direction = (index + trip) % 2 === 0 ? 1 : -1;
+  const total = cumulative[cumulative.length - 1];
+  const front = total * (direction === 1 ? t : 1 - t);
+  const tail = clamp(front - direction * Math.min(total * .18, 34), 0, total);
+  const head = at(points, cumulative, front), tailPoint = at(points, cumulative, tail);
+  const gradient = context.createLinearGradient(tailPoint.x, tailPoint.y, head.x, head.y);
+  gradient.addColorStop(0, color + "00");
+  gradient.addColorStop(.65, color + "60");
+  gradient.addColorStop(1, color + "b0");
+  const lower = Math.min(front, tail), upper = Math.max(front, tail);
+  const corners = points.filter((_, i) => cumulative[i] > lower && cumulative[i] < upper);
+  const pulse = [tailPoint, ...(direction === 1 ? corners : corners.reverse()), head];
+  const strength = progress * Math.min(1, t * 7, (1 - t) * 7) * (highlighted ? .85 : .64);
+  context.globalAlpha = strength;
+  context.strokeStyle = gradient;
+  context.lineWidth = 1.5;
+  path(context, pulse);
+  context.stroke();
+  context.beginPath();
+  context.arc(head.x, head.y, 1.35, 0, Math.PI * 2);
+  context.fillStyle = color;
+  context.fill();
+}
+
+export function drawCircuit(context: CanvasRenderingContext2D, points: Point[], progress: number, elapsed: number, index: number, color: string, light: boolean, highlighted: boolean, stopped: boolean, angular: boolean, quiet = false) {
   if (progress < .025) return;
   const cumulative = lengths(points);
   const total = cumulative[cumulative.length - 1];
@@ -66,6 +98,14 @@ export function drawCircuit(context: CanvasRenderingContext2D, points: Point[], 
   context.lineJoin = "round";
   path(context, points);
   context.globalAlpha = opacity;
+  if (quiet) {
+    context.strokeStyle = highlighted ? "rgba(232,139,81,.37)" : "rgba(215,133,76,.24)";
+    context.lineWidth = .95;
+    context.stroke();
+    if (!stopped) drawQuietPulse(context, points, cumulative, opacity, elapsed, index, color, highlighted);
+    context.globalAlpha = 1;
+    return;
+  }
   context.strokeStyle = light ? "rgba(137,105,83,.15)" : "rgba(255,255,255,.075)";
   context.lineWidth = 4;
   context.stroke();

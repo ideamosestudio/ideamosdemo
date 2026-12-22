@@ -22,6 +22,7 @@ export type Variant = {
   theme: "dark" | "light";
   motion: number;
   colored?: boolean;
+  quiet?: boolean;
 };
 
 export const variants: readonly Variant[] = [
@@ -55,10 +56,10 @@ export function destination(variant: Variant, index: number, mobile: boolean): C
 export function nodePose(variant: Variant, index: number, progress: number, time: number, width: number, height: number, pointer: Point, reduced: boolean): NodePose {
   const row = index % 5;
   const side = index < 5 ? -1 : 1;
-  const mobile = width < 720;
+  const mobile = width < (variant.quiet ? 480 : 720);
   const [nx, ny] = destination(variant, index, mobile);
   const targetX = nx * width / 2, targetY = ny * height / 2;
-  const phase = time * .87 + index * 1.67;
+  const phase = time * (variant.quiet ? .52 : .87) + index * 1.67;
   let delay = 0;
   switch (variant.motion) {
     case 1: delay = [0,.17,.06,.22,.12][row]; break;
@@ -115,6 +116,18 @@ export function nodePose(variant: Variant, index: number, progress: number, time
       ry = side * (1 - q) * 70; break;
   }
   if (reduced) return { x: targetX, y: targetY, scale: 1, opacity: 1, rx: 0, ry: 0, rz: 0 };
+  if (variant.quiet) {
+    // The near and far nodes respond at different rates to give the flat
+    // technology artwork spatial separation without distracting idle motion.
+    const depth = 1 - Math.abs(row - 2) * .18;
+    const drift = mobile ? 1.3 : 2.5;
+    x += (Math.cos(phase * .83) * drift + pointer.x * (6 + depth * 9)) * q;
+    y += (Math.sin(phase) * drift + pointer.y * (4 + depth * 7)) * q;
+    rx += (Math.sin(phase * .63) * 2.5 - pointer.y * 6 * depth) * q;
+    ry += (Math.cos(phase * .72) * 3.5 + pointer.x * 8 * depth) * q;
+    rz += Math.sin(phase * .48) * 1.2 * q;
+    return { x, y, scale, opacity: clamp(p * 4.5), rx, ry, rz };
+  }
   const drift = mobile ? 2.6 : 5.5;
   x += Math.cos(phase * .83) * drift * q;
   y += Math.sin(phase) * drift * q;

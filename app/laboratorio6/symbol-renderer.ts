@@ -66,7 +66,7 @@ export class SymbolRenderer {
     this.host = null;
   }
 
-  render(time: number, progress: number, pointerX: number, pointerY: number, motion: number, light: boolean) {
+  render(time: number, progress: number, pointerX: number, pointerY: number, motion: number, light: boolean, quiet = false) {
     if (!this.host) return;
     const width = this.host.clientWidth, height = this.host.clientHeight;
     if (!width || !height) return;
@@ -78,17 +78,17 @@ export class SymbolRenderer {
       this.camera.aspect = width / height;
       this.camera.updateProjectionMatrix();
     }
-    const phase = time * .82;
+    const phase = time * (quiet ? .38 : .82);
     this.symbol.rotation.set(
-      -.10 + Math.sin(phase * .67) * .12 - pointerY * .17,
-      .19 + Math.sin(phase) * (motion === 9 ? .48 : .28) + pointerX * .34,
-      -.045 + Math.sin(phase * .48) * .035,
+      -.10 + Math.sin(phase * .67) * (quiet ? .065 : .12) - pointerY * .17,
+      .19 + Math.sin(phase) * (quiet ? .12 : motion === 9 ? .48 : .28) + pointerX * .34,
+      -.045 + Math.sin(phase * .48) * (quiet ? .018 : .035),
     );
-    this.symbol.scale.setScalar(.91 + .09 * progress + Math.sin(phase * 1.4) * .018);
+    this.symbol.scale.setScalar(.91 + .09 * progress + Math.sin(phase * 1.4) * (quiet ? .007 : .018));
     this.key.position.set(Math.cos(phase) * 5.5, 5 + Math.sin(phase) * 1.9, 7);
-    this.key.intensity = 2.7 + Math.sin(phase * .8) * .60;
+    this.key.intensity = (quiet ? 2.15 : 2.7) + Math.sin(phase * .8) * (quiet ? .24 : .60);
     this.rim.position.set(-Math.cos(phase + .9) * 5.8, -2 + Math.sin(phase) * 3, -3.5);
-    this.rim.intensity = 2.1 + Math.sin(phase + .8) * .48;
+    this.rim.intensity = (quiet ? 1.8 : 2.1) + Math.sin(phase + .8) * (quiet ? .20 : .48);
     this.fill.color.set(light ? 0xffffff : 0xffb477);
     this.renderer.render(this.scene, this.camera);
     this.host.dataset.rendered = "true";

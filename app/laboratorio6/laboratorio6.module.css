@@ -106,3 +106,23 @@
 @media (prefers-reduced-motion: reduce) {
   .index a { transition: none; }
 }
+
+/* Compact orbital compositions use the stage width rather than the viewport
+   for their asset sizing: the same scene works in a two-column home section. */
+.stage[data-quiet="true"] { container-type: inline-size; }
+.stage[data-quiet="true"] .grid { opacity: var(--orbital-grid, .64); background-size: 30px 30px; mask-image: radial-gradient(ellipse, #000 10%, #0008 56%, transparent 92%); }
+.stage[data-quiet="true"] .ambient { inset: 17% 20%; background: radial-gradient(ellipse, #ff7b1630 0, #ff6a1010 37%, transparent 71%); opacity: var(--orbital-glow, .68); }
+.stage[data-quiet="true"] .rings { width: var(--orbital-rings, 48%) !important; max-width: 410px; opacity: .75; }
+.stage[data-quiet="true"] .rings i { border-color: #e9984d24; }
+.stage[data-quiet="true"] .hub { width: clamp(112px, 28cqw, var(--orbital-hub, 232px)); }
+.stage[data-quiet="true"] .hub::before { opacity: .44; }
+.stage[data-quiet="true"] .node { left: var(--left); top: var(--top); width: clamp(43px, 10.5cqw, var(--orbital-node, 78px)); height: clamp(43px, 10.5cqw, var(--orbital-node, 78px)); }
+.stage[data-quiet="true"][data-live="true"] .node { left: 50%; top: 50%; }
+.stage[data-quiet="true"] .node span { font-size: clamp(10px, 1.8cqw, 12px); color: #d2d2d2; }
+.stage[data-quiet="true"] .node[data-highlighted="true"] img { filter: drop-shadow(0 7px 12px #0008) drop-shadow(0 0 5px #ff8c4240); }
+.stage[data-quiet="true"] .node[data-highlighted="true"] span { color: #f4eee7; }
+@container (max-width: 479px) {
+  .stage[data-quiet="true"] .node { left: var(--mobile-left); top: var(--mobile-top); width: clamp(43px, 14cqw, 65px); height: clamp(43px, 14cqw, 65px); }
+  .stage[data-quiet="true"][data-live="true"] .node { left: 50%; top: 50%; }
+  .stage[data-quiet="true"] .hub { width: clamp(112px, 36cqw, 176px); }
+}
