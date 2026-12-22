@@ -32,6 +32,12 @@ test("todas las páginas del sitio usan el formulario y footer integrado", async
     for (const field of ["nombre", "empresa", "email", "telefono", "mensaje"]) {
       assert.match(footer, new RegExp('name="' + field + '"'));
     }
+    const phoneInput = footer.match(/<input\b[^>]*name="telefono"[^>]*>/)?.[0];
+    const phonePattern = phoneInput?.match(/pattern="([^"]+)"/)?.[1];
+    assert.ok(phonePattern, url.pathname);
+    const phoneValidator = new RegExp(`^(?:${phonePattern})$`, "v");
+    assert.ok(phoneValidator.test("+54 9 (11) 6875-8285"));
+    assert.ok(!phoneValidator.test("telefono"));
     assert.equal((footer.match(/<svg\b/g) ?? []).length, 3);
     assert.match(footer, /href="mailto:hola@ideamos\.com\.ar"/);
     assert.match(footer, /href="tel:\+5491168758285"/);
