@@ -8,10 +8,9 @@
   isolation: isolate;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 55% 96% at 76% 50%, #82271980 0%, #4d100f50 34%, transparent 78%),
-    radial-gradient(ellipse at 3% 2%, #ff650012, transparent 37%),
+    radial-gradient(ellipse 35% 96% at 74% 50%, #82271980 0%, #4d100f50 34%, transparent 74%),
     radial-gradient(ellipse 37% 55% at 95% 93%, #c53b1620 0%, transparent 76%),
-    linear-gradient(112deg, #0d0d0d 0%, #141010 54%, #180a09 100%);
+    linear-gradient(90deg, #0d0d0d 0%, #0d0d0d 50%, #141010 74%, #180a09 100%);
 }
 
 /* Continue the footer's fine vertical texture and slow light traces across
@@ -47,9 +46,8 @@
 @media (max-width: 900px) {
   .module[data-composition="6"] {
     background:
-      radial-gradient(ellipse 88% 46% at 50% 74%, #82271980 0%, #4d100f48 37%, transparent 82%),
-      radial-gradient(ellipse at 3% 2%, #ff650012, transparent 37%),
-      linear-gradient(165deg, #0d0d0d 0%, #141010 42%, #180a09 100%);
+      radial-gradient(ellipse 88% 38% at 50% 76%, #82271980 0%, #4d100f48 37%, transparent 82%),
+      linear-gradient(180deg, #0d0d0d 0%, #0d0d0d 45%, #141010 74%, #180a09 100%);
   }
 }
 
