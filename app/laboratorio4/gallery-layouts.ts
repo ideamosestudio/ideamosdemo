@@ -25,15 +25,15 @@ const quaternion = new THREE.Quaternion();
 const temp = new THREE.Vector3();
 const focus = (delta: number) => Math.max(0, 1 - Math.abs(delta));
 
-type Pose = { position: THREE.Vector3; target: THREE.Vector3; fov: number };
-type Layout = (cards: THREE.Group[], decoration: THREE.Group, progress: number, elapsed: number) => Pose;
+export type Pose = { position: THREE.Vector3; target: THREE.Vector3; fov: number };
+export type Layout = (cards: THREE.Group[], decoration: THREE.Group, progress: number, elapsed: number) => Pose;
 type CoreSceneId = Exclude<SceneId, `brand-${string}` | "open-crown">;
 
-function view(x: number, y: number, z: number, fov: number, tx = 0, ty = 0, tz = 0): Pose {
+export function view(x: number, y: number, z: number, fov: number, tx = 0, ty = 0, tz = 0): Pose {
   return { position: new THREE.Vector3(x, y, z), target: new THREE.Vector3(tx, ty, tz), fov };
 }
 
-function cardAt(card: THREE.Group, x: number, y: number, z: number, rx = 0, ry = 0, rz = 0, scale = 1) {
+export function cardAt(card: THREE.Group, x: number, y: number, z: number, rx = 0, ry = 0, rz = 0, scale = 1) {
   card.visible = true;
   card.position.set(x, y, z);
   card.rotation.set(rx, ry, rz);
@@ -197,20 +197,20 @@ const orbits: Layout = (cards, _decoration, progress, elapsed) => {
 
 export const layouts: Record<CoreSceneId, Layout> = { ring, sphere, helix, coverflow, cube, museum, fan, tunnel, terraces, orbits };
 
-function pathLine(group: THREE.Group, points: THREE.Vector3[], color: number, opacity: number, loop = false) {
+export function pathLine(group: THREE.Group, points: THREE.Vector3[], color: number, opacity: number, loop = false) {
   const geometry = new THREE.BufferGeometry().setFromPoints(points);
   const material = new THREE.LineBasicMaterial({ color, transparent: true, opacity, depthWrite: false });
   group.add(loop ? new THREE.LineLoop(geometry, material) : new THREE.Line(geometry, material));
 }
 
-function circle(group: THREE.Group, radius: number, y: number, color: number, opacity: number) {
+export function circle(group: THREE.Group, radius: number, y: number, color: number, opacity: number) {
   pathLine(group, Array.from({ length: 96 }, (_, i) => {
     const a = i * tau / 96;
     return new THREE.Vector3(Math.cos(a) * radius, y, Math.sin(a) * radius);
   }), color, opacity, true);
 }
 
-function grid(group: THREE.Group, y: number, light = false, size = 40) {
+export function grid(group: THREE.Group, y: number, light = false, size = 40) {
   const helper = new THREE.GridHelper(size, 28, light ? 0x7b746b : 0xae572d, light ? 0xbeb8ad : 0x6c4b3c);
   helper.position.y = y;
   const material = helper.material as THREE.LineBasicMaterial;
@@ -220,7 +220,7 @@ function grid(group: THREE.Group, y: number, light = false, size = 40) {
   group.add(helper);
 }
 
-function box(group: THREE.Group, width: number, height: number, depth: number, x: number, y: number, z: number, color: number, roughness = .83) {
+export function box(group: THREE.Group, width: number, height: number, depth: number, x: number, y: number, z: number, color: number, roughness = .83) {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), new THREE.MeshStandardMaterial({ color, roughness, metalness: .06 }));
   mesh.position.set(x, y, z);
   group.add(mesh);

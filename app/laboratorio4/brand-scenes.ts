@@ -102,7 +102,7 @@ export function buildBrandDecoration(id: BrandId) {
   return group;
 }
 
-function animateSymbol(group: THREE.Group, id: BrandId, elapsed: number) {
+export function animateSymbol(group: THREE.Group, id: BrandId, elapsed: number) {
   const symbol = group.getObjectByName("ideamos-symbol");
   if (!symbol) return;
   const studio = id === "brand-studio", dual = id === "brand-dual";

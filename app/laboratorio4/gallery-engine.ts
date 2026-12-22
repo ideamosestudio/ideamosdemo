@@ -1,10 +1,11 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { distance, projects, wrap, type SceneId } from "./gallery-data";
-import { buildDecoration, CARD_HEIGHT, CARD_WIDTH, disposeDecoration, layouts } from "./gallery-layouts";
+import { distance, projects, wrap, type GalleryProject, type SceneId } from "./gallery-data";
+import { buildDecoration, CARD_WIDTH, disposeDecoration, layouts } from "./gallery-layouts";
 import { brandLayout, buildBrandDecoration, isBrandScene } from "./brand-scenes";
 
-const count = projects.length;
+type DenseScenes = typeof import("../laboratorio5/dense-layouts");
+type PanelGeometry = { frame: THREE.BoxGeometry; screen: THREE.PlaneGeometry; outline: THREE.EdgesGeometry };
 
 // Only one renderer and one set of image textures are owned by the entire lab.
 export class GalleryEngine {
@@ -14,9 +15,7 @@ export class GalleryEngine {
   private readonly cards: THREE.Group[] = [];
   private readonly highlights: THREE.LineSegments[] = [];
   private readonly materials: THREE.Material[] = [];
-  private readonly frameGeometry = new THREE.BoxGeometry(CARD_WIDTH + .10, CARD_HEIGHT + .10, .13);
-  private readonly screenGeometry = new THREE.PlaneGeometry(CARD_WIDTH, CARD_HEIGHT);
-  private readonly outlineGeometry = new THREE.EdgesGeometry(this.frameGeometry);
+  private readonly geometries = new Map<number, PanelGeometry>();
   private readonly raycaster = new THREE.Raycaster();
   private readonly pointer = new THREE.Vector2();
   private readonly pointerTarget = new THREE.Vector2();
@@ -40,7 +39,7 @@ export class GalleryEngine {
   private disposed = false;
   private lost = false;
 
-  private constructor(renderer: THREE.WebGLRenderer, private readonly textures: THREE.Texture[], private readonly onLost: () => void) {
+  private constructor(renderer: THREE.WebGLRenderer, private readonly textures: THREE.Texture[], private readonly onLost: () => void, catalog: GalleryProject[], private readonly denseScenes: DenseScenes | null) {
     this.renderer = renderer;
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -59,17 +58,25 @@ export class GalleryEngine {
     const outlineMaterial = new THREE.LineBasicMaterial({ color: 0xff6509, transparent: true, opacity: .9 });
     this.materials.push(frameMaterial, outlineMaterial);
     textures.forEach((texture, index) => {
+      const project = catalog[index];
+      const ratio = project.height / project.width;
+      let geometry = this.geometries.get(ratio);
+      if (!geometry) {
+        const frame = new THREE.BoxGeometry(CARD_WIDTH + .10, CARD_WIDTH * ratio + .10, .13);
+        geometry = { frame, screen: new THREE.PlaneGeometry(CARD_WIDTH, CARD_WIDTH * ratio), outline: new THREE.EdgesGeometry(frame) };
+        this.geometries.set(ratio, geometry);
+      }
       const card = new THREE.Group();
-      const frame = new THREE.Mesh(this.frameGeometry, frameMaterial);
+      const frame = new THREE.Mesh(geometry.frame, frameMaterial);
       const photo = new THREE.MeshBasicMaterial({ map: texture, toneMapped: false });
       const reverse = new THREE.MeshBasicMaterial({ map: texture, color: 0xaaaaaa, toneMapped: false });
       this.materials.push(photo, reverse);
-      const image = new THREE.Mesh(this.screenGeometry, photo);
+      const image = new THREE.Mesh(geometry.screen, photo);
       image.position.z = .069;
-      const back = new THREE.Mesh(this.screenGeometry, reverse);
+      const back = new THREE.Mesh(geometry.screen, reverse);
       back.position.z = -.069;
       back.rotation.y = Math.PI;
-      const outline = new THREE.LineSegments(this.outlineGeometry, outlineMaterial);
+      const outline = new THREE.LineSegments(geometry.outline, outlineMaterial);
       outline.scale.setScalar(1.002);
       outline.visible = false;
       card.add(frame, image, back, outline);
@@ -80,10 +87,11 @@ export class GalleryEngine {
     });
   }
 
-  static async create(onLost: () => void) {
+  static async create(onLost: () => void, catalog = projects, expanded = false) {
+    const denseScenes = expanded ? await import("../laboratorio5/dense-layouts") : null;
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
     const loader = new THREE.TextureLoader();
-    const results = await Promise.allSettled(projects.map(project => new Promise<THREE.Texture>((resolve, reject) => {
+    const results = await Promise.allSettled(catalog.map(project => new Promise<THREE.Texture>((resolve, reject) => {
       let expired = false;
       const timer = window.setTimeout(() => {
         expired = true;
@@ -99,7 +107,7 @@ export class GalleryEngine {
       });
     })));
     const textures = results.flatMap(result => result.status === "fulfilled" ? [result.value] : []);
-    if (textures.length !== count) {
+    if (textures.length !== catalog.length) {
       textures.forEach(texture => texture.dispose());
       renderer.dispose();
       renderer.forceContextLoss();
@@ -111,7 +119,7 @@ export class GalleryEngine {
       texture.anisotropy = anisotropy;
       texture.minFilter = THREE.LinearMipmapLinearFilter;
     });
-    return new GalleryEngine(renderer, textures, onLost);
+    return new GalleryEngine(renderer, textures, onLost, catalog, denseScenes);
   }
 
   mount(host: HTMLDivElement, id: SceneId, index: number, playing: boolean, reduced: boolean) {
@@ -125,7 +133,7 @@ export class GalleryEngine {
     this.elapsed = 0;
     this.pointer.set(0, 0);
     this.pointerTarget.set(0, 0);
-    this.decoration = isBrandScene(id) ? buildBrandDecoration(id) : buildDecoration(id);
+    this.decoration = this.denseScenes ? this.denseScenes.buildDenseDecoration(id) : isBrandScene(id) ? buildBrandDecoration(id) : buildDecoration(id);
     this.scene.add(this.decoration);
     const litSymbol = id.startsWith("brand-");
     if (litSymbol && !this.environment) {
@@ -174,7 +182,7 @@ export class GalleryEngine {
   }
 
   select(index: number) {
-    this.target += distance(index - this.target);
+    this.target += distance(index - this.target, this.cards.length);
     if (this.reduced) {
       this.current = this.target;
       this.render();
@@ -199,7 +207,7 @@ export class GalleryEngine {
     this.target = Math.round(this.target);
     if (this.reduced) this.current = this.target;
     this.requestFrame();
-    return wrap(this.target, count);
+    return wrap(this.target, this.cards.length);
   }
 
   cancelDrag(index: number) {
@@ -228,7 +236,7 @@ export class GalleryEngine {
     if (!this.host || this.lost) return;
     const { clientWidth, clientHeight } = this.host;
     if (!clientWidth || !clientHeight) return;
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, clientWidth < 650 ? 1.5 : 1.65));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.denseScenes ? (clientWidth < 650 ? 1.35 : 1.5) : (clientWidth < 650 ? 1.5 : 1.65)));
     this.renderer.setSize(clientWidth, clientHeight, false);
     this.camera.aspect = clientWidth / clientHeight;
     this.render();
@@ -236,10 +244,12 @@ export class GalleryEngine {
 
   private render() {
     if (!this.decoration || !this.host || this.lost || this.disposed) return;
-    const pose = isBrandScene(this.view)
+    const pose = this.denseScenes
+      ? this.denseScenes.denseLayout(this.view, this.cards, this.decoration, this.current, this.elapsed)
+      : isBrandScene(this.view)
       ? brandLayout(this.view, this.cards, this.decoration, this.current, this.elapsed)
       : layouts[this.view](this.cards, this.decoration, this.current, this.elapsed);
-    this.highlights.forEach((outline, index) => { outline.visible = Math.abs(distance(index - this.current)) < .5; });
+    this.highlights.forEach((outline, index) => { outline.visible = Math.abs(distance(index - this.current, this.cards.length)) < .5; });
     // Widen the horizontal field on phones while retaining the same 3D scene.
     const angle = THREE.MathUtils.degToRad(pose.fov) / 2;
     const mobile = Math.max(1, 1.36 / this.camera.aspect);
@@ -292,9 +302,11 @@ export class GalleryEngine {
     this.disposed = true;
     this.detach();
     this.renderer.domElement.removeEventListener("webglcontextlost", this.contextLost);
-    this.frameGeometry.dispose();
-    this.screenGeometry.dispose();
-    this.outlineGeometry.dispose();
+    this.geometries.forEach(geometry => {
+      geometry.frame.dispose();
+      geometry.screen.dispose();
+      geometry.outline.dispose();
+    });
     this.materials.forEach(material => material.dispose());
     this.textures.forEach(texture => texture.dispose());
     this.environment?.dispose();

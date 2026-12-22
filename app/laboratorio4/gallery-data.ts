@@ -1,6 +1,8 @@
 export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
-export const projects = [
+export type GalleryProject = { name: string; detail: string; file: string; src: string; width: number; height: number };
+
+export const projects: GalleryProject[] = [
   { name: "Posada del Ciprés", detail: "Paisaje", file: "001" },
   { name: "ONER VFX", detail: "Estudio de efectos visuales", file: "002" },
   { name: "KRK Latinoamericana", detail: "Ingeniería industrial", file: "003" },
@@ -13,7 +15,7 @@ export const projects = [
   { name: "Aquapuel", detail: "Agua de mesa", file: "010" },
   { name: "Ideamos Inmobiliarias", detail: "Sitio de propiedades", file: "011" },
   { name: "Ideamos Inmobiliarias", detail: "Plataforma de gestión", file: "012" },
-].map(project => ({ ...project, src: asset(`/media/laboratorio4/${project.file}.webp`) }));
+].map(project => ({ ...project, src: asset(`/media/laboratorio4/${project.file}.webp`), width: 1200, height: 833 }));
 
 export const variants = [
   { id: "ring", title: "Carrusel circular", description: "Doce pantallas sobre una pista de 360 grados. Cada proyecto gira hacia el primer plano y deja ver el círculo completo.", light: false },

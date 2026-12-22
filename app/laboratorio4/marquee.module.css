@@ -140,6 +140,28 @@
 .stage[data-marquee="folded"] .tileButton { border-radius: 7px; box-shadow: 0 20px 35px #0006; }
 .stage[data-marquee="folded"]::after { position: absolute; content: ""; inset: 0; pointer-events: none; background: linear-gradient(0deg,#0b0b0bb5,transparent 20%,transparent 81%,#0b0b0b91); }
 
+/* The expanded catalog has six narrower lanes and complete, seamless loops. */
+.stage[data-expanded="true"] { --gap: clamp(9px,1.3vw,18px); }
+.stage[data-expanded="true"] .plane { height: 142%; align-items: start; }
+.stage[data-expanded="true"] .track {
+  transform: translateY(calc(-25% - var(--gap) / 4));
+  animation: expandedTravel 28s linear infinite;
+  animation-play-state: paused;
+}
+.stage[data-expanded="true"] .lane:nth-child(even) .track { animation-direction: reverse; animation-duration: 36s; }
+.stage[data-expanded="true"][data-running="true"] .track { animation-play-state: running; }
+.stage[data-expanded="true"] .lane:is(:hover,:focus-within) .track { animation-play-state: paused; }
+@keyframes expandedTravel {
+  from { transform: translateY(calc(-25% - var(--gap) / 4)); }
+  to { transform: translateY(calc(-50% - var(--gap) / 2)); }
+}
+.stage[data-expanded="true"][data-marquee="folded"] .lane[data-lane="0"] { transform: translateZ(-130px) rotateY(38deg) translateX(28px); }
+.stage[data-expanded="true"][data-marquee="folded"] .lane[data-lane="1"] { transform: translateZ(-50px) rotateY(25deg) translateX(9px); }
+.stage[data-expanded="true"][data-marquee="folded"] .lane[data-lane="2"] { transform: translateZ(12px) rotateY(8deg); }
+.stage[data-expanded="true"][data-marquee="folded"] .lane[data-lane="3"] { transform: translateZ(12px) rotateY(-8deg); }
+.stage[data-expanded="true"][data-marquee="folded"] .lane[data-lane="4"] { transform: translateZ(-50px) rotateY(-25deg) translateX(-9px); }
+.stage[data-expanded="true"][data-marquee="folded"] .lane[data-lane="5"] { transform: translateZ(-130px) rotateY(-38deg) translateX(-28px); }
+
 .controlBar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 19px 6px; border-bottom: 1px solid currentColor; border-bottom-color: #8885; }
 .projectPicker { min-width: 0; max-width: min(100%, 310px); border: 1px solid #8886; border-radius: 5px; padding: 10px 32px 10px 12px; color: inherit; background: #8881; font: 400 14px/1.35 "Roboto",Arial,sans-serif; cursor: pointer; }
 .projectPicker option { color: #1c1c1c; background: #fff; }
@@ -194,6 +216,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .track { animation: none; }
+  .stage[data-expanded="true"] .track { animation: none; }
   .tileButton, .feature { transition: none; }
   .tileButton:hover { transform: none; }
 }

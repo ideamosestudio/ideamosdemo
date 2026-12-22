@@ -27,7 +27,7 @@ function MovingPlane({ items, columns = 4, copies = 1, className = "", onPreview
           <div className={styles.tile} key={`${project.file}-${copy}`}>
             <button type="button" className={styles.tileButton} aria-label={`Ampliar ${project.name}, ${project.detail}`} tabIndex={-1}
               onClick={() => onPreview(project)}>
-              <img src={project.src} width="1200" height="833" loading="lazy" decoding="async" alt="" draggable={false} />
+              <img src={project.src} width={project.width} height={project.height} style={{ aspectRatio: `${project.width} / ${project.height}` }} loading="lazy" decoding="async" alt="" draggable={false} />
             </button>
           </div>
         ))}
@@ -36,12 +36,15 @@ function MovingPlane({ items, columns = 4, copies = 1, className = "", onPreview
   </div>;
 }
 
-function MarqueeSample({ variant, index, onPreview, reduced, frozen }: {
+function MarqueeSample({ variant, index, onPreview, reduced, frozen, catalog, expanded, description }: {
   variant: Variant;
   index: number;
   onPreview: (project: Project) => void;
   reduced: boolean;
   frozen: boolean;
+  catalog: Project[];
+  expanded: boolean;
+  description: string;
 }) {
   const stage = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -62,25 +65,25 @@ function MarqueeSample({ variant, index, onPreview, reduced, frozen }: {
       <header className={`${base.heading} ${lab.heading}`}>
         <p className={base.eyebrow}>PORTFOLIO EN 3D</p>
         <h2 id={`marquee-${variant.id}`}>{variant.title}</h2>
-        <p className={base.lead}>{variant.description}</p>
+        <p className={base.lead}>{description}</p>
       </header>
       <div className={lab.sceneContent}>
-        <div ref={stage} className={styles.stage} data-marquee={variant.id} data-running={running} role="group" aria-label={variant.title}>
+        <div ref={stage} className={styles.stage} data-marquee={variant.id} data-expanded={expanded} data-running={running} role="group" aria-label={variant.title}>
           {variant.id === "crossed" ? <>
-            <MovingPlane items={projects.slice(0, 6)} columns={2} copies={2} className={styles.rear} onPreview={onPreview} />
-            <MovingPlane items={projects.slice(6)} columns={2} copies={2} className={styles.near} onPreview={onPreview} />
-          </> : <MovingPlane items={projects} copies={variant.id === "immersive" || variant.id === "focus" || variant.id === "folded" ? 2 : 1} onPreview={onPreview} />}
-          {variant.id === "focus" && <button type="button" className={styles.feature} tabIndex={-1} aria-label={`Ampliar ${projects[0].name}`} onClick={() => onPreview(projects[0])}>
-            <img src={projects[0].src} width="1200" height="833" alt="" loading="lazy" decoding="async" />
+            <MovingPlane items={catalog.slice(0, catalog.length / 2)} columns={expanded ? 3 : 2} copies={expanded ? 4 : 2} className={styles.rear} onPreview={onPreview} />
+            <MovingPlane items={catalog.slice(catalog.length / 2)} columns={expanded ? 3 : 2} copies={expanded ? 4 : 2} className={styles.near} onPreview={onPreview} />
+          </> : <MovingPlane items={catalog} columns={expanded ? 6 : 4} copies={expanded ? 4 : variant.id === "immersive" || variant.id === "focus" || variant.id === "folded" ? 2 : 1} onPreview={onPreview} />}
+          {variant.id === "focus" && <button type="button" className={styles.feature} tabIndex={-1} aria-label={`Ampliar ${catalog[0].name}`} onClick={() => onPreview(catalog[0])}>
+            <img src={catalog[0].src} width={catalog[0].width} height={catalog[0].height} style={{ aspectRatio: `${catalog[0].width} / ${catalog[0].height}` }} alt="" loading="lazy" decoding="async" />
           </button>}
         </div>
         <div className={styles.controlBar}>
           <select className={styles.projectPicker} aria-label={`Ampliar un proyecto en ${variant.title}`} value="" onChange={event => {
-            const project = projects.find(item => item.file === event.target.value);
+            const project = catalog.find(item => item.file === event.target.value);
             if (project) onPreview(project);
           }}>
             <option value="">Ampliar un proyecto</option>
-            {projects.map(project => <option key={project.file} value={project.file}>{project.name} · {project.detail}</option>)}
+            {catalog.map(project => <option key={project.file} value={project.file}>{project.name} · {project.detail}</option>)}
           </select>
           <button type="button" className={lab.play} data-playing={!paused && !reduced} disabled={reduced}
             aria-label={`${paused ? "Reproducir" : "Pausar"} ${variant.title}`} onClick={() => setPaused(value => !value)}>
@@ -93,7 +96,7 @@ function MarqueeSample({ variant, index, onPreview, reduced, frozen }: {
   </section>;
 }
 
-export default function MarqueeLaboratory() {
+export default function MarqueeLaboratory({ catalog = projects, expanded = false, descriptions = {} }: { catalog?: Project[]; expanded?: boolean; descriptions?: Record<string, string> } = {}) {
   const [reduced, setReduced] = useState(false);
   const [preview, setPreview] = useState<Project | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -111,12 +114,12 @@ export default function MarqueeLaboratory() {
   }, [preview]);
 
   return <>
-    {marqueeVariants.map((variant, index) => <MarqueeSample key={variant.id} variant={variant} index={index + 11} onPreview={setPreview} reduced={reduced} frozen={Boolean(preview)} />)}
+    {marqueeVariants.map((variant, index) => <MarqueeSample key={variant.id} variant={variant} index={index + 11} onPreview={setPreview} reduced={reduced} frozen={Boolean(preview)} catalog={catalog} expanded={expanded} description={descriptions[variant.id] ?? variant.description} />)}
     <dialog ref={dialog} className={styles.dialog} aria-label={preview ? `Proyecto ${preview.name}` : "Proyecto"} onClose={() => setPreview(null)}
       onClick={event => { if (event.target === dialog.current) dialog.current?.close(); }}>
       {preview && <div className={styles.dialogContent}>
         <div className={styles.dialogHeader}><div><h3>{preview.name}</h3><p>{preview.detail}</p></div><button type="button" onClick={() => dialog.current?.close()}>Cerrar</button></div>
-        <img src={preview.src} alt={`${preview.name}, ${preview.detail}`} width="1200" height="833" />
+        <img src={preview.src} alt={`${preview.name}, ${preview.detail}`} width={preview.width} height={preview.height} />
       </div>}
     </dialog>
   </>;
