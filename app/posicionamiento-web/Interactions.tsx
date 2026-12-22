@@ -202,14 +202,14 @@ export function Advisor({children}:{children:ReactNode}){
  const step=editing??answers.length;
  const result=advice[recommend(answers)];
  useEffect(()=>{
-  if(step!==3)return;
-  const panel=heading.current?.parentElement;
+  if(step!==3&&answers.length!==3)return;
+  const panel=heading.current?.closest("[data-result]");
   if(!panel)return;
   const bounds=panel.getBoundingClientRect();
   if(bounds.bottom>window.innerHeight-8||bounds.top<80){
    panel.scrollIntoView({block:"start",behavior:"instant"});
   }
- },[step]);
+ },[step,answers.length]);
  const recommendation=answers.length===3?["ads","seo","ambos","asesoria"][recommend(answers)]:"sin_recomendacion";
  useEffect(()=>{
   const form=dialog.current;
@@ -232,20 +232,39 @@ export function Advisor({children}:{children:ReactNode}){
  return <>
   <section id="orientacion" className={x.quiz}>
    <div className={x.wrap+" "+x.split}>
-    <div><span className={a.tag}>Recomendación en 3 pasos</span><h2>¿Qué le conviene a tu negocio?</h2><p>Respondé tres preguntas para saber por dónde empezar.</p></div>
+    {step!==3?<div><span className={a.tag}>Recomendación en 3 pasos</span><h2>¿Qué le conviene a tu negocio?</h2><p>Respondé tres preguntas para saber por dónde empezar.</p></div>:
+     <div className={x.summary}>
+      <span className={a.tag}>Tus respuestas</span>
+      <h2>¿Qué le conviene a tu negocio?</h2>
+      <div className={x.responses}>
+       {["Plazo","Situación","Inversión"].map((label,i)=>
+        <button key={label} aria-label={"Editar "+label+". "+questions[i][1][answers[i]]} onClick={()=>{select(i);heading.current?.focus({preventScroll:true})}}>
+         <img width="40" height="40" alt="" src={media+icons[i][answers[i]]+".webp"}/>
+         <span><small>{label}</small>{questions[i][1][answers[i]]}</span>
+         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" aria-hidden="true"><path d="m15 5 4 4M4 15 16.5 2.5a2.83 2.83 0 0 1 4 4L8 19l-5 1zM13 21h8"/></svg>
+        </button>)}
+      </div>
+      <button className={x.link} onClick={()=>update([])}>Empezar de nuevo</button>
+     </div>}
     <div className={x.box} data-result={step===3}>
-     <progress value={answers.length} max="3" aria-label="Respuestas completas"/>
-     <div><small>{step===3?"Nuestra sugerencia":"Pregunta "+(step+1)+" de 3"}</small>
-      {(step>0||editing!==null)&&<button className={x.link} onClick={()=>editing!==null?select(null):update(step===3?[]:answers.slice(0,-1))}>{step===3?"Empezar de nuevo":"Volver"}</button>}
-     </div>
-     {step===3&&<img className={x.banner} alt="" src={media+images[recommend(answers)]+".webp"}/>}
-     <h3 ref={heading} tabIndex={-1} aria-live="polite">{step===3?result[0]:questions[step][0]}</h3>
+     {step!==3&&<>
+      <progress value={answers.length} max="3" aria-label="Respuestas completas"/>
+      <div><small>Pregunta {step+1} de 3</small>
+       {(step>0||editing!==null)&&<button className={x.link} onClick={()=>{if(editing!==null){select(null);heading.current?.focus({preventScroll:true})}else update(answers.slice(0,-1))}}>Volver</button>}
+      </div>
+     </>}
+     <header className={step===3?x.cover:undefined}>
+      {step===3&&<><img alt="" src={media+images[recommend(answers)]+".webp"}/><span className={a.tag}>Nuestra recomendación</span></>}
+      <h3 ref={heading} tabIndex={-1} aria-live="polite">{step===3?result[0]:questions[step][0]}</h3>
+     </header>
      {step<3?questions[step][1].map((answer,i)=><button className={x.option} key={step+answer} aria-pressed={answers[step]===i} onClick={()=>respond(i)}><img width="38" height="38" loading="lazy" alt="" src={media+icons[step][i]+".webp"}/>{answer}</button>):
       <div className={x.result}>
-       <p>{tips[answers[1]]} {answers[0]===0&&answers[2]===1?"Si necesitás consultas ya, evaluemos una campaña corta mientras trabajamos el SEO.":result[1]}</p>
-       <div className={x.edit}>Editar{["Plazo","Situación","Inversión"].map((label,i)=><button key={label} onClick={()=>{select(i);heading.current?.focus({preventScroll:true})}}>{label}</button>)}</div>
-       {result[2]!=="#contacto-servicio"&&<a className={x.link} href={result[2]}>{result[2]==="#servicios"?"Ver ambos servicios":"Ver el servicio"}</a>}
-       <a className={x.cta+" site-cta"} href="#contacto-servicio">Consultar con Ideamos</a>
+       <p>{answers[0]===0&&answers[2]===1?"Si necesitás consultas ya, evaluemos una campaña corta mientras trabajamos el SEO.":result[1]}</p>
+       <div className={x.nextStep}><b>Primer paso</b>{tips[answers[1]]}</div>
+       <div className={x.actions}>
+        <a className={x.cta+" site-cta"} href="#contacto-servicio">Consultar con Ideamos</a>
+        {result[2]!=="#contacto-servicio"&&<a className={x.link} href={result[2]}>{result[2]==="#servicios"?"Ver ambos servicios":"Ver el servicio"}</a>}
+       </div>
       </div>}
     </div>
    </div>

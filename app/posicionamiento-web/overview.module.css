@@ -63,7 +63,6 @@
 .box .option:after{content:"";flex:none;border:1px solid #ac7451;border-radius:50%;width:14px;height:14px}
 :global(#site-root) .box .option:is(:hover,:focus-visible){border-color:#f57120;background:#fff0df}
 .option:hover:after{background:#ff812e;box-shadow:inset 0 0 0 3px white}
-.result{display:grid;justify-items:start;gap:8px}
 .faq{border-top:1px solid var(--line)}
 :global(#site-root) .faq details p{margin-top:0}
 :global(#site-root) .invite h2{font-size:clamp(28px,2.6vw,43px);text-wrap:pretty}
@@ -231,7 +230,7 @@
 /* Evolución ilustrativa */
 .chart{border:1px solid #fff3;border-radius:24px;background:linear-gradient(145deg,#302924db,#191717ef);padding:clamp(18px,2.1vw,32px);box-shadow:0 22px 40px -20px #0008}
 .chart small{font:600 11px/1.5 "Poppins CTA",Arial;letter-spacing:1px;text-transform:uppercase;color:#ffbd82}
-.legend,.reading,.edit{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.legend,.reading{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
 .legend span,.chart .legend button,.chart .pause{font:800 16px var(--face);color:#fff;display:inline-flex;gap:8px;align-items:center}
 .chart .legend button,.chart .pause{border:1px solid #fff4;background:#ffffff0a;padding:8px 14px;border-radius:30px;min-height:44px}
 .chart .legend button[aria-pressed=false]{text-decoration:line-through;color:#c7beb5;background:#121111}
@@ -263,9 +262,6 @@
 .box .option[aria-pressed=true]:after{background:#ff812e;box-shadow:inset 0 0 0 3px #fff}
 .box .option img{filter:drop-shadow(0 4px 4px #36160028);object-fit:contain}
 :global(#site-root) .page .box .option{padding:6px 16px;min-height:54px}
-.banner{display:block;width:100%;height:94px;object-fit:cover;object-position:75% 55%;border-radius:14px;margin:4px 0 14px}
-.edit{font:15px Arial;margin:0;gap:6px}
-:global(#site-root) .edit button{background:none;border:0;padding:0 4px;color:#a53a00;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 :global(#site-root) .page .result p{margin-top:0}
 :global(#site-root) .page .faq .guide{align-items:flex-start;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;min-height:266px;text-align:left;color:white}
 :global(#site-root) .faq .guide strong{font:800 clamp(22px,1.8vw,29px)/1.13 var(--face);letter-spacing:-.03em;text-align:left!important}
@@ -318,7 +314,6 @@
  .chart .legend button,.chart .legend span{font-size:14px}
  .chart text{font-size:16px}
  .box .option img{width:32px;height:32px}
- .banner{height:72px}
  :global(#site-root) .page .box .option{padding:5px 10px;font-size:15px;gap:8px}
  :global(#site-root) .page .faq .guide{min-height:172px;padding:16px}
  .page .faq .guide span{margin-top:34px}
@@ -345,8 +340,6 @@
 .tile .pin{position:relative}
 :global(#site-root) .page .table thead img{display:inline-block;margin:0 8px 0 0;height:auto}
 .box{scroll-margin-top:84px}
-.page .result{gap:4px}
-.page .result .cta{width:100%}
 .page .box:focus-within{box-shadow:0 15px 40px -15px #7d391438}
 @media(prefers-reduced-motion:no-preference){
  .chart svg{animation:trace .5s ease-out}
@@ -362,18 +355,11 @@
 @keyframes glimmer{50%{transform:scale(1.04)}}
 @media(max-width:760px){
  .page .table tr{align-items:start}
- :global(#site-root) .page .box[data-result=true] h3{margin:6px 0 8px;font-size:23px}
  :global(#site-root) .page .box .result p{font-size:15px;line-height:1.36}
  .page .finder .browser{scroll-margin-top:72px}
- .page .result .edit{font-size:13px;gap:3px}
- :global(#site-root) .page .result .edit button{font-size:14px}
- .page .banner{height:64px;margin-bottom:8px}
  .page .box{scroll-margin-top:68px}
 }
 @media(max-height:680px) and (max-width:760px){
- .page .banner{height:45px}
- .page .box[data-result=true]{padding:6px 12px 12px}
- :global(#site-root) .page .box[data-result=true] small{font-size:10px!important}
 }
 
 /* Accesos y recorrido */
@@ -561,4 +547,55 @@
 }
 @media(prefers-reduced-motion:reduce){
  .page .faq details[open] .answer,.page .faq summary:after,.page .faq .guide img,.page .card .store{animation:none;transition:none;transform:none}
+}
+
+/* Completed advisor. Keep answers editable beside the recommendation. */
+:global(#site-root) .page .quiz .box[data-result=true]{padding:0;border:0;box-shadow:0 22px 48px -22px #5b2d154d,0 0 0 1px #63310a16}
+.summary{min-width:0}
+.responses{margin:22px 0 4px;border-top:1px solid #ddcfc2}
+:global(#site-root) .summary .responses button{
+ display:grid;width:100%;grid-template-columns:40px minmax(0,1fr) 24px;align-items:center;gap:14px;
+ background:none;border:0;border-bottom:1px solid #ddcfc2;border-radius:0;padding:11px 4px;
+ color:#201b18;font:700 17px/1.25 var(--face);text-align:left
+}
+.responses img{object-fit:contain;filter:drop-shadow(0 4px 4px #51260125)}
+.responses small,.nextStep b{display:block;font:600 10px/1.45 "Poppins CTA",Arial;letter-spacing:1.3px;text-transform:uppercase;color:#9b3a02;margin-bottom:3px}
+.responses svg{color:#94502a;justify-self:center}
+:global(#site-root) .summary .responses button:is(:hover,:focus-visible){background:#fff8;color:#a03b00;border-color:#e78342}
+.cover{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:clamp(150px,12vw,197px);padding:24px 6%;background:#16110e}
+:global(#site-root) .quiz .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 54%;z-index:-2}
+.cover:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#110d0aee,transparent 95%),linear-gradient(0deg,#100c09e0,transparent 90%)}
+:global(#site-root) .page .quiz .cover>span{display:flex;color:#ffad70}
+:global(#site-root) .page .quiz .box .cover h3{font:800 clamp(32px,2.85vw,46px)/1.03 var(--face);letter-spacing:-.04em;color:white;margin:9px 0 0;text-align:left!important;text-wrap:balance}
+.result{padding:22px 6% 26px;display:grid;gap:18px}
+.nextStep{border-left:3px solid #ff7c28;padding:3px 0 3px 15px;font:16px/1.4 Arial;color:#463a32}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px}
+:global(#site-root) .page .actions a{display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:960px){
+ .actions{gap:4px 14px}
+ .result{gap:14px}
+}
+@media(max-width:760px){
+ .quiz .box[data-result=true]{grid-row:1}
+ .cover{min-height:136px;padding:20px 6%}
+ :global(#site-root) .page .quiz .box .cover h3{font-size:clamp(25px,7.3vw,32px)}
+ .result{padding:17px 6% 12px;gap:14px}
+ .actions{justify-content:center}
+ .actions .cta{width:100%}
+ .nextStep{font-size:15px}
+ :global(#site-root) .page .quiz .summary h2{font-size:23px;margin-top:8px}
+ :global(#site-root) .page .quiz .summary>span{display:flex}
+ .responses{margin-top:14px}
+ :global(#site-root) .summary .responses button{font-size:16px;gap:10px;padding:9px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .responses button{transition:background .2s,color .2s}
+ .responses svg{transition:transform .2s}
+ .responses button:hover svg{transform:translateY(-2px)}
+ .cover img{animation:focusPhoto .6s ease-out}
+}
+@keyframes focusPhoto{from{transform:scale(1.04)}}
+:global(#site-root) .page .quiz .summary .responses button>span,
+:global(#site-root) .page .quiz .box[data-result=true] .cover h3{
+ display:block;width:100%;text-align:left!important;justify-self:stretch
 }
