@@ -1,0 +1,199 @@
+.stage {
+  --gap: clamp(12px, 1.95vw, 29px);
+  --tilt: 55deg;
+  --yaw: 0deg;
+  --roll: -45deg;
+  --depth: 1800px;
+  --travel: 100px;
+  --guide: #1c1c1c35;
+  --card-edge: #14141426;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(405px, 42vw, 610px);
+  overflow: hidden;
+  perspective: var(--depth);
+  background: radial-gradient(ellipse at 50% 50%,#fefcf9,#eae6df 90%);
+  border: 1px solid #14141426;
+}
+.plane {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 131%;
+  transform: translate(-50%, -50%) rotateX(var(--tilt)) rotateY(var(--yaw)) rotateZ(var(--roll));
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0,1fr));
+  gap: var(--gap);
+}
+.lane { position: relative; min-width: 0; transform-style: preserve-3d; }
+.lane::before, .tile::before {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+.lane::before {
+  top: -90px;
+  bottom: -90px;
+  left: calc(var(--gap) / -2);
+  width: 1px;
+  background: repeating-linear-gradient(0deg,var(--guide) 0 3px,transparent 3px 6px);
+  mask-image: linear-gradient(transparent,#000 9%,#000 91%,transparent);
+}
+.track { display: flex; flex-direction: column; gap: var(--gap); transform-style: preserve-3d; animation: travelDown 10s ease-in-out infinite alternate; animation-play-state: paused; }
+.lane:nth-child(even) .track { animation-name: travelUp; animation-duration: 15s; }
+.stage[data-running="true"] .track { animation-play-state: running; }
+.stage .lane:focus-within .track, .stage .lane:hover .track { animation-play-state: paused; }
+.tile { position: relative; transform-style: preserve-3d; }
+.tile::before {
+  left: -22px;
+  right: -22px;
+  top: calc(var(--gap) / -2);
+  height: 1px;
+  background: repeating-linear-gradient(90deg,var(--guide) 0 3px,transparent 3px 6px);
+  mask-image: linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.tileButton, .feature {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--card-edge);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0c0c0c;
+  cursor: zoom-in;
+  transition: transform .3s ease-in-out, box-shadow .3s ease-in-out, border-color .25s;
+  box-shadow: 0 12px 25px #15131126;
+}
+.tileButton img, .feature img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 833; object-fit: contain; }
+.tileButton:focus-visible, .feature:focus-visible { outline: 3px solid #ff6509; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .tileButton:hover { transform: translateY(-10px) translateZ(25px); box-shadow: 0 27px 45px #0005; border-color: #ff6509; }
+}
+@keyframes travelDown { from { transform: translateY(0); } to { transform: translateY(var(--travel)); } }
+@keyframes travelUp { from { transform: translateY(0); } to { transform: translateY(calc(var(--travel) * -1)); } }
+
+/* 12 — A broad, receding, dark landscape of moving projects. */
+.stage[data-marquee="immersive"] {
+  --tilt: 39deg;
+  --yaw: -8deg;
+  --roll: -28deg;
+  --depth: 2200px;
+  --travel: 155px;
+  --gap: clamp(12px,1.6vw,25px);
+  --guide: #e8e4db30;
+  --card-edge: #ffffff32;
+  background: radial-gradient(ellipse at 50% 48%,#221b17,#090909 75%);
+  border-color: #ffffff22;
+}
+.stage[data-marquee="immersive"] .plane { width: 138%; top: 55%; transform: translate(-50%,-50%) rotateX(var(--tilt)) rotateY(var(--yaw)) rotateZ(var(--roll)); }
+.stage[data-marquee="immersive"]::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 82% at 50% 50%,transparent 45%,#080808c5 100%); z-index: 3; }
+
+/* 13 — Opposed drifts on two suspended planes, with near and far silhouettes. */
+.stage[data-marquee="crossed"] {
+  --guide: #ffffff21;
+  --card-edge: #ffffff2b;
+  --gap: clamp(10px,1.4vw,20px);
+  --travel: 110px;
+  --depth: 2200px;
+  background: radial-gradient(ellipse at 69% 60%,#442b1d 0%,#1c1918 45%,#080808);
+  border-color: #ffffff22;
+}
+.stage[data-marquee="crossed"] .rear { width: 73%; left: 25%; top: 39%; transform: translate(-50%,-50%) translateZ(-170px) rotateX(52deg) rotateY(-15deg) rotateZ(32deg); filter: brightness(.63); }
+.stage[data-marquee="crossed"] .near { width: 69%; left: 75%; top: 52%; transform: translate(-50%,-50%) translateZ(82px) rotateX(43deg) rotateY(17deg) rotateZ(-32deg); }
+.stage[data-marquee="crossed"] .near .tileButton { box-shadow: 0 25px 45px #0007; }
+
+/* 14 — The continuous field frames one readable front-facing project. */
+.stage[data-marquee="focus"] {
+  --tilt: 50deg;
+  --yaw: 1deg;
+  --roll: -40deg;
+  --travel: 100px;
+  --guide: #1c1c1c2a;
+  background: radial-gradient(ellipse at 60% 48%,#fffcf7 0%,#e4ddd3 70%);
+}
+.stage[data-marquee="focus"] .plane { width: 136%; left: 31%; filter: saturate(.83) brightness(.88); }
+.stage[data-marquee="focus"]::after { position: absolute; content: ""; inset: 0; background: linear-gradient(90deg,transparent 20%,#efebe33d 56%,#f5f3ee 100%); pointer-events: none; z-index: 1; }
+.feature { --card-edge: #3a302d8c; position: absolute; z-index: 2; width: 45%; left: 51%; top: 50%; transform: translateY(-50%) rotateY(-8deg) rotateX(3deg) translateZ(35px); box-shadow: 0 34px 90px #1b150d59; border-radius: 9px; }
+.feature:hover { border-color: #ff6509; }
+
+/* 15 — The four lanes fold around a common axis like an exhibition wall. */
+.stage[data-marquee="folded"] {
+  --tilt: 32deg;
+  --roll: -17deg;
+  --yaw: 0deg;
+  --travel: 120px;
+  --gap: clamp(13px,1.7vw,25px);
+  --guide: #ffffff26;
+  --card-edge: #ffffff22;
+  background: radial-gradient(ellipse 68% 70% at 50% 43%,#36261d 0%,#171514 58%,#080808 94%);
+  border-color: #ffffff1d;
+}
+.stage[data-marquee="folded"] .plane { width: 125%; top: 53%; }
+.stage[data-marquee="folded"] .lane[data-lane="0"] { transform: translateZ(-120px) rotateY(36deg) translateX(40px); }
+.stage[data-marquee="folded"] .lane[data-lane="1"] { transform: translateZ(12px) rotateY(12deg); }
+.stage[data-marquee="folded"] .lane[data-lane="2"] { transform: translateZ(12px) rotateY(-12deg); }
+.stage[data-marquee="folded"] .lane[data-lane="3"] { transform: translateZ(-120px) rotateY(-36deg) translateX(-40px); }
+.stage[data-marquee="folded"] .tileButton { border-radius: 7px; box-shadow: 0 20px 35px #0006; }
+.stage[data-marquee="folded"]::after { position: absolute; content: ""; inset: 0; pointer-events: none; background: linear-gradient(0deg,#0b0b0bb5,transparent 20%,transparent 81%,#0b0b0b91); }
+
+.controlBar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 19px 6px; border-bottom: 1px solid currentColor; border-bottom-color: #8885; }
+.projectPicker { min-width: 0; max-width: min(100%, 310px); border: 1px solid #8886; border-radius: 5px; padding: 10px 32px 10px 12px; color: inherit; background: #8881; font: 400 14px/1.35 "Roboto",Arial,sans-serif; cursor: pointer; }
+.projectPicker option { color: #1c1c1c; background: #fff; }
+.projectPicker:focus-visible { outline: 2px solid #ff6509; outline-offset: 4px; }
+.controlBar button { flex: none; }
+.dialog {
+  width: min(1100px,calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100svh - 36px);
+  margin: auto;
+  overflow: auto;
+  background: #151515;
+  color: #f7f7f7;
+  border: 1px solid #ffffff30;
+  border-radius: 10px;
+  padding: 0;
+}
+.dialog::backdrop { background: #000c; }
+.dialogContent { padding: 20px; }
+.dialogHeader { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 15px; }
+.dialogHeader h3 { font: 800 clamp(20px,2.3vw,28px)/1.15 "Gilroy ExtraBold",Arial,sans-serif; margin: 0; }
+.dialogHeader p { margin: 6px 0 0; color: #bbb; font-size: 14px; }
+.dialogHeader button { background: transparent; border: 1px solid #ff6509; color: #fff; font: 600 13px/1 "Roboto",Arial,sans-serif; padding: 12px 20px; border-radius: 999px; cursor: pointer; }
+.dialogContent > img { width: 100%; height: auto; max-height: calc(100svh - 160px); object-fit: contain; display: block; }
+
+@media (max-width: 1000px) {
+  .stage { height: clamp(365px,49vw,510px); }
+  .plane { width: 149%; }
+  .stage[data-marquee="immersive"] .plane { width: 155%; }
+  .stage[data-marquee="focus"] .plane { width: 155%; }
+  .stage[data-marquee="folded"] .plane { width: 145%; }
+}
+@media (max-width: 700px) {
+  .stage { height: clamp(315px,81vw,440px); --gap: 10px; --depth: 1000px; }
+  .plane { width: 198%; min-width: 620px; }
+  .tileButton { border-radius: 5px; }
+  .stage[data-marquee="immersive"] { --tilt: 36deg; --roll: -28deg; --depth: 1200px; --travel: 90px; }
+  .stage[data-marquee="immersive"] .plane { width: 201%; min-width: 620px; }
+  .stage[data-marquee="crossed"] { --gap: 10px; --depth: 1200px; --travel: 80px; }
+  .stage[data-marquee="crossed"] .rear { width: 115%; min-width: 370px; left: 12%; }
+  .stage[data-marquee="crossed"] .near { width: 107%; min-width: 350px; left: 84%; top: 53%; }
+  .stage[data-marquee="focus"] .plane { width: 204%; min-width: 640px; left: 25%; }
+  .feature { width: 70%; left: 24%; top: 52%; transform: translateY(-50%) rotateY(-7deg) translateZ(10px); }
+  .stage[data-marquee="focus"]::after { background: linear-gradient(90deg,transparent 2%,#efebe318 55%,#f5f3ee80 100%); }
+  .stage[data-marquee="folded"] { --tilt: 30deg; --roll: -16deg; --gap: 10px; --travel: 80px; }
+  .stage[data-marquee="folded"] .plane { width: 200%; min-width: 590px; }
+  .stage[data-marquee="folded"] .lane[data-lane="0"] { transform: translateZ(-65px) rotateY(36deg) translateX(18px); }
+  .stage[data-marquee="folded"] .lane[data-lane="3"] { transform: translateZ(-65px) rotateY(-36deg) translateX(-18px); }
+  .controlBar { padding-inline: 0; gap: 7px; }
+  .projectPicker { font-size: 13px; max-width: calc(100% - 125px); }
+  .dialogContent { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+  .tileButton, .feature { transition: none; }
+  .tileButton:hover { transform: none; }
+}
