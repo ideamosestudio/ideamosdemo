@@ -1,5 +1,14 @@
 # Registro editorial del blog
 
+## 2026-12-22 · Tiendas online · Actualización sustancial
+
+- URL: https://ideamos.com.ar/blog/tiendas-online/que-necesitas-para-lanzar-tienda-online/
+- Preview: https://ideamosestudio.github.io/ideamosdemo/blog/tiendas-online/que-necesitas-para-lanzar-tienda-online/
+- Guía de lanzamiento: cuatro pedidos de prueba para cobertura, cambio de código postal, carrito mixto y retiro. Se distingue un error del cotizador de un destino sin reparto. Las reglas de la casa de iluminación son ilustrativas, no valores predeterminados de una plataforma.
+- Search Console (21/11–18/12): consultas sobre cómo abrir y armar una tienda online en Argentina en la sección de tiendas. Se refuerza la guía existente sin competir con ella. Lectura de eventos orgánicos de Analytics sin atribuir resultados a la guía.
+- Referencia consultada: https://help.shopify.com/es/manual/fulfillment/setup/shipping-profiles/combined-shipping-rates (perfiles, embalaje y tarifas combinadas). Se mantiene el enlace de pruebas de Mercado Pago. Publicación original 24/10/2026 y portada WebP conservadas, sin scripts ni recursos nuevos.
+- Validación local: build con TypeScript, 132 pruebas y lint aprobados; auditoría sin alertas altas ni críticas. SEO: título, descripción, canonical, encabezados, BlogPosting, fechas, sitemap y enlaces. Portada WebP de 31.860 bytes. Chrome a 390 y 1366 px: capturas revisadas, una H1, sin desbordes, imágenes rotas, botones sin nombre ni errores JS. El servidor de prueba anticipa la carga de imágenes. Verificación de despliegue y URLs públicas en el chat.
+
 ## 2026-12-15 · Diseño web para empresas · Actualización sustancial
 
 - URL: https://ideamos.com.ar/blog/seo/renovacion-de-sitio-web-2026-seo-conversiones/
