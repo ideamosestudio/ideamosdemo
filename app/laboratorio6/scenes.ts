@@ -23,6 +23,7 @@ export type Variant = {
   motion: number;
   colored?: boolean;
   quiet?: boolean;
+  collapseOnExit?: boolean;
 };
 
 export const variants: readonly Variant[] = [

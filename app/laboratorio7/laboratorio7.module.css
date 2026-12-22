@@ -31,8 +31,8 @@
 .copy { position: relative; z-index: 2; min-width: 0; padding-block: 12px; }
 .copy .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 23px; color: #ff853d; font-size: 12px; font-weight: 700; letter-spacing: .20em; line-height: 1.45; }
 .eyebrow::before { content: ""; width: 24px; height: 2px; background: #ff6509; flex: 0 0 24px; }
-.copy h3 { font-family: "Gilroy ExtraBold", Arial, sans-serif; font-size: clamp(34px, 3.2vw, 52px); line-height: 1.08; letter-spacing: -.028em; margin: 0; font-weight: 800; max-width: 510px; text-wrap: balance; color: #f4f4f4; }
-.copy h3 span { color: #ff7830; }
+.copy :is(h2, h3) { font-family: "Gilroy ExtraBold", Arial, sans-serif; font-size: clamp(34px, 3.2vw, 52px); line-height: 1.08; letter-spacing: -.028em; margin: 0; font-weight: 800; max-width: 510px; text-wrap: balance; color: #f4f4f4; }
+.copy :is(h2, h3) span { color: #ff7830; }
 .copy .description { color: #b1b1b1; font-size: 16px; line-height: 1.75; margin: 24px 0 30px; max-width: 440px; }
 .copy .cta { display: inline-flex; align-items: center; justify-content: center; max-width: 100%; width: max-content; min-height: 54px; padding: 14px 27px; text-align: center; font-size: 11px !important; line-height: 1.35 !important; white-space: normal; }
 .preview .scene[data-quiet="true"] { --scene-height: clamp(420px, 39vw, 555px); height: var(--scene-height); background: radial-gradient(ellipse at 50% 48%, #f27c1111, transparent 62%); overflow: hidden; }
@@ -41,7 +41,7 @@
 .study[data-composition="2"] .preview .scene[data-quiet="true"] { background: radial-gradient(ellipse at 50% 48%, #2b2118, #141414 58%, transparent 80%); }
 .study[data-composition="3"] .preview { --left: 30fr; --right: 70fr; --surface: #121212; --orbital-grid: .73; --orbital-glow: .58; --orbital-rings: 44%; --orbital-hub: 244px; --orbital-node: 86px; }
 .study[data-composition="3"] .composition { gap: clamp(14px, 2vw, 36px); width: min(1560px, calc(100% - 100px)); }
-.study[data-composition="3"] .copy h3 { font-size: clamp(32px, 2.8vw, 46px); }
+.study[data-composition="3"] .copy :is(h2, h3) { font-size: clamp(32px, 2.8vw, 46px); }
 .study[data-composition="3"] .preview .scene[data-quiet="true"] { height: clamp(415px, 37vw, 535px); background: radial-gradient(ellipse at 51% 52%, #271c15, transparent 64%); }
 .study[data-composition="4"] .preview { --left: 45fr; --right: 55fr; --surface: #242424; --orbital-grid: .55; --orbital-glow: .52; --orbital-rings: 50%; --orbital-hub: 214px; --orbital-node: 74px; }
 .study[data-composition="4"] .preview .scene[data-quiet="true"] { height: clamp(415px, 36vw, 525px); background: radial-gradient(ellipse at 50% 49%, #211a15, #131313 68%); border: 1px solid #ffffff17; border-radius: 18px; }
@@ -60,7 +60,7 @@
   .index { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .composition, .study[data-composition] .composition { grid-template-columns: minmax(0, 1fr); max-width: 680px; width: calc(100% - 60px); gap: 16px; padding: 55px 0 25px; }
   .copy { padding: 0 0 4px; }
-  .copy h3, .study[data-composition="3"] .copy h3 { font-size: clamp(34px, 5vw, 46px); }
+  .copy :is(h2, h3), .study[data-composition="3"] .copy :is(h2, h3) { font-size: clamp(34px, 5vw, 46px); }
   .copy .description { margin: 20px 0 25px; }
   .preview .scene[data-quiet="true"], .study[data-composition] .preview .scene[data-quiet="true"] { --scene-height: clamp(460px, 70vh, 540px); height: var(--scene-height); }
 }
@@ -75,7 +75,7 @@
   .controls { flex-direction: row; justify-content: space-between; align-items: center; width: 100%; }
   .controls input { width: 84px; }
   .composition, .study[data-composition] .composition { width: calc(100% - 36px); padding: 40px 0 16px; gap: 19px; }
-  .copy h3, .study[data-composition="3"] .copy h3 { font-size: clamp(31px, 8.5vw, 39px); line-height: 1.08; text-wrap: initial; }
+  .copy :is(h2, h3), .study[data-composition="3"] .copy :is(h2, h3) { font-size: clamp(31px, 8.5vw, 39px); line-height: 1.08; text-wrap: initial; }
   .copy .eyebrow { font-size: 10px; letter-spacing: .14em; margin-bottom: 17px; }
   .copy .description { font-size: 15px; line-height: 1.65; margin: 18px 0 23px; }
   .copy .cta { width: 100%; max-width: 360px; min-height: 52px; padding-inline: 16px; }

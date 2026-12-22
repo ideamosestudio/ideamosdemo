@@ -1,5 +1,5 @@
 import {ShopFeature} from "../components/ServiceIcon";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import "./service-guide.css";
 import ManagedBackgroundVideo from "./components/ManagedBackgroundVideo";
 import { HeroChrome, HeroLogoTrack, HomeAdvisorySection, HomeClosingSections } from "../components/SharedHomeSections";
@@ -7,6 +7,7 @@ import SiteHeader from "../components/SiteHeader";
 import PortfolioDriftWall from "../components/PortfolioDriftWall";
 import LightGridFrame from "../components/LightGridFrame";
 import HomeTestimonials from "../components/HomeTestimonials";
+import EditorialFooter from "../components/EditorialFooter";
 import {
   GoogleScreenRotator,
   HomeEnhancements,
@@ -46,7 +47,7 @@ const ecommerceRight = [
   ["Mejor atención en menos tiempo", "El cliente puede ver precios, stock, tiempos y medios de pago sin preguntarte nada. Respondés menos mensajes y vendés más."],
 ];
 
-export function HomePage({ testCopy = false }: { testCopy?: boolean } = {}) {
+export function HomePage({ testCopy = false, previewModule }: { testCopy?: boolean; previewModule?: ReactNode } = {}) {
   return <main className="home-page">
     <link rel="preload" href={asset("/media/hero-poster.webp")} as="image" type="image/webp" fetchPriority="high" />
     <style data-module-base-rules>{moduleBaseStyles}</style>
@@ -100,7 +101,7 @@ export function HomePage({ testCopy = false }: { testCopy?: boolean } = {}) {
       </div>
     </section>
 
-    <section className="service-guide service-directory" aria-labelledby="explorar-servicios">
+    {previewModule ?? <section className="service-guide service-directory" aria-labelledby="explorar-servicios">
       <div className="service-directory__inner">
         <div className="service-directory__intro">
           <p className="service-directory__eyebrow">SOLUCIONES DIGITALES</p>
@@ -133,8 +134,9 @@ export function HomePage({ testCopy = false }: { testCopy?: boolean } = {}) {
           ))}
         </nav>
       </div>
-    </section>
+    </section>}
 
+    {previewModule ? <EditorialFooter /> : <>
     <LightGridFrame className="home-services-grid">
     <section
       className="statement white-section shared-section-bg"
@@ -228,6 +230,7 @@ export function HomePage({ testCopy = false }: { testCopy?: boolean } = {}) {
     </LightGridFrame>
 
     <HomeClosingSections showAdvisory={false} darkGrid />
+    </>}
   </main>;
 }
 

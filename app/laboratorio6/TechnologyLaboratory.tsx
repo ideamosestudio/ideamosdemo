@@ -9,7 +9,7 @@ import styles from "./laboratorio6.module.css";
 const number = (index: number) => String(index + 1).padStart(2, "0");
 
 export default function TechnologyLaboratory() {
-  const { stages, paused, reduced, move, leave, replay, toggle, scrub } = useTechnologyScenes(variants);
+  const { registerStage, paused, reduced, move, leave, replay, toggle, scrub } = useTechnologyScenes(variants);
   return <div className={styles.laboratory}>
     <header className={styles.intro}>
       <div className={styles.container}>
@@ -28,7 +28,7 @@ export default function TechnologyLaboratory() {
           <div><h2 id={`titulo-${index + 1}`}>{variant.title}</h2><p>{variant.description}</p></div>
         </header>
         <div className={styles.viewer}>
-          <TechnologyStage variant={variant} index={index} stageRef={element => { stages.current[index] = element; }} onMove={event => move(index, event)} onLeave={() => leave(index)} />
+          <TechnologyStage variant={variant} index={index} stageRef={element => registerStage(index, element)} onMove={event => move(index, event)} onLeave={() => leave(index)} />
           <div className={styles.controls}>
             <label className={styles.timeline}><span>Expansión</span><input type="range" min="0" max="100" defaultValue="100" aria-label={`Expansión de ${variant.title}`} disabled={reduced} onChange={event => scrub(index, Number(event.currentTarget.value))} /></label>
             <div className={styles.actions}>

@@ -29,9 +29,18 @@ type Runtime = {
 
 const origin = { x: 0, y: 0 };
 
-function scrollProgress(variant: Variant, top: number) {
+function scrollProgress(variant: Variant, bounds: Pick<DOMRectReadOnly, "top" | "bottom" | "height">) {
+  const viewport = window.innerHeight;
   const start = variant.quiet ? .80 : .86;
-  return clamp((window.innerHeight * start - top) / (window.innerHeight * (start - .22)));
+  const incoming = clamp((viewport * start - bounds.top) / (viewport * (start - .22)));
+  if (!variant.collapseOnExit) return incoming;
+  // Start the reverse while the nucleus is still visible, and finish just
+  // above the header so visitors can actually see the icons converge.
+  const center = bounds.top + bounds.height / 2;
+  const exitEnd = Math.max(76, viewport * .12);
+  const exitStart = Math.max(exitEnd + viewport * .12, Math.min(viewport * .47, viewport * .16 + bounds.height / 2));
+  const outgoing = clamp((center - exitEnd) / (exitStart - exitEnd));
+  return Math.min(incoming, outgoing);
 }
 
 function renderStage(runtime: Runtime, dt: number, reduced: boolean) {
@@ -50,7 +59,7 @@ function renderStage(runtime: Runtime, dt: number, reduced: boolean) {
     canvas.height = Math.round(height * ratio);
     context?.setTransform(ratio, 0, 0, ratio, 0, 0);
   }
-  const scrollTarget = scrollProgress(variant, rect.top);
+  const scrollTarget = scrollProgress(variant, rect);
   if (!runtime.paused && !reduced) {
     runtime.time += dt;
     if (runtime.replay !== null) {
@@ -181,8 +190,7 @@ export function useTechnologyScenes(variants: readonly Variant[]) {
         if (!runtime) return;
         if (entry.isIntersecting && !runtime.visible) {
           // Enter at the correct scrub position, including direct anchor jumps.
-          const top = entry.boundingClientRect.top;
-          runtime.progress = reducedMotion ? 1 : runtime.replay ?? runtime.manual ?? scrollProgress(runtime.variant, top);
+          runtime.progress = reducedMotion ? 1 : runtime.replay ?? runtime.manual ?? scrollProgress(runtime.variant, entry.boundingClientRect);
         }
         runtime.visible = entry.isIntersecting;
         if (!runtime.visible) {
@@ -289,5 +297,9 @@ export function useTechnologyScenes(variants: readonly Variant[]) {
     runtime.progress = runtime.manual;
   }
 
-  return { stages, paused, reduced, move, leave, replay, toggle, scrub };
+  function registerStage(index: number, element: HTMLDivElement | null) {
+    stages.current[index] = element;
+  }
+
+  return { registerStage, paused, reduced, move, leave, replay, toggle, scrub };
 }
