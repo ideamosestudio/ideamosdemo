@@ -19,7 +19,7 @@ test("el blog es discreto, estático, indexable y enlaza artículos válidos", a
     assert.match(footer, /action="https:\/\/mailer\.ideamos\.com\.ar\/send\.php"/);
     assert.equal((footer.match(/<svg\b/g) ?? []).length, 3);
     assert.match(footer, /aria-label="Chateá con un experto por WhatsApp"/);
-    assert.match(html, /ideamos-wordmark-outline\.svg/);
+    assert.doesNotMatch(footer, /ideamos-wordmark-outline\.svg/);
     assert.doesNotMatch(html, /name="robots" content="[^"]*noindex/);
     const title = html.match(/<title>(.*?)<\/title>/)?.[1];
     assert.ok(title && !titles.has(title)); titles.add(title);
@@ -61,10 +61,7 @@ test("el blog es discreto, estático, indexable y enlaza artículos válidos", a
   assert.match(home, /<footer[\s\S]*href="\/blog\/"/);
   assert.match(home, /class="footer-blog-link" href="\/blog\/">Blog<\/a>/);
   assert.match(home, /class="editorial-footer"/);
-  assert.match(home, /ideamos-wordmark-outline\.svg/);
-  const wordmark = await readFile(new URL("logos/ideamos-wordmark-outline.svg", out), "utf8");
-  assert.match(wordmark, /<path d=/);
-  assert.doesNotMatch(wordmark, /<image|<filter|<text/);
+  assert.doesNotMatch(home, /ideamos-wordmark-outline\.svg/);
   assert.match(home, /Hagamos algo/);
   assert.doesNotMatch(home.match(/<div class="footer-bottom">[\s\S]*?<\/div>/)?.[0] ?? "", /\/blog\//);
   const header = await readFile(new URL("../components/SiteHeader.tsx", import.meta.url), "utf8");

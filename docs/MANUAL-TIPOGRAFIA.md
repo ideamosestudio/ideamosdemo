@@ -16,6 +16,7 @@
 - Título «Hagamos algo que se destaque» de dos líneas con acento naranja. Gilroy ExtraBold, `clamp(38px, 3.65vw, 54px)` en desktop/tablet y `clamp(29px, 8vw, 38px)` en mobile. Eyebrow Poppins de 13 px y bajada Roboto de 16 px. Los encabezados de navegación son de 12 px.
 - Fondo negro con glow naranja sutil y la trama vertical original de 1 px cada 8 px al 65 % de intensidad. Columnas de formulario y contacto en desktop, composición apilada en tablet y mobile. Los datos de contacto llevan íconos naranjas de correo, teléfono y pin de ubicación.
 - CTA principal «Enviar consulta» y CTA de borde «Chateá con un experto». Ambos respetan el manual de botones y el formulario conserva el envío real y sus validaciones.
+- El cierre conserva el logo de marca junto a la navegación. Los créditos y «Volver arriba» siguen directamente a los enlaces, separados por una línea sutil.
 - Implementación compartida en `components/EditorialFooter.tsx` y `app/editorial-footer.css`.
 
 ## Puntuación de títulos

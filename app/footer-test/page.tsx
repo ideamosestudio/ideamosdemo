@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import SiteHeader from "../../components/SiteHeader";
 import EditorialFooter from "../../components/EditorialFooter";
 import { createPageMetadata } from "../../lib/seo";
-import PreviewContactForm from "./PreviewContactForm";
 
 export const metadata: Metadata = {
   ...createPageMetadata({
@@ -16,6 +15,6 @@ export const metadata: Metadata = {
 export default function FooterTestPage() {
   return <main className="footer-preview-page" id="inicio">
     <SiteHeader solid />
-    <EditorialFooter previewForm={<PreviewContactForm />} />
+    <EditorialFooter standalone />
   </main>;
 }

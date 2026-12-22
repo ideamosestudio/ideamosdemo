@@ -38,21 +38,18 @@ test("todas las páginas del sitio usan el formulario y footer integrado", async
     assert.match(footer, /Buenos Aires, Argentina/);
     assert.match(footer, /href="https:\/\/wa\.me\//);
     assert.match(footer, /aria-label="Chateá con un experto por WhatsApp"/);
-    assert.match(footer, /ideamos-wordmark-outline\.svg/);
+    assert.doesNotMatch(footer, /ef-signature|ideamos-wordmark-outline\.svg/);
+    assert.match(footer, /class="ef-bottom"/);
+    assert.match(footer, /class="ef-brand"/);
     assert.match(footer, /class="footer-blog-link"/);
     assert.match(footer, /Diseño web y tiendas online para impulsar tu negocio\./);
     assert.doesNotMatch(html, /<section class="contact-form(?:\s|")/, url.pathname);
-    if (preview) {
-      assert.match(html, /name="robots" content="noindex/);
-      assert.doesNotMatch(footer, /action="https:\/\/mailer\.ideamos\.com\.ar\/send\.php"/);
-      assert.match(footer, /Formulario de prueba/);
-    } else {
-      assert.match(footer, /action="https:\/\/mailer\.ideamos\.com\.ar\/send\.php"/);
-      assert.match(footer, /name="_gotcha"/);
-      assert.match(footer, /class="contact-recaptcha-notice"/);
-      assert.match(footer, /class="contact-form-status is-idle"/);
-      assert.doesNotMatch(footer, /Formulario de prueba/);
-    }
+    if (preview) assert.match(html, /name="robots" content="noindex/);
+    assert.match(footer, /action="https:\/\/mailer\.ideamos\.com\.ar\/send\.php"/);
+    assert.match(footer, /name="_gotcha"/);
+    assert.match(footer, /class="contact-recaptcha-notice"/);
+    assert.match(footer, /class="contact-form-status is-idle"/);
+    assert.doesNotMatch(footer, /Formulario de prueba/);
   }
   assert.ok(pages >= 72, "También se verifican las páginas ocultas y las rutas dinámicas");
 });

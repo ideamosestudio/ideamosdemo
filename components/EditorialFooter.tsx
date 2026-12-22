@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import SeasonalLogo from "./SeasonalLogo";
 import ContactLeadForm from "./ContactLeadForm";
 import DarkGridBackground from "./DarkGridBackground";
@@ -6,9 +5,9 @@ import { WHATSAPP_URL } from "../lib/whatsapp";
 
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
-export default function EditorialFooter({ previewForm }: { previewForm?: ReactNode } = {}) {
-  const Title = previewForm ? "h1" : "h2";
-  const Subheading = previewForm ? "h2" : "h3";
+export default function EditorialFooter({ standalone = false }: { standalone?: boolean } = {}) {
+  const Title = standalone ? "h1" : "h2";
+  const Subheading = standalone ? "h2" : "h3";
 
   return <footer className="editorial-footer">
     <DarkGridBackground />
@@ -21,7 +20,7 @@ export default function EditorialFooter({ previewForm }: { previewForm?: ReactNo
         </header>
 
         <div className="ef-form-area">
-          {previewForm ?? <ContactLeadForm />}
+          <ContactLeadForm />
         </div>
 
         <aside className="ef-direct" aria-label="Otras formas de contacto">
@@ -71,9 +70,6 @@ export default function EditorialFooter({ previewForm }: { previewForm?: ReactNo
         </nav>
       </div>
 
-      <div className="ef-signature" aria-hidden="true">
-        <img src={asset("/logos/ideamos-wordmark-outline.svg")} width="660" height="121" alt="" loading="lazy" decoding="async" />
-      </div>
       <div className="ef-bottom">
         <small>© 2026 ESTUDIO IDEAMOS</small>
         <a href="#inicio">Volver arriba</a>
