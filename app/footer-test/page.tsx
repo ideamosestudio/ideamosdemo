@@ -35,9 +35,20 @@ export default function FooterTestPage() {
 
           <aside className={styles.direct} aria-label="Otras formas de contacto">
             <h2>¿Preferís conversar directamente?</h2>
-            <a className={styles.contactLink} href="mailto:hola@ideamos.com.ar">hola@ideamos.com.ar</a>
-            <a className={styles.contactLink} href="tel:+5491168758285">+54 9 11 6875-8285</a>
-            <p className={styles.location}>Buenos Aires, Argentina</p>
+            <div className={styles.contactDetails}>
+              <a className={styles.contactLink} href="mailto:hola@ideamos.com.ar">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+                hola@ideamos.com.ar
+              </a>
+              <a className={styles.contactLink} href="tel:+5491168758285">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A18 18 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.8L8.1 10.8a14 14 0 0 0 5.1 5.1l1.3-1.3a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 1.7 2Z" /></svg>
+                +54 9 11 6875-8285
+              </a>
+              <p className={styles.location}>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                Buenos Aires, Argentina
+              </p>
+            </div>
             <a className="site-cta site-cta-outline" href={WHATSAPP_URL}>Chateá con un experto</a>
           </aside>
         </div>
