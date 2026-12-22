@@ -14,11 +14,11 @@ const services=[
  benefits:["Anuncios para búsquedas de tu zona","Control del presupuesto diario","Medición del costo por consulta y venta"]}
 ];
 const rows=[
- ["Plazos típicos","Meses","Días"],
- ["Inversión","Mejoras en tu web","Anuncios y honorarios"],
- ["Por clic","Google no cobra","Costo variable"],
- ["Si frenás","Podés seguir visible","Se pausan los anuncios"],
- ["Objetivo","Crecer a largo plazo","Captar demanda hoy"]
+ ["Plazo habitual","Meses","Días","M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2"],
+ ["Inversión","Mejoras en tu web y tus contenidos","Anuncios y gestión de la campaña","M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8M20 12h-4a2 2 0 0 0 0 4h4"],
+ ["Costo por clic","Google no te cobra por clic","El precio varía según la búsqueda","M5 4l15 6-7 3-3 7zM13 13l7 7"],
+ ["Si pausás","Tu web puede seguir apareciendo","Tus anuncios dejan de mostrarse","M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 9v6m4-6v6"],
+ ["Objetivo","Ganar visibilidad a largo plazo","Llegar a quienes te buscan hoy","M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 12h.01"]
 ];
 const faq=[
  {
@@ -124,10 +124,19 @@ export default function Overview({url}:{url:string}){
     <Search/>
    </div>
    <div id="diferencias" className={x.table}>
-    <h2>¿SEO o Google Ads?</h2>
-    <table id="tabla-seo" aria-label="Diferencias entre SEO y Google Ads"><thead><tr><th scope="col">Criterio</th><th scope="col"><img loading="lazy" alt="" src={media+"organico/auditoria.webp"}/>SEO</th><th scope="col"><img loading="lazy" alt="" src={media+"edicion/ads-coins.webp"}/>Google Ads</th></tr></thead>
-     <tbody>{rows.map(([label,left,right],i)=><tr key={label}><th scope="row">{label}</th>
-      {[left,right].map((text,j)=><td key={text}>{text}{(i===0||i===3)&&<span className={x.indicator} aria-hidden="true" data-long={i===0?j===1:j===0}/>}</td>)}
+    <div className={x.compareTitle}>
+     <h2>¿SEO o Google Ads?</h2>
+     <a className={x.link} href="#orientacion">Ayudame a elegir</a>
+    </div>
+    <table id="tabla-seo" aria-label="Diferencias entre SEO y Google Ads">
+     <thead><tr>
+      <th scope="col">Qué comparar</th>
+      <th scope="col"><div>SEO<small>Resultados orgánicos</small><img loading="lazy" alt="" src={media+"edicion/ads-investigamos.webp"}/></div></th>
+      <th scope="col"><div>Google Ads<small>Anuncios pagos</small><img loading="lazy" alt="" src={media+"edicion/ads-publicamos.webp"}/></div></th>
+     </tr></thead>
+     <tbody>{rows.map(([label,left,right,path])=><tr key={label}>
+      <th scope="row"><div><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={path}/></svg>{label}</div></th>
+      <td>{left}</td><td>{right}</td>
      </tr>)}</tbody>
     </table>
    </div>
