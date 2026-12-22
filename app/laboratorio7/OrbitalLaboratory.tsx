@@ -7,12 +7,15 @@ import { useTechnologyScenes } from "../laboratorio6/useTechnologyScenes";
 import { variants, type Variant } from "../laboratorio6/scenes";
 import styles from "./laboratorio7.module.css";
 
+const balancedLayout = [[.49,-.70],[.71,-.40],[.81,0],[.71,.40],[.49,.70]] as const;
+
 const compositions = [
-  { name: "Equilibrio", ratio: "42 / 58", detail: "Una composición cercana a la sección actual, con el campo orbital integrado en el mismo gris.", layout: [[.49,-.70],[.71,-.40],[.81,0],[.71,.40],[.49,.70]] },
+  { name: "Equilibrio", ratio: "42 / 58", detail: "Una composición cercana a la sección actual, con el campo orbital integrado en el mismo gris.", layout: balancedLayout },
   { name: "Campo amplio", ratio: "35 / 65", detail: "Más superficie para la tecnología, con una grilla apenas visible y espacio alrededor de cada ícono.", layout: [[.46,-.71],[.71,-.43],[.82,0],[.71,.43],[.46,.71]] },
   { name: "Panorama", ratio: "30 / 70", detail: "La escena gana amplitud horizontal y el texto conserva una columna compacta, alineada con el núcleo.", layout: [[.41,-.69],[.67,-.40],[.84,0],[.67,.40],[.41,.69]] },
   { name: "Editorial", ratio: "45 / 55", detail: "Una alternativa de encuadre contenido, con una superficie oscura y una separación visual muy discreta.", layout: [[.49,-.73],[.72,-.43],[.80,0],[.72,.43],[.49,.73]] },
   { name: "Lienzo continuo", ratio: "38 / 62", detail: "Texto y animación comparten un fondo negro, con el resplandor concentrado detrás del isotipo.", layout: [[.48,-.74],[.73,-.42],[.81,0],[.73,.42],[.48,.74]] },
+  { name: "Equilibrio compacto", ratio: "42 / 58", detail: "La primera composición con todo el campo orbital reducido un 15%, centrado en su columna.", layout: balancedLayout },
 ] as const;
 
 const orbitalVariants: readonly Variant[] = compositions.map(composition => ({
@@ -32,7 +35,7 @@ export default function OrbitalLaboratory() {
       <div className={styles.container}>
         <p className={styles.kicker}>Laboratorio 7</p>
         <h1>Soluciones <span>en movimiento</span></h1>
-        <p>Cinco integraciones de Campo orbital en la sección de la home. Desplazate para desplegar la escena y mové el cursor sobre ella para probar el parallax.</p>
+        <p>Seis integraciones de Campo orbital en la sección de la home. Desplazate para desplegar la escena y mové el cursor sobre ella para probar el parallax.</p>
         <nav className={styles.index} aria-label="Ir a una propuesta">
           {compositions.map((composition, index) => <a key={composition.name} href={`#opcion-${index + 1}`}><b>{option(index)}</b><span>{composition.name}</span></a>)}
         </nav>

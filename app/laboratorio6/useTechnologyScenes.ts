@@ -38,7 +38,9 @@ function renderStage(runtime: Runtime, dt: number, reduced: boolean) {
   const { stage, canvas, context, hub, nodes, range } = runtime;
   const { variant } = runtime;
   const rect = stage.getBoundingClientRect();
-  const width = rect.width, height = rect.height;
+  // Draw in the stage's local coordinate space so a scaled presentation keeps
+  // the canvas, orbit positions and CSS-transformed icons aligned.
+  const width = stage.clientWidth, height = stage.clientHeight;
   if (!width || !height) return;
   if (width !== runtime.width || height !== runtime.height) {
     runtime.width = width;
@@ -260,6 +262,10 @@ export function useTechnologyScenes(variants: readonly Variant[]) {
   function replay(index: number) {
     const runtime = runtimes.current[index];
     if (!runtime || reduced) return;
+    const bounds = runtime.stage.getBoundingClientRect();
+    if (bounds.top < 76 || bounds.bottom > window.innerHeight) {
+      runtime.stage.scrollIntoView({ block: "center", behavior: "instant" });
+    }
     runtime.progress = 0;
     runtime.replay = 0;
     runtime.manual = null;

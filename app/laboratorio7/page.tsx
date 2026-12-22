@@ -8,7 +8,7 @@ import OrbitalLaboratory from "./OrbitalLaboratory";
 export const metadata: Metadata = {
   ...createPageMetadata({
     title: "Laboratorio 7 de soluciones digitales | Ideamos",
-    description: "Cinco composiciones de la sección de soluciones digitales con el campo orbital de tecnologías.",
+    description: "Seis composiciones de la sección de soluciones digitales con el campo orbital de tecnologías.",
     path: "/laboratorio7/",
   }),
   robots: { index: false, follow: false, googleBot: { index: false, follow: false, noimageindex: true } },
