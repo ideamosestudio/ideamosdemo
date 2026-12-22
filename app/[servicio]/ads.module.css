@@ -659,7 +659,7 @@
 
 /* Condiciones comerciales y comparación opcional de la inversión */
 .investment{background:#f6f1ea}
-:global(#site-root) .page[data-service=ads] .investment section[id=prueba]{padding-bottom:clamp(30px,3vw,48px);background:transparent}
+:global(#site-root) .page[data-service=ads] .investment section[id=prueba]{background:transparent}
 .page .topic img,.choices img{flex:none;object-fit:contain}
 :global(#site-root) .page .topic h3>img,:global(#site-root) .page .choices button>img{margin:0!important}
 @media(max-width:760px){
@@ -675,7 +675,7 @@
 }
 :global(#site-root) .page .window>button[aria-haspopup] span{background:none;color:#ffac74;width:16px;height:16px}
 :global(#site-root) .page .window>button[aria-haspopup]:hover{border-color:#ffae72;background:#26170e}
-.page:is([data-service=ads],[data-service=seo]),.page .questions{--ads-space:clamp(48px,4.25vw,78px)}
+.page:is([data-service=ads],[data-service=seo],[data-service=posicionamiento],[data-service=marketing]),.page .questions{--ads-space:clamp(48px,4.25vw,78px)}
 .page .hero h1+p{text-wrap:balance}
 .page .service{background:#fffdf9}
 .bakery>div{padding-block:clamp(70px,6.6vw,100px)}
@@ -685,7 +685,7 @@
 .searchExample{padding-block:clamp(130px,12vw,210px) 48px}
 :global(#site-root) .page .outro h2{max-width:21ch;text-wrap:balance}
 @media(max-width:850px){
- .page:is([data-service=ads],[data-service=seo]),.page .questions{--ads-space:40px}
+ .page:is([data-service=ads],[data-service=seo],[data-service=posicionamiento],[data-service=marketing]),.page .questions{--ads-space:40px}
  .bakery>div{padding:40px 0 clamp(132px,39vw,225px)}
  .explanation{padding-block:38px 28px}
  .searchExample{padding-block:110px 32px}

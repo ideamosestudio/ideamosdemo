@@ -86,7 +86,6 @@
 }
 @media(max-width:760px){
  .story:after{background:linear-gradient(transparent 65px,#151210 245px)}
- :global(#site-root) .marketing section[id=preguntas-frecuentes]>div{padding-block:36px}
  :global(#site-root) .marketing section[id=preguntas-frecuentes] h2{text-align:left!important;font-size:32px}
  :global(#site-root) .marketing section[id=preguntas-frecuentes] a:has(img){min-height:155px;gap:7px}
  :global(#site-root) .marketing section[id=preguntas-frecuentes] a:has(img) span{margin:0}
@@ -227,13 +226,11 @@
 }
 @keyframes arrive{from{opacity:0;translate:0 16px}}
 @keyframes expand{from{transform:scaleX(0)}}
-.marketing{--ads-space:clamp(48px,4.25vw,78px)}
 :global(#site-root) .marketing section:global(#servicios-marketing){overflow-x:clip}
 .fields{background:#fff;padding:clamp(18px,2vw,32px);border:1px solid #ebddcf;border-radius:22px;margin-top:24px;box-shadow:0 16px 44px -24px #60320b45}
 .fields label:first-child{margin:0}
 .fields button{margin-top:10px}
 @media(max-width:760px){
- .marketing{--ads-space:40px}
  .visual:before,.visual:after{width:86%}
  .fields{padding:16px}
  .fields label{gap:6px}
