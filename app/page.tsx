@@ -46,7 +46,7 @@ const ecommerceRight = [
   ["Mejor atención en menos tiempo", "El cliente puede ver precios, stock, tiempos y medios de pago sin preguntarte nada. Respondés menos mensajes y vendés más."],
 ];
 
-export function HomePage({ testCopy = false, previewModule }: { testCopy?: boolean; previewModule?: ReactNode } = {}) {
+export function HomePage({ testCopy = false, previewModule, shopPreview }: { testCopy?: boolean; previewModule?: ReactNode; shopPreview?: ReactNode } = {}) {
   return <main className="home-page">
     <link rel="preload" href={asset("/media/hero-poster.webp")} as="image" type="image/webp" fetchPriority="high" />
     <style data-module-base-rules>{moduleBaseStyles}</style>
@@ -183,7 +183,7 @@ export function HomePage({ testCopy = false, previewModule }: { testCopy?: boole
       <div className="section-heading" data-reveal><p>ECOMMERCE ESTRATÉGICO</p><h2>¿Necesitás una tienda online para automatizar tus ventas?</h2><span><b>Automatizá tus ventas</b> con una <b>tienda diseñada para convertir</b>: estrategia, procesos simples y <b>tecnología que trabaja por vos.</b> Es escalable, segura y pensada para crecer con tu negocio.</span></div>
       <div className="shop-layout">
         <div className="shop-column">{ecommerceLeft.map(([title, copy], index) => <article key={title} data-reveal><ShopFeature index={index}/><h3>{title}</h3><p>{copy}</p></article>)}</div>
-        <ShopScreenRotator />
+        {shopPreview ?? <ShopScreenRotator />}
         <div className="shop-column">{ecommerceRight.map(([title, copy], index) => <article key={title} data-reveal><ShopFeature index={index+4}/><h3>{title}</h3><p>{copy}</p></article>)}</div>
       </div>
       <div className="ecommerce-actions"><a className="cta-glow primary" href={WHATSAPP_URL}><span className="desktop-only">Quiero una tienda online</span><span className="mobile-only">Contactanos</span></a><a className="cta-glow secondary" href={WHATSAPP_URL}><span className="desktop-only">Quiero hablar con un experto</span><span className="mobile-only">Contacta un experto</span></a></div>
