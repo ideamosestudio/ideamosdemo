@@ -541,9 +541,6 @@
   :global([data-project]) .studio[data-studio] .spread{display:flex;flex-direction:column-reverse}
   :global([data-project]) .studio[data-studio] .spread button.stage{display:block}
 }
-:global(#site-root):has(.studio) :global(.editorial-footer .ef-intro){display:none}
-:global(#site-root):has(.studio) :global(.editorial-footer .ef-inner){padding-top:0;border-top:1px solid #ffffff23}
-
 .studio .copy .examples{margin-top:30px;padding-top:23px;border-top:1px solid #ffffff38}
 .studio .copy .examples .tabs{margin:14px 0 4px}
 .studio .copy .examples summary{font:16px/1.45 var(--face);cursor:pointer;padding-block:13px;min-height:46px}
