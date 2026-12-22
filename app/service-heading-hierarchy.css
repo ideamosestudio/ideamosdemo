@@ -31,7 +31,7 @@
   }
 
   /* H2 de contenido: mismo tamaño que los módulos del manual tipográfico. */
-  #site-root .design-web-page h2 {
+  #site-root .design-web-page h2:not(.ef-title) {
     font-family: "Gilroy ExtraBold", Arial, sans-serif !important;
     font-size: var(--service-section-title) !important;
     font-weight: 800 !important;
@@ -40,7 +40,7 @@
   }
 
   /* Testimonios, preguntas frecuentes, formulario y cierre son de apoyo. */
-  #site-root .design-web-page :is(.home-testimonials, .service-faq, .contact-main, .editorial-footer) h2 {
+  #site-root .design-web-page :is(.home-testimonials, .service-faq, .contact-main) h2 {
     font-size: var(--service-support-title) !important;
     line-height: 1.12 !important;
     letter-spacing: -.035em !important;

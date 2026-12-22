@@ -220,7 +220,7 @@ test("la portada conserva las optimizaciones críticas de rendimiento", async ()
   assert.ok(cssBytes <= 256_000, `El CSS inicial ocupa ${cssBytes} bytes`);
 });
 
-test("el contacto publica las redes oficiales con iconos accesibles", async () => {
+test("el contacto publica las redes oficiales con enlaces accesibles", async () => {
   const html = await readFile(new URL("contacto/index.html", out), "utf8");
 
   assert.match(html, /aria-label="Ideamos en LinkedIn"/);

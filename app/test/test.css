@@ -630,8 +630,7 @@
 }
 
 #site-root#site-root .test-page :is(
-  .contact-main > p:first-child,
-  .editorial-footer .ef-eyebrow
+  .contact-main > p:first-child
 ) {
   font-family: "Poppins", Arial, sans-serif !important;
   font-size: 13px !important;
@@ -644,8 +643,7 @@
   #site-root#site-root .test-page :is(
     .ecommerce .section-heading h2,
     .pdw-heading h2,
-    .contact-main h2,
-    .editorial-footer h2
+    .contact-main h2
   ) {
     font-family: "Gilroy ExtraBold", Arial, sans-serif !important;
     font-size: 46px !important;

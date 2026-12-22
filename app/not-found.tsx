@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import SiteHeader from "../components/SiteHeader";
+import EditorialFooter from "../components/EditorialFooter";
 import "./not-found.css";
 
 const OLD_URL_REDIRECTS: Record<string, string> = {
@@ -44,7 +45,7 @@ export default function NotFound() {
   }, []);
 
   return (
-    <main className="not-found-page">
+    <main className="not-found-page" id="inicio">
       <SiteHeader solid />
       <section className="not-found-content">
         <p className="not-found-eyebrow">ERROR 404</p>
@@ -56,6 +57,7 @@ export default function NotFound() {
           ))}
         </nav>
       </section>
+      <EditorialFooter />
     </main>
   );
 }

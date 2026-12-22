@@ -287,7 +287,6 @@
 }
 .page .end .invite{padding:clamp(144px,15vw,230px) 0 0}
 :global(#site-root) .page .end .invite h2{font-size:clamp(30px,3vw,46px)}
-:global(#site-root):has(.page) :global(.editorial-footer .ef-intro){display:none}
 @media(max-width:960px){
  .light{inset:auto 0 0;height:clamp(310px,58vw,470px);--shop:43%}
  .light:before{background:radial-gradient(ellipse 26% 50% at 43% 52%,#ffb34048,transparent)}
