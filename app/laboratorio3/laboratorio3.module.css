@@ -1,0 +1,385 @@
+.laboratory {
+  --ink: #101010;
+  --line: #ffffff26;
+  --paper: #f5f3ee;
+}
+
+.sample { isolation: isolate; }
+.sample :is(h2, h3, p) { position: relative; }
+.sample .actions { gap: 14px; flex-wrap: wrap; }
+.labTools { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; margin-top: 24px; }
+.labTools a, .labTools button { color: #ff955b; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+.labTools button { background: transparent; border: 0; padding: 8px 0; cursor: pointer; font-family: inherit; }
+.labTools :is(a, button):focus-visible { outline: 2px solid #ff6509; outline-offset: 4px; }
+
+/* The gallery is a decorative plane. Individual lanes have matched repeat
+   groups, and animate only while their actual viewport is visible. */
+.wall {
+  --tilt: 13deg;
+  --turn: -11deg;
+  --roll: -5deg;
+  --wall-gap: 13px;
+  --wall-bright: .9;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #101010;
+  min-width: 0;
+  pointer-events: none;
+}
+.plane {
+  position: absolute;
+  width: 128%;
+  min-width: 0;
+  top: -19%;
+  left: -14%;
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(var(--lanes), minmax(0, 1fr));
+  gap: var(--wall-gap);
+  transform-origin: 50% 30%;
+  transform: perspective(1300px) rotateX(var(--tilt)) rotateY(var(--turn)) rotateZ(var(--roll)) scale(1.06);
+}
+.lane { min-width: 0; }
+.track {
+  transform: translateY(var(--rest));
+  animation: drift var(--duration) linear var(--delay) infinite;
+  animation-play-state: paused;
+}
+.lane:nth-child(even) .track { animation-direction: reverse; }
+.wall[data-visible="true"] .track { animation-play-state: running; }
+.laboratory[data-paused="true"] .track { animation-play-state: paused; }
+.imageGroup { display: flex; flex-direction: column; gap: var(--wall-gap); padding-bottom: var(--wall-gap); }
+.imageGroup img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 9px;
+  filter: brightness(var(--wall-bright)) saturate(.94);
+  background: #161616;
+}
+@keyframes drift { from { transform: translateY(0); } to { transform: translateY(-33.333333%); } }
+
+.services { display: grid; min-width: 0; }
+.serviceLink {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px 21px;
+  gap: 12px;
+  color: inherit;
+  transition: background-color .25s, border-color .25s, color .25s;
+}
+.serviceLink:hover, .serviceLink:focus-visible { color: #ff914d; background: #ff65090b; }
+.serviceLink > span:last-child { margin-top: auto; padding-top: 3px; }
+.serviceNumber { color: #ff914d; font: 600 11px/1.4 "Poppins",Arial,sans-serif; letter-spacing: .08em; }
+.grid { grid-template-columns: repeat(4,minmax(0,1fr)); border-block: 1px solid var(--line); }
+.grid .serviceLink + .serviceLink { border-left: 1px solid var(--line); }
+.list { grid-template-columns: 1fr; border-top: 1px solid var(--line); }
+.list .serviceLink { display: flex; gap: 10px; padding: 17px 0; align-items: start; border-bottom: 1px solid var(--line); }
+.list .serviceLink h3 { margin-bottom: 5px; }
+.editorial, .exhibition, .counterplane, .diagonal, .bridge, .windows, .depth { --line: #15151524; }
+.editorial .actions, .studioContent .actions, .counterPaper .actions, .diagonalContent .actions { justify-content: flex-start; margin-top: 30px; }
+
+/* 26 — A framed gallery, with the service navigation kept entirely in the reading column. */
+.editorial { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); align-items: stretch; gap: clamp(34px,5vw,72px); }
+.editorial .list { margin-top: 30px; }
+.editorialFigure { margin: 0; min-width: 0; display: flex; flex-direction: column; align-self: stretch; }
+.editorialWall { flex: 1; min-height: 490px; border-radius: 3px; --wall-gap: 12px; --roll: -6deg; --wall-bright: .97; background: #e6e2db; }
+.editorialWall::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 70px #17130e24; pointer-events: none; }
+.editorialFigure figcaption { font-size: 12px; line-height: 1.5; color: #646464; padding-top: 12px; text-align: right; }
+
+/* 27 — The wall is the second half of a dark, full-bleed studio. */
+.studio { padding-block: 84px; background: #0b0b0b; }
+.studioWall { position: absolute; inset: 0 0 0 45%; --roll: -4deg; --wall-gap: 15px; }
+.studioWall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#0b0b0b,transparent 35%),linear-gradient(0deg,#0b0b0b80,transparent 20%); }
+.studioContent { position: relative; z-index: 1; }
+.studioContent > :is(header,nav) { width: min(465px,43%); }
+.studioList { margin-top: 27px; border-top: 1px solid var(--line); }
+.studioList .serviceLink { padding: 15px 0; border-bottom: 1px solid var(--line); gap: 9px; }
+
+/* 28 — Full-wall fusion with a broad, high-contrast central field. */
+.enveloping { min-height: 690px; display: flex; align-items: center; padding-block: 104px 80px; background: #080808; }
+.fullWall { position: absolute; inset: 0; --wall-gap: 19px; --wall-bright: .7; --roll: -5deg; }
+.fullWall::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 65% 57% at 50% 42%,#090909f5 29%,#090909b3 68%,#09090928 100%),linear-gradient(0deg,#090909e0,transparent 60%); }
+.envelopingContent { position: relative; z-index: 1; }
+.glassGrid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1px; background: #ffffff25; border: 1px solid #ffffff25; }
+.glassGrid .serviceLink { background: #101010ed; padding-block: 25px; }
+.glassGrid .serviceLink:hover { background: #241a14; }
+
+/* 29 — A shallow, full-width museum window, then a flat service index. */
+.exhibition { padding-bottom: 80px; }
+.exhibitionFrame { width: min(1420px,calc(100% - 64px)); margin: 0 auto 38px; padding: 9px; border: 1px solid #1c1c1c25; background: #fff; }
+.exhibitionWall { height: clamp(245px,29vw,410px); --wall-gap: 13px; --turn: -4deg; --tilt: 5deg; --roll: -7deg; --wall-bright: 1; background: #dedad2; }
+.exhibitionWall .plane { width: 119%; left: -9.5%; top: -60%; }
+.exhibition .grid { --line: #15151524; }
+
+/* 30 — A paper slab in front of the original moving surface. */
+.counterplane { padding-block: 80px; background: #e8e4dc; }
+.counterWall { position: absolute; z-index: -1; inset: 0 0 0 22%; contain: paint; transform: translateZ(0); --wall-bright: .85; --roll: -8deg; --wall-gap: 17px; }
+.counterWall .plane, .diagonalWall .plane, .depthFront .plane { height: 150%; width: 158%; left: -29%; top: -25%; transform-origin: 50% 40%; }
+.counterWall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#e8e4dc 0%,transparent 35%); }
+.counterContainer { position: relative; z-index: 2; transform: translateZ(0); }
+.counterPaper { max-width: 670px; width: 62%; background: #f5f3ee; padding: clamp(30px,4vw,57px); box-shadow: 20px 15px 60px #0003; }
+.counterList { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 27px; border-top: 1px solid var(--line); }
+.counterList .serviceLink { border-bottom: 1px solid var(--line); padding: 16px 12px 16px 0; }
+.counterList .serviceLink:nth-child(even) { padding-left: 15px; border-left: 1px solid var(--line); }
+
+/* 31 — A panoramic stage and a weighted base with direct service links. */
+.panorama { padding: 0 0 64px; background: #0d0d0d; }
+.panoScene { position: relative; min-height: 490px; display: flex; align-items: flex-end; padding-block: 92px 90px; }
+.panoWall { position: absolute; inset: 0; --wall-gap: 17px; --wall-bright: .9; --roll: -6deg; }
+.panoWall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#080808f2 2%,#080808c9 35%,transparent 85%),linear-gradient(0deg,#0d0d0d,transparent 36%); }
+.panoScene > div:last-child { position: relative; }
+.panoScene header { max-width: 555px; }
+.panoContent { position: relative; margin-top: -32px; z-index: 1; }
+.panoGrid { grid-template-columns: repeat(4,minmax(0,1fr)); border: 1px solid var(--line); background: #171717; }
+.panoGrid .serviceLink + .serviceLink { border-left: 1px solid var(--line); }
+
+/* 32 — Selected service subjects move through the same wall geometry. */
+.explorer { background: #141414; }
+.explorerPanel { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr); min-height: 446px; border: 1px solid #ffffff29; background: #090909; }
+.explorerScene { position: relative; overflow: hidden; min-height: 400px; }
+.explorerWall { position: absolute; inset: 0; --wall-gap: 12px; --roll: -7deg; --wall-bright: .98; }
+.explorerWall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,transparent 70%,#090909); }
+.explorerInfo { padding: 32px; display: flex; flex-direction: column; justify-content: center; }
+.selectors { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; }
+.selectors button { border: 1px solid #ffffff2b; background: #181818; color: #eee; padding: 13px 10px; min-height: 60px; text-align: left; font: 600 13px/1.35 "Roboto",Arial,sans-serif; cursor: pointer; transition: background .2s,border-color .2s; }
+.selectors button[aria-pressed="true"] { border-color: #ff6509; background: #2a1b13; color: #ff9a5f; }
+.selectedService { padding-top: 29px; margin-top: 28px; border-top: 1px solid var(--line); animation: settle .4s var(--ease) both; }
+.selectedService a { margin-top: 23px; }
+@keyframes settle { from { opacity: .5; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* 33 — A structural diagonal follows the visual angle of the projects. */
+.diagonal { padding-block: 92px; background: #f5f3ee; }
+.diagonalScene { position: absolute; inset: 0 0 0 46%; clip-path: polygon(21% 0,100% 0,100% 100%,0 100%); }
+.diagonalWall { position: absolute; inset: 0; --roll: -11deg; --wall-gap: 16px; --wall-bright: .88; }
+.diagonalContent { position: relative; }
+.diagonalContent > :is(header,nav) { width: min(510px,44%); }
+.diagonalList { grid-template-columns: 1fr; margin-top: 24px; border-top: 1px solid var(--line); }
+.diagonalList .serviceLink { gap: 8px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+
+/* 34 — The wall is the transition between a light proposition and dark navigation. */
+.bridge { padding-bottom: 0; }
+.bridgeScene { position: relative; min-height: clamp(250px,31vw,440px); }
+.bridgeWall { position: absolute; inset: 0; --wall-gap: 18px; --wall-bright: .92; --roll: -5deg; }
+.bridgeWall .plane { top: -44%; }
+.bridgeScene::before, .bridgeScene::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.bridgeScene::before { background: linear-gradient(180deg,#f5f3ee 0%,#f5f3ee00 28%); }
+.bridgeScene::after { background: linear-gradient(0deg,#0b0b0b 0%,#0b0b0b00 28%); }
+.bridgeBottom { padding: 0 0 68px; background: #0b0b0b; color: #f5f5f5; --line: #ffffff26; }
+.bridgeBottom .grid :is(p,span) { color: #c8c8c8; }
+.bridgeBottom .grid .serviceLink > span:last-child { color: #ff955b; }
+
+/* 35 — The four columns themselves become the service navigation. */
+.universes { padding-block: 70px 74px; background: #101010; }
+.universeGrid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); width: min(1560px,calc(100% - 56px)); gap: 3px; margin: 0 auto; }
+.universeCard { position: relative; min-height: 490px; isolation: isolate; overflow: hidden; color: #fff; background: #0b0b0b; border: 1px solid #ffffff24; display: flex; align-items: flex-end; }
+.universeWall { position: absolute; inset: 0; --wall-gap: 9px; --turn: -7deg; --roll: -6deg; --wall-bright: .87; transition: opacity .3s; }
+.universeWall .plane { width: 155%; left: -27.5%; top: -10%; }
+.universeCard::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(0deg,#090909 4%,#090909e8 30%,#09090950 65%,transparent 100%); pointer-events: none; }
+.universeCopy { position: relative; z-index: 1; min-width: 0; padding: 24px; }
+.universeCopy p { color: #e0e0e0; }
+.universeCard:is(:hover,:focus-visible) { border-color: #ff6509; }
+.universeCard:is(:hover,:focus-visible) .track { animation-play-state: paused; }
+
+/* 36 — Four independent cropped wall windows in a large/small editorial grid. */
+.windows { background: #f5f3ee; }
+.windowGrid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 16px; }
+.windowCard { display: flex; flex-direction: column; grid-column: span 2; min-width: 0; background: #fff; color: #151515; border: 1px solid #15151522; overflow: hidden; transition: border-color .25s; }
+.windowCard:first-child, .windowCard:last-child { grid-column: span 3; }
+.windowWall { height: clamp(190px,22vw,305px); --wall-gap: 10px; --roll: -8deg; --wall-bright: .98; background: #181818; }
+.windowCard:nth-child(2) .windowWall { --roll: 5deg; --turn: 9deg; }
+.windowCard:nth-child(3) .windowWall { --roll: -3deg; --tilt: 6deg; }
+.windowCard:last-child .windowWall { --roll: 5deg; --turn: -6deg; }
+.windowWall .plane { top: -35%; }
+.windowCopy { padding: 20px 22px 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.windowCard:is(:hover,:focus-visible) { border-color: #ff6509; }
+.windowCard .windowCopy > span { margin-top: 8px; }
+
+/* 37 — Natural reading order with a sticky wall and themed chapters. */
+.story { background: #0e0e0e; }
+.storyLayout { display: grid; grid-template-columns: minmax(0,1.18fr) minmax(0,.82fr); align-items: start; gap: 60px; }
+.storyStage { position: sticky; top: 110px; height: min(540px,calc(100svh - 150px)); min-height: 320px; background: #111; border: 1px solid #ffffff26; overflow: hidden; }
+.storyWall { position: absolute; inset: 0; --wall-bright: .95; --roll: -5deg; --wall-gap: 12px; }
+.storyWall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#080808e5,transparent 50%); }
+.storyCaption { position: absolute; bottom: 24px; left: 24px; right: 24px; color: #fff; font: 800 clamp(26px,3vw,40px)/1.1 "Gilroy ExtraBold",Arial,sans-serif; }
+.chapters { border-top: 1px solid #ffffff26; }
+.chapter { padding: 35px 0; min-height: 260px; border-bottom: 1px solid #ffffff26; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 15px; }
+.chapter[data-current="true"] { border-bottom-color: #ff6509; }
+.chapterMobileWall { display: none; }
+
+/* 38 — Back and foreground drift separately, with a stable paper reading panel. */
+.depth { background: #f5f3ee; }
+.depthStage { position: relative; min-height: 554px; isolation: isolate; overflow: hidden; background: #171717; display: flex; justify-content: flex-end; align-items: center; padding: 36px; }
+.depthBack { position: absolute; inset: -3%; --wall-bright: .48; --turn: -7deg; --roll: -4deg; --wall-gap: 12px; transform: translate(var(--depth-x,0),var(--depth-y,0)); transition: transform .2s ease-out; }
+.depthFront { position: absolute; width: 52%; inset: 6% auto 6% -2%; --wall-bright: 1; --roll: -9deg; --turn: -14deg; --wall-gap: 12px; transform: translate(calc(var(--depth-x,0px) * -1),calc(var(--depth-y,0px) * -1)); transition: transform .2s ease-out; box-shadow: 17px 16px 50px #0009; }
+.depthInset { width: 43%; position: relative; background: #f5f3ee; padding: 10px 28px; box-shadow: 0 16px 50px #0008; }
+.depthInset .list { border: 0; }
+.depthInset .serviceLink:last-child { border-bottom: 0; }
+
+/* 39 — A fixed mosaic acts as an interactive visual index. */
+.spotlight { background: #141414; }
+.spotLayout { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 36px; }
+.spotWallGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(2,minmax(190px,1fr)); gap: 8px; }
+.spotTile { position: relative; overflow: hidden; isolation: isolate; border: 1px solid #ffffff24; background: #0b0b0b; min-width: 0; }
+.spotWall { position: absolute; inset: 0; --wall-gap: 8px; --wall-bright: .93; transition: opacity .4s; opacity: .35; }
+.spotTile[data-active="true"] { border-color: #ff6509; }
+.spotTile[data-active="true"] .spotWall { opacity: 1; }
+.spotTile:not([data-active="true"]) .track { animation-play-state: paused; }
+.spotTile[data-active="true"] .spotWall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#090909ae,transparent 50%); }
+.spotTile > span { position: absolute; inset: auto 10px 9px; color: #fff; font: 600 12px/1.2 "Poppins",Arial,sans-serif; text-shadow: 0 1px 5px #000; }
+.spotLinks { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.spotRow { padding: 17px 0; border-bottom: 1px solid var(--line); transition: border-color .25s; }
+.spotRow[data-active="true"] { border-bottom-color: #ff6509; }
+.spotChoice { min-width: 0; }
+.spotRow button { text-align: left; border: 0; background: transparent; color: inherit; cursor: pointer; padding: 0; font: inherit; letter-spacing: inherit; }
+.spotRow[data-active="true"] button { color: #ff914d; }
+.spotRow > a { margin: 11px 0 0; }
+
+/* 40 — One immersive wall, with a slow aperture and a restrained service band. */
+.cinema { background: #080808; padding: 0; }
+.cinemaScene { position: relative; min-height: min(740px,85vh); display: grid; place-items: center; padding-block: 100px; overflow: hidden; isolation: isolate; }
+.cinemaWall { position: absolute; inset: 0; --wall-gap: 17px; --wall-bright: .95; --tilt: 16deg; --turn: -14deg; --roll: -3deg; }
+.cinemaWall::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 58% 60% at 50% 50%,#080808f2 30%,#080808c7 64%,#08080828 100%),linear-gradient(0deg,#080808 0%,transparent 22%); }
+.cinemaTitle { z-index: 1; position: relative; }
+.cinemaTitle header { margin-bottom: 0; }
+.cinemaClosure { position: relative; background: #080808; padding-bottom: 72px; }
+.cinemaClosure .grid { border-top-color: #ff6509; }
+.cinemaScene .plane { transition: scale 1.35s cubic-bezier(.16,1,.3,1); scale: 1.12; }
+:global([data-variant="40"][data-entered="true"]) .cinemaScene .plane { scale: 1; }
+.laboratory[data-paused="true"] .cinemaScene .plane { transition: none; }
+
+@media (max-width: 1050px) {
+  .editorial { gap: 32px; }
+  .editorialWall { min-height: 470px; }
+  .serviceLink { padding-inline: 16px; }
+  .studioContent > :is(header,nav) { width: 48%; }
+  .studioWall { left: 44%; }
+  .counterPaper { width: 66%; }
+  .diagonalContent > :is(header,nav) { width: 47%; }
+  .diagonalScene { left: 49%; }
+  .universeCopy { padding: 16px; }
+  .storyLayout { gap: 32px; }
+  .explorerInfo { padding: 24px; }
+  .depthInset { width: 48%; padding-inline: 20px; }
+}
+
+@media (max-width: 800px) {
+  .wall { --wall-gap: 10px; }
+  .plane { min-width: 540px; }
+  .wall[style*="--lanes:2"] .plane, .wall[style*="--lanes: 2"] .plane { min-width: 260px; }
+  .wall[style*="--lanes:3"] .plane, .wall[style*="--lanes: 3"] .plane { min-width: 360px; }
+  .grid, .glassGrid, .panoGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .grid .serviceLink:nth-child(3), .panoGrid .serviceLink:nth-child(3) { border-left: 0; }
+  .grid .serviceLink:nth-child(n+3), .panoGrid .serviceLink:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .editorial { grid-template-columns: 1fr; }
+  .editorial > div { display: contents; }
+  .editorial header { grid-row: 1; }
+  .editorialFigure { grid-row: 2; }
+  .editorial .list { margin-top: 0; grid-row: 3; }
+  .editorial .actions { grid-row: 4; margin-top: 0; }
+  .editorialWall { min-height: 310px; }
+  .editorialFigure figcaption { text-align: left; }
+  .studio { padding-top: 0; }
+  .studioWall { position: relative; inset: auto; height: 310px; margin-bottom: 30px; }
+  .studioWall::after { background: linear-gradient(0deg,#0b0b0b,transparent 38%); }
+  .studioContent > :is(header,nav) { width: 100%; }
+  .fullWall::after { background: radial-gradient(ellipse 90% 50% at 50% 30%,#090909f0 29%,#090909b9 70%,#0909095f 100%),linear-gradient(0deg,#090909c0,transparent 50%); }
+  .exhibitionFrame { width: calc(100% - 36px); padding: 6px; }
+  .exhibitionWall { height: 250px; }
+  .counterplane { padding-top: 0; }
+  .counterWall { position: relative; inset: auto; height: 330px; }
+  .counterWall::after { background: linear-gradient(0deg,#e8e4dc 0%,transparent 35%); }
+  .counterContainer { margin-top: -52px; }
+  .counterPaper { width: 100%; max-width: none; padding: 28px; }
+  .panoScene { min-height: 540px; padding-block: 76px; align-items: flex-end; }
+  .panoWall::after { background: linear-gradient(0deg,#0d0d0d 0%,#0d0d0df0 28%,#0d0d0d52 72%,transparent 100%); }
+  .panoScene header { max-width: 540px; }
+  .explorerPanel { grid-template-columns: 1fr; }
+  .explorerScene { min-height: 300px; }
+  .explorerWall::after { background: linear-gradient(0deg,#090909,transparent 25%); }
+  .diagonal { padding-top: 0; }
+  .diagonalScene { position: relative; inset: auto; height: 340px; clip-path: polygon(0 0,100% 0,100% 78%,0 100%); margin-bottom: 18px; }
+  .diagonalContent > :is(header,nav) { width: 100%; }
+  .universeGrid { grid-template-columns: repeat(2,minmax(0,1fr)); width: calc(100% - 36px); gap: 9px; }
+  .universeCard { min-height: 360px; }
+  .universeWall .plane { top: -20%; }
+  .windowGrid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .windowGrid .windowCard { grid-column: span 1; }
+  .windowWall { height: 230px; }
+  .storyLayout { grid-template-columns: 1fr; gap: 0; }
+  .storyStage { display: none; }
+  .chapter { min-height: 0; padding: 24px 0; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 12px; }
+  .chapter > .serviceNumber { grid-column: 1; }
+  .chapter > div:nth-child(2) { grid-column: 1; }
+  .chapter > a { grid-column: 1; justify-self: start; }
+  .chapterMobileWall { display: block; height: 205px; grid-column: 2; grid-row: 1 / 4; --wall-bright: .97; }
+  .depthStage { min-height: 0; padding: 250px 18px 18px; }
+  .depthBack { inset: 0; }
+  .depthFront { inset: 15px 12px auto; width: 76%; height: 215px; }
+  .depthInset { width: 100%; padding-inline: 21px; }
+  .spotLayout { grid-template-columns: 1fr; gap: 15px; }
+  .spotWallGrid { grid-template-rows: repeat(2,175px); }
+  .cinemaScene { min-height: 600px; }
+  .cinemaWall::after { background: radial-gradient(ellipse 98% 65% at 50% 50%,#080808f2 25%,#080808b8 62%,#08080835 100%),linear-gradient(0deg,#080808,transparent 25%); }
+}
+
+@media (max-width: 480px) {
+  .labTools { gap: 12px 18px; }
+  .sample .actions > a { max-width: 100%; white-space: normal; text-align: center; }
+  .serviceLink { padding: 19px 12px; gap: 9px; }
+  .grid .serviceLink h3, .glassGrid .serviceLink h3, .panoGrid .serviceLink h3 { font-size: 21px; }
+  .grid .serviceLink p, .glassGrid .serviceLink p, .panoGrid .serviceLink p { font-size: 14px; }
+  .grid .serviceLink > span:last-child, .glassGrid .serviceLink > span:last-child, .panoGrid .serviceLink > span:last-child { font-size: 10px; }
+  .editorialWall { min-height: 242px; }
+  .studioWall, .counterWall { height: 260px; }
+  .enveloping { padding-block: 62px; min-height: 0; }
+  .fullWall .plane, .cinemaWall .plane { min-width: 680px; left: calc(50% - 340px); }
+  .exhibitionFrame { width: calc(100% - 24px); }
+  .exhibitionWall { height: 198px; }
+  .counterPaper { padding: 23px 19px; }
+  .counterList { grid-template-columns: 1fr; }
+  .counterList .serviceLink:nth-child(even) { border-left: 0; padding-left: 0; }
+  .panoScene { min-height: 510px; padding-block: 80px 65px; }
+  .panoContent { margin-top: 0; }
+  .panoWall .plane { left: calc(50% - 270px); }
+  .explorerScene { min-height: 238px; }
+  .explorerInfo { padding: 20px 16px 25px; }
+  .selectors button { font-size: 13px; }
+  .diagonalScene { height: 260px; }
+  .bridgeScene { min-height: 230px; }
+  .universeGrid { gap: 2px; width: calc(100% - 28px); }
+  .universeCard { min-height: 345px; }
+  .universeWall .plane { left: -50%; }
+  .universeCopy { padding: 12px; }
+  .universeCopy h3 { font-size: 21px; }
+  .universeCopy p { font-size: 13px; }
+  .universeCopy > span:last-child { font-size: 10px; }
+  .universeCard::after { background: linear-gradient(0deg,#090909 5%,#090909f0 34%,#09090980 66%,transparent 100%); }
+  .windowGrid { grid-template-columns: 1fr; }
+  .windowCard { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); }
+  .windowWall { height: 100%; min-height: 171px; }
+  .windowWall .plane { left: -45%; }
+  .windowCopy { padding: 15px 13px; }
+  .windowCopy p { font-size: 14px; }
+  .windowCopy h3 { font-size: 20px; }
+  .chapter { display: flex; align-items: stretch; gap: 13px; }
+  .chapter > a { align-self: flex-start; order: 3; }
+  .chapterMobileWall { height: 176px; }
+  .depthStage { padding-top: 205px; }
+  .depthFront { height: 170px; width: 81%; }
+  .depthInset { padding-inline: 15px; }
+  .depthInset .list .serviceLink { gap: 8px; }
+  .spotWallGrid { grid-template-rows: repeat(2,132px); }
+  .spotTile > span { font-size: 10px; }
+  .cinemaScene { min-height: 655px; padding-block: 78px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none !important; transform: translateY(var(--rest)); }
+  .depthBack, .depthFront { transform: none; }
+  .cinemaScene .plane { scale: 1; }
+  .storyStage { position: relative; }
+}
