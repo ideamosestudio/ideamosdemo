@@ -5,8 +5,8 @@ import CompactOrbitalSection from "./CompactOrbitalSection";
 
 export const metadata: Metadata = {
   ...createPageMetadata({
-    title: "Prueba de portada y soluciones digitales | Ideamos",
-    description: "Vista de prueba de la portada y el campo orbital de soluciones digitales de Ideamos.",
+    title: "Home 2027 · Prueba de diseño | Ideamos",
+    description: "Vista de prueba de la página de inicio de Ideamos con el nuevo campo orbital de soluciones digitales.",
     path: "/test2027/",
   }),
   robots: { index: false, follow: false, googleBot: { index: false, follow: false, noimageindex: true } },

@@ -7,7 +7,6 @@ import SiteHeader from "../components/SiteHeader";
 import PortfolioDriftWall from "../components/PortfolioDriftWall";
 import LightGridFrame from "../components/LightGridFrame";
 import HomeTestimonials from "../components/HomeTestimonials";
-import EditorialFooter from "../components/EditorialFooter";
 import {
   GoogleScreenRotator,
   HomeEnhancements,
@@ -136,7 +135,6 @@ export function HomePage({ testCopy = false, previewModule }: { testCopy?: boole
       </div>
     </section>}
 
-    {previewModule ? <EditorialFooter /> : <>
     <LightGridFrame className="home-services-grid">
     <section
       className="statement white-section shared-section-bg"
@@ -230,7 +228,6 @@ export function HomePage({ testCopy = false, previewModule }: { testCopy?: boole
     </LightGridFrame>
 
     <HomeClosingSections showAdvisory={false} darkGrid />
-    </>}
   </main>;
 }
 

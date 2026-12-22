@@ -6,18 +6,56 @@
   font-family: "Roboto", Arial, sans-serif;
 }
 
-/* The warmth is spread across the full section instead of a highlighted box. */
+/* Broad warm flares, a dark surface and a fine grid; the light stays behind
+   the orbital artwork and fades into the typography's reading area. */
 .module .glow {
+  position: relative;
+  isolation: isolate;
   background:
-    radial-gradient(ellipse 39% 72% at 72% 50%, #ff76251b 0%, #ff762509 43%, transparent 79%),
-    linear-gradient(115deg, #242424 0%, #222120 48%, #1a1918 100%);
+    radial-gradient(ellipse 55% 96% at 78% 49%, #82271990 0%, #4d100f65 34%, transparent 76%),
+    radial-gradient(ellipse 37% 55% at 95% 93%, #c53b1628 0%, transparent 76%),
+    linear-gradient(112deg, #161415 0%, #1b1313 50%, #110707 100%);
   border-top: 0;
+}
+
+.module .glow::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(#ffffff0b 1px, transparent 1px), linear-gradient(90deg, #ffffff0b 1px, transparent 1px);
+  background-size: 74px 74px;
+  mask-image: linear-gradient(90deg, transparent 28%, #0009 67%, #000 100%);
+  opacity: .48;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .module :global(#test2027-soluciones) > span {
+    background-image: linear-gradient(105deg, #d93b15 3%, #ef4722 27%, #ff263c 46%, #ff7350 58%, #ff6509 77%, #d93b15 100%);
+    background-size: 240% 100%;
+    background-position: 0 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    animation: titleGradient 8s ease-in-out infinite;
+  }
+}
+
+@keyframes titleGradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 @media (max-width: 900px) {
   .module .glow {
     background:
-      radial-gradient(ellipse 70% 42% at 50% 72%, #ff76251b 0%, #ff762509 45%, transparent 85%),
-      linear-gradient(165deg, #242424 0%, #222120 42%, #1a1918 100%);
+      radial-gradient(ellipse 88% 46% at 50% 74%, #82271985 0%, #4d100f52 37%, transparent 82%),
+      linear-gradient(165deg, #161415 0%, #1b1313 42%, #110707 100%);
   }
+  .module .glow::before { mask-image: linear-gradient(180deg, transparent 26%, #0009 65%, #000 100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .module :global(#test2027-soluciones) > span { animation: none; background-position: 50% 50%; }
 }
