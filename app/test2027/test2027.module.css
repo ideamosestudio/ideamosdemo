@@ -4,30 +4,27 @@
   scroll-margin-top: 80px;
   color: #f5f5f5;
   font-family: "Roboto", Arial, sans-serif;
-}
-
-/* Broad warm flares, a dark surface and a fine grid; the light stays behind
-   the orbital artwork and fades into the typography's reading area. */
-.module .glow {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   background:
-    radial-gradient(ellipse 55% 96% at 78% 49%, #82271990 0%, #4d100f65 34%, transparent 76%),
-    radial-gradient(ellipse 37% 55% at 95% 93%, #c53b1628 0%, transparent 76%),
-    linear-gradient(112deg, #161415 0%, #1b1313 50%, #110707 100%);
-  border-top: 0;
+    radial-gradient(ellipse 55% 96% at 76% 50%, #82271980 0%, #4d100f50 34%, transparent 78%),
+    radial-gradient(ellipse at 3% 2%, #ff650012, transparent 37%),
+    radial-gradient(ellipse 37% 55% at 95% 93%, #c53b1620 0%, transparent 76%),
+    linear-gradient(112deg, #0d0d0d 0%, #141010 54%, #180a09 100%);
 }
 
-.module .glow::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  background-image: linear-gradient(#ffffff0b 1px, transparent 1px), linear-gradient(90deg, #ffffff0b 1px, transparent 1px);
-  background-size: 74px 74px;
-  mask-image: linear-gradient(90deg, transparent 28%, #0009 67%, #000 100%);
-  opacity: .48;
+/* Continue the footer's fine vertical texture and slow light traces across
+   the composition, with the warm CYLSA-inspired light beneath it. */
+.module > :global(.dark-grid-background) {
+  opacity: .65;
+}
+
+.module .glow {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border-top: 0;
 }
 
 @supports (background-clip: text) or (-webkit-background-clip: text) {
@@ -48,12 +45,12 @@
 }
 
 @media (max-width: 900px) {
-  .module .glow {
+  .module[data-composition="6"] {
     background:
-      radial-gradient(ellipse 88% 46% at 50% 74%, #82271985 0%, #4d100f52 37%, transparent 82%),
-      linear-gradient(165deg, #161415 0%, #1b1313 42%, #110707 100%);
+      radial-gradient(ellipse 88% 46% at 50% 74%, #82271980 0%, #4d100f48 37%, transparent 82%),
+      radial-gradient(ellipse at 3% 2%, #ff650012, transparent 37%),
+      linear-gradient(165deg, #0d0d0d 0%, #141010 42%, #180a09 100%);
   }
-  .module .glow::before { mask-image: linear-gradient(180deg, transparent 26%, #0009 65%, #000 100%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
