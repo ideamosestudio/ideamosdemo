@@ -96,20 +96,6 @@
     row-gap: clamp(24px, 2.4vw, 36px) !important;
   }
 
-  #site-root .design-web-page #ejemplos details {
-    width: min(100%, 760px);
-  }
-
-  #site-root .design-web-page #ejemplos details p {
-    max-width: none;
-    margin: 0 auto 12px;
-    text-align: left;
-  }
-
-  #site-root .design-web-page #ejemplos summary {
-    text-align: center;
-  }
-
   #site-root .design-web-page .service-faq__help > .service-faq__contact {
     margin-top: 18px !important;
   }

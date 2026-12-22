@@ -32,6 +32,7 @@ test("los módulos de casos presentan eyebrow, título y bajada antes de sus pro
       assert.ok(cta.index > section.lastIndexOf("<img "), route);
     } else {
       assert.doesNotMatch(section, /Ver todos los casos de éxito/);
+      assert.doesNotMatch(section, /<details\b|Cómo coordinamos el proyecto con tu equipo/);
       assert.match(section, /Ver opciones de rediseño/);
       assert.match(section, /Consultar por este plan/);
     }

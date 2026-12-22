@@ -29,19 +29,17 @@ export default function ServiceExamples({kind}:{kind:keyof typeof examples}) {
         <h3>{name}</h3><p>{text}</p>
       </a>
     )}
-    <div><details>
-      <summary style={{cursor:"pointer",fontWeight:700,paddingBlock:14}}>{shop?"Compará cómo se compra y cómo se administra":"Cómo coordinamos el proyecto con tu equipo"}</summary>
-      {shop?<><p><b>Catálogo con consulta.</b> El cliente elige una referencia y envía la cantidad. Ventas revisa disponibilidad y prepara la oferta.</p>
+    {shop && <>
+      <div><details>
+        <summary style={{cursor:"pointer",fontWeight:700,paddingBlock:14}}>Compará cómo se compra y cómo se administra</summary>
+        <p><b>Catálogo con consulta.</b> El cliente elige una referencia y envía la cantidad. Ventas revisa disponibilidad y prepara la oferta.</p>
         <p><b>Tienda con cobro.</b> El cliente elige variante, entrega y medio de pago. Tu equipo confirma el pago y prepara el despacho.</p>
-        <a className="site-cta site-cta-outline" href={base+"/desarrollo-tiendas-woocommerce/?demo=tienda"}>Probar el carrito y ver el pedido en administración</a></>:<>
-        <p><b>Marketing</b> elige las líneas de negocio prioritarias y revisa las primeras pantallas con nuestro equipo.</p>
-        <p><b>Ventas</b> prueba una consulta desde el celular y verifica qué datos llegan al asesor.</p>
-        <p><b>Sistemas</b> valida con nosotros los permisos, el acceso al CRM y las pruebas de integración antes de publicar.</p>
-        <a className="site-cta site-cta-outline" href={base+"/desarrollo-de-sistemas-a-medida/"}>Ver un sistema de gestión de pedidos</a></>}
-    </details></div>
-    {shop && <div>
-      <a className="site-cta site-cta-outline" href={base+"/casos-de-exito/"}>Ver todos los casos de éxito</a>
-    </div>}
+        <a className="site-cta site-cta-outline" href={base+"/desarrollo-tiendas-woocommerce/?demo=tienda"}>Probar el carrito y ver el pedido en administración</a>
+      </details></div>
+      <div>
+        <a className="site-cta site-cta-outline" href={base+"/casos-de-exito/"}>Ver todos los casos de éxito</a>
+      </div>
+    </>}
     <div className={s.nextSteps}>
       <article>
         <h3>{shop ? "¿Vendés por talle o color?" : "¿Ya tenés una web?"}</h3>
