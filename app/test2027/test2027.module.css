@@ -27,7 +27,7 @@
 }
 
 @supports (background-clip: text) or (-webkit-background-clip: text) {
-  .module :global(#test2027-soluciones) > span {
+  .module :is(:global(#test2027-soluciones), :global(#test2027-soluciones-helix)) > span {
     background-image: linear-gradient(105deg, #d93b15 3%, #ef4722 27%, #ff263c 46%, #ff7350 58%, #ff6509 77%, #d93b15 100%);
     background-size: 240% 100%;
     background-position: 0 0;
@@ -52,5 +52,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .module :global(#test2027-soluciones) > span { animation: none; background-position: 50% 50%; }
+  .module :is(:global(#test2027-soluciones), :global(#test2027-soluciones-helix)) > span { animation: none; background-position: 50% 50%; }
 }

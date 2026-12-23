@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { createPageMetadata } from "../../lib/seo";
 import { HomePage } from "../page";
 import CompactOrbitalSection from "./CompactOrbitalSection";
+import HelixShowcaseSection from "./HelixShowcaseSection";
 import GravedadPhone from "./GravedadPhone";
 import SpecularButtons from "./SpecularButtons";
 import "./specular-buttons.css";
@@ -18,6 +19,6 @@ export const metadata: Metadata = {
 export default function Test2027Page() {
   return <>
     <SpecularButtons />
-    <HomePage previewModule={<CompactOrbitalSection />} shopPreview={<GravedadPhone />} previewClassName="test2027-specular" />
+    <HomePage previewModule={<><CompactOrbitalSection /><HelixShowcaseSection /></>} shopPreview={<GravedadPhone />} previewClassName="test2027-specular" />
   </>;
 }
