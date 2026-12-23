@@ -14,8 +14,8 @@ const previewVariants: readonly Variant[] = [{
   collapseOnExit: true,
 }];
 
-export default function CompactOrbitalSection() {
-  const { registerStage, move, leave } = useTechnologyScenes(previewVariants);
+export default function CompactOrbitalSection({ staticOnly = false }: { staticOnly?: boolean } = {}) {
+  const { registerStage, move, leave } = useTechnologyScenes(previewVariants, staticOnly);
 
   return <section className={`${orbitalStyles.study} ${styles.module}`} id="soluciones-digitales" aria-labelledby="test2027-soluciones" data-composition="6" data-scene-shell>
     <DarkGridBackground />

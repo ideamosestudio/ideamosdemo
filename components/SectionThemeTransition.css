@@ -46,13 +46,6 @@
   background-image: radial-gradient(ellipse at 75% 50%, #82271940, transparent 65%) !important;
 }
 
-/* Test 2027's two successive dark chapters get distinct graphite shades.
-   The translucent tint still lets the shared black/white surface fade below it. */
-#site-root .test2027-specular[data-surface-ready] #soluciones-digitales-bento {
-  background-image: repeating-linear-gradient(135deg, #ffffff05 0 1px, transparent 1px 10px), linear-gradient(#8792ac18, #8792ac18) !important;
-  border-top: 1px solid #ffffff1a;
-}
-
 #site-root main[data-surface-ready] .drift-wall-vignette {
   background: radial-gradient(ellipse 82% 78% at 50% 50%, transparent 52%, var(--surface-edge) 100%);
 }

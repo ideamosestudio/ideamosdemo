@@ -18,7 +18,7 @@ const sections = {
   },
   web: {
     root: ".design-web-page",
-    light: ".service-xtreme, .design-problems, .home-testimonials, .home-advisory",
+    light: ".statement, .service-xtreme, .design-problems, .home-testimonials, .home-advisory",
     dark: "#soluciones-digitales, .service-showcase-video, .service-benefits, #portfolio, #ejemplos, .service-faq",
   },
 } as const;

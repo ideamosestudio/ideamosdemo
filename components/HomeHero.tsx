@@ -1,0 +1,54 @@
+import ManagedBackgroundVideo from "../app/components/ManagedBackgroundVideo";
+import { HeroChrome, HeroLogoTrack } from "./SharedHomeSections";
+import { WHATSAPP_URL } from "../lib/whatsapp";
+
+const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+
+export default function HomeHero({ preview = false }: { preview?: boolean } = {}) {
+  return <section className="hero" id={preview ? undefined : "inicio"}>
+      {preview ? <img className="hero-video" src={asset("/media/hero-poster.webp")} width="1920" height="1080" alt="" loading="lazy" decoding="async" /> : <ManagedBackgroundVideo
+        eager
+        className="hero-video"
+        src={asset("/media/hero.mp4")}
+        poster={asset("/media/hero-poster.webp")}
+      />}
+      <div className="hero-overlay" /><div className="hero-aurora" />
+      <HeroChrome />
+      <div className="hero-center">
+        <p className="availability" style={{ color: "#dedee2" }}>
+          <i/>
+          <span className="desktop-only">DISEÑO WEB Y MARKETING DIGITAL</span>
+          <span className="mobile-only">DISEÑO WEB Y MKT DIGITAL</span>
+        </p>
+        <h1 role={preview ? "presentation" : undefined}>
+          <span className="hero-title-desktop">Experiencias digitales</span>
+          <em className="hero-title-desktop">que atraen clientes y ventas</em>
+          <span className="hero-title-mobile">
+            <span>Diseño web y</span>
+            <span>tiendas online</span>
+            <span>para <span className="hero-title-accent">hacer crecer</span></span>
+            <span className="hero-title-accent">tu negocio</span>
+          </span>
+        </h1>
+        <p className="hero-copy"><span className="desktop-only"><b>Sitios web, tiendas online y marketing digital</b> para que tu empresa venda más y más fácil.</span><span className="mobile-only">Combinamos diseño y estrategia para convertir visitas en consultas y ventas.</span></p>
+        <div className="hero-actions">
+          <a className="cta-glow primary" href={WHATSAPP_URL}><span className="desktop-only">Quiero una asesoría sin cargo</span><span className="mobile-only">Quiero una asesoría</span></a>
+          <a className="cta-glow secondary" href={WHATSAPP_URL}><span>Quiero contactar un experto</span></a>
+        </div>
+        <p className="hero-assurance mobile-only">Sin cargo</p>
+        <div className="hero-work-mobile">
+          <a className="hero-work-scene" href={asset("/portfolio/")} aria-label="Ver nuestro portfolio de diseño web y tiendas online">
+            <div className="hero-work-laptop">
+              <div className="hero-work-screen">
+                <img src={asset("/media/hero-concept-architecture.webp")} width="1000" height="667" alt="Concepto visual de un sitio de arquitectura premium" loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <div className="hero-work-phone">
+              <img src={asset("/media/hero-concept-fashion.webp")} width="420" height="887" alt="Concepto visual de tienda de moda ÉLAN" loading="lazy" decoding="async" />
+            </div>
+          </a>
+        </div>
+        <div className="hero-clients"><HeroLogoTrack /></div>
+      </div>
+    </section>;
+}

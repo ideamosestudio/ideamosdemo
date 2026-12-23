@@ -1,0 +1,32 @@
+#site-root .design-web-shared-module {
+  background: transparent;
+}
+
+#site-root .design-web-shared-module .light-grid-frame {
+  background-image: linear-gradient(#47527a0e 1px, transparent 1px), linear-gradient(90deg, #47527a0e 1px, transparent 1px) !important;
+  background-size: 80px 80px;
+}
+
+#site-root .design-web-shared-module .statement-copyblock::after { display: none !important; }
+#site-root .design-web-shared-module .statement .orange-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#site-root .design-web-shared-module .statement .module-base-copy__group + .module-base-copy__group {
+  margin-top: 0 !important;
+}
+
+@layer ideamos-cta {
+  #site-root .design-web-shared-module .statement .orange-cta {
+    background: linear-gradient(160deg, #505155, #36373b 24%, #1b1c20 63%, #303136) !important;
+    border-color: #66676c !important;
+    color: #fff !important;
+    box-shadow: inset 0 1px 1px #ffffff30, 0 10px 24px -14px #0008 !important;
+  }
+  #site-root .design-web-shared-module .statement .orange-cta:is(:hover, :focus-visible) {
+    background: linear-gradient(105deg, #b82d00, #cc4800 45%, #a92b00) !important;
+    border-color: #d85b2a !important;
+  }
+}

@@ -8,6 +8,12 @@ import NavigationHeroRules from "../../components/NavigationHeroRules";
 import PortfolioDriftWall from "../../components/PortfolioDriftWall";
 import CompactOrbitalSection from "../test2027/CompactOrbitalSection";
 import SectionThemeTransition from "../../components/SectionThemeTransition";
+import { HomeModuleRules, HomeWebStatement } from "../page";
+import LightGridFrame from "../../components/LightGridFrame";
+import CircularIdentity from "../test2027/CircularIdentity";
+import CylsaTablet from "../test2027/CylsaTablet";
+import TerracottaAccent from "../test2027/TerracottaAccent";
+import "./web-statement.css";
 
 export const metadata = createPageMetadata({
   title: "Diseño web profesional para empresas | Ideamos",
@@ -52,7 +58,15 @@ export default function Page(){ return <>
   <InternalPage
     page={page}
     coverClassName={cover.navigationPage}
-    afterHero={<CompactOrbitalSection />}
+    afterHero={<>
+      <div className="home-page design-web-shared-module">
+        <HomeModuleRules />
+        <LightGridFrame className="home-services-grid">
+          <HomeWebStatement webComparison webEyebrow={<CircularIdentity />} webLead={<>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas</b>.</>} webPreview={<CylsaTablet />} webTitleAccent={<TerracottaAccent />} />
+        </LightGridFrame>
+      </div>
+      <CompactOrbitalSection />
+    </>}
     beforeTestimonials={<PortfolioDriftWall />}
   />
 </>; }

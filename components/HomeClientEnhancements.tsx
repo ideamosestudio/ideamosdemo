@@ -22,7 +22,7 @@ function useRotatingIndex() {
   return [active, setActive, ref] as const;
 }
 
-export function HomeEnhancements() {
+export function HomeEnhancements({ trackScroll = true }: { trackScroll?: boolean } = {}) {
   useEffect(() => {
     const root = document.documentElement;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -64,8 +64,10 @@ export function HomeEnhancements() {
     if (reduceMotion) revealItems.forEach((element) => element.classList.add("in-view"));
     if (premiumSection && reduceMotion) premiumSection.classList.add("is-premium-visible");
 
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    if (trackScroll) {
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
     if (observer) revealItems.forEach((element) => observer.observe(element));
     if (premiumObserver && premiumSection) premiumObserver.observe(premiumSection);
 
@@ -75,7 +77,7 @@ export function HomeEnhancements() {
       observer?.disconnect();
       premiumObserver?.disconnect();
     };
-  }, []);
+  }, [trackScroll]);
 
   return null;
 }

@@ -106,7 +106,7 @@ function renderStage(runtime: Runtime, dt: number, reduced: boolean) {
   });
 }
 
-export function useTechnologyScenes(variants: readonly Variant[]) {
+export function useTechnologyScenes(variants: readonly Variant[], staticOnly = false) {
   const stages = useRef<(HTMLDivElement | null)[]>([]);
   const runtimes = useRef<Runtime[]>([]);
   const [paused, setPaused] = useState<boolean[]>(() => variants.map(() => false));
@@ -130,7 +130,7 @@ export function useTechnologyScenes(variants: readonly Variant[]) {
     let renderer: SymbolRenderer | null = null;
     let loading = false, failed = false, disposed = false;
     let active = -1, frame = 0, lastTime = 0;
-    let reducedMotion = media.matches;
+    let reducedMotion = staticOnly || media.matches;
 
     function wake() {
       if (!frame && !disposed && !document.hidden && scenes.some(scene => scene.visible)) frame = requestAnimationFrame(tick);
@@ -215,11 +215,12 @@ export function useTechnologyScenes(variants: readonly Variant[]) {
     scenes.forEach(scene => resize.observe(scene.stage));
 
     const scroll = () => {
+      if (staticOnly) return;
       scenes.forEach(scene => { if (scene.replay === null) scene.manual = null; });
       wake();
     };
     const motionChange = () => {
-      reducedMotion = media.matches;
+      reducedMotion = staticOnly || media.matches;
       setReduced(reducedMotion);
       scenes.forEach(scene => {
         scene.progress = reducedMotion ? 1 : scene.progress;
@@ -249,7 +250,7 @@ export function useTechnologyScenes(variants: readonly Variant[]) {
       renderer?.dispose();
       runtimes.current = [];
     };
-  }, [variants]);
+  }, [variants, staticOnly]);
 
   function move(index: number, event: PointerEvent<HTMLDivElement>) {
     const runtime = runtimes.current[index];

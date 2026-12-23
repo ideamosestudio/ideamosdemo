@@ -1,8 +1,8 @@
 import {ShopFeature} from "../components/ServiceIcon";
 import type { CSSProperties, ReactNode } from "react";
 import "./service-guide.css";
-import ManagedBackgroundVideo from "./components/ManagedBackgroundVideo";
-import { HeroChrome, HeroLogoTrack, HomeAdvisorySection, HomeClosingSections } from "../components/SharedHomeSections";
+import HomeHero from "../components/HomeHero";
+import { HomeAdvisorySection, HomeClosingSections } from "../components/SharedHomeSections";
 import SiteHeader from "../components/SiteHeader";
 import PortfolioDriftWall from "../components/PortfolioDriftWall";
 import LightGridFrame from "../components/LightGridFrame";
@@ -46,98 +46,20 @@ const ecommerceRight = [
   ["Mejor atención en menos tiempo", "El cliente puede ver precios, stock, tiempos y medios de pago sin preguntarte nada. Respondés menos mensajes y vendés más."],
 ];
 
-export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead, webPreview, webComparison = false, webTitleAccent, shopPreview, previewClassName }: { testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; webComparison?: boolean; webTitleAccent?: ReactNode; shopPreview?: ReactNode; previewClassName?: string } = {}) {
-  return <main className={`home-page${previewClassName ? ` ${previewClassName}` : ""}`}>
-    <link rel="preload" href={asset("/media/hero-poster.webp")} as="image" type="image/webp" fetchPriority="high" />
-    <style data-module-base-rules>{moduleBaseStyles}</style>
-    <HomeEnhancements />
-    <SiteHeader />
+export function HomeModuleRules() {
+  return <style data-module-base-rules>{moduleBaseStyles}</style>;
+}
 
-    <section className="hero" id="inicio">
-      <ManagedBackgroundVideo
-        eager
-        className="hero-video"
-        src={asset("/media/hero.mp4")}
-        poster={asset("/media/hero-poster.webp")}
-      />
-      <div className="hero-overlay" /><div className="hero-aurora" />
-      <HeroChrome />
-      <div className="hero-center">
-        <p className="availability" style={{ color: "#dedee2" }}>
-          <i/>
-          <span className="desktop-only">DISEÑO WEB Y MARKETING DIGITAL</span>
-          <span className="mobile-only">DISEÑO WEB Y MKT DIGITAL</span>
-        </p>
-        <h1>
-          <span className="hero-title-desktop">Experiencias digitales</span>
-          <em className="hero-title-desktop">que atraen clientes y ventas</em>
-          <span className="hero-title-mobile">
-            <span>Diseño web y</span>
-            <span>tiendas online</span>
-            <span>para <span className="hero-title-accent">hacer crecer</span></span>
-            <span className="hero-title-accent">tu negocio</span>
-          </span>
-        </h1>
-        <p className="hero-copy"><span className="desktop-only"><b>Sitios web, tiendas online y marketing digital</b> para que tu empresa venda más y más fácil.</span><span className="mobile-only">Combinamos diseño y estrategia para convertir visitas en consultas y ventas.</span></p>
-        <div className="hero-actions">
-          <a className="cta-glow primary" href={WHATSAPP_URL}><span className="desktop-only">Quiero una asesoría sin cargo</span><span className="mobile-only">Quiero una asesoría</span></a>
-          <a className="cta-glow secondary" href={WHATSAPP_URL}><span>Quiero contactar un experto</span></a>
-        </div>
-        <p className="hero-assurance mobile-only">Sin cargo</p>
-        <div className="hero-work-mobile">
-          <a className="hero-work-scene" href={asset("/portfolio/")} aria-label="Ver nuestro portfolio de diseño web y tiendas online">
-            <div className="hero-work-laptop">
-              <div className="hero-work-screen">
-                <img src={asset("/media/hero-concept-architecture.webp")} width="1000" height="667" alt="Concepto visual de un sitio de arquitectura premium" loading="lazy" decoding="async" />
-              </div>
-            </div>
-            <div className="hero-work-phone">
-              <img src={asset("/media/hero-concept-fashion.webp")} width="420" height="887" alt="Concepto visual de tienda de moda ÉLAN" loading="lazy" decoding="async" />
-            </div>
-          </a>
-        </div>
-        <div className="hero-clients"><HeroLogoTrack /></div>
-      </div>
-    </section>
-
-    {previewModule ?? <section className="service-guide service-directory" aria-labelledby="explorar-servicios">
-      <div className="service-directory__inner">
-        <div className="service-directory__intro">
-          <p className="service-directory__eyebrow">SOLUCIONES DIGITALES</p>
-          <h2 id="explorar-servicios">Diseño web y marketing digital para <span>tu empresa</span></h2>
-          <p className="service-directory__description">Desde Buenos Aires, acompañamos a empresas de Argentina con diseño, estrategia y tecnología. Encontrá la solución para el próximo paso de tu negocio.</p>
-          <a className="service-directory__contact cta-glow secondary" href={WHATSAPP_URL}>
-            <span className="desktop-only">QUIERO ASESORAMIENTO PARA MI PROYECTO</span>
-            <span className="mobile-only">QUIERO CONTACTARME</span>
-          </a>
-        </div>
-        <nav className="service-directory__services" aria-label="Explorar servicios de Ideamos">
-          {[
-            { path: "/diseno-web-autoadministrable/", title: "Diseño web", description: "Sitios profesionales que presentan tu empresa y facilitan las consultas." },
-            { path: "/tiendas-online/", title: "Tiendas online", description: "Diseño y desarrollo de ecommerce para llevar tu negocio más lejos." },
-            { path: "/posicionamiento-web/", title: "SEO y Google Ads", description: "Posicionamiento web para conectar con quienes buscan lo que ofrecés." },
-            { path: "/marketing-digital/", title: "Marketing digital", description: "Estrategia, contenido y campañas con objetivos claros." },
-          ].map((service) => (
-            <a
-              className="service-directory__item"
-              href={asset(service.path)}
-              key={service.path}
-            >
-
-              <span className="service-directory__copy">
-                <span className="service-directory__title">{service.title}</span>
-                <span className="service-directory__detail">{service.description}</span>
-              </span>
-
-            </a>
-          ))}
-        </nav>
-      </div>
-    </section>}
-
-    <LightGridFrame className="home-services-grid">
-    {(webComparison ? ["web-sin-subtitulo", "web-sin-subtitulo-2"] : ["web"]).map(id => <section
-      key={id}
+export function HomeWebStatement({ id = "web", testCopy = false, webComparison = false, webEyebrow, webLead, webPreview, webTitleAccent }: {
+  id?: string;
+  testCopy?: boolean;
+  webComparison?: boolean;
+  webEyebrow?: ReactNode;
+  webLead?: ReactNode;
+  webPreview?: ReactNode;
+  webTitleAccent?: ReactNode;
+}) {
+  return <section
       className="statement white-section shared-section-bg"
       id={id}
       data-module-base
@@ -179,7 +101,55 @@ export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead,
         <a className="orange-cta" href={WHATSAPP_URL}><span className="desktop-only">CHARLEMOS DE TU PROYECTO</span><span className="mobile-only">Contactanos</span></a>
       </div>
       {webPreview ?? <WebScreenRotator />}
-    </section>)}
+    </section>;
+}
+
+export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead, webPreview, webComparison = false, webTitleAccent, shopPreview, previewClassName, lightweight = false }: { testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; webComparison?: boolean; webTitleAccent?: ReactNode; shopPreview?: ReactNode; previewClassName?: string; lightweight?: boolean } = {}) {
+  return <main className={`home-page${previewClassName ? ` ${previewClassName}` : ""}`} data-native-scroll={lightweight ? "" : undefined}>
+    <link rel="preload" href={asset("/media/hero-poster.webp")} as="image" type="image/webp" fetchPriority="high" />
+    <HomeModuleRules />
+    <HomeEnhancements trackScroll={!lightweight} />
+    <SiteHeader />
+
+    <HomeHero />
+
+    {previewModule ?? <section className="service-guide service-directory" aria-labelledby="explorar-servicios">
+      <div className="service-directory__inner">
+        <div className="service-directory__intro">
+          <p className="service-directory__eyebrow">SOLUCIONES DIGITALES</p>
+          <h2 id="explorar-servicios">Diseño web y marketing digital para <span>tu empresa</span></h2>
+          <p className="service-directory__description">Desde Buenos Aires, acompañamos a empresas de Argentina con diseño, estrategia y tecnología. Encontrá la solución para el próximo paso de tu negocio.</p>
+          <a className="service-directory__contact cta-glow secondary" href={WHATSAPP_URL}>
+            <span className="desktop-only">QUIERO ASESORAMIENTO PARA MI PROYECTO</span>
+            <span className="mobile-only">QUIERO CONTACTARME</span>
+          </a>
+        </div>
+        <nav className="service-directory__services" aria-label="Explorar servicios de Ideamos">
+          {[
+            { path: "/diseno-web-autoadministrable/", title: "Diseño web", description: "Sitios profesionales que presentan tu empresa y facilitan las consultas." },
+            { path: "/tiendas-online/", title: "Tiendas online", description: "Diseño y desarrollo de ecommerce para llevar tu negocio más lejos." },
+            { path: "/posicionamiento-web/", title: "SEO y Google Ads", description: "Posicionamiento web para conectar con quienes buscan lo que ofrecés." },
+            { path: "/marketing-digital/", title: "Marketing digital", description: "Estrategia, contenido y campañas con objetivos claros." },
+          ].map((service) => (
+            <a
+              className="service-directory__item"
+              href={asset(service.path)}
+              key={service.path}
+            >
+
+              <span className="service-directory__copy">
+                <span className="service-directory__title">{service.title}</span>
+                <span className="service-directory__detail">{service.description}</span>
+              </span>
+
+            </a>
+          ))}
+        </nav>
+      </div>
+    </section>}
+
+    <LightGridFrame className="home-services-grid">
+    {(webComparison ? ["web-sin-subtitulo", "web-sin-subtitulo-2"] : ["web"]).map(id => <HomeWebStatement key={id} id={id} testCopy={testCopy} webComparison={webComparison} webEyebrow={webEyebrow} webLead={webLead} webPreview={webPreview} webTitleAccent={webTitleAccent} />)}
 
     <section className="ecommerce white-section shared-section-bg" id="tiendas">
       <div className="section-heading" data-reveal><p>ECOMMERCE ESTRATÉGICO</p><h2>¿Necesitás una tienda online para automatizar tus ventas?</h2><span><b>Automatizá tus ventas</b> con una <b>tienda diseñada para convertir</b>: estrategia, procesos simples y <b>tecnología que trabaja por vos.</b> Es escalable, segura y pensada para crecer con tu negocio.</span></div>
@@ -222,7 +192,7 @@ export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead,
     </section>
     </LightGridFrame>
 
-    <PortfolioDriftWall />
+    <PortfolioDriftWall staticGallery={lightweight} />
 
     <LightGridFrame className="home-closing-light-grid">
       <HomeTestimonials />

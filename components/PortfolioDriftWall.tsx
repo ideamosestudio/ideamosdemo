@@ -78,7 +78,7 @@ function withPreview(work: GalleryWork): GalleryWork {
   return { ...work, previewSrc: items.find(item => item.fullImage === asset(work.src))?.image };
 }
 
-export default function PortfolioDriftWall() {
+export default function PortfolioDriftWall({ staticGallery = false }: { staticGallery?: boolean } = {}) {
   const [lightbox, setLightbox] = useState<DriftWallItem | null>(null);
 
   useEffect(() => {
@@ -94,6 +94,11 @@ export default function PortfolioDriftWall() {
       <h2 id="portfolio-title">Proyectos que hablan por nosotros</h2>
       <span><b>Resultados reales</b> para marcas de distintos rubros:<br/>una selección de experiencias digitales creadas para vender más.</span>
     </header>
+    {staticGallery ? <div className="pdw-static-gallery">
+      {items.map(item => <button key={item.image} type="button" aria-label={`Ampliar ${item.title}`} onClick={() => setLightbox(item)}>
+        <img src={item.image} alt={item.title ?? ""} width={TILE_W} height={item.height} loading="lazy" decoding="async" />
+      </button>)}
+    </div> : <>
     <div className="drift-wall-stage pdw-desktop-only">
       <div className="drift-wall-vignette" aria-hidden="true" />
       <DriftWall
@@ -119,6 +124,7 @@ export default function PortfolioDriftWall() {
     <div className="pdw-mobile-only">
       <CasesGallery firstRow={mobileFirstRow.map(withPreview)} secondRow={mobileSecondRow.map(withPreview)} />
     </div>
+    </>}
     <div className="pdw-actions">
       <a className="cta-glow primary" href={WHATSAPP_URL}><span className="desktop-only">Solicitá asesoramiento</span><span className="mobile-only">Contactanos</span></a>
       <PortfolioLink button>Ver portfolio completo</PortfolioLink>

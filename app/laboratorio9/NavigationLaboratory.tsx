@@ -1,34 +1,33 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import ManagedBackgroundVideo from "../components/ManagedBackgroundVideo";
-import { HeroChrome, HeroLogoTrack } from "../../components/SharedHomeSections";
-import { observeVisibleActivity } from "../../lib/visible-activity";
+import { useEffect, useRef, useState } from "react";
+import HomeHero from "../../components/HomeHero";
+import { useLogo } from "../../components/SeasonalLogo";
 import styles from "./laboratorio9.module.css";
 
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
 const options = [
-  { key: "glass", name: "Cristal central", detail: "El menú flotante incorpora dos cápsulas opacas al empezar a bajar." },
-  { key: "unified", name: "Cápsula integral", detail: "Una barra de vidrio se recoge y adopta un fondo negro sólido." },
-  { key: "merge", name: "Tres islas", detail: "Logo, enlaces y acción se unen en una sola superficie." },
-  { key: "editorial", name: "Blanco editorial", detail: "El cristal oscuro se convierte en una cápsula marfil de tinta negra." },
-  { key: "graphite", name: "Grafito satinado", detail: "Una carcasa compacta con un reflejo metálico y relieve sutil." },
-  { key: "orange-edge", name: "Marco de luz", detail: "El borde gris adquiere un contorno naranja y la barra gana cuerpo." },
-  { key: "slim", name: "Centro fino", detail: "El menú central reduce su altura visual mientras conserva sus enlaces." },
-  { key: "dock", name: "Cápsula recogida", detail: "Los extremos se acercan al centro sobre una base flotante más estrecha." },
-  { key: "two-piece", name: "Dos módulos", detail: "La marca queda independiente y el botón se despega del menú al bajar." },
-  { key: "underline", name: "Línea deslizante", detail: "Un indicador naranja sigue la sección visible y el cursor." },
-  { key: "pearl-islands", name: "Islas perla", detail: "Las tres superficies se vuelven claras, separadas y contrastadas." },
-  { key: "symbol", name: "Iso compacto", detail: "El logotipo completo se recoge en el símbolo naranja de Ideamos." },
-  { key: "reverse", name: "Centro inverso", detail: "El menú blanco flotante cambia a grafito con el primer movimiento." },
-  { key: "adaptive", name: "Contraste adaptativo", detail: "La cápsula cambia entre tinta clara y oscura según la sección visible." },
-  { key: "frost", name: "Vidrio perla", detail: "La superficie translúcida clara se consolida sobre cualquier contenido." },
-  { key: "progress", name: "Lectura en progreso", detail: "Un trazo naranja indica el avance mientras el menú permanece accesible." },
-  { key: "copper", name: "Cobre oscuro", detail: "La barra adquiere un acabado bronce grafito y un borde cálido." },
-  { key: "asymmetric", name: "Navegación asimétrica", detail: "Los enlaces se reúnen hacia la acción y se recentran al bajar." },
-  { key: "concentrated", name: "Menú concentrado", detail: "La navegación completa se recoge en un menú desplegable compacto." },
-  { key: "action", name: "Acción independiente", detail: "El botón de asesoría se separa y mantiene su identidad naranja." },
+  { key: "black-glass", name: "Cristal negro", detail: "PillNav: cápsula central translúcida que se vuelve opaca al bajar." },
+  { key: "linear-frame", name: "Marco preciso", detail: "Una barra grafito de borde fino se compacta al hacer scroll." },
+  { key: "raycast-rail", name: "Rail de grafito", detail: "Una sola superficie oscura integra un indicador luminoso naranja." },
+  { key: "white-center", name: "Centro porcelana", detail: "El menú claro se transforma en una cápsula negra al bajar." },
+  { key: "floating-tabs", name: "Pestañas flotantes", detail: "El fondo del enlace activo se desplaza entre las pestañas." },
+  { key: "warm-rim", name: "Marco naranja", detail: "Un reflejo cálido recorre el borde de la barra compacta." },
+  { key: "two-layer", name: "Doble altura", detail: "Una base ancha oscura y un segundo nivel para los enlaces se unen." },
+  { key: "quiet-header", name: "Minimal flotante", detail: "La barra casi invisible adquiere una cápsula definida en el primer scroll." },
+  { key: "dock-tabs", name: "Dock de navegación", detail: "Enlaces con cápsulas individuales y una selección que se amplifica al pasar." },
+  { key: "silver-line", name: "Borde plateado", detail: "Metal cepillado sutil sobre negro con un acento blanco en la selección." },
+  { key: "left-rail", name: "Navegación lateral", detail: "El logo y las opciones se agrupan hacia la izquierda y se recentran al bajar." },
+  { key: "separate-cta", name: "Acción separada", detail: "La marca y las opciones forman una píldora; la asesoría se independiza." },
+  { key: "orange-slider", name: "Selector naranja", detail: "Un indicador de marca deslizante resalta el enlace activo." },
+  { key: "card-menu", name: "Card Nav", detail: "Al bajar, los enlaces se recogen en un menú desplegable con tarjetas." },
+  { key: "reading-line", name: "Progreso de lectura", detail: "La cápsula permanece en su posición y muestra el avance del scroll." },
+  { key: "inner-pill", name: "Cápsula dentro de cápsula", detail: "Una base sólida sostiene un menú interno y una acción blanca integrada." },
+  { key: "offset-rail", name: "Rail desplazado", detail: "El menú se sitúa a la derecha y se centra con una transición suave." },
+  { key: "outline-islands", name: "Islas delineadas", detail: "Tres contornos independientes se funden en una barra oscura." },
+  { key: "contrast-pill", name: "Contraste por sección", detail: "El menú central cambia de tinta según el fondo visible." },
+  { key: "bubble-menu", name: "Bubble Menu", detail: "Una cápsula de menú reúne los accesos con una apertura escalonada." },
 ] as const;
 
 const content = [
@@ -49,48 +48,17 @@ const modes = [
 type Mode = typeof modes[number]["value"];
 type Command = { mode: Mode };
 
-function Logo({ className }: { className?: string }) {
-  return <span className={`${styles.logo} ${className ?? ""}`} aria-hidden="true">
-    <img src={asset("/media/laboratorio4/ideamos-symbol.webp")} width="425" height="600" alt="" />
-    <span className={styles.wordmark} style={{ maskImage: `url(${asset("/logos/ideamos-wordmark-fill.svg")})` }} />
-  </span>;
+function Logo({ src, className }: { src: string; className?: string }) {
+  return <img className={`${styles.logo} ${className ?? ""}`} src={src} width="870" height="213" alt="Ideamos" loading="lazy" decoding="async" />;
 }
 
-function PreviewCover({ onContact }: { onContact: () => void }) {
-  const cover = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (!cover.current) return;
-    const element = cover.current;
-    return observeVisibleActivity(element, active => { element.dataset.coverActive = String(active); });
-  }, []);
-
-  return <section ref={cover} className={`${styles.demoSection} ${styles.demoHero}`} data-demo-section data-active-link={0} data-tone="dark" data-cover-active="false" style={{ "--hero-image": `url(${asset("/media/hero-poster.webp")})` } as CSSProperties}>
-    <ManagedBackgroundVideo className={styles.coverVideo} src={asset("/media/hero.mp4")} poster={asset("/media/hero-poster.webp")} />
-    <div className={styles.coverOverlay} aria-hidden="true" />
-    <HeroChrome />
-    <div className={styles.coverCenter}>
-      <p className={styles.coverEyebrow}><i aria-hidden="true" /> <span className={styles.desktopCopy}>DISEÑO WEB Y MARKETING DIGITAL</span><span className={styles.mobileCopy}>DISEÑO WEB Y MKT DIGITAL</span></p>
-      <h3 className={styles.coverTitle}>
-        <span className={styles.desktopCopy}>Experiencias digitales{" "}<br />que atraen clientes y ventas</span>
-        <span className={styles.mobileCopy}>Diseño web y{" "}<br />tiendas online{" "}<br />para <em>hacer crecer{" "}<br />tu negocio</em></span>
-      </h3>
-      <p className={styles.coverCopy}><span className={styles.desktopCopy}><b>Sitios web, tiendas online y marketing digital</b> para que tu empresa venda más y más fácil.</span><span className={styles.mobileCopy}>Combinamos diseño y estrategia para convertir visitas en consultas y ventas.</span></p>
-      <div className={styles.coverActions}>
-        <button className={styles.coverPrimary} type="button" onClick={onContact}><span className={styles.desktopCopy}>Quiero una asesoría sin cargo</span><span className={styles.mobileCopy}>Quiero una asesoría</span></button>
-        <button className={styles.coverSecondary} type="button" onClick={onContact}>Quiero contactar un experto</button>
-      </div>
-      <p className={styles.coverAssurance}>Sin cargo</p>
-      <div className={styles.coverClients}><HeroLogoTrack /></div>
-      <div className={styles.coverMobileWork} aria-hidden="true">
-        <img src={asset("/media/hero-concept-architecture.webp")} alt="" width="1000" height="667" loading="lazy" decoding="async" />
-        <img src={asset("/media/hero-concept-fashion.webp")} alt="" width="420" height="887" loading="lazy" decoding="async" />
-      </div>
-    </div>
-  </section>;
+function PreviewCover() {
+  return <div className={`home-page ${styles.originalHero}`} data-demo-section data-active-link={0} data-tone="dark">
+    <HomeHero preview />
+  </div>;
 }
 
-function Preview({ option, index, command }: { option: typeof options[number]; index: number; command: Command | null }) {
+function Preview({ option, index, command, logo }: { option: typeof options[number]; index: number; command: Command | null; logo: string }) {
   const viewport = useRef<HTMLDivElement>(null);
   const links = useRef<HTMLDivElement>(null);
   const indicator = useRef<HTMLSpanElement>(null);
@@ -110,7 +78,7 @@ function Preview({ option, index, command }: { option: typeof options[number]; i
     const next = { scrolled: top > 0, active: Number(current.dataset.activeLink), tone: current.dataset.tone ?? "dark" };
     setPosition(previous => previous.scrolled === next.scrolled && previous.active === next.active && previous.tone === next.tone ? previous : next);
     if (progress.current) progress.current.style.transform = `scaleX(${top / Math.max(1, view.scrollHeight - view.clientHeight)})`;
-    if (top === 0 && option.key === "concentrated" && view.clientWidth > 900) setMenuOpen(false);
+    if (top === 0 && (option.key === "card-menu" || option.key === "bubble-menu") && view.clientWidth > 900) setMenuOpen(false);
   }
 
   function moveTo(target: Mode | number, animate = true) {
@@ -164,7 +132,7 @@ function Preview({ option, index, command }: { option: typeof options[number]; i
       }}>
         <div className={styles.navFrame}>
           <nav className={styles.bar} aria-label={`Navegación de prueba: ${option.name}`}>
-            <button type="button" className={styles.brandButton} onClick={() => moveTo("top")} aria-label="Volver a portada"><Logo /></button>
+            <button type="button" className={styles.brandButton} onClick={() => moveTo("top")} aria-label="Volver a portada"><Logo src={logo} /></button>
             <div ref={links} className={styles.links} onPointerLeave={() => setHover(null)}>
               <span className={styles.indicator} ref={indicator} aria-hidden="true" />
               {content.map((item, itemIndex) => <button key={item.label} type="button" aria-label={item.label} aria-current={position.active === itemIndex ? "location" : undefined} onPointerEnter={event => { if (event.pointerType === "mouse") setHover(itemIndex); }} onFocus={() => setHover(itemIndex)} onBlur={() => setHover(null)} onClick={() => moveTo(itemIndex + 1)}><span className={styles.fullLabel}>{item.label}</span><span className={styles.shortLabel}>{item.short}</span></button>)}
@@ -177,7 +145,7 @@ function Preview({ option, index, command }: { option: typeof options[number]; i
             </div>
           </nav>
         </div>
-        <PreviewCover onContact={() => moveTo(content.length + 1)} />
+        <PreviewCover />
         {content.map((item, itemIndex) => <section key={item.label} className={styles.demoSection} data-demo-section data-active-link={itemIndex} data-tone={item.tone} onPointerDown={() => { if (menuOpen) setMenuOpen(false); }}>
           <div className={styles.demoCopy}><p className={styles.demoEyebrow}>{item.label.toUpperCase()}</p><h3>{item.title}</h3><p>{item.text}</p></div>
           <img className={styles.demoImage} src={asset(item.image)} alt="" loading="lazy" decoding="async" />
@@ -193,14 +161,15 @@ function Preview({ option, index, command }: { option: typeof options[number]; i
 
 export default function NavigationLaboratory() {
   const [command, setCommand] = useState<Command | null>(null);
+  const logo = useLogo();
   return <>
-    <header className={styles.masthead}><a className={styles.mastheadBrand} href={asset("/test2027/")} aria-label="Ideamos"><Logo /></a><a href={asset("/laboratorio8/")}>Laboratorio 8</a><a href={asset("/test2027/")}>Test 2027 <span className={styles.arrow} aria-hidden="true" /></a></header>
+    <header className={styles.masthead}><a className={styles.mastheadBrand} href={asset("/test2027/")} aria-label="Ideamos"><Logo src={logo} /></a><a href={asset("/laboratorio8/")}>Laboratorio 8</a><a href={asset("/test2027/")}>Test 2027 <span className={styles.arrow} aria-hidden="true" /></a></header>
     <div className={styles.lab}>
       <div className={styles.labIntro}>
       <header className={styles.intro}>
         <p className={styles.eyebrow}>Laboratorio 9 · Test 2027</p>
         <h1>Navegación flotante</h1>
-        <p>20 portadas de Ideamos a pantalla completa. Compará la navegación sobre el video de la home, o activá «Probar scroll» en cualquier portada para navegar dentro de ella.</p>
+        <p>20 navegaciones sobre la portada original de Ideamos. Alterná entre portada, primer scroll, fondo claro y fondo oscuro, o activá «Probar scroll».</p>
       </header>
       <div className={styles.compare}>
         <div><b>Comparar todas</b><span>Elegí el estado de las 20 barras a la vez.</span></div>
@@ -208,7 +177,7 @@ export default function NavigationLaboratory() {
       </div>
       <nav className={styles.index} aria-label="Ir a una propuesta">{options.map((option, index) => <a key={option.key} href={`#opcion-${index + 1}`} aria-label={`Opción ${number(index)}: ${option.name}`}>{number(index)}</a>)}</nav>
       </div>
-      <div className={styles.grid}>{options.map((option, index) => <Preview key={option.key} option={option} index={index} command={command} />)}</div>
+      <div className={styles.grid}>{options.map((option, index) => <Preview key={option.key} option={option} index={index} command={command} logo={logo} />)}</div>
       <nav className={styles.end} aria-label="Laboratorio"><a href="#inicio">Volver arriba</a><a href={asset("/test2027/")}>Volver a Test 2027</a></nav>
     </div>
   </>;
