@@ -13,9 +13,10 @@
   }
 
   #site-root .test2027-specular :is(.white-section, .home-testimonials, .home-advisory) :is(.cta-glow, .orange-cta, .site-cta, .portfolio-link, .contact-submit) {
-    background: linear-gradient(180deg, #303033, #1b1b1e) !important;
+    background: linear-gradient(160deg, #505155 0%, #36373b 24%, #1b1c20 63%, #303136 100%) !important;
+    border-color: #66676c !important;
     color: #f5f5f5 !important;
-    box-shadow: inset 0 1px 1px #ffffff18, 0 10px 24px -14px #0008 !important;
+    box-shadow: inset 0 1px 1px #ffffff30, inset 0 -1px 1px #ffffff12, 0 10px 24px -14px #0008 !important;
   }
 
   #site-root .test2027-specular :where(.nav-contact, .cta-glow, .orange-cta, .site-cta, .portfolio-link, .contact-submit):is(:hover, :focus-visible):not(:disabled, [aria-disabled=true]) {
@@ -25,9 +26,9 @@
   }
 
   #site-root .test2027-specular :is(.white-section, .home-testimonials, .home-advisory) :is(.cta-glow, .orange-cta, .site-cta, .portfolio-link, .contact-submit):is(:hover, :focus-visible):not(:disabled, [aria-disabled=true]) {
-    background: linear-gradient(90deg, #ff3d00 0%, #ff7a00 44%, #ea3e00 100%) !important;
-    color: #111 !important;
-    border-color: #ff7a31 !important;
+    background: linear-gradient(105deg, #b82d00 0%, #cc4800 45%, #a92b00 100%) !important;
+    color: #fff !important;
+    border-color: #d85b2a !important;
   }
 
   /* A warm metallic rim distinguishes the primary hero CTA. */
