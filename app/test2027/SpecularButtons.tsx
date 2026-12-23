@@ -67,7 +67,8 @@ export default function SpecularButtons() {
         light.press *= Math.exp(-dt * 5);
         const moving = Math.abs(difference) > .0002 || Math.abs(level - light.level) > .001 || light.press > .002;
         if (light.dirty || moving || width !== light.width || height !== light.height || previousSpot !== light.spot || previousLevel !== light.level || previousPress !== light.press) {
-          renderer!.draw(light.context, width, height, light.spot, light.level, disabled ? 0 : light.press);
+          const warmRim = light.element.matches(".hero-actions .cta-glow.primary");
+          renderer!.draw(light.context, width, height, light.spot, light.level, disabled ? 0 : light.press, warmRim);
           light.width = width;
           light.height = height;
           light.dirty = false;

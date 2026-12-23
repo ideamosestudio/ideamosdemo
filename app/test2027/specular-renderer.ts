@@ -14,6 +14,7 @@ uniform float uSpot;
 uniform vec2 uEntry;
 uniform float uIntensity;
 uniform vec2 uWindow;
+uniform float uWarmRim;
 out vec4 outColor;
 
 float roundedBox(vec2 p, vec2 b, float r) {
@@ -54,8 +55,11 @@ void main() {
   vec2 pool = (p - uEntry) / (uHalf.y * vec2(1.6, 1.1));
   float glow = streak * 0.2 * exp(-abs(d + width * 0.5) / (5.0 * uPx)) + inside * 0.08 * exp(-dot(pool, pool));
   float light = clamp((band * streak + glow * 1.4) * uIntensity, 0.0, 1.0);
-  vec4 base = vec4(vec3(0.32157), 1.0) * hair * 0.6;
-  outColor = vec4(1.0) * light + base * (1.0 - light);
+  vec3 rimColor = mix(vec3(0.32157), vec3(0.72, 0.31, 0.12), uWarmRim);
+  vec3 copperHighlight = mix(vec3(1.0, 0.48, 0.18), vec3(1.0, 0.88, 0.74), smoothstep(0.18, 0.85, light));
+  vec3 shineColor = mix(vec3(1.0), copperHighlight, uWarmRim);
+  vec4 base = vec4(rimColor, 1.0) * hair * 0.6;
+  outColor = vec4(shineColor, 1.0) * light + base * (1.0 - light);
 }`;
 
 export const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -134,9 +138,9 @@ export function createSpecularRenderer() {
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   gl.bindVertexArray(null);
-  const uniforms = Object.fromEntries(["uCenter", "uHalf", "uRadius", "uPx", "uSpot", "uEntry", "uIntensity", "uWindow"].map(name => [name, gl.getUniformLocation(program, name)]));
+  const uniforms = Object.fromEntries(["uCenter", "uHalf", "uRadius", "uPx", "uSpot", "uEntry", "uIntensity", "uWindow", "uWarmRim"].map(name => [name, gl.getUniformLocation(program, name)]));
 
-  function draw(context: CanvasRenderingContext2D, width: number, height: number, spot: number, level: number, press: number) {
+  function draw(context: CanvasRenderingContext2D, width: number, height: number, spot: number, level: number, press: number, warmRim: boolean) {
     const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
     const pixelWidth = Math.round((width + 48) * ratio), pixelHeight = Math.round((height + 48) * ratio);
     if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) { canvas.width = pixelWidth; canvas.height = pixelHeight; }
@@ -157,6 +161,7 @@ export function createSpecularRenderer() {
     gl!.uniform2f(uniforms.uEntry, x * pull * ratio, y * pull * ratio);
     gl!.uniform1f(uniforms.uIntensity, level + press * .8);
     gl!.uniform2f(uniforms.uWindow, 14 / 360 + press * .06, 40 / 360 + .0001);
+    gl!.uniform1f(uniforms.uWarmRim, warmRim ? 1 : 0);
     gl!.bindVertexArray(vao);
     gl!.drawArrays(gl!.TRIANGLES, 0, 3);
     context.clearRect(0, 0, pixelWidth, pixelHeight);

@@ -27,12 +27,16 @@
     background: linear-gradient(180deg, #414145, #232326) !important;
   }
 
-  /* Use Ideamos' primary CTA palette with the same interactive specular rim. */
+  /* A warm metallic rim distinguishes the primary hero CTA. */
   #site-root .test2027-specular .hero-actions .cta-glow.primary {
-    background: linear-gradient(var(--cta-angle), var(--cta-start) 0%, var(--cta-middle) var(--cta-midpoint), var(--cta-end) 100%) !important;
-    border-color: rgba(255, 139, 76, .72) !important;
-    box-shadow: var(--cta-shadow) !important;
-    transition: var(--cta-transition, --cta-start .22s ease, --cta-middle .22s ease, --cta-end .22s ease, --cta-midpoint .22s ease, --cta-angle .22s ease, box-shadow .25s ease, transform .25s cubic-bezier(.2,.8,.2,1)) !important;
+    background: #ffffff0a !important;
+    border-color: #b85829 !important;
+    box-shadow: inset 0 1px 1px #ffb98214, 0 10px 24px -14px #0007 !important;
+  }
+
+  #site-root .test2027-specular .hero-actions .cta-glow.primary:is(:hover, :focus-visible):not(:disabled, [aria-disabled=true]) {
+    background: #ffffff12 !important;
+    border-color: #e99256 !important;
   }
 
   #site-root .test2027-specular :where(.nav-contact, .cta-glow, .orange-cta, .site-cta, .portfolio-link, .contact-submit):focus-visible {
