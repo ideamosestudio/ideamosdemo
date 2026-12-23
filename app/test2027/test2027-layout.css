@@ -1,3 +1,8 @@
+#site-root .test2027-specular #web {
+  /* Let the rendered mockup blend with the shared light grid. */
+  z-index: auto;
+}
+
 #site-root .test2027-specular #web .module-base-copy__group + .module-base-copy__group {
   margin-top: 0 !important;
 }

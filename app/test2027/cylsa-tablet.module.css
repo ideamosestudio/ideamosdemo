@@ -2,101 +2,23 @@
   position: relative;
   display: grid;
   place-items: center;
-  perspective: 1450px;
   overflow: visible;
 }
 
-.lighting {
-  position: absolute;
-  inset: 4% -4% 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 58% 55%, #65728c24 0%, transparent 66%);
-}
+.stage[data-opaque="true"] { mix-blend-mode: multiply; }
 
-.lighting::before {
-  content: "";
-  position: absolute;
-  width: 85%;
-  height: 63%;
-  left: 54%;
-  top: 57%;
-  border-radius: 10%;
-  background: #252d453b;
-  filter: blur(25px);
-  transform: translate(-50%, -50%) rotate(-3deg);
-}
-
-.tablet {
-  --depth-step: clamp(.8px, .12vw, 1.5px);
-  position: relative;
-  width: min(96%, 720px);
+.preview {
+  width: min(109%, 820px);
   margin: 0;
-  border-radius: 3.8% / 5.6%;
-  transform: rotateX(6deg) rotateY(-21.5deg);
-  transform-style: preserve-3d;
-  animation: drift 11s ease-in-out infinite paused;
 }
 
-.tablet::before, .depth {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(145deg, #969ca4, #383b42 18%, #555960 36%, #15171b 65%, #4b5159);
-  pointer-events: none;
-}
-
-.tablet::before {
-  content: "";
-  transform: translateZ(calc(var(--depth-step) * -9));
-  box-shadow: 8px 18px 30px #14192645;
-}
-
-.depth { transform: translateZ(calc(var(--depth-step) * var(--layer-depth))); }
-
-.chassis {
-  position: relative;
-  border: 1px solid #666a70;
-  border-radius: inherit;
-  padding: clamp(7px, 1.05vw, 15px);
-  background: linear-gradient(150deg, #40444b, #111215 32%, #1a1c20 74%, #60656b);
-  box-shadow: inset 0 1px 2px #ffffff50, inset 0 -1px 2px #000d;
-}
-
-.screen {
-  position: relative;
-  overflow: hidden;
-  background: #070707;
-  border: 2px solid #070707;
-  border-radius: 2.2% / 3.4%;
-}
-
-.screen video {
+.preview video {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3024 / 1964;
-  object-fit: contain;
-}
-
-.glare {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(126deg, #ffffff12, transparent 33%, transparent 78%, #ffffff08);
-}
-
-.stage[data-active="true"] .tablet { animation-play-state: running; }
-
-@keyframes drift {
-  0%, 100% { transform: rotateX(6deg) rotateY(-21.5deg); }
-  50% { transform: rotateX(3deg) rotateY(-18deg); }
+  aspect-ratio: 1120 / 720;
 }
 
 @media (max-width: 700px) {
-  .tablet { width: 92%; }
-  .lighting::before { filter: blur(16px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tablet { animation: none; }
+  .preview { width: 100%; }
 }
