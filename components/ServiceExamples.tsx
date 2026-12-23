@@ -17,11 +17,11 @@ const examples = {
 export default function ServiceExamples({kind}:{kind:keyof typeof examples}) {
   const shop = kind === "shop";
   const plan = planPrices[shop ? 2 : 1];
-  return <section className={s.examples} id="ejemplos" aria-labelledby="examples-heading">
-    <header className="service-heading">
+  return <section className={`${s.examples}${shop ? ` ${s.shopExamples}` : ""}`} id="ejemplos" aria-labelledby="examples-heading">
+    <header className={shop ? "service-heading shops-heading" : "service-heading"}>
       <p>CASOS DE ÉXITO</p>
       <h2 id="examples-heading">{shop ? "Tiendas online de nuestros clientes" : "Sitios web para empresas argentinas"}</h2>
-      <h3>{shop ? "Proyectos reales que muestran cómo presentamos productos y facilitamos la compra online" : "Proyectos reales que muestran cómo presentar productos y facilitar pedidos de presupuesto"}</h3>
+      {shop ? <span>Proyectos reales que muestran cómo presentamos productos y facilitamos la compra online</span> : <h3>Proyectos reales que muestran cómo presentar productos y facilitar pedidos de presupuesto</h3>}
     </header>
     {examples[kind].map(([slug, image, name, text]) =>
       <a className={s.example} key={slug} href={base+"/casos-de-exito/"+slug+"/"}>
@@ -29,17 +29,6 @@ export default function ServiceExamples({kind}:{kind:keyof typeof examples}) {
         <h3>{name}</h3><p>{text}</p>
       </a>
     )}
-    {shop && <>
-      <div><details>
-        <summary style={{cursor:"pointer",fontWeight:700,paddingBlock:14}}>Compará cómo se compra y cómo se administra</summary>
-        <p><b>Catálogo con consulta.</b> El cliente elige una referencia y envía la cantidad. Ventas revisa disponibilidad y prepara la oferta.</p>
-        <p><b>Tienda con cobro.</b> El cliente elige variante, entrega y medio de pago. Tu equipo confirma el pago y prepara el despacho.</p>
-        <a className="site-cta site-cta-outline" href={base+"/desarrollo-tiendas-woocommerce/?demo=tienda"}>Probar el carrito y ver el pedido en administración</a>
-      </details></div>
-      <div>
-        <a className="site-cta site-cta-outline" href={base+"/casos-de-exito/"}>Ver todos los casos de éxito</a>
-      </div>
-    </>}
     <div className={s.nextSteps}>
       <article>
         <h3>{shop ? "¿Vendés por talle o color?" : "¿Ya tenés una web?"}</h3>

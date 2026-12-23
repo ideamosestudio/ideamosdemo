@@ -4,7 +4,8 @@ import test from "node:test";
 
 test("route CSS stays within the optimized uncompressed size budgets", async () => {
   const out = new URL("../out/", import.meta.url);
-  const budgets = { "": 256000, "blog/": 247000, "contacto/": 253000, "portfolio/": 284000, "tiendas-online/": 259000 };
+  // Tiendas Online includes the shared, contrast-aware chapter transition.
+  const budgets = { "": 256000, "blog/": 247000, "contacto/": 253000, "portfolio/": 284000, "tiendas-online/": 265000 };
   for (const [route, budget] of Object.entries(budgets)) {
     const html = await readFile(new URL(route + "index.html", out), "utf8");
     const links = html.match(/<link\b[^>]*>/g) ?? [];

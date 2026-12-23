@@ -5,6 +5,9 @@ import PageStructuredData from "../../components/PageStructuredData";
 import { createPageMetadata } from "../../lib/seo";
 import cover from "../navigation-cover.module.css";
 import NavigationHeroRules from "../../components/NavigationHeroRules";
+import PortfolioDriftWall from "../../components/PortfolioDriftWall";
+import CompactOrbitalSection from "../test2027/CompactOrbitalSection";
+import SectionThemeTransition from "../../components/SectionThemeTransition";
 
 export const metadata = createPageMetadata({
   title: "Diseño web profesional para empresas | Ideamos",
@@ -39,11 +42,17 @@ const page: ServicePage = {
 };
 export default function Page(){ return <>
   <NavigationHeroRules/>
+  <SectionThemeTransition page="web" />
   <PageStructuredData
     name="Diseño web profesional"
     description="Diseñamos sitios para empresas en Argentina con páginas de servicios, catálogos y formularios de presupuesto."
     path="/diseno-web-autoadministrable/"
     serviceType="Diseño y desarrollo web"
   />
-  <InternalPage page={page} coverClassName={cover.navigationPage}/>
+  <InternalPage
+    page={page}
+    coverClassName={cover.navigationPage}
+    afterHero={<CompactOrbitalSection />}
+    beforeTestimonials={<PortfolioDriftWall />}
+  />
 </>; }

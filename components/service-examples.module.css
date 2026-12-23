@@ -8,6 +8,10 @@
 .examples a{color:white;text-decoration:none}
 .example img{width:100%;height:auto;display:block}
 .examples a:hover,.example:hover h3{color:#ff8845}
+.shopExamples>header>p{max-width:none;width:100%;margin-inline:auto;text-align:center}
+.shopExamples>header>span{color:#ddd}
+.shopExamples>.example{text-align:center}
+.shopExamples>.example>p{margin-inline:auto}
 .examples>.nextSteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:32px}
 .nextSteps article{display:flex;align-items:center;flex-direction:column;gap:12px}
 .nextSteps h3{margin:0}.nextSteps a{margin-top:auto}

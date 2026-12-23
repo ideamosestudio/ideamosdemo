@@ -17,6 +17,17 @@
 .shops-intro-copy h3 span{display:block;white-space:nowrap}
 .shops-intro-copy h4{margin:28px 0;font-size:21px;font-weight:400}
 .shops-intro-copy p{max-width:610px;margin:0 0 34px;color:#333;font-size:15px;line-height:1.75}
+#site-root .shops-page .shops-intro-copy>p b{font-family:"Roboto",Arial,sans-serif!important;font-weight:700!important}
+#site-root .shops-page #ejemplos .shops-heading{margin:0 auto!important}
+#site-root .shops-page #ejemplos .shops-heading>span{color:#ddd!important}
+@media(min-width:901px){
+  #site-root .shops-page .shops-intro-copy>p{width:70%;max-width:427px!important}
+  #site-root .shops-page .shops-happy{width:auto!important;max-width:100%}
+  #site-root .shops-page .shops-happy-label{white-space:normal}
+}
+@media(max-width:700px){
+  #site-root .shops-page .shops-happy-label{white-space:normal;text-align:center}
+}
 .shops-laptop-visual{display:flex;align-items:center;justify-content:center;min-width:0}
 .shops-laptop-visual img{display:block;width:100%;max-width:900px;height:auto;filter:drop-shadow(0 28px 26px rgba(0,0,0,.28))}
 .shops-red-cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-width:330px;padding:20px 30px;color:#fff;background:linear-gradient(100deg,#ff1000,#9d0000);border-radius:999px;box-shadow:0 18px 30px rgba(175,0,0,.25);font-size:12px;font-weight:800;letter-spacing:.05em;transition:transform .25s ease,letter-spacing .25s ease}

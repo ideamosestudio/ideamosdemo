@@ -10,6 +10,38 @@
   transform: none !important;
 }
 
+#site-root .test2027-specular [data-reveal]:has([data-word-reveal]) {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Preserve the original word spacing, emphasis and line breaks. */
+#site-root#site-root .test2027-specular [data-scroll-word] {
+  display: inline-block !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  color: inherit !important;
+  white-space: nowrap !important;
+  background: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #site-root#site-root .test2027-specular [data-scroll-piece] {
+    opacity: var(--word-opacity, 1) !important;
+    filter: var(--word-filter, none) !important;
+  }
+  #site-root#site-root .test2027-specular a:focus-visible [data-scroll-piece] {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   #site-root .home-page.test2027-specular [data-text-reveal="pending"]:not(:focus-within) {
     opacity: 0 !important;

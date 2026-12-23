@@ -22,14 +22,14 @@ test("cada ejemplo comercial lleva a un caso del directorio visible y estructura
 test("los módulos de casos presentan eyebrow, título y bajada antes de sus proyectos y CTA", async () => {
   for (const route of ["diseno-web-autoadministrable/", "tiendas-online/"]) {
     const section = (await page(route)).split('id="ejemplos"')[1].split("</section>")[0];
-    const heading = section.match(/<header class="service-heading">([\s\S]*?)<\/header>/)?.[1];
+    const heading = section.match(/<header class="service-heading(?: shops-heading)?">([\s\S]*?)<\/header>/)?.[1];
     assert.ok(heading, route);
-    assert.match(heading, /<p>CASOS DE ÉXITO<\/p><h2 id="examples-heading">[^<]+<\/h2><h3>[^<]+<\/h3>/);
+    assert.match(heading, /<p>CASOS DE ÉXITO<\/p><h2 id="examples-heading">[^<]+<\/h2><(h3|span)>[^<]+<\/\1>/);
     assert.doesNotMatch(heading, /<a\b/);
-    const cta = section.match(/<a class="site-cta site-cta-outline" href="[^"\s]*\/casos-de-exito\/">Ver todos los casos de éxito<\/a>/);
     if (route === "tiendas-online/") {
-      assert.ok(cta, route);
-      assert.ok(cta.index > section.lastIndexOf("<img "), route);
+      assert.doesNotMatch(section, /<details\b|Compará cómo se compra|Ver todos los casos de éxito/);
+      assert.match(section, /Evaluar una tienda WooCommerce/);
+      assert.match(section, /Consultar por este plan/);
     } else {
       assert.doesNotMatch(section, /Ver todos los casos de éxito/);
       assert.doesNotMatch(section, /<details\b|Cómo coordinamos el proyecto con tu equipo/);

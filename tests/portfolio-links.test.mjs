@@ -31,7 +31,6 @@ test("la home ofrece el portfolio junto al contacto principal, sin duplicarlo", 
 test("los servicios enlazan el portfolio junto a sus ejemplos, sin depender de JavaScript", async () => {
   for (const [slug, label, context] of [
     ["diseno-web-autoadministrable", "Ver proyectos de diseño web", "Sitio web Xtreme desarrollado por Ideamos"],
-    ["tiendas-online", "Ver proyectos de tiendas online", "Tienda online de anteojos desarrollada por Ideamos"],
   ]) {
     const html = await readPage(slug);
     const link = html.match(/<a class="portfolio-link"[^>]*>[\s\S]*?<\/a>/)?.[0];
@@ -41,6 +40,12 @@ test("los servicios enlazan el portfolio junto a sus ejemplos, sin depender de J
     assert.doesNotMatch(link, /target=|nofollow|onclick=/i);
     assert.ok(html.includes(context));
   }
+  const shop = await readPage("tiendas-online");
+  const catalog = shop.match(/<div class="shops-intro-copy">([\s\S]*?)<div class="shops-laptop-visual">/)?.[1];
+  assert.ok(catalog);
+  assert.equal((catalog.match(/<a\s/g) ?? []).length, 1);
+  assert.match(catalog, /QUIERO AGENDAR UNA ASESORÍA/);
+  assert.doesNotMatch(catalog, /Ver proyectos de tiendas online/);
   assert.ok((await readFile(new URL("portfolio/index.html", out), "utf8")).includes('rel="canonical" href="https://ideamos.com.ar/portfolio/"'));
 });
 

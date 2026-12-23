@@ -9,11 +9,10 @@ import GravedadPhone from "./GravedadPhone";
 import SpecularButtons from "./SpecularButtons";
 import TerracottaAccent from "./TerracottaAccent";
 import TestTextReveal from "./TestTextReveal";
-import TestThemeTransition from "./TestThemeTransition";
+import SectionThemeTransition from "../../components/SectionThemeTransition";
 import "./specular-buttons.css";
 import "./test2027-layout.css";
 import "./test2027-text-reveal.css";
-import "./test2027-theme-transition.css";
 
 export const metadata: Metadata = {
   ...createPageMetadata({
@@ -28,7 +27,7 @@ export default function Test2027Page() {
   return <>
     <SpecularButtons />
     <TestTextReveal />
-    <TestThemeTransition />
+    <SectionThemeTransition page="test2027" />
     <HomePage previewModule={<><CompactOrbitalSection /><ServiceBentoSection /></>} webEyebrow={<CircularIdentity />} webLead={<>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas</b>.</>} webPreview={<CylsaTablet />} webComparison webTitleAccent={<TerracottaAccent />} shopPreview={<GravedadPhone />} previewClassName="test2027-specular" />
   </>;
 }

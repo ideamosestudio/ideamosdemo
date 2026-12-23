@@ -1,0 +1,126 @@
+/* One canvas behind the opted-in content chapters. The footer keeps its own
+   opaque background and is never a chapter of the transition. */
+#site-root main[data-surface-ready] {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  --surface-edge: #0b0b0b;
+  --surface-divider: #ffffff1a;
+}
+
+#site-root main[data-surface-ready]::before,
+#site-root main[data-surface-ready]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #f2f4fc;
+}
+
+#site-root main[data-surface-ready]::after { background: #0b0b0b; opacity: 1; }
+#site-root main[data-surface-tone="light"]::after { opacity: 0; }
+#site-root main[data-surface-motion="smooth"]::after {
+  transition: opacity .64s cubic-bezier(.36, .33, 0, 1);
+}
+
+#site-root main[data-surface-ink="light"] {
+  --surface-edge: #f2f4fc;
+  --surface-divider: #00000016;
+}
+
+#site-root#site-root main[data-surface-ready] :is([data-surface-chapter], .light-grid-frame, .home-logo-marquee) {
+  background-color: transparent !important;
+}
+
+#site-root#site-root main[data-surface-ready] [data-surface-chapter] { border-block-color: var(--surface-divider) !important; }
+#site-root main[data-surface-ink="dark"] .light-grid-frame__border { border-color: #ffffff1a; }
+#site-root main[data-surface-ink="dark"] .light-grid-frame__node {
+  background: #161616;
+  border-color: #ffffff38;
+  box-shadow: 0 0 0 2px #0b0b0b;
+}
+
+/* Keep the orange ambience in the technology scene translucent. */
+#site-root#site-root main[data-surface-ready] #soluciones-digitales {
+  background-image: radial-gradient(ellipse at 75% 50%, #82271940, transparent 65%) !important;
+}
+
+/* Test 2027's two successive dark chapters get distinct graphite shades.
+   The translucent tint still lets the shared black/white surface fade below it. */
+#site-root .test2027-specular[data-surface-ready] #soluciones-digitales-bento {
+  background-image: repeating-linear-gradient(135deg, #ffffff05 0 1px, transparent 1px 10px), linear-gradient(#8792ac18, #8792ac18) !important;
+  border-top: 1px solid #ffffff1a;
+}
+
+#site-root main[data-surface-ready] .drift-wall-vignette {
+  background: radial-gradient(ellipse 82% 78% at 50% 50%, transparent 52%, var(--surface-edge) 100%);
+}
+
+/* The short client-logo strip follows the surrounding chapter rather than
+   initiating a second, momentary color change. */
+#site-root main[data-surface-ready] .home-logo-marquee::before { background: linear-gradient(90deg, var(--surface-edge), transparent); }
+#site-root main[data-surface-ready] .home-logo-marquee::after { background: linear-gradient(270deg, var(--surface-edge), transparent); }
+#site-root main[data-surface-ink="light"] .home-logo-marquee img { filter: brightness(0); }
+
+/* The contrast follows the actual animated surface, including transitions
+   reversed midway through a scroll. Image cards and controls keep their own colors. */
+#site-root#site-root main[data-surface-ink="dark"] [data-surface-chapter="light"]
+  :is(.statement-copyblock, .section-heading, .shop-column article, .google-content, .home-testimonials__copy, .human-copy,
+      .shops-heading, .shops-intro-copy, .shops-ecommerce-layout article, .service-heading, .design-problems-list article)
+  :is(h2, h3, h4, p, span, b, em, strong, small, .service-copy):not(:is(a *, button *, [data-terracotta-accent])) {
+  color: #f5f5f5 !important;
+}
+
+#site-root#site-root#site-root main[data-surface-ink="dark"] [data-surface-chapter="light"] :is(
+  .section-heading > p:first-child, .google-content > p:first-child, .home-testimonials__copy > p:first-child,
+  .human-copy > p:first-child, .shops-heading > p:first-child, .happy-clients-label, .service-heading > p:first-child
+) { color: #ff9154 !important; }
+#site-root main[data-surface-ink="dark"] [data-terracotta-accent] { -webkit-text-fill-color: #ff995d; }
+#site-root#site-root main[data-surface-ink="dark"] .home-testimonials__rating { color: #f5f5f5 !important; }
+#site-root main[data-surface-ink="dark"] :is(.design-problems-list article, .shops-ecommerce-layout article) { border-color: #ffffff26; }
+
+#site-root#site-root main[data-surface-ink="light"] [data-surface-chapter="dark"] :is(
+  .pdw-heading h2, .pdw-heading span, .pdw-heading b,
+  .service-heading h2, .service-heading h3, .shops-benefits-lead,
+  .service-benefits-grid article h3, .service-benefits-grid article p,
+  .service-faq__intro h2, .service-faq__description, .service-faq__help > p,
+  .service-faq__resource-toggle > summary
+) { color: #151515 !important; }
+
+#site-root#site-root main[data-surface-ink="light"] #ejemplos :is(h3, p, header > span) { color: #252525 !important; }
+#site-root#site-root main[data-surface-ink="light"] [data-surface-chapter="dark"] :is(
+  .pdw-heading > p, .service-heading > p:first-child, .service-faq__eyebrow
+) { color: #a63805 !important; }
+
+#site-root#site-root main[data-surface-ink="light"] .service-benefits-grid article {
+  border-color: #00000020;
+  background: linear-gradient(135deg, #00000008, #00000002) !important;
+}
+
+#site-root main[data-surface-ink="light"] #soluciones-digitales :is(h2, [class*="description"], [data-node] span) { color: #151515; }
+#site-root main[data-surface-ink="light"] #soluciones-digitales [class*="eyebrow"] { color: #a63805; }
+
+/* Filled and outlined actions must retain contrast against either canvas. */
+@layer ideamos-cta {
+  #site-root main[data-surface-ink="dark"] [data-surface-chapter="light"] :is(.portfolio-link, .cta-glow.secondary, .home-testimonials__site, .site-cta-outline) {
+    color: #fff !important;
+  }
+
+  #site-root main[data-surface-ink="light"] [data-surface-chapter="dark"] :is(.cta-glow, .portfolio-link, .site-cta, .orange-cta) {
+    background: linear-gradient(160deg, #505155 0%, #36373b 24%, #1b1c20 63%, #303136 100%) !important;
+    border-color: #66676c !important;
+    color: #f5f5f5 !important;
+    box-shadow: inset 0 1px 1px #ffffff30, 0 10px 24px -14px #0008 !important;
+  }
+
+  #site-root main[data-surface-ink="light"] [data-surface-chapter="dark"] :is(.cta-glow, .portfolio-link, .site-cta, .orange-cta):is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"]) {
+    background: linear-gradient(105deg, #b82d00 0%, #cc4800 45%, #a92b00 100%) !important;
+    color: #fff !important;
+    border-color: #d85b2a !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #site-root main[data-surface-ready]::after { transition: none; }
+}

@@ -36,8 +36,8 @@ export default function ServiceGuide({ service, topics }: { service: ServiceGuid
           <p className="service-faq__description">{guide.intro}</p>
           {topics}
           <div className="service-faq__help">
-            <p>¿Tenés otra pregunta?</p>
-            <a className={`service-faq__contact site-cta site-cta-outline${service === "industrial" ? " site-cta-outline-light" : ""}`} href={service === "web" ? WHATSAPP_URL : href("/contacto/")}>{service === "web" ? "Chateá con un experto" : "Hablemos"}</a>
+            {service !== "shop" && <p>¿Tenés otra pregunta?</p>}
+            <a className={`service-faq__contact site-cta site-cta-outline${service === "industrial" ? " site-cta-outline-light" : ""}`} href={service === "web" ? WHATSAPP_URL : href("/contacto/")}>{service === "web" ? "Chateá con un experto" : service === "shop" ? "Agendá una charla" : "Hablemos"}</a>
           </div>
         </header>
         <div className="service-faq__questions" id="preguntas-frecuentes">

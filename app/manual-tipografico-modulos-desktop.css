@@ -9,7 +9,7 @@
   /* Ritmo entre eyebrow y titulo. */
   #site-root .home-page .ecommerce .section-heading>p,
   #site-root .home-page .google-content>p:first-child,
-  #site-root .home-page .pdw-section .pdw-heading>p,
+  #site-root :is(.home-page,.design-web-page) .pdw-section .pdw-heading>p,
   #site-root .home-page .home-advisory .human-copy>p{
     margin:0 0 24px!important;
   }
@@ -22,7 +22,7 @@
   #site-root .home-page .statement h2,
   #site-root .home-page .ecommerce .section-heading h2,
   #site-root .home-page .google-content h2,
-  #site-root .home-page .pdw-section .pdw-heading h2,
+  #site-root :is(.home-page,.design-web-page) .pdw-section .pdw-heading h2,
   #site-root .home-page .home-advisory .human-copy h2{
     margin:0 0 20px!important;
     font-family:"Gilroy ExtraBold",Arial,sans-serif!important;
@@ -50,7 +50,7 @@
   #site-root .home-page .statement .statement-copy,
   #site-root .home-page .ecommerce .section-heading>span,
   #site-root .home-page .google-content .body-copy,
-  #site-root .home-page .pdw-section .pdw-heading>span,
+  #site-root :is(.home-page,.design-web-page) .pdw-section .pdw-heading>span,
   #site-root .home-page .home-advisory .human-copy>span{
     margin:0!important;
     font-family:"Roboto",Arial,sans-serif!important;
@@ -75,11 +75,11 @@
     font-weight:700!important;
   }
 
-  #site-root .home-page .pdw-section .pdw-heading>span{
+  #site-root :is(.home-page,.design-web-page) .pdw-section .pdw-heading>span{
     color:#c7cad2!important;
   }
 
-  #site-root .home-page .pdw-section .pdw-heading>span b{
+  #site-root :is(.home-page,.design-web-page) .pdw-section .pdw-heading>span b{
     color:#fff!important;
     font-weight:700!important;
   }
@@ -102,17 +102,17 @@
 
   /* Los encabezados centrados conservan el auto horizontal del contenedor. */
   #site-root .home-page .ecommerce .section-heading h2,
-  #site-root .home-page .pdw-section .pdw-heading h2{
+  #site-root :is(.home-page,.design-web-page) .pdw-section .pdw-heading h2{
     margin:0 auto 20px!important;
   }
 
   #site-root .home-page .ecommerce .section-heading>span,
-  #site-root .home-page .pdw-section .pdw-heading>span{
+  #site-root :is(.home-page,.design-web-page) .pdw-section .pdw-heading>span{
     margin:0 auto!important;
     text-align:center!important;
   }
 
-  #site-root .home-page .pdw-section .pdw-heading{
+  #site-root :is(.home-page,.design-web-page) .pdw-section .pdw-heading{
     width:min(1050px,86vw)!important;
     margin-right:auto!important;
     margin-left:auto!important;
@@ -265,7 +265,7 @@
    * exactamente el mismo eje horizontal que el titulo.
    */
   #site-root .home-page .ecommerce .section-heading,
-  #site-root .home-page .pdw-section .pdw-heading,
+  #site-root :is(.home-page,.design-web-page) .pdw-section .pdw-heading,
   #site-root .internal-page .design-problems .service-heading,
   #site-root .marketing-page .md-section>header,
   #site-root .posicionamiento-page .pw-intro,
@@ -277,7 +277,7 @@
   }
 
   #site-root .home-page .ecommerce .section-heading h2,
-  #site-root .home-page .pdw-section .pdw-heading h2,
+  #site-root :is(.home-page,.design-web-page) .pdw-section .pdw-heading h2,
   #site-root .internal-page .design-problems .service-heading h2,
   #site-root .marketing-page .md-section>header h2,
   #site-root .posicionamiento-page .pw-intro h2,
@@ -289,7 +289,7 @@
   }
 
   #site-root .home-page .ecommerce .section-heading>span,
-  #site-root .home-page .pdw-section .pdw-heading>span,
+  #site-root :is(.home-page,.design-web-page) .pdw-section .pdw-heading>span,
   #site-root .internal-page .design-problems .service-heading>h3,
   #site-root .marketing-page .md-section>header>span,
   #site-root .posicionamiento-page .pw-intro>span,
@@ -457,7 +457,7 @@
     align-self:stretch;
   }
 
-  #site-root .home-page .pdw-heading>span{
+  #site-root :is(.home-page,.design-web-page) .pdw-heading>span{
     width:min(1050px,86vw)!important;
   }
 }

@@ -9,7 +9,6 @@ import { DarkGridBackground, HeroChrome, HomeAdvisorySection, HomeClosingSection
 import HomeTestimonials from "./HomeTestimonials";
 import LightGridFrame from "./LightGridFrame";
 import SiteHeader from "./SiteHeader";
-import PortfolioLink from "./PortfolioLink";
 import { WHATSAPP_URL } from "../lib/whatsapp";
 
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
@@ -71,17 +70,16 @@ export default function ShopPage({ coverClassName = "" }: { coverClassName?: str
       </header>
       <div className="shops-intro-layout">
         <div className="shops-intro-copy">
-          <div className="shops-happy" aria-label="Más de 2000 clientes felices">
+          <div className="shops-happy" aria-label="Más de 2.000 clientes felices">
             <span className="shops-happy-avatars" aria-hidden="true">
               {["003", "002", "001"].map((name) => <img key={name} src={asset(`/media/client-${name}.webp`)} alt="" width="326" height="322" loading="lazy" decoding="async" />)}
             </span>
-            <span className="shops-happy-label">MÁS DE 2000 CLIENTES FELICES</span>
+            <span className="shops-happy-label happy-clients-label">MÁS DE 2.000 CLIENTES FELICES</span>
           </div>
           <h3><span>Del catálogo</span><span>al primer pedido</span></h3>
           <h4><b>El costo de envío</b> también cuenta</h4>
-          <p>Si vendés calzado, tu cliente necesita elegir talle, confirmar stock y saber cuánto cuesta el envío antes de pagar. Definimos esas opciones con vos y probamos qué pasa cuando se agota una variante o el domicilio queda fuera de tu zona de reparto.</p>
+          <p>Si vendés calzado, tu cliente necesita <b>elegir talle, confirmar stock</b> y saber <b>cuánto cuesta el envío</b> antes de pagar. Definimos esas opciones con vos y probamos qué pasa cuando <b>se agota una variante</b> o el domicilio queda <b>fuera de tu zona de reparto</b>.</p>
           <a className="orange-cta shops-red-cta" href={WHATSAPP_URL}>QUIERO AGENDAR UNA ASESORÍA</a>
-          <PortfolioLink>Ver proyectos de tiendas online</PortfolioLink>
         </div>
         <div className="shops-laptop-visual">
           <img src={asset("/media/sunglasses.webp")} alt="Tienda online de anteojos desarrollada por Ideamos" width="1200" height="920" loading="lazy" decoding="async" />

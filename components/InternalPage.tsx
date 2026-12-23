@@ -59,7 +59,12 @@ function Actions({ secondary, primaryLabel = "Quiero una asesoría sin cargo" }:
   </div>;
 }
 
-export default function InternalPage({ page, coverClassName = "" }: { page: ServicePage; coverClassName?: string }) {
+export default function InternalPage({ page, coverClassName = "", afterHero, beforeTestimonials }: {
+  page: ServicePage;
+  coverClassName?: string;
+  afterHero?: ReactNode;
+  beforeTestimonials?: ReactNode;
+}) {
   const [wildeFrame, setWildeFrame] = useState(0);
   const sections = page.sections ?? [
     { eyebrow: "ESTRATEGIA + DISEÑO + TECNOLOGÍA", title: page.sectionTitle ?? "", paragraphs: [page.sectionCopy ?? ""], items: page.items?.map(([title, copy]) => ({ title, copy })) },
@@ -129,6 +134,7 @@ export default function InternalPage({ page, coverClassName = "" }: { page: Serv
       </div>
     </section>
 
+    {afterHero}
     <LightGridFrame className="internal-light-grid">
     {sections.map((section, sectionIndex) => {
       if (section.visual === "human") {
@@ -210,8 +216,9 @@ export default function InternalPage({ page, coverClassName = "" }: { page: Serv
           {(section.contact || section.actions) && <Actions />}
         </section>;
     })}
-    {page.homeTestimonials && <HomeTestimonials />}
     </LightGridFrame>
+    {beforeTestimonials}
+    {page.homeTestimonials && <LightGridFrame className="internal-light-grid"><HomeTestimonials /></LightGridFrame>}
     {page.guide==="web" && <ServiceExamples kind="web" />}
     {page.guide && <ServiceGuide service={page.guide} />}
     <HomeClosingSections darkGrid />

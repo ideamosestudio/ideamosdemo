@@ -1,19 +1,41 @@
 "use client";
 
 import { useEffect } from "react";
+import "./SectionThemeTransition.css";
 
-export default function TestThemeTransition() {
+type Page = "test2027" | "shop" | "web";
+
+const sections = {
+  test2027: {
+    root: ".test2027-specular",
+    light: ".statement, .ecommerce, .google-scene, .home-testimonials, .home-advisory",
+    dark: "#soluciones-digitales, #soluciones-digitales-bento, #portfolio",
+  },
+  shop: {
+    root: ".shops-page",
+    light: ".shops-intro, .shops-ecommerce, .home-testimonials, .home-advisory",
+    dark: ".service-benefits, #ejemplos, .service-faq",
+  },
+  web: {
+    root: ".design-web-page",
+    light: ".service-xtreme, .design-problems, .home-testimonials, .home-advisory",
+    dark: "#soluciones-digitales, .service-showcase-video, .service-benefits, #portfolio, #ejemplos, .service-faq",
+  },
+} as const;
+
+export default function SectionThemeTransition({ page }: { page: Page }) {
   useEffect(() => {
-    const root = document.querySelector<HTMLElement>(".test2027-specular");
+    const config = sections[page];
+    const root = document.querySelector<HTMLElement>(config.root);
     if (!root) return;
 
-    const chapters = [
-      { selector: "#soluciones-digitales-bento", tone: "dark" },
-      { selector: ".home-services-grid", tone: "light" },
-      { selector: "#portfolio", tone: "dark" },
-      { selector: ".home-closing-light-grid", tone: "light" },
-      { selector: ".editorial-footer", tone: "dark" },
-    ].map(chapter => ({ ...chapter, element: root.querySelector<HTMLElement>(chapter.selector) }));
+    // Only content chapters participate. The footer and contact form own
+    // their permanently dark surface, even when the adjacent chapter is light.
+    const chapters = Array.from(root.querySelectorAll<HTMLElement>(`${config.light}, ${config.dark}`), element => {
+      const tone = element.matches(config.dark) ? "dark" : "light";
+      element.dataset.surfaceChapter = tone;
+      return { element, tone };
+    });
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let scrollFrame = 0;
@@ -72,12 +94,13 @@ export default function TestThemeTransition() {
       window.removeEventListener("resize", reset);
       window.removeEventListener("pageshow", reset);
       reduced.removeEventListener("change", reset);
+      chapters.forEach(({ element }) => delete element.dataset.surfaceChapter);
       delete root.dataset.surfaceReady;
       delete root.dataset.surfaceTone;
       delete root.dataset.surfaceInk;
       delete root.dataset.surfaceMotion;
     };
-  }, []);
+  }, [page]);
 
   return null;
 }
