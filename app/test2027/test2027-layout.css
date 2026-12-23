@@ -1,13 +1,20 @@
-#site-root .test2027-specular :is(#web, #web-sin-subtitulo) {
+#site-root .test2027-specular :is(#web-sin-subtitulo, #web-sin-subtitulo-2) {
   /* Let the rendered mockup blend with the shared light grid. */
   z-index: auto;
 }
 
-#site-root .test2027-specular :is(#web, #web-sin-subtitulo) .module-base-copy__group + .module-base-copy__group {
+#site-root .test2027-specular .statement-anchor {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  pointer-events: none;
+}
+
+#site-root .test2027-specular :is(#web-sin-subtitulo, #web-sin-subtitulo-2) .module-base-copy__group + .module-base-copy__group {
   margin-top: 0 !important;
 }
 
-#site-root .test2027-specular :is(#web, #web-sin-subtitulo) .orange-cta {
+#site-root .test2027-specular :is(#web-sin-subtitulo, #web-sin-subtitulo-2) .orange-cta {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;

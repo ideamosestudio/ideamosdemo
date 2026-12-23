@@ -46,7 +46,7 @@ const ecommerceRight = [
   ["Mejor atención en menos tiempo", "El cliente puede ver precios, stock, tiempos y medios de pago sin preguntarte nada. Respondés menos mensajes y vendés más."],
 ];
 
-export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead, webPreview, webComparison = false, webComparisonAccent, shopPreview, previewClassName }: { testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; webComparison?: boolean; webComparisonAccent?: ReactNode; shopPreview?: ReactNode; previewClassName?: string } = {}) {
+export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead, webPreview, webComparison = false, webTitleAccent, shopPreview, previewClassName }: { testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; webComparison?: boolean; webTitleAccent?: ReactNode; shopPreview?: ReactNode; previewClassName?: string } = {}) {
   return <main className={`home-page${previewClassName ? ` ${previewClassName}` : ""}`}>
     <link rel="preload" href={asset("/media/hero-poster.webp")} as="image" type="image/webp" fetchPriority="high" />
     <style data-module-base-rules>{moduleBaseStyles}</style>
@@ -136,13 +136,14 @@ export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead,
     </section>}
 
     <LightGridFrame className="home-services-grid">
-    {(webComparison ? ["web", "web-sin-subtitulo"] : ["web"]).map(id => <section
+    {(webComparison ? ["web-sin-subtitulo", "web-sin-subtitulo-2"] : ["web"]).map(id => <section
       key={id}
       className="statement white-section shared-section-bg"
       id={id}
       data-module-base
       data-premium-reveal={testCopy ? "" : undefined}
     >
+      {id === "web-sin-subtitulo" && <span id="web" className="statement-anchor" aria-hidden="true" />}
       <div className={`statement-copyblock module-base${testCopy ? " statement-copyblock--without-support" : ""}`} data-reveal>
         {webEyebrow ?? <div className="happy-clients" aria-label="Más de 2000 clientes felices">
           <span className="happy-clients-avatars" aria-hidden="true">
@@ -161,8 +162,8 @@ export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead,
           </span>
           <span className="happy-clients-label">MÁS DE 2000 CLIENTES FELICES</span>
         </div>}
-        <h2><span>{id === "web-sin-subtitulo" && webComparisonAccent ? <>Webs de {webComparisonAccent}</> : "Webs de alto impacto"}</span><em>ideadas para generar{" "}<br className="statement-title-desktop-break"/><b>confianza y resultados</b></em></h2>
-        {!testCopy && id === "web" && <h3><b>Más confianza. Más consultas. Más ventas</b></h3>}
+        <h2><span>{webTitleAccent ? <>Webs de {webTitleAccent}</> : "Webs de alto impacto"}</span><em>ideadas para generar{" "}<br className="statement-title-desktop-break"/><b>confianza y resultados</b></em></h2>
+        {!testCopy && !webComparison && <h3><b>Más confianza. Más consultas. Más ventas</b></h3>}
         <p className="statement-copy module-base-copy">
           <span className="module-base-copy__group">
             <span className="module-base-copy__line">{webLead ?? (testCopy

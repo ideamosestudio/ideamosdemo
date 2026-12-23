@@ -26,6 +26,6 @@ export default function Test2027Page() {
   return <>
     <SpecularButtons />
     <TestTextReveal />
-    <HomePage previewModule={<><CompactOrbitalSection /><ServiceBentoSection /></>} webEyebrow={<CircularIdentity />} webLead={<>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas</b>.</>} webPreview={<CylsaTablet />} webComparison webComparisonAccent={<TerracottaAccent />} shopPreview={<GravedadPhone />} previewClassName="test2027-specular" />
+    <HomePage previewModule={<><CompactOrbitalSection /><ServiceBentoSection /></>} webEyebrow={<CircularIdentity />} webLead={<>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas</b>.</>} webPreview={<CylsaTablet />} webComparison webTitleAccent={<TerracottaAccent />} shopPreview={<GravedadPhone />} previewClassName="test2027-specular" />
   </>;
 }
