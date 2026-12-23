@@ -21,6 +21,24 @@
 .intro p { color: #b8b8b8; font-size: 16px; line-height: 1.65; margin: 0 0 20px; }
 .intro a { max-width: 100%; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .section [data-bento-state="pending"]:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(8px);
+  }
+
+  .section [data-bento-state="revealed"] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: opacity .55s ease-out, filter .65s ease-out, transform .8s cubic-bezier(.16, 1, .3, 1);
+  }
+
+  .intro[data-bento-state="revealed"],
+  .wideCopy > a + a[data-bento-state="revealed"] { transition-delay: .08s; }
+}
+
 .bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .card { position: relative; min-width: 0; padding: 18px; background: linear-gradient(150deg, #1a1a1a, #141414); border: 1px solid #303030; }
 .card::before, .card::after { content: ""; position: absolute; width: 13px; height: 13px; pointer-events: none; transition: border-color .3s; }

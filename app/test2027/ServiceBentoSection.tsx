@@ -14,7 +14,7 @@ const services = [
 ] as const;
 
 function ServiceLink({ service }: { service: typeof services[number] }) {
-  return <a className={styles.serviceLink} href={`${basePath}${service.path}`}>
+  return <a className={styles.serviceLink} href={`${basePath}${service.path}`} data-bento-reveal>
     <h3>{service.title}</h3>
     <p>{service.description}</p>
     <span className={styles.linkIcon} aria-hidden="true" />
@@ -29,17 +29,47 @@ export default function ServiceBentoSection() {
   useEffect(() => {
     const element = section.current;
     if (!element) return;
-    return observeVisibleActivity(element, active => { element.dataset.active = String(active); });
+    const stopActivity = observeVisibleActivity(element, active => { element.dataset.active = String(active); });
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const targets = Array.from(element.querySelectorAll<HTMLElement>("[data-bento-reveal]"));
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        (entry.target as HTMLElement).dataset.bentoState = "revealed";
+        observer.unobserve(entry.target);
+      }
+    }, { rootMargin: "0px 0px -8% 0px" });
+
+    if (!motion.matches) {
+      for (const target of targets) {
+        // A direct link or restored scroll position should display its text immediately.
+        if (target.getBoundingClientRect().top < window.innerHeight) continue;
+        target.dataset.bentoState = "pending";
+        observer.observe(target);
+      }
+    }
+
+    const showAll = () => {
+      observer.disconnect();
+      for (const target of targets) target.removeAttribute("data-bento-state");
+    };
+    const handleMotionChange = () => { if (motion.matches) showAll(); };
+    motion.addEventListener("change", handleMotionChange);
+    return () => {
+      stopActivity();
+      showAll();
+      motion.removeEventListener("change", handleMotionChange);
+    };
   }, []);
 
   return <section ref={section} className={styles.section} id="soluciones-digitales-bento" aria-labelledby="test2027-bento-title" data-active="false">
     <div className={styles.shell}>
       <header className={styles.header}>
-        <div>
+        <div data-bento-reveal>
           <p className={styles.eyebrow}>SOLUCIONES DIGITALES</p>
           <h2 id="test2027-bento-title">Diseño web y marketing digital para <span>tu empresa</span></h2>
         </div>
-        <div className={styles.intro}>
+        <div className={styles.intro} data-bento-reveal>
           <p>Desde Buenos Aires, acompañamos a empresas de Argentina con diseño, estrategia y tecnología. Encontrá la solución para el próximo paso de tu negocio.</p>
           <a className="site-cta site-cta-outline" href={WHATSAPP_URL}>Quiero asesoramiento para mi proyecto</a>
         </div>

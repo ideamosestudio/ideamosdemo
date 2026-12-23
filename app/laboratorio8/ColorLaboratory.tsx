@@ -5,16 +5,16 @@ import { observeVisibleActivity } from "../../lib/visible-activity";
 import styles from "./laboratorio8.module.css";
 
 const options = [
-  { effect: "satin", name: "Negro satinado", detail: "Reflejo plateado suave sobre negro" },
-  { effect: "graphite", name: "Grafito pulido", detail: "Degradé gris en movimiento diagonal" },
-  { effect: "steel", name: "Acero cepillado", detail: "Bandas de luz y sombra" },
-  { effect: "chrome", name: "Cromo oscuro", detail: "Dos reflejos definidos sobre carbón" },
-  { effect: "smoked", name: "Plata ahumada", detail: "Luz vertical entre plata y grafito" },
-  { effect: "orange", name: "Naranja Ideamos", detail: "Barrido naranja con profundidad" },
-  { effect: "copper", name: "Cobre pulido", detail: "Reflejo cálido en diagonal" },
-  { effect: "burnt", name: "Naranja quemado", detail: "Luz difusa sobre naranja oscuro" },
-  { effect: "ember", name: "Carbón y naranja", detail: "Un destello naranja recorre el negro" },
-  { effect: "alloy", name: "Naranja y acero", detail: "Reflejos de plata y naranja profundo" },
+  { effect: "brand", name: "Naranja Ideamos intenso", detail: "Reflejo horizontal en el naranja de marca" },
+  { effect: "mandarin", name: "Mandarina satinada", detail: "Naranja cálido con un degradé diagonal" },
+  { effect: "dark-copper", name: "Cobre oscuro", detail: "Reflejo suave entre cobre y naranja tostado" },
+  { effect: "volcanic", name: "Naranja volcánico", detail: "Un destello intenso sobre naranja profundo" },
+  { effect: "amber", name: "Ámbar tostado", detail: "Reflejo vertical de naranja dorado" },
+  { effect: "coral", name: "Coral anaranjado", detail: "Naranja rojizo con luz diagonal" },
+  { effect: "brushed-orange", name: "Naranja cepillado", detail: "Bandas metalizadas de luz y sombra" },
+  { effect: "terracotta", name: "Terracota metalizada", detail: "Movimiento lento entre tonos cobrizos" },
+  { effect: "glowing-ember", name: "Brasa", detail: "Luz difusa de naranja intenso y oscuro" },
+  { effect: "lacquer", name: "Naranja lacado", detail: "Dos reflejos brillantes en movimiento" },
 ];
 
 const number = (index: number) => String(index + 1).padStart(2, "0");
@@ -36,8 +36,8 @@ export default function ColorLaboratory() {
     <header className={styles.intro}>
       <div className={styles.introCopy}>
         <p className={styles.eyebrow}>Laboratorio 8 · Test 2027</p>
-        <h1>Color en movimiento</h1>
-        <p className={styles.lead}>Diez tratamientos animados para el título de diseño web. Compará los reflejos de negro, plata y naranja.</p>
+        <h1>Naranjas en movimiento</h1>
+        <p className={styles.lead}>Diez variantes animadas de naranja para «alto impacto», con reflejos metalizados y degradés de distinta intensidad.</p>
       </div>
       <div className={styles.actions}>
         <button className={styles.pause} type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>
@@ -64,7 +64,7 @@ export default function ColorLaboratory() {
         <p className={styles.heading}>
           <span className={styles.line}>Webs de <span className={styles.ink}>alto impacto</span></span>{" "}
           <span className={styles.line}>ideadas para generar</span>{" "}
-          <span className={styles.line}><span className={styles.ink}>confianza y resultados</span></span>
+          <span className={styles.line}>confianza y resultados</span>
         </p>
       </article>)}
     </div>

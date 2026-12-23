@@ -156,86 +156,86 @@
 }
 
 .line { display: block; }
-.ink { color: var(--solid, #292929); }
+.ink { color: var(--solid, #bd3900); }
 
-.sample[data-color-effect="satin"] {
-  --solid: #18191c;
-  --gradient: linear-gradient(110deg, #111214 16%, #191b1e 32%, #454951 46%, #787d84 50%, #383b41 56%, #111214 71%);
-  --size: 260% 100%;
-  --cycle: 7.5s;
+.sample[data-color-effect="brand"] {
+  --solid: #d84000;
+  --gradient: linear-gradient(100deg, #ac2d00 6%, #d84000 27%, #f25400 47%, #e84c00 57%, #b93100 76%, #d24000 95%);
+  --size: 205% 100%;
+  --cycle: 6.2s;
+  --phase: -2.3s;
+}
+
+.sample[data-color-effect="mandarin"] {
+  --solid: #c95b0b;
+  --gradient: linear-gradient(137deg, #b74c04 8%, #d36d1f 29%, #e45e0a 49%, #d96b16 69%, #af4800 91%);
+  --size: 185% 160%;
+  --cycle: 7.2s;
   --phase: -2.8s;
 }
 
-.sample[data-color-effect="graphite"] {
-  --solid: #36393e;
-  --gradient: linear-gradient(145deg, #222428 12%, #42474e 29%, #777e85 48%, #51565d 61%, #202226 82%);
-  --size: 210% 200%;
-  --cycle: 8.5s;
-  --phase: -3.7s;
-}
-
-.sample[data-color-effect="steel"] {
-  --solid: #4b5056;
-  --gradient: linear-gradient(100deg, #30343a 5%, #656a71 20%, #828891 29%, #373b42 36%, #545a63 48%, #7b818a 61%, #30343a 78%, #4b5056 97%);
-  --size: 180% 100%;
+.sample[data-color-effect="dark-copper"] {
+  --solid: #96411d;
+  --gradient: linear-gradient(116deg, #783019 10%, #a04a26 28%, #c97340 48%, #9f4b27 63%, #733015 86%);
+  --size: 220% 100%;
   --cycle: 9s;
-  --phase: -3.2s;
-}
-
-.sample[data-color-effect="chrome"] {
-  --solid: #24262a;
-  --gradient: linear-gradient(118deg, #111214 14%, #2d3034 32%, #83878e 39%, #292c30 46%, #151619 53%, #7b8088 61%, #35383d 66%, #131416 82%);
-  --size: 225% 100%;
-  --cycle: 8s;
-  --phase: -3s;
-}
-
-.sample[data-color-effect="smoked"] {
-  --solid: #5d636b;
-  --gradient: linear-gradient(0deg, #282b30 5%, #666c74 25%, #83878e 46%, #555b64 57%, #30343a 75%, #6b717a 95%);
-  --size: 100% 230%;
-  --cycle: 6.5s;
-  --phase: -2.6s;
-}
-
-.sample[data-color-effect="orange"] {
-  --solid: #c73b00;
-  --gradient: linear-gradient(108deg, #a92c00 9%, #cf3d00 31%, #ef5405 48%, #d64900 55%, #9e2700 72%, #c63b00 92%);
-  --size: 230% 100%;
-  --cycle: 6s;
-  --phase: -2.1s;
-}
-
-.sample[data-color-effect="copper"] {
-  --solid: #a94b23;
-  --gradient: linear-gradient(139deg, #79300e 11%, #a54a21 28%, #d66a31 45%, #c57641 51%, #b44e20 63%, #883008 85%);
-  --size: 195% 175%;
-  --cycle: 8s;
   --phase: -3.4s;
 }
 
-.sample[data-color-effect="burnt"] {
-  --solid: #a73104;
-  --gradient: radial-gradient(ellipse at 45% 47%, #e95100 0%, #c33d02 27%, #8d2a05 54%, #642004 84%);
-  --size: 190% 210%;
-  --cycle: 10s;
-  --phase: -3.5s;
+.sample[data-color-effect="volcanic"] {
+  --solid: #942b08;
+  --gradient: linear-gradient(108deg, #751f04 10%, #8b2905 34%, #b73b08 43%, #ed4c1a 50%, #9d2d05 58%, #6e2205 78%);
+  --size: 260% 100%;
+  --cycle: 7.6s;
+  --phase: -2.9s;
 }
 
-.sample[data-color-effect="ember"] {
-  --solid: #24201e;
-  --gradient: linear-gradient(105deg, #141415 18%, #29211e 34%, #79300f 43%, #d14600 49%, #ed5000 52%, #8d2d06 58%, #28201c 66%, #141415 82%);
-  --size: 280% 100%;
+.sample[data-color-effect="amber"] {
+  --solid: #a65b11;
+  --gradient: linear-gradient(180deg, #834207 6%, #b76a10 31%, #c5751e 49%, #9b4c06 63%, #ad6410 90%);
+  --size: 100% 210%;
   --cycle: 7s;
-  --phase: -2.5s;
+  --phase: -2.7s;
 }
 
-.sample[data-color-effect="alloy"] {
-  --solid: #a34317;
-  --gradient: linear-gradient(125deg, #752808 9%, #bd450f 27%, #d15d20 38%, #777d84 45%, #82878e 49%, #904123 55%, #aa3304 66%, #752808 89%);
-  --size: 250% 130%;
+.sample[data-color-effect="coral"] {
+  --solid: #cb3a1a;
+  --gradient: linear-gradient(150deg, #a83216 9%, #d1401b 30%, #ef4d27 46%, #df4826 62%, #aa3212 86%);
+  --size: 185% 200%;
+  --cycle: 6.8s;
+  --phase: -2.6s;
+}
+
+.sample[data-color-effect="brushed-orange"] {
+  --solid: #bd4308;
+  --gradient: linear-gradient(102deg, #963407 8%, #ce5014 22%, #e75500 32%, #a53b07 40%, #cc4b0a 53%, #e25b0a 63%, #9e3907 79%, #c3490a 98%);
+  --size: 175% 100%;
+  --cycle: 8.2s;
+  --phase: -3.1s;
+}
+
+.sample[data-color-effect="terracotta"] {
+  --solid: #a84c29;
+  --gradient: linear-gradient(0deg, #873519 7%, #bd552c 31%, #d46b38 47%, #a5431f 62%, #963b1b 79%, #c15d32 96%);
+  --size: 100% 245%;
+  --cycle: 9.2s;
+  --phase: -3.9s;
+}
+
+.sample[data-color-effect="glowing-ember"] {
+  --solid: #ae3503;
+  --gradient: radial-gradient(ellipse at 44% 48%, #f25400 0%, #de4907 23%, #b43604 48%, #7d2905 76%, #6d2607 100%);
+  --size: 175% 210%;
   --cycle: 9.5s;
-  --phase: -3.6s;
+  --phase: -3.4s;
+}
+
+.sample[data-color-effect="lacquer"] {
+  --solid: #c04608;
+  --gradient: linear-gradient(123deg, #9a3409 9%, #d54b08 27%, #e85905 39%, #a43b0a 47%, #c84c0b 58%, #ef5405 67%, #aa3607 85%);
+  --size: 220% 130%;
+  --cycle: 8.7s;
+  --phase: -3.5s;
 }
 
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
@@ -257,18 +257,18 @@
     animation-play-state: paused;
   }
 
-  .sample[data-color-effect="satin"] .ink,
-  .sample[data-color-effect="chrome"] .ink,
-  .sample[data-color-effect="orange"] .ink,
-  .sample[data-color-effect="ember"] .ink { animation-name: sweep; }
+  .sample[data-color-effect="brand"] .ink,
+  .sample[data-color-effect="dark-copper"] .ink,
+  .sample[data-color-effect="volcanic"] .ink { animation-name: sweep; }
 
-  .sample[data-color-effect="graphite"] .ink,
-  .sample[data-color-effect="copper"] .ink,
-  .sample[data-color-effect="alloy"] .ink { animation-name: diagonal; }
+  .sample[data-color-effect="mandarin"] .ink,
+  .sample[data-color-effect="coral"] .ink,
+  .sample[data-color-effect="lacquer"] .ink { animation-name: diagonal; }
 
-  .sample[data-color-effect="steel"] .ink { animation-name: brushed; animation-direction: normal; }
-  .sample[data-color-effect="smoked"] .ink { animation-name: vertical; }
-  .sample[data-color-effect="burnt"] .ink { animation-name: drift; animation-direction: normal; }
+  .sample[data-color-effect="brushed-orange"] .ink { animation-name: brushed; animation-direction: normal; }
+  .sample[data-color-effect="amber"] .ink,
+  .sample[data-color-effect="terracotta"] .ink { animation-name: vertical; }
+  .sample[data-color-effect="glowing-ember"] .ink { animation-name: drift; animation-direction: normal; }
 
   .sample[data-active="true"] .ink { animation-play-state: running; }
   .lab[data-paused="true"] .ink { animation-play-state: paused; }
