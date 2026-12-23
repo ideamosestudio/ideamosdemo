@@ -96,6 +96,7 @@ export default function CircularIdentity() {
     const stop = observeVisibleActivity(element, visible => {
       if (active === visible) return;
       active = visible;
+      element.dataset.active = String(visible);
       if (visible) {
         lastFrame = 0;
         frame = requestAnimationFrame(tick);
@@ -127,7 +128,7 @@ export default function CircularIdentity() {
     };
   }, []);
 
-  return <div ref={root} className={styles.badge} role="img" aria-label="Ideamos Estudio" data-circular-identity>
+  return <div ref={root} className={styles.badge} role="img" aria-label="Ideamos Estudio" data-circular-identity data-active="false">
     <div className={styles.tilt} ref={tilt} aria-hidden="true">
       <div className={styles.ring} ref={ring}>
         {Array.from(text, (letter, index) => <span key={index} className={`${styles.letter}${letter === "*" ? ` ${styles.separator}` : ""}`} style={{ transform: `rotate(${index * 360 / text.length}deg)` }}>{letter}</span>)}

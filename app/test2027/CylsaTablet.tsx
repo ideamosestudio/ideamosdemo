@@ -23,11 +23,11 @@ export default function CylsaTablet() {
 
   return <div className={`screen-swap ${styles.stage}`} data-cylsa-tablet data-active="false" ref={stage}>
     <figure className={styles.preview} aria-label="Demostración animada del sitio web de CYLSA Neumáticos">
-      <video ref={screen} poster={`${media}/cylsa-center-stage-poster.webp`} width="1120" height="720" muted playsInline loop preload="none" aria-hidden="true" onLoadedMetadata={event => {
+      <video ref={screen} poster={`${media}/cylsa-mockup-720-poster.webp`} width="1030" height="720" muted playsInline loop preload="none" aria-hidden="true" onLoadedMetadata={event => {
         if (stage.current) stage.current.dataset.opaque = String(event.currentTarget.currentSrc.endsWith(".mp4"));
       }}>
-        <source src={`${media}/cylsa-center-stage.webm`} type="video/webm" />
-        <source src={`${media}/cylsa-center-stage.mp4`} type="video/mp4" />
+        <source src={`${media}/cylsa-mockup-720.webm`} type="video/webm" />
+        <source src={`${media}/cylsa-mockup-720.mp4`} type="video/mp4" />
       </video>
     </figure>
   </div>;

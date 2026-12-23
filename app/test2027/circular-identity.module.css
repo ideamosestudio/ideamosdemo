@@ -39,9 +39,17 @@
   width: 30%;
   height: auto;
   transform: translate(-50%, -50%);
-  filter: brightness(0);
+  filter: drop-shadow(0 0 1px #ff5a0035);
+  animation: symbolGlow 3.6s ease-in-out infinite paused;
   pointer-events: none;
   user-select: none;
+}
+
+.badge[data-active="true"] .symbol { animation-play-state: running; }
+
+@keyframes symbolGlow {
+  0%, 100% { filter: drop-shadow(0 0 1px #ff5a0035); }
+  50% { filter: drop-shadow(0 0 5px #ff5a0070); }
 }
 
 @media (max-width: 700px) {
@@ -51,4 +59,5 @@
 @media (prefers-reduced-motion: reduce) {
   .badge { cursor: default; }
   .tilt { transition: none; }
+  .symbol { animation: none; }
 }

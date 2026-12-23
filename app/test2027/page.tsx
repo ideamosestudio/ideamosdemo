@@ -4,7 +4,6 @@ import { HomePage } from "../page";
 import CompactOrbitalSection from "./CompactOrbitalSection";
 import CylsaTablet from "./CylsaTablet";
 import CircularIdentity from "./CircularIdentity";
-import HelixShowcaseSection from "./HelixShowcaseSection";
 import ServiceBentoSection from "./ServiceBentoSection";
 import GravedadPhone from "./GravedadPhone";
 import SpecularButtons from "./SpecularButtons";
@@ -23,6 +22,6 @@ export const metadata: Metadata = {
 export default function Test2027Page() {
   return <>
     <SpecularButtons />
-    <HomePage previewModule={<><CompactOrbitalSection /><HelixShowcaseSection /><ServiceBentoSection /></>} webEyebrow={<CircularIdentity />} webLead={<>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas</b>.</>} webPreview={<CylsaTablet />} shopPreview={<GravedadPhone />} previewClassName="test2027-specular" />
+    <HomePage previewModule={<><CompactOrbitalSection /><ServiceBentoSection /></>} webEyebrow={<CircularIdentity />} webLead={<>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas</b>.</>} webPreview={<CylsaTablet />} shopPreview={<GravedadPhone />} previewClassName="test2027-specular" />
   </>;
 }
