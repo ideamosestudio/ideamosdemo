@@ -1,0 +1,72 @@
+/* The surface is shared by the chapters, so their background edges disappear. */
+#site-root .test2027-specular[data-surface-ready] {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+
+#site-root .test2027-specular[data-surface-ready]::before,
+#site-root .test2027-specular[data-surface-ready]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #f2f4fc;
+}
+
+#site-root .test2027-specular[data-surface-ready]::after {
+  background: #0b0b0b;
+  opacity: 1;
+}
+
+#site-root .test2027-specular[data-surface-tone="light"]::after { opacity: 0; }
+#site-root .test2027-specular[data-surface-motion="smooth"]::after {
+  transition: opacity .64s cubic-bezier(.36, .33, 0, 1);
+}
+
+#site-root .test2027-specular[data-surface-ready] > :is(#soluciones-digitales-bento, .home-services-grid, #portfolio, .home-closing-light-grid, .editorial-footer) {
+  background-color: transparent !important;
+}
+
+/* During a chapter transition, keep copy readable against the shared canvas. */
+#site-root .test2027-specular[data-surface-ink="dark"] :is(.home-services-grid, .home-closing-light-grid)
+  :is(.statement-copyblock, .section-heading, .shop-column article, .google-content, .home-testimonials__copy, .human-copy)
+  :is(h2, h3, p, span, b, em, strong, small):not(:is(a *, button *, [data-terracotta-accent])) {
+  color: #fff !important;
+}
+
+#site-root .test2027-specular[data-surface-ink="dark"] :is(.ecommerce .section-heading > p, .google-content > p:first-child) {
+  color: #ff9154 !important;
+}
+#site-root .test2027-specular[data-surface-ink="dark"] [data-terracotta-accent] { -webkit-text-fill-color: #ff995d; }
+
+#site-root .test2027-specular[data-surface-ink="light"] #portfolio .pdw-heading :is(h2, span, b) {
+  color: #111 !important;
+}
+#site-root .test2027-specular[data-surface-ink="light"] #portfolio .pdw-heading > p { color: #a63805 !important; }
+
+#site-root .test2027-specular[data-surface-ink="light"] .editorial-footer :is(.ef-title, .ef-lead, .ef-direct h2, .ef-direct h3, .ef-contact-link, .ef-location, .ef-form-area label, .ef-brand p, .ef-link-group h2, .ef-link-group h3, .ef-link-group a, .ef-bottom, .contact-recaptcha-notice) {
+  color: #141414 !important;
+}
+#site-root .test2027-specular[data-surface-ink="light"] .editorial-footer :is(.ef-title span, .ef-eyebrow) { color: #a63805 !important; }
+#site-root .test2027-specular[data-surface-ink="light"] .editorial-footer .ef-brand img { filter: brightness(0); }
+
+/* The dark chapters' translucent buttons need a solid surface while the shared canvas is light. */
+@layer ideamos-cta {
+  #site-root .test2027-specular[data-surface-ink="light"] :is(#portfolio, .editorial-footer) :is(.cta-glow, .portfolio-link, .site-cta, .contact-submit) {
+    background: linear-gradient(160deg, #505155 0%, #36373b 24%, #1b1c20 63%, #303136 100%) !important;
+    border-color: #66676c !important;
+    color: #f5f5f5 !important;
+    box-shadow: inset 0 1px 1px #ffffff30, 0 10px 24px -14px #0008 !important;
+  }
+  #site-root .test2027-specular[data-surface-ink="light"] :is(#portfolio, .editorial-footer) :is(.cta-glow, .portfolio-link, .site-cta, .contact-submit):is(:hover, :focus-visible):not(:disabled, [aria-disabled=true]) {
+    background: linear-gradient(105deg, #b82d00 0%, #cc4800 45%, #a92b00 100%) !important;
+    color: #fff !important;
+    border-color: #d85b2a !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #site-root .test2027-specular[data-surface-ready]::after { transition: none; }
+}
