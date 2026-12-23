@@ -29,37 +29,7 @@ export default function ServiceBentoSection() {
   useEffect(() => {
     const element = section.current;
     if (!element) return;
-    const stopActivity = observeVisibleActivity(element, active => { element.dataset.active = String(active); });
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const targets = Array.from(element.querySelectorAll<HTMLElement>("[data-bento-reveal]"));
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        (entry.target as HTMLElement).dataset.bentoState = "revealed";
-        observer.unobserve(entry.target);
-      }
-    }, { rootMargin: "0px 0px -8% 0px" });
-
-    if (!motion.matches) {
-      for (const target of targets) {
-        // A direct link or restored scroll position should display its text immediately.
-        if (target.getBoundingClientRect().top < window.innerHeight) continue;
-        target.dataset.bentoState = "pending";
-        observer.observe(target);
-      }
-    }
-
-    const showAll = () => {
-      observer.disconnect();
-      for (const target of targets) target.removeAttribute("data-bento-state");
-    };
-    const handleMotionChange = () => { if (motion.matches) showAll(); };
-    motion.addEventListener("change", handleMotionChange);
-    return () => {
-      stopActivity();
-      showAll();
-      motion.removeEventListener("change", handleMotionChange);
-    };
+    return observeVisibleActivity(element, active => { element.dataset.active = String(active); });
   }, []);
 
   return <section ref={section} className={styles.section} id="soluciones-digitales-bento" aria-labelledby="test2027-bento-title" data-active="false">

@@ -1,0 +1,30 @@
+.ink {
+  display: inline;
+  color: #a84c29;
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .ink {
+    background-image: linear-gradient(0deg, #873519 7%, #bd552c 31%, #d46b38 47%, #a5431f 62%, #963b1b 79%, #c15d32 96%);
+    background-size: 100% 245%;
+    background-position: 50% 50%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    animation: terracottaVertical 9.2s ease-in-out -3.9s infinite alternate paused;
+  }
+
+  .ink[data-active="true"] { animation-play-state: running; }
+}
+
+@keyframes terracottaVertical {
+  from { background-position: 50% 0%; }
+  to { background-position: 50% 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink { animation: none; }
+}

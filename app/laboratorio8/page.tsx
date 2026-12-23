@@ -8,8 +8,8 @@ import styles from "./laboratorio8.module.css";
 
 export const metadata: Metadata = {
   ...createPageMetadata({
-    title: "Laboratorio 8 de naranjas animados | Ideamos",
-    description: "Diez tratamientos de naranja animado para la expresión alto impacto del título de Test 2027.",
+    title: "Laboratorio 8 de animación tipográfica | Ideamos",
+    description: "Diez animaciones tipográficas para la expresión alto impacto del título de Test 2027.",
     path: "/laboratorio8/",
   }),
   robots: { index: false, follow: false, googleBot: { index: false, follow: false, noimageindex: true } },
