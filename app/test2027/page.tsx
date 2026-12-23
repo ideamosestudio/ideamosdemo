@@ -23,6 +23,6 @@ export const metadata: Metadata = {
 export default function Test2027Page() {
   return <>
     <SpecularButtons />
-    <HomePage previewModule={<><CompactOrbitalSection /><HelixShowcaseSection /><ServiceBentoSection /></>} webEyebrow={<CircularIdentity />} webLead={<>Webs que <b>transmiten autoridad</b> y convierten visitas en consultas.</>} webPreview={<CylsaTablet />} shopPreview={<GravedadPhone />} previewClassName="test2027-specular" />
+    <HomePage previewModule={<><CompactOrbitalSection /><HelixShowcaseSection /><ServiceBentoSection /></>} webEyebrow={<CircularIdentity />} webLead={<>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas</b>.</>} webPreview={<CylsaTablet />} shopPreview={<GravedadPhone />} previewClassName="test2027-specular" />
   </>;
 }
