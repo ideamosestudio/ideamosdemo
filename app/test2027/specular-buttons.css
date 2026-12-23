@@ -25,9 +25,9 @@
   }
 
   #site-root .test2027-specular :is(.white-section, .home-testimonials, .home-advisory) :is(.cta-glow, .orange-cta, .site-cta, .portfolio-link, .contact-submit):is(:hover, :focus-visible):not(:disabled, [aria-disabled=true]) {
-    background: #fff !important;
+    background: linear-gradient(90deg, #ff3d00 0%, #ff7a00 44%, #ea3e00 100%) !important;
     color: #111 !important;
-    border-color: #929292 !important;
+    border-color: #ff7a31 !important;
   }
 
   /* A warm metallic rim distinguishes the primary hero CTA. */
