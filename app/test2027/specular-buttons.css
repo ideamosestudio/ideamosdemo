@@ -1,0 +1,55 @@
+/* Match the configured React Bits pill on both the dark and light sections. */
+@layer ideamos-cta {
+  #site-root .test2027-specular :where(.nav-contact, .cta-glow, .orange-cta, .site-cta, .portfolio-link, .contact-submit) {
+    position: relative !important;
+    isolation: isolate;
+    overflow: visible !important;
+    border: 1px solid #525252 !important;
+    border-radius: 40px !important;
+    background: #ffffff0a !important;
+    color: #f5f5f5 !important;
+    box-shadow: inset 0 1px 1px #ffffff0c, 0 10px 24px -14px #0007 !important;
+    transition: background .25s ease, box-shadow .25s ease, transform .25s cubic-bezier(.2,.8,.2,1) !important;
+  }
+
+  #site-root .test2027-specular :where(.white-section, .home-testimonials, .home-advisory) :where(.cta-glow, .orange-cta, .site-cta, .portfolio-link) {
+    background: linear-gradient(180deg, #303033, #1b1b1e) !important;
+    box-shadow: inset 0 1px 1px #ffffff18, 0 10px 24px -14px #0008 !important;
+  }
+
+  #site-root .test2027-specular :where(.nav-contact, .cta-glow, .orange-cta, .site-cta, .portfolio-link, .contact-submit):is(:hover, :focus-visible):not(:disabled, [aria-disabled=true]) {
+    border-color: #747477 !important;
+    color: #fff !important;
+    background: #ffffff12 !important;
+  }
+
+  #site-root .test2027-specular :where(.white-section, .home-testimonials, .home-advisory) :where(.cta-glow, .orange-cta, .site-cta, .portfolio-link):is(:hover, :focus-visible) {
+    background: linear-gradient(180deg, #414145, #232326) !important;
+  }
+
+  #site-root .test2027-specular :where(.nav-contact, .cta-glow, .orange-cta, .site-cta, .portfolio-link, .contact-submit):focus-visible {
+    outline: 2px solid #ff8a42 !important;
+    outline-offset: 4px !important;
+  }
+
+  #site-root .test2027-specular :where(.nav-contact, .cta-glow, .orange-cta, .site-cta, .portfolio-link, .contact-submit):active:not(:disabled, [aria-disabled=true]) {
+    transform: scale(.97) !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #site-root .test2027-specular :where(.nav-contact, .cta-glow, .orange-cta, .site-cta, .portfolio-link, .contact-submit) {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+}
+
+.test2027-specular .specular-button-light {
+  position: absolute;
+  inset: -24px;
+  display: block;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+  z-index: -1;
+  pointer-events: none;
+}

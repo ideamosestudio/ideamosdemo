@@ -160,6 +160,16 @@
   88%, 100% { transform: translateY(-160.02%); }
 }
 
+@media (min-width: 1000px) {
+  .tilt { scale: 1.15; }
+}
+
+@media (min-width: 1101px) {
+  :global(#site-root .home-page) .stage:global(.phone-stage.phone-swap) {
+    min-height: calc(var(--home-shop-height, 820px) * 1.15) !important;
+  }
+}
+
 @media (min-width: 1000px) and (max-width: 1100px) {
   :global(#site-root .home-page .shop-layout):has(> .stage) {
     grid-template-columns: minmax(0, 1fr) minmax(230px, .9fr) minmax(0, 1fr) !important;

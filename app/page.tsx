@@ -46,8 +46,8 @@ const ecommerceRight = [
   ["Mejor atención en menos tiempo", "El cliente puede ver precios, stock, tiempos y medios de pago sin preguntarte nada. Respondés menos mensajes y vendés más."],
 ];
 
-export function HomePage({ testCopy = false, previewModule, shopPreview }: { testCopy?: boolean; previewModule?: ReactNode; shopPreview?: ReactNode } = {}) {
-  return <main className="home-page">
+export function HomePage({ testCopy = false, previewModule, shopPreview, previewClassName }: { testCopy?: boolean; previewModule?: ReactNode; shopPreview?: ReactNode; previewClassName?: string } = {}) {
+  return <main className={`home-page${previewClassName ? ` ${previewClassName}` : ""}`}>
     <link rel="preload" href={asset("/media/hero-poster.webp")} as="image" type="image/webp" fetchPriority="high" />
     <style data-module-base-rules>{moduleBaseStyles}</style>
     <HomeEnhancements />
