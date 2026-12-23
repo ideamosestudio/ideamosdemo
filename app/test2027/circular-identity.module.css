@@ -1,11 +1,11 @@
 .badge {
   position: relative;
-  width: clamp(32px, 3vw, 44px);
+  width: clamp(48px, 4.5vw, 66px);
   aspect-ratio: 1;
   margin: 0 0 25px;
   color: #151515;
-  font: 800 clamp(3.75px, .3625vw, 5.25px)/1 "Gilroy ExtraBold", Arial, sans-serif;
-  perspective: 110px;
+  font: 800 clamp(5.625px, .54375vw, 7.875px)/1 "Gilroy ExtraBold", Arial, sans-serif;
+  perspective: 165px;
   border-radius: 50%;
   user-select: none;
   cursor: grab;
