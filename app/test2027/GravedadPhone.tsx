@@ -5,47 +5,32 @@ import type { CSSProperties } from "react";
 import { observeVisibleActivity } from "../../lib/visible-activity";
 import styles from "./gravedad-phone.module.css";
 
-const screenImage = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media/test2027/gravedad-scroll.webp`;
-const depthLayers = Array.from({ length: 12 }, (_, index) => index + 1);
+const media = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media/test2027`;
+const poster = `${media}/gravedad-iphone-9s-poster.webp`;
 
 export default function GravedadPhone() {
   const stage = useRef<HTMLDivElement>(null);
+  const screen = useRef<HTMLVideoElement>(null);
+
   useEffect(() => {
     const element = stage.current;
-    if (!element) return;
-    return observeVisibleActivity(element, visible => {
-      element.dataset.active = String(visible);
+    const video = screen.current;
+    if (!element || !video) return;
+    return observeVisibleActivity(element, active => {
+      element.dataset.active = String(active);
+      if (active) void video.play().catch(() => {});
+      else video.pause();
     });
   }, []);
 
-  return <div className={`phone-stage phone-swap ${styles.stage}`} ref={stage} data-gravedad-phone data-active="false">
-    <span className={styles.lighting} aria-hidden="true" />
-    <div className={styles.tilt} data-phone-tilt>
-      <figure className={styles.device} aria-label="Vista animada de la tienda online Gravedad Store">
-        {depthLayers.map(layer => <span key={layer} className={styles.depthLayer} style={{ "--layer-depth": -layer } as CSSProperties} aria-hidden="true" />)}
-        <span className={`${styles.button} ${styles.volumeUp}`} aria-hidden="true" />
-        <span className={`${styles.button} ${styles.volumeDown}`} aria-hidden="true" />
-        <span className={`${styles.button} ${styles.power}`} aria-hidden="true" />
-        <div className={styles.chassis}>
-          <div className={styles.glass}>
-            <div className={styles.status} aria-hidden="true">
-              <span>9:41</span>
-              <span className={styles.island} />
-              <span className={styles.indicators}>
-                <span className={styles.signal} />
-                <span className={styles.wifi} />
-                <span className={styles.battery} />
-              </span>
-            </div>
-            <div className={styles.viewport}>
-              <div className={styles.track}>
-                <img className={styles.scrollImage} src={screenImage} width="780" height="4410" alt="Gravedad Store: inicio, categorías de juegos y productos de su tienda online" loading="lazy" decoding="async" />
-              </div>
-            </div>
-            <span className={styles.glare} aria-hidden="true" />
-          </div>
-        </div>
-      </figure>
-    </div>
+  return <div className={`phone-stage phone-swap ${styles.stage}`} ref={stage} data-gravedad-phone data-active="false" style={{ "--phone-mask": `url("${poster}")` } as CSSProperties}>
+    <figure className={styles.preview} aria-label="Demostración animada de la tienda online Gravedad Store">
+      <video ref={screen} poster={poster} width="552" height="1200" muted playsInline loop preload="none" aria-hidden="true" onLoadedMetadata={event => {
+        if (stage.current) stage.current.dataset.opaque = String(event.currentTarget.currentSrc.endsWith(".mp4"));
+      }}>
+        <source src={`${media}/gravedad-iphone-9s.webm`} type="video/webm" />
+        <source src={`${media}/gravedad-iphone-9s.mp4`} type="video/mp4" />
+      </video>
+    </figure>
   </div>;
 }

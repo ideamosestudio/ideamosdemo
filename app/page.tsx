@@ -46,7 +46,7 @@ const ecommerceRight = [
   ["Mejor atención en menos tiempo", "El cliente puede ver precios, stock, tiempos y medios de pago sin preguntarte nada. Respondés menos mensajes y vendés más."],
 ];
 
-export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead, webPreview, shopPreview, previewClassName }: { testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; shopPreview?: ReactNode; previewClassName?: string } = {}) {
+export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead, webPreview, webComparison = false, shopPreview, previewClassName }: { testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; webComparison?: boolean; shopPreview?: ReactNode; previewClassName?: string } = {}) {
   return <main className={`home-page${previewClassName ? ` ${previewClassName}` : ""}`}>
     <link rel="preload" href={asset("/media/hero-poster.webp")} as="image" type="image/webp" fetchPriority="high" />
     <style data-module-base-rules>{moduleBaseStyles}</style>
@@ -136,9 +136,10 @@ export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead,
     </section>}
 
     <LightGridFrame className="home-services-grid">
-    <section
+    {(webComparison ? ["web", "web-sin-subtitulo"] : ["web"]).map(id => <section
+      key={id}
       className="statement white-section shared-section-bg"
-      id="web"
+      id={id}
       data-module-base
       data-premium-reveal={testCopy ? "" : undefined}
     >
@@ -161,7 +162,7 @@ export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead,
           <span className="happy-clients-label">MÁS DE 2000 CLIENTES FELICES</span>
         </div>}
         <h2><span>Webs de alto impacto</span><em>ideadas para generar{" "}<br className="statement-title-desktop-break"/><b>confianza y resultados</b></em></h2>
-        {!testCopy && <h3><b>Más confianza. Más consultas. Más ventas</b></h3>}
+        {!testCopy && id === "web" && <h3><b>Más confianza. Más consultas. Más ventas</b></h3>}
         <p className="statement-copy module-base-copy">
           <span className="module-base-copy__group">
             <span className="module-base-copy__line">{webLead ?? (testCopy
@@ -177,7 +178,7 @@ export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead,
         <a className="orange-cta" href={WHATSAPP_URL}><span className="desktop-only">CHARLEMOS DE TU PROYECTO</span><span className="mobile-only">Contactanos</span></a>
       </div>
       {webPreview ?? <WebScreenRotator />}
-    </section>
+    </section>)}
 
     <section className="ecommerce white-section shared-section-bg" id="tiendas">
       <div className="section-heading" data-reveal><p>ECOMMERCE ESTRATÉGICO</p><h2>¿Necesitás una tienda online para automatizar tus ventas?</h2><span><b>Automatizá tus ventas</b> con una <b>tienda diseñada para convertir</b>: estrategia, procesos simples y <b>tecnología que trabaja por vos.</b> Es escalable, segura y pensada para crecer con tu negocio.</span></div>
