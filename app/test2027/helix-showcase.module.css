@@ -1,25 +1,27 @@
 .section {
   position: relative;
-  background: #0d0d0d;
+  background: #080808;
   scroll-margin-top: 80px;
 }
 
-.panel[data-composition="6"] {
+.section .panel[data-composition="6"] {
   display: grid;
   align-content: center;
+  background: #080808;
 }
 
 .stage {
   position: relative;
   min-width: 0;
-  height: clamp(540px, 48vw, 700px);
+  height: clamp(540px, 46vw, 700px);
   overflow: hidden;
+  background: radial-gradient(ellipse at 50% 50%, #191919 0%, transparent 68%);
 }
 
 .camera {
   position: absolute;
   inset: 0;
-  perspective: 1250px;
+  perspective: 2400px;
 }
 
 .helix {
@@ -40,6 +42,13 @@
 
 .card[data-visible] { visibility: visible; }
 
+.cardShadow {
+  position: absolute;
+  transform: translateZ(-9px);
+  border-radius: 8px;
+  box-shadow: 0 10px 22px #000c, 0 0 3px #ffffff20;
+}
+
 .slice {
   position: absolute;
   transform-style: preserve-3d;
@@ -55,21 +64,15 @@
 }
 
 .back {
-  transform: rotateY(180deg) scaleX(-1);
-  filter: brightness(.58);
+  transform: rotateY(180deg);
+  filter: brightness(.72);
 }
 
-.slice[data-edge="left"] > div { border-radius: 8px 0 0 8px; }
-.slice[data-edge="right"] > div { border-radius: 0 8px 8px 0; }
+.slice[data-edge="left"] > .front, .slice[data-edge="right"] > .back { border-radius: 8px 0 0 8px; }
+.slice[data-edge="right"] > .front, .slice[data-edge="left"] > .back { border-radius: 0 8px 8px 0; }
 
 @media (min-width: 901px) {
   .panel[data-composition="6"] .layout { padding-block: 0; }
-}
-
-@media (min-width: 901px) and (min-height: 650px) {
-  .section { min-height: calc(290svh - 80px); }
-  .panel[data-composition="6"] { position: sticky; top: 80px; min-height: calc(100svh - 80px); }
-  .stage { height: calc(100svh - 80px); }
 }
 
 @media (max-width: 900px) {
@@ -79,5 +82,5 @@
 
 @media (max-width: 600px) {
   .stage { height: 370px; }
-  .camera { perspective: 950px; }
+  .camera { perspective: 1400px; }
 }

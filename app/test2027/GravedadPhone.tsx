@@ -10,61 +10,17 @@ const depthLayers = Array.from({ length: 12 }, (_, index) => index + 1);
 
 export default function GravedadPhone() {
   const stage = useRef<HTMLDivElement>(null);
-  const tilt = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     const element = stage.current;
-    const target = tilt.current;
-    if (!element || !target) return;
-
-    const area = element.closest<HTMLElement>("#tiendas") ?? element;
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    let active = false;
-    let frame = 0;
-    let pointerX = 0;
-    let pointerY = 0;
-
-    const resetTilt = () => {
-      if (frame) window.cancelAnimationFrame(frame);
-      frame = 0;
-      target.style.removeProperty("transform");
-    };
-
-    const move = (event: PointerEvent) => {
-      if (!active || !finePointer.matches || event.pointerType === "touch") return;
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-      if (frame) return;
-
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        const bounds = element.getBoundingClientRect();
-        const x = Math.max(-1, Math.min(1, (pointerX - bounds.left) / bounds.width * 2 - 1));
-        const y = Math.max(-1, Math.min(1, (pointerY - bounds.top) / bounds.height * 2 - 1));
-        target.style.transform = `rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 22).toFixed(2)}deg)`;
-      });
-    };
-
-    const stop = observeVisibleActivity(element, visible => {
-      active = visible;
+    if (!element) return;
+    return observeVisibleActivity(element, visible => {
       element.dataset.active = String(visible);
-      if (!visible) resetTilt();
     });
-
-    area.addEventListener("pointermove", move, { passive: true });
-    area.addEventListener("pointerleave", resetTilt);
-    finePointer.addEventListener("change", resetTilt);
-    return () => {
-      area.removeEventListener("pointermove", move);
-      area.removeEventListener("pointerleave", resetTilt);
-      finePointer.removeEventListener("change", resetTilt);
-      stop();
-      resetTilt();
-    };
   }, []);
 
   return <div className={`phone-stage phone-swap ${styles.stage}`} ref={stage} data-gravedad-phone data-active="false">
-    <div className={styles.tilt} ref={tilt} data-phone-tilt>
+    <span className={styles.lighting} aria-hidden="true" />
+    <div className={styles.tilt} data-phone-tilt>
       <figure className={styles.device} aria-label="Vista animada de la tienda online Gravedad Store">
         {depthLayers.map(layer => <span key={layer} className={styles.depthLayer} style={{ "--layer-depth": -layer } as CSSProperties} aria-hidden="true" />)}
         <span className={`${styles.button} ${styles.volumeUp}`} aria-hidden="true" />

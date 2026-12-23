@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import DarkGridBackground from "../../components/DarkGridBackground";
 import { WHATSAPP_URL } from "../../lib/whatsapp";
 import orbitalStyles from "../laboratorio7/laboratorio7.module.css";
 import styles from "./test2027.module.css";
@@ -23,11 +22,9 @@ const travel = covers.length - 1;
 const guardCards = cardsPerTurn * 2;
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
-// Adapted from Helix Scroll Gallery by Cycloto. The curved cards use CSS 3D
-// slices, keeping the supplied wide portfolio artwork and its mirrored back.
+// Adapted from Helix Scroll Gallery by Cycloto. Individual cards have a
+// shallow curve independent of the radius of the spiral.
 export default function HelixShowcaseSection() {
-  const section = useRef<HTMLElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const helix = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
@@ -44,27 +41,25 @@ export default function HelixShowcaseSection() {
   }, []);
 
   const geometry = useMemo(() => {
-    const cardRatio = .695;
-    const gap = .16;
-    const radius = Math.min(size.width * .36, size.height * .28 / (stepRadians * (1 - gap) * cardRatio));
-    const cardWidth = radius * stepRadians * (1 - gap);
-    const cardHeight = cardWidth * cardRatio;
-    const pitch = cardHeight * .48;
-    const sliceRadians = stepRadians * (1 - gap) / sliceCount;
-    const sliceWidth = 2 * radius * Math.sin(sliceRadians / 2);
+    const cardRatio = 583 / 840;
+    const radius = Math.min(size.width * .36, size.height * .33 / cardRatio);
+    const cardWidth = radius * stepRadians * .86;
+    const bend = 18 * Math.PI / 180;
+    const curveRadius = cardWidth / bend;
+    const sliceRadians = bend / sliceCount;
+    const sliceWidth = 2 * curveRadius * Math.sin(sliceRadians / 2);
     const imageWidth = sliceWidth * sliceCount;
-    const lean = Math.atan(pitch / (radius * stepRadians)) * 180 / Math.PI;
-    return { radius, cardHeight, pitch, sliceRadians, sliceWidth, imageWidth, lean };
+    const cardHeight = imageWidth * cardRatio;
+    const pitch = cardHeight * .57;
+    return { radius, curveRadius, cardHeight, pitch, sliceRadians, sliceWidth, imageWidth };
   }, [size]);
 
   const visibleCards = Math.min(guardCards, Math.ceil(size.height / (2 * geometry.pitch)) + 3);
 
   useEffect(() => {
-    const host = section.current;
-    const stickyPanel = panel.current;
     const viewport = stage.current;
     const group = helix.current;
-    if (!host || !stickyPanel || !viewport || !group || !geometry.pitch) return;
+    if (!viewport || !group || !geometry.pitch) return;
 
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
@@ -88,12 +83,6 @@ export default function HelixShowcaseSection() {
     }
 
     function readProgress() {
-      const bounds = host!.getBoundingClientRect();
-      const panelBounds = stickyPanel!.getBoundingClientRect();
-      const stickyTop = parseFloat(getComputedStyle(stickyPanel!).top);
-      if (getComputedStyle(stickyPanel!).position === "sticky") {
-        return clamp((stickyTop - bounds.top) / Math.max(1, bounds.height - panelBounds.height));
-      }
       const stageBounds = viewport!.getBoundingClientRect();
       return clamp((innerHeight - stageBounds.top) / (innerHeight + stageBounds.height));
     }
@@ -146,11 +135,10 @@ export default function HelixShowcaseSection() {
     };
   }, [geometry.pitch, visibleCards]);
 
-  const { radius, cardHeight, pitch, sliceRadians, sliceWidth, imageWidth, lean } = geometry;
+  const { radius, curveRadius, cardHeight, pitch, sliceRadians, sliceWidth, imageWidth } = geometry;
 
-  return <section ref={section} className={helixStyles.section} id="soluciones-digitales-helix" aria-labelledby="test2027-soluciones-helix">
-    <div ref={panel} className={`${orbitalStyles.study} ${styles.module} ${helixStyles.panel}`} data-composition="6">
-      <DarkGridBackground />
+  return <section className={helixStyles.section} id="soluciones-digitales-helix" aria-labelledby="test2027-soluciones-helix">
+    <div className={`${orbitalStyles.study} ${styles.module} ${helixStyles.panel}`} data-composition="6">
       <div className={`${orbitalStyles.preview} ${styles.glow}`}>
         <div className={`${orbitalStyles.composition} ${helixStyles.layout}`}>
           <div className={orbitalStyles.copy}>
@@ -165,26 +153,29 @@ export default function HelixShowcaseSection() {
                 {radius > 0 && Array.from({ length: covers.length + guardCards * 2 }, (_, card) => {
                   const index = card - guardCards;
                   const image = covers[(index + covers.length) % covers.length];
-                  return <div key={index} className={helixStyles.card} data-visible={Math.abs(index) <= visibleCards ? "" : undefined}>{Array.from({ length: sliceCount }, (_, slice) => {
-                    const offset = (slice + .5 - sliceCount / 2) * sliceRadians * 180 / Math.PI;
-                    const y = (index + offset / stepDegrees) * pitch;
-                    const edge = slice === 0 ? "left" : slice === sliceCount - 1 ? "right" : undefined;
-                    const imageStyle = {
-                      backgroundImage: `url("${image}")`,
-                      backgroundSize: `${imageWidth}px ${cardHeight}px`,
-                      backgroundPosition: `${overlap - slice * sliceWidth}px 0`,
-                    };
-                    return <div key={`${index}-${slice}`} className={helixStyles.slice} data-edge={edge} style={{
-                      width: sliceWidth + overlap * 2,
-                      height: cardHeight,
-                      left: -(sliceWidth + overlap * 2) / 2,
-                      top: -cardHeight / 2,
-                      transform: `translateY(${y}px) rotateY(${index * stepDegrees + offset}deg) translateZ(${radius}px) skewY(${lean}deg)`,
-                    }}>
-                      <div className={helixStyles.front} style={imageStyle} />
-                      <div className={helixStyles.back} style={imageStyle} />
-                    </div>;
-                  })}</div>;
+                  return <div key={index} className={helixStyles.card} data-visible={Math.abs(index) <= visibleCards ? "" : undefined} style={{ transform: `translateY(${index * pitch}px) rotateY(${index * stepDegrees}deg) translateZ(${radius}px) rotateZ(-3deg)` }}>
+                    <div className={helixStyles.cardShadow} style={{ width: imageWidth, height: cardHeight, left: -imageWidth / 2, top: -cardHeight / 2 }} />
+                    {Array.from({ length: sliceCount }, (_, slice) => {
+                      const angle = (slice + .5 - sliceCount / 2) * sliceRadians;
+                      const x = Math.sin(angle) * curveRadius;
+                      const z = (Math.cos(angle) - 1) * curveRadius;
+                      const edge = slice === 0 ? "left" : slice === sliceCount - 1 ? "right" : undefined;
+                      const imageStyle = {
+                        backgroundImage: `url("${image}")`,
+                        backgroundSize: `${imageWidth}px ${cardHeight}px`,
+                      };
+                      return <div key={slice} className={helixStyles.slice} data-edge={edge} style={{
+                        width: sliceWidth + overlap * 2,
+                        height: cardHeight,
+                        left: -(sliceWidth + overlap * 2) / 2,
+                        top: -cardHeight / 2,
+                        transform: `translate3d(${x}px, 0, ${z}px) rotateY(${angle * 180 / Math.PI}deg)`,
+                      }}>
+                        <div className={helixStyles.front} style={{ ...imageStyle, backgroundPosition: `${overlap - slice * sliceWidth}px 0` }} />
+                        <div className={helixStyles.back} style={{ ...imageStyle, backgroundPosition: `${overlap - (sliceCount - 1 - slice) * sliceWidth}px 0` }} />
+                      </div>;
+                    })}
+                  </div>;
                 })}
               </div>
             </div>

@@ -46,7 +46,7 @@ const ecommerceRight = [
   ["Mejor atención en menos tiempo", "El cliente puede ver precios, stock, tiempos y medios de pago sin preguntarte nada. Respondés menos mensajes y vendés más."],
 ];
 
-export function HomePage({ testCopy = false, previewModule, shopPreview, previewClassName }: { testCopy?: boolean; previewModule?: ReactNode; shopPreview?: ReactNode; previewClassName?: string } = {}) {
+export function HomePage({ testCopy = false, previewModule, webEyebrow, webPreview, shopPreview, previewClassName }: { testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webPreview?: ReactNode; shopPreview?: ReactNode; previewClassName?: string } = {}) {
   return <main className={`home-page${previewClassName ? ` ${previewClassName}` : ""}`}>
     <link rel="preload" href={asset("/media/hero-poster.webp")} as="image" type="image/webp" fetchPriority="high" />
     <style data-module-base-rules>{moduleBaseStyles}</style>
@@ -143,7 +143,7 @@ export function HomePage({ testCopy = false, previewModule, shopPreview, preview
       data-premium-reveal={testCopy ? "" : undefined}
     >
       <div className={`statement-copyblock module-base${testCopy ? " statement-copyblock--without-support" : ""}`} data-reveal>
-        <div className="happy-clients" aria-label="Más de 2000 clientes felices">
+        {webEyebrow ?? <div className="happy-clients" aria-label="Más de 2000 clientes felices">
           <span className="happy-clients-avatars" aria-hidden="true">
             {["003", "002", "001"].map((name, index) => (
               <img
@@ -159,7 +159,7 @@ export function HomePage({ testCopy = false, previewModule, shopPreview, preview
             ))}
           </span>
           <span className="happy-clients-label">MÁS DE 2000 CLIENTES FELICES</span>
-        </div>
+        </div>}
         <h2><span>Webs de alto impacto</span><em>ideadas para generar{" "}<br className="statement-title-desktop-break"/><b>confianza y resultados</b></em></h2>
         {!testCopy && <h3><b>Más confianza. Más consultas. Más ventas</b></h3>}
         <p className="statement-copy module-base-copy">
@@ -176,7 +176,7 @@ export function HomePage({ testCopy = false, previewModule, shopPreview, preview
         </p>
         <a className="orange-cta" href={WHATSAPP_URL}><span className="desktop-only">CHARLEMOS DE TU PROYECTO</span><span className="mobile-only">Contactanos</span></a>
       </div>
-      <WebScreenRotator />
+      {webPreview ?? <WebScreenRotator />}
     </section>
 
     <section className="ecommerce white-section shared-section-bg" id="tiendas">

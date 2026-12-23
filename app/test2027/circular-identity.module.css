@@ -1,0 +1,54 @@
+.badge {
+  position: relative;
+  width: clamp(128px, 12vw, 176px);
+  aspect-ratio: 1;
+  margin: 0 0 25px;
+  color: #151515;
+  font: 800 clamp(15px, 1.45vw, 21px)/1 "Gilroy ExtraBold", Arial, sans-serif;
+  perspective: 440px;
+  border-radius: 50%;
+  user-select: none;
+  cursor: grab;
+}
+
+.badge[data-dragging] { cursor: grabbing; }
+
+.tilt, .ring {
+  position: absolute;
+  inset: 0;
+}
+
+.tilt {
+  transform-style: preserve-3d;
+  transition: transform .28s cubic-bezier(.2, .75, .25, 1);
+}
+
+.letter {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.separator { color: #e64c0a; }
+
+.symbol {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  filter: brightness(0);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 700px) {
+  .badge { margin-inline: auto; margin-bottom: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge { cursor: default; }
+  .tilt { transition: none; }
+}
