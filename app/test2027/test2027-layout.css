@@ -187,6 +187,28 @@
   }
 }
 
+@media (max-width: 600px) {
+  #site-root .test2027-specular #soluciones-digitales [data-stage] {
+    width: min(100%, 479px);
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0 auto;
+    transform: none;
+  }
+
+  #site-root .test2027-specular #soluciones-digitales [data-node] {
+    width: 12cqw;
+  }
+
+  #site-root .test2027-specular #soluciones-digitales [data-node] span {
+    font-size: clamp(9px, 2.9cqw, 11px);
+  }
+
+  #site-root .test2027-specular #soluciones-digitales [data-hub] {
+    width: 29cqw;
+  }
+}
+
 #site-root .test2027-specular #soluciones-digitales-bento {
   background-color: #0b0b0b;
   background-image: repeating-linear-gradient(135deg, #ffffff05 0 1px, transparent 1px 10px), linear-gradient(#8792ac18, #8792ac18) !important;

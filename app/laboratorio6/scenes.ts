@@ -24,6 +24,7 @@ export type Variant = {
   colored?: boolean;
   quiet?: boolean;
   collapseOnExit?: boolean;
+  mobileOrbit?: boolean;
 };
 
 export const variants: readonly Variant[] = [
@@ -49,6 +50,12 @@ export type NodePose = Point & { scale: number; opacity: number; rx: number; ry:
 export function destination(variant: Variant, index: number, mobile: boolean): Coordinate {
   const row = index % 5;
   const side = index < 5 ? -1 : 1;
+  if (mobile && variant.mobileOrbit) {
+    // Mirror five evenly spaced positions on each side of the square stage.
+    const angle = (row - 2) * Math.PI / 5;
+    const radius = .75;
+    return [side * radius * Math.cos(angle), radius * Math.sin(angle)];
+  }
   const [x, y] = variant.layout[row];
   // Reflow the denser arrangements into five readable levels on narrow screens.
   return [side * (mobile ? .58 + (x - .47) * .35 : x), mobile ? (row - 2) * .37 : y];

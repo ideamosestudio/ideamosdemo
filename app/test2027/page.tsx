@@ -33,7 +33,7 @@ export default function Test2027Page() {
     <SpecularButtons />
     <TestTextReveal />
     <HomePage
-      previewModule={<><CompactOrbitalSection copy={teamCopy} /><ServiceBentoSection /></>}
+      previewModule={<><CompactOrbitalSection copy={teamCopy} mobileOrbit /><ServiceBentoSection /></>}
       webEyebrow={<CircularIdentity />}
       webLead={<>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas</b>.</>}
       webPreview={<WebVideoSlider />}

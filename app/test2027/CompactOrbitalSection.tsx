@@ -14,13 +14,16 @@ const previewVariants: readonly Variant[] = [{
   collapseOnExit: true,
 }];
 
-export default function CompactOrbitalSection({ copy }: { copy?: OrbitalCopy }) {
-  const { registerStage, move, leave } = useTechnologyScenes(previewVariants);
+const circularVariants: readonly Variant[] = [{ ...previewVariants[0], mobileOrbit: true }];
+
+export default function CompactOrbitalSection({ copy, mobileOrbit = false }: { copy?: OrbitalCopy; mobileOrbit?: boolean }) {
+  const variants = mobileOrbit ? circularVariants : previewVariants;
+  const { registerStage, move, leave } = useTechnologyScenes(variants);
 
   return <section className={`${orbitalStyles.study} ${styles.module}`} id="soluciones-digitales" aria-labelledby="test2027-soluciones" data-composition="6" data-scene-shell>
     <DarkGridBackground />
     <OrbitalComposition
-      variant={previewVariants[0]}
+      variant={variants[0]}
       index={0}
       stageRef={element => registerStage(0, element)}
       onMove={event => move(0, event)}
