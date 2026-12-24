@@ -39,6 +39,11 @@ export default function Test2027Page() {
       webLead={<>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas</b>.</>}
       webPreview={<WebVideoSlider />}
       webComparisonPreview={<CylsaTablet laptop />}
+      webComparisonLines={[
+        <>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas</b>.</>,
+        <><b>Diseño y contenido</b> trabajan <b>juntos para potenciar tu negocio</b>.</>,
+        <><b>Contactanos hoy</b> mismo y <b>charlemos de tu proyecto</b></>,
+      ]}
       webComparison
       webTitleAccent={<TerracottaAccent />}
       shopPreview={<GravedadPhone />}

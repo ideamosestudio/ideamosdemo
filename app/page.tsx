@@ -50,12 +50,13 @@ export function HomeModuleRules() {
   return <style data-module-base-rules>{moduleBaseStyles}</style>;
 }
 
-export function HomeWebStatement({ id = "web", testCopy = false, webComparison = false, webEyebrow, webLead, webPreview, webTitleAccent }: {
+export function HomeWebStatement({ id = "web", testCopy = false, webComparison = false, webEyebrow, webLead, webLines, webPreview, webTitleAccent }: {
   id?: string;
   testCopy?: boolean;
   webComparison?: boolean;
   webEyebrow?: ReactNode;
   webLead?: ReactNode;
+  webLines?: readonly ReactNode[];
   webPreview?: ReactNode;
   webTitleAccent?: ReactNode;
 }) {
@@ -87,6 +88,9 @@ export function HomeWebStatement({ id = "web", testCopy = false, webComparison =
         <h2><span>{webTitleAccent ? <>Webs de {webTitleAccent}</> : "Webs de alto impacto"}</span><em>ideadas para generar{" "}<br className="statement-title-desktop-break"/><b>confianza y resultados</b></em></h2>
         {!testCopy && !webComparison && <h3><b>Más confianza. Más consultas. Más ventas</b></h3>}
         <p className="statement-copy module-base-copy">
+          {webLines ? webLines.map((line, index) => (
+            <span className="module-base-copy__line" key={index}>{line}</span>
+          )) : <>
           <span className="module-base-copy__group">
             <span className="module-base-copy__line">{webLead ?? (testCopy
               ? <><b>Creamos sitios webs</b> que convierten <b>visitas en consultas y ventas.</b></>
@@ -97,6 +101,7 @@ export function HomeWebStatement({ id = "web", testCopy = false, webComparison =
             <span className="module-base-copy__line">Analizamos tus objetivos y proponemos <b>mejoras concretas</b>.</span>
             <span className="module-base-copy__line"><b>Charlemos de tu proyecto</b> y encontremos la mejor solución.</span>
           </span>
+          </>}
         </p>
         <a className="orange-cta" href={WHATSAPP_URL}><span className="desktop-only">CHARLEMOS DE TU PROYECTO</span><span className="mobile-only">Contactanos</span></a>
       </div>
@@ -104,13 +109,14 @@ export function HomeWebStatement({ id = "web", testCopy = false, webComparison =
     </section>;
 }
 
-export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead, webPreview, webComparisonPreview, webComparison = false, webTitleAccent, shopPreview, previewClassName }: { testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; webComparisonPreview?: ReactNode; webComparison?: boolean; webTitleAccent?: ReactNode; shopPreview?: ReactNode; previewClassName?: string } = {}) {
-  const webStatement = (id: string, preview = webPreview) => <HomeWebStatement
+export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead, webPreview, webComparisonPreview, webComparisonLines, webComparison = false, webTitleAccent, shopPreview, previewClassName }: { testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; webComparisonPreview?: ReactNode; webComparisonLines?: readonly ReactNode[]; webComparison?: boolean; webTitleAccent?: ReactNode; shopPreview?: ReactNode; previewClassName?: string } = {}) {
+  const webStatement = (id: string, preview = webPreview, lines?: readonly ReactNode[]) => <HomeWebStatement
     id={id}
     testCopy={testCopy}
     webComparison={webComparison}
     webEyebrow={webEyebrow}
     webLead={webLead}
+    webLines={lines}
     webPreview={preview}
     webTitleAccent={webTitleAccent}
   />;
@@ -128,7 +134,7 @@ export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead,
         {webStatement("web-sin-subtitulo")}
       </LightGridFrame>
       <LightGridFrame className="home-services-grid home-web-intro home-web-dark">
-        {webStatement("web-sin-subtitulo-2", webComparisonPreview)}
+        {webStatement("web-sin-subtitulo-2", webComparisonPreview, webComparisonLines)}
       </LightGridFrame>
     </>}
 
