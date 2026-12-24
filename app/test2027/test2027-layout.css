@@ -1,3 +1,31 @@
+#site-root .test2027-specular .light-grid-frame {
+  background-color: #f2f4fc;
+}
+
+#site-root .test2027-specular .home-web-dark {
+  background-color: #000;
+  background-image: linear-gradient(#ffffff0a 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0a 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.home-web-dark .light-grid-frame__border { border-color: #ffffff26; }
+.home-web-dark .light-grid-frame__node {
+  background: #161616;
+  border-color: #ffffff38;
+  box-shadow: 0 0 0 2px #000;
+}
+
+#site-root .test2027-specular .home-web-dark .statement-copyblock :is(h2, p, span, em, b):not([data-terracotta-accent]),
+#site-root .test2027-specular .home-web-dark [data-circular-identity],
+.home-web-dark .web-video-selector button:focus-visible {
+  color: #f5f5f5 !important;
+}
+
+.home-web-dark [data-terracotta-accent] {
+  background-image: linear-gradient(0deg, #ff7936, #ffb17a, #ff6524, #ff8a45);
+}
+
 #site-root .test2027-specular :is(#web-sin-subtitulo, #web-sin-subtitulo-2) {
   /* Let the rendered mockup blend with the shared light grid. */
   z-index: auto;
@@ -18,6 +46,106 @@
   display: none;
 }
 
+.home-web-intro .web-video {
+  position: relative;
+  width: min(100%, 560px);
+  margin: 0;
+  aspect-ratio: 1108 / 720;
+}
+
+.home-web-intro .web-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.web-video-selector {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.web-video-selector button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 32px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.web-video-selector button::before {
+  content: "";
+  width: 32px;
+  height: 5px;
+  background: #b7b9c1;
+  border-radius: 6px;
+  transition: background-color .2s ease;
+}
+
+.web-video-selector button:hover::before,
+.web-video-selector button[aria-pressed="true"]::before {
+  background: var(--orange);
+}
+
+.web-video-selector button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+  color: #151515;
+}
+
+@media (max-width: 980px) {
+  .home-web-intro .web-video { margin-bottom: 32px; }
+}
+
+@media (min-width: 981px) and (max-width: 1200px) {
+  #site-root .test2027-specular .home-web-intro .statement .statement-copyblock h2 {
+    font-size: min(3.8vw, 46px) !important;
+  }
+
+  #site-root .test2027-specular .home-web-intro .statement-copyblock {
+    text-align: left;
+  }
+}
+
+@media (min-width: 981px) {
+  /* Align the video to the heading and description, between the badge and CTA. */
+  #site-root .test2027-specular .home-web-intro .statement {
+    --video-bleed: clamp(24px, 1.8vw, 36px);
+    grid-template-columns: 44.2vw minmax(0, 1fr) !important;
+    grid-template-rows: repeat(4, auto);
+    gap: 0 !important;
+  }
+
+  #site-root .test2027-specular .home-web-intro .statement-copyblock {
+    display: grid;
+    grid-row: 1 / 5;
+    grid-template-rows: subgrid;
+  }
+
+  #site-root .test2027-specular .home-web-intro .screen-swap {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    margin: 0 !important;
+    min-height: 0 !important;
+    align-self: stretch !important;
+    aspect-ratio: auto !important;
+  }
+
+  .home-web-intro .web-video {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    inset-inline-start: 0;
+    height: calc(100% + 2 * var(--video-bleed));
+    width: auto;
+    max-width: 100%;
+  }
+}
+
 #site-root .test2027-specular :is(#web-sin-subtitulo, #web-sin-subtitulo-2) .module-base-copy__group + .module-base-copy__group {
   margin-top: 0 !important;
 }
@@ -28,8 +156,27 @@
   justify-content: center !important;
 }
 
-/* Distinct graphite shades on the two successive dark chapters. */
-#site-root .test2027-specular[data-surface-ready] #soluciones-digitales-bento {
+/* Each section paints its own background, including the two graphite shades. */
+#site-root .test2027-specular #soluciones-digitales {
+  background: radial-gradient(ellipse at 75% 50%, #82271940, transparent 65%), #0b0b0b;
+}
+
+#site-root .test2027-specular #soluciones-digitales-bento {
+  background-color: #0b0b0b;
   background-image: repeating-linear-gradient(135deg, #ffffff05 0 1px, transparent 1px 10px), linear-gradient(#8792ac18, #8792ac18) !important;
   border-top: 1px solid #ffffff1a;
 }
+
+#site-root .test2027-specular .home-logo-marquee {
+  background: transparent;
+}
+
+#site-root .test2027-specular .home-logo-marquee::before {
+  background: linear-gradient(90deg, #f2f4fc, transparent);
+}
+
+#site-root .test2027-specular .home-logo-marquee::after {
+  background: linear-gradient(270deg, #f2f4fc, transparent);
+}
+
+#site-root .test2027-specular .home-logo-marquee img { filter: brightness(0); }

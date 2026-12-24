@@ -7,16 +7,16 @@
 
 .stage[data-opaque="true"] { mix-blend-mode: multiply; }
 
-.preview,
-.laptop {
+.preview {
   width: min(100%, clamp(520px, 37.2vw, 714px));
   margin: 0;
 }
 
-.stage video {
+.preview video {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1030 / 720;
 }
 
 @media (min-width: 1101px) {
@@ -24,5 +24,5 @@
 }
 
 @media (max-width: 700px) {
-  .preview, .laptop { width: 100%; }
+  .preview { width: 100%; }
 }
