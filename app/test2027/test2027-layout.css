@@ -3,8 +3,6 @@
 }
 
 #site-root .test2027-specular .home-web-dark {
-  --silver: linear-gradient(105deg, #a2aab5 0%, #f9fcff 18%, #bcc4ce 35%,
-    #798595 49%, #f8fbff 63%, #c6d0d9 78%, #929ba9 100%);
   background: radial-gradient(ellipse 115% 105% at 78% 50%, #35070c, #1c0407 35%, #0d0204 69%, #070103);
 }
 
@@ -37,19 +35,26 @@
   -webkit-text-stroke: 0;
 }
 
-.home-web-dark [data-terracotta-accent] {
-  background-image: var(--silver);
-  background-size: 140% 100%;
-  animation-name: silverShine;
-}
+/* The dark statement uses the same two vertical gradients as the cover. */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  #site-root .test2027-specular .home-web-dark h2 > span {
+    background-image: linear-gradient(180deg, #fff, #9ea1ab);
+  }
 
-@keyframes silverShine {
-  from { background-position: 0% 50%; }
-  to { background-position: 100% 50%; }
-}
+  #site-root .test2027-specular .home-web-dark h2 > em {
+    background-image: linear-gradient(180deg, #fafafa, #8d919d);
+  }
 
-.home-web-dark [data-circular-identity] span {
-  color: #d0d2d6;
+  #site-root .test2027-specular .home-web-dark h2 > :is(span, em) {
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .home-web-dark [data-terracotta-accent] {
+    background: none;
+    animation: none;
+  }
 }
 
 #site-root .test2027-specular :is(#web-sin-subtitulo, #web-sin-subtitulo-2) {
@@ -81,6 +86,10 @@
 
 .home-web-intro:not(.home-web-dark) .web-video {
   aspect-ratio: 1.38;
+}
+
+.home-web-dark .web-video {
+  scale: .82;
 }
 
 .home-web-intro .web-video video {
