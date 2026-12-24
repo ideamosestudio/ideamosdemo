@@ -46,10 +46,6 @@
   background-image: radial-gradient(ellipse at 75% 50%, #82271940, transparent 65%) !important;
 }
 
-#site-root main[data-surface-ready] .drift-wall-vignette {
-  background: radial-gradient(ellipse 82% 78% at 50% 50%, transparent 52%, var(--surface-edge) 100%);
-}
-
 /* The short client-logo strip follows the surrounding chapter rather than
    initiating a second, momentary color change. */
 #site-root main[data-surface-ready] .home-logo-marquee::before { background: linear-gradient(90deg, var(--surface-edge), transparent); }

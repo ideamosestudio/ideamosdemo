@@ -1,6 +1,31 @@
 .drift-wall-stage{position:relative;width:100%;height:100vh;overflow:hidden;background:transparent}
-.drift-wall-vignette{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse 82% 78% at 50% 50%,transparent 52%,#0b0b0b 100%)}
-.pdw-section{background:#0b0b0b}
+.pdw-section {
+  --pdw-surface: var(--surface-edge, #0b0b0b);
+  background: var(--pdw-surface);
+}
+
+.drift-wall-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(ellipse 82% 78% at 50% 50%, transparent 52%, var(--pdw-surface) 100%);
+}
+
+/* Fade the horizontal cuts into the same surface as the surrounding section. */
+.drift-wall-stage::before,
+.drift-wall-stage::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  z-index: 6;
+  height: clamp(96px, 12vw, 170px);
+  pointer-events: none;
+  background: linear-gradient(var(--fade-direction), var(--pdw-surface), color-mix(in srgb, var(--pdw-surface) 92%, transparent) 24%, transparent);
+}
+
+.drift-wall-stage::before { top: 0; --fade-direction: to bottom; }
+.drift-wall-stage::after { bottom: 0; --fade-direction: to top; }
 .pdw-section:before,.pdw-section:after{display:none!important}
 .drift-wall{position:relative;width:100%;height:100%;overflow:hidden;perspective:var(--dw-perspective,1200px);perspective-origin:50% 50%;--dw-tile-w:200px;--dw-tile-h:132px;--dw-gap:18px;--dw-radius:14px;--dw-lift:64px;--dw-dim:.55;--dw-gray:0;--dw-overlay:#060010;--dw-edge:38%;display:flex;align-items:center;justify-content:center}
 .drift-wall__plane{position:relative;display:flex;flex-direction:row;transform-style:preserve-3d;cursor:pointer;transform-origin:50% 50%;will-change:transform}
