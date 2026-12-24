@@ -3,6 +3,7 @@ import { createPageMetadata } from "../../lib/seo";
 import { HomePage } from "../page";
 import CompactOrbitalSection from "./CompactOrbitalSection";
 import WebVideoSlider from "./WebVideoSlider";
+import CylsaTablet from "./CylsaTablet";
 import CircularIdentity from "./CircularIdentity";
 import ServiceBentoSection from "./ServiceBentoSection";
 import GravedadPhone from "./GravedadPhone";
@@ -37,6 +38,7 @@ export default function Test2027Page() {
       webEyebrow={<CircularIdentity />}
       webLead={<>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas</b>.</>}
       webPreview={<WebVideoSlider />}
+      webComparisonPreview={<CylsaTablet laptop />}
       webComparison
       webTitleAccent={<TerracottaAccent />}
       shopPreview={<GravedadPhone />}
