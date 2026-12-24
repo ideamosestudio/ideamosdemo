@@ -3,32 +3,49 @@
 }
 
 #site-root .test2027-specular .home-web-dark {
-  background-color: #060607;
-  background-image: linear-gradient(#ffffff08 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff08 1px, transparent 1px),
-    radial-gradient(ellipse at 75% 50%, #25262a66, transparent 62%);
-  background-size: 64px 64px, 64px 64px, 100% 100%;
+  --silver: linear-gradient(105deg, #a2aab5 0%, #f9fcff 18%, #bcc4ce 35%,
+    #798595 49%, #f8fbff 63%, #c6d0d9 78%, #929ba9 100%);
+  background: radial-gradient(ellipse 115% 105% at 78% 50%, #35070c, #1c0407 35%, #0d0204 69%, #070103);
 }
 
-.home-web-dark .light-grid-frame__border { border-color: #ffffff26; }
-.home-web-dark .light-grid-frame__node {
-  background: #161616;
-  border-color: #ffffff38;
-  box-shadow: 0 0 0 2px #000;
+.home-web-dark .light-grid-frame__border {
+  display: none;
 }
 
-#site-root .test2027-specular .home-web-dark .statement-copyblock :is(h2, p, span, em, b):not([data-terracotta-accent]),
-#site-root .test2027-specular .home-web-dark [data-circular-identity],
-.home-web-dark .web-video-selector button:focus-visible {
+#site-root .test2027-specular .home-web-dark .statement-copyblock :is(h2, em, b):not([data-terracotta-accent]),
+#site-root .test2027-specular .home-web-dark [data-circular-identity] {
   color: #f5f5f5 !important;
 }
 
-.home-web-dark [data-terracotta-accent] {
-  background-image: linear-gradient(105deg, #fff 4%, #e5e7eb 30%, #969ba4 47%, #fff 58%, #c7cacf 76%, #fff 100%);
+#site-root .test2027-specular .home-web-dark .statement .statement-copyblock h2 {
+  letter-spacing: -.03em !important;
+  line-height: 1.08 !important;
 }
 
-.home-web-dark [data-circular-identity] img {
-  filter: grayscale(1) brightness(2.15);
+#site-root .test2027-specular .home-web-dark .statement .module-base-copy {
+  color: #e3e1e2 !important;
+  letter-spacing: .014em !important;
+  word-spacing: .035em;
+  line-height: 1.72 !important;
+}
+
+#site-root .test2027-specular .home-web-dark .statement .module-base-copy b {
+  font: inherit !important;
+  font-family: "Roboto", Arial, sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: .02em !important;
+  -webkit-text-stroke: 0;
+}
+
+.home-web-dark [data-terracotta-accent] {
+  background-image: var(--silver);
+  background-size: 140% 100%;
+  animation-name: silverShine;
+}
+
+@keyframes silverShine {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
 }
 
 .home-web-dark [data-circular-identity] span {
@@ -171,6 +188,12 @@
   .home-web-dark .web-video { width: 100%; }
 }
 
+@media (max-width: 360px) {
+  #site-root .test2027-specular .home-web-dark .statement {
+    padding-inline: 26px !important;
+  }
+}
+
 @media (min-width: 981px) and (max-width: 1200px) {
   #site-root .test2027-specular .home-web-intro .statement .statement-copyblock h2 {
     font-size: min(3.8vw, 46px) !important;
@@ -215,14 +238,16 @@
     max-width: 100%;
   }
 
-  #site-root .test2027-specular .home-web-dark .statement {
-    grid-template-columns: 40vw minmax(0, 1fr) !important;
-  }
-
   .home-web-dark .web-video {
     height: calc(130% + 2.6 * var(--video-bleed));
     inset-inline-end: 0;
     margin-inline: auto;
+  }
+}
+
+@media (min-width: 1201px) {
+  #site-root .test2027-specular .home-web-dark .statement {
+    grid-template-columns: 40vw minmax(0, 1fr) !important;
   }
 }
 

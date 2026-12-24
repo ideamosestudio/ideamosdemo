@@ -43,6 +43,19 @@
   user-select: none;
 }
 
+:global(.home-web-dark) .symbol {
+  opacity: 0;
+}
+
+:global(.home-web-dark) .tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--silver);
+  mask: var(--symbol-image) center / 30% auto no-repeat;
+  pointer-events: none;
+}
+
 @media (max-width: 700px) {
   .badge { margin-inline: auto; margin-bottom: 24px; }
 }
