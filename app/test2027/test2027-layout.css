@@ -10,6 +10,14 @@
   pointer-events: none;
 }
 
+#site-root .test2027-specular .home-web-intro .statement-copyblock {
+  top: 0;
+}
+
+#site-root .test2027-specular .home-web-intro .statement-copyblock::after {
+  display: none;
+}
+
 #site-root .test2027-specular :is(#web-sin-subtitulo, #web-sin-subtitulo-2) .module-base-copy__group + .module-base-copy__group {
   margin-top: 0 !important;
 }

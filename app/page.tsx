@@ -104,7 +104,17 @@ export function HomeWebStatement({ id = "web", testCopy = false, webComparison =
     </section>;
 }
 
-export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead, webPreview, webComparison = false, webTitleAccent, shopPreview, previewClassName }: { testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; webComparison?: boolean; webTitleAccent?: ReactNode; shopPreview?: ReactNode; previewClassName?: string } = {}) {
+export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead, webIntroPreview, webPreview, webComparison = false, webTitleAccent, shopPreview, previewClassName }: { testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webIntroPreview?: ReactNode; webPreview?: ReactNode; webComparison?: boolean; webTitleAccent?: ReactNode; shopPreview?: ReactNode; previewClassName?: string } = {}) {
+  const webStatement = (id: string, preview = webPreview) => <HomeWebStatement
+    id={id}
+    testCopy={testCopy}
+    webComparison={webComparison}
+    webEyebrow={webEyebrow}
+    webLead={webLead}
+    webPreview={preview}
+    webTitleAccent={webTitleAccent}
+  />;
+
   return <main className={`home-page${previewClassName ? ` ${previewClassName}` : ""}`}>
     <link rel="preload" href={asset("/media/hero-poster.webp")} as="image" type="image/webp" fetchPriority="high" />
     <HomeModuleRules />
@@ -112,6 +122,10 @@ export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead,
     <SiteHeader />
 
     <HomeHero />
+
+    {webComparison && <LightGridFrame className="home-services-grid home-web-intro">
+      {webStatement("web-sin-subtitulo", webIntroPreview)}
+    </LightGridFrame>}
 
     {previewModule ?? <section className="service-guide service-directory" aria-labelledby="explorar-servicios">
       <div className="service-directory__inner">
@@ -149,7 +163,7 @@ export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead,
     </section>}
 
     <LightGridFrame className="home-services-grid">
-    {(webComparison ? ["web-sin-subtitulo", "web-sin-subtitulo-2"] : ["web"]).map(id => <HomeWebStatement key={id} id={id} testCopy={testCopy} webComparison={webComparison} webEyebrow={webEyebrow} webLead={webLead} webPreview={webPreview} webTitleAccent={webTitleAccent} />)}
+    {webStatement(webComparison ? "web-sin-subtitulo-2" : "web")}
 
     <section className="ecommerce white-section shared-section-bg" id="tiendas">
       <div className="section-heading" data-reveal><p>ECOMMERCE ESTRATÉGICO</p><h2>¿Necesitás una tienda online para automatizar tus ventas?</h2><span><b>Automatizá tus ventas</b> con una <b>tienda diseñada para convertir</b>: estrategia, procesos simples y <b>tecnología que trabaja por vos.</b> Es escalable, segura y pensada para crecer con tu negocio.</span></div>
