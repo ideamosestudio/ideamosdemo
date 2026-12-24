@@ -2,13 +2,10 @@ import type { Metadata } from "next";
 import { createPageMetadata } from "../../lib/seo";
 import { HomePage } from "../page";
 import CompactOrbitalSection from "./CompactOrbitalSection";
-import WebVideoSlider from "./WebVideoSlider";
 import CylsaTablet from "./CylsaTablet";
 import CircularIdentity from "./CircularIdentity";
-import ServiceBentoSection from "./ServiceBentoSection";
 import GravedadPhone from "./GravedadPhone";
 import SpecularButtons from "./SpecularButtons";
-import TerracottaAccent from "./TerracottaAccent";
 import TestTextReveal from "./TestTextReveal";
 import "./specular-buttons.css";
 import "./test2027-layout.css";
@@ -34,18 +31,15 @@ export default function Test2027Page() {
     <SpecularButtons />
     <TestTextReveal />
     <HomePage
-      previewModule={<><CompactOrbitalSection copy={teamCopy} mobileOrbit /><ServiceBentoSection /></>}
+      previewModule={<CompactOrbitalSection copy={teamCopy} mobileOrbit />}
       webEyebrow={<CircularIdentity />}
-      webLead={<>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas</b>.</>}
-      webPreview={<WebVideoSlider />}
-      webComparisonPreview={<CylsaTablet laptop />}
-      webComparisonLines={[
+      webPreview={<CylsaTablet laptop />}
+      webLines={[
         <>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas</b>.</>,
         <><b>Diseño y contenido</b> trabajan <b>juntos para potenciar tu negocio</b>.</>,
         <><b>Contactanos hoy</b> mismo y <b>charlemos de tu proyecto</b>.</>,
       ]}
       webComparison
-      webTitleAccent={<TerracottaAccent />}
       shopPreview={<GravedadPhone />}
       previewClassName="test2027-specular"
     />

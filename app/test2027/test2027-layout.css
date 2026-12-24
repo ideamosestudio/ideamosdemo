@@ -2,32 +2,39 @@
   background-color: #f2f4fc;
 }
 
+#site-root .test2027-specular .home-web-intro:not(.home-web-dark) {
+  background: #fff;
+}
+
 #site-root .test2027-specular .home-web-dark {
   background: radial-gradient(ellipse 115% 105% at 78% 50%, #35070c, #1c0407 35%, #0d0204 69%, #070103);
 }
 
-.home-web-dark .light-grid-frame__border {
+.home-web-intro .light-grid-frame__border {
   display: none;
 }
 
-#site-root .test2027-specular .home-web-dark .statement-copyblock :is(h2, em, b):not([data-terracotta-accent]),
+#site-root .test2027-specular .home-web-dark .statement-copyblock :is(h2, em, b),
 #site-root .test2027-specular .home-web-dark [data-circular-identity] {
   color: #f5f5f5 !important;
 }
 
-#site-root .test2027-specular .home-web-dark .statement .statement-copyblock h2 {
+#site-root .test2027-specular .home-web-intro .statement .statement-copyblock h2 {
   letter-spacing: -.03em !important;
   line-height: 1.08 !important;
 }
 
 #site-root .test2027-specular .home-web-dark .statement .module-base-copy {
   color: #e3e1e2 !important;
+}
+
+#site-root .test2027-specular .home-web-intro .statement .module-base-copy {
   letter-spacing: .014em !important;
   word-spacing: .035em;
   line-height: 1.72 !important;
 }
 
-#site-root .test2027-specular .home-web-dark .statement .module-base-copy b {
+#site-root .test2027-specular .home-web-intro .statement .module-base-copy b {
   font: inherit !important;
   font-family: "Roboto", Arial, sans-serif !important;
   font-weight: 600 !important;
@@ -50,15 +57,9 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-
-  .home-web-dark [data-terracotta-accent] {
-    background: none;
-    animation: none;
-  }
 }
 
 #site-root .test2027-specular :is(#web-sin-subtitulo, #web-sin-subtitulo-2) {
-  /* Let the rendered mockup blend with the shared light grid. */
   z-index: auto;
 }
 
@@ -84,10 +85,6 @@
   aspect-ratio: 1108 / 720;
 }
 
-.home-web-intro:not(.home-web-dark) .web-video {
-  aspect-ratio: 1.38;
-}
-
 .home-web-intro .web-video video {
   display: block;
   width: 100%;
@@ -95,107 +92,13 @@
   object-fit: contain;
 }
 
-/* Blend the opaque white surround of the catalog with the light grid. */
-.home-web-intro .screen-swap:has(video[src$="sunglass-catalog-720.mp4"]) {
-  mix-blend-mode: multiply;
-}
-
-.web-video-selector {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding-top: 10px;
-  color: #18191b;
-  font: 500 14px/1.4 "Roboto", Arial, sans-serif;
-}
-
-.web-video-selector button,
-.web-video-details button {
-  cursor: pointer;
-  color: inherit;
-  background: transparent;
-  padding: 0;
-  border: 0;
-}
-
-.web-video-selector :is(.web-video-prev, .web-video-next),
-.web-video-details button {
-  display: grid;
-  place-items: center;
-  flex: 0 0 38px;
-  width: 38px;
-  height: 38px;
-  border: 1px solid #17182038;
-  border-radius: 50%;
-}
-
-.web-video-selector :is(.web-video-prev, .web-video-next)::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  border: solid currentColor;
-  border-width: 2px 2px 0 0;
-  transform: translateX(-2px) rotate(45deg);
-}
-
-.web-video-selector .web-video-prev::before {
-  transform: translateX(2px) rotate(-135deg);
-}
-
-.web-video-selector :is(.web-video-prev, .web-video-next):hover {
-  background: #151515;
-  color: white;
-}
-
-.web-video-label {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: 0 12px;
-}
-
-.web-video-label strong { font-weight: 700; }
-.web-video-label span { color: #555964; font-variant-numeric: tabular-nums; }
-.web-video-label button {
-  min-height: 32px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.web-video-selector button:focus-visible,
-.web-video-details button:focus-visible {
-  outline: 2px solid #b83f09;
-  outline-offset: 2px;
-}
-
-.web-video-details {
-  width: min(860px, 92vw);
-  max-height: 90dvh;
-  margin: auto;
-  padding: clamp(18px, 3vw, 36px);
-  background: #f2f4fc;
-  color: #151515;
-  border: 0;
-  border-radius: 16px;
-}
-
-.web-video-details::backdrop { background: #050506d9; }
-.web-video-details button { float: right; font-size: 24px; }
-.web-video-details h3 { font-size: clamp(20px, 3vw, 30px); margin: 0 42px 6px 0; }
-.web-video-details p { font-size: 16px; margin: 0 0 18px; }
-.web-video-details video { display: block; width: 100%; max-height: 62dvh; }
-
 @media (max-width: 980px) {
-  .home-web-intro:not(.home-web-dark) .web-video { margin-bottom: 64px; }
-  .home-web-dark .web-video { width: 100%; }
-  .home-web-dark .module-base-copy__line { text-wrap: balance; }
+  .home-web-intro .web-video { width: 100%; }
+  .home-web-intro .module-base-copy__line { text-wrap: balance; }
 }
 
 @media (max-width: 360px) {
-  #site-root .test2027-specular .home-web-dark .statement {
+  #site-root .test2027-specular .home-web-intro .statement {
     padding-inline: 26px !important;
   }
 }
@@ -213,8 +116,8 @@
 @media (min-width: 981px) {
   /* Align the video to the heading and description, between the badge and CTA. */
   #site-root .test2027-specular .home-web-intro .statement {
-    --video-bleed: clamp(24px, 1.8vw, 36px);
-    grid-template-columns: 44.2vw minmax(0, 1fr) !important;
+    --video-bleed: clamp(20px, 1.55vw, 32px);
+    grid-template-columns: min(44.2vw, 520px + 15vw) minmax(0, 1fr) !important;
     grid-template-rows: repeat(4, auto);
     gap: 0 !important;
   }
@@ -239,17 +142,7 @@
     top: 50%;
     transform: translateY(-50%);
     inset-inline-start: 0;
-    height: calc(100% + 2 * var(--video-bleed));
     width: auto;
-    max-width: 100%;
-  }
-
-  #site-root .test2027-specular .home-web-dark .statement {
-    --video-bleed: clamp(20px, 1.55vw, 32px);
-    grid-template-columns: min(44.2vw, 520px + 15vw) minmax(0, 1fr) !important;
-  }
-
-  .home-web-dark .web-video {
     height: calc(125% + 2.5 * var(--video-bleed));
     max-width: calc(100% + 4vw);
   }
@@ -312,12 +205,6 @@
   #site-root .test2027-specular #soluciones-digitales [data-hub] {
     width: 29cqw;
   }
-}
-
-#site-root .test2027-specular #soluciones-digitales-bento {
-  background-color: #0b0b0b;
-  background-image: repeating-linear-gradient(135deg, #ffffff05 0 1px, transparent 1px 10px), linear-gradient(#8792ac18, #8792ac18) !important;
-  border-top: 1px solid #ffffff1a;
 }
 
 #site-root .test2027-specular .home-logo-marquee {

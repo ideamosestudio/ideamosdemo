@@ -4,8 +4,6 @@ import { useEffect } from "react";
 
 const selectors = [
   "#soluciones-digitales h2", "#soluciones-digitales [class*='description']",
-  "#soluciones-digitales-bento h2", "#soluciones-digitales-bento h3",
-  "#soluciones-digitales-bento [class*='intro'] > p", "#soluciones-digitales-bento a[data-bento-reveal] > p",
   ".statement-copyblock > h2", ".statement-copyblock > h3", ".statement-copyblock > .statement-copy",
   ".ecommerce .section-heading h2", ".ecommerce .section-heading > span",
   ".ecommerce .shop-column article h3", ".ecommerce .shop-column article p",

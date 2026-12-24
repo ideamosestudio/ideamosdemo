@@ -49,10 +49,6 @@
     transition: opacity .55s ease-out, filter .65s ease-out, translate .8s cubic-bezier(.16, 1, .3, 1) !important;
   }
 
-  #site-root .home-page.test2027-specular #soluciones-digitales-bento :is(header > div + div, a[data-bento-reveal] + a)[data-text-reveal="revealed"] {
-    transition-delay: .08s !important;
-  }
-
   #site-root .test2027-specular .hero-center > :is(.availability, h1, .hero-copy, .hero-actions, .hero-assurance):not(:focus-within) {
     animation: test2027HeroText .8s cubic-bezier(.16, 1, .3, 1) backwards;
   }

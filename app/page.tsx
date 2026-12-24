@@ -109,15 +109,15 @@ export function HomeWebStatement({ id = "web", testCopy = false, webComparison =
     </section>;
 }
 
-export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead, webPreview, webComparisonPreview, webComparisonLines, webComparison = false, webTitleAccent, shopPreview, previewClassName }: { testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; webComparisonPreview?: ReactNode; webComparisonLines?: readonly ReactNode[]; webComparison?: boolean; webTitleAccent?: ReactNode; shopPreview?: ReactNode; previewClassName?: string } = {}) {
-  const webStatement = (id: string, preview = webPreview, lines?: readonly ReactNode[]) => <HomeWebStatement
+export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead, webPreview, webLines, webComparison = false, webTitleAccent, shopPreview, previewClassName }: { testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; webLines?: readonly ReactNode[]; webComparison?: boolean; webTitleAccent?: ReactNode; shopPreview?: ReactNode; previewClassName?: string } = {}) {
+  const webStatement = (id: string) => <HomeWebStatement
     id={id}
     testCopy={testCopy}
     webComparison={webComparison}
     webEyebrow={webEyebrow}
     webLead={webLead}
-    webLines={lines}
-    webPreview={preview}
+    webLines={webLines}
+    webPreview={webPreview}
     webTitleAccent={webTitleAccent}
   />;
 
@@ -134,7 +134,7 @@ export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead,
         {webStatement("web-sin-subtitulo")}
       </LightGridFrame>
       <LightGridFrame className="home-services-grid home-web-intro home-web-dark">
-        {webStatement("web-sin-subtitulo-2", webComparisonPreview, webComparisonLines)}
+        {webStatement("web-sin-subtitulo-2")}
       </LightGridFrame>
     </>}
 
