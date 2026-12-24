@@ -22,12 +22,18 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, googleBot: { index: false, follow: false, noimageindex: true } },
 };
 
+const teamCopy = {
+  eyebrow: "UN EQUIPO DE EXPERTOS",
+  title: <>Tecnología y diseño{" "}<br />para que tu empresa{" "}<br /><span>llegue más lejos</span></>,
+  description: "Cada empresa es un mundo. En Ideamos ponemos nuestra experiencia y nuestro equipo al servicio de la tuya, con desarrollos a medida para que vendas más y vivas mejor. Contactanos hoy.",
+};
+
 export default function Test2027Page() {
   return <>
     <SpecularButtons />
     <TestTextReveal />
     <HomePage
-      previewModule={<><CompactOrbitalSection /><ServiceBentoSection /></>}
+      previewModule={<><CompactOrbitalSection copy={teamCopy} /><ServiceBentoSection /></>}
       webEyebrow={<CircularIdentity />}
       webLead={<>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas</b>.</>}
       webPreview={<WebVideoSlider />}

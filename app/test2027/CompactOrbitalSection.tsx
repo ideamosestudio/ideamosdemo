@@ -1,6 +1,6 @@
 "use client";
 
-import OrbitalComposition from "../laboratorio7/OrbitalComposition";
+import OrbitalComposition, { type OrbitalCopy } from "../laboratorio7/OrbitalComposition";
 import { orbitalVariants } from "../laboratorio7/orbital-compositions";
 import orbitalStyles from "../laboratorio7/laboratorio7.module.css";
 import { useTechnologyScenes } from "../laboratorio6/useTechnologyScenes";
@@ -14,7 +14,7 @@ const previewVariants: readonly Variant[] = [{
   collapseOnExit: true,
 }];
 
-export default function CompactOrbitalSection() {
+export default function CompactOrbitalSection({ copy }: { copy?: OrbitalCopy }) {
   const { registerStage, move, leave } = useTechnologyScenes(previewVariants);
 
   return <section className={`${orbitalStyles.study} ${styles.module}`} id="soluciones-digitales" aria-labelledby="test2027-soluciones" data-composition="6" data-scene-shell>
@@ -26,6 +26,7 @@ export default function CompactOrbitalSection() {
       onMove={event => move(0, event)}
       onLeave={() => leave(0)}
       heading="h2"
+      copy={copy}
       titleId="test2027-soluciones"
       className={styles.glow}
       eager={false}

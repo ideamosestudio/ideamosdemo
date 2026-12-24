@@ -158,7 +158,33 @@
 
 /* Each section paints its own background, including the two graphite shades. */
 #site-root .test2027-specular #soluciones-digitales {
-  background: radial-gradient(ellipse at 75% 50%, #82271940, transparent 65%), #0b0b0b;
+  background: #090909;
+}
+
+#site-root .test2027-specular #soluciones-digitales [data-stage] {
+  background: transparent;
+  --orbital-glow: 0;
+}
+
+/* The halo moves with the central mark, including on the stacked mobile layout. */
+#site-root .test2027-specular #soluciones-digitales [data-hub]::before {
+  inset: -42%;
+  opacity: 1;
+  background: radial-gradient(circle, #ff701f36, #ff651412 43%, transparent 70%);
+}
+
+#site-root .test2027-specular #test2027-soluciones {
+  font-size: clamp(30px, 3.2vw, 48px);
+}
+
+#site-root .test2027-specular #test2027-soluciones > span:not([data-scroll-word])::after {
+  content: ".";
+}
+
+@media (max-width: 900px) {
+  #site-root .test2027-specular #test2027-soluciones {
+    font-size: clamp(26px, 8vw, 46px);
+  }
 }
 
 #site-root .test2027-specular #soluciones-digitales-bento {
