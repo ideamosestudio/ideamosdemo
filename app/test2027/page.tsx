@@ -6,9 +6,9 @@ import CylsaTablet from "./CylsaTablet";
 import CircularIdentity from "./CircularIdentity";
 import ServiceBentoSection from "./ServiceBentoSection";
 import GravedadPhone from "./GravedadPhone";
+import SpecularButtons from "./SpecularButtons";
 import TerracottaAccent from "./TerracottaAccent";
 import TestTextReveal from "./TestTextReveal";
-import TestScrollIdle from "./TestScrollIdle";
 import SectionThemeTransition from "../../components/SectionThemeTransition";
 import "./specular-buttons.css";
 import "./test2027-layout.css";
@@ -25,9 +25,9 @@ export const metadata: Metadata = {
 
 export default function Test2027Page() {
   return <>
+    <SpecularButtons />
     <TestTextReveal />
-    <TestScrollIdle />
     <SectionThemeTransition page="test2027" />
-    <HomePage lightweight previewModule={<><CompactOrbitalSection staticOnly /><ServiceBentoSection /></>} webEyebrow={<CircularIdentity />} webLead={<>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas</b>.</>} webPreview={<CylsaTablet />} webComparison webTitleAccent={<TerracottaAccent />} shopPreview={<GravedadPhone />} previewClassName="test2027-specular" />
+    <HomePage previewModule={<><CompactOrbitalSection /><ServiceBentoSection /></>} webEyebrow={<CircularIdentity />} webLead={<>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas</b>.</>} webPreview={<CylsaTablet />} webComparison webTitleAccent={<TerracottaAccent />} shopPreview={<GravedadPhone />} previewClassName="test2027-specular" />
   </>;
 }

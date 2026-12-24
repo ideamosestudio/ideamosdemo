@@ -43,14 +43,14 @@ function scrollProgress(variant: Variant, bounds: Pick<DOMRectReadOnly, "top" | 
   return Math.min(incoming, outgoing);
 }
 
-function renderStage(runtime: Runtime, dt: number, reduced: boolean) {
+function renderStage(runtime: Runtime, rect: DOMRect, dt: number, reduced: boolean) {
   const { stage, canvas, context, hub, nodes, range } = runtime;
   const { variant } = runtime;
-  const rect = stage.getBoundingClientRect();
   // Draw in the stage's local coordinate space so a scaled presentation keeps
   // the canvas, orbit positions and CSS-transformed icons aligned.
   const width = stage.clientWidth, height = stage.clientHeight;
   if (!width || !height) return;
+  const hubSize = hub.clientWidth;
   if (width !== runtime.width || height !== runtime.height) {
     runtime.width = width;
     runtime.height = height;
@@ -78,7 +78,7 @@ function renderStage(runtime: Runtime, dt: number, reduced: boolean) {
   const percent = String(Math.round(runtime.progress * 100));
   if (range && range.value !== percent) range.value = percent;
   if (stage.dataset.progress !== percent) stage.dataset.progress = percent;
-  stage.dataset.live = "true";
+  if (stage.dataset.live !== "true") stage.dataset.live = "true";
   const pointer = reduced ? origin : runtime.pointer;
   hub.style.transform = reduced ? "" : `translate3d(${pointer.x * 6}px,${pointer.y * 4}px,0)`;
   if (variant.quiet) runtime.layers.forEach((layer, i) => {
@@ -88,13 +88,13 @@ function renderStage(runtime: Runtime, dt: number, reduced: boolean) {
   if (context) context.clearRect(0, 0, width, height);
   const isLight = variant.theme === "light";
   const center = { x: width / 2, y: height / 2 };
-  const hubSize = hub.clientWidth;
   const hubRadius = hubSize * .23;
   nodes.forEach((node, i) => {
     const pose = nodePose(variant, i, runtime.progress, runtime.time, width, height, pointer, reduced);
     node.style.transform = `translate3d(${pose.x.toFixed(2)}px,${pose.y.toFixed(2)}px,0) translate(-50%,-50%) perspective(650px) rotateX(${pose.rx.toFixed(2)}deg) rotateY(${pose.ry.toFixed(2)}deg) rotateZ(${pose.rz.toFixed(2)}deg) scale(${pose.scale.toFixed(3)})`;
     node.style.opacity = String(pose.opacity);
-    node.dataset.highlighted = String(runtime.hovered === i);
+    const highlighted = String(runtime.hovered === i);
+    if (node.dataset.highlighted !== highlighted) node.dataset.highlighted = highlighted;
     if (!context) return;
     const row = i % 5, side = i < 5 ? -1 : 1;
     // All ten traces terminate underneath the moving symbol and their own icons.
@@ -106,7 +106,7 @@ function renderStage(runtime: Runtime, dt: number, reduced: boolean) {
   });
 }
 
-export function useTechnologyScenes(variants: readonly Variant[], staticOnly = false) {
+export function useTechnologyScenes(variants: readonly Variant[]) {
   const stages = useRef<(HTMLDivElement | null)[]>([]);
   const runtimes = useRef<Runtime[]>([]);
   const [paused, setPaused] = useState<boolean[]>(() => variants.map(() => false));
@@ -130,7 +130,7 @@ export function useTechnologyScenes(variants: readonly Variant[], staticOnly = f
     let renderer: SymbolRenderer | null = null;
     let loading = false, failed = false, disposed = false;
     let active = -1, frame = 0, lastTime = 0;
-    let reducedMotion = staticOnly || media.matches;
+    let reducedMotion = media.matches;
 
     function wake() {
       if (!frame && !disposed && !document.hidden && scenes.some(scene => scene.visible)) frame = requestAnimationFrame(tick);
@@ -162,8 +162,8 @@ export function useTechnologyScenes(variants: readonly Variant[], staticOnly = f
       let best = -1, bestScore = -Infinity;
       scenes.forEach((runtime, i) => {
         if (!runtime.visible) return;
-        renderStage(runtime, dt, reducedMotion);
         const rect = runtime.stage.getBoundingClientRect();
+        renderStage(runtime, rect, dt, reducedMotion);
         const overlap = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
         const score = overlap - Math.abs((rect.top + rect.bottom) / 2 - innerHeight / 2) * .15;
         if (score > bestScore) { best = i; bestScore = score; }
@@ -215,12 +215,11 @@ export function useTechnologyScenes(variants: readonly Variant[], staticOnly = f
     scenes.forEach(scene => resize.observe(scene.stage));
 
     const scroll = () => {
-      if (staticOnly) return;
       scenes.forEach(scene => { if (scene.replay === null) scene.manual = null; });
       wake();
     };
     const motionChange = () => {
-      reducedMotion = staticOnly || media.matches;
+      reducedMotion = media.matches;
       setReduced(reducedMotion);
       scenes.forEach(scene => {
         scene.progress = reducedMotion ? 1 : scene.progress;
@@ -250,7 +249,7 @@ export function useTechnologyScenes(variants: readonly Variant[], staticOnly = f
       renderer?.dispose();
       runtimes.current = [];
     };
-  }, [variants, staticOnly]);
+  }, [variants]);
 
   function move(index: number, event: PointerEvent<HTMLDivElement>) {
     const runtime = runtimes.current[index];

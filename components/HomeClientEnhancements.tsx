@@ -22,9 +22,12 @@ function useRotatingIndex() {
   return [active, setActive, ref] as const;
 }
 
-export function HomeEnhancements({ trackScroll = true }: { trackScroll?: boolean } = {}) {
+export function HomeEnhancements() {
   useEffect(() => {
-    const root = document.documentElement;
+    // Keep the scroll value local to the elements that animate with it.
+    const scrollLayers = document.querySelectorAll<HTMLElement>(
+      ".hero-aurora, .wire-sphere, .google-grid, .ring-a, .ring-b, .hud-one, .hud-two",
+    );
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const revealItems = document.querySelectorAll("[data-reveal]");
     const premiumSection = document.querySelector<HTMLElement>(".test-page .statement[data-premium-reveal]");
@@ -41,7 +44,8 @@ export function HomeEnhancements({ trackScroll = true }: { trackScroll?: boolean
     };
 
     const onScroll = () => {
-      root.style.setProperty("--scroll", String(window.scrollY));
+      const offset = String(window.scrollY);
+      scrollLayers.forEach(layer => layer.style.setProperty("--scroll", offset));
       if (premiumSection && !reduceMotion && parallaxFrame === 0) {
         parallaxFrame = window.requestAnimationFrame(updatePremiumParallax);
       }
@@ -64,7 +68,7 @@ export function HomeEnhancements({ trackScroll = true }: { trackScroll?: boolean
     if (reduceMotion) revealItems.forEach((element) => element.classList.add("in-view"));
     if (premiumSection && reduceMotion) premiumSection.classList.add("is-premium-visible");
 
-    if (trackScroll) {
+    if (scrollLayers.length || premiumSection) {
       onScroll();
       window.addEventListener("scroll", onScroll, { passive: true });
     }
@@ -77,7 +81,7 @@ export function HomeEnhancements({ trackScroll = true }: { trackScroll?: boolean
       observer?.disconnect();
       premiumObserver?.disconnect();
     };
-  }, [trackScroll]);
+  }, []);
 
   return null;
 }

@@ -42,13 +42,14 @@ export default function SpecularButtons() {
 
       for (const light of buttons.values()) {
         if (!light.visible) continue;
-        const rect = light.element.getBoundingClientRect();
-        const width = light.element.offsetWidth, height = light.element.offsetHeight;
+        const width = light.dirty ? light.element.offsetWidth : light.width;
+        const height = light.dirty ? light.element.offsetHeight : light.height;
         if (!width || !height) continue;
         const idle = restSpot(width, height);
         let destination = idle, level = .35;
         const disabled = light.element.matches(":disabled,[aria-disabled=true]");
         if (pointer && !motion.matches && !disabled) {
+          const rect = light.element.getBoundingClientRect();
           const x = (pointer.x - rect.left - rect.width / 2) * width / Math.max(rect.width, 1);
           const y = (rect.top + rect.height / 2 - pointer.y) * height / Math.max(rect.height, 1);
           const distance = Math.hypot(Math.max(Math.abs(x) - width / 2, 0), Math.max(Math.abs(y) - height / 2, 0));
@@ -128,6 +129,7 @@ export default function SpecularButtons() {
       wake();
     };
     const leave = () => { pointer = null; wake(); };
+    const onScroll = () => { if (pointer) wake(); };
     const press = (event: PointerEvent) => {
       if (motion.matches || !(event.target instanceof Element)) return;
       const element = event.target.closest<HTMLElement>(selector);
@@ -144,7 +146,7 @@ export default function SpecularButtons() {
     window.addEventListener("pointermove", move, { passive: true });
     root.addEventListener("pointerdown", press, { passive: true });
     document.documentElement.addEventListener("pointerleave", leave);
-    window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     motion.addEventListener("change", leave);
     document.addEventListener("visibilitychange", visibility);
 
@@ -154,7 +156,7 @@ export default function SpecularButtons() {
       window.removeEventListener("pointermove", move);
       root.removeEventListener("pointerdown", press);
       document.documentElement.removeEventListener("pointerleave", leave);
-      window.removeEventListener("scroll", wake);
+      window.removeEventListener("scroll", onScroll);
       motion.removeEventListener("change", leave);
       document.removeEventListener("visibilitychange", visibility);
       buttons.forEach(light => light.context.canvas.remove());

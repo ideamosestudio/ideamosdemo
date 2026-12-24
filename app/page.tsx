@@ -104,11 +104,11 @@ export function HomeWebStatement({ id = "web", testCopy = false, webComparison =
     </section>;
 }
 
-export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead, webPreview, webComparison = false, webTitleAccent, shopPreview, previewClassName, lightweight = false }: { testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; webComparison?: boolean; webTitleAccent?: ReactNode; shopPreview?: ReactNode; previewClassName?: string; lightweight?: boolean } = {}) {
-  return <main className={`home-page${previewClassName ? ` ${previewClassName}` : ""}`} data-native-scroll={lightweight ? "" : undefined}>
+export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead, webPreview, webComparison = false, webTitleAccent, shopPreview, previewClassName }: { testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; webComparison?: boolean; webTitleAccent?: ReactNode; shopPreview?: ReactNode; previewClassName?: string } = {}) {
+  return <main className={`home-page${previewClassName ? ` ${previewClassName}` : ""}`}>
     <link rel="preload" href={asset("/media/hero-poster.webp")} as="image" type="image/webp" fetchPriority="high" />
     <HomeModuleRules />
-    <HomeEnhancements trackScroll={!lightweight} />
+    <HomeEnhancements />
     <SiteHeader />
 
     <HomeHero />
@@ -192,7 +192,7 @@ export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead,
     </section>
     </LightGridFrame>
 
-    <PortfolioDriftWall staticGallery={lightweight} />
+    <PortfolioDriftWall />
 
     <LightGridFrame className="home-closing-light-grid">
       <HomeTestimonials />

@@ -20,45 +20,8 @@
   justify-content: center !important;
 }
 
-/* Paint-intensive decorative loops are disabled on this long preview. */
-#site-root .test2027-specular .dark-grid-background > i { display: none; }
-#site-root .test2027-specular #test2027-soluciones > span,
-#site-root .test2027-specular [data-terracotta-accent] {
-  animation: none !important;
-  background-position: 50% 50% !important;
-}
-#site-root .test2027-specular .nav { backdrop-filter: none !important; }
-#site-root .test2027-specular .hero-video { filter: none !important; }
-
 /* Distinct graphite shades on the two successive dark chapters. */
 #site-root .test2027-specular[data-surface-ready] #soluciones-digitales-bento {
   background-image: repeating-linear-gradient(135deg, #ffffff05 0 1px, transparent 1px 10px), linear-gradient(#8792ac18, #8792ac18) !important;
   border-top: 1px solid #ffffff1a;
-}
-#site-root .test2027-specular[data-scroll-active] :is(.hero-clients .logo-track, .home-logo-marquee .logo-track, .hero-aurora) {
-  animation-play-state: paused !important;
-}
-
-.pdw-static-gallery {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  width: min(1600px, 90%);
-  margin-inline: auto;
-}
-.pdw-static-gallery > button {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid #ffffff20;
-  border-radius: 8px;
-  background: #111;
-  cursor: zoom-in;
-}
-.pdw-static-gallery > button:focus-visible { outline: 2px solid #ff6509; outline-offset: 3px; }
-.pdw-static-gallery img { display: block; width: 100%; height: 100%; object-fit: contain; }
-@media (max-width: 760px) {
-  .pdw-static-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); width: calc(100% - 32px); gap: 8px; }
 }
