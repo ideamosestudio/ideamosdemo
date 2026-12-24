@@ -190,7 +190,7 @@
 
 @media (max-width: 980px) {
   .home-web-intro:not(.home-web-dark) .web-video { margin-bottom: 64px; }
-  .home-web-dark .web-video { width: 82%; }
+  .home-web-dark .web-video { width: 100%; }
   .home-web-dark .module-base-copy__line { text-wrap: balance; }
 }
 
@@ -247,6 +247,11 @@
   #site-root .test2027-specular .home-web-dark .statement {
     --video-bleed: clamp(20px, 1.55vw, 32px);
     grid-template-columns: min(44.2vw, 520px + 15vw) minmax(0, 1fr) !important;
+  }
+
+  .home-web-dark .web-video {
+    height: calc(125% + 2.5 * var(--video-bleed));
+    max-width: calc(100% + 4vw);
   }
 }
 
