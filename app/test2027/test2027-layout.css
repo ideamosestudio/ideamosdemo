@@ -177,10 +177,6 @@
   font-size: clamp(30px, 3.2vw, 48px);
 }
 
-#site-root .test2027-specular #test2027-soluciones > span:not([data-scroll-word])::after {
-  content: ".";
-}
-
 @media (max-width: 900px) {
   #site-root .test2027-specular #test2027-soluciones {
     font-size: clamp(26px, 8vw, 46px);
