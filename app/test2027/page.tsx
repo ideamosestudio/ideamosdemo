@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 const teamCopy = {
   eyebrow: "UN EQUIPO DE EXPERTOS",
-  title: <>Tecnología y diseño{" "}<br />para que tu empresa{" "}<br /><span>llegue más lejos</span></>,
+  title: <><span>Tecnología y diseño</span>{" "}<br />para que tu empresa{" "}<br />llegue más lejos</>,
   description: "Cada empresa es un mundo. En Ideamos ponemos nuestra experiencia y nuestro equipo al servicio de la tuya, con desarrollos a medida para que vendas más y vivas mejor. Contactanos hoy.",
 };
 

@@ -175,6 +175,14 @@
   background: radial-gradient(circle, #ff701f36, #ff651412 43%, transparent 70%);
 }
 
+#site-root .test2027-specular p:has(+ #test2027-soluciones) {
+  color: #fff;
+}
+
+#site-root .test2027-specular p:has(+ #test2027-soluciones)::before {
+  background: currentColor;
+}
+
 #site-root .test2027-specular #test2027-soluciones {
   font-size: clamp(30px, 3.2vw, 48px);
 }
