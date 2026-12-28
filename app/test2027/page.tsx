@@ -57,7 +57,8 @@ export default function Test2027Page() {
       showGoogle={false}
       previewModule={<CompactOrbitalSection copy={teamCopy} mobileOrbit />}
       webEyebrow={<CircularIdentity />}
-      webPreview={<CylsaTablet laptop />}
+      webPreview={<CylsaTablet laptop project="supercoffee" />}
+      webComparisonPreview={<CylsaTablet laptop />}
       webLines={[
         <>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas.</b></>,
         <><b>Diseño y contenido</b> trabajan juntos <b>para potenciar tu negocio.</b></>,

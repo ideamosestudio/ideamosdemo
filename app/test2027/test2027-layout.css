@@ -28,6 +28,10 @@
   background-color: #f2f4fc;
 }
 
+#site-root .test2027-specular .home-web-intro {
+  padding-bottom: 20px;
+}
+
 #site-root .test2027-specular .home-web-intro:not(.home-web-dark) {
   background: #fff;
 }
