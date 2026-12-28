@@ -15,6 +15,7 @@
 }
 
 #site-root .test2027-specular .home-web-dark .statement-copyblock :is(h2, em, b),
+#site-root .test2027-specular .home-web-dark .statement .module-base-copy b,
 #site-root .test2027-specular .home-web-dark [data-circular-identity] {
   color: #f5f5f5 !important;
 }
@@ -216,15 +217,15 @@
 }
 
 #site-root .test2027-specular .home-logo-marquee {
-  background: transparent;
+  background: #000;
 }
 
 #site-root .test2027-specular .home-logo-marquee::before {
-  background: linear-gradient(90deg, #f2f4fc, transparent);
+  background: linear-gradient(90deg, #000, transparent);
 }
 
 #site-root .test2027-specular .home-logo-marquee::after {
-  background: linear-gradient(270deg, #f2f4fc, transparent);
+  background: linear-gradient(270deg, #000, transparent);
 }
 
-#site-root .test2027-specular .home-logo-marquee img { filter: brightness(0); }
+#site-root .test2027-specular .home-logo-marquee img { opacity: 1; }
