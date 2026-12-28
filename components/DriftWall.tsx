@@ -215,7 +215,7 @@ export default function DriftWall({
     [tileWidth, tileHeight, gap, radius, perspective, lift, dim, grayscale, overlayColor, fade]
   );
 
-  const renderTile = (item: DriftWallItem, id: string, colIndex: number) => {
+  const renderTile = (item: DriftWallItem, id: string, colIndex: number, duplicate: boolean) => {
     const inner = <span className="drift-wall__inner">
       <img
         src={item.image}
@@ -231,14 +231,14 @@ export default function DriftWall({
     </span>;
     const tileStyle: React.CSSProperties = { height: (item.height ?? tileHeight) + gap };
     if (onItemClick) {
-      return <button key={id} type="button" aria-label={item.title ?? "Ver imagen ampliada"}
-        className="drift-wall__tile" style={tileStyle} data-col={colIndex}
+      return <button key={id} type="button" aria-label={item.title ? `Ampliar ${item.title}` : "Ver imagen ampliada"}
+        aria-hidden={duplicate || undefined} tabIndex={duplicate ? -1 : undefined} className="drift-wall__tile" style={tileStyle} data-col={colIndex}
         onClick={() => onItemClick(item)}>
         {inner}
       </button>;
     }
     if (item.href) {
-      return <a key={id} href={item.href} className="drift-wall__tile" style={tileStyle} data-col={colIndex}>
+      return <a key={id} href={item.href} aria-hidden={duplicate || undefined} tabIndex={duplicate ? -1 : undefined} className="drift-wall__tile" style={tileStyle} data-col={colIndex}>
         {inner}
       </a>;
     }
@@ -264,7 +264,7 @@ export default function DriftWall({
         const copies = Array.from({ length: meta.copies });
         return <div className="drift-wall__col" key={`col-${c}`}>
           <div className="drift-wall__track" ref={(el) => { trackRefs.current[c] = el; }}>
-            {copies.map((_, copyIndex) => col.map((item, itemIndex) => renderTile(item, `${c}-${copyIndex}-${itemIndex}`, c)))}
+            {copies.map((_, copyIndex) => col.map((item, itemIndex) => renderTile(item, `${c}-${copyIndex}-${itemIndex}`, c, copyIndex > 0)))}
           </div>
         </div>;
       })}

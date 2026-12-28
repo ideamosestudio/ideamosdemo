@@ -345,6 +345,7 @@
   }
 
   #site-root .home-testimonials__slide{
+    reading-flow:grid-rows;
     display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
     gap:0!important;
@@ -400,11 +401,6 @@
     max-width:360px!important;
     margin:0 auto!important;
   }
-
-  #site-root .home-testimonials__controls{
-    display:none!important;
-  }
-
   /* Shared footer hierarchy and contrast. */
   #site-root footer .footer-brand h3{
     font-size:30.667px!important;
@@ -552,5 +548,35 @@
   #site-root .home-page .google-content>p:first-child,
   #site-root .home-page .human-copy>p{
     font-size:11px!important;
+  }
+}
+
+@media(max-width:700px){
+#site-root .home-testimonials__controls{
+    display:flex!important;
+    position:static;
+    order:3;
+    justify-content:center;
+    gap:6px;
+    margin:12px auto 0;
+  }
+  #site-root .home-testimonials__controls>div{gap:0}
+  #site-root .home-testimonials__controls>div button{
+    width:26px;
+    height:40px;
+    background:transparent;
+    display:grid;
+    place-items:center;
+  }
+  #site-root .home-testimonials__controls>div button::after{
+    content:"";
+    width:14px;
+    height:4px;
+    border-radius:4px;
+    background:#787878;
+  }
+  #site-root .home-testimonials__controls>div button.is-active::after{
+    width:22px;
+    background:var(--orange);
   }
 }

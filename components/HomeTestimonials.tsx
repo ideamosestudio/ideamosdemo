@@ -1,5 +1,7 @@
 "use client";
 
+import MediaDialog from "./MediaDialog";
+
 import { useEffect, useRef, useState } from "react";
 import { observeVisibleActivity } from "../lib/visible-activity";
 import { pauseManagedBackgroundVideos } from "../app/components/ManagedBackgroundVideo";
@@ -12,17 +14,18 @@ const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${pat
 export default function HomeTestimonials() {
   const [active, setActive] = useState(0);
   const [openVideo, setOpenVideo] = useState<number | null>(null);
+  const [manual, setManual] = useState(false);
   const testimonial = testimonials[active];
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (!sectionRef.current || openVideo !== null) return;
+    if (manual || !sectionRef.current || openVideo !== null) return;
     let timer: number | undefined;
     return observeVisibleActivity(sectionRef.current, visible => {
       if (timer !== undefined) window.clearInterval(timer);
       timer = visible ? window.setInterval(() => setActive(current => (current + 1) % testimonials.length), 3000) : undefined;
     });
-  }, [openVideo]);
+  }, [openVideo, manual]);
 
   useEffect(() => {
     if (openVideo === null) return;
@@ -43,21 +46,20 @@ export default function HomeTestimonials() {
     setActive((current) => (current + direction + testimonials.length) % testimonials.length);
   };
 
-  return <section ref={sectionRef} className="home-testimonials" aria-labelledby="home-testimonials-title">
+  return <section onFocus={() => setManual(true)} ref={sectionRef} className="home-testimonials" aria-labelledby="home-testimonials-title">
     <TestimonialCard
-      key={testimonial.name}
       testimonial={testimonial}
       headingId="home-testimonials-title"
       onPlay={() => setOpenVideo(active)}
-      announce
+      announce={manual}
       controls={<div className="home-testimonials__controls" aria-label="Cambiar testimonio">
           <button type="button" onClick={() => changeSlide(-1)} aria-label="Testimonio anterior"><CarouselControl direction="left"/></button>
-          <div>{testimonials.map((item, index) => <button key={item.name} className={active === index ? "is-active" : ""} type="button" onClick={() => setActive(index)} aria-label={`Ver testimonio de ${item.name}`} />)}</div>
+          <div>{testimonials.map((item, index) => <button key={item.name} aria-pressed={active === index} className={active === index ? "is-active" : ""} type="button" onClick={() => setActive(index)} aria-label={`Ver testimonio de ${item.name}`} />)}</div>
           <button type="button" onClick={() => changeSlide(1)} aria-label="Siguiente testimonio"><CarouselControl direction="right"/></button>
         </div>}
     />
 
-    {openVideo !== null && <div className="home-testimonials__modal" role="dialog" aria-modal="true" aria-label={`Video testimonial de ${testimonials[openVideo].name}`} onMouseDown={(event) => {
+    {openVideo !== null && <MediaDialog className="home-testimonials__modal" aria-label={`Video testimonial de ${testimonials[openVideo].name}`} onMouseDown={(event) => {
       if (event.target === event.currentTarget) setOpenVideo(null);
     }}>
       <div className="home-testimonials__modal-card">
@@ -66,6 +68,6 @@ export default function HomeTestimonials() {
           <source src={asset(testimonials[openVideo].video)} type="video/mp4" />
         </video>
       </div>
-    </div>}
+    </MediaDialog>}
   </section>;
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import MediaDialog from "../../components/MediaDialog";
+
 import { useEffect, useRef, useState } from "react";
 import { observeVisibleActivity } from "../../lib/visible-activity";
 
@@ -28,6 +30,13 @@ function WorkGroup({
       type="button"
       tabIndex={duplicate ? -1 : 0}
       aria-label={`Ampliar ${work.alt}`}
+      onFocus={event => {
+        const card = event.currentTarget;
+        if (!card.matches(":focus-visible")) return;
+        const row = card.closest(".cases-marquee");
+        if (row) row.scrollLeft += card.getBoundingClientRect().left - row.getBoundingClientRect().left
+          + (card.offsetWidth - row.clientWidth) / 2;
+      }}
       onClick={() => onOpen(work)}
     >
       <img src={work.previewSrc ?? asset(work.src)} alt={work.alt} width={work.format === "phone" ? 582 : 1324} height="1000" loading="lazy" decoding="async" />
@@ -95,22 +104,20 @@ export default function CasesGallery({
       <WorkRow works={secondRow} reverse onOpen={setSelected} />
     </div>
 
-    {selected && <div
+    {selected && <MediaDialog
       className="case-lightbox"
-      role="dialog"
-      aria-modal="true"
       aria-label={selected.alt}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) setSelected(null);
       }}
     >
       <div className={`case-lightbox-content is-${selected.format}`}>
-        <button className="case-lightbox-close" type="button" onClick={() => setSelected(null)} autoFocus>
+        <button className="case-lightbox-close" type="button" onClick={() => setSelected(null)}>
           <span>Cerrar</span><b aria-hidden="true">×</b>
         </button>
         <img src={asset(selected.src)} alt={selected.alt} width={selected.format === "phone" ? 582 : 1324} height="1000" decoding="async" />
         <p>{selected.alt}</p>
       </div>
-    </div>}
+    </MediaDialog>}
   </>;
 }

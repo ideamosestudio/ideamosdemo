@@ -109,7 +109,7 @@ export default function MobileMenu({ items, logoSrc }: MobileMenuProps) {
   }, [isOpen]);
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 1401px)");
+    const desktop = window.matchMedia("(min-width: 981px)");
     const resetOnDesktop = () => {
       if (!desktop.matches) return;
       if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current);
@@ -143,7 +143,8 @@ export default function MobileMenu({ items, logoSrc }: MobileMenuProps) {
       tabIndex={-1}
       aria-modal="true"
       aria-label="Menú de navegación"
-      aria-hidden={phase === "closed"}
+      aria-hidden={!isOpen}
+      inert={!isOpen}
     >
       <div className="mobile-menu-grid" aria-hidden="true" />
       <div className="mobile-menu-orbit" aria-hidden="true"><i /><i /></div>

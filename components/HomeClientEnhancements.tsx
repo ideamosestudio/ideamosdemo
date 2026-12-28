@@ -15,7 +15,7 @@ function useRotatingIndex() {
     let timer: number | undefined;
     return observeVisibleActivity(ref.current, visible => {
       if (timer !== undefined) window.clearInterval(timer);
-      timer = visible ? window.setInterval(() => setActive(value => (value + 1) % 3), 2200) : undefined;
+      timer = visible ? window.setInterval(() => { if (!ref.current?.matches(":focus-within")) setActive(value => (value + 1) % 3); }, 2200) : undefined;
     });
   }, []);
 
@@ -63,7 +63,7 @@ export function WebScreenRotator() {
   return (
     <div ref={ref} className="screen-swap" data-reveal>
       {[1, 2, 3].map((number, index) => (
-        <div key={number} className={`screen-frame ${active === index ? "active" : ""}`}>
+        <div key={number} aria-hidden={index !== active} className={`screen-frame ${active === index ? "active" : ""}`}>
           <img
             src={asset(`/media/screen-${number}.webp`)}
             alt={`Proyecto web ${number}`}
@@ -80,6 +80,7 @@ export function WebScreenRotator() {
             key={index}
             type="button"
             className={active === index ? "active" : ""}
+            aria-pressed={active === index}
             onClick={() => setActive(index)}
             aria-label={`Ver pantalla ${index + 1} de diseño web`}
           />
@@ -98,6 +99,7 @@ export function ShopScreenRotator() {
         <img
           key={number}
           className={active === index ? "active" : ""}
+          aria-hidden={index !== active}
           src={asset(`/media/shop-screen-${number}.webp`)}
           alt={`Pantalla ${number} de tienda online desarrollada por Ideamos`}
           width="460"
@@ -112,6 +114,7 @@ export function ShopScreenRotator() {
             key={index}
             type="button"
             className={active === index ? "active" : ""}
+            aria-pressed={active === index}
             onClick={() => setActive(index)}
             aria-label={`Ver pantalla ${index + 1} de tienda online`}
           />
@@ -131,10 +134,10 @@ export function GoogleScreenRotator() {
           key={number}
           className={active === index ? "active" : ""}
           src={asset(`/media/frosz-screen-${number}.webp`)}
-          alt={index === 0 ? "Proyecto web FroSZ desarrollado por Ideamos" : ""}
+          alt={`Proyecto web FroSZ, pantalla ${number}`}
           width="700"
           height="495"
-          aria-hidden={index !== 0}
+          aria-hidden={index !== active}
           loading="lazy"
           decoding="async"
         />
@@ -145,6 +148,7 @@ export function GoogleScreenRotator() {
             key={index}
             type="button"
             className={active === index ? "active" : ""}
+            aria-pressed={active === index}
             onClick={() => setActive(index)}
             aria-label={`Ver pantalla ${index + 1} de posicionamiento`}
           />

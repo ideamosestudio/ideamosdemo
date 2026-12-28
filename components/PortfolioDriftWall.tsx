@@ -1,5 +1,7 @@
 "use client";
 
+import MediaDialog from "./MediaDialog";
+
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import type { DriftWallItem } from "./DriftWall";
 import CasesGallery, { type GalleryWork } from "../app/casos-de-exito/CasesGallery";
@@ -147,9 +149,9 @@ export default function PortfolioDriftWall() {
       <PortfolioLink button>Ver portfolio completo</PortfolioLink>
     </div>
 
-    {lightbox && <div className="pdw-lightbox" role="dialog" aria-modal="true" aria-label={lightbox.title ?? "Imagen ampliada"} onClick={() => setLightbox(null)}>
-      <button type="button" className="pdw-lightbox-close" aria-label="Cerrar" onClick={() => setLightbox(null)}>×</button>
+    {lightbox && <MediaDialog className="pdw-lightbox" aria-label={lightbox.title ?? "Imagen ampliada"} onClick={event => { if (event.target === event.currentTarget) setLightbox(null); }}>
+      <button type="button" className="pdw-lightbox-close" onClick={() => setLightbox(null)} aria-label="Cerrar">×</button>
       <img src={lightbox.fullImage ?? lightbox.image} alt={lightbox.title ?? ""} onClick={(e) => e.stopPropagation()} />
-    </div>}
+    </MediaDialog>}
   </section>;
 }
