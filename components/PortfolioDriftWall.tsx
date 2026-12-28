@@ -90,8 +90,8 @@ export default function PortfolioDriftWall() {
     const target = stage.current;
     if (!target) return;
     if (!("IntersectionObserver" in window)) {
-      setLoadWall(true);
-      return;
+      const frame = requestAnimationFrame(() => setLoadWall(true));
+      return () => cancelAnimationFrame(frame);
     }
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting && entry.boundingClientRect.width > 0)) return;
