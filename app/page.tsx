@@ -50,7 +50,7 @@ export function HomeModuleRules() {
   return <style data-module-base-rules>{moduleBaseStyles}</style>;
 }
 
-export function HomeWebStatement({ id = "web", testCopy = false, webComparison = false, webEyebrow, webLead, webLines, webPreview, webTitleAccent }: {
+export function HomeWebStatement({ id = "web", testCopy = false, webComparison = false, webEyebrow, webLead, webLines, webPreview, webTitleAccent, webHeading, webAction }: {
   id?: string;
   testCopy?: boolean;
   webComparison?: boolean;
@@ -59,6 +59,8 @@ export function HomeWebStatement({ id = "web", testCopy = false, webComparison =
   webLines?: readonly ReactNode[];
   webPreview?: ReactNode;
   webTitleAccent?: ReactNode;
+  webHeading?: ReactNode;
+  webAction?: ReactNode;
 }) {
   return <section
       className="statement white-section shared-section-bg"
@@ -85,7 +87,7 @@ export function HomeWebStatement({ id = "web", testCopy = false, webComparison =
           </span>
           <span className="happy-clients-label">MÁS DE 2000 CLIENTES FELICES</span>
         </div>}
-        <h2><span>{webTitleAccent ? <>Webs de {webTitleAccent}</> : "Webs de alto impacto"}</span><em>ideadas para generar{" "}<br className="statement-title-desktop-break"/><b>confianza y resultados</b></em></h2>
+        <h2>{webHeading ?? <><span>{webTitleAccent ? <>Webs de {webTitleAccent}</> : "Webs de alto impacto"}</span><em>ideadas para generar{" "}<br className="statement-title-desktop-break"/><b>confianza y resultados</b></em></>}</h2>
         {!testCopy && !webComparison && <h3><b>Más confianza. Más consultas. Más ventas</b></h3>}
         <p className="statement-copy module-base-copy">
           {webLines ? webLines.map((line, index) => (
@@ -103,21 +105,21 @@ export function HomeWebStatement({ id = "web", testCopy = false, webComparison =
           </span>
           </>}
         </p>
-        <a className="orange-cta" href={WHATSAPP_URL}><span className="desktop-only">CHARLEMOS DE TU PROYECTO</span><span className="mobile-only">Contactanos</span></a>
+        {webAction ?? <a className="orange-cta" href={WHATSAPP_URL}><span className="desktop-only">CHARLEMOS DE TU PROYECTO</span><span className="mobile-only">Contactanos</span></a>}
       </div>
       {webPreview ?? <WebScreenRotator />}
     </section>;
 }
 
-export function HomePage({ showGoogle = true, hero = <HomeHero />, testCopy = false, previewModule, webEyebrow, webLead, webPreview, webComparisonPreview, webLines, webComparison = false, webTitleAccent, shopPreview, previewClassName }: { showGoogle?: boolean; hero?: ReactNode; testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; webComparisonPreview?: ReactNode; webLines?: readonly ReactNode[]; webComparison?: boolean; webTitleAccent?: ReactNode; shopPreview?: ReactNode; previewClassName?: string } = {}) {
-  const webStatement = (id: string, preview = webPreview) => <HomeWebStatement
+export function HomePage({ showGoogle = true, hero = <HomeHero />, testCopy = false, previewModule, webEyebrow, webLead, webPreview, comparisonStatement, webLines, webComparison = false, webTitleAccent, shopModule, previewClassName }: { showGoogle?: boolean; hero?: ReactNode; testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; comparisonStatement?: ReactNode; webLines?: readonly ReactNode[]; webComparison?: boolean; webTitleAccent?: ReactNode; shopModule?: ReactNode; previewClassName?: string } = {}) {
+  const webStatement = (id: string) => <HomeWebStatement
     id={id}
     testCopy={testCopy}
     webComparison={webComparison}
     webEyebrow={webEyebrow}
     webLead={webLead}
     webLines={webLines}
-    webPreview={preview}
+    webPreview={webPreview}
     webTitleAccent={webTitleAccent}
   />;
 
@@ -134,7 +136,7 @@ export function HomePage({ showGoogle = true, hero = <HomeHero />, testCopy = fa
         {webStatement("web-sin-subtitulo")}
       </LightGridFrame>
       <LightGridFrame className="home-services-grid home-web-intro home-web-dark">
-        {webStatement("web-sin-subtitulo-2", webComparisonPreview)}
+        {comparisonStatement}
       </LightGridFrame>
     </>}
 
@@ -176,15 +178,15 @@ export function HomePage({ showGoogle = true, hero = <HomeHero />, testCopy = fa
     <LightGridFrame className="home-services-grid">
     {!webComparison && webStatement("web")}
 
-    <section className="ecommerce white-section shared-section-bg" id="tiendas">
+    {shopModule ?? <section className="ecommerce white-section shared-section-bg" id="tiendas">
       <div className="section-heading" data-reveal><p>ECOMMERCE ESTRATÉGICO</p><h2>¿Necesitás una tienda online para automatizar tus ventas?</h2><span><b>Automatizá tus ventas</b> con una <b>tienda diseñada para convertir</b>: estrategia, procesos simples y <b>tecnología que trabaja por vos.</b> Es escalable, segura y pensada para crecer con tu negocio.</span></div>
       <div className="shop-layout">
         <div className="shop-column">{ecommerceLeft.map(([title, copy], index) => <article key={title} data-reveal><ShopFeature index={index}/><h3>{title}</h3><p>{copy}</p></article>)}</div>
-        {shopPreview ?? <ShopScreenRotator />}
+        <ShopScreenRotator />
         <div className="shop-column">{ecommerceRight.map(([title, copy], index) => <article key={title} data-reveal><ShopFeature index={index+4}/><h3>{title}</h3><p>{copy}</p></article>)}</div>
       </div>
       <div className="ecommerce-actions"><a className="cta-glow primary" href={WHATSAPP_URL}><span className="desktop-only">Quiero una tienda online</span><span className="mobile-only">Contactanos</span></a><a className="cta-glow secondary" href={WHATSAPP_URL}><span className="desktop-only">Quiero hablar con un experto</span><span className="mobile-only">Contacta un experto</span></a></div>
-    </section>
+    </section>}
 
     {showGoogle && <section className="google-scene white-section shared-section-bg" id="google" data-module-base>
       <div className={`google-content module-base${testCopy ? " google-content--without-support" : ""}`} data-reveal>
@@ -217,9 +219,9 @@ export function HomePage({ showGoogle = true, hero = <HomeHero />, testCopy = fa
     </section>}
     </LightGridFrame>
 
-    {previewModule}
-
     <PortfolioDriftWall />
+
+    {previewModule}
 
     <LightGridFrame className="home-closing-light-grid">
       <HomeTestimonials />

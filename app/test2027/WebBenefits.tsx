@@ -1,10 +1,5 @@
-import LightGridFrame from "../../components/LightGridFrame";
 import { WHATSAPP_URL } from "../../lib/whatsapp";
-import GravedadPhone from "../test2027/GravedadPhone";
-import SpecularButtons from "../test2027/SpecularButtons";
-import TestTextReveal from "../test2027/TestTextReveal";
-import "../test2027/specular-buttons.css";
-import "../test2027/test2027-text-reveal.css";
+import GravedadPhone from "./GravedadPhone";
 import "./web-benefits.css";
 
 const benefits = [
@@ -76,29 +71,23 @@ function BenefitColumn({ items }: { items: typeof benefits[number] }) {
 }
 
 export default function WebBenefits() {
-  return <div className="home-page design-web-shared-module test2027-specular web-benefits">
-    <TestTextReveal scope="#web-benefits" />
-    <SpecularButtons scope="#web-benefits" />
-    <LightGridFrame className="home-services-grid">
-      <section className="ecommerce white-section shared-section-bg" id="web-benefits" aria-labelledby="web-benefits-title">
-        <div className="section-heading" data-reveal>
-          <p>DISEÑO WEB A MEDIDA</p>
-          <h2 id="web-benefits-title">¿Qué puede hacer una web{" "}<br className="desktop-only" />de Ideamos por tu empresa?</h2>
-          <span>
-            Tus mejores clientes ya saben <b>por qué vale la pena elegirte.</b>{" "}<br className="desktop-only" />
-            Pensamos tu proyecto para que quien hoy no te conoce <b>mañana te compre.</b>
-          </span>
-        </div>
-        <div className="shop-layout">
-          <BenefitColumn items={benefits[0]} />
-          <GravedadPhone />
-          <BenefitColumn items={benefits[1]} />
-        </div>
-        <div className="ecommerce-actions">
-          <a className="cta-glow primary" href={WHATSAPP_URL}>QUIERO HABLAR DE MI PROYECTO</a>
-          <a className="cta-glow secondary" href="#portfolio">VER TRABAJOS REALIZADOS</a>
-        </div>
-      </section>
-    </LightGridFrame>
-  </div>;
+  return <section className="ecommerce white-section shared-section-bg web-benefits" id="tiendas" aria-labelledby="web-benefits-title">
+    <div className="section-heading" data-reveal>
+      <p>DISEÑO WEB A MEDIDA</p>
+      <h2 id="web-benefits-title">¿Qué puede hacer una web{" "}<br className="desktop-only" />de Ideamos por tu empresa?</h2>
+      <span>
+        Tus mejores clientes ya saben <b>por qué vale la pena elegirte.</b>{" "}<br className="desktop-only" />
+        Pensamos tu proyecto para que quien hoy no te conoce <b>mañana te compre.</b>
+      </span>
+    </div>
+    <div className="shop-layout">
+      <BenefitColumn items={benefits[0]} />
+      <GravedadPhone />
+      <BenefitColumn items={benefits[1]} />
+    </div>
+    <div className="ecommerce-actions">
+      <a className="cta-glow primary" href={WHATSAPP_URL}>QUIERO HABLAR DE MI PROYECTO</a>
+      <a className="cta-glow secondary" href="#portfolio">VER TRABAJOS REALIZADOS</a>
+    </div>
+  </section>;
 }

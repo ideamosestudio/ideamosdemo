@@ -1,7 +1,3 @@
-#site-root .web-benefits .light-grid-frame {
-  background-color: #f2f4fc;
-}
-
 #site-root .web-benefits .shop-feature-art {
   filter: drop-shadow(0 1px 1px #2514071a);
 }
@@ -34,7 +30,7 @@
 }
 
 @media (min-width: 1000px) and (max-width: 1400px) {
-  #site-root .home-page.web-benefits #web-benefits .shop-layout {
+  #site-root .home-page #tiendas.web-benefits .shop-layout {
     grid-template-columns: 1fr min(39%, 100% - 2 * (292px + var(--phone-side-gap))) 1fr !important;
   }
 }

@@ -59,6 +59,11 @@
   color: #e3e1e2 !important;
 }
 
+#site-root .test2027-specular .home-web-dark .statement .module-base-copy__line {
+  white-space: normal !important;
+  text-wrap: balance;
+}
+
 #site-root .test2027-specular .home-web-intro .statement .module-base-copy {
   letter-spacing: normal !important;
   word-spacing: normal;
