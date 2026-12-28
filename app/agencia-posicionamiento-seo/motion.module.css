@@ -53,8 +53,6 @@
  .dot{animation:bounce .5s 2}
  .stream{transform-box:fill-box;transform-origin:left;animation:pull .6s 1.3s backwards}
  .hands{transform-origin:206px 63px;animation:roll 1.4s ease-in-out}
- .star{animation:shimmer .85s backwards}
- .caret{animation:flash .45s 4 forwards}
  @keyframes current{from{stroke-dasharray:2 60}to{stroke-dasharray:60 2}}
  @keyframes scan{0%{opacity:0}20%,80%{opacity:1}100%{opacity:0;transform:translateY(62px)}}
  @keyframes dawn{from{transform:translateY(18px)}}
@@ -66,6 +64,4 @@
  @keyframes pass{from{transform:translateX(20px);opacity:0}}
  @keyframes typing{10%,88%{opacity:1}}
  @keyframes bounce{50%{transform:translateY(-6px)}}
- @keyframes shimmer{from{opacity:0}50%{filter:brightness(2)}}
- @keyframes flash{50%,100%{opacity:0}}
 }

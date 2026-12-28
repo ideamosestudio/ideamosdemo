@@ -217,14 +217,6 @@
  .story[data-project] .dossier dt{margin-bottom:5px}
  .story[data-project] article:first-of-type{padding-block:56px}
 }
-@media(prefers-reduced-motion:no-preference){
- @supports(animation-timeline:view()){
-  .story[data-project] .director video,.story[data-project] article:first-of-type>div{
-    animation:focusIn linear both;animation-timeline:view();animation-range:entry 0% entry 65%
-  }
-  @keyframes focusIn{from{translate:0 24px;opacity:.6}to{translate:0 0;opacity:1}}
- }
-}
 
 .story[data-project] .director h2{margin-bottom:clamp(24px,2.5vw,42px)}
 .story[data-project] .direction summary{padding-block:21px}

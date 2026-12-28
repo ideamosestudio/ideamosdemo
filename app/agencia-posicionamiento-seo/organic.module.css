@@ -36,7 +36,7 @@
 .brief{font-size:16px;overflow-wrap:anywhere}
 .brief input{background:white;color:#181512;display:block;width:100%;padding:14px;border-radius:10px;font:16px Arial;margin:6px 0 16px}
 @media(prefers-reduced-motion:no-preference){
- .seo [data-lit] h2,.calc[data-lit]>div,.areas .split{animation:enter .55s ease-out backwards}
+ .areas .split{animation:enter .55s ease-out backwards}
  @keyframes enter{from{opacity:.55;transform:translateY(12px)}}
 }
 @media(max-width:960px){

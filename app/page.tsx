@@ -67,7 +67,6 @@ export function HomeWebStatement({ id = "web", testCopy = false, webComparison =
       className="statement white-section shared-section-bg"
       id={id}
       data-module-base
-      data-premium-reveal={testCopy ? "" : undefined}
     >
       {id === "web-sin-subtitulo" && <span id="web" className="statement-anchor" aria-hidden="true" />}
       <div className={`statement-copyblock module-base${testCopy ? " statement-copyblock--without-support" : ""}`} data-reveal>
@@ -236,6 +235,6 @@ export function HomePage({ showGoogle = true, hero = <HomeHero />, testCopy = fa
 export default function Home() {
   return <>
     <SpecularButtons />
-    <HomePage />
+    <HomePage hero={<HomeHero compactMobile />} />
   </>;
 }

@@ -544,12 +544,10 @@
  .motion .guide .answer img{transform:scale(1.12) translateY(calc(var(--drift,0)*4%));animation:develop .85s cubic-bezier(.19,.74,.19,1)}
  .motion .choiceList button:after{transition:transform .42s ease}
  .motion .finale:before{transform:translateY(calc(var(--drift,0)*100px)) rotate(22deg)}
- .motion :is(h2,.compare,.rates)[data-seen]{animation:typeset .65s cubic-bezier(.18,.7,.26,1)}
  .motion .optionsList label span{transition:transform .3s}
  .motion .optionsList label:has(:checked) span{transform:translateX(4px)}
 }
 @keyframes develop{from{scale:1.12;opacity:.6;clip-path:polygon(0 0,68% 0,42% 100%,0 100%)}to{scale:1;opacity:1;clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}}
-@keyframes typeset{from{opacity:.45;translate:0 17px}to{opacity:1;translate:0 0}}
 
 
 .page .hero{position:relative;isolation:isolate;background:#070707}
@@ -588,15 +586,8 @@
 @keyframes glide{from{left:91%}}
 
 @media(prefers-reduced-motion:no-preference){
- .motion .optionsList[data-seen] label{animation:lineIn .5s cubic-bezier(.2,.7,.25,1) backwards}
- .motion .optionsList label:nth-child(2){animation-delay:60ms}
- .motion .optionsList label:nth-child(3){animation-delay:120ms}
- .motion .optionsList label:nth-child(4){animation-delay:180ms}
- .motion .optionsList label:nth-child(5){animation-delay:240ms}
- .motion .finale[data-seen] h2 em{display:inline-block;animation:ink .82s ease-out}
+ .motion .finale h2 em{display:inline-block}
 }
-@keyframes lineIn{from{opacity:.25;translate:15px 0}}
-@keyframes ink{from{color:white;clip-path:inset(0 99% 0 0)}to{clip-path:inset(0)}}
 
 .page .hero .headline{font-size:clamp(36px,min(4.62vw,10svh),78px);line-height:.99}
 .page .hero .headline em{white-space:nowrap}
@@ -628,8 +619,6 @@
  .hero .quick button{font-size:16px}
 }
 @media(prefers-reduced-motion:no-preference){
- .motion .stories[data-seen] article figure>a{animation:printReveal .88s cubic-bezier(.2,.75,.25,1)}
- .motion .stories[data-seen] blockquote,.motion .check h3{animation:typeset .52s ease-out}
  .motion .hero .headline em{display:inline-block;animation:printReveal .86s cubic-bezier(.2,.7,.2,1)}
  .motion .renew img:first-child{filter:contrast(1.14) brightness(1.12)}
  .motion .renew img+img{filter:saturate(1.15) drop-shadow(0 16px 10px #160300bf)}

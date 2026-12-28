@@ -119,14 +119,18 @@
     margin-bottom:0!important;
   }
 
-  /* Same client track as desktop, following the mobile device composition. */
+  /* Keep the client track separated from the mobile call to action. */
   #site-root main.home-page>section.hero .hero-clients{
     display:block!important;
     width:100%!important;
     height:64px;
-    margin:20px 0 0!important;
+    margin:var(--hero-clients-top,20px) 0 0!important;
     overflow:hidden;
     mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  }
+  #site-root main.home-page>section.hero[data-compact-mobile]>.hero-center{
+    --hero-clients-top:32px;
+    padding-bottom:36px!important;
   }
   #site-root .home-page .hero-clients .logo-track{--logo-gap:34px;height:64px;animation-duration:28s}
   #site-root .home-page .hero-clients img{width:90px!important;max-width:90px!important;height:30px;max-height:30px;object-fit:contain;opacity:.72}

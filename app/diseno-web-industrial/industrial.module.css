@@ -412,15 +412,8 @@
     .page section:not(.hero) h2, .sample, .assembly, .plan {
       animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 55%;
     }
-    .assembly::after {
-      content: ""; pointer-events: none; position: absolute; inset: 0 15% 0 0;
-      background: linear-gradient(115deg,transparent 43%,#fff5 50%,transparent 57%) 100% 0 / 300% 100%;
-      mask-image: radial-gradient(ellipse, black 26%, transparent 72%);
-      animation: polish linear both; animation-timeline: view(); animation-range: entry 0% exit 100%;
-    }
     .invite .cnc { animation: depth linear both; animation-timeline: view(); }
     @keyframes arrive { from { translate: 0 16px; } to { translate: 0 0; } }
-    @keyframes polish { to { background-position: 0 0; } }
     @keyframes depth { from { transform: scale(1.06); } to { transform: scale(1); } }
   }
 }
@@ -694,11 +687,9 @@
 @media(prefers-reduced-motion:no-preference){
  @supports(animation-timeline:view()){
   .hero,.scope,.invite {isolation:isolate;position:relative;overflow:hidden}
-  .hero::before,.scope::before,.invite::before {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 65% 55%,#ff712626,transparent 44%),repeating-linear-gradient(115deg,#ffffff04 0 1px,transparent 1px 4px);animation:glide linear both;animation-timeline:view()}
-  .hero::before {animation-range:exit 0% exit 65%}
+  .hero::before,.scope::before,.invite::before {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 65% 55%,#ff712626,transparent 44%),repeating-linear-gradient(115deg,#ffffff04 0 1px,transparent 1px 4px)}
   .invite::before {z-index:1}
   .invite .wrap {z-index:2}
-  @keyframes glide {from {translate:-18% 0;opacity:.22} 50% {opacity:1} to {translate:19% 0;opacity:.25}}
 
  }
 }
@@ -788,11 +779,6 @@
 .page .sectors a span{min-width:0;text-wrap:balance;color:white;line-height:1.06;text-shadow:0 1px 5px #000}
 @media(prefers-reduced-motion:no-preference){.page .sectors a:hover img{transform:scale(1.06)}}
 @media(max-width:600px){.page .sectors .wrap>div:last-child{gap:8px}.page .sectors a{padding:10px;min-height:clamp(124px,35vw,168px);font-size:clamp(15px,4.4vw,21px);overflow-wrap:normal}}
-@supports(animation-timeline:view()){
-@media(prefers-reduced-motion:no-preference){
-.hero .art:after{content:"";pointer-events:none;position:absolute;inset:4%;border-radius:50%;mix-blend-mode:screen;background:linear-gradient(120deg,transparent 30%,#ffd4aa45 46%,transparent 60%);background-size:250% 100%;animation:glint linear both;animation-timeline:--engine;animation-range:exit 0% exit 60%}
-@keyframes glint{from{background-position:100% 0}to{background-position:0 0}}
-}}
 .page .example .wrap,.page .sectors .wrap{align-items:start}
 .process .link+.link{margin-left:24px}
 @media(max-width:780px){.process .link+.link{margin:4px 0 0;display:flex;width:fit-content}.page .process,.page .scope,.page .example,.page .sectors{padding-block:clamp(40px,11vw,60px)}}

@@ -6,9 +6,7 @@ import CylsaTablet from "./CylsaTablet";
 import CircularIdentity from "./CircularIdentity";
 import WebBenefits from "./WebBenefits";
 import SpecularButtons from "./SpecularButtons";
-import TestTextReveal from "./TestTextReveal";
 import "./test2027-layout.css";
-import "./test2027-text-reveal.css";
 
 const heroCopy = {
   eyebrow: <span>SITIOS WEB A MEDIDA · ARGENTINA</span>,
@@ -40,7 +38,6 @@ const teamCopy = {
 export default function WebLanding({ footerResources }: { footerResources?: ReactNode }) {
   return <>
     <SpecularButtons />
-    <TestTextReveal />
     <HomePage
       hero={<HomeHero copy={heroCopy} />}
       showGoogle={false}

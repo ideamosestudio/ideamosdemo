@@ -75,3 +75,7 @@ small{font:13px/1.4 monospace;color:#77665d}
 [data-state=partial] em{background:#ffe8d5;color:#913300}
 h2:after{content:attr(data-count);display:inline-block;font:14px Arial;color:#625951;letter-spacing:normal;margin-left:14px}
 @media(max-width:720px){.tracking{display:grid;margin-bottom:18px;padding-bottom:18px}.tracking select{width:100%}h2:after{display:block;margin:5px 0 0 39px}}
+@media(max-width:700px){
+ .intro p{font-size:17px}
+ .tracking p{font-size:15px}
+}

@@ -51,7 +51,7 @@ export default function Motion(){
       }
       schedule();
     },{threshold:.08});
-    const elements=[...layers,...root.querySelectorAll<HTMLElement>("section h2,."+s.compare+",."+s.stories+",."+s.optionsList)];
+    const elements=[...layers,...root.querySelectorAll<HTMLElement>("."+s.compare)];
     elements.forEach(el=>observer.observe(el));
     const change=()=>{
       root.classList.toggle(s.motion,!reduced.matches);

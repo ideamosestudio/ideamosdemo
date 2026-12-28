@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import DeferredAnalytics from "../components/DeferredAnalytics";
 import SmoothScroll from "../components/SmoothScroll";
+import MobileCopySize from "../components/MobileCopySize";
 import FloatingWhatsApp from "../components/FloatingWhatsApp";
 import { GTM_CONTAINER_ID } from "../lib/analytics";
 import { createPageMetadata, DEFAULT_SOCIAL_IMAGE, SITE_URL } from "../lib/seo";
@@ -154,6 +155,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           />
         </noscript>
         {children}
+        <MobileCopySize />
         <SmoothScroll />
         <FloatingWhatsApp />
         <DeferredAnalytics containerId={GTM_CONTAINER_ID} />

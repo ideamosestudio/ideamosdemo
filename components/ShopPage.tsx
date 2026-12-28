@@ -90,7 +90,7 @@ export default function ShopPage({ coverClassName = "" }: { coverClassName?: str
     <section className="shops-ecommerce shops-grid-bg">
       <header className="shops-heading shops-ecommerce-heading">
         <p>ECOMMERCE ESTRATÉGICO</p>
-        <h2>¿Necesitás una tienda online para<br/>automatizar tus ventas?</h2>
+        <h2>¿Necesitás una tienda online para<br/> automatizar tus ventas?</h2>
         <span>Desde el cobro hasta el despacho, definimos qué tareas se pueden automatizar<br/> según tu plataforma y los sistemas que ya usás.</span>
       </header>
       <div className="shops-ecommerce-layout">
@@ -108,7 +108,7 @@ export default function ShopPage({ coverClassName = "" }: { coverClassName?: str
       <DarkGridBackground />
       <header className="service-heading">
         <p>SOLUCIONES A TU MEDIDA</p>
-        <h2>¿Qué problemas resolvemos con tu tienda<br/>online?</h2>
+        <h2>¿Qué problemas resolvemos con tu tienda<br/> online?</h2>
         <div className="shops-benefits-lead">Cada negocio es distinto, pero los desafíos se repiten: vender más, simplificar procesos y dejar de perder tiempo. Transformamos esas necesidades en tiendas que funcionan solas, atraen clientes y convierten visitas en ventas reales.</div>
       </header>
       <div className="service-items service-benefits-grid">

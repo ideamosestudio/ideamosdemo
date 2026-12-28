@@ -1,5 +1,4 @@
 import { createPageMetadata } from "../../lib/seo";
-import "./shops.css";
 
 export const metadata = createPageMetadata({
   title: "Diseño de tiendas online en Argentina | Ideamos",

@@ -4,6 +4,20 @@ import { readFile } from "node:fs/promises";
 
 const out = new URL("../out/", import.meta.url);
 
+test("tiendatest replica Tiendas Online y queda fuera del índice", async () => {
+  const [shop, preview, sitemap] = await Promise.all([
+    readFile(new URL("tiendas-online/index.html", out), "utf8"),
+    readFile(new URL("tiendatest/index.html", out), "utf8"),
+    readFile(new URL("sitemap.xml", out), "utf8"),
+  ]);
+  const content = html => html.match(/<main\b[\s\S]*?<\/main>/)?.[0];
+  assert.ok(content(preview));
+  assert.equal(content(preview), content(shop));
+  assert.match(preview, /name="robots" content="noindex, nofollow"/);
+  assert.match(preview, /rel="canonical" href="https:\/\/ideamos.com.ar\/tiendatest\/"/);
+  assert.doesNotMatch(sitemap, /tiendatest/);
+});
+
 test("la home de prueba existe, replica la home y permanece oculta", async () => {
   const [home, clone, sitemap] = await Promise.all([
     readFile(new URL("index.html", out), "utf8"),
@@ -29,7 +43,7 @@ test("la home de prueba existe, replica la home y permanece oculta", async () =>
   assert.match(clone, /statement-copyblock module-base statement-copyblock--without-support/);
   const cloneStatementTag = clone.match(/<section class="statement white-section shared-section-bg"[^>]*>/)?.[0] ?? "";
   const homeStatementTag = home.match(/<section class="statement white-section shared-section-bg"[^>]*>/)?.[0] ?? "";
-  assert.match(cloneStatementTag, /data-premium-reveal/);
+  assert.doesNotMatch(cloneStatementTag, /data-premium-reveal/);
   assert.doesNotMatch(homeStatementTag, /data-premium-reveal/);
   assert.doesNotMatch(clone, /Liderá Google/);
   assert.match(clone, /google-content module-base google-content--without-support/);
@@ -87,12 +101,8 @@ test("la página de prueba aplica su sistema visual sin cargar componentes 3D", 
   assert.match(styles, /\.home-page \.statement \.happy-clients\s*\{[^}]*height:\s*19\.5px[^}]*margin:\s*0 0 24px/s);
   assert.match(styles, /\.statement h2\s*\{[^}]*font-size:\s*clamp\(32px, 3\.4vw, 46px\)[^}]*line-height:\s*1\.07/s);
   assert.match(styles, /\.statement \.orange-cta\s*\{[^}]*width:\s*322px[^}]*min-height:\s*58px/s);
-  assert.match(styles, /TEST web-impact reveal:[\s\S]*\.statement\[data-premium-reveal\] \.statement-copyblock\[data-reveal\] > \*\s*\{[^}]*clip-path:\s*inset\(0 0 100% 0\)[^}]*translate3d\(0, 16px, 0\)/s);
-  assert.match(styles, /\.statement\[data-premium-reveal\] \.screen-swap\[data-reveal\]\s*\{[^}]*translate3d\(0, calc\(26px \+ var\(--premium-parallax, 0px\)\), 0\) scale\(\.97\)[^}]*1\.1s cubic-bezier\(\.16, 1, \.3, 1\)/s);
-  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.statement\[data-premium-reveal\] \.statement-copyblock\[data-reveal\] > \*,[\s\S]*\.statement\[data-premium-reveal\] \.screen-swap\[data-reveal\][\s\S]*transition:\s*none\s*!important/s);
-  assert.match(enhancements, /premiumSection\.classList\.add\("is-premium-visible"\)/);
-  assert.match(enhancements, /threshold:\s*0\.25, rootMargin:\s*"0px 0px -10%"/);
-  assert.match(enhancements, /Math\.max\(-10, Math\.min\(10,[\s\S]*--premium-parallax/);
+  assert.doesNotMatch(styles, /data-premium-reveal|is-premium-visible/);
+  assert.doesNotMatch(enhancements, /premiumObserver|is-premium-visible/);
   assert.match(styles, /Desktop: compact the complete benefit blocks by 35%[\s\S]*@media \(min-width: 1101px\)[\s\S]*\.shop-column\s*\{[^}]*grid-template-rows:\s*repeat\(4, max-content\)\s*!important[^}]*row-gap:\s*20\.8px\s*!important[^}]*align-content:\s*center\s*!important/s);
   assert.match(styles, /@media \(min-width: 1101px\)[\s\S]*\.shop-column article\s*\{[^}]*padding-block:\s*19\.5px\s*!important/s);
   assert.match(styles, /\.statement-copyblock--without-support h2\s*\{[^}]*margin-bottom:\s*28px\s*!important/s);

@@ -2,20 +2,11 @@
   filter: drop-shadow(0 1px 1px #2514071a);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  #site-root .web-benefits article > .shop-feature-art {
-    opacity: 0;
-    scale: .92;
-    transition: opacity .5s ease-out, scale .5s ease-out, transform .25s ease-out;
-  }
-
-  #site-root .web-benefits article.in-view > .shop-feature-art {
-    opacity: 1;
-    scale: 1;
-  }
-}
-
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #site-root .web-benefits .shop-feature-art {
+    transition: transform .25s ease-out;
+  }
+
   #site-root .web-benefits article:hover > .shop-feature-art {
     transform: scale(1.06);
   }

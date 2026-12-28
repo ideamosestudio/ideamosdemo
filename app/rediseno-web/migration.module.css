@@ -34,22 +34,8 @@
 }
 @media(prefers-reduced-motion:no-preference){
  .stage[data-seen] .art{transform:translateY(calc(var(--drift,0)*-15px)) rotate(calc(var(--drift,0)*-4deg))}
- .stage[data-seen]{animation:focusPiece .78s cubic-bezier(.18,.74,.21,1) both}
- .stage[data-seen] .art:after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(112deg,transparent 38%,#ffe4c323 45%,#fff5d984 50%,transparent 57%);
-  background-size:240% 100%;mix-blend-mode:screen;
-  background-position:calc(50% - var(--drift,0)*51%) 0;
-  animation:glint 1.25s ease-out;
- }
  .questions details[open] p{animation:openPage .42s ease-out}
  .questions summary:after{transition:transform .35s}
  .questions details[open] summary:after{transform:rotate(180deg)}
 }
-@keyframes focusPiece{
- from{opacity:0;transform:perspective(900px) translate3d(-6%,8%,95px) rotateY(-28deg) rotateZ(-7deg)}
- to{opacity:1;transform:perspective(900px) translateZ(0)}
-}
 @keyframes openPage{from{opacity:.3;translate:0 -6px}to{opacity:1;translate:0 0}}
-
-@keyframes glint{from{background-position:117% 0}}

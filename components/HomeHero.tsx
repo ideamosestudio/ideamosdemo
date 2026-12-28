@@ -12,8 +12,8 @@ type HeroCopy = {
   mobile: ReactNode;
 };
 
-export default function HomeHero({ preview = false, copy }: { preview?: boolean; copy?: HeroCopy } = {}) {
-  return <section className="hero" id={preview ? undefined : "inicio"}>
+export default function HomeHero({ preview = false, copy, compactMobile = false }: { preview?: boolean; copy?: HeroCopy; compactMobile?: boolean } = {}) {
+  return <section className="hero" id={preview ? undefined : "inicio"} data-compact-mobile={compactMobile ? "" : undefined}>
       {preview ? <img className="hero-video" src={asset("/media/hero-poster.webp")} width="1920" height="1080" alt="" loading="lazy" decoding="async" /> : <ManagedBackgroundVideo
         eager
         className="hero-video"
@@ -50,19 +50,21 @@ export default function HomeHero({ preview = false, copy }: { preview?: boolean;
           <a className="cta-glow primary" href={WHATSAPP_URL}><span className="desktop-only">Quiero una asesoría sin cargo</span><span className="mobile-only">Quiero una asesoría</span></a>
           <a className="cta-glow secondary" href={WHATSAPP_URL}><span>Quiero contactar un experto</span></a>
         </div>
-        <p className="hero-assurance mobile-only">Sin cargo</p>
-        <div className="hero-work-mobile">
-          <a className="hero-work-scene" href={asset("/portfolio/")} aria-label="Ver nuestro portfolio de diseño web y tiendas online">
-            <div className="hero-work-laptop">
-              <div className="hero-work-screen">
-                <img src={asset("/media/hero-concept-architecture.webp")} width="1000" height="667" alt="Concepto visual de un sitio de arquitectura premium" loading="lazy" decoding="async" />
+        {!compactMobile && <>
+          <p className="hero-assurance mobile-only">Sin cargo</p>
+          <div className="hero-work-mobile">
+            <a className="hero-work-scene" href={asset("/portfolio/")} aria-label="Ver nuestro portfolio de diseño web y tiendas online">
+              <div className="hero-work-laptop">
+                <div className="hero-work-screen">
+                  <img src={asset("/media/hero-concept-architecture.webp")} width="1000" height="667" alt="Concepto visual de un sitio de arquitectura premium" loading="lazy" decoding="async" />
+                </div>
               </div>
-            </div>
-            <div className="hero-work-phone">
-              <img src={asset("/media/hero-concept-fashion.webp")} width="420" height="887" alt="Concepto visual de tienda de moda ÉLAN" loading="lazy" decoding="async" />
-            </div>
-          </a>
-        </div>
+              <div className="hero-work-phone">
+                <img src={asset("/media/hero-concept-fashion.webp")} width="420" height="887" alt="Concepto visual de tienda de moda ÉLAN" loading="lazy" decoding="async" />
+              </div>
+            </a>
+          </div>
+        </>}
         <div className="hero-clients"><HeroLogoTrack /></div>
       </div>
     </section>;
