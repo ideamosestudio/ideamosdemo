@@ -1,6 +1,6 @@
 @font-face{
   font-family:"Roboto Light";
-  src:url("/fonts/Roboto-Light.ttf") format("truetype");
+  src:url("/fonts/Roboto-Light-latin.woff2") format("woff2");
   font-style:normal;
   font-weight:300;
   font-display:swap;

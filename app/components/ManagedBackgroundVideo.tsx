@@ -49,18 +49,15 @@ function shouldUsePosterOnly() {
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
-  const verySlowConnection =
-    effectiveType === "slow-2g" || effectiveType === "2g";
-  const constrainedMobileConnection =
-    window.matchMedia("(max-width: 767px)").matches &&
+  const slowConnection =
+    effectiveType === "slow-2g" || effectiveType === "2g" ||
     effectiveType === "3g";
   const mobileViewport = window.matchMedia("(max-width: 767px)").matches;
 
   return Boolean(
     reducedMotion ||
       connection?.saveData ||
-      verySlowConnection ||
-      constrainedMobileConnection ||
+      slowConnection ||
       mobileViewport,
   );
 }
@@ -87,7 +84,7 @@ export default function ManagedBackgroundVideo({
     let preloadObserver: IntersectionObserver | null = null;
 
     const loadPosterOnce = () => {
-      if (poster && video.poster !== poster) video.poster = poster;
+      if (poster && video.getAttribute("poster") !== poster) video.poster = poster;
     };
 
     const loadVideoOnce = () => {

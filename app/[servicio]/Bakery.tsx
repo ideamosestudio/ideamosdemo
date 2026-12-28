@@ -2,6 +2,10 @@ import {useEffect, useRef} from "react";
 import s from "./bakery.module.css";
 
 const facade=(process.env.NEXT_PUBLIC_BASE_PATH??"")+"/media/portadas/cuadra-ads.webp";
+const facadeSizes = {
+  srcSet: facade.replace(".webp","-1000.webp")+" 1000w, "+facade+" 1440w",
+  sizes: "(max-width: 540px) 121vw, (max-width: 980px) 100vw, min(70vw, 1080px)"
+};
 
 // All coordinates follow the original architectural rendering.
 function Visitor({right,enter=false,neighbor=false,job=false,paused}:{right:boolean;enter?:boolean;neighbor?:boolean;job?:boolean;paused:boolean}){
@@ -72,10 +76,10 @@ function Visitor({right,enter=false,neighbor=false,job=false,paused}:{right:bool
 
 export default function Bakery({left,right,paused}:{left:boolean;right:boolean;paused:boolean}){
   return <div className={s.scene} data-dusk={Number(left)+Number(right)} data-paused={paused} aria-hidden="true">
-    <img src={facade} width="1440" height="600" alt="" loading="lazy" decoding="async"/>
-    <div className={s.warmth}><img src={facade} width="1440" height="600" alt="" loading="lazy"/></div>
-    <div className={s.shade} data-on={left}><img src={facade} width="1440" height="600" alt="" loading="lazy"/></div>
-    <div className={s.shade} data-on={right}><img src={facade} width="1440" height="600" alt="" loading="lazy"/></div>
+    <img src={facade} {...facadeSizes} width="1440" height="600" alt="" loading="lazy" decoding="async"/>
+    <div className={s.warmth}><img src={facade} {...facadeSizes} width="1440" height="600" alt="" loading="lazy"/></div>
+    <div className={s.shade} data-on={left}><img src={facade} {...facadeSizes} width="1440" height="600" alt="" loading="lazy"/></div>
+    <div className={s.shade} data-on={right}><img src={facade} {...facadeSizes} width="1440" height="600" alt="" loading="lazy"/></div>
     <svg viewBox="0 0 1942 809" preserveAspectRatio="none">
       <defs>
         <radialGradient id="shopBulb"><stop stopColor="#fffddd"/><stop offset=".25" stopColor="#ffcf4e" stopOpacity=".7"/><stop offset="1" stopColor="#ff9500" stopOpacity="0"/></radialGradient>

@@ -71,7 +71,7 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  icons: { icon: "/favicon.jpg", shortcut: "/favicon.jpg", apple: "/favicon.jpg" },
+  icons: { icon: asset("/icon-96.png"), shortcut: asset("/icon-96.png"), apple: "/favicon.jpg" },
   other: {
     "llms-txt": `${SITE_URL}/llms.txt`,
     "developed-by": "Ideamos — https://ideamos.com.ar",

@@ -55,11 +55,11 @@ export default function HomeHero({ preview = false, copy }: { preview?: boolean;
           <a className="hero-work-scene" href={asset("/portfolio/")} aria-label="Ver nuestro portfolio de diseño web y tiendas online">
             <div className="hero-work-laptop">
               <div className="hero-work-screen">
-                <img src={asset("/media/hero-concept-architecture.webp")} width="1000" height="667" alt="Concepto visual de un sitio de arquitectura premium" loading="lazy" decoding="async" />
+                <img src={asset("/media/hero-concept-architecture.webp")} srcSet={asset("/media/hero-concept-architecture-720.webp")+" 720w, "+asset("/media/hero-concept-architecture.webp")+" 1000w"} sizes="min(85vw, 433px)" width="1000" height="667" alt="Concepto visual de un sitio de arquitectura premium" loading="lazy" decoding="async" />
               </div>
             </div>
             <div className="hero-work-phone">
-              <img src={asset("/media/hero-concept-fashion.webp")} width="420" height="887" alt="Concepto visual de tienda de moda ÉLAN" loading="lazy" decoding="async" />
+              <img src={asset("/media/hero-concept-fashion.webp")} srcSet={asset("/media/hero-concept-fashion-300.webp")+" 300w, "+asset("/media/hero-concept-fashion.webp")+" 420w"} sizes="min(34vw, 168px)" width="420" height="887" alt="Concepto visual de tienda de moda ÉLAN" loading="lazy" decoding="async" />
             </div>
           </a>
         </div>
