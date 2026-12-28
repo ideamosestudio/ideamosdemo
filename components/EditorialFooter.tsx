@@ -67,15 +67,27 @@ export default function EditorialFooter({ standalone = false }: { standalone?: b
         </nav>
         <nav className="ef-link-group" aria-label="Redes sociales">
           <Subheading>Seguinos</Subheading>
-          <a href="https://www.instagram.com/ideamosargentina/" target="_blank" rel="noopener noreferrer" aria-label="Ideamos en Instagram">Instagram</a>
-          <a href="https://www.linkedin.com/company/64755212" target="_blank" rel="noopener noreferrer" aria-label="Ideamos en LinkedIn">LinkedIn</a>
-          <a href="https://www.facebook.com/ideamos.com.ar" target="_blank" rel="noopener noreferrer" aria-label="Ideamos en Facebook">Facebook</a>
+          <a href="https://www.instagram.com/ideamosargentina/" target="_blank" rel="noopener noreferrer" aria-label="Ideamos en Instagram">
+            <img width="23" height="23" loading="lazy" src={asset("/icons/instagram.svg")} alt="" />
+            <span>Instagram</span>
+          </a>
+          <a href="https://www.linkedin.com/company/64755212" target="_blank" rel="noopener noreferrer" aria-label="Ideamos en LinkedIn">
+            <img width="23" height="23" loading="lazy" src={asset("/icons/linkedin.svg")} alt="" />
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://www.facebook.com/ideamos.com.ar" target="_blank" rel="noopener noreferrer" aria-label="Ideamos en Facebook">
+            <img width="23" height="23" loading="lazy" src={asset("/icons/facebook.svg")} alt="" />
+            <span>Facebook</span>
+          </a>
         </nav>
       </div>
 
       <div className="ef-bottom">
         <small>© 2026 ESTUDIO IDEAMOS</small>
-        <a href="#inicio">Volver arriba</a>
+        <a href="#inicio" aria-label="Volver arriba">
+          <img width="24" height="24" loading="lazy" src={asset("/icons/chevron-up.svg")} alt="" />
+          <span>Volver arriba</span>
+        </a>
       </div>
     </div>
   </footer>;
