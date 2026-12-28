@@ -28,7 +28,7 @@ export default function PortfolioScripts() {
   if (!nearCatalogue) return null;
 
   return <>
-    <Script src={`${base}/portfolio/projects.js`} strategy="afterInteractive" onReady={() => setProjectsReady(true)} />
+    <Script src={`${base}/portfolio/projects.js?v=58-1`} strategy="afterInteractive" onReady={() => setProjectsReady(true)} />
     <Script src={`${base}/portfolio/project-card.js`} strategy="afterInteractive" onReady={() => setUiReady(true)} />
     {projectsReady && uiReady && <Script src={`${base}/portfolio/gallery.js`} strategy="afterInteractive" />}
   </>;

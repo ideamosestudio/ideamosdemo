@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 
 test('portfolio opens directly on the catalogue without a cover', async () => {
   const html = await readFile(new URL('../out/portfolio/index.html', import.meta.url), 'utf8');
@@ -45,6 +45,14 @@ test('El catálogo y las fichas del portfolio publican los mismos proyectos en e
   const html = await readFile(new URL('index.html',portfolio),'utf8');
   const ids = Array.from(html.matchAll(/data-card="([^"]+)"/g), m=>m[1]);
   assert.deepEqual(ids, projects.map(p=>p.id));
+  const cards = [...html.matchAll(/<article class="project"[^>]*>[\s\S]*?<\/article>/g)];
+  for (const [index, project] of projects.entries()) {
+    const card = cards[index][0];
+    if (project.url) assert.ok(card.includes('href="' + project.url + '"'), project.id);
+    for (const key of ['image','cover','mobile','thumb','thumbLarge','phoneThumb','phoneThumbLarge']) {
+      if (project[key]) await access(new URL(project[key], portfolio));
+    }
+  }
   assert.equal(new Set(ids).size,ids.length);
   assert.ok(html.includes(ids.length+' proyectos para descubrir'));
   assert.equal(projects.find(p=>p.id==='liga-rugby-social')?.url,'');
