@@ -27,7 +27,7 @@ export function HeroChrome() {
 export { DarkGridBackground };
 
 export function HomeLogoMarquee() {
-  return <div className="home-logo-marquee" aria-hidden="true">
+  return <div id="logos-clientes" className="home-logo-marquee" aria-hidden="true">
     <DarkGridBackground />
     <HeroLogoTrack />
   </div>;

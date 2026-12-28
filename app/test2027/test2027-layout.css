@@ -30,8 +30,8 @@
 }
 
 #site-root .test2027-specular .home-web-intro .statement .module-base-copy {
-  letter-spacing: .014em !important;
-  word-spacing: .035em;
+  letter-spacing: normal !important;
+  word-spacing: normal;
   line-height: 1.72 !important;
 }
 
@@ -39,7 +39,7 @@
   font: inherit !important;
   font-family: "Roboto", Arial, sans-serif !important;
   font-weight: 600 !important;
-  letter-spacing: .02em !important;
+  letter-spacing: inherit !important;
   -webkit-text-stroke: 0;
 }
 
@@ -218,6 +218,7 @@
 
 #site-root .test2027-specular .home-logo-marquee {
   background: #000;
+  scroll-margin-top: 20vh;
 }
 
 #site-root .test2027-specular .home-logo-marquee::before {
