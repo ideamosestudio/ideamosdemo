@@ -2,8 +2,9 @@
 
 import { useEffect } from "react";
 import { clamp, cornerRadius, createSpecularRenderer, loopPosition, restSpot, wrap } from "./specular-renderer";
+import "./specular-buttons.css";
 
-const selector = ":is(a,button):is(.nav-contact,.cta-glow,.orange-cta,.site-cta,.portfolio-link,.contact-submit)";
+const selector = ":is(a,button):is(.nav-contact,.cta-glow,.orange-cta,.site-cta,.portfolio-link,.contact-submit,.portfolio-page .project-link,#project-dialog .dialog-actions .contact)";
 
 type ButtonLight = {
   element: HTMLElement;
@@ -17,9 +18,9 @@ type ButtonLight = {
   dirty: boolean;
 };
 
-export default function SpecularButtons({ scope = ".test2027-specular" }: { scope?: string } = {}) {
+export default function SpecularButtons() {
   useEffect(() => {
-    const root = document.querySelector<HTMLElement>(scope);
+    const root = document.getElementById("site-root");
     if (!root) return;
     const renderer = createSpecularRenderer();
     if (!renderer) return;
@@ -68,7 +69,7 @@ export default function SpecularButtons({ scope = ".test2027-specular" }: { scop
         light.press *= Math.exp(-dt * 5);
         const moving = Math.abs(difference) > .0002 || Math.abs(level - light.level) > .001 || light.press > .002;
         if (light.dirty || moving || width !== light.width || height !== light.height || previousSpot !== light.spot || previousLevel !== light.level || previousPress !== light.press) {
-          const warmRim = light.element.matches(".hero-actions .cta-glow.primary");
+          const warmRim = light.element.matches(".hero-actions .cta-glow.primary, main[data-service] > header .site-cta:not(.site-cta-outline)");
           renderer!.draw(light.context, width, height, light.spot, light.level, disabled ? 0 : light.press, warmRim);
           light.width = width;
           light.height = height;
@@ -162,7 +163,7 @@ export default function SpecularButtons({ scope = ".test2027-specular" }: { scop
       buttons.forEach(light => light.context.canvas.remove());
       renderer.dispose();
     };
-  }, [scope]);
+  }, []);
 
-  return null;
+  return <span hidden data-specular-ctas="" />;
 }

@@ -1,71 +1,46 @@
-/* Match the configured React Bits pill on both the dark and light sections. */
 @layer ideamos-cta {
-  #site-root .test2027-specular :where(.nav-contact, .cta-glow, .orange-cta, .site-cta, .portfolio-link, .contact-submit) {
+  /* Shared navigation pages use the specular rim and surface colors from Test 2027. */
+  #site-root:has([data-specular-ctas]) :where(.nav-contact,.cta-glow,.orange-cta,.site-cta,.portfolio-link,.contact-submit,.portfolio-page .project-link,#project-dialog .dialog-actions .contact) {
     position: relative !important;
     isolation: isolate;
     overflow: visible !important;
-    border: 1px solid #525252 !important;
+    border: 1px solid var(--cta-rim,#525252) !important;
     border-radius: 40px !important;
-    background: #ffffff0a !important;
+    background: var(--cta-surface,#ffffff0a) !important;
     color: #f5f5f5 !important;
-    box-shadow: inset 0 1px 1px #ffffff0c, 0 10px 24px -14px #0007 !important;
-    transition: background .25s ease, box-shadow .25s ease, transform .25s cubic-bezier(.2,.8,.2,1) !important;
+    box-shadow: inset 0 1px 1px var(--cta-glint,#ffffff0c),0 10px 24px -14px #0007 !important;
+    transition: var(--cta-transition,background .25s,box-shadow .25s,transform .25s cubic-bezier(.2,.8,.2,1)) !important;
   }
-
-  #site-root .test2027-specular :is(.white-section, .home-testimonials, .home-advisory) :is(.cta-glow, .orange-cta, .site-cta, .portfolio-link, .contact-submit) {
-    background: linear-gradient(160deg, #505155 0%, #36373b 24%, #1b1c20 63%, #303136 100%) !important;
-    border-color: #66676c !important;
-    color: #f5f5f5 !important;
-    box-shadow: inset 0 1px 1px #ffffff30, inset 0 -1px 1px #ffffff12, 0 10px 24px -14px #0008 !important;
+  #site-root:has([data-specular-ctas]) :where(a,button):is(:hover,:focus-visible):not(:disabled,[aria-disabled=true]) {
+    --cta-surface: #ffffff12;
+    --cta-rim: #747477;
   }
-
-  #site-root .test2027-specular :where(.nav-contact, .cta-glow, .orange-cta, .site-cta, .portfolio-link, .contact-submit):is(:hover, :focus-visible):not(:disabled, [aria-disabled=true]) {
-    border-color: #747477 !important;
-    color: #fff !important;
-    background: #ffffff12 !important;
+  #site-root:has([data-specular-ctas]) :is(.hero-actions .cta-glow.primary,main[data-service]>header .site-cta:not(.site-cta-outline)) {
+    --cta-glint: #ffb98214;
+    --cta-rim: #b85829;
+    &:is(:hover,:focus-visible) { --cta-rim: #e99256; }
   }
-
-  #site-root .test2027-specular :is(.white-section, .home-testimonials, .home-advisory) :is(.cta-glow, .orange-cta, .site-cta, .portfolio-link, .contact-submit):is(:hover, :focus-visible):not(:disabled, [aria-disabled=true]) {
-    background: linear-gradient(105deg, #b82d00 0%, #cc4800 45%, #a92b00 100%) !important;
-    color: #fff !important;
-    border-color: #d85b2a !important;
-  }
-
-  /* A warm metallic rim distinguishes the primary hero CTA. */
-  #site-root .test2027-specular .hero-actions .cta-glow.primary {
-    background: #ffffff0a !important;
-    border-color: #b85829 !important;
-    box-shadow: inset 0 1px 1px #ffb98214, 0 10px 24px -14px #0007 !important;
-  }
-
-  #site-root .test2027-specular .hero-actions .cta-glow.primary:is(:hover, :focus-visible):not(:disabled, [aria-disabled=true]) {
-    background: #ffffff12 !important;
-    border-color: #e99256 !important;
-  }
-
-  #site-root .test2027-specular :where(.nav-contact, .cta-glow, .orange-cta, .site-cta, .portfolio-link, .contact-submit):focus-visible {
-    outline: 2px solid #ff8a42 !important;
-    outline-offset: 4px !important;
-  }
-
-  #site-root .test2027-specular :where(.nav-contact, .cta-glow, .orange-cta, .site-cta, .portfolio-link, .contact-submit):active:not(:disabled, [aria-disabled=true]) {
-    transform: scale(.97) !important;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #site-root .test2027-specular :where(.nav-contact, .cta-glow, .orange-cta, .site-cta, .portfolio-link, .contact-submit) {
-      transition: none !important;
-      transform: none !important;
+  #site-root:has([data-specular-ctas]) :is(:is(.white-section,.home-testimonials,.home-advisory,.shops-light-grid,#inversion) :is(.cta-glow,.orange-cta,.site-cta,.portfolio-link,.contact-submit),.site-cta-outline-light,.portfolio-page .project-link) {
+    --cta-glint: #ffffff30;
+    --cta-rim: #66676c;
+    --cta-surface: linear-gradient(160deg,#505155,#36373b 24%,#1b1c20 63%,#303136);
+    &:is(:hover,:focus-visible):not(:disabled,[aria-disabled=true]) {
+      --cta-surface: linear-gradient(105deg,#b82d00,#cc4800 45%,#a92b00);
+      --cta-rim: #d85b2a;
     }
   }
-}
-
-.test2027-specular .specular-button-light {
-  position: absolute;
-  inset: -24px;
-  display: block;
-  width: calc(100% + 48px);
-  height: calc(100% + 48px);
-  z-index: -1;
-  pointer-events: none;
+  @media (prefers-reduced-motion: no-preference) {
+    #site-root:has([data-specular-ctas]) :has(>.specular-button-light):active:not(:disabled,[aria-disabled=true]) {
+      transform: scale(.97) !important;
+    }
+  }
+  #site-root .specular-button-light {
+    position: absolute;
+    inset: -24px;
+    display: block;
+    width: calc(100% + 48px);
+    height: calc(100% + 48px);
+    z-index: -1;
+    pointer-events: none;
+  }
 }

@@ -1,4 +1,5 @@
 import ShopPage from "../../components/ShopPage";
+import SpecularButtons from "../test2027/SpecularButtons";
 import "../cover-style.css";
 import PageStructuredData from "../../components/PageStructuredData";
 import cover from "../navigation-cover.module.css";
@@ -7,6 +8,7 @@ import SectionThemeTransition from "../../components/SectionThemeTransition";
 
 export default function Page() {
   return <>
+    <SpecularButtons />
     <NavigationHeroRules/>
     <SectionThemeTransition page="shop" />
     <PageStructuredData

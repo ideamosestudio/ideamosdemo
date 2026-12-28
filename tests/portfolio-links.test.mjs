@@ -8,6 +8,7 @@ const readPage = (slug = "") => readFile(new URL(`${slug ? `${slug}/` : ""}index
 test("Portfolio aparece como enlace rastreable en los menús de escritorio y móvil", async () => {
   for (const slug of ["", "diseno-web-autoadministrable", "tiendas-online", "marketing-digital", "posicionamiento-web", "casos-de-exito"]) {
     const html = await readPage(slug);
+    assert.equal((html.match(/data-specular-ctas=""/g) ?? []).length, slug === "casos-de-exito" ? 0 : 1, slug);
     for (const className of ["nav-links desktop-navigation", "mobile-menu-nav"]) {
       const nav = html.match(new RegExp(`<nav class="${className}"[^>]*>([\\s\\S]*?)<\\/nav>`))?.[1];
       assert.ok(nav, `${slug}: ${className}`);
@@ -29,16 +30,12 @@ test("la home ofrece el portfolio junto al contacto principal, sin duplicarlo", 
 });
 
 test("los servicios enlazan el portfolio junto a sus ejemplos, sin depender de JavaScript", async () => {
-  for (const [slug, label, context] of [
-    ["diseno-web-autoadministrable", "Ver proyectos de diseño web", "Sitio web Xtreme desarrollado por Ideamos"],
-  ]) {
+  for (const slug of ["diseno-web-autoadministrable", "test2027"]) {
     const html = await readPage(slug);
-    const link = html.match(/<a class="portfolio-link"[^>]*>[\s\S]*?<\/a>/)?.[0];
-    assert.ok(link, slug);
-    assert.ok(link.includes(label), slug);
-    assert.match(link, /href="(?:\/[^"\s]+)?\/portfolio\/"/);
-    assert.doesNotMatch(link, /target=|nofollow|onclick=/i);
-    assert.ok(html.includes(context));
+    const section = html.split('id="web-sin-subtitulo-2"')[1].split("</section>")[0];
+    assert.match(section, /cylsa-laptop-10500ms\.mp4/);
+    assert.match(section, /Tu próximo cliente/);
+    assert.match(section, /<a class="orange-cta" href="(?:\/[^"\s]+)?\/portfolio\/">VER EL PORTFOLIO COMPLETO<\/a>/);
   }
   const shop = await readPage("tiendas-online");
   const catalog = shop.match(/<div class="shops-intro-copy">([\s\S]*?)<div class="shops-laptop-visual">/)?.[1];
@@ -51,17 +48,18 @@ test("los servicios enlazan el portfolio junto a sus ejemplos, sin depender de J
 
 test("Diseño Web reúne el contacto y el portfolio en un máximo de dos CTA", async () => {
   const html = await readPage("diseno-web-autoadministrable");
-  const hero = html.match(/<section class="hero internal-home-hero[^>]*>[\s\S]*?<\/section>/)?.[0];
-  assert.ok(hero);
-  assert.match(hero, /Expertos en diseño web<\/span><span[^>]*>para captar clientes<\/span>/);
-  assert.match(hero, /Pedí tu asesoría sin cargo/);
-  assert.match(hero, /class="cta-glow secondary" href="[^\"]*\/portfolio\/"[^>]*><span>Ver proyectos<\/span>/);
-  const section = html.match(/<section class="service-section service-visual service-xtreme[^"]*"[^>]*>[\s\S]*?<\/section>/)?.[0];
-  assert.ok(section);
-  const actions = section.match(/<div class="hero-actions internal-actions">([\s\S]*?)<\/div>/)?.[1];
-  assert.ok(actions);
-  assert.equal((section.match(/<a\s/g) ?? []).length, 2);
-  assert.equal((actions.match(/<a\s/g) ?? []).length, 2);
-  assert.match(actions, /href="https:\/\/wa\.me\//);
-  assert.match(actions, /class="portfolio-link"[^>]*href="[^"]*\/portfolio\/"/);
+  const preview = await readPage("test2027");
+  const sections = page => page.split('<section class="hero"')[1].split('<footer class="editorial-footer">')[0];
+  assert.equal(sections(html), sections(preview));
+  const hero = html.split('<section class="hero"')[1].split("</section>")[0];
+  assert.match(hero, /Expertos en diseño web<\/span> <em[^>]*>para captar clientes<\/em>/);
+  const actions = hero.match(/<div class="hero-actions">([\s\S]*?)<\/div>/)[1];
+  assert.equal((actions.match(/href="https:\/\/wa\.me\//g) ?? []).length, 2);
+  const benefits = html.split('id="tiendas"')[1].split("</section>")[0];
+  assert.equal((benefits.match(/<a\s/g) ?? []).length, 2);
+  assert.match(benefits, /href="https:\/\/wa\.me\/[^"]*">QUIERO HABLAR DE MI PROYECTO/);
+  assert.match(benefits, /href="#portfolio">VER TRABAJOS REALIZADOS/);
+  assert.ok(html.indexOf('id="soluciones-digitales"') > html.indexOf('id="portfolio"'));
+  assert.match(preview, /name="robots" content="noindex, nofollow"/);
+  assert.doesNotMatch(html, /name="robots" content="noindex/);
 });

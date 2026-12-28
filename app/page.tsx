@@ -1,6 +1,6 @@
 import {ShopFeature} from "../components/ServiceIcon";
 import type { CSSProperties, ReactNode } from "react";
-import "./service-guide.css";
+import "./home-service-directory.css";
 import HomeHero from "../components/HomeHero";
 import { HomeAdvisorySection, HomeClosingSections } from "../components/SharedHomeSections";
 import SiteHeader from "../components/SiteHeader";
@@ -14,6 +14,7 @@ import {
   WebScreenRotator,
 } from "../components/HomeClientEnhancements";
 import { WHATSAPP_URL } from "../lib/whatsapp";
+import SpecularButtons from "./test2027/SpecularButtons";
 
 const moduleBaseStyles = `
 #site-root .home-page .hero h1>.hero-title-desktop{padding:.05em .1em .11em;margin:-.05em -.1em -.11em;overflow:visible}
@@ -111,7 +112,7 @@ export function HomeWebStatement({ id = "web", testCopy = false, webComparison =
     </section>;
 }
 
-export function HomePage({ showGoogle = true, hero = <HomeHero />, testCopy = false, previewModule, webEyebrow, webLead, webPreview, comparisonStatement, webLines, webComparison = false, webTitleAccent, shopModule, previewClassName }: { showGoogle?: boolean; hero?: ReactNode; testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; comparisonStatement?: ReactNode; webLines?: readonly ReactNode[]; webComparison?: boolean; webTitleAccent?: ReactNode; shopModule?: ReactNode; previewClassName?: string } = {}) {
+export function HomePage({ showGoogle = true, hero = <HomeHero />, testCopy = false, previewModule, webEyebrow, webLead, webPreview, comparisonStatement, webLines, webComparison = false, webTitleAccent, shopModule, previewClassName, footerResources }: { showGoogle?: boolean; hero?: ReactNode; testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; comparisonStatement?: ReactNode; webLines?: readonly ReactNode[]; webComparison?: boolean; webTitleAccent?: ReactNode; shopModule?: ReactNode; previewClassName?: string; footerResources?: ReactNode } = {}) {
   const webStatement = (id: string) => <HomeWebStatement
     id={id}
     testCopy={testCopy}
@@ -228,10 +229,13 @@ export function HomePage({ showGoogle = true, hero = <HomeHero />, testCopy = fa
       <HomeAdvisorySection />
     </LightGridFrame>
 
-    <HomeClosingSections showAdvisory={false} darkGrid />
+    <HomeClosingSections showAdvisory={false} darkGrid resources={footerResources} />
   </main>;
 }
 
 export default function Home() {
-  return <HomePage />;
+  return <>
+    <SpecularButtons />
+    <HomePage />
+  </>;
 }

@@ -1,4 +1,5 @@
 import ManagedBackgroundVideo from "../app/components/ManagedBackgroundVideo";
+import type { ReactNode } from "react";
 import EditorialFooter from "./EditorialFooter";
 import DarkGridBackground from "./DarkGridBackground";
 import LightGridFrame from "./LightGridFrame";
@@ -57,11 +58,11 @@ export function HomeAdvisorySection({ darkGrid = false, showMarquee = true }: { 
   </>;
 }
 
-export function HomeClosingSections({ showAdvisory = true, darkGrid = false }: { showAdvisory?: boolean; darkGrid?: boolean } = {}) {
+export function HomeClosingSections({ showAdvisory = true, darkGrid = false, resources }: { showAdvisory?: boolean; darkGrid?: boolean; resources?: ReactNode } = {}) {
   return <>
     {showAdvisory && <LightGridFrame className="closing-light-grid"><HomeAdvisorySection darkGrid={darkGrid} /></LightGridFrame>}
 
-    <SharedFooter />
+    <EditorialFooter resources={resources} />
   </>;
 }
 

@@ -6,6 +6,7 @@ import HomeTestimonials from "../../components/HomeTestimonials";
 import LightGridFrame from "../../components/LightGridFrame";
 import { HomeAdvisorySection, HomeClosingSections } from "../../components/SharedHomeSections";
 import PortfolioScripts from "./PortfolioScripts";
+import SpecularButtons from "../test2027/SpecularButtons";
 import PageStructuredData from "../../components/PageStructuredData";
 import { createPageMetadata } from "../../lib/seo";
 import "./catalogue.css";
@@ -28,6 +29,7 @@ export default function PortfolioPage() {
   const dialog = legacyFragment(/<dialog id="project-dialog"[\s\S]*?<\/dialog>/);
 
   return <main className="portfolio-page" id="inicio">
+    <SpecularButtons />
     <PageStructuredData name="Portfolio de diseño web y tiendas online" description={description} path="/portfolio/" pageType="CollectionPage" />
     <SiteHeader solid />
 

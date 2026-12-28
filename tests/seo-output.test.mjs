@@ -80,6 +80,15 @@ test("las guías comerciales son HTML indexable y enlazan recursos reales", asyn
     titles.add(title);
     assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, file);
     assert.match(html, /aria-label="(?:Servicios y recursos relacionados|Explorar servicios de Ideamos)"/, file);
+    if (file === "diseno-web-autoadministrable/index.html") {
+      const footer = html.split('<footer class="editorial-footer">')[1].split("</footer>")[0];
+      assert.match(footer, /class="service-faq__resource-toggle"/);
+      assert.match(footer, /href="\/portfolio\/"/);
+      assert.match(footer, /href="\/casos-de-exito\/"/);
+      assert.match(footer, /href="\/testimonios\/"/);
+      assert.match(footer, /href="\/contacto\/"/);
+      continue;
+    }
     if (file !== "index.html") {
       if(file==="posicionamiento-web/index.html"){
         const faq=html.split('id="preguntas"')[1].split("</section>")[0];
@@ -132,7 +141,6 @@ test("el directorio de servicios conserva enlaces y contenido en HTML sin script
 
 test("las FAQ compactas mantienen contenido temático y contacto contextual", async () => {
   const topics = {
-    "diseno-web-autoadministrable/index.html": /diseño web para empresas/,
     "tiendas-online/index.html": /tiendas online/,
     "marketing-digital/index.html": /marketing digital/,
 
@@ -155,9 +163,7 @@ test("las FAQ compactas mantienen contenido temático y contacto contextual", as
     } else {
       assert.match(section, /¿Tenés otra pregunta\?/, file);
     }
-    if (file === "diseno-web-autoadministrable/index.html") {
-      assert.match(section, /class="service-faq__contact site-cta site-cta-outline" href="https:\/\/wa\.me\/5491168758285\?[^\"]+">Chateá con un experto<\/a>/, file);
-    } else if (file !== "tiendas-online/index.html") {
+    if (file !== "tiendas-online/index.html") {
       assert.match(section, /class="service-faq__contact site-cta site-cta-outline(?: site-cta-outline-light)?"[^>]*>Hablemos<\/a>/, file);
     }
     assert.equal((section.match(/<script\b/g) ?? []).length, 1, file);

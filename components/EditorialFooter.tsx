@@ -1,4 +1,5 @@
 import FooterLinks from "./FooterLinks";
+import type { ReactNode } from "react";
 import SeasonalLogo from "./SeasonalLogo";
 import ContactLeadForm from "./ContactLeadForm";
 import DarkGridBackground from "./DarkGridBackground";
@@ -6,7 +7,7 @@ import { WHATSAPP_URL } from "../lib/whatsapp";
 
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
-export default function EditorialFooter({ standalone = false }: { standalone?: boolean } = {}) {
+export default function EditorialFooter({ standalone = false, resources }: { standalone?: boolean; resources?: ReactNode } = {}) {
   const Title = standalone ? "h1" : "h2";
   const Subheading = standalone ? "h2" : "h3";
 
@@ -79,6 +80,7 @@ export default function EditorialFooter({ standalone = false }: { standalone?: b
         </nav>
       </div>
 
+      {resources}
       <div className="ef-bottom">
         <small>© 2026 ESTUDIO IDEAMOS</small>
         <a href="#inicio" aria-label="Volver arriba">

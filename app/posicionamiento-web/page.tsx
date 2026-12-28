@@ -1,4 +1,5 @@
 import "../house-style.css";
+import SpecularButtons from "../test2027/SpecularButtons";
 import SiteHeader from "../../components/SiteHeader";
 import {SharedFooter} from "../../components/SharedHomeSections";
 import PageStructuredData from "../../components/PageStructuredData";
@@ -14,6 +15,7 @@ export const metadata=createPageMetadata({
 });
 export default function Page(){
  return <>
+  <SpecularButtons />
   <SiteHeader solid/>
   <PageStructuredData name="Posicionamiento web en Argentina" description={description} path={path} serviceType="Posicionamiento SEO y publicidad en Google Ads" serviceImage={image}/>
   <Overview url={SITE_URL+path}/>
