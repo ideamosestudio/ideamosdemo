@@ -38,9 +38,14 @@ const heroCopy = {
 };
 
 const teamCopy = {
-  eyebrow: "UN EQUIPO DE EXPERTOS",
+  eyebrow: <span>INNOVACIÓN POR EXPERTOS</span>,
   title: <><span>Tecnología y diseño</span>{" "}<br />para que tu empresa{" "}<br />llegue más lejos</>,
-  description: "Cada empresa es un mundo. En Ideamos ponemos nuestra experiencia y nuestro equipo al servicio de la tuya, con desarrollos a medida para que vendas más y vivas mejor. Contactanos hoy.",
+  description: <>
+    Ideamos es <b>un estudio con más de 10 años</b> de historia{" "}<br className="desktop-only" />
+    y miles de proyectos para clientes de todo el mundo.{" "}<br className="desktop-only" />
+    Nuestro equipo combina <b>diseño, desarrollo y marketing{" "}<br className="desktop-only" />
+    para que más personas te encuentren y te elijan.</b>
+  </>,
 };
 
 export default function Test2027Page() {
@@ -53,9 +58,9 @@ export default function Test2027Page() {
       webEyebrow={<CircularIdentity />}
       webPreview={<CylsaTablet laptop />}
       webLines={[
-        <>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas</b>.</>,
-        <><b>Diseño y contenido</b> trabajan <b>juntos para potenciar tu negocio</b>.</>,
-        <><b>Contactanos hoy</b> mismo y <b>charlemos de tu proyecto</b>.</>,
+        <>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas.</b></>,
+        <><b>Diseño y contenido</b> trabajan juntos <b>para potenciar tu negocio.</b></>,
+        <><b>Contactanos hoy mismo</b> y <b>charlemos de tu proyecto.</b></>,
       ]}
       webComparison
       shopPreview={<GravedadPhone />}

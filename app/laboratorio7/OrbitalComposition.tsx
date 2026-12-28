@@ -5,9 +5,9 @@ import type { Variant } from "../laboratorio6/scenes";
 import styles from "./laboratorio7.module.css";
 
 export type OrbitalCopy = {
-  eyebrow: string;
+  eyebrow: ReactNode;
   title: ReactNode;
-  description: string;
+  description: ReactNode;
 };
 
 const defaultCopy: OrbitalCopy = {

@@ -214,6 +214,32 @@
   font-size: clamp(30px, 3.2vw, 48px);
 }
 
+#site-root .test2027-specular #test2027-soluciones + p {
+  max-width: 100%;
+}
+
+#site-root .test2027-specular #test2027-soluciones + p b {
+  color: #f5f5f5;
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+  #site-root .test2027-specular #test2027-soluciones + p {
+    text-wrap: balance;
+  }
+
+  #site-root .test2027-specular #test2027-soluciones + p br {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  #site-root .test2027-specular p:has(+ #test2027-soluciones) > span {
+    letter-spacing: .18em;
+    font-size: clamp(10px, 3vw, 13px);
+  }
+}
+
 @media (max-width: 900px) {
   #site-root .test2027-specular #test2027-soluciones {
     font-size: clamp(26px, 8vw, 46px);
