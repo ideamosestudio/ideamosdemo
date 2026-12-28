@@ -27,7 +27,6 @@ test("la home de prueba existe, replica la home y permanece oculta", async () =>
 
   for (const marker of [
     'class="hero" id="inicio"',
-    'class="statement white-section shared-section-bg" id="web"',
     'class="ecommerce white-section shared-section-bg" id="tiendas"',
     'class="google-scene white-section shared-section-bg" id="google"',
   ]) {
@@ -35,6 +34,8 @@ test("la home de prueba existe, replica la home y permanece oculta", async () =>
     assert.ok(clone.includes(marker), `el clon debe contener ${marker}`);
   }
 
+  assert.match(clone, /class="statement white-section shared-section-bg" id="web"/);
+  assert.match(home, /id="web" class="statement-anchor"/);
   assert.match(clone, /<meta name="robots" content="noindex, nofollow"\/>/);
   assert.match(clone, /Creamos sitios webs<\/b> que convierten <b>visitas en consultas y ventas\.<\/b>/);
   assert.match(clone, /Diseño web y marketing digital para <span>tu empresa<\/span>/);
@@ -55,8 +56,8 @@ test("la home de prueba existe, replica la home y permanece oculta", async () =>
   assert.match(clone, /<b>Contactanos hoy y te asesoramos\.<\/b>/);
   assert.doesNotMatch(home, /Creamos sitios webs/);
   assert.match(home, /Diseño web y marketing digital para <span>tu empresa<\/span>/);
-  assert.match(home, /Creamos webs que <b>transmiten autoridad<\/b> y convierten visitas en consultas\./);
-  assert.match(home, /Más confianza\. Más consultas\. Más ventas<\/b>/);
+  assert.match(home, /Webs que <b>transmiten autoridad<\/b> y convierten <b>visitas en consultas\.<\/b>/);
+  assert.doesNotMatch(home, /Más confianza\. Más consultas\. Más ventas<\/b>/);
   assert.match(home, /Liderá Google/);
   assert.match(home, /Convertimos tu web en una máquina de generar tráfico, leads y ventas/);
   assert.doesNotMatch(home, /Llegamos a <b>quienes ya buscan/);

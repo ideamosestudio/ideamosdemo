@@ -1,6 +1,9 @@
 import {ShopFeature} from "../components/ServiceIcon";
 import type { CSSProperties, ReactNode } from "react";
 import "./home-service-directory.css";
+import CircularIdentity from "./test2027/CircularIdentity";
+import CylsaTablet from "./test2027/CylsaTablet";
+import "./home-web-intro.css";
 import HomeHero from "../components/HomeHero";
 import { HomeAdvisorySection, HomeClosingSections } from "../components/SharedHomeSections";
 import SiteHeader from "../components/SiteHeader";
@@ -51,15 +54,12 @@ export function HomeModuleRules() {
   return <style data-module-base-rules>{moduleBaseStyles}</style>;
 }
 
-export function HomeWebStatement({ id = "web", testCopy = false, webComparison = false, webEyebrow, webLead, webLines, webPreview, webTitleAccent, webHeading, webAction }: {
+function HomeWebStatement({ id = "web", testCopy = false, webEyebrow, webLines, webPreview, webHeading, webAction }: {
   id?: string;
   testCopy?: boolean;
-  webComparison?: boolean;
   webEyebrow?: ReactNode;
-  webLead?: ReactNode;
   webLines?: readonly ReactNode[];
   webPreview?: ReactNode;
-  webTitleAccent?: ReactNode;
   webHeading?: ReactNode;
   webAction?: ReactNode;
 }) {
@@ -87,16 +87,13 @@ export function HomeWebStatement({ id = "web", testCopy = false, webComparison =
           </span>
           <span className="happy-clients-label">MÁS DE 2000 CLIENTES FELICES</span>
         </div>}
-        <h2>{webHeading ?? <><span>{webTitleAccent ? <>Webs de {webTitleAccent}</> : "Webs de alto impacto"}</span><em>ideadas para generar{" "}<br className="statement-title-desktop-break"/><b>confianza y resultados</b></em></>}</h2>
-        {!testCopy && !webComparison && <h3><b>Más confianza. Más consultas. Más ventas</b></h3>}
+        <h2>{webHeading ?? <><span>Webs de alto impacto</span><em>ideadas para generar{" "}<br className="statement-title-desktop-break"/><b>confianza y resultados</b></em></>}</h2>
         <p className="statement-copy module-base-copy">
           {webLines ? webLines.map((line, index) => (
             <span className="module-base-copy__line" key={index}>{line}</span>
           )) : <>
           <span className="module-base-copy__group">
-            <span className="module-base-copy__line">{webLead ?? (testCopy
-              ? <><b>Creamos sitios webs</b> que convierten <b>visitas en consultas y ventas.</b></>
-              : <>Creamos webs que <b>transmiten autoridad</b> y convierten visitas en consultas.</>)}</span>
+            <span className="module-base-copy__line"><b>Creamos sitios webs</b> que convierten <b>visitas en consultas y ventas.</b></span>
             <span className="module-base-copy__line"><b>Diseño y contenido</b> trabajan juntos para potenciar tu negocio.</span>
           </span>
           <span className="module-base-copy__group">
@@ -111,18 +108,41 @@ export function HomeWebStatement({ id = "web", testCopy = false, webComparison =
     </section>;
 }
 
-export function HomePage({ showGoogle = true, hero = <HomeHero />, testCopy = false, previewModule, webEyebrow, webLead, webPreview, comparisonStatement, webLines, webComparison = false, webTitleAccent, shopModule, previewClassName, footerResources }: { showGoogle?: boolean; hero?: ReactNode; testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; comparisonStatement?: ReactNode; webLines?: readonly ReactNode[]; webComparison?: boolean; webTitleAccent?: ReactNode; shopModule?: ReactNode; previewClassName?: string; footerResources?: ReactNode } = {}) {
-  const webStatement = (id: string) => <HomeWebStatement
-    id={id}
-    testCopy={testCopy}
-    webComparison={webComparison}
-    webEyebrow={webEyebrow}
-    webLead={webLead}
-    webLines={webLines}
-    webPreview={webPreview}
-    webTitleAccent={webTitleAccent}
-  />;
+function WebShowcase() {
+  return <>
+    <LightGridFrame className="home-services-grid home-web-intro">
+      <HomeWebStatement
+        id="web-sin-subtitulo"
+        webEyebrow={<CircularIdentity />}
+        webPreview={<CylsaTablet laptop project="supercoffee" />}
+        webLines={[
+          <>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas.</b></>,
+          <><b>Diseño y contenido</b> trabajan juntos <b>para potenciar tu negocio.</b></>,
+          <><b>Contactanos hoy mismo</b> y <b>charlemos de tu proyecto.</b></>,
+        ]}
+      />
+    </LightGridFrame>
+    <LightGridFrame className="home-services-grid home-web-intro home-web-dark">
+      <HomeWebStatement
+        id="web-sin-subtitulo-2"
+        webEyebrow={<CircularIdentity />}
+        webPreview={<CylsaTablet laptop />}
+        webHeading={<>
+          <span>Tu próximo cliente</span>{" "}
+          <em>empieza a elegirte{" "}<br className="statement-title-desktop-break" /><b>antes de hablar con vos</b></em>
+        </>}
+        webLines={[<>
+          Pensá en el tipo de trabajo que <b>te gustaría hacer más seguido.</b>{" "}
+          Lo ponemos en primer plano en tu web para que te contacten más personas que buscan <b>lo que mejor sabés hacer.</b>{" "}
+          <b>Contactanos y charlemos.</b>
+        </>]}
+        webAction={<a className="orange-cta" href={asset("/portfolio/")}>VER EL PORTFOLIO COMPLETO</a>}
+      />
+    </LightGridFrame>
+  </>;
+}
 
+export function HomePage({ showGoogle = true, hero = <HomeHero />, testCopy = false, previewModule, shopModule, previewClassName, footerResources }: { showGoogle?: boolean; hero?: ReactNode; testCopy?: boolean; previewModule?: ReactNode; shopModule?: ReactNode; previewClassName?: string; footerResources?: ReactNode } = {}) {
   return <main className={`home-page${previewClassName ? ` ${previewClassName}` : ""}`}>
     <link rel="preload" href={asset("/media/hero-poster.webp")} as="image" type="image/webp" fetchPriority="high" />
     <HomeModuleRules />
@@ -131,14 +151,7 @@ export function HomePage({ showGoogle = true, hero = <HomeHero />, testCopy = fa
 
     {hero}
 
-    {webComparison && <>
-      <LightGridFrame className="home-services-grid home-web-intro">
-        {webStatement("web-sin-subtitulo")}
-      </LightGridFrame>
-      <LightGridFrame className="home-services-grid home-web-intro home-web-dark">
-        {comparisonStatement}
-      </LightGridFrame>
-    </>}
+    {!testCopy && <WebShowcase />}
 
     {!previewModule && <section className="service-guide service-directory" aria-labelledby="explorar-servicios">
       <div className="service-directory__inner">
@@ -176,7 +189,7 @@ export function HomePage({ showGoogle = true, hero = <HomeHero />, testCopy = fa
     </section>}
 
     <LightGridFrame className="home-services-grid">
-    {!webComparison && webStatement("web")}
+    {testCopy && <HomeWebStatement testCopy />}
 
     {shopModule ?? <section className="ecommerce white-section shared-section-bg" id="tiendas">
       <div className="section-heading" data-reveal><p>ECOMMERCE ESTRATÉGICO</p><h2>¿Necesitás una tienda online para automatizar tus ventas?</h2><span><b>Automatizá tus ventas</b> con una <b>tienda diseñada para convertir</b>: estrategia, procesos simples y <b>tecnología que trabaja por vos.</b> Es escalable, segura y pensada para crecer con tu negocio.</span></div>

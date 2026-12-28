@@ -21,11 +21,13 @@ test('mobile home uses the compact cover with its contact action and client logo
   assert.match(hero, /hero-clients"><div class="logo-track"/);
   assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1);
   assert.match(html.replace(/<!--[\s\S]*?-->/g, ''), /generar <br class="statement-title-desktop-break"/);
-  const heroStart = source.indexOf('<HomeHero />');
-  const serviceDirectory = source.indexOf('<section className="service-guide service-directory"');
-  const servicesGrid = source.indexOf('<LightGridFrame className="home-services-grid">');
-  assert.ok(heroStart !== -1 && heroStart < serviceDirectory);
-  assert.ok(serviceDirectory < servicesGrid, 'The service directory should be immediately after the hero');
+  const landing = await readFile(new URL('../out/diseno-web-autoadministrable/index.html', import.meta.url), 'utf8');
+  const showcase = page => page.split('</section>')[1] + page.split('</section>')[2];
+  assert.equal(showcase(html), showcase(landing));
+  assert.deepEqual([...html.matchAll(/<section\b[^>]*>/g)].slice(0, 4).map(([section]) =>
+    section.match(/id="([^"]+)"/)?.[1] ?? section.match(/class="([^"]+)"/)?.[1]
+  ), ['inicio', 'web-sin-subtitulo', 'web-sin-subtitulo-2', 'service-guide service-directory']);
+  assert.equal((html.match(/class="statement white-section shared-section-bg"/g) ?? []).length, 2);
   assert.match(source, /service-directory__contact cta-glow secondary" href=\{WHATSAPP_URL\}/);
   assert.match(source, /service-directory__contact\{[^}]*width:322px/);
   assert.match(source, /QUIERO ASESORAMIENTO PARA MI PROYECTO/);

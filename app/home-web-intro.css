@@ -1,0 +1,165 @@
+#site-root .home-page .home-web-intro {
+  padding-bottom: 20px;
+}
+
+#site-root .home-page .home-web-intro:not(.home-web-dark) {
+  background: #fff;
+}
+
+#site-root .home-page .home-web-dark {
+  background: radial-gradient(ellipse 115% 105% at 78% 50%, #35070c, #1c0407 35%, #0d0204 69%, #070103);
+}
+
+.home-web-intro .light-grid-frame__border {
+  display: none;
+}
+
+#site-root .home-page .home-web-dark .statement-copyblock :is(h2, em, b),
+#site-root .home-page .home-web-dark .statement .module-base-copy b,
+#site-root .home-page .home-web-dark [data-circular-identity] {
+  color: #f5f5f5 !important;
+}
+
+#site-root .home-page .home-web-intro .statement .statement-copyblock h2 {
+  letter-spacing: -.03em !important;
+  line-height: 1.08 !important;
+}
+
+#site-root .home-page .home-web-dark .statement .module-base-copy {
+  color: #e3e1e2 !important;
+}
+
+#site-root .home-page .home-web-dark .statement .module-base-copy__line {
+  white-space: normal !important;
+  text-wrap: balance;
+}
+
+#site-root .home-page .home-web-intro .statement .module-base-copy {
+  letter-spacing: normal !important;
+  word-spacing: normal;
+  line-height: 1.72 !important;
+}
+
+#site-root .home-page .home-web-intro .statement .module-base-copy b {
+  font: inherit !important;
+  font-family: "Roboto", Arial, sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: inherit !important;
+  -webkit-text-stroke: 0;
+}
+
+/* The dark statement uses the same two vertical gradients as the cover. */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  #site-root .home-page .home-web-dark h2 > span {
+    background-image: linear-gradient(180deg, #fff, #9ea1ab);
+  }
+
+  #site-root .home-page .home-web-dark h2 > em {
+    background-image: linear-gradient(180deg, #fafafa, #8d919d);
+  }
+
+  #site-root .home-page .home-web-dark h2 > :is(span, em) {
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+#site-root .home-page :is(#web-sin-subtitulo, #web-sin-subtitulo-2) {
+  z-index: auto;
+}
+
+#site-root .home-page .home-web-intro .statement-anchor {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  pointer-events: none;
+}
+
+#site-root .home-page .home-web-intro .statement-copyblock {
+  top: 0;
+}
+
+#site-root .home-page .home-web-intro .statement-copyblock::after {
+  display: none;
+}
+
+.home-web-intro .web-video {
+  position: relative;
+  width: min(100%, 560px);
+  margin: 0;
+  aspect-ratio: 1108 / 720;
+}
+
+.home-web-intro .web-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 980px) {
+  .home-web-intro .web-video { width: 100%; }
+  .home-web-intro .module-base-copy__line { text-wrap: balance; }
+}
+
+@media (max-width: 360px) {
+  #site-root .home-page .home-web-intro .statement {
+    padding-inline: 26px !important;
+  }
+}
+
+@media (min-width: 981px) and (max-width: 1200px) {
+  #site-root .home-page .home-web-intro .statement .statement-copyblock h2 {
+    font-size: min(3.8vw, 46px) !important;
+  }
+
+  #site-root .home-page .home-web-intro .statement-copyblock {
+    text-align: left;
+  }
+}
+
+@media (min-width: 981px) {
+  /* Align the video to the heading and description, between the badge and CTA. */
+  #site-root .home-page .home-web-intro .statement {
+    --video-bleed: clamp(20px, 1.55vw, 32px);
+    grid-template-columns: min(44.2vw, 520px + 15vw) minmax(0, 1fr) !important;
+    grid-template-rows: repeat(4, auto);
+    gap: 0 !important;
+  }
+
+  #site-root .home-page .home-web-intro .statement-copyblock {
+    display: grid;
+    grid-row: 1 / 5;
+    grid-template-rows: subgrid;
+  }
+
+  #site-root .home-page .home-web-intro .screen-swap {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    margin: 0 !important;
+    min-height: 0 !important;
+    align-self: stretch !important;
+    aspect-ratio: auto !important;
+  }
+
+  .home-web-intro .web-video {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    inset-inline-start: 0;
+    width: auto;
+    height: calc(125% + 2.5 * var(--video-bleed));
+    max-width: calc(100% + 4vw);
+  }
+}
+
+#site-root .home-page :is(#web-sin-subtitulo, #web-sin-subtitulo-2) .module-base-copy__group + .module-base-copy__group {
+  margin-top: 0 !important;
+}
+
+#site-root .home-page :is(#web-sin-subtitulo, #web-sin-subtitulo-2) .orange-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}

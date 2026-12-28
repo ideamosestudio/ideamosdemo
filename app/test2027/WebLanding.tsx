@@ -1,9 +1,7 @@
-import { HomePage, HomeWebStatement } from "../page";
+import { HomePage } from "../page";
 import type { ReactNode } from "react";
 import HomeHero from "../../components/HomeHero";
 import CompactOrbitalSection from "./CompactOrbitalSection";
-import CylsaTablet from "./CylsaTablet";
-import CircularIdentity from "./CircularIdentity";
 import WebBenefits from "./WebBenefits";
 import SpecularButtons from "./SpecularButtons";
 import "./test2027-layout.css";
@@ -42,30 +40,6 @@ export default function WebLanding({ footerResources }: { footerResources?: Reac
       hero={<HomeHero copy={heroCopy} />}
       showGoogle={false}
       previewModule={<CompactOrbitalSection copy={teamCopy} mobileOrbit />}
-      webEyebrow={<CircularIdentity />}
-      webPreview={<CylsaTablet laptop project="supercoffee" />}
-      comparisonStatement={<HomeWebStatement
-        id="web-sin-subtitulo-2"
-        webComparison
-        webEyebrow={<CircularIdentity />}
-        webPreview={<CylsaTablet laptop />}
-        webHeading={<>
-          <span>Tu próximo cliente</span>{" "}
-          <em>empieza a elegirte{" "}<br className="statement-title-desktop-break" /><b>antes de hablar con vos</b></em>
-        </>}
-        webLines={[<>
-          Pensá en el tipo de trabajo que <b>te gustaría hacer más seguido.</b>{" "}
-          Lo ponemos en primer plano en tu web para que te contacten más personas que buscan <b>lo que mejor sabés hacer.</b>{" "}
-          <b>Contactanos y charlemos.</b>
-        </>]}
-        webAction={<a className="orange-cta" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/portfolio/`}>VER EL PORTFOLIO COMPLETO</a>}
-      />}
-      webLines={[
-        <>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas.</b></>,
-        <><b>Diseño y contenido</b> trabajan juntos <b>para potenciar tu negocio.</b></>,
-        <><b>Contactanos hoy mismo</b> y <b>charlemos de tu proyecto.</b></>,
-      ]}
-      webComparison
       shopModule={<WebBenefits />}
       previewClassName="test2027-specular"
       footerResources={footerResources}
