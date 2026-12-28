@@ -1,3 +1,4 @@
+import FooterLinks from "./FooterLinks";
 import SeasonalLogo from "./SeasonalLogo";
 import ContactLeadForm from "./ContactLeadForm";
 import DarkGridBackground from "./DarkGridBackground";
@@ -49,18 +50,20 @@ export default function EditorialFooter({ standalone = false }: { standalone?: b
           <p>Diseño web y tiendas online para impulsar tu negocio.</p>
         </div>
         <nav className="ef-link-group" aria-label="Servicios">
-          <Subheading>Servicios</Subheading>
-          <a href={asset("/diseno-web-autoadministrable/")}>Diseño Web</a>
-          <a href={asset("/tiendas-online/")}>Tiendas Online</a>
-          <a href={asset("/marketing-digital/")}>Marketing Digital</a>
-          <a href={asset("/posicionamiento-web/")}>Posicionamiento Web</a>
+          <FooterLinks title="Servicios" standalone={standalone}>
+            <a href={asset("/diseno-web-autoadministrable/")}>Diseño Web</a>
+            <a href={asset("/tiendas-online/")}>Tiendas Online</a>
+            <a href={asset("/marketing-digital/")}>Marketing Digital</a>
+            <a href={asset("/posicionamiento-web/")}>Posicionamiento Web</a>
+          </FooterLinks>
         </nav>
         <nav className="ef-link-group" aria-label="Explorar Ideamos">
-          <Subheading>Explorá</Subheading>
-          <a href={asset("/portfolio/")}>Portfolio</a>
-          <a href={asset("/casos-de-exito/")}>Casos de éxito</a>
-          <a href={asset("/contacto/")}>Contacto</a>
-          <a className="footer-blog-link" href={asset("/blog/")}>Blog</a>
+          <FooterLinks title="Explorá" standalone={standalone}>
+            <a href={asset("/portfolio/")}>Portfolio</a>
+            <a href={asset("/casos-de-exito/")}>Casos de éxito</a>
+            <a href={asset("/contacto/")}>Contacto</a>
+            <a className="footer-blog-link" href={asset("/blog/")}>Blog</a>
+          </FooterLinks>
         </nav>
         <nav className="ef-link-group" aria-label="Redes sociales">
           <Subheading>Seguinos</Subheading>
