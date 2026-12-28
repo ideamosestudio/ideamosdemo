@@ -7,7 +7,6 @@ const selectors = [
   ".statement-copyblock > h2", ".statement-copyblock > h3", ".statement-copyblock > .statement-copy",
   ".ecommerce .section-heading h2", ".ecommerce .section-heading > span",
   ".ecommerce .shop-column article h3", ".ecommerce .shop-column article p",
-  ".google-content > h2", ".google-content > h3", ".google-content > .body-copy",
   ".pdw-heading > h2", ".pdw-heading > span", ".home-testimonials__copy h2",
   ".home-advisory .human-copy > h2", ".home-advisory .human-copy > span",
   ".editorial-footer .ef-title", ".editorial-footer .ef-lead",

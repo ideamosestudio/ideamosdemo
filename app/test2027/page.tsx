@@ -41,10 +41,10 @@ const teamCopy = {
   eyebrow: <span>INNOVACIÓN POR EXPERTOS</span>,
   title: <><span>Tecnología y diseño</span>{" "}<br />para que tu empresa{" "}<br />llegue más lejos</>,
   description: <>
-    Ideamos es <b>un estudio con más de 10 años</b> de historia{" "}<br className="desktop-only" />
-    y miles de proyectos para clientes de todo el mundo.{" "}<br className="desktop-only" />
-    Nuestro equipo combina <b>diseño, desarrollo y marketing{" "}<br className="desktop-only" />
-    para que más personas te encuentren y te elijan.</b>
+    <b>Ideamos es un estudio con más de 10 años</b> de historia{" "}<br className="desktop-only" />
+    y <b>miles de proyectos</b> para <b>clientes de todo el mundo.</b>{" "}<br className="desktop-only" />
+    Nuestro equipo combina <b>diseño, desarrollo y marketing</b>{" "}<br className="desktop-only" />
+    para que <b>más personas te encuentren y te elijan.</b>
   </>,
 };
 
@@ -54,6 +54,7 @@ export default function Test2027Page() {
     <TestTextReveal />
     <HomePage
       hero={<HomeHero copy={heroCopy} />}
+      showGoogle={false}
       previewModule={<CompactOrbitalSection copy={teamCopy} mobileOrbit />}
       webEyebrow={<CircularIdentity />}
       webPreview={<CylsaTablet laptop />}
