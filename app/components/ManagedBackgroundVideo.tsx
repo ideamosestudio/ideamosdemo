@@ -80,7 +80,7 @@ export default function ManagedBackgroundVideo({
     if (!video) return;
 
     const posterOnly = shouldUsePosterOnly();
-    const source = video.querySelector<HTMLSourceElement>("source[data-src]");
+    const sources = video.querySelectorAll<HTMLSourceElement>("source[data-src]");
     let preloadObserver: IntersectionObserver | null = null;
 
     const loadPosterOnce = () => {
@@ -88,17 +88,12 @@ export default function ManagedBackgroundVideo({
     };
 
     const loadVideoOnce = () => {
-      const deferredSrc = source?.dataset.src;
-      if (
-        posterOnly ||
-        video.dataset.loaded === "true" ||
-        !source ||
-        !deferredSrc
-      ) {
-        return;
-      }
+      if (posterOnly || video.dataset.loaded === "true" || !sources.length) return;
 
-      source.src = deferredSrc;
+      // Native source selection skips unsupported codecs and can retry the original.
+      sources.forEach(source => {
+        if (source.dataset.src) source.src = source.dataset.src;
+      });
       video.dataset.loaded = "true";
       video.load();
     };
@@ -181,6 +176,9 @@ export default function ManagedBackgroundVideo({
       data-managed-background="true"
       aria-hidden="true"
     >
+      {src.endsWith("/media/hero.mp4") && (
+        <source data-src={src.replace(/hero\.mp4$/, "hero-av1.mp4")} type='video/mp4; codecs="av01.0.05M.08"' />
+      )}
       <source data-src={src} type={sourceType} />
     </video>
   );

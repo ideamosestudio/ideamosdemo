@@ -47,6 +47,8 @@ export function HomeWebStatement({ id = "web", testCopy = false, webComparison =
               <img
                 key={name}
                 src={asset(`/media/client-${name}.webp`)}
+                srcSet={`${asset(`/media/client-${name}-96.webp`)} 96w, ${asset(`/media/client-${name}.webp`)} 326w`}
+                sizes="32px"
                 alt=""
                 width="326"
                 height="322"
