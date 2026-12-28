@@ -1,3 +1,4 @@
+@import "./mobile-landings.css";
 /* Shared editorial typography and rules */
 #site-root main :is(h1,h2,h3,h4) :is(i,em){font-style:normal!important}
 #site-root main :is(h1,h2){text-wrap:balance}

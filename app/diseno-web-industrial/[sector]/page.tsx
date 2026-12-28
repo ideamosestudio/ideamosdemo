@@ -158,7 +158,7 @@ export default async function Sector(props:Props){
     <link rel="preload" as="image" type="image/avif" fetchPriority="high" media="(max-width: 480px)" href={asset("/media/sectores/"+(scene||art)+"-mobile.avif")}/>
     <SiteHeader solid/>
     <PageStructuredData name={title} description={item.lead} path={path} serviceType={title} audience={item.title} parent={{name:"Diseño web industrial",path:"/diseno-web-industrial/"}} reviewed="2026-12-16"/>
-    <main id="inicio" data-landing={slug} className={s.sector} data-native-scroll data-sector={slug}>
+    <main id="inicio" data-mobile-layout="service" data-landing={slug} className={s.sector} data-native-scroll data-sector={slug}>
       <LandingSignals url={chat}/>
       <Journey message={message} company={item.name} goal="web_sectorial"/>
       <header data-parallax-zone="" className={s.hero} id="hero"><Depth/>

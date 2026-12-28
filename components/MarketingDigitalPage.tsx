@@ -57,7 +57,7 @@ function Questions(){
  </section>
 }
 export default function MarketingDigitalPage(){
- return <main id="inicio" data-native-scroll="" data-service="marketing" className={[s.page,a.page,x.page,m.marketing].join(" ")}>
+ return <main id="inicio" data-mobile-layout="service" data-native-scroll="" data-service="marketing" className={[s.page,a.page,x.page,m.marketing].join(" ")}>
   <link rel="preload" as="image" href={media+"marketing/movil.webp"} media="(max-width: 760px)" fetchPriority="high"/>
   <link rel="preload" as="image" href={media+"marketing/estudio.webp"} media="(width > 760px)" fetchPriority="high"/>
   <LandingSignals/>

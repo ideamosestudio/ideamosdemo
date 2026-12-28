@@ -147,7 +147,7 @@ export default async function Landing(props:Props){
   <SiteHeader solid/>
   <PageStructuredData name={name} path={path} description={d.description} serviceType={name} audience={pyme?"Pequeñas y medianas empresas en Argentina":undefined} plans={pyme?planPrices:undefined} parent={{name:parent.label,path:parent.href}}/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faq).replace(/</g,"\\u003c")}}/>
-  <Provider><main id="inicio" data-landing={d.slug} data-native-scroll data-service={d.art} className={s.page}>
+  <Provider><main id="inicio" data-mobile-layout={["pymes","salud","inmobiliarias"].includes(d.art)?"service":undefined} data-landing={d.slug} data-native-scroll data-service={d.art} className={s.page}>
       <LandingSignals url={contact}/>
    <ServiceEvents art={d.art}/>
    <header data-parallax-zone="" className={s.hero}><Depth/>

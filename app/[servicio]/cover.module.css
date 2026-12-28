@@ -55,3 +55,11 @@
  }
 }
 @media(max-width:370px){.appointment.appointment{gap:9px;padding:12px}.appointment svg:first-child{width:30px}}
+
+@media(max-width:700px){
+  :global(main[data-mobile-layout]) .appointment.appointment,
+  :global(main[data-mobile-layout]) .open.open {
+    width:89%;left:5.5%;right:auto;translate:none;justify-content:center;
+    text-align:center;white-space:normal;min-height:52px;
+  }
+}
