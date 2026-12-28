@@ -66,7 +66,7 @@ export function HomeWebStatement({ id = "web", testCopy = false, webComparison =
       data-module-base
       data-premium-reveal={testCopy ? "" : undefined}
     >
-      {id === "web-sin-subtitulo-2" && <span id="web" className="statement-anchor" aria-hidden="true" />}
+      {id === "web-sin-subtitulo" && <span id="web" className="statement-anchor" aria-hidden="true" />}
       <div className={`statement-copyblock module-base${testCopy ? " statement-copyblock--without-support" : ""}`} data-reveal>
         {webEyebrow ?? <div className="happy-clients" aria-label="Más de 2000 clientes felices">
           <span className="happy-clients-avatars" aria-hidden="true">
@@ -130,15 +130,15 @@ export function HomePage({ showGoogle = true, hero = <HomeHero />, testCopy = fa
     {hero}
 
     {webComparison && <>
-      <LightGridFrame className="home-services-grid home-web-intro home-web-dark">
-        {webStatement("web-sin-subtitulo-2")}
-      </LightGridFrame>
       <LightGridFrame className="home-services-grid home-web-intro">
         {webStatement("web-sin-subtitulo")}
       </LightGridFrame>
+      <LightGridFrame className="home-services-grid home-web-intro home-web-dark">
+        {webStatement("web-sin-subtitulo-2")}
+      </LightGridFrame>
     </>}
 
-    {previewModule ?? <section className="service-guide service-directory" aria-labelledby="explorar-servicios">
+    {!previewModule && <section className="service-guide service-directory" aria-labelledby="explorar-servicios">
       <div className="service-directory__inner">
         <div className="service-directory__intro">
           <p className="service-directory__eyebrow">SOLUCIONES DIGITALES</p>
@@ -216,6 +216,8 @@ export function HomePage({ showGoogle = true, hero = <HomeHero />, testCopy = fa
       <GoogleScreenRotator />
     </section>}
     </LightGridFrame>
+
+    {previewModule}
 
     <PortfolioDriftWall />
 
