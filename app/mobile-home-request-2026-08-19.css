@@ -98,11 +98,9 @@
     margin-right:auto!important;
   }
 
-  #site-root .home-page .statement .happy-clients,
-  #site-root .home-page .statement .orange-cta,
-  #site-root .home-page .google-content .orange-cta,
-  #site-root .home-page .human-copy .orange-cta{
-    display:table!important;
+  #site-root .home-page .statement .happy-clients{ display:table!important; }
+  #site-root .home-page :is(.statement,.google-content,.human-copy) .orange-cta{
+    display:flex!important;
   }
 
   #site-root .home-page .hero-actions,

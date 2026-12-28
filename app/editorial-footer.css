@@ -260,6 +260,24 @@
 
 #site-root .ef-form-area .contact-form-status.is-idle:empty { display: none; }
 
+#site-root .ef-social {
+  --size: 44px;
+  display: grid;
+  grid-template-columns: repeat(3, var(--size));
+  gap: 12px 8px;
+  align-content: start;
+}
+#site-root .ef-social :is(h2,h3) { grid-column: 1 / -1; }
+#site-root .ef-social a {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #ffffff29;
+  background: #ffffff08;
+  height: var(--size);
+}
+#site-root .ef-social a:is(:hover,:active,:focus-visible) { border-color: #ff9955; }
+
 @media (max-width: 980px) {
   #site-root .ef-container { width: calc(100% - 64px); }
   #site-root .ef-contact-grid { column-gap: 32px; }
@@ -367,22 +385,13 @@
     font-size: 16px;
   }
   #site-root .ef-menu a:active { color: #ff9955; }
-  #site-root .ef-link-group:last-child {
-    display: grid;
-    grid-template-columns: repeat(3, 52px);
+  #site-root .ef-social {
+    --size: 52px;
     gap: 14px 22px;
     justify-content: center;
     padding-top: 24px;
   }
-  #site-root .ef-link-group:last-child :is(h2, h3) { grid-column: 1 / -1; }
-  #site-root .ef-link-group:last-child a {
-    border-radius: 30px;
-    border: 1px solid #ffffff29;
-    background: #ffffff08;
-    min-height: 52px;
-  }
-  .ef-link-group a span, .ef-bottom a span { display: none; }
-  #site-root .ef-link-group:last-child a:is(:active,:focus-visible) { border-color: #ff9955; }
+  .ef-bottom a span { display: none; }
   #site-root .ef-bottom {
     margin-top: 36px;
     flex-direction: column-reverse;
@@ -399,5 +408,5 @@
 }
 
 @media (width > 850px) {
-  #site-root .ef-link-group img, #site-root .ef-bottom img { display: none; }
+  #site-root .ef-bottom img { display: none; }
 }

@@ -65,19 +65,16 @@ export default function EditorialFooter({ standalone = false }: { standalone?: b
             <a className="footer-blog-link" href={asset("/blog/")}>Blog</a>
           </FooterLinks>
         </nav>
-        <nav className="ef-link-group" aria-label="Redes sociales">
+        <nav className="ef-link-group ef-social" aria-label="Redes sociales">
           <Subheading>Seguinos</Subheading>
           <a href="https://www.instagram.com/ideamosargentina/" target="_blank" rel="noopener noreferrer" aria-label="Ideamos en Instagram">
             <img width="23" height="23" loading="lazy" src={asset("/icons/instagram.svg")} alt="" />
-            <span>Instagram</span>
           </a>
           <a href="https://www.linkedin.com/company/64755212" target="_blank" rel="noopener noreferrer" aria-label="Ideamos en LinkedIn">
             <img width="23" height="23" loading="lazy" src={asset("/icons/linkedin.svg")} alt="" />
-            <span>LinkedIn</span>
           </a>
           <a href="https://www.facebook.com/ideamos.com.ar" target="_blank" rel="noopener noreferrer" aria-label="Ideamos en Facebook">
             <img width="23" height="23" loading="lazy" src={asset("/icons/facebook.svg")} alt="" />
-            <span>Facebook</span>
           </a>
         </nav>
       </div>
