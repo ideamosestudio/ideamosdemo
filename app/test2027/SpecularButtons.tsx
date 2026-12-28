@@ -17,9 +17,9 @@ type ButtonLight = {
   dirty: boolean;
 };
 
-export default function SpecularButtons() {
+export default function SpecularButtons({ scope = ".test2027-specular" }: { scope?: string } = {}) {
   useEffect(() => {
-    const root = document.querySelector<HTMLElement>(".test2027-specular");
+    const root = document.querySelector<HTMLElement>(scope);
     if (!root) return;
     const renderer = createSpecularRenderer();
     if (!renderer) return;
@@ -162,7 +162,7 @@ export default function SpecularButtons() {
       buttons.forEach(light => light.context.canvas.remove());
       renderer.dispose();
     };
-  }, []);
+  }, [scope]);
 
   return null;
 }

@@ -13,6 +13,7 @@ import LightGridFrame from "../../components/LightGridFrame";
 import CircularIdentity from "../test2027/CircularIdentity";
 import CylsaTablet from "../test2027/CylsaTablet";
 import TerracottaAccent from "../test2027/TerracottaAccent";
+import WebBenefits from "./WebBenefits";
 import "./web-statement.css";
 
 export const metadata = createPageMetadata({
@@ -65,6 +66,7 @@ export default function Page(){ return <>
           <HomeWebStatement webComparison webEyebrow={<CircularIdentity />} webLead={<>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas</b>.</>} webPreview={<CylsaTablet />} webTitleAccent={<TerracottaAccent />} />
         </LightGridFrame>
       </div>
+      <WebBenefits />
       <CompactOrbitalSection />
     </>}
     beforeTestimonials={<PortfolioDriftWall />}

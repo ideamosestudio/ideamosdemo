@@ -1,0 +1,47 @@
+#site-root .web-benefits .light-grid-frame {
+  background-color: #f2f4fc;
+}
+
+#site-root .web-benefits .shop-feature-art {
+  filter: drop-shadow(0 1px 1px #2514071a);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #site-root .web-benefits article > .shop-feature-art {
+    opacity: 0;
+    scale: .92;
+    transition: opacity .5s ease-out, scale .5s ease-out, transform .25s ease-out;
+  }
+
+  #site-root .web-benefits article.in-view > .shop-feature-art {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #site-root .web-benefits article:hover > .shop-feature-art {
+    transform: scale(1.06);
+  }
+}
+
+#site-root .web-benefits .shop-column p {
+  text-wrap: balance;
+}
+
+#site-root .web-benefits .ecommerce-actions > .cta-glow.secondary {
+  display: inline-flex !important;
+}
+
+@media (min-width: 1000px) and (max-width: 1400px) {
+  #site-root .home-page.web-benefits #web-benefits .shop-layout {
+    grid-template-columns: 1fr min(39%, 100% - 2 * (292px + var(--phone-side-gap))) 1fr !important;
+  }
+}
+
+@media (max-width: 700px) {
+  #site-root .web-benefits .ecommerce-actions > .cta-glow {
+    max-width: 360px;
+    margin-inline: auto;
+  }
+}

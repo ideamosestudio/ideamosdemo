@@ -75,9 +75,9 @@ function prepare(element: HTMLElement): Reveal {
   return { element, pieces, visible: [], restore, progress: -1 };
 }
 
-export default function TestTextReveal() {
+export default function TestTextReveal({ scope = ".test2027-specular" }: { scope?: string } = {}) {
   useEffect(() => {
-    const root = document.querySelector<HTMLElement>(".test2027-specular");
+    const root = document.querySelector<HTMLElement>(scope);
     if (!root) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const reveals = new Map<HTMLElement, Reveal>();
@@ -173,7 +173,7 @@ export default function TestTextReveal() {
       slideObserver.disconnect();
       reveals.forEach(clear);
     };
-  }, []);
+  }, [scope]);
 
   return null;
 }
