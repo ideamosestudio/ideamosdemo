@@ -17,7 +17,7 @@ export default function FooterLinks({ title, standalone, children }: {
   const compact = useSyncExternalStore(subscribe, () => mobile().matches, () => false);
   const Heading = standalone ? "h2" : "h3";
   return compact ? (
-    <details>
+    <details className="ef-menu">
       <summary><Heading>{title}</Heading></summary>
       {children}
     </details>
