@@ -9,7 +9,6 @@ export default function SmoothScroll() {
 
   useEffect(() => {
     const redesign = Boolean(document.querySelector('main[data-landing="rediseno"],main[data-service="pymes"]'));
-    if (!redesign && document.querySelector("main[data-native-scroll]")) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const pointer = window.matchMedia("(any-pointer: fine)");
     let lenis: Lenis | undefined;
@@ -27,14 +26,16 @@ export default function SmoothScroll() {
       lenis = new LenisConstructor({
         autoRaf: true,
         smoothWheel: true,
-        wheelMultiplier: redesign ? 0.55 : 0.4,
-        lerp: redesign ? 0.052 : 0.06,
+        wheelMultiplier: 0.31,
+        lerp: 0.045,
+        // Galleries may consume the wheel to change slides before it reaches Lenis.
+        virtualScroll: ({ event }) => !event.defaultPrevented,
         syncTouch: redesign,
         syncTouchLerp: 0.07,
         anchors: !redesign,
         allowNestedScroll: true,
         autoToggle: !redesign,
-        prevent: redesign ? node => node.tagName === "DIALOG" : undefined,
+        prevent: node => node.tagName === "DIALOG",
         stopInertiaOnNavigate: true,
       });
     };
