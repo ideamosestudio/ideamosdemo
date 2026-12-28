@@ -88,7 +88,7 @@ const faq=[
 ];
 export default function Overview({url}:{url:string}){
  const schema={"@context":"https://schema.org","@type":"FAQPage","@id":url+"#preguntas",inLanguage:"es-AR",mainEntity:faq.map(({question:name,lead:text})=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
- return <main id="inicio" data-native-scroll="" data-landing="posicionamiento-web" data-service="posicionamiento" className={[s.page,a.page,x.page].join(" ")}>
+ return <main id="inicio" data-mobile-layout="service" data-native-scroll="" data-landing="posicionamiento-web" data-service="posicionamiento" className={[s.page,a.page,x.page].join(" ")}>
   <LandingSignals/>
   <header className={a.hero+" "+x.hero}>
    <img className={a.scene} src={media+"posicionamiento/calle1774.webp"} srcSet={media+"posicionamiento/calle900.webp 900w, "+media+"posicionamiento/calle1774.webp 1774w"} sizes="100vw" fetchPriority="high" width="1774" height="887" alt="Panadería y bicicletería en una calle de Buenos Aires al anochecer"/>

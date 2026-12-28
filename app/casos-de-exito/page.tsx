@@ -67,7 +67,7 @@ export default function Page() {
       <div className="cases-featured-work" aria-label="Proyecto destacado Trébol Café">
         <i className="cases-featured-shape" aria-hidden="true" />
         <div className="cases-featured-device">
-          <img src={asset("/media/casos-exito/desk-007.jpg")} alt="Tienda online de Trébol Café desarrollada por Ideamos" width="1324" height="1000" loading="lazy" decoding="async" />
+          <img src={asset("/media/casos-exito/desk-007.jpg")} srcSet={asset("/media/casos-exito/trebol-768.webp")+" 768w, "+asset("/media/casos-exito/desk-007.jpg")+" 1324w"} sizes="(max-width: 760px) 80vw, 540px" alt="Tienda online de Trébol Café desarrollada por Ideamos" width="1324" height="1000" loading="lazy" decoding="async" />
         </div>
         <p><span>PROYECTO DESTACADO</span><b>Trébol Café</b></p>
       </div>

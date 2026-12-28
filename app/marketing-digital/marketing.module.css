@@ -235,3 +235,8 @@
  .fields label{gap:6px}
  .fields label span{padding:0 6px}
 }
+
+@media(max-width:700px){
+  .marketing .links,.marketing .samples {justify-content:center}
+  :global(#site-root) .marketing :is(.step,.caption,div:has(> .links))>:is(h3,p) {text-align:center!important;margin-inline:auto!important;text-wrap:balance}
+}

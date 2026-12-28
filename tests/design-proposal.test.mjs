@@ -93,7 +93,7 @@ test('REVISION usa Roboto Light a 15 px en sus párrafos sin afectar módulos co
   const css = await readFile(new URL('../app/revision/diseno-web/additions.module.css', import.meta.url), 'utf8');
 
   assert.match(css, /font-family:"Roboto Light"/);
-  assert.match(css, /src:url\("\/fonts\/Roboto-Light\.ttf"\)/);
+  assert.match(css, /src:url\("\/fonts\/Roboto-Light-latin\.woff2"\)/);
   assert.match(css, /font-size:15px!important/);
   assert.match(
     css,

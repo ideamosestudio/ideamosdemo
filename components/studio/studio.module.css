@@ -764,3 +764,17 @@
  border-radius:0;cursor:pointer;box-shadow:none
 }
 :global(#site-root) .studio[data-compact] button.quick:hover{color:#201914}
+
+/* Single-column budget prompts share one axis, including the ambient light. */
+.studio[data-edition]:is([data-studio=salud],[data-studio=inmobiliarias]) .spread {
+  padding-block:clamp(48px,5vw,84px);
+}
+.studio[data-edition]:is([data-studio=salud],[data-studio=inmobiliarias]) .ambient {
+  inset:-20% -10%;
+  opacity:.28;
+}
+.studio[data-edition]:is([data-studio=salud],[data-studio=inmobiliarias]) .copy > :is(h2,p) {
+  text-align:center;
+  margin-inline:auto;
+  text-wrap:balance;
+}

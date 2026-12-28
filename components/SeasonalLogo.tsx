@@ -20,7 +20,7 @@ export function useLogo(){
   window.addEventListener("pageshow",update);
   return ()=>{window.clearTimeout(timer);window.removeEventListener("pageshow",update)};
  },[]);
- return base+(holiday?"/logos/ideamos-navidad.png":"/logos/ideamos-light.webp");
+ return base+(holiday?"/logos/ideamos-navidad.webp":"/logos/ideamos-light.webp");
 }
 
 export default function SeasonalLogo(){

@@ -880,3 +880,9 @@
  :global(#site-root) .seo .closing .brief{margin-bottom:8px}
 }
 :global(html):has(.seo .end:target){scroll-behavior:auto!important}
+
+@media(max-width:700px){
+  :global(#site-root) .seo :is(.areaCopy>h3,.areaCopy>p,.workbench>h3){
+    text-align:center!important;margin-inline:auto!important;text-wrap:balance;
+  }
+}

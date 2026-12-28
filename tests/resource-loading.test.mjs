@@ -56,3 +56,20 @@ test("analytics initializes promptly and only once across remounts", async () =>
   assert.equal(window.dataLayer.length, 1);
   assert.equal(window.dataLayer[0].event, "gtm.js");
 });
+
+test("shared typography and browser icon stay within the transfer budget", async () => {
+  const out = new URL("../out/", import.meta.url);
+  const html = await readFile(new URL("portfolio/index.html", out), "utf8");
+  const styles = [...html.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)];
+  const css = (await Promise.all(styles.map(([,href]) =>
+    readFile(new URL(href.replace(/^.*\/_next\//, "_next/"), out), "utf8")
+  ))).join("");
+  assert.doesNotMatch(css, /Roboto-Light\.ttf|gilroy\.[\w-]+\.otf|Poppins-600\./);
+  for (const font of ["Gilroy-ExtraBold", "Roboto-Light-latin", "Poppins-600-latin"]) {
+    assert.ok(css.includes("/fonts/" + font + ".woff2"), font);
+  }
+  assert.match(html, /rel="icon"[^>]*icon-96\.png/);
+  const files = ["fonts/Roboto-Light-latin.woff2", "fonts/Poppins-600-latin.woff2", "icon-96.png"];
+  const bytes = await Promise.all(files.map(async file => (await readFile(new URL(file, out))).length));
+  assert.ok(bytes.reduce((total, size) => total + size, 0) < 85000);
+});

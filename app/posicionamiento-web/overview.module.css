@@ -605,3 +605,10 @@
  :global(#site-root) .page .table tbody td{text-align:center!important;padding:10px 7px;text-wrap:balance;border-top:1px solid #efe5db}
  .table tbody tr:first-child td{font-size:18px}
 }
+
+@media(max-width:700px){
+  :global(#site-root) .page .card b {display:flex;width:100%;align-items:center;justify-content:center;min-height:48px;text-align:center!important}
+  .page .card>div {width:100%}
+  .page .actions {width:100%;gap:12px}
+  .page .faqHeading>a {margin-top:16px}
+}

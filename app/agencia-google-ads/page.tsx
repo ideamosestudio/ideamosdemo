@@ -38,7 +38,7 @@ export default function GoogleAdsPage(){
    serviceImage="/media/portadas/vidriera-ads.webp"
    parent={{name:parent.label,path:parent.href}}/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faq).replace(/</g,"\\u003c")}}/>
-  <CampaignScope><main id="inicio" data-landing={d.slug} data-native-scroll data-service="ads" className={s.page+" "+ads.page}>
+  <CampaignScope><main id="inicio" data-mobile-layout="service" data-landing={d.slug} data-native-scroll data-service="ads" className={s.page+" "+ads.page}>
    <LandingSignals url={contact}/>
    <ServiceEvents art="ads"/>
    <AdsHero/>

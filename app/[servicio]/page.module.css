@@ -757,3 +757,7 @@
     }
   }
 }
+
+@media(max-width:700px){
+  :global(main[data-mobile-layout]) .shop .clock{width:100%;justify-content:center;min-height:52px}
+}

@@ -148,7 +148,7 @@ export function Plans(){
    <dt><Icon name={icon}/>{term}</dt>
    <dd className={x.owner}>{owner}</dd>
    {[first,second].map(text=><dd key={text} className={x.benefit}><WorkshopIcon path="M5 12.5 10 17 19 7"/>{text}</dd>)}
-   <dd><a className={a.secondaryLink+" site-cta site-cta-outline site-cta-outline-light"} href="#contacto-servicio" onClick={()=>{set(i+3);measure("plan_elegido",i?"mensual":"auditoria")}}>{action}</a></dd>
+   <dd><a className={a.secondaryLink+" site-cta site-cta-outline"+(i?"":" site-cta-outline-light")} href="#contacto-servicio" onClick={()=>{set(i+3);measure("plan_elegido",i?"mensual":"auditoria")}}>{action}</a></dd>
   </div>)}</dl>
   <div className={x.offer}>
    <WorkshopIcon path="M6 3h9l4 4v14H5V3h1M14 3v5h5M9 12h6M9 16h4"/>
