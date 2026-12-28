@@ -73,3 +73,15 @@ test("shared typography and browser icon stay within the transfer budget", async
   const bytes = await Promise.all(files.map(async file => (await readFile(new URL(file, out))).length));
   assert.ok(bytes.reduce((total, size) => total + size, 0) < 85000);
 });
+
+test("home keeps offscreen shop artwork lazy and uses compact logo and font files", async () => {
+  const out = new URL("../out/", import.meta.url);
+  const html = await readFile(new URL("index.html", out), "utf8");
+  const artwork = html.match(/<img[^>]*class="shop-feature-art"[^>]*>/g) ?? [];
+  assert.equal(artwork.length, 8);
+  for (const tag of artwork) assert.match(tag, /loading="lazy"/);
+  const logos = new Set([...html.matchAll(/src="[^"]*\/(logos\/track\/[\w-]+\.webp)"/g)].map(match => match[1]));
+  assert.equal(logos.size, 10);
+  for (const logo of logos) assert.ok((await readFile(new URL(logo, out))).length < 8000);
+  assert.ok((await readFile(new URL("fonts/Roboto-Light-core.woff2", out))).length < 26000);
+});

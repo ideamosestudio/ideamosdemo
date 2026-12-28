@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import DriftWall, { type DriftWallItem } from "./DriftWall";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import type { DriftWallItem } from "./DriftWall";
 import CasesGallery, { type GalleryWork } from "../app/casos-de-exito/CasesGallery";
 import { WHATSAPP_URL } from "../lib/whatsapp";
 import PortfolioLink from "./PortfolioLink";
@@ -78,7 +78,30 @@ function withPreview(work: GalleryWork): GalleryWork {
   return { ...work, previewSrc: items.find(item => item.fullImage === asset(work.src))?.image };
 }
 
+const DriftWall = lazy(() => import("./DriftWall"));
+
 export default function PortfolioDriftWall() {
+  const stage = useRef<HTMLDivElement>(null);
+  const [loadWall, setLoadWall] = useState(false);
+
+  useEffect(() => {
+    // The desktop stage has no layout box on mobile. Observe it directly so
+    // rotating a phone or resizing a window also triggers the desktop view.
+    const target = stage.current;
+    if (!target) return;
+    if (!("IntersectionObserver" in window)) {
+      setLoadWall(true);
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting && entry.boundingClientRect.width > 0)) return;
+      observer.disconnect();
+      setLoadWall(true);
+    }, { rootMargin: "1000px 0px" });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+
   const [lightbox, setLightbox] = useState<DriftWallItem | null>(null);
 
   useEffect(() => {
@@ -94,9 +117,9 @@ export default function PortfolioDriftWall() {
       <h2 id="portfolio-title">Proyectos que hablan por nosotros</h2>
       <span><b>Resultados reales</b> para marcas de distintos rubros:<br/>una selección de experiencias digitales creadas para vender más.</span>
     </header>
-    <div className="drift-wall-stage pdw-desktop-only">
+    <div ref={stage} className="drift-wall-stage pdw-desktop-only">
       <div className="drift-wall-vignette" aria-hidden="true" />
-      <DriftWall
+      {loadWall && <Suspense fallback={null}><DriftWall
         items={items}
         columns={5}
         tileWidth={TILE_W}
@@ -114,7 +137,7 @@ export default function PortfolioDriftWall() {
         dim={0.9}
         overlayColor="#0a0a0f"
         onItemClick={setLightbox}
-      />
+      /></Suspense>}
     </div>
     <div className="pdw-mobile-only">
       <CasesGallery firstRow={mobileFirstRow.map(withPreview)} secondRow={mobileSecondRow.map(withPreview)} />

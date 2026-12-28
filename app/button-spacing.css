@@ -5,6 +5,15 @@
   font-weight:300;
   font-display:swap;
 }
+/* Prefer the smaller face for Spanish, retaining the full glyph fallback above. */
+@font-face{
+  font-family:"Roboto Light";
+  src:url("/fonts/Roboto-Light-core.woff2") format("woff2");
+  font-style:normal;
+  font-weight:300;
+  font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-036F,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+FEFF,U+FFFD;
+}
 
 /* Keep every text CTA proportional to its label across desktop and mobile. */
 #site-root :is(

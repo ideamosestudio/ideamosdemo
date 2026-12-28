@@ -10,7 +10,7 @@ const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${pat
 const heroLogos = ["wynns", "uba", "stromberg", "santillana", "remax", "oner", "macba", "ivess", "kapelusz", "bgh"];
 export function HeroLogoTrack() {
   return <div className="logo-track">{[...heroLogos, ...heroLogos].map((name, index) =>
-    <img key={`${name}-${index}`} src={asset(`/logos/${name}.webp`)} alt={name} width="1644" height="528" loading="lazy" decoding="async" fetchPriority="low" />
+    <img key={`${name}-${index}`} src={asset(`/logos/track/${name}.webp`)} alt={name} width="548" height="176" loading="lazy" decoding="async" fetchPriority="low" />
   )}</div>;
 }
 

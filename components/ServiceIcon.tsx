@@ -14,5 +14,7 @@ export default function ServiceIcon({name,size=38,className,medical}:Props){
  </svg>
 }
 export function ShopFeature({index}:{index:number}){
- return <ServiceIcon name={(["card","truck","price","trust","stock","layers","chart","chat"] as const)[index]} className="shop-feature-art" size={48}/>
+ const name = (["card","truck","price","trust","stock","layers","chart","chat"] as const)[index];
+ return <img className="shop-feature-art" data-illustration={name} alt="" width={48} height={48}
+  loading="lazy" decoding="async" fetchPriority="low" src={base+"/media/ideamos-icons/"+name+".webp"}/>
 }

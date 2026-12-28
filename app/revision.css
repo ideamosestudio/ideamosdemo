@@ -2608,11 +2608,11 @@ h1,h2,h3,
   top:-360px;
   display:block;
   width:2px;
-  height:360px;
-  background:linear-gradient(transparent,rgba(255,255,255,.44) 50%,transparent);
+  height:calc(100% + 384px);
+  background:linear-gradient(transparent,rgba(255,255,255,.44) 50%,transparent) top / 100% 360px no-repeat;
   opacity:0;
   animation:darkGridTrace 13s linear infinite;
-  will-change:top,opacity;
+  will-change:transform,opacity;
 }
 .dark-grid-background>i:nth-child(1){left:10%;animation-delay:-2.4s;animation-duration:14.5s}
 .dark-grid-background>i:nth-child(2){left:27%;animation-delay:-10.1s;animation-duration:16.8s}
@@ -2622,10 +2622,10 @@ h1,h2,h3,
 .dark-grid-background>i:nth-child(6){left:92%;animation-delay:-8.8s;animation-duration:18.4s}
 
 @keyframes darkGridTrace{
-  0%,8%{top:-360px;opacity:0}
+  0%,8%{transform:translateY(0);opacity:0}
   15%{opacity:.24}
   37%{opacity:.13}
-  50%,100%{top:calc(100% + 24px);opacity:0}
+  50%,100%{transform:translateY(100%);opacity:0}
 }
 
 .home-page .hero>.dark-grid-background{z-index:2}
