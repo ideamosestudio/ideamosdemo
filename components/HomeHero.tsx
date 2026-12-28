@@ -1,10 +1,18 @@
+import type { ReactNode } from "react";
 import ManagedBackgroundVideo from "../app/components/ManagedBackgroundVideo";
 import { HeroChrome, HeroLogoTrack } from "./SharedHomeSections";
 import { WHATSAPP_URL } from "../lib/whatsapp";
 
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
-export default function HomeHero({ preview = false }: { preview?: boolean } = {}) {
+type HeroCopy = {
+  eyebrow: ReactNode;
+  title: ReactNode;
+  desktop: ReactNode;
+  mobile: ReactNode;
+};
+
+export default function HomeHero({ preview = false, copy }: { preview?: boolean; copy?: HeroCopy } = {}) {
   return <section className="hero" id={preview ? undefined : "inicio"}>
       {preview ? <img className="hero-video" src={asset("/media/hero-poster.webp")} width="1920" height="1080" alt="" loading="lazy" decoding="async" /> : <ManagedBackgroundVideo
         eager
@@ -17,20 +25,27 @@ export default function HomeHero({ preview = false }: { preview?: boolean } = {}
       <div className="hero-center">
         <p className="availability" style={{ color: "#dedee2" }}>
           <i/>
-          <span className="desktop-only">DISEÑO WEB Y MARKETING DIGITAL</span>
-          <span className="mobile-only">DISEÑO WEB Y MKT DIGITAL</span>
+          {copy?.eyebrow ?? <>
+            <span className="desktop-only">DISEÑO WEB Y MARKETING DIGITAL</span>
+            <span className="mobile-only">DISEÑO WEB Y MKT DIGITAL</span>
+          </>}
         </p>
         <h1 role={preview ? "presentation" : undefined}>
-          <span className="hero-title-desktop">Experiencias digitales</span>
-          <em className="hero-title-desktop">que atraen clientes y ventas</em>
-          <span className="hero-title-mobile">
-            <span>Diseño web y</span>
-            <span>tiendas online</span>
-            <span>para <span className="hero-title-accent">hacer crecer</span></span>
-            <span className="hero-title-accent">tu negocio</span>
-          </span>
+          {copy?.title ?? <>
+            <span className="hero-title-desktop">Experiencias digitales</span>
+            <em className="hero-title-desktop">que atraen clientes y ventas</em>
+            <span className="hero-title-mobile">
+              <span>Diseño web y</span>
+              <span>tiendas online</span>
+              <span>para <span className="hero-title-accent">hacer crecer</span></span>
+              <span className="hero-title-accent">tu negocio</span>
+            </span>
+          </>}
         </h1>
-        <p className="hero-copy"><span className="desktop-only"><b>Sitios web, tiendas online y marketing digital</b> para que tu empresa venda más y más fácil.</span><span className="mobile-only">Combinamos diseño y estrategia para convertir visitas en consultas y ventas.</span></p>
+        <p className="hero-copy">
+          <span className="desktop-only">{copy?.desktop ?? <><b>Sitios web, tiendas online y marketing digital</b> para que tu empresa venda más y más fácil.</>}</span>
+          <span className="mobile-only">{copy?.mobile ?? "Combinamos diseño y estrategia para convertir visitas en consultas y ventas."}</span>
+        </p>
         <div className="hero-actions">
           <a className="cta-glow primary" href={WHATSAPP_URL}><span className="desktop-only">Quiero una asesoría sin cargo</span><span className="mobile-only">Quiero una asesoría</span></a>
           <a className="cta-glow secondary" href={WHATSAPP_URL}><span>Quiero contactar un experto</span></a>

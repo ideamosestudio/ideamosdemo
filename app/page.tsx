@@ -109,7 +109,7 @@ export function HomeWebStatement({ id = "web", testCopy = false, webComparison =
     </section>;
 }
 
-export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead, webPreview, webLines, webComparison = false, webTitleAccent, shopPreview, previewClassName }: { testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; webLines?: readonly ReactNode[]; webComparison?: boolean; webTitleAccent?: ReactNode; shopPreview?: ReactNode; previewClassName?: string } = {}) {
+export function HomePage({ hero = <HomeHero />, testCopy = false, previewModule, webEyebrow, webLead, webPreview, webLines, webComparison = false, webTitleAccent, shopPreview, previewClassName }: { hero?: ReactNode; testCopy?: boolean; previewModule?: ReactNode; webEyebrow?: ReactNode; webLead?: ReactNode; webPreview?: ReactNode; webLines?: readonly ReactNode[]; webComparison?: boolean; webTitleAccent?: ReactNode; shopPreview?: ReactNode; previewClassName?: string } = {}) {
   const webStatement = (id: string) => <HomeWebStatement
     id={id}
     testCopy={testCopy}
@@ -127,7 +127,7 @@ export function HomePage({ testCopy = false, previewModule, webEyebrow, webLead,
     <HomeEnhancements />
     <SiteHeader />
 
-    <HomeHero />
+    {hero}
 
     {webComparison && <>
       <LightGridFrame className="home-services-grid home-web-intro">

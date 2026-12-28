@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { createPageMetadata } from "../../lib/seo";
 import { HomePage } from "../page";
+import HomeHero from "../../components/HomeHero";
 import CompactOrbitalSection from "./CompactOrbitalSection";
 import CylsaTablet from "./CylsaTablet";
 import CircularIdentity from "./CircularIdentity";
@@ -20,6 +21,22 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, googleBot: { index: false, follow: false, noimageindex: true } },
 };
 
+const heroCopy = {
+  eyebrow: <span>SITIOS WEB A MEDIDA · ARGENTINA</span>,
+  title: <>
+    <span className="hero-title-desktop">Expertos en diseño web</span>{" "}
+    <em className="hero-title-desktop">para captar clientes</em>
+  </>,
+  desktop: <>
+    En Ideamos <b>nos enfocamos en convertir visitas en oportunidades comerciales.</b>{" "}<br />
+    Cuando tus clientes comparan, <b>darle valor a tu marca hace la diferencia.</b> Contactanos y charlemos.
+  </>,
+  mobile: <>
+    Convertimos visitas en{" "}<br />oportunidades comerciales.{" "}<br />
+    <b>Contactanos y charlemos.</b>
+  </>,
+};
+
 const teamCopy = {
   eyebrow: "UN EQUIPO DE EXPERTOS",
   title: <><span>Tecnología y diseño</span>{" "}<br />para que tu empresa{" "}<br />llegue más lejos</>,
@@ -31,6 +48,7 @@ export default function Test2027Page() {
     <SpecularButtons />
     <TestTextReveal />
     <HomePage
+      hero={<HomeHero copy={heroCopy} />}
       previewModule={<CompactOrbitalSection copy={teamCopy} mobileOrbit />}
       webEyebrow={<CircularIdentity />}
       webPreview={<CylsaTablet laptop />}

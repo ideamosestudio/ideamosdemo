@@ -1,3 +1,29 @@
+#site-root .test2027-specular .hero .hero-copy {
+  max-width: 920px;
+}
+
+#site-root main.test2027-specular .hero .hero-copy b {
+  font-weight: 700 !important;
+}
+
+@media (max-width: 700px) {
+  #site-root .test2027-specular .hero .availability > span {
+    font-size: clamp(9px, 2.75vw, 12px);
+    letter-spacing: .16em;
+  }
+
+  #site-root main.test2027-specular > section.hero h1 {
+    font-size: min(7.5vw, 36px) !important;
+  }
+
+  #site-root .test2027-specular .hero h1 > .hero-title-desktop {
+    display: block !important;
+    background: none;
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+  }
+}
+
 #site-root .test2027-specular .light-grid-frame {
   background-color: #f2f4fc;
 }
