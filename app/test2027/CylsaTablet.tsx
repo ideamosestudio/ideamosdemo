@@ -10,14 +10,10 @@ const projects = {
   cylsa: {
     file: "cylsa-laptop-10500ms",
     name: "CYL Neumáticos",
-    url: "https://www.cylneumaticos.com.ar/",
-    label: "www.cylneumaticos.com.ar",
   },
   supercoffee: {
     file: "supercoffee-laptop-11s",
     name: "Supercoffee",
-    url: "https://estudioideamos.github.io/supercoffee/",
-    label: "Ver sitio web",
   },
 };
 
@@ -49,13 +45,6 @@ export default function CylsaTablet({ laptop = false, project = "cylsa" }: {
         {!laptop && <source src={`${media}/${file}.webm`} type="video/webm" />}
         <source src={`${media}/${file}.mp4`} type="video/mp4" />
       </video>
-      {laptop && <figcaption className="web-project-caption">
-        <strong>{client.name}</strong>
-        <span aria-hidden="true">·</span>
-        <a href={client.url} target="_blank" rel="noopener noreferrer">
-          {client.label}
-        </a>
-      </figcaption>}
     </figure>
   </div>;
 }
