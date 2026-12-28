@@ -14,7 +14,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:pages": "next build && node scripts/industrial-first-paint.mjs",
+    "build:pages": "next build && node scripts/industrial-first-paint.mjs && node scripts/static-csp.mjs",
     "start": "next start",
     "test": "npm run build:pages && node --test tests/*.test.mjs",
     "lint": "eslint . --ignore-pattern .next --ignore-pattern out",

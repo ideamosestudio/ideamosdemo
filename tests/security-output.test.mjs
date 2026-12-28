@@ -31,3 +31,33 @@ test('all public pages preload the compressed brand font', async () => {
   assert.ok(!html.includes('/fonts/Gilroy-ExtraBold.otf'));
  }
 });
+
+test('export authorizes script bytes per document before any executable content', async () => {
+  const { createHash } = await import('node:crypto');
+  const hash = data => 'sha256-' + createHash('sha256').update(data).digest('base64');
+  const assets = new Map();
+  for (const file of await pages(out)) {
+    const html = await readFile(file, 'utf8');
+    if (!html.includes('<script')) continue;
+    const policy = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/i);
+    assert.ok(policy && policy.index < html.indexOf('<script'), file.pathname);
+    const sources = policy[1].match(/script-src ([^;]+)/)?.[1] ?? '';
+    assert.ok(sources.includes("'strict-dynamic'"), file.pathname);
+    assert.doesNotMatch(sources, /unsafe-inline|unsafe-eval/);
+    assert.match(policy[1], /script-src-attr 'none'/);
+    for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+      if (attrs.includes('application/ld+json')) continue;
+      const src = attrs.match(/\bsrc="([^"]+)"/)?.[1];
+      let value;
+      if (src) {
+        const url = src.includes('/_next/') ? new URL(src.slice(src.indexOf('_next/')), out) : new URL(src, file);
+        if (!assets.has(url.href)) assets.set(url.href, hash(await readFile(url)));
+        value = assets.get(url.href);
+        assert.ok(attrs.includes('integrity="' + value + '"'), src);
+      } else {
+        value = hash(body.replace(/\r\n?/g, '\n'));
+      }
+      assert.ok(sources.includes("'" + value + "'"), file.pathname);
+    }
+  }
+});
