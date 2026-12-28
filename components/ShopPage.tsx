@@ -1,7 +1,7 @@
 "use client";
 
 import ServiceIcon, {ShopFeature} from "./ServiceIcon";
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import ServiceExamples from "./ServiceExamples";
 import ServiceGuide from "./ServiceGuide";
 import ManagedBackgroundVideo from "../app/components/ManagedBackgroundVideo";
@@ -38,7 +38,7 @@ function Actions() {
   </div>;
 }
 
-export default function ShopPage({ coverClassName = "" }: { coverClassName?: string }) {
+export default function ShopPage({ coverClassName = "", afterHero }: { coverClassName?: string; afterHero?: ReactNode }) {
   useEffect(() => {
     const onScroll = () => document.documentElement.style.setProperty("--scroll", String(window.scrollY));
     onScroll();
@@ -60,6 +60,8 @@ export default function ShopPage({ coverClassName = "" }: { coverClassName?: str
         <Actions />
       </div>
     </section>
+
+    {afterHero}
 
     <LightGridFrame className="shops-light-grid">
     <section className="shops-intro shops-grid-bg">

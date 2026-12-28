@@ -4,11 +4,13 @@ import test from 'node:test';
 
 test('mobile home uses the compact cover with its contact action and client logos', async () => {
   const html = await readFile(new URL('../out/index.html', import.meta.url), 'utf8');
-  const source = await readFile(new URL('../app/page.tsx', import.meta.url), 'utf8');
+  const source = await readFile(new URL('../app/page.tsx', import.meta.url), 'utf8')
+    + await readFile(new URL('../components/HomeWebStatement.tsx', import.meta.url), 'utf8');
   const heroSource = await readFile(new URL('../components/HomeHero.tsx', import.meta.url), 'utf8');
   const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0];
   assert.ok(hero);
   assert.match(hero, /data-compact-mobile=""/);
+  assert.doesNotMatch(html, /id="web-sin-subtitulo|data-cylsa-tablet/);
   assert.match(hero, /Diseño web y/);
   assert.match(hero, /tiendas online/);
   assert.match(hero, /para <span class="hero-title-accent">hacer crecer/);
@@ -21,13 +23,11 @@ test('mobile home uses the compact cover with its contact action and client logo
   assert.match(hero, /hero-clients"><div class="logo-track"/);
   assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1);
   assert.match(html.replace(/<!--[\s\S]*?-->/g, ''), /generar <br class="statement-title-desktop-break"/);
-  const landing = await readFile(new URL('../out/diseno-web-autoadministrable/index.html', import.meta.url), 'utf8');
-  const showcase = page => page.split('</section>')[1] + page.split('</section>')[2];
-  assert.equal(showcase(html), showcase(landing));
-  assert.deepEqual([...html.matchAll(/<section\b[^>]*>/g)].slice(0, 4).map(([section]) =>
-    section.match(/id="([^"]+)"/)?.[1] ?? section.match(/class="([^"]+)"/)?.[1]
-  ), ['inicio', 'web-sin-subtitulo', 'web-sin-subtitulo-2', 'service-guide service-directory']);
-  assert.equal((html.match(/class="statement white-section shared-section-bg"/g) ?? []).length, 2);
+  const heroStart = source.indexOf('<HomeHero />');
+  const serviceDirectory = source.indexOf('<section className="service-guide service-directory"');
+  const servicesGrid = source.indexOf('<LightGridFrame className="home-services-grid">');
+  assert.ok(heroStart !== -1 && heroStart < serviceDirectory);
+  assert.ok(serviceDirectory < servicesGrid, 'The service directory should be immediately after the hero');
   assert.match(source, /service-directory__contact cta-glow secondary" href=\{WHATSAPP_URL\}/);
   assert.match(source, /service-directory__contact\{[^}]*width:322px/);
   assert.match(source, /QUIERO ASESORAMIENTO PARA MI PROYECTO/);

@@ -215,12 +215,11 @@ test("la portada conserva las optimizaciones críticas de rendimiento", async ()
       assert.ok(!html.includes(`/media/${prefix}screen-${number}.png`));
     }
   }
-  assert.ok(html.includes("/media/test2027/supercoffee-laptop-11s-poster.webp"));
-  assert.ok(html.includes("/media/test2027/cylsa-laptop-10500ms-poster.webp"));
-  assert.doesNotMatch(html, /\/media\/screen-1\.webp/);
+  assert.ok(html.includes("/media/screen-1.webp"));
   assert.ok(html.includes('rel="preload" href="/fonts/Gilroy-ExtraBold.woff2"'));
   assert.ok(html.includes('rel="preload" href="/media/hero-poster.webp"'));
   assert.ok(html.includes('poster="/media/hero-poster.webp"'));
+  assert.ok(html.includes("/media/client-001.webp"));
   for (const image of html.match(/<img\b[^>]*>/g) ?? []) {
     assert.match(image, /\bwidth=/, image);
     assert.match(image, /\bheight=/, image);

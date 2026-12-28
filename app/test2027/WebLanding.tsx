@@ -1,4 +1,5 @@
 import { HomePage } from "../page";
+import { WebShowcase } from "../../components/WebShowcase";
 import type { ReactNode } from "react";
 import HomeHero from "../../components/HomeHero";
 import CompactOrbitalSection from "./CompactOrbitalSection";
@@ -38,6 +39,7 @@ export default function WebLanding({ footerResources }: { footerResources?: Reac
     <SpecularButtons />
     <HomePage
       hero={<HomeHero copy={heroCopy} />}
+      afterHero={<WebShowcase />}
       showGoogle={false}
       previewModule={<CompactOrbitalSection copy={teamCopy} mobileOrbit />}
       shopModule={<WebBenefits />}

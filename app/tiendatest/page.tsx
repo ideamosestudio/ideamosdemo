@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import ShopLanding from "../../components/ShopLanding";
+import { HomeModuleRules } from "../../components/HomeWebStatement";
+import { WebShowcase } from "../../components/WebShowcase";
 import { createPageMetadata } from "../../lib/seo";
 
 const path = "/tiendatest/";
@@ -14,5 +16,10 @@ export const metadata: Metadata = {
 };
 
 export default function TiendaTest() {
-  return <ShopLanding path={path} />;
+  return <ShopLanding path={path} afterHero={
+    <div className="home-page">
+      <HomeModuleRules />
+      <WebShowcase />
+    </div>
+  } />;
 }
