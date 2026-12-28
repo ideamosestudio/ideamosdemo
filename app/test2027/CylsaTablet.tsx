@@ -31,14 +31,10 @@ export default function CylsaTablet({ laptop = false }: { laptop?: boolean }) {
         <source src={`${media}/${file}.mp4`} type="video/mp4" />
       </video>
       {laptop && <figcaption className="web-project-caption">
-        <div>
-          <span>Cliente</span>
-          <strong>CYL Neumáticos</strong>
-        </div>
+        <strong>CYL Neumáticos</strong>
+        <span aria-hidden="true">·</span>
         <a href="https://www.cylneumaticos.com.ar/" target="_blank" rel="noopener noreferrer">
-          <span>Website</span>
           www.cylneumaticos.com.ar
-          <i aria-hidden="true" />
         </a>
       </figcaption>}
     </figure>
