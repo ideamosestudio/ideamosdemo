@@ -271,38 +271,86 @@
 @media (max-width: 850px) {
   #site-root .ef-contact-grid { grid-template-columns: 1fr; gap: 34px; }
   #site-root .editorial-footer :is(.ef-intro, .ef-direct, .ef-form-area) { grid-column: 1; grid-row: auto; }
-  #site-root .editorial-footer .ef-intro { text-align: center; }
   #site-root .editorial-footer .ef-title { text-align: center !important; }
   #site-root .editorial-footer .ef-lead { margin-inline: auto; }
   #site-root .editorial-footer .ef-form-area { padding-left: 0; border-left: 0; }
-  #site-root .editorial-footer .ef-direct { align-items: center; text-align: center; padding-top: 28px; }
+
   #site-root .editorial-footer .ef-direct :is(h2, h3) { text-align: center; }
   #site-root .editorial-footer .ef-form-area form > .contact-submit { justify-self: center; }
   #site-root .editorial-footer .ef-form-area .contact-recaptcha-notice { text-align: center; margin-inline: auto; }
 }
 
 @media (max-width: 700px) {
-  #site-root .editorial-footer .ef-container { width: calc(100% - 48px); padding-top: 102px; }
+  #site-root .editorial-footer .ef-container { width: calc(100% - 48px); padding-top: 60px; }
   #site-root .ef-contact-grid { gap: 30px; }
-  #site-root .editorial-footer .ef-title { font-size: clamp(29px, 8vw, 38px) !important; text-align: center !important; }
+  #site-root .editorial-footer .ef-title { font-size: clamp(29px, 8vw, 38px) !important; }
   #site-root .editorial-footer .ef-eyebrow { margin-bottom: 20px; }
   #site-root .editorial-footer .ef-lead { margin: 16px auto 0; font-size: 15px; }
   #site-root .editorial-footer .ef-form-area form { gap: 19px; }
   #site-root .editorial-footer .ef-form-area form > div { grid-template-columns: 1fr; gap: 19px; }
   #site-root .editorial-footer .ef-direct :is(h2, h3) { font-size: 20px !important; }
-  #site-root .ef-navigation { margin-top: 40px; padding-top: 30px; gap: 30px 20px; }
+}
+
+@media (max-width: 850px) {
+  #site-root .editorial-footer .ef-container { max-width: 580px; text-align: center; }
+  #site-root .editorial-footer :is(.ef-lead, .ef-direct, .ef-brand) { text-wrap: balance; }
+  #site-root .editorial-footer .ef-form-area form { text-align: center; }
+
+  #site-root .editorial-footer .ef-direct {
+    align-items: center;
+    padding: 26px 12px;
+    border: 1px solid #ffb17738;
+    border-radius: 24px;
+    background: radial-gradient(ellipse at 50% 120%, #ff690027, transparent 68%), #191614;
+  }
+  #site-root .ef-contact-details { align-items: center; gap: 0; }
+  #site-root .ef-contact-details .ef-contact-link { min-height: 44px; }
+  #site-root .ef-contact-details .ef-location { min-height: 36px; color: #cbc2bc; }
+  #site-root .ef-navigation {
+    margin-top: 0;
+    padding-top: 40px;
+    border: 0;
+    gap: 28px 8px;
+  }
   #site-root .ef-brand { grid-column: 1 / -1; }
-  #site-root .ef-brand :is(img, p) { margin-inline: auto; text-align: center; }
-  #site-root .ef-link-group { gap: 10px; }
+  #site-root .ef-brand img { margin: auto; }
+  #site-root .ef-brand p { margin: 12px auto 0; color: #c6c2bf; }
+  #site-root .ef-link-group { align-items: center; gap: 0; }
+  #site-root .ef-link-group :is(h2, h3) {
+    text-align: center;
+    color: #ff9955;
+    margin-bottom: 8px;
+  }
+  #site-root .ef-link-group a, #site-root .ef-bottom a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    text-align: center;
+  }
   #site-root .ef-link-group a { font-size: 14px; }
   #site-root .ef-link-group:last-child {
     grid-column: 1 / -1;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 12px 20px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: min(100%, 370px);
+    justify-self: center;
+    padding-top: 24px;
+    border-top: 1px solid #ffffff1f;
   }
-  #site-root .ef-link-group:last-child :is(h2, h3) { width: 100%; text-align: center; }
-  #site-root .ef-bottom { margin-top: 28px; flex-wrap: wrap; justify-content: center; text-align: center; }
+  #site-root .ef-link-group:last-child :is(h2, h3) { grid-column: 1 / -1; }
+  #site-root .ef-link-group:last-child a {
+    border-radius: 30px;
+    border: 1px solid #ffffff29;
+    background: #ffffff08;
+    font-size: clamp(13px, 3.6vw, 15px);
+  }
+  #site-root .ef-bottom {
+    margin-top: 24px;
+    flex-direction: column-reverse;
+    gap: 8px;
+    padding: 10px 0 calc(24px + env(safe-area-inset-bottom));
+  }
+  #site-root .ef-bottom a { color: #ffab70; font-weight: 700; }
 }
