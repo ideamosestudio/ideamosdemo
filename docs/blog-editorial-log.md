@@ -1,13 +1,13 @@
 # Registro editorial del blog
 
-## 2026-12-29 · Diseño web para empresas · Borrador pendiente de publicación
+## 2026-12-29 · Diseño web para empresas · Actualización sustancial
 
 - Destino: https://ideamos.com.ar/blog/diseno-web-profesional/formulario-contacto-consultas-comerciales/
 - Preview prevista: https://ideamosestudio.github.io/ideamosdemo/blog/diseno-web-profesional/formulario-contacto-consultas-comerciales/
 - Formulario de cotización: ejemplo ilustrativo de instalación y reparación de toldos, campos condicionales y seguimiento de una prueba hasta la respuesta del equipo. Fuente: https://www.w3.org/WAI/tutorials/forms/instructions/
 - Search Console, 28/11–25/12: 50 impresiones y un clic para esta guía. Analytics no mostró la guía como página de entrada de los eventos clave orgánicos consultados. No se infieren resultados comerciales.
 - Build, lint, auditoría de seguridad, 137 pruebas, canonical, enlaces, fechas, schema y entrada del artículo en sitemap verificados. Portada WebP de 33.864 bytes sin recursos nuevos. Chrome a 390 y 1366 px: una H1, sin desbordes, imágenes rotas, botones sin nombre ni errores JS.
-- Pendiente: resolver la contradicción entre la consigna de excluir precios y la política de indexación publicada el 18/12, confirmada en producción y exigida por las pruebas de main. No se cambió precios ni se agregó ningún enlace a esa página. Al reanudar, revisar main, confirmar la fecha real de entrega y verificar despliegue y URLs.
+- Política confirmada el 29/12: mantener precios indexable y en el sitemap, sin promocionarla desde el blog. Automatización actualizada y seis pruebas específicas de fechas y precios aprobadas. Verificación de despliegue y URLs en el chat.
 
 ## 2026-12-22 · Tiendas online · Actualización sustancial
 
