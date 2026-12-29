@@ -48,7 +48,16 @@ test('las tres entregas recuperadas tienen fecha real, imagen propia y aparecen 
     const graphs = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].flatMap(m => { const s = JSON.parse(m[1]); return s['@graph'] ?? [s]; });
     const article = graphs.find(s => s['@type'] === 'BlogPosting');
     assert.equal(article.datePublished, '2026-11-13');
-    assert.equal(article.dateModified, slug === 'tiendas-online/como-crear-fichas-de-producto' ? '2026-12-09' : '2026-11-13');
+    const isForm = slug.endsWith('/formulario-contacto-consultas-comerciales');
+    const previousDate = slug === 'tiendas-online/como-crear-fichas-de-producto' ? '2026-12-09' : '2026-11-13';
+    assert.equal(article.dateModified, isForm ? '2026-12-29' : previousDate);
+    if (isForm) {
+      assert.match(html, /PRUEBA-TOLDO-01/);
+      assert.match(html, /Cambio de opción:/);
+      const xml = await readFile(new URL('sitemap.xml', out), 'utf8');
+      const entry = xml.split('</url>').find(e => e.includes('/blog/' + slug + '/</loc>'));
+      assert.match(entry, /<lastmod>2026-12-29<\/lastmod>/);
+    }
     assert.equal((html.match(/<h2/g) ?? []).length >= 6, true);
   }
 });
