@@ -37,7 +37,7 @@
     box-shadow: 0 0 16px #ff5a00;
   }
 
-  .preview :global(.pdw-section) { --label-color: #fff; }
+  .preview :global(.pdw-section) { --label-color: #aab0bc; }
   .preview :global(.editorial-footer) { --label-color: #f8f8f8; }
 }
 
@@ -144,6 +144,16 @@
 }
 
 @media (min-width: 981px) {
+  :global(#site-root) .preview :global(#portfolio) {
+    padding-top: calc(var(--module-visible-space, 105px) + 15px) !important;
+  }
+
+  :global(#site-root) .preview :global(#tiendas) {
+    --shop-space: var(--module-visible-space, var(--compact-section-space));
+    padding-top: calc(var(--shop-space) + 25px) !important;
+    padding-bottom: calc(var(--shop-space) + 10px) !important;
+  }
+
   :global(#site-root) .preview .google :global(#google) h2 {
     font-size: min(3.1vw, 46px) !important;
     max-width: none !important;
