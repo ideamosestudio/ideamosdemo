@@ -32,8 +32,7 @@ test("tiendatest intercala los proyectos de Diseño Web con la tienda y queda fu
   assert.match(team(design), /INNOVACIÓN POR EXPERTOS/);
   assert.match(content(preview), /id="web-sin-subtitulo"[\s\S]*id="soluciones-digitales"[\s\S]*id="web-sin-subtitulo-2"/);
   assert.equal((content(preview).match(/id="soluciones-digitales"/g) ?? []).length, 1);
-  assert.match(intro, /TIENDAS ONLINE/);
-  assert.doesNotMatch(intro, /data-circular-identity/);
+  assert.match(intro, /aria-label="Tiendas Online" data-circular-identity/);
   assert.match(intro, /Tiendas que atrapan.*a primera vista e.*invitan a comprar/);
   assert.match(intro, /<b>darle valor a tu marca y ayudarte a vender más\.<\/b>/);
   assert.match(intro, /href="https:\/\/wa\.me\/[^"]+">QUIERO QUE ME ASESOREN<\/a>/);

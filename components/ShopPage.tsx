@@ -150,7 +150,9 @@ export default function ShopPage({
       {!preview && <DarkGridBackground />}
       <header className="service-heading">
         <p>SOLUCIONES A TU MEDIDA</p>
-        <h2>¿Qué problemas resolvemos con tu tienda<br/> online?</h2>
+        <h2>{preview
+          ? <>¿Qué problemas resolvemos<br /> con tu tienda online?</>
+          : <>¿Qué problemas resolvemos con tu tienda<br /> online?</>}</h2>
         <div className="shops-benefits-lead">Cada negocio es distinto, pero los desafíos se repiten: vender más, simplificar procesos y dejar de perder tiempo. Transformamos esas necesidades en tiendas que funcionan solas, atraen clientes y convierten visitas en ventas reales.</div>
       </header>
       <div className="service-items service-benefits-grid">

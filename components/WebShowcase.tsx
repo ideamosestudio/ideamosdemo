@@ -13,7 +13,7 @@ export function WebShowcase({ shop = false }: { shop?: boolean }) {
       <HomeWebStatement
         webComparison
         id="web-sin-subtitulo"
-        webEyebrow={shop ? <span className="shop-design-eyebrow">TIENDAS ONLINE</span> : <CircularIdentity />}
+        webEyebrow={<CircularIdentity label={shop ? "Tiendas Online" : undefined} />}
         webPreview={<CylsaTablet laptop project="supercoffee" />}
         webAction={shop ? <a className="orange-cta" href={WHATSAPP_URL}>QUIERO QUE ME ASESOREN</a> : undefined}
         webHeading={shop ? <>

@@ -19,7 +19,7 @@
       display: block !important;
       width: 100%;
       padding: 0 !important;
-      color: #525968 !important;
+      color: var(--shop-label-color, #111) !important;
       font: 700 var(--shop-label-size)/1.5 "Poppins", Arial, sans-serif !important;
       letter-spacing: var(--shop-label-spacing) !important;
 
@@ -37,9 +37,15 @@
       }
     }
 
-    & :is(#soluciones-digitales, .home-web-dark, .pdw-section, .editorial-footer) :is(.shop-design-eyebrow, p:has(+ h2)) {
-      color: #aab0bc !important;
+    & #inicio .availability {
+      color: #fff !important;
     }
+
+    & :is(#soluciones-digitales, .home-web-dark) { --shop-label-color: #aab0bc; }
+    & #soluciones-tienda { --shop-label-color: #141416; }
+    & .pdw-section { --shop-label-color: #fff; }
+    & .service-faq { --shop-label-color: var(--ink); }
+    & .editorial-footer { --shop-label-color: #f8f8f8; }
 
     & .shop-design-eyebrow {
       margin-bottom: 26px;
@@ -62,6 +68,12 @@
 
 #site-root #soluciones-tienda :is(h2, h3) {
   color: #141416 !important;
+}
+
+@media (max-width: 420px) {
+  #site-root #soluciones-tienda .service-heading h2 {
+    font-size: min(6.5vw, 27px) !important;
+  }
 }
 
 #site-root #soluciones-tienda :is(.shops-benefits-lead, article p) {
