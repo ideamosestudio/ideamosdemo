@@ -1,0 +1,12 @@
+:global(#site-root) .page :global(.hero h1 > .hero-title-desktop) {
+  padding: .05em .1em .11em;
+  margin: -.05em -.1em -.11em;
+  overflow: visible;
+}
+
+/* Keep the comparison link available between the stacked and desktop layouts. */
+@media (min-width: 701px) and (max-width: 959px) {
+  :global(#site-root) .page :global(.hero-actions .secondary) {
+    display: flex !important;
+  }
+}

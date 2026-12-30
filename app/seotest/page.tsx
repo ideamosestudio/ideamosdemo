@@ -1,16 +1,38 @@
 import type { Metadata } from "next";
 import "../navigation-desktop.css";
 import "../house-style.css";
+import "../test2027/test2027-layout.css";
 import SpecularButtons from "../test2027/SpecularButtons";
+import HomeHero from "../../components/HomeHero";
 import SiteHeader from "../../components/SiteHeader";
 import { SharedFooter } from "../../components/SharedHomeSections";
 import PageStructuredData from "../../components/PageStructuredData";
 import Overview from "../../components/PosicionamientoWebPage";
 import { createPageMetadata, SITE_URL } from "../../lib/seo";
+import styles from "./hero.module.css";
 
 const path = "/seotest/";
 const description = "¿SEO o Google Ads? Compará tiempos, costos y ejemplos. Respondé tres preguntas y descubrí por dónde empezar para conseguir clientes en Google.";
 const image = "/media/posicionamiento/social.webp";
+
+const intro = <>
+  Aparecé en Google con <b>SEO o anuncios.</b>{" "}<br />
+  Elegimos la <b>estrategia ideal para tu negocio.</b>
+</>;
+
+const heroCopy = {
+  eyebrow: <span>AGENCIA DE POSICIONAMIENTO WEB</span>,
+  title: <>
+    <span className="hero-title-desktop">Tus clientes te buscan.</span>{" "}
+    <em className="hero-title-desktop">¿Aparece tu negocio?</em>
+  </>,
+  desktop: intro,
+  mobile: intro,
+  actions: <>
+    <a className="cta-glow primary" href="#contacto-servicio"><span>Quiero que me asesoren</span></a>
+    <a className="cta-glow secondary" href="#comparar"><span>Comparar SEO y Google Ads</span></a>
+  </>,
+};
 
 export const metadata: Metadata = {
   ...createPageMetadata({
@@ -26,7 +48,8 @@ export const metadata: Metadata = {
 export default function SeoTest() {
   return <>
     <SpecularButtons />
-    <SiteHeader solid />
+    <link rel="preload" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media/hero-poster.webp`} as="image" type="image/webp" fetchPriority="high" />
+    <SiteHeader />
     <PageStructuredData
       name="SEO TEST"
       description={description}
@@ -34,7 +57,10 @@ export default function SeoTest() {
       serviceType="Posicionamiento SEO y publicidad en Google Ads"
       serviceImage={image}
     />
-    <Overview url={SITE_URL + path} />
+    <Overview url={SITE_URL + path} cover={{
+      className: `home-page test2027-specular web-cover ${styles.page}`,
+      hero: <HomeHero copy={heroCopy} compactMobile showLogos={false} />,
+    }} />
     <SharedFooter />
   </>;
 }

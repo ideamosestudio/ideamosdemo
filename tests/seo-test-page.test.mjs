@@ -17,3 +17,19 @@ test("SEO TEST usa una ruta propia y mantiene Posicionamiento como destino públ
   assert.match(sitemap, /\/posicionamiento-web\//);
   for (const html of [original, home, sitemap]) assert.doesNotMatch(html, /\/seotest\//);
 });
+
+test("solo SEO TEST reemplaza la portada de la calle por la de Diseño Web", async () => {
+  const [preview, original] = await Promise.all([read("seotest/index.html"), read("posicionamiento-web/index.html")]);
+  const cover = preview.match(/<section class="hero" id="inicio"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(cover);
+  assert.match(cover, /\/media\/hero\.mp4/);
+  assert.match(cover, /Tus clientes te buscan\.[\s\S]*¿Aparece tu negocio\?/);
+  assert.equal(preview.match(/<h1\b/g)?.length, 1);
+  assert.equal(preview.match(/ id="inicio"/g)?.length, 1);
+  for (const anchor of ["contacto-servicio", "comparar"]) {
+    assert.ok(cover.includes(`href="#${anchor}"`));
+    assert.ok(preview.includes(`id="${anchor}"`));
+  }
+  assert.doesNotMatch(preview, /posicionamiento\/calle1774\.webp/);
+  assert.match(original, /posicionamiento\/calle1774\.webp/);
+});

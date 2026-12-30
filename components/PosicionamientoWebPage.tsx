@@ -1,3 +1,4 @@
+import type {ReactNode} from "react";
 import a from "../app/[servicio]/ads.module.css";
 import s from "../app/[servicio]/page.module.css";
 import x from "../app/posicionamiento-web/overview.module.css";
@@ -86,11 +87,12 @@ const faq=[
   href:"#contacto-servicio", label:"Hablar de mi negocio"
  }
 ];
-export default function Overview({url}:{url:string}){
- const schema={"@context":"https://schema.org","@type":"FAQPage","@id":url+"#preguntas",inLanguage:"es-AR",mainEntity:faq.map(({question:name,lead:text})=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
- return <main id="inicio" data-mobile-layout="service" data-native-scroll="" data-landing="posicionamiento-web" data-service="posicionamiento" className={[s.page,a.page,x.page].join(" ")}>
+export default function Overview({url,cover}:{url:string;cover?:{className:string;hero:ReactNode}}){
+ const pageClass=[s.page,a.page,x.page].join(" ");
+ const sections=<Sections url={url}/>;
+ return <main id={cover ? undefined : "inicio"} data-mobile-layout="service" data-native-scroll="" data-landing="posicionamiento-web" data-service="posicionamiento" className={cover?.className ?? pageClass}>
   <LandingSignals/>
-  <header className={a.hero+" "+x.hero}>
+  {cover?.hero ?? <header className={a.hero+" "+x.hero}>
    <img className={a.scene} src={media+"posicionamiento/calle1774.webp"} srcSet={media+"posicionamiento/calle900.webp 900w, "+media+"posicionamiento/calle1774.webp 1774w"} sizes="100vw" fetchPriority="high" width="1774" height="887" alt="Panadería y bicicletería en una calle de Buenos Aires al anochecer"/>
    <div className={a.layout}>
     <div><h1><span className={a.tag}>Agencia de posicionamiento web</span>{" "}Tus clientes te buscan. <span>¿Aparece tu negocio?</span></h1>
@@ -99,7 +101,14 @@ export default function Overview({url}:{url:string}){
     </div>
     <Street/>
    </div>
-  </header>
+  </header>}
+  {cover ? <section className={pageClass} data-service="posicionamiento" aria-label="SEO y Google Ads">{sections}</section> : sections}
+ </main>
+}
+
+function Sections({url}:{url:string}){
+ const schema={"@context":"https://schema.org","@type":"FAQPage","@id":url+"#preguntas",inLanguage:"es-AR",mainEntity:faq.map(({question:name,lead:text})=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
+ return <>
   <nav className={x.shortcuts} aria-label="En esta página">
    <a href="#servicios">Servicios</a><a href="#orientacion"><span>Qué me conviene</span><span>Elegir</span></a><a href="#diferencias">Comparar</a><a href="#preguntas"><span>Preguntas</span><span>Dudas</span></a><a href="#contacto-servicio">Consultar</a>
   </nav>
@@ -180,5 +189,5 @@ export default function Overview({url}:{url:string}){
   <nav className="service-faq__related" aria-label="Servicios y recursos relacionados">
    <a href={seo}>Posicionamiento SEO</a><a href={ads}>Google Ads</a><a href={base+"/portfolio/"}>Portfolio</a><a href={base+"/marketing-digital/"}>Marketing digital</a><a href={base+"/testimonios/"}>Testimonios</a>
   </nav>
- </main>
+ </>
 }

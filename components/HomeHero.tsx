@@ -10,6 +10,7 @@ type HeroCopy = {
   title: ReactNode;
   desktop: ReactNode;
   mobile: ReactNode;
+  actions?: ReactNode;
 };
 
 export default function HomeHero({ preview = false, copy, compactMobile = false, showLogos = true }: { preview?: boolean; copy?: HeroCopy; compactMobile?: boolean; showLogos?: boolean } = {}) {
@@ -47,8 +48,10 @@ export default function HomeHero({ preview = false, copy, compactMobile = false,
           <span className="mobile-only">{copy?.mobile ?? "Combinamos diseño y estrategia para convertir visitas en consultas y ventas."}</span>
         </p>
         <div className="hero-actions">
-          <a className="cta-glow primary" href={WHATSAPP_URL}><span className="desktop-only">Quiero una asesoría sin cargo</span><span className="mobile-only">Quiero una asesoría</span></a>
-          <a className="cta-glow secondary" href={WHATSAPP_URL}><span>Quiero contactar un experto</span></a>
+          {copy?.actions ?? <>
+            <a className="cta-glow primary" href={WHATSAPP_URL}><span className="desktop-only">Quiero una asesoría sin cargo</span><span className="mobile-only">Quiero una asesoría</span></a>
+            <a className="cta-glow secondary" href={WHATSAPP_URL}><span>Quiero contactar un experto</span></a>
+          </>}
         </div>
 
         {!compactMobile && <>
