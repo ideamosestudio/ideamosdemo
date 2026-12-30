@@ -5,7 +5,8 @@ import LightGridFrame from "../../components/LightGridFrame";
 import CircularIdentity from "../test2027/CircularIdentity";
 import CylsaTablet from "../test2027/CylsaTablet";
 import "../home-web-intro.css";
-import { WHATSAPP_URL } from "../../lib/whatsapp";
+import { WHATSAPP_NUMBER, WHATSAPP_URL } from "../../lib/whatsapp";
+import GoogleVideo from "./GoogleVideo";
 import { HomePage } from "../page";
 import SpecularButtons from "../test2027/SpecularButtons";
 import ServiceReveal from "./ServiceReveal";
@@ -21,6 +22,7 @@ export default function HomeTest() {
     <>
       <SpecularButtons />
       <HomePage
+        showGoogle={false}
         previewClassName={styles.preview}
         hero={<HomeHero compactMobile />}
         afterHero={<>
@@ -53,6 +55,30 @@ export default function HomeTest() {
                 <b key="benefit">darle valor a tu marca y ayudarte a vender más.</b>,
               ]}
               webAction={<a className="orange-cta" href={WHATSAPP_URL}>QUIERO QUE ME ASESOREN</a>}
+            />
+          </LightGridFrame>
+          <LightGridFrame className={`home-services-grid home-web-intro ${styles.google}`}>
+            <HomeWebStatement
+              id="google"
+              webComparison
+              webEyebrow={<span className={styles.eyebrow}>POSICIONAMIENTO EN GOOGLE</span>}
+              webPreview={<GoogleVideo />}
+              webHeading={<>
+                <span>Convertimos tu web en una</span>{" "}
+                <em>máquina de generar tráfico,{" "}<br className="statement-title-desktop-break" /><b>consultas y ventas</b></em>
+              </>}
+              webLines={[
+                "Atraemos personas que ya buscan lo que ofrecés y generamos consultas.",
+                "Combinamos SEO y Google Ads para darte visibilidad y mejores resultados.",
+                "Medimos llamadas y mensajes para invertir donde realmente rinde.",
+                "Hablemos de tu negocio y armemos una estrategia para crecer.",
+              ]}
+              webAction={
+                <a className="orange-cta" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola Ideamos, quisiera agendar una llamada para recibir asesoramiento sobre posicionamiento en Google.")}`}>
+                  <span className="desktop-only">QUIERO AGENDAR UNA LLAMADA</span>
+                  <span className="mobile-only">QUIERO ASESORAMIENTO</span>
+                </a>
+              }
             />
           </LightGridFrame>
         </>}
