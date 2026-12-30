@@ -58,7 +58,9 @@ export function CylsaShowcase({ shop = false }: { shop?: boolean }) {
           Lo ponemos en primer plano en tu web para que te contacten más personas que buscan <b>lo que mejor sabés hacer.</b>{" "}
           <b>Contactanos y charlemos.</b>
         </>]}
-        webAction={<a className="orange-cta" href={asset("/portfolio/")}>VER EL PORTFOLIO COMPLETO</a>}
+        webAction={shop
+          ? <a className="orange-cta" href={WHATSAPP_URL}>QUIERO QUE ME ASESOREN</a>
+          : <a className="orange-cta" href={asset("/portfolio/")}>VER EL PORTFOLIO COMPLETO</a>}
       />
     </LightGridFrame>
   );

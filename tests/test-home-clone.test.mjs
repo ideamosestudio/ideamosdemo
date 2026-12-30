@@ -23,7 +23,8 @@ test("tiendatest intercala los proyectos de Diseño Web con la tienda y queda fu
   assert.match(second, /El mismo producto\..*El mismo precio\..*¿A quién le comprás\?/);
   assert.match(second, /<b>la confianza puede definir la venta\.<\/b>/);
   assert.match(second, /data-cylsa-tablet/);
-  assert.equal(second.slice(second.indexOf("<a ")), designSecond.slice(designSecond.indexOf("<a ")));
+  assert.match(second, /href="https:\/\/wa\.me\/\d+\?text=[^"]+">QUIERO QUE ME ASESOREN<\/a>/);
+  assert.equal(second.slice(second.indexOf("</a>")), designSecond.slice(designSecond.indexOf("</a>")));
   const team = html => html.match(/<section [^>]*id="soluciones-digitales"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(team(preview));
   assert.match(team(preview), /UN EQUIPO DE ESPECIALISTAS/);
