@@ -1,4 +1,5 @@
-import { HomePage } from "../page";
+import "../home-service-directory.css";
+import { HomePage } from "../HomePage";
 import { WebShowcase } from "../../components/WebShowcase";
 import type { ReactNode } from "react";
 import HomeHero from "../../components/HomeHero";

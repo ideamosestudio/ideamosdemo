@@ -1,5 +1,5 @@
 import { WHATSAPP_URL } from "../../lib/whatsapp";
-import styles from "./home-test.module.css";
+import styles from "./home.module.css";
 import CircularIdentity from "../test2027/CircularIdentity";
 
 export default function LightDirectory() {
@@ -15,20 +15,20 @@ export default function LightDirectory() {
             <span className="mobile-only">QUIERO CONTACTARME</span>
           </a>
         </div>
-        <nav className="service-directory__services" aria-label="Servicios destacados">
+        <nav className="service-directory__services" aria-label="Explorar servicios de Ideamos">
           {[
             { path: "/diseno-web-autoadministrable/", title: "Diseño web", description: "Sitios profesionales que presentan tu empresa y facilitan las consultas." },
             { path: "/tiendas-online/", title: "Tiendas online", description: "Diseño y desarrollo de ecommerce para llevar tu negocio más lejos." },
             { path: "/posicionamiento-web/", title: "SEO y Google Ads", description: "Posicionamiento web para conectar con quienes buscan lo que ofrecés." },
             { path: "/marketing-digital/", title: "Marketing digital", description: "Estrategia, contenido y campañas con objetivos claros." },
-          ].map((service, index) => (
+          ].map((service) => (
             <a
               className="service-directory__item"
               href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${service.path}`}
               key={service.path}
             >
 
-              <span aria-hidden="true" className={styles.index}>0{index + 1}</span>
+              <span aria-hidden="true" className={styles.index} />
               <span className="service-directory__copy">
                 <span className="service-directory__title">{service.title}</span>
                 <span className="service-directory__detail">{service.description}</span>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import styles from "./home-test.module.css";
+import styles from "./home.module.css";
 
 export default function ServiceReveal() {
   useEffect(() => {

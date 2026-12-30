@@ -4,13 +4,12 @@ import test from 'node:test';
 
 test('mobile home uses the compact cover with its contact action and client logos', async () => {
   const html = await readFile(new URL('../out/index.html', import.meta.url), 'utf8');
-  const source = await readFile(new URL('../app/page.tsx', import.meta.url), 'utf8')
-    + await readFile(new URL('../components/HomeWebStatement.tsx', import.meta.url), 'utf8');
+  const source = await readFile(new URL('../components/HomeWebStatement.tsx', import.meta.url), 'utf8');
   const heroSource = await readFile(new URL('../components/HomeHero.tsx', import.meta.url), 'utf8');
   const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0];
   assert.ok(hero);
   assert.match(hero, /data-compact-mobile=""/);
-  assert.doesNotMatch(html, /id="web-sin-subtitulo|data-cylsa-tablet/);
+  assert.doesNotMatch(hero, /data-preview-video|data-cylsa-tablet/);
   assert.match(hero, /Diseño web y/);
   assert.match(hero, /tiendas online/);
   assert.match(hero, /para <span class="hero-title-accent">hacer crecer/);
@@ -23,19 +22,20 @@ test('mobile home uses the compact cover with its contact action and client logo
   assert.match(hero, /hero-clients"><div class="logo-track"/);
   assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1);
   assert.match(html.replace(/<!--[\s\S]*?-->/g, ''), /generar <br class="statement-title-desktop-break"/);
-  const heroStart = source.indexOf('<HomeHero />');
-  const serviceDirectory = source.indexOf('<section className="service-guide service-directory"');
-  const servicesGrid = source.indexOf('<LightGridFrame className="home-services-grid">');
-  assert.ok(heroStart !== -1 && heroStart < serviceDirectory);
-  assert.ok(serviceDirectory < servicesGrid, 'The service directory should be immediately after the hero');
-  assert.match(source, /service-directory__contact cta-glow secondary" href=\{WHATSAPP_URL\}/);
-  assert.match(source, /service-directory__contact\{[^}]*width:322px/);
-  assert.match(source, /QUIERO ASESORAMIENTO PARA MI PROYECTO/);
-  assert.match(source, /Desde Buenos Aires, acompañamos a empresas de Argentina/);
-  assert.match(source, /Diseño web y marketing digital para <span>tu empresa<\/span>/);
-  const directorySource = source.match(/<section className="service-guide service-directory"[\s\S]*?<\/section>/)?.[0];
-  assert.ok(directorySource);
-  assert.doesNotMatch(directorySource, /data-reveal|transitionDelay/);
-  assert.doesNotMatch(source, /data-service-(?:panel|step|progress|current)/);
-  assert.doesNotMatch(source, /service-directory__progress/);
+  const sections = html.match(/<section\b[^>]*>[\s\S]*?<\/section>/g);
+  assert.deepEqual(sections.slice(0, 7).map(section => section.match(/\bid="([^"]+)"/)?.[1]), [
+    'inicio', 'servicios-destacados', 'web-sin-subtitulo', 'tiendas',
+    'web-sin-subtitulo-2', 'google', 'portfolio',
+  ]);
+  const directory = sections[1];
+  assert.match(directory, /<a class="orange-cta" href="https:\/\/wa\.me\//);
+  assert.match(directory, /QUIERO ASESORAMIENTO PARA MI PROYECTO/);
+  assert.match(directory, /QUIERO CONTACTARME/);
+  assert.match(directory, /Desde Buenos Aires, acompañamos a empresas de Argentina/);
+  assert.match(directory, /Diseño web y marketing digital para <span>tu empresa<\/span>/);
+  assert.doesNotMatch(directory, /data-reveal|transitionDelay|data-service-(?:panel|step|progress|current)|service-directory__progress/);
+  for (const index of [1, 2, 4, 5]) assert.match(sections[index], /data-circular-identity/);
+  for (const index of [2, 4]) assert.match(sections[index], /cylsa-laptop-10500ms\.mp4/);
+  assert.match(sections[5], /01-Posicionamiento-Frontal\.webm/);
+  assert.equal((html.match(/id="google"/g) ?? []).length, 1);
 });

@@ -127,7 +127,7 @@ test("las guías comerciales son HTML indexable y enlazan recursos reales", asyn
 
 test("el directorio de servicios conserva enlaces y contenido en HTML sin scripts adicionales", async () => {
   const html = await readFile(new URL("index.html", out), "utf8");
-  const section = html.match(/<section class="service-guide service-directory"[\s\S]*?<\/section>/)?.[0];
+  const section = html.match(/<section class="service-guide service-directory\b[^"]*"[\s\S]*?<\/section>/)?.[0];
   assert.ok(section);
   assert.equal((section.match(/class="service-directory__item"/g) ?? []).length, 4);
   for (const path of ["diseno-web-autoadministrable", "tiendas-online", "posicionamiento-web", "marketing-digital"]) {
@@ -136,7 +136,9 @@ test("el directorio de servicios conserva enlaces y contenido en HTML sin script
   assert.match(section, /href="https:\/\/wa\.me\/5491168758285\?/);
   assert.match(section, /QUIERO ASESORAMIENTO PARA MI PROYECTO/);
   assert.match(section, /Diseño web/);
-  assert.doesNotMatch(section, /<script|<img|<video/);
+  assert.doesNotMatch(section, /<script|<video/);
+  assert.equal((section.match(/<img /g) ?? []).length, 1);
+  assert.match(section, /ideamos-symbol\.webp/);
 });
 
 test("las FAQ compactas mantienen contenido temático y contacto contextual", async () => {
@@ -215,19 +217,22 @@ test("la portada conserva las optimizaciones críticas de rendimiento", async ()
       assert.ok(!html.includes(`/media/${prefix}screen-${number}.png`));
     }
   }
-  assert.ok(html.includes("/media/screen-1.webp"));
+  assert.ok(html.includes("/media/shop-screen-1.webp"));
+  assert.match(html, /<video [^>]*poster="[^"]*cylsa-laptop-10500ms-poster.webp"[^>]*preload="none"/);
   assert.ok(html.includes('rel="preload" href="/fonts/Gilroy-ExtraBold.woff2"'));
   assert.ok(html.includes('rel="preload" href="/media/hero-poster.webp"'));
   assert.ok(html.includes('poster="/media/hero-poster.webp"'));
-  assert.ok(html.includes("/media/client-001.webp"));
+  assert.match(html, /<img src="\/logos\/track\/[^"]+\.webp"[^>]+loading="lazy"/);
   for (const image of html.match(/<img\b[^>]*>/g) ?? []) {
     assert.match(image, /\bwidth=/, image);
     assert.match(image, /\bheight=/, image);
   }
-  assert.ok(stylesheets.length <= 4, `La portada carga ${stylesheets.length} hojas de estilo`);
+  // Turbopack comparte fragmentos pequeños de identidad, videos y botones con las landings.
+  assert.ok(stylesheets.length <= 7, `La portada carga ${stylesheets.length} hojas de estilo`);
   const cssFiles = [...html.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map(match => match[1]);
-  let cssBytes = 0;
-  for (const file of cssFiles) cssBytes += (await stat(new URL(file.replace(/^\//, ""), out))).size;
+  const sizes = await Promise.all(cssFiles.map(async file => (await stat(new URL(file.replace(/^\//, ""), out))).size));
+  assert.ok(sizes.filter(size => size > 4096).length <= 4);
+  const cssBytes = sizes.reduce((sum, size) => sum + size, 0);
   assert.ok(cssBytes <= 256_000, `El CSS inicial ocupa ${cssBytes} bytes`);
 });
 
@@ -243,7 +248,7 @@ test("el contacto publica las redes oficiales con enlaces accesibles", async () 
 });
 
 test("el presupuesto de rendimiento evita regresiones pesadas", async () => {
-  const homeSource = await readFile(new URL("app/page.tsx", root), "utf8");
+  const homeSource = await readFile(new URL("app/_home/Home.tsx", root), "utf8");
   const rootLayout = await readFile(new URL("app/layout.tsx", root), "utf8");
   const packageJson = JSON.parse(await readFile(new URL("package.json", root), "utf8"));
   const videoLimits = {

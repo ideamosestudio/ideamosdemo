@@ -64,18 +64,27 @@ test("tiendatest intercala los proyectos de Diseño Web con la tienda y queda fu
   assert.doesNotMatch(sitemap, /tiendatest/);
 });
 
-test("la home de prueba existe, replica la home y permanece oculta", async () => {
-  const [home, clone, sitemap] = await Promise.all([
+test("la portada se indexa y las dos rutas de prueba permanecen fuera del índice", async () => {
+  const [home, clone, preview, sitemap] = await Promise.all([
     readFile(new URL("index.html", out), "utf8"),
     readFile(new URL("test/index.html", out), "utf8"),
+    readFile(new URL("hometest/index.html", out), "utf8"),
     readFile(new URL("sitemap.xml", out), "utf8"),
   ]);
 
+  assert.match(home, /<meta name="robots" content="index, follow"/);
+  assert.doesNotMatch(home, /<title>HOME TEST/);
+  assert.match(preview, /<meta name="robots" content="noindex, nofollow"/);
+  assert.match(preview, /<title>HOME TEST \| Ideamos<\/title>/);
+  assert.doesNotMatch(sitemap, /\/hometest\//);
+  assert.doesNotMatch(home, /href="[^"]*\/hometest\/?"/i);
+  assert.match(home, /<span id="web" class="statement-anchor"/);
+  assert.match(home, /<section class="statement white-section shared-section-bg" id="google"/);
+  assert.match(clone, /class="statement white-section shared-section-bg" id="web"/);
+  assert.match(clone, /class="google-scene white-section shared-section-bg" id="google"/);
   for (const marker of [
     'class="hero" id="inicio"',
-    'class="statement white-section shared-section-bg" id="web"',
     'class="ecommerce white-section shared-section-bg" id="tiendas"',
-    'class="google-scene white-section shared-section-bg" id="google"',
   ]) {
     assert.ok(home.includes(marker), `la home debe contener ${marker}`);
     assert.ok(clone.includes(marker), `el clon debe contener ${marker}`);
@@ -101,10 +110,10 @@ test("la home de prueba existe, replica la home y permanece oculta", async () =>
   assert.match(clone, /<b>Contactanos hoy y te asesoramos\.<\/b>/);
   assert.doesNotMatch(home, /Creamos sitios webs/);
   assert.match(home, /Diseño web y marketing digital para <span>tu empresa<\/span>/);
-  assert.match(home, /Creamos webs que <b>transmiten autoridad<\/b> y convierten visitas en consultas\./);
-  assert.match(home, /Más confianza\. Más consultas\. Más ventas<\/b>/);
-  assert.match(home, /Liderá Google/);
-  assert.match(home, /Convertimos tu web en una máquina de generar tráfico, leads y ventas/);
+  assert.match(home, /Webs que <b>transmiten autoridad<\/b> y convierten <b>visitas en consultas\.<\/b>/);
+  assert.match(home, /Tiendas que atrapan/);
+  assert.match(home, /QUIERO AGENDAR UNA LLAMADA/);
+  assert.match(home.replace(/<[^>]+>/g, ""), /Convertimos tu web en una máquina de generar tráfico, consultas y ventas/);
   assert.doesNotMatch(home, /Llegamos a <b>quienes ya buscan/);
   assert.doesNotMatch(sitemap, /\/test\//i);
   assert.doesNotMatch(home, /href="[^"]*\/test\/?"/i);

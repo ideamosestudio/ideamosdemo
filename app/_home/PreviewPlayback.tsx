@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
-import styles from "./home-test.module.css";
+import styles from "./home.module.css";
 
 const media = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media`;
 const cylsa = `${media}/test2027/cylsa-laptop-10500ms`;
