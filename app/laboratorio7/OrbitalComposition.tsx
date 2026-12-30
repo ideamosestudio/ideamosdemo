@@ -5,6 +5,7 @@ import type { Variant } from "../laboratorio6/scenes";
 import styles from "./laboratorio7.module.css";
 
 export type OrbitalCopy = {
+  action?: string;
   eyebrow: ReactNode;
   title: ReactNode;
   description: ReactNode;
@@ -34,7 +35,7 @@ export default function OrbitalComposition({ variant, index, stageRef, onMove, o
         <p className={styles.eyebrow}>{copy.eyebrow}</p>
         <Heading id={titleId}>{copy.title}</Heading>
         <p className={styles.description}>{copy.description}</p>
-        <a className={`site-cta site-cta-outline ${styles.cta}`} href={WHATSAPP_URL}>Quiero asesoramiento para mi proyecto</a>
+        <a className={`site-cta site-cta-outline ${styles.cta}`} href={WHATSAPP_URL}>{copy.action ?? "Quiero asesoramiento para mi proyecto"}</a>
       </div>
       <TechnologyStage variant={variant} index={index} stageRef={stageRef} onMove={onMove} onLeave={onLeave} className={styles.scene} eager={eager} />
     </div>

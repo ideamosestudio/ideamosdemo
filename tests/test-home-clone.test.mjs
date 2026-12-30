@@ -17,6 +17,14 @@ test("tiendatest incorpora los dos proyectos de Diseño Web antes de la tienda y
   assert.equal(projects(preview)?.length, 2);
   const [intro, second] = projects(preview);
   assert.equal(second, projects(design)[1]);
+  const team = html => html.match(/<section [^>]*id="soluciones-digitales"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(team(preview));
+  assert.match(team(preview), /UN EQUIPO DE ESPECIALISTAS/);
+  assert.match(team(preview), /Tecnología y diseño.*para que vendas más.*con tu tienda online/);
+  assert.match(team(preview), /QUIERO ASESORAMIENTO PARA MI TIENDA/);
+  assert.match(team(design), /INNOVACIÓN POR EXPERTOS/);
+  assert.match(content(preview), /id="web-sin-subtitulo"[\s\S]*id="soluciones-digitales"[\s\S]*id="web-sin-subtitulo-2"/);
+  assert.equal((content(preview).match(/id="soluciones-digitales"/g) ?? []).length, 1);
   assert.match(intro, /aria-label="Tiendas Online" data-circular-identity/);
   assert.match(intro, /Tiendas que atrapan.*a primera vista e.*invitan a comprar/);
   assert.match(intro, /<b>darle valor a tu marca y ayudarte a vender más\.<\/b>/);
@@ -31,7 +39,11 @@ test("tiendatest incorpora los dos proyectos de Diseño Web antes de la tienda y
   assert.doesNotMatch(content(preview), /shops-intro|Del catálogo|sunglasses\.webp/);
   assert.match(content(shop), /class="shops-intro /);
   assert.match(content(preview), /id="web-sin-subtitulo-2"[\s\S]*class="shops-ecommerce /);
-  assert.equal(content(preview).split('class="shops-ecommerce shops-grid-bg"')[1], content(shop).split('class="shops-ecommerce shops-grid-bg"')[1]);
+  assert.doesNotMatch(content(preview), /#ejemplos|id="ejemplos"|Tiendas online de nuestros clientes/);
+  assert.match(content(shop), /id="ejemplos"/);
+  assert.match(cover, /href="[^"]*\/portfolio\/"><span>Ver portfolio/);
+  assert.match(content(preview), /service-faq__contact site-cta site-cta-outline site-cta-outline-light/);
+  assert.equal(content(preview).split('id="preguntas-frecuentes"')[1], content(shop).split('id="preguntas-frecuentes"')[1]);
   assert.match(preview, /name="robots" content="noindex, nofollow"/);
   assert.match(preview, /rel="canonical" href="https:\/\/ideamos.com.ar\/tiendatest\/"/);
   assert.doesNotMatch(sitemap, /tiendatest/);

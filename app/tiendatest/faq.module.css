@@ -1,0 +1,78 @@
+:global(#site-root) .preview :global(.service-faq) {
+  --ink: #161619;
+  --line: #dedee2;
+  --accent: #b83e00;
+  background: #fff;
+  border-color: var(--line);
+  color: var(--ink);
+
+  & h2,
+  & :global(.service-faq__question),
+  & :global(.service-faq__resource-toggle) > summary {
+    color: var(--ink);
+  }
+
+  & :global(.service-faq__description),
+  & :global(.service-faq__answer) p {
+    color: #49494e;
+    font-size: 16px;
+  }
+
+  & :global(.service-faq__resources) nav > p {
+    color: #49494e;
+  }
+
+  & :global(.service-faq__eyebrow),
+  & :global(.service-faq__resources) a:hover,
+  & :global(.service-faq__resource-toggle) > summary:hover {
+    color: var(--accent);
+  }
+
+  & :global(.service-faq__item) {
+    background: #fff;
+    border-color: var(--line);
+  }
+
+  & :global(.service-faq__item):is(:hover, [open]) {
+    border-color: #f27031;
+  }
+
+  & :global(.service-faq__item)[open] {
+    background: #fffaf6;
+  }
+
+  & :global(.service-faq__toggle) {
+    background: #fff;
+    border-color: #c9c9cf;
+    color: var(--ink);
+  }
+
+  & :global(.service-faq__toggle)::before,
+  & :global(.service-faq__toggle)::after {
+    background: currentColor;
+  }
+
+  & :global(.service-faq__item)[open] :global(.service-faq__toggle) {
+    background: #ff6000;
+    border-color: #ff6000;
+  }
+
+  & :global(.service-faq__resource-toggle),
+  & :global(.service-faq__resources),
+  & :global(.service-faq__resources) nav + nav {
+    border-color: var(--line);
+  }
+
+  & :global(.service-faq__resources) {
+    background: #f8f8fa;
+  }
+
+  & :global(.service-faq__resources) a {
+    color: #303035;
+    border-color: var(--line);
+  }
+
+  & :is(a, summary):focus-visible {
+    outline-color: var(--accent);
+  }
+}

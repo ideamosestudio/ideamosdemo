@@ -31,14 +31,14 @@ const problems = [
   ["“Ya tengo una tienda, pero no convierte”", "Revisamos dónde se interrumpe la compra. Puede faltar una medida en la ficha, aparecer el costo de envío demasiado tarde o fallar un medio de pago."],
 ];
 
-function Actions() {
+function Actions({ preview }: { preview: boolean }) {
   return <div className="hero-actions internal-actions">
     <a className="cta-glow primary" href={WHATSAPP_URL}><span>Quiero una asesoría sin cargo</span></a>
-    <a className="cta-glow secondary" href="#ejemplos"><span>Ver tiendas y precios</span></a>
+    <a className="cta-glow secondary" href={preview ? asset("/portfolio/") : "#ejemplos"}><span>{preview ? "Ver portfolio" : "Ver tiendas y precios"}</span></a>
   </div>;
 }
 
-export default function ShopPage({ coverClassName = "", introReplacement, heroContent }: { coverClassName?: string; introReplacement?: ReactNode; heroContent?: ReactNode }) {
+export default function ShopPage({ coverClassName = "", introReplacement, heroContent, preview = false }: { preview?: boolean; coverClassName?: string; introReplacement?: ReactNode; heroContent?: ReactNode }) {
   useEffect(() => {
     const onScroll = () => document.documentElement.style.setProperty("--scroll", String(window.scrollY));
     onScroll();
@@ -59,7 +59,7 @@ export default function ShopPage({ coverClassName = "", introReplacement, heroCo
           <h1><span>Vendé con tu tienda.</span><span>Gestioná cada pedido</span></h1>
           <p className="hero-copy shop-hero-copy"><span className="hero-copy-line">Vendé online con pagos y envíos configurados.</span><span className="hero-copy-line">Actualizá precios y stock desde tu panel.</span></p>
         </>}
-        <Actions />
+        <Actions preview={preview} />
       </div>
     </section>
 
@@ -122,16 +122,16 @@ export default function ShopPage({ coverClassName = "", introReplacement, heroCo
           <p>{copy}</p>
         </article>)}
       </div>
-      <Actions />
+      <Actions preview={preview} />
     </section>
 
     <HomeTestimonials />
 
     <HomeAdvisorySection />
     </LightGridFrame>
-    <ServiceExamples kind="shop" />
+    {!preview && <ServiceExamples kind="shop" />}
 
-    <ServiceGuide service="shop" />
+    <ServiceGuide service="shop" light={preview} />
     <HomeClosingSections showAdvisory={false} darkGrid />
   </main>;
 }

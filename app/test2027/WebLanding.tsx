@@ -2,7 +2,7 @@ import { HomePage } from "../page";
 import { WebShowcase } from "../../components/WebShowcase";
 import type { ReactNode } from "react";
 import HomeHero from "../../components/HomeHero";
-import CompactOrbitalSection from "./CompactOrbitalSection";
+import TeamSection from "./TeamSection";
 import WebBenefits from "./WebBenefits";
 import SpecularButtons from "./SpecularButtons";
 import "./test2027-layout.css";
@@ -23,17 +23,6 @@ const heroCopy = {
   </>,
 };
 
-const teamCopy = {
-  eyebrow: <span>INNOVACIÓN POR EXPERTOS</span>,
-  title: <><span>Tecnología y diseño</span>{" "}<br />para que tu empresa{" "}<br />llegue más lejos</>,
-  description: <>
-    <b>Ideamos es un estudio con más de 10 años</b> de historia{" "}<br className="desktop-only" />
-    y <b>miles de proyectos</b> para <b>clientes de todo el mundo.</b>{" "}<br className="desktop-only" />
-    Nuestro equipo combina <b>diseño, desarrollo y marketing</b>{" "}<br className="desktop-only" />
-    para que <b>más personas te encuentren y te elijan.</b>
-  </>,
-};
-
 export default function WebLanding({ footerResources, navigationCover = false }: { navigationCover?: boolean; footerResources?: ReactNode }) {
   return <>
     <SpecularButtons />
@@ -41,7 +30,7 @@ export default function WebLanding({ footerResources, navigationCover = false }:
       hero={<HomeHero copy={heroCopy} />}
       afterHero={<WebShowcase />}
       showGoogle={false}
-      previewModule={<CompactOrbitalSection copy={teamCopy} mobileOrbit />}
+      previewModule={<TeamSection />}
       shopModule={<WebBenefits />}
       previewClassName={navigationCover ? "test2027-specular web-cover" : "test2027-specular"}
       footerResources={footerResources}

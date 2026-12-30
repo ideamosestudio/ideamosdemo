@@ -7,7 +7,7 @@ import { WHATSAPP_URL } from "../lib/whatsapp";
 const href = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
 // Visible, server-rendered answers: no hidden keyword blocks or extra animation dependencies.
-export default function ServiceGuide({ service, topics }: { service: ServiceGuideKey; topics?: React.ReactNode }) {
+export default function ServiceGuide({ service, topics, light = false }: { light?: boolean; service: ServiceGuideKey; topics?: React.ReactNode }) {
   const guide = serviceGuides[service];
   const faq = {
     "@context": "https://schema.org",
@@ -31,7 +31,7 @@ export default function ServiceGuide({ service, topics }: { service: ServiceGuid
           {topics}
           <div className="service-faq__help">
             {service !== "shop" && <p>¿Tenés otra pregunta?</p>}
-            <a className={`service-faq__contact site-cta site-cta-outline${service === "industrial" ? " site-cta-outline-light" : ""}`} href={service === "web" ? WHATSAPP_URL : href("/contacto/")}>{service === "web" ? "Chateá con un experto" : service === "shop" ? "Agendá una charla" : "Hablemos"}</a>
+            <a className={`service-faq__contact site-cta site-cta-outline${light || service === "industrial" ? " site-cta-outline-light" : ""}`} href={service === "web" ? WHATSAPP_URL : href("/contacto/")}>{service === "web" ? "Chateá con un experto" : service === "shop" ? "Agendá una charla" : "Hablemos"}</a>
           </div>
         </header>
         <div className="service-faq__questions" id="preguntas-frecuentes">
