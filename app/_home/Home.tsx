@@ -69,7 +69,7 @@ export default function Home() {
               webLines={[
                 <><b>Atraemos personas con decisión de compra</b> que buscan lo que ofrecés.</>,
                 <>Combinamos <b>SEO y Google Ads</b> para darte <b>visibilidad y mejores resultados.</b></>,
-                <b key="contact">Hablemos de tu negocio y armemos una estrategia para crecer.</b>,
+                <b key="contact">Agendá una llamada y charlemos sobre cómo hacer crecer tu negocio.</b>,
               ]}
               webAction={
                 <a className="orange-cta" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola Ideamos, quisiera agendar una llamada para recibir asesoramiento sobre posicionamiento en Google.")}`}>

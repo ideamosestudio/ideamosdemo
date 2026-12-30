@@ -14,13 +14,13 @@ test('la portada presenta las líneas editoriales de Web, Tiendas y Google', asy
   assert.deepEqual(lines[2], [
     'Atraemos personas con decisión de compra que buscan lo que ofrecés.',
     'Combinamos SEO y Google Ads para darte visibilidad y mejores resultados.',
-    'Hablemos de tu negocio y armemos una estrategia para crecer.',
+    'Agendá una llamada y charlemos sobre cómo hacer crecer tu negocio.',
   ]);
   assert.deepEqual([...blocks[2][1].matchAll(/<b>(.*?)<\/b>/g)].map(match => match[1]), [
     'Atraemos personas con decisión de compra',
     'SEO y Google Ads',
     'visibilidad y mejores resultados.',
-    'Hablemos de tu negocio y armemos una estrategia para crecer.',
+    'Agendá una llamada y charlemos sobre cómo hacer crecer tu negocio.',
   ]);
 });
 
