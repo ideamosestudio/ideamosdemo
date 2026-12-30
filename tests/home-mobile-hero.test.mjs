@@ -36,6 +36,8 @@ test('mobile home uses the compact cover with its contact action and client logo
   assert.doesNotMatch(directory, /data-reveal|transitionDelay|data-service-(?:panel|step|progress|current)|service-directory__progress/);
   for (const index of [1, 2, 4, 5]) assert.match(sections[index], /data-circular-identity/);
   for (const index of [2, 4]) assert.match(sections[index], /cylsa-laptop-10500ms\.mp4/);
+  assert.match(sections[5], /aria-label="SEO · GOOGLE ADS" data-circular-identity/);
+  assert.match(sections[5].replace(/<[^>]+>/g, ''), /SEO\*GOOGLE ADS\*/);
   assert.match(sections[5], /01-Posicionamiento-Frontal\.webm/);
   assert.equal((html.match(/id="google"/g) ?? []).length, 1);
 });

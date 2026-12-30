@@ -9,7 +9,8 @@ const symbol = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media/laboratorio4/id
 
 // Circular Text from React Bits, adapted to the site's visibility policy.
 export default function CircularIdentity({ label = "Ideamos Estudio" }: { label?: string }) {
-  const text = label.toUpperCase().replaceAll(" ", "*") + "*";
+  const separator = label.includes(" · ") ? " · " : " ";
+  const text = label.toUpperCase().replaceAll(separator, "*") + "*";
   const root = useRef<HTMLDivElement>(null);
   const tilt = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
