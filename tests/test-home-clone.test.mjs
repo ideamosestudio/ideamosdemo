@@ -64,18 +64,16 @@ test("tiendatest intercala los proyectos de Diseño Web con la tienda y queda fu
   assert.doesNotMatch(sitemap, /tiendatest/);
 });
 
-test("la portada se indexa y las dos rutas de prueba permanecen fuera del índice", async () => {
-  const [home, clone, preview, sitemap] = await Promise.all([
+test("la portada se indexa, /test/ sigue oculta y /hometest/ ya no se publica", async () => {
+  const [home, clone, sitemap] = await Promise.all([
     readFile(new URL("index.html", out), "utf8"),
     readFile(new URL("test/index.html", out), "utf8"),
-    readFile(new URL("hometest/index.html", out), "utf8"),
     readFile(new URL("sitemap.xml", out), "utf8"),
   ]);
 
   assert.match(home, /<meta name="robots" content="index, follow"/);
   assert.doesNotMatch(home, /<title>HOME TEST/);
-  assert.match(preview, /<meta name="robots" content="noindex, nofollow"/);
-  assert.match(preview, /<title>HOME TEST \| Ideamos<\/title>/);
+  await assert.rejects(readFile(new URL("hometest/index.html", out)), { code: "ENOENT" });
   assert.doesNotMatch(sitemap, /\/hometest\//);
   assert.doesNotMatch(home, /href="[^"]*\/hometest\/?"/i);
   assert.match(home, /<span id="web" class="statement-anchor"/);
