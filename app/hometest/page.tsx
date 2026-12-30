@@ -3,11 +3,11 @@ import HomeHero from "../../components/HomeHero";
 import { HomeWebStatement } from "../../components/HomeWebStatement";
 import LightGridFrame from "../../components/LightGridFrame";
 import CircularIdentity from "../test2027/CircularIdentity";
-import CylsaTablet from "../test2027/CylsaTablet";
+import { CylsaPreview, GoogleVideo, PreviewPlayback } from "./PreviewPlayback";
 import "../home-web-intro.css";
 import { WHATSAPP_NUMBER, WHATSAPP_URL } from "../../lib/whatsapp";
-import GoogleVideo from "./GoogleVideo";
 import LightDirectory from "./LightDirectory";
+import Ecommerce from "./Ecommerce";
 import { HomePage } from "../page";
 import SpecularButtons from "../test2027/SpecularButtons";
 import ServiceReveal from "./ServiceReveal";
@@ -23,17 +23,20 @@ export default function HomeTest() {
     <>
       <SpecularButtons />
       <HomePage
+        showDirectory={false}
         showGoogle={false}
+        shopModule={false}
         previewClassName={styles.preview}
         hero={<HomeHero compactMobile />}
         afterHero={<>
           <LightDirectory />
-          <LightGridFrame className="home-services-grid home-web-intro">
+          <Ecommerce />
+          <LightGridFrame className={`home-services-grid home-web-intro home-web-dark ${styles.web}`}>
             <HomeWebStatement
               id="web-sin-subtitulo"
               webComparison
               webEyebrow={<CircularIdentity />}
-              webPreview={<CylsaTablet laptop project="cylsa" />}
+              webPreview={<CylsaPreview />}
               webLines={[
                 <>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas.</b></>,
                 <><b>Diseño y contenido</b> trabajan juntos <b>para potenciar tu negocio.</b></>,
@@ -46,7 +49,7 @@ export default function HomeTest() {
               id="web-sin-subtitulo-2"
               webComparison
               webEyebrow={<CircularIdentity label="Tiendas Online" />}
-              webPreview={<CylsaTablet laptop project="cylsa" />}
+              webPreview={<CylsaPreview />}
               webHeading={<>
                 <span>Tiendas que atrapan</span>{" "}
                 <em>a primera vista e{" "}<br /><b>invitan a comprar</b></em>
@@ -86,6 +89,7 @@ export default function HomeTest() {
         </>}
       />
       <ServiceReveal />
+      <PreviewPlayback />
     </>
   );
 }

@@ -1,3 +1,11 @@
+.preview > :global(.home-services-grid):has(> :global(.light-grid-frame__border):only-child) {
+  display: none;
+}
+
+:global(#site-root) .preview .web:global(.home-web-dark) {
+  background: #000;
+}
+
 .preview :global(.service-directory__inner) {
   align-items: center;
 }
@@ -8,7 +16,17 @@
   border-color: #e2e2e2;
 }
 
-:global(#site-root) .light :global(.service-directory__eyebrow),
+.light [data-circular-identity] {
+  margin-inline: 0;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: visible;
+}
+
 :global(#site-root) .light h2 span {
   color: #d64a00;
 }
@@ -122,7 +140,7 @@
 @media (min-width: 981px) {
   .video {
     grid-column: 2;
-    grid-row: 2 / 4;
+    grid-row: 1 / 5;
   }
 
   :global(#site-root) .preview .google :global(#google) h2 {
