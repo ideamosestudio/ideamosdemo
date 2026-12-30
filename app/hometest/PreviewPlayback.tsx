@@ -19,7 +19,7 @@ export function CylsaPreview() {
 
 export function GoogleVideo() {
   return (
-    <video data-preview-video className={styles.video} src={`${media}/posicionamiento-google.webm`}
+    <video data-preview-video className={styles.video} src={`${media}/hometest/01-Posicionamiento.webm`}
       width="1280" height="720" muted loop playsInline preload="metadata"
       aria-label="Ejemplo de una búsqueda en Google" />
   );
