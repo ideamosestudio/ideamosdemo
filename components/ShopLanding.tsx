@@ -1,3 +1,4 @@
+import "../app/navigation-desktop.css";
 import ShopPage from "./ShopPage";
 import type { ReactNode } from "react";
 import PageStructuredData from "./PageStructuredData";

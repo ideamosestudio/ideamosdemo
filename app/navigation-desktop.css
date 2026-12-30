@@ -1,0 +1,41 @@
+/* The main navigation covers share Tienda Test's desktop geometry. */
+@media (min-width: 960px) {
+  :is(main.shops-page.navigation-page, main.web-cover, main[data-service=marketing], main[data-service=posicionamiento]) {
+    --compact-cover-height: max(760px, 100svh);
+    --compact-cover-header: 76px;
+  }
+
+  #site-root main.shops-page.navigation-page .navigation-hero .hero-actions {
+    margin-top: 28px !important;
+  }
+
+  main.web-cover > .hero {
+    min-height: var(--compact-cover-height) !important;
+  }
+
+  @layer ideamos-navigation-desktop {
+    #site-root main.web-cover > .hero h1 {
+      font-size: min(6.8vw, 64.8px) !important;
+      margin-block: 26px 24px !important;
+    }
+
+    #site-root main.shops-page.navigation-page .navigation-hero .hero-copy {
+      flex-direction: column !important;
+    }
+
+    main:is(.web-cover, .shops-page.navigation-page) > .hero h1 > :is(span, em) {
+      padding-inline: 0.1em !important;
+    }
+  }
+}
+
+@media (min-width: 1401px) {
+  /* Balance the extra client logo row below the actions. */
+  #site-root main.web-cover > .hero .hero-center {
+    padding-top: 144px !important;
+  }
+
+  :is(main.shops-page.navigation-page, main.web-cover, main[data-service=marketing], main[data-service=posicionamiento]) {
+    --compact-cover-bottom: 144px;
+  }
+}

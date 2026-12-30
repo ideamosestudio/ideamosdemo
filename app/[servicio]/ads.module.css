@@ -907,6 +907,20 @@
 }
 
 @layer ideamos-compact-cover {
+  @media (min-width: 960px) {
+    .page:is([data-service=marketing],[data-service=posicionamiento]) .hero .layout {
+      min-height: var(--compact-cover-height) !important;
+      padding-block: calc(var(--compact-cover-header) + var(--compact-cover-top)) var(--compact-cover-bottom) !important;
+    }
+
+    :global(#site-root) .page:is([data-service=marketing],[data-service=posicionamiento]) .hero h1 {
+      font-size: min(4.6vw, 64.8px) !important;
+    }
+
+    .page:is([data-service=marketing],[data-service=posicionamiento]) .hero .actions {
+      margin-top: 28px !important;
+    }
+  }
   @media (min-width: 961px) {
     .page:is([data-service=ads],[data-service=seo]) .hero .layout {
       min-height: var(--compact-cover-height) !important;

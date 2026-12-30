@@ -1,3 +1,4 @@
+import "../navigation-desktop.css";
 import PageStructuredData from "../../components/PageStructuredData";
 import { ServiceResources } from "../../components/ServiceGuide";
 import { createPageMetadata } from "../../lib/seo";
@@ -20,6 +21,6 @@ export default function Page() {
       path={path}
       serviceType="Diseño y desarrollo web"
     />
-    <WebLanding footerResources={<ServiceResources service="web" />} />
+    <WebLanding navigationCover footerResources={<ServiceResources service="web" />} />
   </>;
 }

@@ -34,7 +34,7 @@ const teamCopy = {
   </>,
 };
 
-export default function WebLanding({ footerResources }: { footerResources?: ReactNode }) {
+export default function WebLanding({ footerResources, navigationCover = false }: { navigationCover?: boolean; footerResources?: ReactNode }) {
   return <>
     <SpecularButtons />
     <HomePage
@@ -43,7 +43,7 @@ export default function WebLanding({ footerResources }: { footerResources?: Reac
       showGoogle={false}
       previewModule={<CompactOrbitalSection copy={teamCopy} mobileOrbit />}
       shopModule={<WebBenefits />}
-      previewClassName="test2027-specular"
+      previewClassName={navigationCover ? "test2027-specular web-cover" : "test2027-specular"}
       footerResources={footerResources}
     />
   </>;
