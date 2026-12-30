@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import "../home-service-directory.css";
+import PortfolioDriftWall from "../../components/PortfolioDriftWall";
 import ShopLanding from "../../components/ShopLanding";
 import { HomeModuleRules } from "../../components/HomeWebStatement";
 import { WebShowcase } from "../../components/WebShowcase";
 import { createPageMetadata } from "../../lib/seo";
 import TeamSection from "../test2027/TeamSection";
 import "../test2027/test2027-layout.css";
+import "./projects.css";
 import faq from "./faq.module.css";
 import styles from "./hero.module.css";
 
@@ -20,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export default function TiendaTest() {
-  return <ShopLanding path={path} previewClass={faq.preview} heroContent={<>
+  return <ShopLanding path={path} previewClass={faq.preview} beforeTestimonials={<div className="home-page"><PortfolioDriftWall /></div>} heroContent={<>
     <p className="availability"><i/> ESPECIALISTAS EN ECOMMERCE</p>
     <h1 className={styles.title}>
       <span>Hacemos que tu tienda online</span>{" "}

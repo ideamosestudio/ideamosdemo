@@ -41,7 +41,9 @@ test("tiendatest incorpora los dos proyectos de Diseño Web antes de la tienda y
   assert.match(content(preview), /id="web-sin-subtitulo-2"[\s\S]*class="shops-ecommerce /);
   assert.doesNotMatch(content(preview), /#ejemplos|id="ejemplos"|Tiendas online de nuestros clientes/);
   assert.match(content(shop), /id="ejemplos"/);
-  assert.match(cover, /href="[^"]*\/portfolio\/"><span>Ver portfolio/);
+  assert.match(cover, /href="#portfolio"><span>Ver portfolio/);
+  assert.match(content(preview), /id="portfolio"[\s\S]*Proyectos que hablan por nosotros[\s\S]*class="home-testimonials"/);
+  assert.doesNotMatch(content(shop), /id="portfolio-title"/);
   assert.match(content(preview), /service-faq__contact site-cta site-cta-outline site-cta-outline-light/);
   assert.equal(content(preview).split('id="preguntas-frecuentes"')[1], content(shop).split('id="preguntas-frecuentes"')[1]);
   assert.match(preview, /name="robots" content="noindex, nofollow"/);

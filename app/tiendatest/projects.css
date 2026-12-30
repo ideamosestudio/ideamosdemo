@@ -1,0 +1,5 @@
+@media (max-width: 700px) {
+  #site-root .shops-page .home-page .pdw-heading {
+    padding-inline: 30px;
+  }
+}

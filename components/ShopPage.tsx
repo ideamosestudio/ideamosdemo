@@ -34,11 +34,11 @@ const problems = [
 function Actions({ preview }: { preview: boolean }) {
   return <div className="hero-actions internal-actions">
     <a className="cta-glow primary" href={WHATSAPP_URL}><span>Quiero una asesoría sin cargo</span></a>
-    <a className="cta-glow secondary" href={preview ? asset("/portfolio/") : "#ejemplos"}><span>{preview ? "Ver portfolio" : "Ver tiendas y precios"}</span></a>
+    <a className="cta-glow secondary" href={preview ? "#portfolio" : "#ejemplos"}><span>{preview ? "Ver portfolio" : "Ver tiendas y precios"}</span></a>
   </div>;
 }
 
-export default function ShopPage({ coverClassName = "", introReplacement, heroContent, preview = false }: { preview?: boolean; coverClassName?: string; introReplacement?: ReactNode; heroContent?: ReactNode }) {
+export default function ShopPage({ coverClassName = "", introReplacement, heroContent, preview = false, beforeTestimonials }: { beforeTestimonials?: ReactNode; preview?: boolean; coverClassName?: string; introReplacement?: ReactNode; heroContent?: ReactNode }) {
   useEffect(() => {
     const onScroll = () => document.documentElement.style.setProperty("--scroll", String(window.scrollY));
     onScroll();
@@ -125,6 +125,7 @@ export default function ShopPage({ coverClassName = "", introReplacement, heroCo
       <Actions preview={preview} />
     </section>
 
+    {beforeTestimonials}
     <HomeTestimonials />
 
     <HomeAdvisorySection />
