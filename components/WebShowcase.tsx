@@ -13,7 +13,7 @@ export function WebShowcase({ shop = false }: { shop?: boolean }) {
       <HomeWebStatement
         webComparison
         id="web-sin-subtitulo"
-        webEyebrow={<CircularIdentity label={shop ? "Tiendas Online" : undefined} />}
+        webEyebrow={shop ? <span className="shop-design-eyebrow">TIENDAS ONLINE</span> : <CircularIdentity />}
         webPreview={<CylsaTablet laptop project="supercoffee" />}
         webAction={shop ? <a className="orange-cta" href={WHATSAPP_URL}>QUIERO QUE ME ASESOREN</a> : undefined}
         webHeading={shop ? <>
@@ -35,19 +35,25 @@ export function WebShowcase({ shop = false }: { shop?: boolean }) {
   </>;
 }
 
-export function CylsaShowcase() {
+export function CylsaShowcase({ shop = false }: { shop?: boolean }) {
   return (
     <LightGridFrame className="home-services-grid home-web-intro home-web-dark">
       <HomeWebStatement
         webComparison
         id="web-sin-subtitulo-2"
-        webEyebrow={<CircularIdentity />}
+        webEyebrow={shop ? <span className="shop-design-eyebrow">EL VALOR DEL DISEÑO</span> : <CircularIdentity />}
         webPreview={<CylsaTablet laptop />}
-        webHeading={<>
+        webHeading={shop ? <>
+          <span>El mismo producto.</span>{" "}
+          <em>El mismo precio.{" "}<br /><b>¿A quién le comprás?</b></em>
+        </> : <>
           <span>Tu próximo cliente</span>{" "}
           <em>empieza a elegirte{" "}<br className="statement-title-desktop-break" /><b>antes de hablar con vos</b></em>
         </>}
-        webLines={[<>
+        webLines={[shop ? <>
+          Cuando dos tiendas ofrecen lo mismo, <b>la confianza puede definir la venta.</b>{" "}
+          Diseñamos la tuya para que incluso quien recién conoce tu marca se sienta seguro al hacer su primera compra.
+        </> : <>
           Pensá en el tipo de trabajo que <b>te gustaría hacer más seguido.</b>{" "}
           Lo ponemos en primer plano en tu web para que te contacten más personas que buscan <b>lo que mejor sabés hacer.</b>{" "}
           <b>Contactanos y charlemos.</b>

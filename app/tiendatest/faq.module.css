@@ -4,6 +4,7 @@
   --accent: #b83e00;
   background: #fff !important;
   border-color: var(--line);
+  border-bottom: 1px solid #393b40;
   color: var(--ink);
 
   & :global(.service-faq__intro) {

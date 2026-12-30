@@ -16,7 +16,14 @@ test("tiendatest intercala los proyectos de Diseño Web con la tienda y queda fu
   const projects = html => html.match(/<section class="statement [^>]+>[\s\S]*?<\/section>/g);
   assert.equal(projects(preview)?.length, 2);
   const [intro, second] = projects(preview);
-  assert.equal(second, projects(design)[1]);
+  const designSecond = projects(design)[1];
+  assert.match(designSecond, /Tu próximo cliente/);
+  assert.match(second, /EL VALOR DEL DISEÑO/);
+  assert.doesNotMatch(second, /data-circular-identity/);
+  assert.match(second, /El mismo producto\..*El mismo precio\..*¿A quién le comprás\?/);
+  assert.match(second, /<b>la confianza puede definir la venta\.<\/b>/);
+  assert.match(second, /data-cylsa-tablet/);
+  assert.equal(second.slice(second.indexOf("<a ")), designSecond.slice(designSecond.indexOf("<a ")));
   const team = html => html.match(/<section [^>]*id="soluciones-digitales"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(team(preview));
   assert.match(team(preview), /UN EQUIPO DE ESPECIALISTAS/);
@@ -25,7 +32,8 @@ test("tiendatest intercala los proyectos de Diseño Web con la tienda y queda fu
   assert.match(team(design), /INNOVACIÓN POR EXPERTOS/);
   assert.match(content(preview), /id="web-sin-subtitulo"[\s\S]*id="soluciones-digitales"[\s\S]*id="web-sin-subtitulo-2"/);
   assert.equal((content(preview).match(/id="soluciones-digitales"/g) ?? []).length, 1);
-  assert.match(intro, /aria-label="Tiendas Online" data-circular-identity/);
+  assert.match(intro, /TIENDAS ONLINE/);
+  assert.doesNotMatch(intro, /data-circular-identity/);
   assert.match(intro, /Tiendas que atrapan.*a primera vista e.*invitan a comprar/);
   assert.match(intro, /<b>darle valor a tu marca y ayudarte a vender más\.<\/b>/);
   assert.match(intro, /href="https:\/\/wa\.me\/[^"]+">QUIERO QUE ME ASESOREN<\/a>/);

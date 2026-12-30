@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function TiendaTest() {
   return <ShopLanding path={path} previewClass={faq.preview}
-    afterEcommerce={<div className="home-page"><CylsaShowcase /></div>}
+    afterEcommerce={<div className="home-page"><CylsaShowcase shop /></div>}
     beforeTestimonials={<div className="home-page"><PortfolioDriftWall /></div>}
     heroContent={<>
       <p className="availability"><i/> ESPECIALISTAS EN ECOMMERCE</p>

@@ -4,6 +4,57 @@
   }
 }
 
+/* Match the cover label and keep the alignment of each section heading. */
+@layer ideamos-navigation-desktop {
+  #site-root .shops-page:has(#soluciones-tienda) {
+    --shop-label-size: 13px;
+    --shop-label-spacing: .42em;
+
+    @media (max-width: 700px) {
+      --shop-label-size: min(3.1vw, 13px);
+      --shop-label-spacing: min(.75vw, 4px);
+    }
+
+    & :is(.shop-design-eyebrow, p:has(+ h2)) {
+      display: block !important;
+      width: 100%;
+      padding: 0 !important;
+      color: #525968 !important;
+      font: 700 var(--shop-label-size)/1.5 "Poppins", Arial, sans-serif !important;
+      letter-spacing: var(--shop-label-spacing) !important;
+
+      &::before {
+        content: "" !important;
+        display: inline-block !important;
+        position: static !important;
+        vertical-align: middle;
+        width: 7px !important;
+        height: 7px !important;
+        margin: 0 10px 2px 0 !important;
+        border-radius: 50%;
+        background: #ff5a00 !important;
+        box-shadow: 0 0 16px #ff5a00;
+      }
+    }
+
+    & :is(#soluciones-digitales, .home-web-dark, .pdw-section, .editorial-footer) :is(.shop-design-eyebrow, p:has(+ h2)) {
+      color: #aab0bc !important;
+    }
+
+    & .shop-design-eyebrow {
+      margin-bottom: 26px;
+    }
+
+    & .service-faq__intro {
+      container-type: inline-size;
+    }
+
+    & .service-faq__eyebrow {
+      letter-spacing: min(var(--shop-label-spacing), calc((100cqi - 18px - 13em) / 20)) !important;
+    }
+  }
+}
+
 #site-root #soluciones-tienda {
   background: #fff !important;
   color: #161619;
@@ -15,10 +66,6 @@
 
 #site-root #soluciones-tienda :is(.shops-benefits-lead, article p) {
   color: #424248 !important;
-}
-
-#site-root #soluciones-tienda .service-heading > p {
-  color: #bc4100 !important;
 }
 
 #site-root #soluciones-tienda article {
