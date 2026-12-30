@@ -29,8 +29,6 @@ export default function HomeTest() {
         previewClassName={styles.preview}
         hero={<HomeHero compactMobile />}
         afterHero={<>
-          <LightDirectory />
-          <Ecommerce />
           <LightGridFrame className={`home-services-grid home-web-intro home-web-dark ${styles.web}`}>
             <HomeWebStatement
               id="web-sin-subtitulo"
@@ -44,6 +42,8 @@ export default function HomeTest() {
               ]}
             />
           </LightGridFrame>
+          <Ecommerce />
+          <LightDirectory />
           <LightGridFrame className="home-services-grid home-web-intro home-web-dark">
             <HomeWebStatement
               id="web-sin-subtitulo-2"
