@@ -15,7 +15,13 @@ test("tiendatest incorpora los dos proyectos de Diseño Web antes de la tienda y
   assert.ok(content(preview));
   const projects = html => html.match(/<section class="statement [^>]+>[\s\S]*?<\/section>/g);
   assert.equal(projects(preview)?.length, 2);
-  assert.deepEqual(projects(preview), projects(design));
+  const [intro, second] = projects(preview);
+  assert.equal(second, projects(design)[1]);
+  assert.match(intro, /aria-label="Tiendas Online" data-circular-identity/);
+  assert.match(intro, /Tiendas que atrapan.*a primera vista e.*invitan a comprar/);
+  assert.match(intro, /<b>darle valor a tu marca y ayudarte a vender más\.<\/b>/);
+  assert.match(intro, /href="https:\/\/wa\.me\/[^"]+">QUIERO QUE ME ASESOREN<\/a>/);
+  assert.doesNotMatch(design, /Tiendas que atrapan/);
   assert.doesNotMatch(content(shop), /data-cylsa-tablet/);
   const [cover, sections] = content(preview).split('</section>', 2);
   assert.match(cover, /id="inicio"/);

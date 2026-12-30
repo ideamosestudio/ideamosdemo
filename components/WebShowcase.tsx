@@ -3,18 +3,28 @@ import CylsaTablet from "../app/test2027/CylsaTablet";
 import { HomeWebStatement } from "./HomeWebStatement";
 import LightGridFrame from "./LightGridFrame";
 import "../app/home-web-intro.css";
+import { WHATSAPP_URL } from "../lib/whatsapp";
 
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
-export function WebShowcase() {
+export function WebShowcase({ shop = false }: { shop?: boolean }) {
   return <>
     <LightGridFrame className="home-services-grid home-web-intro">
       <HomeWebStatement
         webComparison
         id="web-sin-subtitulo"
-        webEyebrow={<CircularIdentity />}
+        webEyebrow={<CircularIdentity label={shop ? "Tiendas Online" : undefined} />}
         webPreview={<CylsaTablet laptop project="supercoffee" />}
-        webLines={[
+        webAction={shop ? <a className="orange-cta" href={WHATSAPP_URL}>QUIERO QUE ME ASESOREN</a> : undefined}
+        webHeading={shop ? <>
+          <span>Tiendas que atrapan</span>{" "}
+          <em>a primera vista e{" "}<br /><b>invitan a comprar</b></em>
+        </> : undefined}
+        webLines={shop ? [
+          "Somos especialistas en tiendas premium que impactan.",
+          "Cada detalle está pensado para destacar tus productos,",
+          <b key="benefit">darle valor a tu marca y ayudarte a vender más.</b>,
+        ] : [
           <>Webs que <b>transmiten autoridad</b> y convierten <b>visitas en consultas.</b></>,
           <><b>Diseño y contenido</b> trabajan juntos <b>para potenciar tu negocio.</b></>,
           <><b>Contactanos hoy mismo</b> y <b>charlemos de tu proyecto.</b></>,

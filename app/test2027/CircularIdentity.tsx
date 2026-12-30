@@ -4,12 +4,12 @@ import { useEffect, useRef } from "react";
 import { observeVisibleActivity } from "../../lib/visible-activity";
 import styles from "./circular-identity.module.css";
 
-const text = "IDEAMOS*ESTUDIO*";
 const cruiseSpeed = 360 / 20;
 const symbol = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media/laboratorio4/ideamos-symbol.webp`;
 
 // Circular Text from React Bits, adapted to the site's visibility policy.
-export default function CircularIdentity() {
+export default function CircularIdentity({ label = "Ideamos Estudio" }: { label?: string }) {
+  const text = label.toUpperCase().replaceAll(" ", "*") + "*";
   const root = useRef<HTMLDivElement>(null);
   const tilt = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
@@ -127,7 +127,7 @@ export default function CircularIdentity() {
     };
   }, []);
 
-  return <div ref={root} className={styles.badge} role="img" aria-label="Ideamos Estudio" data-circular-identity>
+  return <div ref={root} className={styles.badge} role="img" aria-label={label} data-circular-identity>
     <div className={styles.tilt} ref={tilt} aria-hidden="true">
       <div className={styles.ring} ref={ring}>
         {Array.from(text, (letter, index) => <span key={index} className={`${styles.letter}${letter === "*" ? ` ${styles.separator}` : ""}`} style={{ transform: `rotate(${index * 360 / text.length}deg)` }}>{letter}</span>)}

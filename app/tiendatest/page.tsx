@@ -30,7 +30,7 @@ export default function TiendaTest() {
   </>} introReplacement={
     <div className="home-page">
       <HomeModuleRules />
-      <WebShowcase />
+      <WebShowcase shop />
     </div>
   } />;
 }
