@@ -9,18 +9,17 @@ test('la portada presenta las líneas editoriales de Web, Tiendas y Google', asy
     [...block.matchAll(/<span class="module-base-copy__line">(.*?)<\/span>/g)]
       .map(([, line]) => line.replace(/<[^>]+>/g, ''))
   );
-  assert.deepEqual(lines.map(group => group.length), [3, 3, 4]);
+  assert.deepEqual(lines.map(group => group.length), [3, 3, 3]);
   assert.ok(lines.flat().every(line => line.length > 0 && line.length <= 80));
   assert.deepEqual(lines[2], [
     'Atraemos personas con decisión de compra que buscan lo que ofrecés.',
     'Combinamos SEO y Google Ads para darte visibilidad y mejores resultados.',
-    'Medimos llamadas y mensajes para invertir donde realmente rinde.',
     'Hablemos de tu negocio y armemos una estrategia para crecer.',
   ]);
   assert.deepEqual([...blocks[2][1].matchAll(/<b>(.*?)<\/b>/g)].map(match => match[1]), [
     'Atraemos personas con decisión de compra',
+    'SEO y Google Ads',
     'visibilidad y mejores resultados.',
-    'invertir donde realmente rinde.',
     'Hablemos de tu negocio y armemos una estrategia para crecer.',
   ]);
 });

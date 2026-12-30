@@ -68,8 +68,7 @@ export default function Home() {
               </>}
               webLines={[
                 <><b>Atraemos personas con decisión de compra</b> que buscan lo que ofrecés.</>,
-                <>Combinamos SEO y Google Ads para darte <b>visibilidad y mejores resultados.</b></>,
-                <>Medimos llamadas y mensajes para <b>invertir donde realmente rinde.</b></>,
+                <>Combinamos <b>SEO y Google Ads</b> para darte <b>visibilidad y mejores resultados.</b></>,
                 <b key="contact">Hablemos de tu negocio y armemos una estrategia para crecer.</b>,
               ]}
               webAction={
