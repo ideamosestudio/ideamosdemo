@@ -1,27 +1,34 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import styles from "./home-test.module.css";
 
 const media = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media`;
 const cylsa = `${media}/test2027/cylsa-laptop-10500ms`;
 
-export function CylsaPreview() {
+function PreviewFrame({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className={`screen-swap ${styles.stage}`}>
-      <figure className="web-video" aria-label="Demostración del sitio de CYL Neumáticos">
-        <video data-preview-video src={`${cylsa}.mp4`} poster={`${cylsa}-poster.webp`}
-          width="1108" height="720" muted playsInline loop preload="none" aria-hidden="true" />
-      </figure>
+      <figure className="web-video" aria-label={label}>{children}</figure>
     </div>
+  );
+}
+
+export function CylsaPreview() {
+  return (
+    <PreviewFrame label="Demostración del sitio de CYL Neumáticos">
+      <video data-preview-video src={`${cylsa}.mp4`} poster={`${cylsa}-poster.webp`}
+        width="1108" height="720" muted playsInline loop preload="none" aria-hidden="true" />
+    </PreviewFrame>
   );
 }
 
 export function GoogleVideo() {
   return (
-    <video data-preview-video className={styles.video} src={`${media}/hometest/01-Posicionamiento-Frontal.webm`}
-      width="1280" height="720" muted loop playsInline preload="metadata"
-      aria-label="Ejemplo de una búsqueda en Google" />
+    <PreviewFrame label="Ejemplo de una búsqueda en Google">
+      <video data-preview-video src={`${media}/hometest/01-Posicionamiento-Frontal.webm`}
+        width="1280" height="720" muted loop playsInline preload="metadata" aria-hidden="true" />
+    </PreviewFrame>
   );
 }
 

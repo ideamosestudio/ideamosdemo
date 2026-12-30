@@ -108,42 +108,17 @@
   border-color: #bd4000;
 }
 
-.eyebrow {
-  display: block;
-  padding-top: 15px;
-  color: #c94700;
-  font: 700 12px/1.5 "Poppins", sans-serif;
-  letter-spacing: .16em;
-  margin-bottom: 24px;
-}
-
-.video {
-  width: 100%;
-  height: auto;
-  align-self: center;
-}
-
 .google :global(.module-base-copy__line) {
   white-space: normal !important;
 }
 
 @media (max-width: 600px) {
-  .eyebrow {
-    font-size: 10px;
-    letter-spacing: .12em;
-  }
-
   :global(#site-root) .preview .google :global(#google) h2 {
     text-wrap: balance !important;
   }
 }
 
 @media (min-width: 981px) {
-  .video {
-    grid-column: 2;
-    grid-row: 1 / 5;
-  }
-
   :global(#site-root) .preview .google :global(#google) h2 {
     font-size: min(3.1vw, 46px) !important;
     max-width: none !important;

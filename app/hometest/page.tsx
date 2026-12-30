@@ -66,7 +66,7 @@ export default function HomeTest() {
             <HomeWebStatement
               id="google"
               webComparison
-              webEyebrow={<span className={styles.eyebrow}>POSICIONAMIENTO EN GOOGLE</span>}
+              webEyebrow={<CircularIdentity label="Posicionamiento en Google" />}
               webPreview={<GoogleVideo />}
               webHeading={<>
                 <span>Convertimos tu web en una</span>{" "}
@@ -76,7 +76,7 @@ export default function HomeTest() {
                 "Atraemos personas que ya buscan lo que ofrecés y generamos consultas.",
                 "Combinamos SEO y Google Ads para darte visibilidad y mejores resultados.",
                 "Medimos llamadas y mensajes para invertir donde realmente rinde.",
-                "Hablemos de tu negocio y armemos una estrategia para crecer.",
+                <b key="contact">Hablemos de tu negocio y armemos una estrategia para crecer.</b>,
               ]}
               webAction={
                 <a className="orange-cta" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola Ideamos, quisiera agendar una llamada para recibir asesoramiento sobre posicionamiento en Google.")}`}>
