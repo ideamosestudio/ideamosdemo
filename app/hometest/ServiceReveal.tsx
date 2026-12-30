@@ -5,7 +5,7 @@ import styles from "./home-test.module.css";
 
 export default function ServiceReveal() {
   useEffect(() => {
-    const list = document.querySelector(`.${styles.preview} .service-directory__services`);
+    const list = document.querySelector(`.${styles.preview}`);
     if (!list || !("IntersectionObserver" in window)) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");

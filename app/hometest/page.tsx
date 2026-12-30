@@ -7,6 +7,7 @@ import CylsaTablet from "../test2027/CylsaTablet";
 import "../home-web-intro.css";
 import { WHATSAPP_NUMBER, WHATSAPP_URL } from "../../lib/whatsapp";
 import GoogleVideo from "./GoogleVideo";
+import LightDirectory from "./LightDirectory";
 import { HomePage } from "../page";
 import SpecularButtons from "../test2027/SpecularButtons";
 import ServiceReveal from "./ServiceReveal";
@@ -26,6 +27,7 @@ export default function HomeTest() {
         previewClassName={styles.preview}
         hero={<HomeHero compactMobile />}
         afterHero={<>
+          <LightDirectory />
           <LightGridFrame className="home-services-grid home-web-intro">
             <HomeWebStatement
               id="web-sin-subtitulo"

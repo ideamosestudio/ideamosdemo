@@ -2,6 +2,94 @@
   align-items: center;
 }
 
+:global(#site-root) .preview .light {
+  background: #fff;
+  color: #151515;
+  border-color: #e2e2e2;
+}
+
+:global(#site-root) .light :global(.service-directory__eyebrow),
+:global(#site-root) .light h2 span {
+  color: #d64a00;
+}
+
+:global(#site-root) .light :global(.service-directory__description),
+:global(#site-root) .light :global(.service-directory__detail) {
+  color: #565656;
+}
+
+:global(#site-root) .light :global(.service-directory__services) {
+  border-color: #d8d8d8;
+}
+
+:global(#site-root) .light :global(.service-directory__item) {
+  position: relative;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(16px, 2.4vw, 38px);
+  color: #151515;
+  border-color: #d8d8d8;
+  padding-inline: 0;
+}
+
+.index {
+  font: 500 13px/1.4 "Poppins", sans-serif;
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+  color: #c44400;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.index::after {
+  content: "";
+  width: clamp(14px, 2vw, 30px);
+  height: 1px;
+  background: #ff6200;
+}
+
+.light :global(.service-directory__item)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: #ff6200;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.light :global(.service-directory__item):is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .light :global(.service-directory__item)::after {
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+  }
+}
+
+:global(#site-root) .light .contact {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px clamp(20px, 2vw, 34px);
+  min-height: 52px;
+  max-width: 100%;
+  border-radius: 40px;
+  background: linear-gradient(155deg, #45464a, #151619 70%);
+  border: 1px solid #616267;
+  color: white;
+  text-decoration: none;
+  font: 700 11px/1.4 "Poppins", sans-serif;
+  letter-spacing: .075em;
+  box-shadow: inset 1px 1px 2px #ffffff59, 0 10px 22px -10px #15161966;
+}
+
+:global(#site-root) .light .contact:is(:hover, :focus-visible) {
+  background: #bd4000;
+  border-color: #bd4000;
+}
+
 .eyebrow {
   display: block;
   color: #c94700;
