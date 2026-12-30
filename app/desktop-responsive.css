@@ -85,13 +85,6 @@
   #site-root .home-page .ecommerce{padding-block:var(--compact-section-space)!important}
   #site-root .home-page .section-heading{max-width:min(1050px,86vw);margin-inline:auto}
   #site-root .home-page .section-heading h2{font-size:clamp(34px,3.25vw,58px)!important}
-  #site-root .home-page .shop-layout{
-    grid-template-columns:minmax(0,1fr) minmax(190px,.72fr) minmax(0,1fr)!important;
-    gap:clamp(22px,3.2vw,56px)!important;
-    align-items:center;
-  }
-  #site-root .home-page .shop-column{display:block!important;min-width:0}
-  #site-root .home-page .shop-column article{padding-block:clamp(18px,1.8vw,28px)}
   #site-root .home-page .shop-column h3{font-size:clamp(17px,1.35vw,24px)}
   #site-root .home-page .shop-column p{font-size:clamp(12px,.86vw,13px)}
   #site-root .home-page .phone-stage{

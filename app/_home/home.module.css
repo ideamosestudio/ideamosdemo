@@ -77,26 +77,26 @@
 
 .wilde {
   place-self: center;
-  width: min(60vw, 100%);
-  height: auto;
-  max-height: var(--home-shop-height, 620px);
   object-fit: contain;
 }
 
-@media (min-width: 981px) {
-  .wilde { grid-area: 1 / 2; }
+@media (981px <= width <= 1350px) {
+  :global(#site-root #tiendas) .shop {
+    grid-template-columns: 1fr 420px 1fr !important;
+    gap: clamp(2vw, 26vw - 265px, 84px) !important;
+    margin-inline: clamp(-3vw, 15vw - 180px, 0px);
+  }
 }
 
 @media (981px <= width <= 1100px) {
-  :global(#site-root #tiendas) .shop {
-    grid-template-columns: 1fr 30% 1fr !important;
-    gap: 2vw !important;
-  }
-
   :global(#site-root #tiendas) .shop > div {
     grid-template: repeat(4, auto) / 1fr !important;
+    row-gap: 22px !important;
     height: auto;
   }
+
+  :global(#site-root #tiendas) .shop article { padding: 0 !important; }
+  :global(#site-root #tiendas) .shop h3 { font-size: 18px !important; line-height: 1.2 !important; }
 }
 
 .stage {
@@ -221,12 +221,27 @@
 }
 
 @media (max-width: 980px) {
+  .wilde {
+    width: min(60vw, 100%);
+    height: auto;
+    max-height: 620px;
+  }
+
   :global(#site-root) .google :global(#google) h2 {
     text-wrap: balance !important;
   }
 }
 
 @media (min-width: 981px) {
+  /* Let the benefits size the grid row before fitting the phone to its height. */
+  .wilde {
+    grid-area: 1 / 2;
+    height: 0;
+    min-height: 100%;
+    width: auto;
+    max-width: none;
+  }
+
   :global(#site-root) .preview :global(#portfolio) {
     padding-top: calc(var(--module-visible-space, 105px) + 15px) !important;
   }
