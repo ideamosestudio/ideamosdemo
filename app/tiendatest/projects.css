@@ -66,6 +66,16 @@
   color: #161619;
 }
 
+@media (min-width: 1101px) {
+  #site-root #soluciones-tienda {
+    padding-block: var(--module-visible-space) !important;
+  }
+}
+
+#site-root #soluciones-tienda > .internal-actions {
+  margin-bottom: 0 !important;
+}
+
 #site-root #soluciones-tienda :is(h2, h3) {
   color: #141416 !important;
 }
