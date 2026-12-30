@@ -137,7 +137,7 @@ export default function ShopPage({
       <div className="service-items service-benefits-grid">
         {problems.map(([title, copy], index) => <article key={title}>
           <span className="benefit-motion" aria-hidden="true"><ServiceIcon name={(['shop', 'brief', 'flow', 'chart'] as const)[index]??"brief"} size={56}/></span>
-          <h3>{title}</h3>
+          <h3>{preview && index === 0 ? "“No quiero depender de Mercado Libre”" : title}</h3>
           <p>{copy}</p>
         </article>)}
       </div>
