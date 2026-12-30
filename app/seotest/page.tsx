@@ -10,6 +10,7 @@ import PageStructuredData from "../../components/PageStructuredData";
 import Overview from "../../components/PosicionamientoWebPage";
 import { createPageMetadata, SITE_URL } from "../../lib/seo";
 import styles from "./hero.module.css";
+import ServiceComparison from "./ServiceComparison";
 
 const path = "/seotest/";
 const description = "¿SEO o Google Ads? Compará tiempos, costos y ejemplos. Respondé tres preguntas y descubrí por dónde empezar para conseguir clientes en Google.";
@@ -57,7 +58,7 @@ export default function SeoTest() {
       serviceType="Posicionamiento SEO y publicidad en Google Ads"
       serviceImage={image}
     />
-    <Overview url={SITE_URL + path} cover={{
+    <Overview url={SITE_URL + path} serviceComparison={<ServiceComparison />} cover={{
       className: `home-page test2027-specular web-cover ${styles.page}`,
       hero: <HomeHero copy={heroCopy} compactMobile showLogos={false} />,
     }} />

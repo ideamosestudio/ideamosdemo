@@ -6,7 +6,7 @@ import {ads,seo,base,media} from "../app/posicionamiento-web/paths";
 import {Street,Search,Advisor,Trend} from "../app/posicionamiento-web/Interactions";
 import LandingSignals from "./LandingSignals";
 
-const services=[
+export const services=[
  {href:seo,title:"Posicionamiento SEO",photo:"organico/taller",size:720,icon:"organico/mapa",cta:"Conocer el servicio de SEO",
  text:"Construí visibilidad a largo plazo.",
  benefits:["Sin pagar por cada clic orgánico","Mejoras en tu web y tus contenidos","Presencia en Google y Maps"]},
@@ -87,9 +87,11 @@ const faq=[
   href:"#contacto-servicio", label:"Hablar de mi negocio"
  }
 ];
-export default function Overview({url,cover}:{url:string;cover?:{className:string;hero:ReactNode}}){
+type SectionProps = {url:string;serviceComparison?:ReactNode};
+
+export default function Overview({url,cover,serviceComparison}:SectionProps & {cover?:{className:string;hero:ReactNode}}){
  const pageClass=[s.page,a.page,x.page].join(" ");
- const sections=<Sections url={url}/>;
+ const sections=<Sections url={url} serviceComparison={serviceComparison}/>;
  return <main id={cover ? undefined : "inicio"} data-mobile-layout="service" data-native-scroll="" data-landing="posicionamiento-web" data-service="posicionamiento" className={cover?.className ?? pageClass}>
   <LandingSignals/>
   {cover?.hero ?? <header className={a.hero+" "+x.hero}>
@@ -106,13 +108,13 @@ export default function Overview({url,cover}:{url:string;cover?:{className:strin
  </main>
 }
 
-function Sections({url}:{url:string}){
+function Sections({url,serviceComparison}:SectionProps){
  const schema={"@context":"https://schema.org","@type":"FAQPage","@id":url+"#preguntas",inLanguage:"es-AR",mainEntity:faq.map(({question:name,lead:text})=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
  return <>
   <nav className={x.shortcuts} aria-label="En esta página">
    <a href="#servicios">Servicios</a><a href="#orientacion"><span>Qué me conviene</span><span>Elegir</span></a><a href="#diferencias">Comparar</a><a href="#preguntas"><span>Preguntas</span><span>Dudas</span></a><a href="#contacto-servicio">Consultar</a>
   </nav>
-  <section className={x.paths} id="servicios"><div className={x.wrap}>
+  {serviceComparison ?? <section className={x.paths} id="servicios"><div className={x.wrap}>
    <span className={a.tag}>SEO y Google Ads</span><h2>Dos formas de aparecer en Google</h2>
    <div className={x.cards}>{services.map(item=><a className={x.card} key={item.href} href={item.href}>
     <img loading="lazy" className={x.store} src={media+item.photo+"-"+item.size+".webp"} srcSet={media+item.photo+"-"+item.size+".webp "+item.size+"w, "+media+item.photo+(item.href===seo?".webp 1254w":"-1500.webp 1500w")} sizes="(max-width:760px) 90vw, 48vw" alt=""/>
@@ -122,7 +124,7 @@ function Sections({url}:{url:string}){
      <b>{item.cta}</b>
     </div>
    </a>)}</div>
-  </div></section>
+  </div></section>}
   <Advisor>
   <section id="comparar" className={x.compare}><div className={x.wrap}>
    <div className={x.split}>

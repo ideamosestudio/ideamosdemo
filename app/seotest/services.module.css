@@ -1,0 +1,191 @@
+:global(#site-root) section.comparison {
+  --accent: #ff5a00;
+  --rule: #e0e0e2;
+  padding: clamp(76px, 6.1vw, 100px) 0;
+  background: white;
+  color: #141414;
+  text-align: center;
+}
+
+/* Leave the white video margins continuous with the surrounding section. */
+section.comparison::before {
+  content: none;
+}
+
+.comparison header {
+  width: min(92%, 1080px);
+  margin: 0 auto clamp(44px, 3.75vw, 60px);
+}
+
+:global(#site-root) .comparison .eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto;
+  color: #151515;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 16px var(--accent);
+}
+
+:global(#site-root) .comparison header h2 {
+  margin: 24px 0 0;
+  color: #111;
+  text-align: center;
+  font: 800 clamp(36px, 3.45vw, 52px)/1.05 "Gilroy ExtraBold", Arial, sans-serif;
+  letter-spacing: -.04em;
+}
+
+.comparison h2 span {
+  color: #d64a00;
+  white-space: nowrap;
+}
+
+.columns {
+  width: min(92%, 1320px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.columns article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 clamp(24px, 3.2vw, 50px);
+}
+
+.columns article + article {
+  border-left: 1px solid var(--rule);
+}
+
+:global(#site-root) .columns article h3 {
+  margin: 0;
+  font: 800 clamp(28px, 2.35vw, 35px)/1.1 "Gilroy ExtraBold", Arial, sans-serif;
+  letter-spacing: -.03em;
+  text-align: center;
+}
+
+:global(#site-root) .columns article p {
+  margin: 10px 0 0;
+  color: #535356;
+  font: 400 clamp(16px, 1.25vw, 18px)/1.5 Roboto, Arial, sans-serif;
+  text-align: center;
+}
+
+.demo {
+  position: relative;
+  width: 100%;
+  margin: 18px auto;
+}
+
+.demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+:global(#site-root) .demo button {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+  cursor: pointer;
+  border: 0;
+  border-radius: 50%;
+  color: #535359;
+  background: #f0f0f2;
+}
+
+@media (hover: hover) {
+  .demo:not(:hover, :focus-within) button {
+    opacity: 0;
+  }
+}
+
+:global(#site-root) .demo button:is(:hover, :focus-visible) {
+  background: #17171a;
+  color: white;
+}
+
+.comparison :is(a, button):focus-visible {
+  outline: 3px solid var(--accent) !important;
+  outline-offset: 4px !important;
+}
+
+.columns ul {
+  width: min(88%, 430px);
+  margin: 0 0 30px;
+  padding: 0;
+  list-style: none;
+}
+
+:global(#site-root) .columns ul li {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  color: #323235;
+  font: 400 16px/1.45 Roboto, Arial, sans-serif;
+  text-align: left !important;
+}
+
+.columns li svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.columns a {
+  margin-top: auto;
+}
+
+@media (max-width: 920px) {
+  .columns ul { width: 100%; }
+  :global(#site-root) .columns ul li { font-size: 15px; gap: 10px; }
+}
+
+@media (max-width: 800px) {
+  :global(#site-root) section.comparison {
+    padding-block: 60px;
+  }
+
+  :global(#site-root) .comparison header h2 {
+    margin-top: 18px;
+    font-size: clamp(29px, 7.7vw, 40px);
+    text-wrap: balance;
+  }
+
+  .columns {
+    width: min(100%, 570px);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .columns article {
+    padding-inline: 15px;
+  }
+
+  .columns article + article {
+    margin-top: 48px;
+    padding-top: 48px;
+    border-left: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .demo { margin-block: 14px; }
+  .columns ul { width: min(100% - 30px, 390px); }
+}

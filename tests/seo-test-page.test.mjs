@@ -33,3 +33,28 @@ test("solo SEO TEST reemplaza la portada de la calle por la de Diseño Web", asy
   assert.doesNotMatch(preview, /posicionamiento\/calle1774\.webp/);
   assert.match(original, /posicionamiento\/calle1774\.webp/);
 });
+
+test("SEO TEST compara los dos servicios con sus videos y enlaces propios", async () => {
+  const [preview, original] = await Promise.all([read("seotest/index.html"), read("posicionamiento-web/index.html")]);
+  const comparison = preview.match(/<section [^>]*id="servicios"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(comparison);
+  assert.doesNotMatch(comparison, /<img\b/);
+  const columns = comparison.match(/<article\b[\s\S]*?<\/article>/g);
+  assert.equal(columns?.length, 2);
+  for (const [index, name, slug] of [[0, "SEO", "agencia-posicionamiento-seo"], [1, "Ads", "agencia-google-ads"]]) {
+    const column = columns[index];
+    const path = `media/seotest/Ideamos-${name}-Blanco`;
+    assert.ok(column.includes(`/${path}.mp4"`));
+    assert.ok(column.includes(`/${path}.webp"`));
+    assert.ok(column.includes(`/${slug}/"`));
+    assert.match(column, /<video [^>]*preload="none"/);
+    assert.equal(column.match(/<li>/g)?.length, 3);
+    for (const ext of ["mp4", "webp"]) {
+      const file = await readFile(new URL(`../out/${path}.${ext}`, import.meta.url));
+      assert.ok(file.length > 0);
+    }
+  }
+  assert.doesNotMatch(original, /media\/seotest\//);
+  assert.match(original, /organico\/taller-720\.webp/);
+  assert.match(original, /portadas\/vidriera-ads-1080\.webp/);
+});
