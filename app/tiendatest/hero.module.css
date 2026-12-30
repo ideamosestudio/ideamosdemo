@@ -1,0 +1,35 @@
+@layer ideamos-navigation-desktop {
+  @media (max-width: 700px) {
+    :global(#site-root #inicio .hero-center):has(> .title) {
+      width: 100% !important;
+      min-width: 0 !important;
+      padding-inline: 14px !important;
+    }
+
+    :global(#site-root #inicio .availability):has(+ .title) {
+      letter-spacing: min(.75vw, 4px) !important;
+      font-size: min(3.1vw, 13px) !important;
+    }
+  }
+
+  :global(#site-root #inicio) .title {
+    width: max-content !important;
+    max-width: none !important;
+    font-size: min(6.8vw, 64.8px) !important;
+  }
+
+  .title > span {
+    display: block !important;
+    white-space: nowrap !important;
+  }
+
+  :global(#site-root #inicio) .copy {
+    flex-direction: column !important;
+    white-space: normal !important;
+    text-wrap: balance;
+  }
+
+  .copy strong {
+    font-weight: 700;
+  }
+}

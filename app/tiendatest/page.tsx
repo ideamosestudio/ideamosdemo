@@ -3,6 +3,7 @@ import ShopLanding from "../../components/ShopLanding";
 import { HomeModuleRules } from "../../components/HomeWebStatement";
 import { WebShowcase } from "../../components/WebShowcase";
 import { createPageMetadata } from "../../lib/seo";
+import styles from "./hero.module.css";
 
 const path = "/tiendatest/";
 
@@ -16,7 +17,17 @@ export const metadata: Metadata = {
 };
 
 export default function TiendaTest() {
-  return <ShopLanding path={path} afterHero={
+  return <ShopLanding path={path} heroContent={<>
+    <p className="availability"><i/> ESPECIALISTAS EN ECOMMERCE</p>
+    <h1 className={styles.title}>
+      <span>Hacemos que tu tienda online</span>{" "}
+      <span>sea tu mejor canal de ventas</span>
+    </h1>
+    <p className={`hero-copy shop-hero-copy ${styles.copy}`}>
+      <span>Detrás de una tienda que vende hay <strong>un equipo y una estrategia.</strong></span>
+      <span><strong>Envianos un mensaje</strong> y te proponemos <strong>un plan para crecer online.</strong></span>
+    </p>
+  </>} introReplacement={
     <div className="home-page">
       <HomeModuleRules />
       <WebShowcase />

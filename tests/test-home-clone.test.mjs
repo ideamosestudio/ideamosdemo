@@ -20,8 +20,12 @@ test("tiendatest incorpora los dos proyectos de Diseño Web antes de la tienda y
   const [cover, sections] = content(preview).split('</section>', 2);
   assert.match(cover, /id="inicio"/);
   assert.match(sections, /id="web-sin-subtitulo"/);
-  assert.ok(content(preview).indexOf('id="web-sin-subtitulo-2"') < content(preview).indexOf('class="shops-intro '));
-  assert.equal(content(preview).split('class="light-grid-frame shops-light-grid"')[1], content(shop).split('class="light-grid-frame shops-light-grid"')[1]);
+  assert.equal(content(preview).match(/<h1\b/g)?.length, 1);
+  assert.match(cover, /<span>Hacemos que tu tienda online<\/span>\s*<span>sea tu mejor canal de ventas<\/span>/);
+  assert.doesNotMatch(content(preview), /shops-intro|Del catálogo|sunglasses\.webp/);
+  assert.match(content(shop), /class="shops-intro /);
+  assert.match(content(preview), /id="web-sin-subtitulo-2"[\s\S]*class="shops-ecommerce /);
+  assert.equal(content(preview).split('class="shops-ecommerce shops-grid-bg"')[1], content(shop).split('class="shops-ecommerce shops-grid-bg"')[1]);
   assert.match(preview, /name="robots" content="noindex, nofollow"/);
   assert.match(preview, /rel="canonical" href="https:\/\/ideamos.com.ar\/tiendatest\/"/);
   assert.doesNotMatch(sitemap, /tiendatest/);

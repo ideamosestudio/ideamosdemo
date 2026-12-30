@@ -38,7 +38,7 @@ function Actions() {
   </div>;
 }
 
-export default function ShopPage({ coverClassName = "", afterHero }: { coverClassName?: string; afterHero?: ReactNode }) {
+export default function ShopPage({ coverClassName = "", introReplacement, heroContent }: { coverClassName?: string; introReplacement?: ReactNode; heroContent?: ReactNode }) {
   useEffect(() => {
     const onScroll = () => document.documentElement.style.setProperty("--scroll", String(window.scrollY));
     onScroll();
@@ -54,17 +54,19 @@ export default function ShopPage({ coverClassName = "", afterHero }: { coverClas
       <div className="hero-overlay" /><div className="hero-aurora" />
       <HeroChrome />
       <div className="hero-center">
-        <p className="availability"><i/> DISEÑO DE TIENDAS ONLINE EN ARGENTINA</p>
-        <h1><span>Vendé con tu tienda.</span><span>Gestioná cada pedido</span></h1>
-        <p className="hero-copy shop-hero-copy"><span className="hero-copy-line">Vendé online con pagos y envíos configurados.</span><span className="hero-copy-line">Actualizá precios y stock desde tu panel.</span></p>
+        {heroContent ?? <>
+          <p className="availability"><i/> DISEÑO DE TIENDAS ONLINE EN ARGENTINA</p>
+          <h1><span>Vendé con tu tienda.</span><span>Gestioná cada pedido</span></h1>
+          <p className="hero-copy shop-hero-copy"><span className="hero-copy-line">Vendé online con pagos y envíos configurados.</span><span className="hero-copy-line">Actualizá precios y stock desde tu panel.</span></p>
+        </>}
         <Actions />
       </div>
     </section>
 
-    {afterHero}
+    {introReplacement}
 
     <LightGridFrame className="shops-light-grid">
-    <section className="shops-intro shops-grid-bg">
+    {!introReplacement && <section className="shops-intro shops-grid-bg">
       <header className="shops-heading">
         <p>ECOMMERCE PROFESIONAL</p>
         <h2>¿Cómo compra un cliente<br/> en tu tienda online?</h2>
@@ -87,7 +89,7 @@ export default function ShopPage({ coverClassName = "", afterHero }: { coverClas
           <img src={asset("/media/sunglasses.webp")} alt="Tienda online de anteojos desarrollada por Ideamos" width="1200" height="920" loading="lazy" decoding="async" />
         </div>
       </div>
-    </section>
+    </section>}
 
     <section className="shops-ecommerce shops-grid-bg">
       <header className="shops-heading shops-ecommerce-heading">
