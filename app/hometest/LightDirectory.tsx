@@ -4,13 +4,13 @@ import CircularIdentity from "../test2027/CircularIdentity";
 
 export default function LightDirectory() {
   return (
-    <section className={`service-guide service-directory ${styles.light}`} aria-labelledby="servicios-destacados">
+    <section className={`service-guide service-directory white-section ${styles.light}`} aria-labelledby="servicios-destacados">
       <div className="service-directory__inner">
         <div className="service-directory__intro">
           <CircularIdentity />
           <h2 id="servicios-destacados">Diseño web y marketing digital para <span>tu empresa</span></h2>
           <p className="service-directory__description">Desde Buenos Aires, acompañamos a empresas de Argentina con diseño, estrategia y tecnología. Encontrá la solución para el próximo paso de tu negocio.</p>
-          <a className={styles.contact} href={WHATSAPP_URL}>
+          <a className="orange-cta" href={WHATSAPP_URL}>
             <span className="desktop-only">QUIERO ASESORAMIENTO PARA MI PROYECTO</span>
             <span className="mobile-only">QUIERO CONTACTARME</span>
           </a>

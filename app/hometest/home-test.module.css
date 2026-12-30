@@ -1,3 +1,46 @@
+@layer ideamos-navigation-desktop {
+  :global(#site-root) .preview {
+    --label-size: 13px;
+    --label-spacing: .42em;
+  }
+
+  @media (max-width: 700px) {
+    :global(#site-root) .preview {
+      --label-size: min(3.1vw, 13px);
+      --label-spacing: min(.75vw, 4px);
+    }
+  }
+
+  :global(#site-root) .preview :global(.availability) {
+    color: #fff !important;
+  }
+
+  :global(#site-root) .preview p:has(+ h2) {
+    display: block !important;
+    width: 100%;
+    padding: 0 !important;
+    color: var(--label-color, #111) !important;
+    font: 700 var(--label-size)/1.5 "Poppins", Arial, sans-serif !important;
+    letter-spacing: var(--label-spacing) !important;
+  }
+
+  :global(#site-root) .preview p:has(+ h2)::before {
+    content: "" !important;
+    display: inline-block !important;
+    position: static !important;
+    vertical-align: middle;
+    width: 7px !important;
+    height: 7px !important;
+    margin: 0 10px 2px 0 !important;
+    border-radius: 50%;
+    background: #ff5a00 !important;
+    box-shadow: 0 0 16px #ff5a00;
+  }
+
+  .preview :global(.pdw-section) { --label-color: #fff; }
+  .preview :global(.editorial-footer) { --label-color: #f8f8f8; }
+}
+
 .preview > :global(.home-services-grid):has(> :global(.light-grid-frame__border):only-child) {
   display: none;
 }
@@ -14,6 +57,10 @@
   background: #fff;
   color: #151515;
   border-color: #e2e2e2;
+}
+
+.preview .light::before {
+  content: none;
 }
 
 .light [data-circular-identity] {
@@ -84,28 +131,6 @@
   .light :global(.service-directory__item)::after {
     transition: transform .45s cubic-bezier(.22, 1, .36, 1);
   }
-}
-
-:global(#site-root) .light .contact {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  padding: 14px clamp(20px, 2vw, 34px);
-  min-height: 52px;
-  max-width: 100%;
-  border-radius: 40px;
-  background: linear-gradient(155deg, #45464a, #151619 70%);
-  border: 1px solid #616267;
-  color: white;
-  text-decoration: none;
-  font: 700 11px/1.4 "Poppins", sans-serif;
-  letter-spacing: .075em;
-  box-shadow: inset 1px 1px 2px #ffffff59, 0 10px 22px -10px #15161966;
-}
-
-:global(#site-root) .light .contact:is(:hover, :focus-visible) {
-  background: #bd4000;
-  border-color: #bd4000;
 }
 
 .google :global(.module-base-copy__line) {
