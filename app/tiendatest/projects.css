@@ -34,3 +34,15 @@
 #site-root #soluciones-tienda article::before {
   content: none;
 }
+
+/* Keep the pre-rendered logo moving without initializing WebGL during scroll. */
+@media (prefers-reduced-motion: no-preference) {
+  #site-root .shops-page #soluciones-digitales [data-hub] img {
+    animation: shop-symbol-tilt 8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes shop-symbol-tilt {
+  from { transform: perspective(600px) rotateY(-8deg) rotateZ(-1deg); }
+  to { transform: perspective(600px) rotateY(8deg) rotateZ(1deg); }
+}

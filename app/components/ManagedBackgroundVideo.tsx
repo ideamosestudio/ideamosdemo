@@ -18,6 +18,7 @@ type ManagedBackgroundVideoProps = {
   poster?: string;
   className?: string;
   eager?: boolean;
+  playWhileVisible?: boolean;
   width?: number;
   height?: number;
 };
@@ -67,6 +68,7 @@ export default function ManagedBackgroundVideo({
   poster,
   className,
   eager = false,
+  playWhileVisible = false,
   width,
   height,
 }: ManagedBackgroundVideoProps) {
@@ -110,7 +112,7 @@ export default function ManagedBackgroundVideo({
         const shouldPlay =
           !posterOnly &&
           entry.isIntersecting &&
-          entry.intersectionRatio >= 0.4;
+          (playWhileVisible || entry.intersectionRatio >= 0.4);
 
         if (!shouldPlay) {
           pauseVideo();
@@ -125,7 +127,7 @@ export default function ManagedBackgroundVideo({
           }
         }).catch(() => {});
       },
-      { threshold: [0, 0.4, 1] },
+      { threshold: playWhileVisible ? 0 : [0, 0.4, 1] },
     );
 
     if (eager) {
@@ -159,7 +161,7 @@ export default function ManagedBackgroundVideo({
       window.removeEventListener("pagehide", pauseVideo);
       pauseVideo();
     };
-  }, [eager, poster, src]);
+  }, [eager, playWhileVisible, poster, src]);
 
   return (
     <video

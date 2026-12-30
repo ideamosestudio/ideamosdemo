@@ -16,9 +16,9 @@ const previewVariants: readonly Variant[] = [{
 
 const circularVariants: readonly Variant[] = [{ ...previewVariants[0], mobileOrbit: true }];
 
-export default function CompactOrbitalSection({ copy, mobileOrbit = false }: { copy?: OrbitalCopy; mobileOrbit?: boolean }) {
+export default function CompactOrbitalSection({ copy, mobileOrbit = false, liveSymbol = true }: { copy?: OrbitalCopy; mobileOrbit?: boolean; liveSymbol?: boolean }) {
   const variants = mobileOrbit ? circularVariants : previewVariants;
-  const { registerStage, move, leave } = useTechnologyScenes(variants);
+  const { registerStage, move, leave } = useTechnologyScenes(variants, liveSymbol);
 
   return <section className={`${orbitalStyles.study} ${styles.module}`} id="soluciones-digitales" aria-labelledby="test2027-soluciones" data-composition="6" data-scene-shell>
     <DarkGridBackground />

@@ -29,8 +29,8 @@ export default function TiendaTest() {
     heroContent={<>
       <p className="availability"><i/> ESPECIALISTAS EN ECOMMERCE</p>
       <h1 className={styles.title}>
-        <span>Hacemos que tu tienda online</span>{" "}
-        <span>sea tu mejor canal de ventas</span>
+        <span>Hacemos de tu tienda online</span>{" "}
+        <span>tu mejor canal de ventas</span>
       </h1>
       <p className={`hero-copy shop-hero-copy ${styles.copy}`}>
         <span>Detrás de una tienda que vende hay <strong>un equipo y una estrategia.</strong></span>

@@ -35,7 +35,7 @@ test("tiendatest intercala los proyectos de Diseño Web con la tienda y queda fu
   assert.match(cover, /id="inicio"/);
   assert.match(sections, /id="web-sin-subtitulo"/);
   assert.equal(content(preview).match(/<h1\b/g)?.length, 1);
-  assert.match(cover, /<span>Hacemos que tu tienda online<\/span>\s*<span>sea tu mejor canal de ventas<\/span>/);
+  assert.match(cover, /<span>Hacemos de tu tienda online<\/span>\s*<span>tu mejor canal de ventas<\/span>/);
   assert.doesNotMatch(content(preview), /shops-intro|Del catálogo|sunglasses\.webp/);
   assert.match(content(shop), /class="shops-intro /);
   assert.match(content(preview), /class="shops-ecommerce [\s\S]*marketing-wilde-transparente\.webm[\s\S]*id="web-sin-subtitulo-2"[\s\S]*id="soluciones-tienda"/);

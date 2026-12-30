@@ -28,5 +28,5 @@ const shopCopy = {
 };
 
 export default function TeamSection({ shop = false }: { shop?: boolean }) {
-  return <CompactOrbitalSection copy={shop ? shopCopy : teamCopy} mobileOrbit />;
+  return <CompactOrbitalSection copy={shop ? shopCopy : teamCopy} mobileOrbit liveSymbol={!shop} />;
 }

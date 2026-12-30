@@ -61,7 +61,7 @@ export default function ShopPage({
     <SiteHeader />
 
     <section className="hero internal-home-hero matches-home-hero shop-hero navigation-hero" id="inicio">
-      <ManagedBackgroundVideo eager className="hero-video" src={asset("/media/hero.mp4")} poster={asset("/media/hero-poster.webp")} />
+      <ManagedBackgroundVideo eager playWhileVisible={preview} className="hero-video" src={asset("/media/hero.mp4")} poster={asset("/media/hero-poster.webp")} />
       <div className="hero-overlay" /><div className="hero-aurora" />
       <HeroChrome />
       <div className="hero-center">
@@ -112,6 +112,7 @@ export default function ShopPage({
         <div>{ecommerceBenefits.slice(0, 4).map(([title, copy], index) => <article key={title}><ShopFeature index={index}/><h3>{title}</h3><p>{copy}</p></article>)}</div>
         <div className="shops-ecommerce-visual">
           <ManagedBackgroundVideo
+            playWhileVisible={preview}
             src={asset(preview ? "/media/marketing-wilde-transparente.webm" : "/media/marketing-wilde.webm")}
             poster={asset(preview ? "/media/marketing-wilde-transparente-poster.webp" : "/media/marketing-wilde-poster.webp")}
           />

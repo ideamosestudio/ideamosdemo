@@ -106,7 +106,7 @@ function renderStage(runtime: Runtime, rect: DOMRect, dt: number, reduced: boole
   });
 }
 
-export function useTechnologyScenes(variants: readonly Variant[]) {
+export function useTechnologyScenes(variants: readonly Variant[], liveSymbol = true) {
   const stages = useRef<(HTMLDivElement | null)[]>([]);
   const runtimes = useRef<Runtime[]>([]);
   const [paused, setPaused] = useState<boolean[]>(() => variants.map(() => false));
@@ -168,7 +168,7 @@ export function useTechnologyScenes(variants: readonly Variant[]) {
         const score = overlap - Math.abs((rect.top + rect.bottom) / 2 - innerHeight / 2) * .15;
         if (score > bestScore) { best = i; bestScore = score; }
       });
-      if (best >= 0 && !reducedMotion && !failed) {
+      if (liveSymbol && best >= 0 && !reducedMotion && !failed) {
         if (!renderer) void loadRenderer();
         if (renderer) {
           const runtime = scenes[best];
@@ -249,7 +249,7 @@ export function useTechnologyScenes(variants: readonly Variant[]) {
       renderer?.dispose();
       runtimes.current = [];
     };
-  }, [variants]);
+  }, [variants, liveSymbol]);
 
   function move(index: number, event: PointerEvent<HTMLDivElement>) {
     const runtime = runtimes.current[index];
