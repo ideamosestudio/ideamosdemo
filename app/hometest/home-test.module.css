@@ -1,0 +1,3 @@
+.preview :global(.service-directory__inner) {
+  align-items: center;
+}
