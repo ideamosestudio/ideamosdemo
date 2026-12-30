@@ -13,7 +13,11 @@ const teamCopy = {
 
 const shopCopy = {
   eyebrow: <span>UN EQUIPO DE ESPECIALISTAS</span>,
-  title: <><span>Tecnología y diseño</span>{" "}<br />para que vendas más{" "}<br />con tu tienda online</>,
+  title: <>
+    Tecnología y diseño{" "}<br />
+    para que <strong>vendas más</strong>{" "}<br />
+    con tu <strong>tienda online</strong>
+  </>,
   description: <>
     En Ideamos tenemos <b>más de 10 años de experiencia</b>{" "}<br className="desktop-only" />
     en diseño y desarrollo. <b>Creamos tu tienda a medida</b>{" "}<br className="desktop-only" />

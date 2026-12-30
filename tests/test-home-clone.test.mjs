@@ -20,7 +20,7 @@ test("tiendatest incorpora los dos proyectos de Diseño Web antes de la tienda y
   const team = html => html.match(/<section [^>]*id="soluciones-digitales"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(team(preview));
   assert.match(team(preview), /UN EQUIPO DE ESPECIALISTAS/);
-  assert.match(team(preview), /Tecnología y diseño.*para que vendas más.*con tu tienda online/);
+  assert.match(team(preview), /Tecnología y diseño.*para que <strong>vendas más<\/strong>.*con tu <strong>tienda online<\/strong>/);
   assert.match(team(preview), /QUIERO ASESORAMIENTO PARA MI TIENDA/);
   assert.match(team(design), /INNOVACIÓN POR EXPERTOS/);
   assert.match(content(preview), /id="web-sin-subtitulo"[\s\S]*id="soluciones-digitales"[\s\S]*id="web-sin-subtitulo-2"/);
