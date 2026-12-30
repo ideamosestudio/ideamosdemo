@@ -39,6 +39,8 @@
   .title > span {
     display: block !important;
     white-space: nowrap !important;
+    /* Leave room for glyphs extending past the negative letter spacing. */
+    padding-inline: 0.1em !important;
   }
 
   :global(#site-root #inicio) .copy {
