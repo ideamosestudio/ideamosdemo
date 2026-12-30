@@ -57,9 +57,12 @@ test("tiendatest intercala los proyectos de Diseño Web con la tienda y queda fu
   assert.match(content(preview), /id="portfolio"[\s\S]*Proyectos que hablan por nosotros[\s\S]*class="home-testimonials"/);
   assert.doesNotMatch(content(shop), /id="portfolio-title"/);
   assert.match(content(preview), /service-faq__contact site-cta site-cta-outline site-cta-outline-light/);
+  const expandedFAQ = /<details class="service-faq__item"[^>]*\bopen\b/;
+  assert.doesNotMatch(content(preview), expandedFAQ);
+  assert.match(content(shop), expandedFAQ);
   assert.match(content(preview), /id="portfolio"[\s\S]*id="preguntas-frecuentes"[\s\S]*class="home-testimonials"/);
   const questions = html => content(html).split('id="preguntas-frecuentes"')[1].split('</section>')[0];
-  assert.equal(questions(preview), questions(shop));
+  assert.equal(questions(preview), questions(shop).replace(' open=""', ''));
   assert.match(preview, /name="robots" content="noindex, nofollow"/);
   assert.match(preview, /rel="canonical" href="https:\/\/ideamos.com.ar\/tiendatest\/"/);
   assert.doesNotMatch(sitemap, /tiendatest/);

@@ -166,7 +166,7 @@ export default function ShopPage({
     </section>
 
     {beforeTestimonials}
-    {preview && <ServiceGuide service="shop" light />}
+    {preview && <ServiceGuide service="shop" light openFirst={false} />}
     <HomeTestimonials />
 
     <HomeAdvisorySection />

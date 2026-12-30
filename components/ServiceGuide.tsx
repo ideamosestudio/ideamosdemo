@@ -7,7 +7,12 @@ import { WHATSAPP_URL } from "../lib/whatsapp";
 const href = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
 // Visible, server-rendered answers: no hidden keyword blocks or extra animation dependencies.
-export default function ServiceGuide({ service, topics, light = false }: { light?: boolean; service: ServiceGuideKey; topics?: React.ReactNode }) {
+export default function ServiceGuide({ service, topics, light = false, openFirst = true }: {
+  light?: boolean;
+  openFirst?: boolean;
+  service: ServiceGuideKey;
+  topics?: React.ReactNode;
+}) {
   const guide = serviceGuides[service];
   const faq = {
     "@context": "https://schema.org",
@@ -35,7 +40,7 @@ export default function ServiceGuide({ service, topics, light = false }: { light
           </div>
         </header>
         <div className="service-faq__questions" id="preguntas-frecuentes">
-          {guide.questions.map(([question, answer], index) => <details className="service-faq__item" data-topic={service==="industrial"?[2,3,1,1,1,3,2][index]:undefined} name={`faq-${service}`} open={index === 0} key={question}>
+          {guide.questions.map(([question, answer], index) => <details className="service-faq__item" data-topic={service==="industrial"?[2,3,1,1,1,3,2][index]:undefined} name={`faq-${service}`} open={openFirst && index === 0} key={question}>
             <summary>
               <span className="service-faq__question">{question}</span>
               <span className="service-faq__toggle" aria-hidden="true" />
