@@ -36,6 +36,10 @@
 }
 
 /* Keep the pre-rendered logo moving without initializing WebGL during scroll. */
+#site-root .shops-page #soluciones-digitales {
+  padding-block: 20px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   #site-root .shops-page #soluciones-digitales [data-hub] img {
     animation: shop-symbol-tilt 8s ease-in-out infinite alternate;
