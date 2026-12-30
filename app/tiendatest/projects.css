@@ -22,9 +22,35 @@
 }
 
 #site-root #soluciones-tienda article {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  container-type: inline-size;
   background: #fff !important;
   border: 1px solid #dedee2 !important;
   box-shadow: 0 8px 24px -16px #18182526 !important;
+}
+
+#site-root #soluciones-tienda article h3 {
+  font-size: clamp(18px, 9.6cqi, 21px) !important;
+}
+
+#site-root #soluciones-tienda article p {
+  font-size: clamp(14px, 7.5cqi, 11pt) !important;
+}
+
+@media (min-width: 1101px) and (max-width: 1280px) {
+  #site-root #soluciones-tienda article {
+    padding-inline: 16px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  #site-root #soluciones-tienda article p {
+    font-size: min(7.5cqi, 12.5pt) !important;
+  }
 }
 
 #site-root #soluciones-tienda article:hover {

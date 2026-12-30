@@ -31,6 +31,25 @@ const problems = [
   ["“Ya tengo una tienda, pero no convierte”", "Revisamos dónde se interrumpe la compra. Puede faltar una medida en la ficha, aparecer el costo de envío demasiado tarde o fallar un medio de pago."],
 ];
 
+const previewProblems = [
+  [
+    <>“No quiero depender<br /> de Mercado Libre”</>,
+    <>Con tu propia tienda, elegís<br /> qué productos mostrar,<br /> cómo cobrar y qué envíos<br /> ofrecer a tus clientes.</>,
+  ],
+  [
+    <>“¿Cómo empiezo<br /> a vender online?”</>,
+    <>Te ayudamos a elegir<br /> la plataforma, armar<br /> tu catálogo y configurar<br /> los pagos y los envíos.</>,
+  ],
+  [
+    <>“Cargo cada pedido<br /> dos veces”</>,
+    <>Revisamos si tu sistema<br /> de gestión puede importar<br /> los pedidos de tu tienda<br /> de forma automática.</>,
+  ],
+  [
+    <>“Tengo visitas,<br /> pero pocas ventas”</>,
+    <>Buscamos dónde se frena<br /> la compra y probamos<br /> mejoras en las fichas,<br /> los envíos y el pago.</>,
+  ],
+];
+
 function Actions({ preview }: { preview: boolean }) {
   return <div className="hero-actions internal-actions">
     <a className="cta-glow primary" href={WHATSAPP_URL}><span>Quiero una asesoría sin cargo</span></a>
@@ -135,9 +154,9 @@ export default function ShopPage({
         <div className="shops-benefits-lead">Cada negocio es distinto, pero los desafíos se repiten: vender más, simplificar procesos y dejar de perder tiempo. Transformamos esas necesidades en tiendas que funcionan solas, atraen clientes y convierten visitas en ventas reales.</div>
       </header>
       <div className="service-items service-benefits-grid">
-        {problems.map(([title, copy], index) => <article key={title}>
+        {(preview ? previewProblems : problems).map(([title, copy], index) => <article key={index}>
           <span className="benefit-motion" aria-hidden="true"><ServiceIcon name={(['shop', 'brief', 'flow', 'chart'] as const)[index]??"brief"} size={56}/></span>
-          <h3>{preview && index === 0 ? "“No quiero depender de Mercado Libre”" : title}</h3>
+          <h3>{title}</h3>
           <p>{copy}</p>
         </article>)}
       </div>

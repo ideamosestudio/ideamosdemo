@@ -25,6 +25,12 @@
     padding-inline: 0.1em !important;
   }
 
+  .title > span:last-child {
+    /* Extend the gradient below the baseline without moving the copy. */
+    padding-bottom: .2em !important;
+    margin-bottom: -.2em !important;
+  }
+
   :global(#site-root #inicio) .copy {
     flex-direction: column !important;
     white-space: normal !important;
