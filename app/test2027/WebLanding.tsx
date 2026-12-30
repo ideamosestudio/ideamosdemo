@@ -27,10 +27,11 @@ export default function WebLanding({ footerResources, navigationCover = false }:
   return <>
     <SpecularButtons />
     <HomePage
-      hero={<HomeHero copy={heroCopy} />}
-      afterHero={<WebShowcase />}
+      hero={<HomeHero copy={heroCopy} compactMobile={navigationCover} showLogos={!navigationCover} />}
+      afterHero={<WebShowcase cylsaFirst={navigationCover} />}
       showGoogle={false}
-      previewModule={<TeamSection />}
+      showDirectory={false}
+      previewModule={navigationCover ? null : <TeamSection />}
       shopModule={<WebBenefits />}
       previewClassName={navigationCover ? "test2027-specular web-cover" : "test2027-specular"}
       footerResources={footerResources}

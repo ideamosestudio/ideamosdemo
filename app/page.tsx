@@ -30,7 +30,7 @@ const ecommerceRight = [
   ["Mejor atención en menos tiempo", "El cliente puede ver precios, stock, tiempos y medios de pago sin preguntarte nada. Respondés menos mensajes y vendés más."],
 ];
 
-export function HomePage({ showGoogle = true, hero = <HomeHero />, testCopy = false, previewModule, afterHero, shopModule, previewClassName, footerResources }: { showGoogle?: boolean; hero?: ReactNode; testCopy?: boolean; previewModule?: ReactNode; afterHero?: ReactNode; shopModule?: ReactNode; previewClassName?: string; footerResources?: ReactNode } = {}) {
+export function HomePage({ showDirectory = true, showGoogle = true, hero = <HomeHero />, testCopy = false, previewModule, afterHero, shopModule, previewClassName, footerResources }: { showDirectory?: boolean; showGoogle?: boolean; hero?: ReactNode; testCopy?: boolean; previewModule?: ReactNode; afterHero?: ReactNode; shopModule?: ReactNode; previewClassName?: string; footerResources?: ReactNode } = {}) {
   return <main className={`home-page${previewClassName ? ` ${previewClassName}` : ""}`}>
     <link rel="preload" href={asset("/media/hero-poster.webp")} as="image" type="image/webp" fetchPriority="high" />
     <HomeModuleRules />
@@ -41,7 +41,7 @@ export function HomePage({ showGoogle = true, hero = <HomeHero />, testCopy = fa
 
     {afterHero}
 
-    {!previewModule && <section className="service-guide service-directory" aria-labelledby="explorar-servicios">
+    {showDirectory && !previewModule && <section className="service-guide service-directory" aria-labelledby="explorar-servicios">
       <div className="service-directory__inner">
         <div className="service-directory__intro">
           <p className="service-directory__eyebrow">SOLUCIONES DIGITALES</p>

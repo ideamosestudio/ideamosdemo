@@ -7,6 +7,10 @@ import styles from "./cylsa-tablet.module.css";
 const media = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media/test2027`;
 
 const projects = {
+  sphere: {
+    file: "sphere-laptop",
+    name: "Sphere Design",
+  },
   cylsa: {
     file: "cylsa-laptop-10500ms",
     name: "CYL Neumáticos",

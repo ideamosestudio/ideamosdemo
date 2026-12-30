@@ -109,7 +109,7 @@ test("las guías comerciales son HTML indexable y enlazan recursos reales", asyn
       const count = file === "diseno-web-industrial/index.html" ? 7 : file === "marketing-digital/index.html" ? 8 : 4;
       assert.equal((html.match(/<details class="service-faq__item"/g) ?? []).length, count, file);
       assert.equal((html.match(/<details class="service-faq__resource-toggle"/g) ?? []).length, 1, file);
-      assert.equal((html.match(/<details\b[^>]*\bopen=""/g) ?? []).length, 1, file);
+      assert.equal((html.match(/<details\b[^>]*\bopen=""/g) ?? []).length, file === "tiendas-online/index.html" ? 0 : 1, file);
       assert.equal((html.match(/name="faq-(?:web|shop|seo|marketing|industrial)"/g) ?? []).length, count, file);
       const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
       const faq = schemas.find((schema) => schema["@type"] === "FAQPage");
@@ -159,7 +159,7 @@ test("las FAQ compactas mantienen contenido temático y contacto contextual", as
     assert.doesNotMatch(section, /service-faq__number|aria-hidden="true">[^<]*\?/, file);
     if (file === "tiendas-online/index.html") {
       assert.doesNotMatch(section, /¿Tenés otra pregunta\?/, file);
-      assert.match(section, /class="service-faq__contact site-cta site-cta-outline"[^>]*>Agendá una charla<\/a>/, file);
+      assert.match(section, /class="service-faq__contact site-cta site-cta-outline site-cta-outline-light"[^>]*>Agendá una charla<\/a>/, file);
     } else {
       assert.match(section, /¿Tenés otra pregunta\?/, file);
     }

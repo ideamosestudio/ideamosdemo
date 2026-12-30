@@ -12,7 +12,7 @@ type HeroCopy = {
   mobile: ReactNode;
 };
 
-export default function HomeHero({ preview = false, copy, compactMobile = false }: { preview?: boolean; copy?: HeroCopy; compactMobile?: boolean } = {}) {
+export default function HomeHero({ preview = false, copy, compactMobile = false, showLogos = true }: { preview?: boolean; copy?: HeroCopy; compactMobile?: boolean; showLogos?: boolean } = {}) {
   return <section className="hero" id={preview ? undefined : "inicio"} data-compact-mobile={compactMobile ? "" : undefined}>
       {preview ? <img className="hero-video" src={asset("/media/hero-poster.webp")} width="1920" height="1080" alt="" loading="lazy" decoding="async" /> : <ManagedBackgroundVideo
         eager
@@ -66,7 +66,7 @@ export default function HomeHero({ preview = false, copy, compactMobile = false 
             </a>
           </div>
         </>}
-        <div className="hero-clients"><HeroLogoTrack /></div>
+        {showLogos && <div className="hero-clients"><HeroLogoTrack /></div>}
       </div>
     </section>;
 }

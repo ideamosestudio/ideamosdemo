@@ -33,15 +33,22 @@ test("los servicios enlazan el portfolio junto a sus ejemplos, sin depender de J
   for (const slug of ["diseno-web-autoadministrable", "test2027"]) {
     const html = await readPage(slug);
     const section = html.split('id="web-sin-subtitulo-2"')[1].split("</section>")[0];
-    assert.match(section, /cylsa-laptop-10500ms\.mp4/);
+    if (slug === "diseno-web-autoadministrable") {
+      const first = html.split('id="web-sin-subtitulo"')[1].split("</section>")[0];
+      assert.match(first, /cylsa-laptop-10500ms\.mp4/);
+      assert.match(section, /sphere-laptop\.mp4/);
+      assert.match(section, /sphere-laptop-poster\.webp/);
+    } else {
+      assert.match(section, /cylsa-laptop-10500ms\.mp4/);
+    }
     assert.match(section, /Tu próximo cliente/);
     assert.match(section, /<a class="orange-cta" href="(?:\/[^"\s]+)?\/portfolio\/">VER EL PORTFOLIO COMPLETO<\/a>/);
   }
   const shop = await readPage("tiendas-online");
-  const catalog = shop.match(/<div class="shops-intro-copy">([\s\S]*?)<div class="shops-laptop-visual">/)?.[1];
+  const catalog = shop.split('id="web-sin-subtitulo"')[1].split("</section>")[0];
   assert.ok(catalog);
   assert.equal((catalog.match(/<a\s/g) ?? []).length, 1);
-  assert.match(catalog, /QUIERO AGENDAR UNA ASESORÍA/);
+  assert.match(catalog, /QUIERO QUE ME ASESOREN/);
   assert.doesNotMatch(catalog, /Ver proyectos de tiendas online/);
   assert.ok((await readFile(new URL("portfolio/index.html", out), "utf8")).includes('rel="canonical" href="https://ideamos.com.ar/portfolio/"'));
 });
@@ -49,9 +56,8 @@ test("los servicios enlazan el portfolio junto a sus ejemplos, sin depender de J
 test("Diseño Web reúne el contacto y el portfolio en un máximo de dos CTA", async () => {
   const html = await readPage("diseno-web-autoadministrable");
   const preview = await readPage("test2027");
-  const sections = page => page.split('<section class="hero"')[1].split('<footer class="editorial-footer">')[0];
-  assert.equal(sections(html), sections(preview));
   const hero = html.split('<section class="hero"')[1].split("</section>")[0];
+  assert.doesNotMatch(hero, /hero-clients|logo-track|hero-work-mobile/);
   assert.match(hero, /Expertos en diseño web<\/span> <em[^>]*>para captar clientes<\/em>/);
   const actions = hero.match(/<div class="hero-actions">([\s\S]*?)<\/div>/)[1];
   assert.equal((actions.match(/href="https:\/\/wa\.me\//g) ?? []).length, 2);
@@ -59,7 +65,8 @@ test("Diseño Web reúne el contacto y el portfolio en un máximo de dos CTA", a
   assert.equal((benefits.match(/<a\s/g) ?? []).length, 2);
   assert.match(benefits, /href="https:\/\/wa\.me\/[^"]*">QUIERO HABLAR DE MI PROYECTO/);
   assert.match(benefits, /href="#portfolio">VER TRABAJOS REALIZADOS/);
-  assert.ok(html.indexOf('id="soluciones-digitales"') > html.indexOf('id="portfolio"'));
+  assert.doesNotMatch(html, /id="soluciones-digitales"|INNOVACIÓN POR EXPERTOS/);
+  assert.match(html, /id="portfolio"[\s\S]*class="home-testimonials"/);
   assert.match(preview, /name="robots" content="noindex, nofollow"/);
   assert.doesNotMatch(html, /name="robots" content="noindex/);
 });

@@ -16,7 +16,12 @@
   @layer ideamos-navigation-desktop {
     #site-root main.web-cover > .hero h1 {
       font-size: min(6.8vw, 64.8px) !important;
+      line-height: .98 !important;
       margin-block: 26px 24px !important;
+    }
+
+    #site-root main.web-cover > .hero .hero-copy {
+      line-height: 1.7 !important;
     }
 
     #site-root main.shops-page.navigation-page .navigation-hero .hero-copy {
@@ -29,12 +34,29 @@
   }
 }
 
-@media (min-width: 1401px) {
-  /* Balance the extra client logo row below the actions. */
-  #site-root main.web-cover > .hero .hero-center {
-    padding-top: 144px !important;
+@layer ideamos-navigation-desktop {
+  @media (max-width: 959px) {
+    #site-root main.web-cover > .hero h1 {
+      font-size: min(6.8vw, 64.8px) !important;
+      line-height: 1.02 !important;
+      margin-block: 26px 22px !important;
+    }
   }
+  @media (max-width: 700px) {
+    #site-root main.web-cover > .hero .hero-actions {
+      gap: 12px !important;
+      width: min(100%, 330px) !important;
+    }
+    #site-root main.web-cover > .hero .hero-actions .secondary {
+      display: flex !important;
+      border: 2px solid #ff5a00 !important;
+      background: #100b09b8 !important;
+      max-width: 100%;
+    }
+  }
+}
 
+@media (min-width: 1401px) {
   :is(main.shops-page.navigation-page, main.web-cover, main[data-service=marketing], main[data-service=posicionamiento]) {
     --compact-cover-bottom: 144px;
   }

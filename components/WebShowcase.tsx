@@ -7,14 +7,14 @@ import { WHATSAPP_URL } from "../lib/whatsapp";
 
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
-export function WebShowcase({ shop = false }: { shop?: boolean }) {
+export function WebShowcase({ shop = false, cylsaFirst = false }: { shop?: boolean; cylsaFirst?: boolean }) {
   return <>
     <LightGridFrame className="home-services-grid home-web-intro">
       <HomeWebStatement
         webComparison
         id="web-sin-subtitulo"
         webEyebrow={<CircularIdentity label={shop ? "Tiendas Online" : undefined} />}
-        webPreview={<CylsaTablet laptop project="supercoffee" />}
+        webPreview={<CylsaTablet laptop project={cylsaFirst ? "cylsa" : "supercoffee"} />}
         webAction={shop ? <a className="orange-cta" href={WHATSAPP_URL}>QUIERO QUE ME ASESOREN</a> : undefined}
         webHeading={shop ? <>
           <span>Tiendas que atrapan</span>{" "}
@@ -31,18 +31,18 @@ export function WebShowcase({ shop = false }: { shop?: boolean }) {
         ]}
       />
     </LightGridFrame>
-    {!shop && <CylsaShowcase />}
+    {!shop && <CylsaShowcase project={cylsaFirst ? "sphere" : "cylsa"} />}
   </>;
 }
 
-export function CylsaShowcase({ shop = false }: { shop?: boolean }) {
+export function CylsaShowcase({ shop = false, project = "cylsa" }: { shop?: boolean; project?: "cylsa" | "sphere" }) {
   return (
     <LightGridFrame className="home-services-grid home-web-intro home-web-dark">
       <HomeWebStatement
         webComparison
         id="web-sin-subtitulo-2"
         webEyebrow={shop ? <span className="shop-design-eyebrow">EL VALOR DEL DISEÑO</span> : <CircularIdentity />}
-        webPreview={<CylsaTablet laptop />}
+        webPreview={<CylsaTablet laptop project={project} />}
         webHeading={shop ? <>
           <span>El mismo producto.</span>{" "}
           <em>El mismo precio.{" "}<br /><b>¿A quién le comprás?</b></em>

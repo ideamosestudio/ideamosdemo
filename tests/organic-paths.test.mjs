@@ -11,9 +11,10 @@ test("cada ejemplo comercial lleva a un caso del directorio visible y estructura
   assert.equal(new Set(urls).size,10);
   for(const path of urls) assert.ok(directory.includes('href="'+path+'"'));
   {
-    const route = "tiendas-online/";
+    const route = "blog/tiendas-online/que-necesitas-para-lanzar-tienda-online/";
     const slugs = ["raisa-joyas","el-pampa-hogar"];
-    const section=(await page(route)).split('id="ejemplos"')[1].split("</section>")[0];
+    const section = await page(route);
+    assert.ok(section.includes('href="/tiendas-online/#portfolio"'));
     for(const slug of slugs) {
       const path="/casos-de-exito/"+slug+"/";
       assert.ok(urls.includes(path)&&section.includes('href="'+path+'"'));
@@ -24,14 +25,14 @@ test("cada ejemplo comercial lleva a un caso del directorio visible y estructura
 test("los módulos de casos presentan eyebrow, título y bajada antes de sus proyectos y CTA", async () => {
   const route = "tiendas-online/";
   const section = (await page(route)).split('id="ejemplos"')[1].split("</section>")[0];
-  const heading = section.match(/<header class="service-heading(?: shops-heading)?">([\s\S]*?)<\/header>/)?.[1];
+  const heading = section.match(/<header class="section-heading pdw-heading">([\s\S]*?)<\/header>/)?.[1];
   assert.ok(heading, route);
-  assert.match(heading, /<p>CASOS DE ÉXITO<\/p><h2 id="examples-heading">[^<]+<\/h2><(h3|span)>[^<]+<\/\1>/);
+  assert.match(heading, /<p>TRABAJOS REALIZADOS<\/p><h2 id="portfolio-title">Proyectos que hablan por nosotros<\/h2><span><b>Resultados reales<\/b>/);
   assert.doesNotMatch(heading, /<a\b/);
 
   assert.doesNotMatch(section, /<details\b|Compará cómo se compra|Ver todos los casos de éxito/);
-  assert.match(section, /Evaluar una tienda WooCommerce/);
-  assert.match(section, /Consultar por este plan/);
+  assert.match(section, /Ver portfolio completo/);
+  assert.match(section, /Solicitá asesoramiento/);
 
   const design = await page("diseno-web-autoadministrable/");
   const benefits = design.split('id="tiendas"')[1].split("</section>")[0];
