@@ -3,3 +3,34 @@
     padding-inline: 30px;
   }
 }
+
+#site-root #soluciones-tienda {
+  background: #fff !important;
+  color: #161619;
+}
+
+#site-root #soluciones-tienda :is(h2, h3) {
+  color: #141416 !important;
+}
+
+#site-root #soluciones-tienda :is(.shops-benefits-lead, article p) {
+  color: #424248 !important;
+}
+
+#site-root #soluciones-tienda .service-heading > p {
+  color: #bc4100 !important;
+}
+
+#site-root #soluciones-tienda article {
+  background: #fff !important;
+  border: 1px solid #dedee2 !important;
+  box-shadow: 0 8px 24px -16px #18182526 !important;
+}
+
+#site-root #soluciones-tienda article:hover {
+  border-color: #ff8b51 !important;
+}
+
+#site-root #soluciones-tienda article::before {
+  content: none;
+}

@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import CircularIdentity from "../app/test2027/CircularIdentity";
 import CylsaTablet from "../app/test2027/CylsaTablet";
 import { HomeWebStatement } from "./HomeWebStatement";
@@ -8,7 +7,7 @@ import { WHATSAPP_URL } from "../lib/whatsapp";
 
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
-export function WebShowcase({ shop = false, afterFirst }: { shop?: boolean; afterFirst?: ReactNode }) {
+export function WebShowcase({ shop = false }: { shop?: boolean }) {
   return <>
     <LightGridFrame className="home-services-grid home-web-intro">
       <HomeWebStatement
@@ -32,7 +31,12 @@ export function WebShowcase({ shop = false, afterFirst }: { shop?: boolean; afte
         ]}
       />
     </LightGridFrame>
-    {afterFirst}
+    {!shop && <CylsaShowcase />}
+  </>;
+}
+
+export function CylsaShowcase() {
+  return (
     <LightGridFrame className="home-services-grid home-web-intro home-web-dark">
       <HomeWebStatement
         webComparison
@@ -51,5 +55,5 @@ export function WebShowcase({ shop = false, afterFirst }: { shop?: boolean; afte
         webAction={<a className="orange-cta" href={asset("/portfolio/")}>VER EL PORTFOLIO COMPLETO</a>}
       />
     </LightGridFrame>
-  </>;
+  );
 }

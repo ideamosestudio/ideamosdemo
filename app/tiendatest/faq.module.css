@@ -2,7 +2,7 @@
   --ink: #161619;
   --line: #dedee2;
   --accent: #b83e00;
-  background: #fff;
+  background: #fff !important;
   border-color: var(--line);
   color: var(--ink);
 

@@ -38,7 +38,18 @@ function Actions({ preview }: { preview: boolean }) {
   </div>;
 }
 
-export default function ShopPage({ coverClassName = "", introReplacement, heroContent, preview = false, beforeTestimonials }: { beforeTestimonials?: ReactNode; preview?: boolean; coverClassName?: string; introReplacement?: ReactNode; heroContent?: ReactNode }) {
+type ShopPageProps = {
+  coverClassName?: string;
+  preview?: boolean;
+  heroContent?: ReactNode;
+  introReplacement?: ReactNode;
+  afterEcommerce?: ReactNode;
+  beforeTestimonials?: ReactNode;
+};
+
+export default function ShopPage({
+  coverClassName = "", preview = false, heroContent, introReplacement, afterEcommerce, beforeTestimonials,
+}: ShopPageProps) {
   useEffect(() => {
     const onScroll = () => document.documentElement.style.setProperty("--scroll", String(window.scrollY));
     onScroll();
@@ -91,7 +102,7 @@ export default function ShopPage({ coverClassName = "", introReplacement, heroCo
       </div>
     </section>}
 
-    <section className="shops-ecommerce shops-grid-bg">
+    <section className="shops-ecommerce shops-grid-bg" id={preview ? "tienda-online" : undefined}>
       <header className="shops-heading shops-ecommerce-heading">
         <p>ECOMMERCE ESTRATÉGICO</p>
         <h2>¿Necesitás una tienda online para<br/> automatizar tus ventas?</h2>
@@ -99,7 +110,12 @@ export default function ShopPage({ coverClassName = "", introReplacement, heroCo
       </header>
       <div className="shops-ecommerce-layout">
         <div>{ecommerceBenefits.slice(0, 4).map(([title, copy], index) => <article key={title}><ShopFeature index={index}/><h3>{title}</h3><p>{copy}</p></article>)}</div>
-        <div className="shops-ecommerce-visual"><ManagedBackgroundVideo src={asset("/media/marketing-wilde.webm")} poster={asset("/media/marketing-wilde-poster.webp")} /></div>
+        <div className="shops-ecommerce-visual">
+          <ManagedBackgroundVideo
+            src={asset(preview ? "/media/marketing-wilde-transparente.webm" : "/media/marketing-wilde.webm")}
+            poster={asset(preview ? "/media/marketing-wilde-transparente-poster.webp" : "/media/marketing-wilde-poster.webp")}
+          />
+        </div>
         <div>{ecommerceBenefits.slice(4).map(([title, copy], index) => <article key={title}><ShopFeature index={index+4}/><h3>{title}</h3><p>{copy}</p></article>)}</div>
       </div>
       <div className="shops-ecommerce-actions">
@@ -108,8 +124,10 @@ export default function ShopPage({ coverClassName = "", introReplacement, heroCo
       </div>
     </section>
 
-    <section className="service-section service-benefits shops-problems">
-      <DarkGridBackground />
+    {afterEcommerce}
+
+    <section className="service-section service-benefits shops-problems" id={preview ? "soluciones-tienda" : undefined}>
+      {!preview && <DarkGridBackground />}
       <header className="service-heading">
         <p>SOLUCIONES A TU MEDIDA</p>
         <h2>¿Qué problemas resolvemos con tu tienda<br/> online?</h2>
@@ -126,13 +144,14 @@ export default function ShopPage({ coverClassName = "", introReplacement, heroCo
     </section>
 
     {beforeTestimonials}
+    {preview && <ServiceGuide service="shop" light />}
     <HomeTestimonials />
 
     <HomeAdvisorySection />
     </LightGridFrame>
     {!preview && <ServiceExamples kind="shop" />}
 
-    <ServiceGuide service="shop" light={preview} />
+    {!preview && <ServiceGuide service="shop" />}
     <HomeClosingSections showAdvisory={false} darkGrid />
   </main>;
 }

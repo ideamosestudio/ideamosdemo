@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 
 const out = new URL("../out/", import.meta.url);
 
-test("tiendatest incorpora los dos proyectos de Diseño Web antes de la tienda y queda fuera del índice", async () => {
+test("tiendatest intercala los proyectos de Diseño Web con la tienda y queda fuera del índice", async () => {
   const [shop, preview, design, sitemap] = await Promise.all([
     readFile(new URL("tiendas-online/index.html", out), "utf8"),
     readFile(new URL("tiendatest/index.html", out), "utf8"),
@@ -38,14 +38,20 @@ test("tiendatest incorpora los dos proyectos de Diseño Web antes de la tienda y
   assert.match(cover, /<span>Hacemos que tu tienda online<\/span>\s*<span>sea tu mejor canal de ventas<\/span>/);
   assert.doesNotMatch(content(preview), /shops-intro|Del catálogo|sunglasses\.webp/);
   assert.match(content(shop), /class="shops-intro /);
-  assert.match(content(preview), /id="web-sin-subtitulo-2"[\s\S]*class="shops-ecommerce /);
+  assert.match(content(preview), /class="shops-ecommerce [\s\S]*marketing-wilde-transparente\.webm[\s\S]*id="web-sin-subtitulo-2"[\s\S]*id="soluciones-tienda"/);
   assert.doesNotMatch(content(preview), /#ejemplos|id="ejemplos"|Tiendas online de nuestros clientes/);
   assert.match(content(shop), /id="ejemplos"/);
+  assert.match(content(preview), /marketing-wilde-transparente\.webm/);
+  assert.ok((await readFile(new URL("media/marketing-wilde-transparente-poster.webp", out))).length > 0);
+  assert.match(content(shop), /marketing-wilde\.webm/);
+  assert.doesNotMatch(content(shop), /marketing-wilde-transparente/);
   assert.match(cover, /href="#portfolio"><span>Ver portfolio/);
   assert.match(content(preview), /id="portfolio"[\s\S]*Proyectos que hablan por nosotros[\s\S]*class="home-testimonials"/);
   assert.doesNotMatch(content(shop), /id="portfolio-title"/);
   assert.match(content(preview), /service-faq__contact site-cta site-cta-outline site-cta-outline-light/);
-  assert.equal(content(preview).split('id="preguntas-frecuentes"')[1], content(shop).split('id="preguntas-frecuentes"')[1]);
+  assert.match(content(preview), /id="portfolio"[\s\S]*id="preguntas-frecuentes"[\s\S]*class="home-testimonials"/);
+  const questions = html => content(html).split('id="preguntas-frecuentes"')[1].split('</section>')[0];
+  assert.equal(questions(preview), questions(shop));
   assert.match(preview, /name="robots" content="noindex, nofollow"/);
   assert.match(preview, /rel="canonical" href="https:\/\/ideamos.com.ar\/tiendatest\/"/);
   assert.doesNotMatch(sitemap, /tiendatest/);

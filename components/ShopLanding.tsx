@@ -8,7 +8,16 @@ import cover from "../app/navigation-cover.module.css";
 import "../app/cover-style.css";
 import "../app/tiendas-online/shops.css";
 
-export default function ShopLanding({ path = "/tiendas-online/", introReplacement, heroContent, previewClass, beforeTestimonials }: { beforeTestimonials?: ReactNode; previewClass?: string; path?: `/${string}`; introReplacement?: ReactNode; heroContent?: ReactNode } = {}) {
+type ShopLandingProps = {
+  path?: `/${string}`;
+  previewClass?: string;
+  heroContent?: ReactNode;
+  introReplacement?: ReactNode;
+  afterEcommerce?: ReactNode;
+  beforeTestimonials?: ReactNode;
+};
+
+export default function ShopLanding({ path = "/tiendas-online/", previewClass, ...sections }: ShopLandingProps = {}) {
   return <>
     <SpecularButtons />
     <NavigationHeroRules />
@@ -18,6 +27,6 @@ export default function ShopLanding({ path = "/tiendas-online/", introReplacemen
       path={path}
       serviceType="Diseño y desarrollo de tiendas online"
     />
-    <ShopPage beforeTestimonials={beforeTestimonials} preview={path === "/tiendatest/"} coverClassName={[cover.navigationPage, previewClass].filter(Boolean).join(" ")} introReplacement={introReplacement} heroContent={heroContent} />
+    <ShopPage {...sections} preview={path === "/tiendatest/"} coverClassName={[cover.navigationPage, previewClass].filter(Boolean).join(" ")} />
   </>;
 }
