@@ -86,10 +86,11 @@ test("home keeps offscreen shop artwork lazy and uses compact logo and font file
   assert.ok((await readFile(new URL("fonts/Roboto-Light-core.woff2", out))).length < 26000);
 });
 
-test("home exposes selected slides and keeps the closed menu inert", async () => {
+test("home exposes the selected testimonial and keeps the closed menu inert", async () => {
   const html = await readFile(new URL("../out/index.html", import.meta.url), "utf8");
   assert.match(html, /class="mobile-menu-overlay is-closed"[^>]*inert=""/);
-  const controls = html.match(/<button[^>]*aria-label="Ver (?:pantalla |testimonio de )[^>]*>/g) ?? [];
-  assert.ok(controls.length >= 8);
+  const controls = html.match(/<button[^>]*aria-label="Ver testimonio de [^>]*>/g) ?? [];
+  assert.ok(controls.length >= 5);
+  assert.equal(controls.filter(control => control.includes('aria-pressed="true"')).length, 1);
   for (const control of controls) assert.match(control, /aria-pressed="(true|false)"/);
 });

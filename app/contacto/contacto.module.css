@@ -1,0 +1,14 @@
+.page {
+  min-height: 100svh;
+  background: #0d0d0d;
+}
+
+@media (max-width: 700px) {
+  :global(#site-root) .page :global(.ef-container) {
+    padding-top: 100px;
+  }
+
+  :global(#site-root) .page form label :is(input, textarea) {
+    font-size: 16px;
+  }
+}

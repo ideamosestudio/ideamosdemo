@@ -217,7 +217,10 @@ test("la portada conserva las optimizaciones críticas de rendimiento", async ()
       assert.ok(!html.includes(`/media/${prefix}screen-${number}.png`));
     }
   }
-  assert.ok(html.includes("/media/shop-screen-1.webp"));
+  const shop = html.match(/<section [^>]*id="tiendas"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(shop);
+  assert.doesNotMatch(shop, /shop-screen-\d|screen-dots/);
+  assert.match(shop, /<video [^>]*data-preview-video[^>]*src="[^"]*marketing-wilde-transparente\.webm"[^>]*poster="[^"]*marketing-wilde-transparente-poster\.webp"[^>]*preload="none"/);
   assert.match(html, /<video [^>]*poster="[^"]*cylsa-laptop-10500ms-poster.webp"[^>]*preload="none"/);
   assert.ok(html.includes('rel="preload" href="/fonts/Gilroy-ExtraBold.woff2"'));
   assert.ok(html.includes('rel="preload" href="/media/hero-poster.webp"'));

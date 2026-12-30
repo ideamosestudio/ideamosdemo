@@ -64,12 +64,12 @@ export default function Home() {
               webPreview={<GoogleVideo />}
               webHeading={<>
                 <span>Convertimos tu web en una</span>{" "}
-                <em>máquina de generar tráfico,{" "}<br className="statement-title-desktop-break" /><b>consultas y ventas</b></em>
+                <em>máquina de generar <b>tráfico,{" "}<br className="statement-title-desktop-break" />consultas y ventas</b></em>
               </>}
               webLines={[
-                "Atraemos personas que ya buscan lo que ofrecés y generamos consultas.",
-                "Combinamos SEO y Google Ads para darte visibilidad y mejores resultados.",
-                "Medimos llamadas y mensajes para invertir donde realmente rinde.",
+                <><b>Atraemos personas con decisión de compra</b> que buscan lo que ofrecés.</>,
+                <>Combinamos SEO y Google Ads para darte <b>visibilidad y mejores resultados.</b></>,
+                <>Medimos llamadas y mensajes para <b>invertir donde realmente rinde.</b></>,
                 <b key="contact">Hablemos de tu negocio y armemos una estrategia para crecer.</b>,
               ]}
               webAction={

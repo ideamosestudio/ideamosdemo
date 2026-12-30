@@ -1,7 +1,9 @@
 import { ShopFeature } from "../../components/ServiceIcon";
-import { ShopScreenRotator } from "../../components/HomeClientEnhancements";
 import LightGridFrame from "../../components/LightGridFrame";
 import { WHATSAPP_URL } from "../../lib/whatsapp";
+import styles from "./home.module.css";
+
+const wilde = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media/marketing-wilde-transparente`;
 
 const ecommerceLeft = [
   ["Cobrás online sin vueltas", "Aceptá tarjetas, transferencias y billeteras en un checkout rápido y seguro. Activamos Mercado Pago y métodos locales para que cobres desde el día uno."],
@@ -21,9 +23,21 @@ export default function Ecommerce() {
     <LightGridFrame className="home-services-grid">
       <section className="ecommerce white-section shared-section-bg" id="tiendas">
         <div className="section-heading" data-reveal><p>ECOMMERCE ESTRATÉGICO</p><h2>¿Necesitás una tienda online para automatizar tus ventas?</h2><span><b>Automatizá tus ventas</b> con una <b>tienda diseñada para convertir</b>: estrategia, procesos simples y <b>tecnología que trabaja por vos.</b> Es escalable, segura y pensada para crecer con tu negocio.</span></div>
-        <div className="shop-layout">
+        <div className={`shop-layout ${styles.shop}`}>
           <div className="shop-column">{ecommerceLeft.map(([title, copy], index) => <article key={title} data-reveal><ShopFeature index={index}/><h3>{title}</h3><p>{copy}</p></article>)}</div>
-          <ShopScreenRotator />
+          <video
+            className={styles.wilde}
+            data-preview-video
+            src={`${wilde}.webm`}
+            poster={`${wilde}-poster.webp`}
+            aria-label="Recorrido por la tienda online de Wilde en un celular"
+            width="581"
+            height="1200"
+            muted
+            playsInline
+            loop
+            preload="none"
+          />
           <div className="shop-column">{ecommerceRight.map(([title, copy], index) => <article key={title} data-reveal><ShopFeature index={index+4}/><h3>{title}</h3><p>{copy}</p></article>)}</div>
         </div>
         <div className="ecommerce-actions"><a className="cta-glow primary" href={WHATSAPP_URL}><span className="desktop-only">Quiero una tienda online</span><span className="mobile-only">Contactanos</span></a><a className="cta-glow secondary" href={WHATSAPP_URL}><span className="desktop-only">Quiero hablar con un experto</span><span className="mobile-only">Contacta un experto</span></a></div>

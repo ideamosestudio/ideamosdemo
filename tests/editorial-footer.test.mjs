@@ -15,6 +15,16 @@ async function* sitePages(directory) {
   }
 }
 
+test("Contacto conserva el menú y pasa directamente al formulario integrado", async () => {
+  const html = await readFile(new URL("contacto/index.html", out), "utf8");
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+  assert.ok(main);
+  assert.match(main, /<nav [^>]*aria-label="Navegación principal"/);
+  assert.match(main, /aria-controls="mobile-menu/);
+  assert.match(main, /<\/header>\s*<footer class="editorial-footer">/);
+  assert.equal(main.match(/<form\b/g)?.length, 1);
+});
+
 test("todas las páginas del sitio usan el formulario y footer integrado", async () => {
   let pages = 0;
   for await (const { url, html } of sitePages(out)) {
