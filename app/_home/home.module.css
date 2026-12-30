@@ -213,6 +213,8 @@
   }
 }
 
+.google p:first-child { margin: 0 0 25px; }
+
 .google :global(.module-base-copy__line) {
   white-space: normal !important;
   text-wrap: pretty;

@@ -60,7 +60,7 @@ export default function Home() {
             <HomeWebStatement
               id="google"
               webComparison
-              webEyebrow={<CircularIdentity label="SEO · GOOGLE ADS" />}
+              webEyebrow={<p>POSICIONAMIENTO EN GOOGLE</p>}
               webPreview={<GoogleVideo />}
               webHeading={<>
                 <span>Convertimos tu web en una</span>{" "}
