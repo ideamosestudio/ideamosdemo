@@ -9,6 +9,10 @@ export default function ServiceComparison() {
       <header>
         <p className={styles.eyebrow}>SEO Y GOOGLE ADS</p>
         <h2 id="services-heading">Dos formas de aparecer <span>en Google</span></h2>
+        <p className={styles.intro}>
+          Con <strong>SEO</strong> ganás visibilidad<span> en los resultados orgánicos</span>.{" "}<br />
+          Con <strong>Google Ads</strong> atraés clientes<span> que buscan lo que ofrecés</span>.
+        </p>
       </header>
       <div className={styles.columns}>
         {services.map(({ href, title, text, benefits, cta }) => (

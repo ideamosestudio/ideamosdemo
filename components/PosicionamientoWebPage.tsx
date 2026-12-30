@@ -87,11 +87,11 @@ const faq=[
   href:"#contacto-servicio", label:"Hablar de mi negocio"
  }
 ];
-type SectionProps = {url:string;serviceComparison?:ReactNode};
+type SectionProps = {url:string;serviceComparison?:ReactNode;showShortcuts?:boolean};
 
-export default function Overview({url,cover,serviceComparison}:SectionProps & {cover?:{className:string;hero:ReactNode}}){
+export default function Overview({cover,...sectionProps}:SectionProps & {cover?:{className:string;hero:ReactNode}}){
  const pageClass=[s.page,a.page,x.page].join(" ");
- const sections=<Sections url={url} serviceComparison={serviceComparison}/>;
+ const sections=<Sections {...sectionProps}/>;
  return <main id={cover ? undefined : "inicio"} data-mobile-layout="service" data-native-scroll="" data-landing="posicionamiento-web" data-service="posicionamiento" className={cover?.className ?? pageClass}>
   <LandingSignals/>
   {cover?.hero ?? <header className={a.hero+" "+x.hero}>
@@ -108,12 +108,12 @@ export default function Overview({url,cover,serviceComparison}:SectionProps & {c
  </main>
 }
 
-function Sections({url,serviceComparison}:SectionProps){
+function Sections({url,serviceComparison,showShortcuts=true}:SectionProps){
  const schema={"@context":"https://schema.org","@type":"FAQPage","@id":url+"#preguntas",inLanguage:"es-AR",mainEntity:faq.map(({question:name,lead:text})=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
  return <>
-  <nav className={x.shortcuts} aria-label="En esta página">
+  {showShortcuts && <nav className={x.shortcuts} aria-label="En esta página">
    <a href="#servicios">Servicios</a><a href="#orientacion"><span>Qué me conviene</span><span>Elegir</span></a><a href="#diferencias">Comparar</a><a href="#preguntas"><span>Preguntas</span><span>Dudas</span></a><a href="#contacto-servicio">Consultar</a>
-  </nav>
+  </nav>}
   {serviceComparison ?? <section className={x.paths} id="servicios"><div className={x.wrap}>
    <span className={a.tag}>SEO y Google Ads</span><h2>Dos formas de aparecer en Google</h2>
    <div className={x.cards}>{services.map(item=><a className={x.card} key={item.href} href={item.href}>

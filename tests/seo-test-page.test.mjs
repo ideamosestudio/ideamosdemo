@@ -9,6 +9,9 @@ test("SEO TEST usa una ruta propia y mantiene Posicionamiento como destino públ
     read("seotest/index.html"), read("posicionamiento-web/index.html"), read("index.html"), read("sitemap.xml"),
   ]);
   assert.match(preview, /<title>SEO TEST \| Ideamos<\/title>/);
+  assert.match(preview, /aria-label="Navegación principal"/);
+  assert.doesNotMatch(preview, /aria-label="En esta página"/);
+  assert.match(original, /aria-label="En esta página"/);
   assert.match(preview, /name="robots" content="noindex, nofollow"/);
   assert.match(preview, /rel="canonical" href="https:\/\/ideamos\.com\.ar\/seotest\/"/);
   assert.match(preview, /"@id":"https:\/\/ideamos\.com\.ar\/seotest\/#preguntas"/);

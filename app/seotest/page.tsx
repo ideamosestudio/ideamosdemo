@@ -58,7 +58,7 @@ export default function SeoTest() {
       serviceType="Posicionamiento SEO y publicidad en Google Ads"
       serviceImage={image}
     />
-    <Overview url={SITE_URL + path} serviceComparison={<ServiceComparison />} cover={{
+    <Overview url={SITE_URL + path} showShortcuts={false} serviceComparison={<ServiceComparison />} cover={{
       className: `home-page test2027-specular web-cover ${styles.page}`,
       hero: <HomeHero copy={heroCopy} compactMobile showLogos={false} />,
     }} />
