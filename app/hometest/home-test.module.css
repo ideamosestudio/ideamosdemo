@@ -110,6 +110,7 @@
 
 .eyebrow {
   display: block;
+  padding-top: 15px;
   color: #c94700;
   font: 700 12px/1.5 "Poppins", sans-serif;
   letter-spacing: .16em;
