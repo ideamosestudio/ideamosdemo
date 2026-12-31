@@ -63,6 +63,9 @@ test("SEO TEST compara los dos servicios con sus videos y enlaces propios", asyn
     assert.ok(column.includes(`/${path}.mp4"`));
     assert.ok(column.includes(`/${path}.webp"`));
     assert.ok(column.includes(`/${slug}/"`));
+    const service = index === 0 ? "SEO" : "Google Ads";
+    assert.ok(column.includes(`>Quiero asesoramiento en ${service}</a>`));
+    assert.ok(original.includes(`Conocer el servicio de ${service}`));
     assert.match(column, /<h3\b[\s\S]*<p>[\s\S]*<video [^>]*preload="none"[\s\S]*<ul>[\s\S]*<a /);
     assert.equal(column.match(/<li>/g)?.length, 3);
     for (const ext of ["mp4", "webp"]) {

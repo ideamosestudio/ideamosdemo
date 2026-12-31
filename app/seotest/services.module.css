@@ -1,6 +1,5 @@
 :global(#site-root) section.comparison {
   --accent: #ff5a00;
-  --rule: #e3e4e8;
   --copy-size: 16px;
   position: relative;
   isolation: isolate;
@@ -98,18 +97,10 @@
   margin: auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  position: relative;
-}
-
-.columns::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 50%;
-  width: 1px;
-  background: linear-gradient(transparent, #d9dbe1 10% 90%, transparent);
 }
 
 .columns article {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -188,8 +179,11 @@
 }
 
 .columns ul {
-  width: min(90%, 452px);
-  margin: 0 0 40px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 4cqi, 24px);
+  width: 96%;
+  margin: 16px 0 44px;
   padding: 0;
   list-style: none;
 }
@@ -197,29 +191,43 @@
 :global(#site-root) .columns ul li {
   position: static;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   margin: 0;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--rule);
+  padding: 0;
   color: #323235;
-  font: 400 var(--copy-size)/1.5 Roboto, Arial, sans-serif;
-  text-align: left !important;
+  font: 400 var(--copy-size)/1.45 Roboto, Arial, sans-serif;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .columns li svg {
   flex: none;
-  color: var(--accent);
-  margin-inline: 4px;
+  color: #171719;
 }
 
 .columns a {
   margin-top: auto;
+  text-wrap: balance;
 }
 
-@media (max-width: 920px) {
-  .columns ul { width: 100%; }
-  :global(#site-root) .columns ul li { gap: 10px; }
+/* Keep the longest benefit to two lines in the three-icon layout. */
+@container (width < 500px) {
+  .columns ul {
+    grid-template-columns: 1fr;
+    width: min(100%, 320px, 100vw - 60px);
+    gap: 22px;
+    margin: 12px 0 36px;
+  }
+
+  :global(#site-root) .columns ul li {
+    flex-direction: row;
+    text-align: left !important;
+    text-wrap: pretty;
+  }
+
+  .columns li svg { width: 26px; height: 26px; }
 }
 
 @media (max-width: 800px) {
@@ -238,8 +246,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .columns::before { content: none; }
-
   :global(#site-root) .columns article h3 {
     font-size: clamp(22px, 6.5vw, 30px);
     gap: 8px;
@@ -250,11 +256,8 @@
   }
 
   .columns article + article {
-    margin-top: 48px;
-    padding-top: 48px;
-    border-top: 1px solid var(--rule);
+    margin-top: 80px;
   }
 
   .demo { margin-block: 20px; }
-  .columns ul { width: min(100% - 30px, 390px); margin-bottom: 32px; }
 }
