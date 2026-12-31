@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "../navigation-desktop.css";
+import "../viewport-cover.css";
 import "../house-style.css";
 import "../test2027/test2027-layout.css";
 import SpecularButtons from "../test2027/SpecularButtons";

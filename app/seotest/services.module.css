@@ -14,7 +14,7 @@ section.comparison::before {
 
 .comparison header {
   width: min(92%, 1080px);
-  margin: 0 auto clamp(44px, 3.75vw, 60px);
+  margin: 0 auto clamp(48px, 5vw, 80px);
 }
 
 :global(#site-root) .comparison .eyebrow {
@@ -68,49 +68,51 @@ section.comparison::before {
     font-size: 14.5px;
     line-height: 1.55;
   }
-
 }
 
 @media (max-width: 540px) {
   .intro span { display: none; }
 }
 
-.columns {
-  width: min(92%, 1320px);
+.rows {
+  --spacing: clamp(60px, 6.3vw, 96px);
+  width: min(88%, 1560px);
   margin: auto;
+}
+
+.rows article {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.columns article {
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
   align-items: center;
-  padding: 0 clamp(24px, 3.2vw, 50px);
 }
 
-.columns article + article {
-  border-left: 1px solid var(--rule);
+.rows article + article {
+  margin-top: var(--spacing);
+  padding-top: var(--spacing);
+  border-top: 1px solid var(--rule);
 }
 
-:global(#site-root) .columns article h3 {
+.copy {
+  text-align: left;
+}
+
+:global(#site-root) .rows .copy h3 {
   margin: 0;
-  font: 800 clamp(28px, 2.35vw, 35px)/1.1 "Gilroy ExtraBold", Arial, sans-serif;
+  font: 800 clamp(32px, 3.8vw, 46px)/1.08 "Gilroy ExtraBold", Arial, sans-serif;
   letter-spacing: -.03em;
-  text-align: center;
+  text-align: inherit;
 }
 
-:global(#site-root) .columns article p {
-  margin: 10px 0 0;
+:global(#site-root) .rows .copy p {
+  margin: 16px 0 0;
   color: #535356;
   font: 400 clamp(16px, 1.25vw, 18px)/1.5 Roboto, Arial, sans-serif;
-  text-align: center;
+  text-align: inherit;
 }
 
 .demo {
   position: relative;
   width: 100%;
-  margin: 18px auto;
 }
 
 .demo video {
@@ -152,14 +154,14 @@ section.comparison::before {
   outline-offset: 4px !important;
 }
 
-.columns ul {
-  width: min(88%, 430px);
-  margin: 0 0 30px;
+.copy ul {
+  width: min(94%, 460px);
+  margin: 16px 0 40px;
   padding: 0;
   list-style: none;
 }
 
-:global(#site-root) .columns ul li {
+:global(#site-root) .copy ul li {
   position: static;
   display: flex;
   align-items: center;
@@ -172,18 +174,13 @@ section.comparison::before {
   text-align: left !important;
 }
 
-.columns li svg {
+.copy li svg {
   flex: none;
   color: var(--accent);
 }
 
-.columns a {
-  margin-top: auto;
-}
-
 @media (max-width: 920px) {
-  .columns ul { width: 100%; }
-  :global(#site-root) .columns ul li { font-size: 15px; gap: 10px; }
+  :global(#site-root) .copy ul li { font-size: 15px; gap: 10px; }
 }
 
 @media (max-width: 800px) {
@@ -197,22 +194,24 @@ section.comparison::before {
     text-wrap: balance;
   }
 
-  .columns {
+  .rows {
+    --spacing: 48px;
     width: min(100%, 570px);
-    grid-template-columns: minmax(0, 1fr);
   }
 
-  .columns article {
+  .rows article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
     padding-inline: 15px;
   }
 
-  .columns article + article {
-    margin-top: 48px;
-    padding-top: 48px;
-    border-left: none;
-    border-top: 1px solid var(--rule);
+  .copy {
+    width: min(100% - 30px, 390px);
+    margin: auto;
+    text-align: center;
   }
 
-  .demo { margin-block: 14px; }
-  .columns ul { width: min(100% - 30px, 390px); }
+  .copy [data-circular-identity] { margin-inline: auto; }
+  :global(#site-root) .rows .copy h3 { font-size: clamp(27px, 7.5vw, 36px); }
+  .copy ul { width: 100%; margin-bottom: 30px; }
 }

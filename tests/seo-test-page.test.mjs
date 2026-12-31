@@ -41,17 +41,17 @@ test("SEO TEST compara los dos servicios con sus videos y enlaces propios", asyn
   const [preview, original] = await Promise.all([read("seotest/index.html"), read("posicionamiento-web/index.html")]);
   const comparison = preview.match(/<section [^>]*id="servicios"[\s\S]*?<\/section>/)?.[0];
   assert.ok(comparison);
-  assert.doesNotMatch(comparison, /<img\b/);
-  const columns = comparison.match(/<article\b[\s\S]*?<\/article>/g);
-  assert.equal(columns?.length, 2);
+  assert.doesNotMatch(comparison, /<img\b(?![^>]*ideamos-symbol\.webp)/);
+  const rows = comparison.match(/<article\b[\s\S]*?<\/article>/g);
+  assert.equal(rows?.length, 2);
   for (const [index, name, slug] of [[0, "SEO", "agencia-posicionamiento-seo"], [1, "Ads", "agencia-google-ads"]]) {
-    const column = columns[index];
+    const row = rows[index];
     const path = `media/seotest/Ideamos-${name}-Blanco`;
-    assert.ok(column.includes(`/${path}.mp4"`));
-    assert.ok(column.includes(`/${path}.webp"`));
-    assert.ok(column.includes(`/${slug}/"`));
-    assert.match(column, /<video [^>]*preload="none"/);
-    assert.equal(column.match(/<li>/g)?.length, 3);
+    assert.ok(row.includes(`/${path}.mp4"`));
+    assert.ok(row.includes(`/${path}.webp"`));
+    assert.ok(row.includes(`/${slug}/"`));
+    assert.match(row, /data-circular-identity[\s\S]*<h3>[\s\S]*<\/a>[\s\S]*<video [^>]*preload="none"/);
+    assert.equal(row.match(/<li>/g)?.length, 3);
     for (const ext of ["mp4", "webp"]) {
       const file = await readFile(new URL(`../out/${path}.${ext}`, import.meta.url));
       assert.ok(file.length > 0);

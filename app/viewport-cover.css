@@ -1,0 +1,9 @@
+/* Center the content below the fixed navigation, with room to grow on short screens. */
+@media (min-width: 960px) {
+  main:is(.web-cover, .shops-page.navigation-page) > section.hero {
+    --compact-cover-height: 100svh;
+    --compact-cover-header: 68px;
+    --compact-cover-top: min(64px, 6svh);
+    --compact-cover-bottom: var(--compact-cover-top);
+  }
+}
