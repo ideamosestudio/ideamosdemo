@@ -19,13 +19,15 @@ type HomeHeroProps = {
   compactMobile?: boolean;
   showLogos?: boolean;
   videoBase?: string;
+  independentPlayback?: boolean;
 };
 
-export default function HomeHero({ preview = false, copy, compactMobile = false, showLogos = true, videoBase = "/media/hero" }: HomeHeroProps = {}) {
+export default function HomeHero({ preview = false, copy, compactMobile = false, showLogos = true, videoBase = "/media/hero", independentPlayback }: HomeHeroProps = {}) {
   const poster = asset(`${videoBase}-poster.webp`);
   return <section className="hero" id={preview ? undefined : "inicio"} data-compact-mobile={compactMobile ? "" : undefined}>
       {preview ? <img className="hero-video" src={poster} width="1920" height="1080" alt="" loading="lazy" decoding="async" /> : <ManagedBackgroundVideo
         eager
+        independentPlayback={independentPlayback}
         className="hero-video"
         src={asset(`${videoBase}.mp4`)}
         poster={poster}

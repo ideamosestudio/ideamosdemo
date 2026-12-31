@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { observeVideoVisibility } from "../../lib/video-visibility";
+import { media } from "./paths";
 import styles from "./services.module.css";
+
+const openingFrame = media + "seotest/busqueda-inicio.webp";
 
 export default function ServiceVideo({ title, source }: { title: string; source: string }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -20,35 +24,33 @@ export default function ServiceVideo({ title, source }: { title: string; source:
     const clip = video.current;
     if (!clip) return;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    let visible = false;
+    const preload = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      if (!motion.matches && !document.hidden) clip.preload = "auto";
+      preload.disconnect();
+    }, { rootMargin: "500px 0px" });
+    preload.observe(clip);
 
-    const update = () => {
-      if (visible && !document.hidden && (manualPlay.current ?? !motion.matches)) {
-        void clip.play().catch(() => setPlaying(false));
-      } else {
+    const disconnect = observeVideoVisibility(clip, (visible, reducedMotion) => {
+      // Both clips start at the empty search box. For stills, show the results.
+      const poster = reducedMotion ? source + ".webp" : openingFrame;
+      if (clip.getAttribute("poster") !== poster) clip.poster = poster;
+      if (visible && (manualPlay.current ?? !reducedMotion)) {
+        if (clip.paused) void clip.play().catch(() => setPlaying(false));
+      } else if (!clip.paused) {
         clip.pause();
       }
-    };
-
-    const observer = new IntersectionObserver(([entry]) => {
-      // Start once in view, then avoid repeated pause/play near the threshold.
-      visible = entry.isIntersecting && (visible || !clip.paused || entry.intersectionRatio >= .35);
-      update();
-    }, { threshold: [0, .35] });
-    observer.observe(clip);
-    motion.addEventListener("change", update);
-    document.addEventListener("visibilitychange", update);
+    });
     return () => {
-      observer.disconnect();
-      motion.removeEventListener("change", update);
-      document.removeEventListener("visibilitychange", update);
+      preload.disconnect();
+      disconnect();
     };
-  }, []);
+  }, [source]);
 
   return (
     <div className={styles.demo}>
       <video
-        ref={video} src={source + ".mp4"} poster={source + ".webp"}
+        ref={video} src={source + ".mp4"} poster={openingFrame}
         muted loop playsInline preload="none" width="1280" height="720" aria-hidden="true"
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
       />

@@ -82,6 +82,7 @@ export default function Page() {
         contactClassName: advisor.contact,
         contactMedia: <div className={advisor.media} aria-hidden="true">
           <ManagedBackgroundVideo
+            independentPlayback
             src={media + "seotest/asesoramiento.mp4"}
             poster={media + "seotest/asesoramiento.webp"}
             width={1088}
@@ -96,11 +97,11 @@ export default function Page() {
       }}
       cover={{
         className: `home-page test2027-specular web-cover ${styles.page}`,
-        hero: <HomeHero copy={heroCopy} videoBase={videoBase} compactMobile showLogos={false} />,
+        hero: <HomeHero copy={heroCopy} videoBase={videoBase} compactMobile showLogos={false} independentPlayback />,
         closing: <div className={`home-page ${styles.closing}`}>
           <LightGridFrame className="home-closing-light-grid">
             <HomeTestimonials />
-            <HomeAdvisorySection />
+            <HomeAdvisorySection independentPlayback />
           </LightGridFrame>
         </div>,
       }}

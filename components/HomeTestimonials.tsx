@@ -39,6 +39,7 @@ export default function HomeTestimonials() {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      document.dispatchEvent(new Event("ideamos-testimonial-closed"));
     };
   }, [openVideo]);
 

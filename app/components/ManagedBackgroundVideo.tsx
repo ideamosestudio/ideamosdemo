@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { observeVideoVisibility } from "../../lib/video-visibility";
 
 type NetworkInformation = {
   saveData?: boolean;
@@ -19,6 +20,7 @@ type ManagedBackgroundVideoProps = {
   className?: string;
   eager?: boolean;
   playWhileVisible?: boolean;
+  independentPlayback?: boolean;
   width?: number;
   height?: number;
 };
@@ -69,6 +71,7 @@ export default function ManagedBackgroundVideo({
   className,
   eager = false,
   playWhileVisible = false,
+  independentPlayback = false,
   width,
   height,
 }: ManagedBackgroundVideoProps) {
@@ -82,6 +85,7 @@ export default function ManagedBackgroundVideo({
     if (!video) return;
 
     const posterOnly = shouldUsePosterOnly();
+    const isPosterOnly = () => independentPlayback ? shouldUsePosterOnly() : posterOnly;
     const sources = video.querySelectorAll<HTMLSourceElement>("source[data-src]");
     let preloadObserver: IntersectionObserver | null = null;
 
@@ -90,8 +94,9 @@ export default function ManagedBackgroundVideo({
     };
 
     const loadVideoOnce = () => {
-      if (posterOnly || video.dataset.loaded === "true" || !sources.length) return;
+      if (video.dataset.loaded === "true" || !sources.length || isPosterOnly()) return;
 
+      if (independentPlayback && !eager) video.preload = "auto";
       // Native source selection skips unsupported codecs and can retry the original.
       sources.forEach(source => {
         if (source.dataset.src) source.src = source.dataset.src;
@@ -106,6 +111,39 @@ export default function ManagedBackgroundVideo({
         activeManagedVideo = null;
       }
     };
+
+    if (eager) {
+      loadPosterOnce();
+      loadVideoOnce();
+    } else {
+      preloadObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          loadPosterOnce();
+          loadVideoOnce();
+          preloadObserver?.disconnect();
+        },
+        { rootMargin: "500px 0px", threshold: 0 },
+      );
+      preloadObserver.observe(video);
+    }
+
+    // Two sections can share the viewport. On these pages each clip follows
+    // its own visibility instead of pausing its still-visible neighbour.
+    if (independentPlayback) {
+      const disconnect = observeVideoVisibility(video, visible => {
+        if (!visible || isPosterOnly()) {
+          pauseVideo();
+        } else if (video.paused) {
+          loadVideoOnce();
+          void video.play().catch(() => {});
+        }
+      });
+      return () => {
+        preloadObserver?.disconnect();
+        disconnect();
+      };
+    }
 
     const playbackObserver = new IntersectionObserver(
       ([entry]) => {
@@ -130,22 +168,6 @@ export default function ManagedBackgroundVideo({
       { threshold: playWhileVisible ? 0 : [0, 0.4, 1] },
     );
 
-    if (eager) {
-      loadPosterOnce();
-      loadVideoOnce();
-    } else {
-      preloadObserver = new IntersectionObserver(
-        ([entry]) => {
-          if (!entry.isIntersecting) return;
-          loadPosterOnce();
-          loadVideoOnce();
-          preloadObserver?.disconnect();
-        },
-        { rootMargin: "500px 0px", threshold: 0 },
-      );
-      preloadObserver.observe(video);
-    }
-
     const pauseWhenPageIsHidden = () => {
       if (document.hidden) pauseVideo();
     };
@@ -161,7 +183,7 @@ export default function ManagedBackgroundVideo({
       window.removeEventListener("pagehide", pauseVideo);
       pauseVideo();
     };
-  }, [eager, playWhileVisible, poster, src]);
+  }, [eager, playWhileVisible, independentPlayback, poster, src]);
 
   return (
     <video

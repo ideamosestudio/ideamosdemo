@@ -34,7 +34,7 @@ export function HomeLogoMarquee() {
   </div>;
 }
 
-export function HomeAdvisorySection({ darkGrid = false, showMarquee = true }: { darkGrid?: boolean; showMarquee?: boolean } = {}) {
+export function HomeAdvisorySection({ darkGrid = false, showMarquee = true, independentPlayback }: { darkGrid?: boolean; showMarquee?: boolean; independentPlayback?: boolean } = {}) {
   return <>
     {showMarquee && <HomeLogoMarquee />}
     <section className="human-cta home-advisory shared-section-bg">
@@ -49,6 +49,7 @@ export function HomeAdvisorySection({ darkGrid = false, showMarquee = true }: { 
         <a className="orange-cta" href={WHATSAPP_URL}>QUIERO AGENDAR UNA ASESORÍA</a>
       </div>
       <ManagedBackgroundVideo
+        independentPlayback={independentPlayback}
         src={asset("/media/videollamada-final.webm")}
         poster={asset("/media/human-poster-square.webp")}
         width={1254}

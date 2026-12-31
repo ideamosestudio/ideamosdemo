@@ -66,7 +66,7 @@ test("Posicionamiento web compara los dos servicios con sus videos y enlaces pro
     const column = columns[index];
     const path = `media/seotest/Ideamos-${name}-Blanco`;
     assert.ok(column.includes(`/${path}.mp4"`));
-    assert.ok(column.includes(`/${path}.webp"`));
+    assert.ok(column.includes('poster="/media/seotest/busqueda-inicio.webp"'));
     assert.ok(column.includes(`/${slug}/"`));
     const service = index === 0 ? "SEO" : "Google Ads";
     assert.ok(column.includes(`>Quiero asesoramiento en ${service}</a>`));
@@ -77,6 +77,7 @@ test("Posicionamiento web compara los dos servicios con sus videos y enlaces pro
       assert.ok(file.length > 0);
     }
   }
+  assert.ok((await readFile(new URL("../out/media/seotest/busqueda-inicio.webp", import.meta.url))).length);
 });
 
 test("Posicionamiento web ofrece contacto directo al empezar la recomendación", async () => {
