@@ -1,4 +1,5 @@
-:global(#site-root) .section:global(#orientacion) {
+:global(#site-root) .section:global(#orientacion),
+:global(#site-root) .contact:global(#contacto-servicio) {
   --accent: #ff650b;
   --muted: #bfc0c6;
   --line: #ffffff21;
@@ -43,7 +44,7 @@
     letter-spacing: -.04em;
   }
 
-  & p {
+  & > div > div:first-child > p, & [data-result] p {
     display: block;
     margin-top: 24px;
     font: 300 var(--copy-size)/1.72 "Roboto Light", Roboto, Arial, sans-serif;
@@ -51,6 +52,27 @@
     text-wrap: pretty;
   }
 
+  @media (max-width: 1400px) {
+    --copy-size: 14.5px;
+  }
+
+  @media (max-width: 940px) {
+    & > div > div:first-child > span { font-size: 11px; letter-spacing: .3em; }
+  }
+
+  @media (max-width: 800px) {
+    padding-block: 64px;
+    & > div {
+      width: min(90%, 560px);
+      grid-template-columns: 100%;
+      gap: 40px;
+    }
+    & h2 { margin-top: 18px; font-size: clamp(34px, 9vw, 42px); }
+    & > div > div:first-child > p, & [data-result] p { margin-top: 16px; line-height: 1.55; }
+  }
+}
+
+:global(#site-root) .section:global(#orientacion) {
   & > div > div:first-child > a {
     display: inline-flex;
     margin-top: 36px;
@@ -161,12 +183,7 @@
     border-top: 1px solid var(--line);
   }
 
-  @media (max-width: 1400px) {
-    --copy-size: 14.5px;
-  }
-
   @media (max-width: 940px) {
-    & > div > div:first-child > span { font-size: 11px; letter-spacing: .3em; }
     & button[aria-pressed] { padding: 8px 12px; gap: 10px; min-height: 56px; }
     & progress { width: 54px; }
     & progress + div { padding-left: 62px; }
@@ -174,19 +191,91 @@
   }
 
   @media (max-width: 800px) {
-    padding-block: 64px;
-    & > div {
-      width: min(90%, 560px);
-      grid-template-columns: 100%;
-      gap: 40px;
-    }
     & [data-result="true"] { grid-row: 1; }
-    & h2 { margin-top: 18px; font-size: clamp(34px, 9vw, 42px); }
-    & p { margin-top: 16px; line-height: 1.55; }
     & > div > div:first-child > a { margin-top: 24px; }
     & [data-result] { padding: 12px 18px 22px; border-radius: 18px; }
     & [data-result="false"] h3 { margin: 6px 0 20px; }
     & [data-result="true"] h3 { font-size: clamp(25px, 7.5vw, 32px); }
     & [data-result="true"] header + div { gap: 18px; }
+  }
+}
+
+:global(#site-root) .contact:global(#contacto-servicio) {
+  & h2 {
+    max-width: none;
+    font-size: clamp(32px, 2.9vw, 45px);
+    text-wrap: balance;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+  & h2 em { color: #ff792e; }
+  & :global(#propuesta) {
+    display: grid;
+    gap: 22px;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: white;
+
+    & > label {
+      font: 800 18px/1.3 "Gilroy ExtraBold", Arial, sans-serif;
+      text-align: left !important;
+    }
+    & > label small {
+      color: #b2b2b9;
+      font: 400 14px/1.4 Roboto, Arial, sans-serif;
+    }
+    & > label :is(input, textarea) {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      margin-top: 9px;
+      border: 1px solid #39393d;
+      border-radius: 12px;
+      background: #121214;
+      color: #fff;
+      font: 400 16px/1.45 Roboto, Arial, sans-serif;
+      &::placeholder { color: #a5a5ad; opacity: 1; }
+      &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    }
+    & > label textarea {
+      height: auto;
+      field-sizing: content;
+      min-height: calc(4lh + 30px);
+      max-height: calc(10lh + 30px);
+      resize: vertical;
+    }
+    & > div {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 6px 0 0;
+    }
+    & > div > :is(a, button) {
+      text-decoration: none;
+      text-wrap: balance;
+    }
+    & dialog {
+      background: #fff;
+      color: #141414;
+      & h3 { color: #141414; }
+      & p { color: #333 !important; }
+    }
+  }
+
+  @media (max-width: 1220px) {
+    & :global(#propuesta) > div { grid-template-columns: 1fr; gap: 12px; }
+  }
+  @media (max-width: 800px) {
+    & h2 { font-size: clamp(30px, 7.8vw, 39px); }
+    & :global(#propuesta) { gap: 18px; }
+  }
+}
+
+@layer ideamos-cta {
+  :global(#site-root) .contact :global(#propuesta) > div > :is(a, button) {
+    width: 100% !important;
   }
 }

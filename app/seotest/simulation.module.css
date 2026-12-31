@@ -1,7 +1,8 @@
 :global(#site-root) section.section {
   background: #fff;
   color: #141414;
-  padding-top: clamp(80px, 7vw, 112px);
+  padding-block: clamp(80px, 7vw, 112px);
+  &::before { content: none; }
 }
 
 .split {
@@ -15,7 +16,7 @@
   padding-bottom: 28px;
 }
 
-:global(#site-root) .section .label {
+:global(#site-root) .section .label, :global(#site-root) .section .table thead th:first-child {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -25,7 +26,7 @@
   color: #161616;
 }
 
-.label::before {
+.label::before, .table thead th:first-child::before {
   content: "";
   width: 7px;
   height: 7px;
@@ -35,14 +36,16 @@
   box-shadow: 0 0 16px var(--accent);
 }
 
-:global(#site-root) .section .split {
+:global(#site-root) .section .split, :global(#site-root) .section .compareTitle {
   & h2 {
     margin: 24px 0;
     font: 800 clamp(38px, 3.5vw, 54px)/1.06 "Gilroy ExtraBold", Arial, sans-serif;
     letter-spacing: -.04em;
     color: #111;
   }
+}
 
+:global(#site-root) .section .split {
   & h2 span { display: block; color: #d64a00; }
   & p {
     margin: 0;
@@ -53,6 +56,12 @@
   }
   & p strong { font: 700 1em Roboto, Arial, sans-serif; color: #111; white-space: nowrap; }
   & p + p { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 22px; }
+  & p + a {
+    display: inline-flex;
+    margin-top: clamp(24px, 2.5vw, 36px);
+    max-width: 100%;
+    text-wrap: balance;
+  }
   & p a {
     display: inline;
     min-height: 0;
@@ -291,9 +300,9 @@
 }
 
 @media (max-width: 700px) {
-  :global(#site-root) section.section { padding-top: 64px; }
+  :global(#site-root) section.section { padding-block: 64px; }
   :global(#site-root) .section .label { font-size: 11px; letter-spacing: .3em; justify-content: center; }
-  :global(#site-root) .section .split h2 { margin: 18px 0; font-size: clamp(34px, 9vw, 42px); }
+  :global(#site-root) .section :is(.split, .compareTitle) h2 { margin: 18px 0; font-size: clamp(34px, 9vw, 42px); }
   :global(#site-root) .section .split p { line-height: 1.55; }
 }
 
@@ -302,4 +311,73 @@
   :global(#site-root) .section .browser button { padding-inline: 8px; }
   :global(#site-root) .section .browser button small i { display: none; }
   .query { font-size: 13.5px; }
+}
+
+:global(#site-root) .section .table {
+  --accent: #ff5a00;
+  --line: #dedfe3;
+  margin-top: clamp(36px, 4vw, 64px);
+  padding-top: clamp(36px, 4vw, 64px);
+  border-top: 1px solid var(--line);
+
+  & .compareTitle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: clamp(36px, 4vw, 60px);
+    & h2 { margin: 0; }
+  }
+  & table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  & th, & td {
+    text-align: inherit;
+    padding: 20px 16px 20px 0;
+    color: #141414;
+    font: 800 18px/1.4 "Gilroy ExtraBold", Arial, sans-serif;
+  }
+  & thead th {
+    vertical-align: middle;
+    padding-block: 0 24px;
+    font-size: clamp(26px, 2.1vw, 32px);
+    letter-spacing: -.035em;
+  }
+  & thead th:first-child {
+    display: table-cell;
+    width: 25%;
+    font-size: 12px;
+    letter-spacing: .26em;
+    &::before { display: inline-block; margin-right: 10px; vertical-align: .08em; }
+  }
+  & small { display: block; font: 400 15px/1.5 Roboto, Arial, sans-serif; color: #52535b; letter-spacing: 0; }
+  & tbody { border-top: 1px solid #9fa1a9; }
+  & tbody tr { border-bottom: 1px solid var(--line); }
+  & tbody th div { display: flex; gap: 12px; align-items: center; }
+  & svg { flex: none; color: #ed5400; }
+  & td { font: 400 16px/1.55 Roboto, Arial, sans-serif; color: #424249; }
+  & tbody tr:first-child td { font-weight: 700; color: #d64a00; }
+
+  @media (max-width: 960px) {
+    & tbody th { font-size: 16px; }
+    & td { font-size: 15px; }
+    & thead th:first-child { letter-spacing: .15em; }
+  }
+  @media (max-width: 760px) {
+    & .compareTitle { flex-direction: column; text-align: center; }
+    & table, & thead, & tbody { display: block; }
+    & th, & td, & small { text-align: center !important; }
+    & tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+    & thead th:first-child { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    & thead th { padding: 0 0 18px; font-size: clamp(21px, 6vw, 26px); }
+    & small { font-size: 13px; text-wrap: balance; }
+    & tbody tr { padding-block: 20px; }
+    & tbody th { grid-column: 1 / -1; padding: 0; }
+    & tbody th div { justify-content: center; gap: 8px; }
+    & svg { width: 18px; height: 18px; }
+    & td { padding: 0; font-size: 14px; text-wrap: balance; }
+  }
 }

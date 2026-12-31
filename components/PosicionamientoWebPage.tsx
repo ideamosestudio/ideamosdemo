@@ -132,25 +132,26 @@ function Sections({url,serviceComparison,showShortcuts=true,advisor,simulation}:
    </a>)}</div>
   </div></section>}
   <Advisor appearance={advisor}>
-  <section id="comparar" className={simulation?.section ?? x.compare}><div className={x.wrap}>
+  <section id="comparar" className={simulation ? simulation.section+" white-section" : x.compare}><div className={x.wrap}>
    <div className={simulation?.split ?? x.split}>
     <div><span className={simulation?.label ?? a.tag}>Simulación de búsqueda</span>
      <h2>{simulation?<>¿Cómo aparecer <span>en Google?</span></>:"¿Cómo aparecer en Google?"}</h2>
      <p>El <strong>SEO</strong> ayuda a que te encuentren sin pagar por cada clic. Con <strong>Google Ads</strong> pagás por publicidad en el buscador (SEM).</p>
      <p id="google-maps"><strong>¿Y en Google Maps?</strong> Tu perfil, horarios y zona son parte del <a href={seo+"#gestion"}>SEO local</a>.</p>
+     {simulation&&<a className="site-cta" href="#contacto-servicio">Quiero estar primero en Google</a>}
     </div>
     <Search styles={simulation}/>
    </div>
-   <div id="diferencias" className={x.table}>
-    <div className={x.compareTitle}>
+   <div id="diferencias" className={simulation?.table ?? x.table}>
+    <div className={simulation?.compareTitle ?? x.compareTitle}>
      <h2>¿SEO o Google Ads?</h2>
-     <a className={x.link} href="#orientacion">Ayudame a elegir</a>
+     <a className={simulation?"site-cta":x.link} href="#orientacion">Ayudame a elegir</a>
     </div>
     <table id="tabla-seo" aria-label="Diferencias entre SEO y Google Ads">
      <thead><tr>
       <th scope="col">Qué comparar</th>
-      <th scope="col"><div>SEO<small>Resultados orgánicos</small><img loading="lazy" alt="" src={media+"edicion/ads-investigamos.webp"}/></div></th>
-      <th scope="col"><div>Google Ads<small>Anuncios pagos</small><img loading="lazy" alt="" src={media+"edicion/ads-publicamos.webp"}/></div></th>
+      <th scope="col"><div>SEO<small>Resultados orgánicos</small>{!simulation&&<img loading="lazy" alt="" src={media+"edicion/ads-investigamos.webp"}/>}</div></th>
+      <th scope="col"><div>Google Ads<small>Anuncios pagos</small>{!simulation&&<img loading="lazy" alt="" src={media+"edicion/ads-publicamos.webp"}/>}</div></th>
      </tr></thead>
      <tbody>{rows.map(([label,left,right,path])=><tr key={label}>
       <th scope="row"><div><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={path}/></svg>{label}</div></th>

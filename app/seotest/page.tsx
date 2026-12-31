@@ -69,6 +69,7 @@ export default function SeoTest() {
       simulation={simulation}
       advisor={{
         className: advisor.section,
+        contactClassName: advisor.contact,
         cta: <a className="site-cta" href="#contacto-servicio">Quiero que me asesoren</a>,
       }}
       cover={{

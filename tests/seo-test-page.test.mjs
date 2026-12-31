@@ -98,6 +98,24 @@ test("SEO TEST mantiene los rubros, resultados y enlace a SEO local en la simula
   assert.match(simulation, /Panadería[\s\S]*Bicicletería[\s\S]*Aire acondicionado/);
   assert.match(simulation, /Patrocinado[\s\S]*Orgánico[\s\S]*Maps/);
   assert.match(simulation, /#gestion">SEO local<\/a>/);
+  assert.match(simulation, /id="google-maps"[\s\S]*?<\/p><a class="site-cta" href="#contacto-servicio">Quiero estar primero en Google<\/a>/);
+  assert.doesNotMatch(await read("posicionamiento-web/index.html"), /Quiero estar primero en Google/);
   assert.equal(simulation.match(/aria-pressed=/g)?.length, 6);
   assert.match(simulation, /<aside aria-live="polite">/);
+});
+
+test("SEO TEST conserva la comparación y el contacto sin ilustraciones ni foto de fondo", async () => {
+  for (const route of ["seotest", "posicionamiento-web"]) {
+    const html = await read(route + "/index.html");
+    const table = html.match(/<div id="diferencias"[\s\S]*?<\/table>/)?.[0];
+    const contact = html.match(/<section id="contacto-servicio"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(table && contact);
+    assert.equal(table.match(/<th scope="row"/g)?.length, 5);
+    assert.match(table, /href="#orientacion">Ayudame a elegir/);
+    assert.equal(table.match(/<img\b/g)?.length ?? 0, route === "seotest" ? 0 : 2);
+    assert.equal(contact.includes("posicionamiento/puerta"), route === "posicionamiento-web");
+    assert.match(contact, /Hablemos de tu negocio\.[\s\S]*Tu web[\s\S]*Qué ofrecés y dónde/);
+    assert.match(contact, /href="https:\/\/wa\.me\/[\s\S]*Consultar por WhatsApp/);
+    assert.match(contact, /aria-haspopup="dialog"[\s\S]*Consultar por email/);
+  }
 });

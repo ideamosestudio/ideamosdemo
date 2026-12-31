@@ -195,7 +195,7 @@ function recommend([time,presence,budget]:number[]){
 const images=["portadas/vidriera-ads-1080","organico/taller-720","posicionamiento/calle900","blog/elegir-canal-640"];
 const icons=[["edicion/ads-ajustamos","organico/calendario","edicion/ads-chart"],["organico/mapa","organico/mensaje","edicion/ads-ventas"],["edicion/ads-publicamos","organico/contenido","edicion/ads-layers","organico/brujula"]];
 const tips=["Primero identifiquemos qué buscan tus clientes.","Revisemos si queda claro qué ofrecés y cómo contactarte.","Antes de sumar visitas, veamos en qué paso se pierden ventas."];
-export type AdvisorAppearance = {className:string;cta:ReactNode};
+export type AdvisorAppearance = {className:string;contactClassName:string;cta:ReactNode};
 export function Advisor({children,appearance}:{children:ReactNode;appearance?:AdvisorAppearance}){
  const [answers,set]=useState<number[]>([]);
  const [web,site]=useState(""),[offer,describe]=useState(""),[note,edit]=useState("");
@@ -284,10 +284,11 @@ export function Advisor({children,appearance}:{children:ReactNode;appearance?:Ad
    </div>
   </section>
   {children}
-  <section id="contacto-servicio" className={x.end} data-included={answers.length===3}>
-   <img className={x.backdrop} src={media+"posicionamiento/puerta1774.webp"} srcSet={media+"posicionamiento/puerta900.webp 900w, "+media+"posicionamiento/puerta1774.webp 1774w"} sizes="100vw" alt="Un ciclista recibe pan en la puerta de la panadería" width="1774" height="887" loading="lazy"/>
+  <section id="contacto-servicio" className={appearance?.contactClassName ?? x.end} data-included={answers.length===3}>
+   {!appearance&&<img className={x.backdrop} src={media+"posicionamiento/puerta1774.webp"} srcSet={media+"posicionamiento/puerta900.webp 900w, "+media+"posicionamiento/puerta1774.webp 1774w"} sizes="100vw" alt="Un ciclista recibe pan en la puerta de la panadería" width="1774" height="887" loading="lazy"/>}
    <div className={x.wrap+" "+x.split}>
     <div className={x.invite}>
+     {appearance&&<span>Asesoramiento</span>}
      <h2>Hablemos de tu negocio. <em>Encontremos tu estrategia</em></h2>
      <p>Contanos qué vendés y en qué zona querés conseguir clientes.</p>
     </div>
