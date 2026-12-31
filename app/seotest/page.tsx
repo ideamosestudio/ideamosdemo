@@ -72,7 +72,7 @@ export default function SeoTest() {
         contactClassName: advisor.contact,
         cta: <a className="site-cta" href="#contacto-servicio">Quiero que me asesoren</a>,
         resultActions: <div className={advisor.resultActions}>
-          <a className="site-cta site-cta-outline" href="#contacto-servicio">Consultar a Ideamos</a>
+          <a className="site-cta site-cta-outline" href="#contacto-servicio">Consultanos</a>
           <a className="site-cta site-cta-outline" href="#servicios">Ver ambos servicios</a>
         </div>,
       }}
