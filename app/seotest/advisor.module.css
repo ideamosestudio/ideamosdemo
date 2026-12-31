@@ -151,9 +151,8 @@
     outline-offset: 3px;
   }
 
-  /* Volver, editar respuestas y consultar la recomendación. */
-  & button:not([aria-pressed], [aria-label]),
-  & [data-result="true"] a:not(:global(.site-cta)) {
+  /* Volver y empezar de nuevo. */
+  & button:not([aria-pressed], [aria-label]) {
     color: #ff9152;
   }
 
@@ -274,8 +273,28 @@
   }
 }
 
+.resultActions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 208px), 1fr));
+  gap: 14px;
+}
+
 @layer ideamos-cta {
-  :global(#site-root) .contact :global(#propuesta) > div > :is(a, button) {
+  :global(#site-root) .contact :global(#propuesta) > div > :is(a, button),
+  :global(#site-root) .resultActions > a {
     width: 100% !important;
+  }
+
+  :global(#site-root) .section .resultActions > a {
+    --cta-rim: #77777d;
+    padding-inline: 16px !important;
+    border-color: var(--cta-rim) !important;
+    background: #ffffff08 !important;
+    &:is(:hover, :focus-visible) { --cta-rim: #b6b6bd; background: #ffffff14 !important; }
+    &[href="#servicios"] {
+      --cta-rim: #ed620e;
+      --cta-glint: #ffb98221;
+      &:is(:hover, :focus-visible) { --cta-rim: #ff995b; background: #ff650b16 !important; }
+    }
   }
 }

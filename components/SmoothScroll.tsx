@@ -8,6 +8,9 @@ export default function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
+    // These pages also use native wheel scrolling on desktop.
+    if (document.querySelector('main[data-native-scroll="always"]')) return;
+
     const redesign = Boolean(document.querySelector('main[data-landing="rediseno"],main[data-service="pymes"]'));
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const pointer = window.matchMedia("(any-pointer: fine)");

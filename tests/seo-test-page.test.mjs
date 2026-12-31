@@ -10,6 +10,8 @@ test("SEO TEST usa una ruta propia y mantiene Posicionamiento como destino públ
   ]);
   assert.match(preview, /<title>SEO TEST \| Ideamos<\/title>/);
   assert.match(preview, /aria-label="Navegación principal"/);
+  assert.match(preview, /<main [^>]*data-native-scroll="always"/);
+  assert.doesNotMatch(original, /data-native-scroll="always"/);
   assert.doesNotMatch(preview, /aria-label="En esta página"/);
   assert.match(original, /aria-label="En esta página"/);
   assert.match(preview, /name="robots" content="noindex, nofollow"/);

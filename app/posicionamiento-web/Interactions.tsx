@@ -195,7 +195,12 @@ function recommend([time,presence,budget]:number[]){
 const images=["portadas/vidriera-ads-1080","organico/taller-720","posicionamiento/calle900","blog/elegir-canal-640"];
 const icons=[["edicion/ads-ajustamos","organico/calendario","edicion/ads-chart"],["organico/mapa","organico/mensaje","edicion/ads-ventas"],["edicion/ads-publicamos","organico/contenido","edicion/ads-layers","organico/brujula"]];
 const tips=["Primero identifiquemos qué buscan tus clientes.","Revisemos si queda claro qué ofrecés y cómo contactarte.","Antes de sumar visitas, veamos en qué paso se pierden ventas."];
-export type AdvisorAppearance = {className:string;contactClassName:string;cta:ReactNode};
+export type AdvisorAppearance = {
+ className:string;
+ contactClassName:string;
+ cta:ReactNode;
+ resultActions:ReactNode;
+};
 export function Advisor({children,appearance}:{children:ReactNode;appearance?:AdvisorAppearance}){
  const [answers,set]=useState<number[]>([]);
  const [web,site]=useState(""),[offer,describe]=useState(""),[note,edit]=useState("");
@@ -275,10 +280,10 @@ export function Advisor({children,appearance}:{children:ReactNode;appearance?:Ad
       <div className={x.result}>
        <p>{answers[0]===0&&answers[2]===1?"Si necesitás consultas ya, evaluemos una campaña corta mientras trabajamos el SEO.":result[1]}</p>
        <div className={x.nextStep}><b>Primer paso</b>{tips[answers[1]]}</div>
-       <div className={x.actions}>
+       {appearance?.resultActions ?? <div className={x.actions}>
         <a className={x.cta+" site-cta"} href="#contacto-servicio">Consultar con Ideamos</a>
         {result[2]!=="#contacto-servicio"&&<a className={x.link} href={result[2]}>{result[2]==="#servicios"?"Ver ambos servicios":"Ver el servicio"}</a>}
-       </div>
+       </div>}
       </div>}
     </div>
    </div>

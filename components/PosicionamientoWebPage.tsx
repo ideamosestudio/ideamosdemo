@@ -98,7 +98,7 @@ type SectionProps = {
 export default function Overview({cover,...sectionProps}:SectionProps & {cover?:{className:string;hero:ReactNode}}){
  const pageClass=[s.page,a.page,x.page].join(" ");
  const sections=<Sections {...sectionProps}/>;
- return <main id={cover ? undefined : "inicio"} data-mobile-layout="service" data-native-scroll="" data-landing="posicionamiento-web" data-service="posicionamiento" className={cover?.className ?? pageClass}>
+ return <main id={cover ? undefined : "inicio"} data-mobile-layout="service" data-native-scroll={cover ? "always" : ""} data-landing="posicionamiento-web" data-service="posicionamiento" className={cover?.className ?? pageClass}>
   <LandingSignals/>
   {cover?.hero ?? <header className={a.hero+" "+x.hero}>
    <img className={a.scene} src={media+"posicionamiento/calle1774.webp"} srcSet={media+"posicionamiento/calle900.webp 900w, "+media+"posicionamiento/calle1774.webp 1774w"} sizes="100vw" fetchPriority="high" width="1774" height="887" alt="Panadería y bicicletería en una calle de Buenos Aires al anochecer"/>

@@ -71,6 +71,10 @@ export default function SeoTest() {
         className: advisor.section,
         contactClassName: advisor.contact,
         cta: <a className="site-cta" href="#contacto-servicio">Quiero que me asesoren</a>,
+        resultActions: <div className={advisor.resultActions}>
+          <a className="site-cta site-cta-outline" href="#contacto-servicio">Consultar a Ideamos</a>
+          <a className="site-cta site-cta-outline" href="#servicios">Ver ambos servicios</a>
+        </div>,
       }}
       cover={{
         className: `home-page test2027-specular web-cover ${styles.page}`,

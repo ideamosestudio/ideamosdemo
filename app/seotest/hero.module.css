@@ -1,3 +1,17 @@
+/* Keep the fixed header opaque instead of filtering every frame behind it. */
+:global(#site-root#site-root):has(> .page) > :global(header.nav) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: #060608f2 !important;
+}
+
+/* Keep the recommendation, chart and contact legible when reversing direction. */
+.page :global(#orientacion) [data-result],
+.page :global(#combinados) svg[role="img"],
+.page :global(#contacto-servicio) > div > div:first-child {
+  animation: none;
+}
+
 /* The Google clip already includes a dark exposure. Keep its poster on small screens. */
 :global(#site-root) .page :global(.hero-video) {
   display: block !important;

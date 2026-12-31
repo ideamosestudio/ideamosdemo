@@ -31,9 +31,10 @@ export default function ServiceVideo({ title, source }: { title: string; source:
     };
 
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.intersectionRatio >= .35;
+      // Start once in view, then avoid repeated pause/play near the threshold.
+      visible = entry.isIntersecting && (visible || !clip.paused || entry.intersectionRatio >= .35);
       update();
-    }, { threshold: .35 });
+    }, { threshold: [0, .35] });
     observer.observe(clip);
     motion.addEventListener("change", update);
     document.addEventListener("visibilitychange", update);
