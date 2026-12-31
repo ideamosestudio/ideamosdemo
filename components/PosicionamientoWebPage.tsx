@@ -145,7 +145,7 @@ function Sections({url,serviceComparison,showShortcuts=true,advisor,simulation}:
    <div id="diferencias" className={simulation?.table ?? x.table}>
     <div className={simulation?.compareTitle ?? x.compareTitle}>
      <h2>¿SEO o Google Ads?</h2>
-     <a className={simulation?"site-cta":x.link} href="#orientacion">Ayudame a elegir</a>
+     {!simulation&&<a className={x.link} href="#orientacion">Ayudame a elegir</a>}
     </div>
     <table id="tabla-seo" aria-label="Diferencias entre SEO y Google Ads">
      <thead><tr>

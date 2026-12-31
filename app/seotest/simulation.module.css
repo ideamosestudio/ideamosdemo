@@ -321,10 +321,6 @@
   border-top: 1px solid var(--line);
 
   & .compareTitle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
     margin-bottom: clamp(36px, 4vw, 60px);
     & h2 { margin: 0; }
   }
@@ -367,7 +363,7 @@
     & thead th:first-child { letter-spacing: .15em; }
   }
   @media (max-width: 760px) {
-    & .compareTitle { flex-direction: column; text-align: center; }
+    & .compareTitle { text-align: center; }
     & table, & thead, & tbody { display: block; }
     & th, & td, & small { text-align: center !important; }
     & tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }

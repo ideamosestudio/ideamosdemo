@@ -113,7 +113,7 @@ test("SEO TEST conserva la comparación y el contacto sin ilustraciones ni foto 
     const contact = html.match(/<section id="contacto-servicio"[\s\S]*?<\/section>/)?.[0];
     assert.ok(table && contact);
     assert.equal(table.match(/<th scope="row"/g)?.length, 5);
-    assert.match(table, /href="#orientacion">Ayudame a elegir/);
+    assert.equal(table.includes('href="#orientacion">Ayudame a elegir'), route === "posicionamiento-web");
     assert.equal(table.match(/<img\b/g)?.length ?? 0, route === "seotest" ? 0 : 2);
     assert.equal(contact.includes("posicionamiento/puerta"), route === "posicionamiento-web");
     assert.match(contact, /Hablemos de tu negocio\.[\s\S]*Tu web[\s\S]*Qué ofrecés y dónde/);
