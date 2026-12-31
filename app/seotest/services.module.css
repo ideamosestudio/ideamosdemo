@@ -93,6 +93,7 @@
 }
 
 .columns {
+  --detail-size: max(14px, var(--copy-size) - 1px);
   width: min(92%, 1320px);
   margin: auto;
   display: grid;
@@ -113,7 +114,7 @@
   justify-content: center;
   gap: 12px;
   margin: 0;
-  font: 800 clamp(28px, 2.35vw, 35px)/1.1 "Gilroy ExtraBold", Arial, sans-serif;
+  font: 800 clamp(28px, 2.5vw, 38px)/1.1 "Gilroy ExtraBold", Arial, sans-serif;
   letter-spacing: -.03em;
   text-align: center;
 }
@@ -126,8 +127,8 @@
 
 :global(#site-root) .columns article p {
   margin: 12px 0 0;
-  color: #333;
-  font: 300 var(--copy-size)/1.72 "Roboto Light", Roboto, Arial, sans-serif;
+  color: #1c1c20;
+  font: 400 var(--detail-size)/1.72 Roboto, Arial, sans-serif;
   letter-spacing: normal;
   text-align: center;
 }
@@ -195,8 +196,8 @@
   gap: 16px;
   margin: 0;
   padding: 0;
-  color: #303034;
-  font: 400 var(--copy-size)/1.5 Roboto, Arial, sans-serif;
+  color: #242428;
+  font: 400 var(--detail-size)/1.5 Roboto, Arial, sans-serif;
   text-align: left !important;
   text-wrap: pretty;
 }

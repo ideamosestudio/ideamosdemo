@@ -87,7 +87,13 @@ const faq=[
   href:"#contacto-servicio", label:"Hablar de mi negocio"
  }
 ];
-type SectionProps = {url:string;serviceComparison?:ReactNode;showShortcuts?:boolean;advisor?:AdvisorAppearance};
+type SectionProps = {
+ url:string;
+ serviceComparison?:ReactNode;
+ showShortcuts?:boolean;
+ advisor?:AdvisorAppearance;
+ simulation?:typeof x;
+};
 
 export default function Overview({cover,...sectionProps}:SectionProps & {cover?:{className:string;hero:ReactNode}}){
  const pageClass=[s.page,a.page,x.page].join(" ");
@@ -108,7 +114,7 @@ export default function Overview({cover,...sectionProps}:SectionProps & {cover?:
  </main>
 }
 
-function Sections({url,serviceComparison,showShortcuts=true,advisor}:SectionProps){
+function Sections({url,serviceComparison,showShortcuts=true,advisor,simulation}:SectionProps){
  const schema={"@context":"https://schema.org","@type":"FAQPage","@id":url+"#preguntas",inLanguage:"es-AR",mainEntity:faq.map(({question:name,lead:text})=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
  return <>
   {showShortcuts && <nav className={x.shortcuts} aria-label="En esta página">
@@ -126,13 +132,14 @@ function Sections({url,serviceComparison,showShortcuts=true,advisor}:SectionProp
    </a>)}</div>
   </div></section>}
   <Advisor appearance={advisor}>
-  <section id="comparar" className={x.compare}><div className={x.wrap}>
-   <div className={x.split}>
-    <div><span className={a.tag}>Simulación de búsqueda</span><h2>¿Cómo aparecer en Google?</h2>
+  <section id="comparar" className={simulation?.section ?? x.compare}><div className={x.wrap}>
+   <div className={simulation?.split ?? x.split}>
+    <div><span className={simulation?.label ?? a.tag}>Simulación de búsqueda</span>
+     <h2>{simulation?<>¿Cómo aparecer <span>en Google?</span></>:"¿Cómo aparecer en Google?"}</h2>
      <p>El <strong>SEO</strong> ayuda a que te encuentren sin pagar por cada clic. Con <strong>Google Ads</strong> pagás por publicidad en el buscador (SEM).</p>
      <p id="google-maps"><strong>¿Y en Google Maps?</strong> Tu perfil, horarios y zona son parte del <a href={seo+"#gestion"}>SEO local</a>.</p>
     </div>
-    <Search/>
+    <Search styles={simulation}/>
    </div>
    <div id="diferencias" className={x.table}>
     <div className={x.compareTitle}>

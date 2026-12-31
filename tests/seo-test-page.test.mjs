@@ -86,6 +86,18 @@ test("Solo SEO TEST ofrece contacto directo al empezar la recomendación", async
     assert.match(quiz, /Recomendación en 3 pasos/);
     assert.match(quiz, /¿Cuándo necesitás clientes\?/);
     assert.equal(quiz.match(/aria-pressed="false"/g)?.length, 3);
+    assert.equal(quiz.match(/<img\b/g)?.length ?? 0, route === "seotest" ? 0 : 3);
     assert.equal(quiz.includes('href="#contacto-servicio">Quiero que me asesoren</a>'), route === "seotest");
   }
+});
+
+test("SEO TEST mantiene los rubros, resultados y enlace a SEO local en la simulación", async () => {
+  const html = await read("seotest/index.html");
+  const simulation = html.match(/<section [^>]*id="comparar"[\s\S]*?id="diferencias"/)?.[0];
+  assert.ok(simulation);
+  assert.match(simulation, /Panadería[\s\S]*Bicicletería[\s\S]*Aire acondicionado/);
+  assert.match(simulation, /Patrocinado[\s\S]*Orgánico[\s\S]*Maps/);
+  assert.match(simulation, /#gestion">SEO local<\/a>/);
+  assert.equal(simulation.match(/aria-pressed=/g)?.length, 6);
+  assert.match(simulation, /<aside aria-live="polite">/);
 });

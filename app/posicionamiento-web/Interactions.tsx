@@ -43,20 +43,20 @@ function Brand({kind}:{kind:number}){
  </svg>
 }
 
-function MiniMap({place}:{place:number}){
- return <span className={x.tile} data-place={place} aria-hidden="true">
+function MiniMap({place,styles}:{place:number;styles?:typeof x}){
+ return <span className={styles?.tile ?? x.tile} data-place={place} aria-hidden="true">
   <svg width="100%" height="100%" viewBox="0 0 160 82" preserveAspectRatio="xMidYMid slice">
-   <rect width="160" height="82" fill="#f3eadb"/>
+   <rect width="160" height="82" fill={styles?"#e9edf2":"#f3eadb"}/>
    <g transform={"rotate("+[7,-12,17][place]+" 80 41)"}>
     <path d="M-10 5h42v28h-42zM110 57h34v33h-34z" fill="#aed6b7"/>
     <path d="M-20 40H180M-10 3H180M-10 70H180M35-20V100M80-20V100M124-20V100" stroke="#fff" strokeWidth="5"/>
-    {Array.from({length:12},(_,i)=><g key={i} transform={"translate("+(40+(i%6)*14)+" "+(i<6?14:53)+")"}>
+    {!styles&&Array.from({length:12},(_,i)=><g key={i} transform={"translate("+(40+(i%6)*14)+" "+(i<6?14:53)+")"}>
      <path d="M0 0 4-5h8v10l-4 5H0z" fill="#c9b7a1"/>
      <path d="M0 0 4-5h8L8 0" fill="#fffdfa"/><path d="M8 0 12-5V5l-4 5" fill="#957e68"/>
     </g>)}
     <path d="M-15 94 170-8" stroke="#fff" strokeWidth="11"/><path d="M-15 94 170-8" stroke="#ffc375" strokeWidth="6"/>
    </g>
-  </svg><i className={x.pin}/>
+  </svg><i className={styles?.pin ?? x.pin}/>
  </span>
 }
 
@@ -92,7 +92,8 @@ const cases=[
  {tab:"Bicicletería",query:"Bicicletería en Caballito",place:"Caballito",title:"Service de bicicletas",name:"Dos Ruedas",url:"dosruedas",copy:"Reservá un turno en Caballito.",organic:"Taller Rueda",domain:"tallerrueda",headline:"Arreglo de bicis en Caballito",info:"Ajuste de frenos y cambios.",local:"Bici Sur",street:"Rivadavia"},
  {tab:"Aire acondicionado",query:"Instalación de aire acondicionado",place:"Belgrano",title:"Instalación de split",name:"Clima Norte",url:"climanorte",copy:"Cotizá la instalación en CABA.",organic:"Aire Claro",domain:"aireclaro",headline:"Instalación de aire en Belgrano",info:"Qué materiales incluye el precio.",local:"Aire BA",street:"Cabildo"}
 ];
-export function Search(){
+export function Search({styles}:{styles?:typeof x}){
+ const view=styles??x;
  const [chosen,pick]=useState(0),[scenario,change]=useState(0);
  const sample=cases[scenario];
  const [journey,start]=useState(0);
@@ -105,22 +106,22 @@ export function Search(){
   "SEO. Google considera que la página de "+sample.organic+" responde a la búsqueda. El clic orgánico no se paga.",
   "Maps. Google puede mostrar a "+sample.local+" según la búsqueda, la distancia y la popularidad del negocio."
  ];
- return <div className={x.finder}>
-  <div className={x.tabs} role="group" aria-label="Elegí una búsqueda">{cases.map(({tab},i)=><button key={tab} aria-pressed={scenario===i} onClick={()=>{change(i);start(0);track("simulador",["panaderia","bicicletas","climatizacion"][i])}}>{tab}</button>)}</div>
-  <div className={x.browser}>
-   <div className={x.address}><i aria-hidden="true"/>buscador.example · Simulación</div>
-   <div><Lens/><span key={scenario} className={x.query}>{sample.query}</span></div>
+ return <div className={view.finder}>
+  <div className={view.tabs} role="group" aria-label="Elegí una búsqueda">{cases.map(({tab},i)=><button key={tab} aria-pressed={scenario===i} onClick={()=>{change(i);start(0);track("simulador",["panaderia","bicicletas","climatizacion"][i])}}>{tab}</button>)}</div>
+  <div className={view.browser}>
+   <div className={view.address}><i aria-hidden="true"/>buscador.example · Simulación</div>
+   <div><Lens/><span key={scenario} className={view.query}>{sample.query}</span></div>
    {[[sample.name,sample.url,sample.title,sample.copy],[sample.organic,sample.domain,sample.headline,sample.info]].map(([name,url,title,body],i)=>
     <button key={i} aria-pressed={chosen===i} onClick={()=>choose(i)}>
      <small><i aria-hidden="true"><Brand kind={scenario}/></i>{i?"Orgánico":"Patrocinado"} · {url}.example</small><strong>{title}</strong><span>{body}</span>
      {i===0&&<img key={name} src={media+"posicionamiento/busqueda-"+scenario+".webp"} width="82" height="68" alt="" loading="lazy"/>}
     </button>)}
-   <button className={x.map} aria-pressed={chosen===2} onClick={()=>choose(2)}>
-    <MiniMap place={scenario}/>
+   <button className={view.map} aria-pressed={chosen===2} onClick={()=>choose(2)}>
+    <MiniMap place={scenario} styles={styles}/>
     <small>Maps · {sample.place}</small><strong>{sample.local}</strong>{sample.street}
    </button>
    <aside aria-live="polite"><div key={scenario+"-"+chosen}>{notes[chosen]}</div>
-    <div key={journey} className={x.route} data-started={journey>0}>
+    <div key={journey} className={view.route} data-started={journey>0}>
      <span>Búsqueda</span><span>{["Anuncio","Web","Mapa"][chosen]}</span><span>{["Pedido","Turno","Presupuesto"][scenario]}</span>
     </div>
    </aside>
@@ -201,6 +202,9 @@ export function Advisor({children,appearance}:{children:ReactNode;appearance?:Ad
  const dialog=useRef<HTMLDialogElement>(null),heading=useRef<HTMLHeadingElement>(null);
  const [editing,select]=useState<number|null>(null);
  const step=editing??answers.length;
+ const finished=step===questions.length;
+ const showCover=finished&&!appearance;
+ const showCurrentStep=appearance&&!finished;
  const result=advice[recommend(answers)];
  useEffect(()=>{
   if(step!==3&&answers.length!==3)return;
@@ -245,25 +249,29 @@ export function Advisor({children,appearance}:{children:ReactNode;appearance?:Ad
       <div className={x.responses}>
        {["Plazo","Situación","Inversión"].map((label,i)=>
         <button key={label} aria-label={"Editar "+label+". "+questions[i][1][answers[i]]} onClick={()=>{select(i);heading.current?.focus({preventScroll:true})}}>
-         <img width="40" height="40" alt="" src={media+icons[i][answers[i]]+".webp"}/>
+         {!appearance&&<img width="40" height="40" alt="" src={media+icons[i][answers[i]]+".webp"}/>}
          <span><small>{label}</small>{questions[i][1][answers[i]]}</span>
          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" aria-hidden="true"><path d="m15 5 4 4M4 15 16.5 2.5a2.83 2.83 0 0 1 4 4L8 19l-5 1zM13 21h8"/></svg>
         </button>)}
       </div>
       <button className={x.link} onClick={()=>update([])}>Empezar de nuevo</button>
      </div>}
-    <div className={x.box} data-result={step===3}>
-     {step!==3&&<>
-      <progress value={appearance ? step+1 : answers.length} max="3" aria-label={appearance ? "Pregunta actual" : "Respuestas completas"}/>
-      <div><small>Pregunta {step+1} de 3</small>
-       {(step>0||editing!==null)&&<button className={x.link} onClick={()=>{if(editing!==null){select(null);heading.current?.focus({preventScroll:true})}else update(answers.slice(0,-1))}}>Volver</button>}
+    <div className={x.box} data-result={finished}>
+     {!showCover&&<>
+      <progress value={showCurrentStep ? step+1 : answers.length} max={questions.length} aria-label={showCurrentStep ? "Pregunta actual" : "Respuestas completas"}/>
+      <div><small>{finished?"Nuestra recomendación":<>Pregunta {step+1} de 3</>}</small>
+       {!finished&&(step>0||editing!==null)&&<button className={x.link} onClick={()=>{if(editing!==null){select(null);heading.current?.focus({preventScroll:true})}else update(answers.slice(0,-1))}}>Volver</button>}
       </div>
      </>}
-     <header className={step===3?x.cover:undefined}>
-      {step===3&&<><img alt="" src={media+images[recommend(answers)]+".webp"}/><span className={a.tag}>Nuestra recomendación</span></>}
-      <h3 ref={heading} tabIndex={-1} aria-live="polite">{step===3?result[0]:questions[step][0]}</h3>
+     <header className={showCover?x.cover:undefined}>
+      {showCover&&<><img alt="" src={media+images[recommend(answers)]+".webp"}/><span className={a.tag}>Nuestra recomendación</span></>}
+      <h3 ref={heading} tabIndex={-1} aria-live="polite">{finished?result[0]:questions[step][0]}</h3>
      </header>
-     {step<3?questions[step][1].map((answer,i)=><button className={x.option} key={step+answer} aria-pressed={answers[step]===i} onClick={()=>respond(i)}><img width="38" height="38" loading="lazy" alt="" src={media+icons[step][i]+".webp"}/>{answer}</button>):
+     {!finished?questions[step][1].map((answer,i)=>
+      <button className={x.option} key={step+answer} aria-pressed={answers[step]===i} onClick={()=>respond(i)}>
+       {!appearance&&<img width="38" height="38" loading="lazy" alt="" src={media+icons[step][i]+".webp"}/>}
+       {answer}
+      </button>):
       <div className={x.result}>
        <p>{answers[0]===0&&answers[2]===1?"Si necesitás consultas ya, evaluemos una campaña corta mientras trabajamos el SEO.":result[1]}</p>
        <div className={x.nextStep}><b>Primer paso</b>{tips[answers[1]]}</div>

@@ -12,6 +12,7 @@ import Overview from "../../components/PosicionamientoWebPage";
 import { createPageMetadata, SITE_URL } from "../../lib/seo";
 import styles from "./hero.module.css";
 import advisor from "./advisor.module.css";
+import simulation from "./simulation.module.css";
 import ServiceComparison from "./ServiceComparison";
 
 const path = "/seotest/";
@@ -65,6 +66,7 @@ export default function SeoTest() {
       url={SITE_URL + path}
       showShortcuts={false}
       serviceComparison={<ServiceComparison />}
+      simulation={simulation}
       advisor={{
         className: advisor.section,
         cta: <a className="site-cta" href="#contacto-servicio">Quiero que me asesoren</a>,
