@@ -121,10 +121,14 @@ test("SEO TEST mantiene el gráfico interactivo y las ocho respuestas sin imáge
   const trend = html.match(/<section [^>]*id="combinados"[\s\S]*?<\/section>/)?.[0];
   const faq = html.match(/<section [^>]*id="preguntas"[\s\S]*?<\/section>/)?.[0];
   assert.ok(trend && faq);
-  assert.match(trend, /Estrategia combinada[\s\S]*Ejemplo ficticio[\s\S]*Pausar Ads desde abril/);
+  assert.match(trend, /Estrategia combinada[\s\S]*Conversiones por mes - Ejemplo de muestra[\s\S]*Pausar Ads desde abril/);
+  assert.match(trend, /aria-label="Pausar avance de los meses"/);
+  assert.match(trend, /aria-label="Enero" aria-pressed="true"/);
+  assert.doesNotMatch(trend, /visitas/i);
+  assert.match(trend, /acordemos con vos\.<\/p><a class="site-cta" href="#contacto-servicio">Quiero estar primero en Google<\/a>/);
   assert.equal(trend.match(/aria-pressed=/g)?.length, 8);
   assert.doesNotMatch(faq, /<img\b/);
-  assert.match(faq, /href="#contacto-servicio">Hablemos[\s\S]*seo-o-google-ads-donde-invertir\//);
+  assert.match(faq, /href="#contacto-servicio">Charlemos de tu proyecto<\/a>[\s\S]*seo-o-google-ads-donde-invertir\//);
   assert.equal(faq.match(/<details\b/g)?.length, 8);
   assert.equal(faq.match(/<dt>/g)?.length, 16);
   const data = JSON.parse(faq.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -134,7 +138,9 @@ test("SEO TEST mantiene el gráfico interactivo y las ocho respuestas sin imáge
 
 test("SEO TEST suma el video al contacto y reutiliza en orden los tres módulos finales de la home", async () => {
   const html = await read("seotest/index.html");
-  const closing = html.slice(html.indexOf('<section id="contacto-servicio"'), html.indexOf('aria-label="Servicios y recursos relacionados"'));
+  const closing = html.slice(html.indexOf('<section id="contacto-servicio"'), html.indexOf('<footer class="editorial-footer"'));
+  assert.doesNotMatch(html, /aria-label="Servicios y recursos relacionados"/);
+  assert.match(await read("posicionamiento-web/index.html"), /aria-label="Servicios y recursos relacionados"/);
   assert.match(closing, /id="propuesta"[\s\S]*?<video [^>]*preload="none"[^>]*>[\s\S]*?seotest\/asesoramiento\.mp4[\s\S]*?home-testimonials-title/);
   assert.doesNotMatch(html, /human\.mp4/);
   assert.match(closing, /home-testimonials-title[\s\S]*?id="logos-clientes"[\s\S]*?Contactanos y agendá una asesoría sin cargo[\s\S]*?videollamada-final\.webm/);
@@ -157,6 +163,11 @@ test("SEO TEST conserva la comparación y el contacto sin ilustraciones ni foto 
     assert.equal(contact.includes("posicionamiento/puerta"), route === "posicionamiento-web");
     assert.match(contact, /Hablemos de tu negocio\.[\s\S]*Tu web[\s\S]*Qué ofrecés y dónde/);
     assert.match(contact, /href="https:\/\/wa\.me\/[\s\S]*Consultar por WhatsApp/);
-    assert.match(contact, /aria-haspopup="dialog"[\s\S]*Consultar por email/);
+    if (route === "seotest") {
+      assert.equal(contact.match(/<a\b/g)?.length, 1);
+      assert.doesNotMatch(contact, /<button\b|<dialog\b|Consultar por email/);
+    } else {
+      assert.match(contact, /aria-haspopup="dialog"[\s\S]*Consultar por email/);
+    }
   }
 });

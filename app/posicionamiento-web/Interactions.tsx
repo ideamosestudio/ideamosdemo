@@ -8,6 +8,7 @@ import c from "../[servicio]/campaign.module.css";
 import x from "./overview.module.css";
 
 import {signal} from "../../lib/measurement";
+import {observeVisibleActivity} from "../../lib/visible-activity";
 
 function track(action:string,detail:string){
  if(new URLSearchParams(location.search).get("revision_interna")!=="1"){
@@ -136,7 +137,22 @@ const names=["Enero","Febrero","Marzo","Abril","Mayo","Junio"];
 export function Trend({styles}:{styles?:typeof x}){
  const ui=styles??x;
  const [organic,show]=useState(true),[paid,advertise]=useState(true),[pause,stop]=useState(false);
- const [month,inspect]=useState(5);
+ const chart=useRef<HTMLDivElement>(null);
+ const conversions=Boolean(styles);
+ const unit=conversions?"conversiones":"visitas";
+ const [month,inspect]=useState(conversions?0:5);
+ const [active,setActive]=useState(false);
+ const [autoplay,setAutoplay]=useState(conversions);
+ useEffect(()=>{
+  if(!conversions||!chart.current)return;
+  return observeVisibleActivity(chart.current,setActive);
+ },[conversions]);
+ useEffect(()=>{
+  if(!active||!autoplay)return;
+  // A manual selection also gets a full second before the next month.
+  const timer=window.setTimeout(()=>inspect((month+1)%months.length),1000);
+  return ()=>window.clearTimeout(timer);
+ },[active,autoplay,month]);
  function pauseAds(){
   const next=paid&&!pause;
   advertise(true);stop(next);inspect(next?3:5);
@@ -146,16 +162,25 @@ export function Trend({styles}:{styles?:typeof x}){
  const sponsored=monthlyAds.map((n,i)=>paid&&(!pause||i<3)?n:0);
  const total=natural.map((n,i)=>n+sponsored[i]);
  const points=(values:number[])=>values.map((v,i)=>(38+i*70)+","+(180-v)).join(" ");
- return <div className={ui.chart} data-paused={pause}>
-  <small>Visitas por mes · Ejemplo ficticio</small>
+ return <div ref={chart} className={ui.chart} data-paused={pause}>
+  <small>{conversions?"Conversiones por mes - Ejemplo de muestra":"Visitas por mes · Ejemplo ficticio"}
+   {styles&&<button type="button" className={ui.playback} onClick={()=>setAutoplay(!autoplay)}
+    aria-label={autoplay?"Pausar avance de los meses":"Reanudar avance de los meses"}>
+    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+     <path d={autoplay?"M3 2h3.5v12H3zM9.5 2H13v12H9.5z":"M4 2v12l10-6z"}/>
+    </svg>
+   </button>}
+  </small>
   <div className={ui.legend}>
    <button aria-pressed={organic} onClick={()=>{show(!organic);track("grafico",organic?"ocultar_seo":"ver_seo")}} disabled={organic&&!paid}>SEO</button>
    <button aria-pressed={paid} onClick={()=>{advertise(!paid);stop(false);track("grafico",paid?"ocultar_ads":"ver_ads")}} disabled={paid&&!organic}>Ads</button>
    {organic&&paid&&<span>Total</span>}
   </div>
-  <div className={ui.plot}><svg viewBox="0 0 414 213" role="img" aria-label={months.map((m,i)=>m+" "+total[i]+" visitas").join(", ")}>
+  <div className={ui.plot}><svg viewBox="0 0 414 213" role="img" aria-label={months.map((m,i)=>m+" "+total[i]+" "+unit).join(", ")}>
    {[0,50,100,150].map(n=><g key={n}><text x="27" y={185-n} textAnchor="end">{n}</text><path d={"M38 "+(180-n)+"h350"} stroke="#ffffff30"/></g>)}
-   <path d={"M"+(38+month*70)+" 20v165"} stroke="#ffffff80" strokeDasharray="3 4"/>
+   <path d={styles?"M38 20v165":"M"+(38+month*70)+" 20v165"}
+    style={styles?{transform:"translateX("+month*70+"px)"}:undefined}
+    className={styles&&month>0?ui.cursor:undefined} stroke="#ffffff80" strokeDasharray="3 4"/>
    {paid&&pause&&<rect x="213" y="20" width="175" height="160" fill="#ff771718"/>}
    {[natural,sponsored,total].map((values,i)=>(i===0?organic:i===1?paid:organic&&paid)&&
     <g key={i} stroke={styles?["var(--seo)","var(--ads)","var(--total)"][i]:["#fff1d9","#ff883e","#84dfd0"][i]}>
@@ -165,8 +190,8 @@ export function Trend({styles}:{styles?:typeof x}){
   </svg>
   <div className={ui.months}>{months.map((m,i)=><button key={m} aria-label={names[i]} aria-pressed={month===i} onClick={()=>{inspect(i);track("grafico","mes_"+m)}}>{m}</button>)}</div>
   </div>
-  <div className={ui.reading} aria-live="polite"><b>{names[month]} · {total[month]} visitas</b>{natural[month]} de SEO y {sponsored[month]} de Ads
-   {pause&&<small>Ads en pausa desde abril. {organic?"En este ejemplo siguen llegando visitas orgánicas.":"Solo estás viendo las visitas pagas."}</small>}
+  <div className={ui.reading} aria-live={active&&autoplay?"off":"polite"}><b>{names[month]} · {total[month]}{" "+unit}</b>{natural[month]} de SEO y {sponsored[month]} de Ads
+   {pause&&<small>Ads en pausa desde abril. {organic?"En este ejemplo siguen llegando "+unit+" orgánicas.":"Solo estás viendo las "+unit+" pagas."}</small>}
   </div>
   <button className={ui.pause} onClick={pauseAds}>
    {styles&&<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
@@ -309,13 +334,13 @@ export function Advisor({children,appearance}:{children:ReactNode;appearance?:Ad
      <label>Qué ofrecés y dónde <small>(opcional)</small><input value={offer} onChange={e=>describe(e.target.value)} maxLength={220} placeholder="Ej. Desayunos en Palermo"/></label>
      {answers.length===3&&<label>Tu recomendación <small>(podés editarla)</small><textarea value={note} onChange={e=>edit(e.target.value)} maxLength={500} rows={4}/></label>}
      <div className={c.channels}><a className={x.cta+" site-cta"} onClick={()=>track("whatsapp_clic",recommendation)} href={"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message)}>Consultar por WhatsApp</a>
-      <button className={c.emailLink+" site-cta site-cta-outline"} aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}>Consultar por email</button>
+      {!appearance&&<button className={c.emailLink+" site-cta site-cta-outline"} aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}>Consultar por email</button>}
      </div>
-     <dialog className={c.emailBox} ref={dialog} aria-labelledby="email-title" data-lenis-prevent="">
+     {!appearance&&<dialog className={c.emailBox} ref={dialog} aria-labelledby="email-title" data-lenis-prevent="">
       <button className={c.closeEmail} aria-label="Cerrar" onClick={()=>dialog.current?.close()}>×</button>
       <h3 id="email-title">Consultar por email</h3><p>{message}</p>
       <ContactLeadForm service="posicionamiento-web" context={message}/>
-     </dialog>
+     </dialog>}
     </div>
    </div>
    {appearance?.contactMedia}

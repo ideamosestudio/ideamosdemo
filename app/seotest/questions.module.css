@@ -9,13 +9,14 @@
   & :is(a, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   & .layout {
     display: grid;
-    grid-template-columns: minmax(0, .82fr) minmax(0, 1.4fr);
-    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(294px, .82fr) minmax(0, 1.4fr);
+    grid-template-rows: auto auto;
     align-items: start;
     gap: clamp(32px, 3vw, 48px) clamp(44px, 7vw, 110px);
     width: min(88%, 1260px);
     margin: auto;
   }
+  & .intro { align-self: end; }
   & .intro > span {
     display: flex;
     align-items: center;

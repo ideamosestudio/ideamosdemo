@@ -77,6 +77,10 @@
   & h2 { max-width: none; }
   & > div > div:first-child > p { max-width: 52ch; }
   & > div > div:first-child > p + p { margin-top: 16px; }
+  & > div > div:first-child > a {
+    display: inline-flex;
+    margin-top: clamp(24px, 2.5vw, 36px);
+  }
 
   @media (max-width: 960px) {
     & > div { width: min(90%, 580px); grid-template-columns: 100%; gap: 36px; }
@@ -220,12 +224,15 @@
   padding: 0;
   & > div:first-child {
     display: grid;
-    grid-template-columns: 100%;
+    grid-template-columns: fit-content(100%);
     gap: 32px;
     width: min(78%, 580px);
     padding-block: clamp(64px, 6vw, 104px);
     margin: auto;
   }
+  /* Only the longest heading line sets the width of the form. */
+  & > div:first-child > div:first-child > :is(span, p),
+  & :global(#propuesta) { contain: inline-size; }
   & > .media {
     position: relative;
     width: 100%;
@@ -249,6 +256,7 @@
   & h2 em { color: #ff792e; }
   & :global(#propuesta) {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 22px;
     max-width: none;
     margin: 0;
@@ -286,20 +294,11 @@
       resize: vertical;
     }
     & > div {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
       margin: 6px 0 0;
     }
-    & > div > :is(a, button) {
+    & > div > a {
       text-decoration: none;
       text-wrap: balance;
-    }
-    & dialog {
-      background: #fff;
-      color: #141414;
-      & h3 { color: #141414; }
-      & p { color: #333 !important; }
     }
   }
 
@@ -313,10 +312,8 @@
     & h2 { font-size: clamp(30px, 7.8vw, 39px); }
     & :global(#propuesta) { gap: 18px; }
   }
-  @media (min-width: 851px) and (max-width: 1150px), (max-width: 500px) {
-    & :global(#propuesta) > div { grid-template-columns: 1fr; gap: 12px; }
-  }
   @media (max-width: 700px) {
+    & > div:first-child { justify-content: center; }
     & > div > div:first-child > span { justify-content: center; }
   }
 }
@@ -328,10 +325,6 @@
 }
 
 @layer ideamos-cta {
-  :global(#site-root) .contact :global(#propuesta) > div > :is(a, button) {
-    padding-inline: 12px !important;
-  }
-  :global(#site-root) .contact :global(#propuesta) > div > :is(a, button),
   :global(#site-root) .resultActions > a {
     width: 100% !important;
   }

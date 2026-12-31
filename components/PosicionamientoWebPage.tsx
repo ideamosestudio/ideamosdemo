@@ -121,11 +121,11 @@ export default function Overview({cover,...sectionProps}:SectionProps & {cover?:
   {!cover && related}
  </main>
  {cover?.closing}
- {cover && <div className={x.page}>{related}</div>}
  </>
 }
 
 function Sections({url,serviceComparison,tableActions,showShortcuts=true,advisor,simulation,trend,questions}:SectionProps){
+ const contactCTA=<a className="site-cta" href="#contacto-servicio">Quiero estar primero en Google</a>;
  const schema={"@context":"https://schema.org","@type":"FAQPage","@id":url+"#preguntas",inLanguage:"es-AR",mainEntity:faq.map(({question:name,lead:text})=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
  return <>
   {showShortcuts && <nav className={x.shortcuts} aria-label="En esta página">
@@ -149,7 +149,7 @@ function Sections({url,serviceComparison,tableActions,showShortcuts=true,advisor
      <h2>{simulation?<>¿Cómo aparecer <span>en Google?</span></>:"¿Cómo aparecer en Google?"}</h2>
      <p>El <strong>SEO</strong> ayuda a que te encuentren sin pagar por cada clic. Con <strong>Google Ads</strong> pagás por publicidad en el buscador (SEM).</p>
      <p id="google-maps"><strong>¿Y en Google Maps?</strong> Tu perfil, horarios y zona son parte del <a href={seo+"#gestion"}>SEO local</a>.</p>
-     {simulation&&<a className="site-cta" href="#contacto-servicio">Quiero estar primero en Google</a>}
+     {simulation&&contactCTA}
     </div>
     <Search styles={simulation}/>
    </div>
@@ -176,6 +176,7 @@ function Sections({url,serviceComparison,tableActions,showShortcuts=true,advisor
    <div><span className={trend?undefined:a.tag}>Estrategia combinada</span><h2>¿Y si usamos los dos?</h2>
     <p>Si el anuncio de desayunos genera pedidos, podemos crear una página con el menú y las zonas de entrega.</p>
     <p>En Ideamos, SEO y desarrollo web trabajan juntos. Si algo dificulta los pedidos, podemos implementar las mejoras que acordemos con vos.</p>
+    {trend&&contactCTA}
    </div>
    <Trend styles={trend}/>
   </div></section>
@@ -183,7 +184,7 @@ function Sections({url,serviceComparison,tableActions,showShortcuts=true,advisor
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>
     <div className={questions?.layout ?? a.faqGrid}>
      <div className={questions?.intro ?? a.faqTitle+" "+x.faqHeading}><span className={questions?undefined:a.tag}>Preguntas frecuentes</span><h2>Antes de elegir</h2>
-      <p>¿Tenés otra pregunta?</p><a className={questions?"site-cta":x.link+" site-cta site-cta-outline site-cta-outline-light"} href="#contacto-servicio">Hablemos</a>
+      <p>¿Tenés otra pregunta?</p><a className={questions?"site-cta":x.link+" site-cta site-cta-outline site-cta-outline-light"} href="#contacto-servicio">{questions?"Charlemos de tu proyecto":"Hablemos"}</a>
      </div>
      <a className={questions?.guide ?? a.guide+" "+x.guide} href={base+"/blog/seo/seo-o-google-ads-donde-invertir/"}>
       {!questions&&<img src={media+"blog/elegir-canal-640.webp"} width="640" height="366" loading="lazy" alt=""/>}
