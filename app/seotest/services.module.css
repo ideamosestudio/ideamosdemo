@@ -100,7 +100,6 @@
 }
 
 .columns article {
-  container-type: inline-size;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -180,54 +179,41 @@
 
 .columns ul {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 4cqi, 24px);
-  width: 96%;
-  margin: 16px 0 44px;
-  padding: 0;
+  gap: 16px;
+  width: fit-content;
+  max-width: min(100%, 100vw - 60px);
+  margin: 12px 0 40px;
+  padding: 0 4px;
   list-style: none;
 }
 
 :global(#site-root) .columns ul li {
   position: static;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 6px auto;
+  align-items: start;
   gap: 16px;
   margin: 0;
   padding: 0;
-  color: #323235;
-  font: 400 var(--copy-size)/1.45 Roboto, Arial, sans-serif;
-  text-align: center;
-  text-wrap: balance;
+  color: #303034;
+  font: 400 var(--copy-size)/1.5 Roboto, Arial, sans-serif;
+  text-align: left !important;
+  text-wrap: pretty;
 }
 
-.columns li svg {
-  flex: none;
-  color: #171719;
+.columns li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-top: calc(.75em - 3px);
+  border-radius: 50%;
+  background: linear-gradient(#ff883b, #f75100);
+  box-shadow: 0 0 0 4px #ff650914;
 }
 
 .columns a {
   margin-top: auto;
   text-wrap: balance;
-}
-
-/* Keep the longest benefit to two lines in the three-icon layout. */
-@container (width < 500px) {
-  .columns ul {
-    grid-template-columns: 1fr;
-    width: min(100%, 320px, 100vw - 60px);
-    gap: 22px;
-    margin: 12px 0 36px;
-  }
-
-  :global(#site-root) .columns ul li {
-    flex-direction: row;
-    text-align: left !important;
-    text-wrap: pretty;
-  }
-
-  .columns li svg { width: 26px; height: 26px; }
 }
 
 @media (max-width: 800px) {

@@ -11,6 +11,7 @@ import PageStructuredData from "../../components/PageStructuredData";
 import Overview from "../../components/PosicionamientoWebPage";
 import { createPageMetadata, SITE_URL } from "../../lib/seo";
 import styles from "./hero.module.css";
+import advisor from "./advisor.module.css";
 import ServiceComparison from "./ServiceComparison";
 
 const path = "/seotest/";
@@ -60,10 +61,19 @@ export default function SeoTest() {
       serviceType="Posicionamiento SEO y publicidad en Google Ads"
       serviceImage={image}
     />
-    <Overview url={SITE_URL + path} showShortcuts={false} serviceComparison={<ServiceComparison />} cover={{
-      className: `home-page test2027-specular web-cover ${styles.page}`,
-      hero: <HomeHero copy={heroCopy} videoBase={videoBase} compactMobile showLogos={false} />,
-    }} />
+    <Overview
+      url={SITE_URL + path}
+      showShortcuts={false}
+      serviceComparison={<ServiceComparison />}
+      advisor={{
+        className: advisor.section,
+        cta: <a className="site-cta" href="#contacto-servicio">Quiero que me asesoren</a>,
+      }}
+      cover={{
+        className: `home-page test2027-specular web-cover ${styles.page}`,
+        hero: <HomeHero copy={heroCopy} videoBase={videoBase} compactMobile showLogos={false} />,
+      }}
+    />
     <SharedFooter />
   </>;
 }

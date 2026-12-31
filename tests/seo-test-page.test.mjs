@@ -67,7 +67,7 @@ test("SEO TEST compara los dos servicios con sus videos y enlaces propios", asyn
     assert.ok(column.includes(`>Quiero asesoramiento en ${service}</a>`));
     assert.ok(original.includes(`Conocer el servicio de ${service}`));
     assert.match(column, /<h3\b[\s\S]*<p>[\s\S]*<video [^>]*preload="none"[\s\S]*<ul>[\s\S]*<a /);
-    assert.equal(column.match(/<li>/g)?.length, 3);
+    assert.equal(column.match(/<li>[^<]+<\/li>/g)?.length, 3);
     for (const ext of ["mp4", "webp"]) {
       const file = await readFile(new URL(`../out/${path}.${ext}`, import.meta.url));
       assert.ok(file.length > 0);
@@ -76,4 +76,16 @@ test("SEO TEST compara los dos servicios con sus videos y enlaces propios", asyn
   assert.doesNotMatch(original, /media\/seotest\//);
   assert.match(original, /organico\/taller-720\.webp/);
   assert.match(original, /portadas\/vidriera-ads-1080\.webp/);
+});
+
+test("Solo SEO TEST ofrece contacto directo al empezar la recomendación", async () => {
+  for (const route of ["seotest", "posicionamiento-web"]) {
+    const html = await read(route + "/index.html");
+    const quiz = html.match(/<section [^>]*id="orientacion"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(quiz);
+    assert.match(quiz, /Recomendación en 3 pasos/);
+    assert.match(quiz, /¿Cuándo necesitás clientes\?/);
+    assert.equal(quiz.match(/aria-pressed="false"/g)?.length, 3);
+    assert.equal(quiz.includes('href="#contacto-servicio">Quiero que me asesoren</a>'), route === "seotest");
+  }
 });

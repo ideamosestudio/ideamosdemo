@@ -194,7 +194,8 @@ function recommend([time,presence,budget]:number[]){
 const images=["portadas/vidriera-ads-1080","organico/taller-720","posicionamiento/calle900","blog/elegir-canal-640"];
 const icons=[["edicion/ads-ajustamos","organico/calendario","edicion/ads-chart"],["organico/mapa","organico/mensaje","edicion/ads-ventas"],["edicion/ads-publicamos","organico/contenido","edicion/ads-layers","organico/brujula"]];
 const tips=["Primero identifiquemos qué buscan tus clientes.","Revisemos si queda claro qué ofrecés y cómo contactarte.","Antes de sumar visitas, veamos en qué paso se pierden ventas."];
-export function Advisor({children}:{children:ReactNode}){
+export type AdvisorAppearance = {className:string;cta:ReactNode};
+export function Advisor({children,appearance}:{children:ReactNode;appearance?:AdvisorAppearance}){
  const [answers,set]=useState<number[]>([]);
  const [web,site]=useState(""),[offer,describe]=useState(""),[note,edit]=useState("");
  const dialog=useRef<HTMLDialogElement>(null),heading=useRef<HTMLHeadingElement>(null);
@@ -230,9 +231,14 @@ export function Advisor({children}:{children:ReactNode}){
  }
  const message=["Hola, Ideamos. Quisiera asesoramiento sobre posicionamiento web.",web.trim()&&"Mi web es "+web.trim(),offer.trim(),note.trim()].filter(Boolean).join("\n");
  return <>
-  <section id="orientacion" className={x.quiz}>
+  <section id="orientacion" className={appearance ? x.quiz+" "+appearance.className : x.quiz}>
    <div className={x.wrap+" "+x.split}>
-    {step!==3?<div><span className={a.tag}>Recomendación en 3 pasos</span><h2>¿Qué le conviene a tu negocio?</h2><p>Respondé tres preguntas para saber por dónde empezar.</p></div>:
+    {step!==3?<div>
+      <span className={a.tag}>Recomendación en 3 pasos</span>
+      <h2>¿Qué le conviene a tu negocio?</h2>
+      <p>Respondé tres preguntas para saber por dónde empezar.</p>
+      {appearance?.cta}
+     </div>:
      <div className={x.summary}>
       <span className={a.tag}>Tus respuestas</span>
       <h2>¿Qué le conviene a tu negocio?</h2>
@@ -248,7 +254,7 @@ export function Advisor({children}:{children:ReactNode}){
      </div>}
     <div className={x.box} data-result={step===3}>
      {step!==3&&<>
-      <progress value={answers.length} max="3" aria-label="Respuestas completas"/>
+      <progress value={appearance ? step+1 : answers.length} max="3" aria-label={appearance ? "Pregunta actual" : "Respuestas completas"}/>
       <div><small>Pregunta {step+1} de 3</small>
        {(step>0||editing!==null)&&<button className={x.link} onClick={()=>{if(editing!==null){select(null);heading.current?.focus({preventScroll:true})}else update(answers.slice(0,-1))}}>Volver</button>}
       </div>

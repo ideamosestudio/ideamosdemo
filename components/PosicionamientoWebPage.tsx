@@ -3,7 +3,7 @@ import a from "../app/[servicio]/ads.module.css";
 import s from "../app/[servicio]/page.module.css";
 import x from "../app/posicionamiento-web/overview.module.css";
 import {ads,seo,base,media} from "../app/posicionamiento-web/paths";
-import {Street,Search,Advisor,Trend} from "../app/posicionamiento-web/Interactions";
+import {Street,Search,Advisor,Trend,type AdvisorAppearance} from "../app/posicionamiento-web/Interactions";
 import LandingSignals from "./LandingSignals";
 
 export const services=[
@@ -87,7 +87,7 @@ const faq=[
   href:"#contacto-servicio", label:"Hablar de mi negocio"
  }
 ];
-type SectionProps = {url:string;serviceComparison?:ReactNode;showShortcuts?:boolean};
+type SectionProps = {url:string;serviceComparison?:ReactNode;showShortcuts?:boolean;advisor?:AdvisorAppearance};
 
 export default function Overview({cover,...sectionProps}:SectionProps & {cover?:{className:string;hero:ReactNode}}){
  const pageClass=[s.page,a.page,x.page].join(" ");
@@ -108,7 +108,7 @@ export default function Overview({cover,...sectionProps}:SectionProps & {cover?:
  </main>
 }
 
-function Sections({url,serviceComparison,showShortcuts=true}:SectionProps){
+function Sections({url,serviceComparison,showShortcuts=true,advisor}:SectionProps){
  const schema={"@context":"https://schema.org","@type":"FAQPage","@id":url+"#preguntas",inLanguage:"es-AR",mainEntity:faq.map(({question:name,lead:text})=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
  return <>
   {showShortcuts && <nav className={x.shortcuts} aria-label="En esta página">
@@ -125,7 +125,7 @@ function Sections({url,serviceComparison,showShortcuts=true}:SectionProps){
     </div>
    </a>)}</div>
   </div></section>}
-  <Advisor>
+  <Advisor appearance={advisor}>
   <section id="comparar" className={x.compare}><div className={x.wrap}>
    <div className={x.split}>
     <div><span className={a.tag}>Simulación de búsqueda</span><h2>¿Cómo aparecer en Google?</h2>
