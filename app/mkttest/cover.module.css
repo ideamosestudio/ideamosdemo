@@ -1,0 +1,7 @@
+@media (max-width: 767px) {
+  /* ManagedBackgroundVideo keeps playback off and displays the poster here. */
+  :global(#site-root) .marketing > :global(.hero) > :global(.hero-video) {
+    display: block !important;
+    object-position: 68% center;
+  }
+}

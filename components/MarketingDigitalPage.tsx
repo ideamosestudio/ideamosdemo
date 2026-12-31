@@ -56,11 +56,13 @@ function Questions(){
   </div>
  </section>
 }
-export default function MarketingDigitalPage(){
- return <main id="inicio" data-mobile-layout="service" data-native-scroll="" data-service="marketing" className={[s.page,a.page,x.page,m.marketing].join(" ")}>
+export default function MarketingDigitalPage({ withoutCover = false }: { withoutCover?: boolean } = {}){
+ const Container = withoutCover ? "div" : "main";
+ return <Container id={withoutCover ? undefined : "inicio"} data-mobile-layout="service" data-native-scroll="" data-service="marketing" className={[s.page,a.page,x.page,m.marketing].join(" ")}>
+  <LandingSignals/>
+  {!withoutCover && <>
   <link rel="preload" as="image" href={media+"marketing/movil.webp"} media="(max-width: 760px)" fetchPriority="high"/>
   <link rel="preload" as="image" href={media+"marketing/estudio.webp"} media="(width > 760px)" fetchPriority="high"/>
-  <LandingSignals/>
   <header className={a.hero+" "+x.hero}>
    <picture><source media="(max-width: 760px)" srcSet={media+"marketing/movil.webp"}/>
     <img className={a.scene} src={media+"marketing/estudio.webp"} width="1672" height="941" fetchPriority="high" alt="Un equipo de marketing trabaja en un estudio creativo"/>
@@ -74,6 +76,7 @@ export default function MarketingDigitalPage(){
     <Showcase/>
    </div>
   </header>
+  </>}
   <nav className={x.shortcuts} aria-label="En esta página"><a href="#servicios-marketing">Servicios</a><a href="#gestion">Proceso</a><a href="#inversion">Inversión</a><a href="#preguntas-frecuentes">Dudas</a><a href="#contacto-servicio">Consultar</a></nav>
   <Campaign questions={<Questions/>}>
    <section className={a.service+" "+m.work} id="gestion">
@@ -110,5 +113,5 @@ export default function MarketingDigitalPage(){
     {Object.entries({portfolio:"Portfolio","casos-de-exito":"Casos de éxito",testimonios:"Testimonios",contacto:"Contacto"}).map(([slug,title])=><a key={slug} href={base+"/"+slug+"/"}>{title}</a>)}
    </nav>
   </details>
- </main>
+ </Container>
 }
