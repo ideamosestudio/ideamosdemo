@@ -14,6 +14,7 @@ import styles from "./hero.module.css";
 import ServiceComparison from "./ServiceComparison";
 
 const path = "/seotest/";
+const videoBase = "/media/seotest/posicionamiento";
 const description = "¿SEO o Google Ads? Compará tiempos, costos y ejemplos. Respondé tres preguntas y descubrí por dónde empezar para conseguir clientes en Google.";
 const image = "/media/posicionamiento/social.webp";
 
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
 export default function SeoTest() {
   return <>
     <SpecularButtons />
-    <link rel="preload" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media/hero-poster.webp`} as="image" type="image/webp" fetchPriority="high" />
+    <link rel="preload" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${videoBase}-poster.webp`} as="image" type="image/webp" fetchPriority="high" />
     <SiteHeader />
     <PageStructuredData
       name="SEO TEST"
@@ -61,7 +62,7 @@ export default function SeoTest() {
     />
     <Overview url={SITE_URL + path} showShortcuts={false} serviceComparison={<ServiceComparison />} cover={{
       className: `home-page test2027-specular web-cover ${styles.page}`,
-      hero: <HomeHero copy={heroCopy} compactMobile showLogos={false} />,
+      hero: <HomeHero copy={heroCopy} videoBase={videoBase} compactMobile showLogos={false} />,
     }} />
     <SharedFooter />
   </>;

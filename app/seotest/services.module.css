@@ -1,20 +1,39 @@
 :global(#site-root) section.comparison {
   --accent: #ff5a00;
-  --rule: #e0e0e2;
-  padding: clamp(76px, 6.1vw, 100px) 0;
+  --rule: #e3e4e8;
+  --copy-size: 16px;
+  position: relative;
+  isolation: isolate;
+  padding: clamp(80px, 7vw, 112px) 0;
   background: white;
   color: #141414;
   text-align: center;
 }
 
-/* Leave the white video margins continuous with the surrounding section. */
-section.comparison::before {
-  content: none;
+/* Fade the Ideamos grid into the white background before the videos. */
+:global(#site-root) section.comparison::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 360px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(#18254108 1px, transparent 1px) center top / 64px 64px,
+    linear-gradient(90deg, #18254108 1px, transparent 1px) center top / 64px 64px,
+    #f6f7fb;
+  mask-image: linear-gradient(#000, transparent);
+}
+
+/* Matches the statement copy in Diseño Web and Tiendas Online.
+   MobileCopySize applies the additional 1px on phones. */
+@media (max-width: 1400px) {
+  :global(#site-root) section.comparison { --copy-size: 14.5px; }
 }
 
 .comparison header {
   width: min(92%, 1080px);
-  margin: 0 auto clamp(48px, 5vw, 80px);
+  margin: 0 auto clamp(56px, 5.5vw, 88px);
 }
 
 :global(#site-root) .comparison .eyebrow {
@@ -52,12 +71,13 @@ section.comparison::before {
   max-width: 740px;
   margin: 20px auto 0;
   color: #333;
-  font: 300 16px/1.65 Roboto, Arial, sans-serif;
+  font: 300 var(--copy-size)/1.65 "Roboto Light", Roboto, Arial, sans-serif;
   text-align: center;
   text-wrap: balance;
 }
 
 .intro strong {
+  font-family: Roboto, Arial, sans-serif;
   color: #111;
   font-weight: 700;
 }
@@ -65,7 +85,6 @@ section.comparison::before {
 @media (max-width: 700px) {
   :global(#site-root) .comparison header .intro {
     margin-top: 16px;
-    font-size: 14.5px;
     line-height: 1.55;
   }
 }
@@ -74,45 +93,59 @@ section.comparison::before {
   .intro span { display: none; }
 }
 
-.rows {
-  --spacing: clamp(60px, 6.3vw, 96px);
-  width: min(88%, 1560px);
+.columns {
+  width: min(92%, 1320px);
   margin: auto;
-}
-
-.rows article {
   display: grid;
-  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  position: relative;
+}
+
+.columns::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1px;
+  background: linear-gradient(transparent, #d9dbe1 10% 90%, transparent);
+}
+
+.columns article {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  padding: 0 clamp(24px, 3.2vw, 48px);
+  min-width: 0;
 }
 
-.rows article + article {
-  margin-top: var(--spacing);
-  padding-top: var(--spacing);
-  border-top: 1px solid var(--rule);
-}
-
-.copy {
-  text-align: left;
-}
-
-:global(#site-root) .rows .copy h3 {
+:global(#site-root) .columns article h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   margin: 0;
-  font: 800 clamp(32px, 3.8vw, 46px)/1.08 "Gilroy ExtraBold", Arial, sans-serif;
+  font: 800 clamp(28px, 2.35vw, 35px)/1.1 "Gilroy ExtraBold", Arial, sans-serif;
   letter-spacing: -.03em;
-  text-align: inherit;
+  text-align: center;
 }
 
-:global(#site-root) .rows .copy p {
-  margin: 16px 0 0;
-  color: #535356;
-  font: 400 clamp(16px, 1.25vw, 18px)/1.5 Roboto, Arial, sans-serif;
-  text-align: inherit;
+.columns h3 svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+:global(#site-root) .columns article p {
+  margin: 12px 0 0;
+  color: #333;
+  font: 300 var(--copy-size)/1.72 "Roboto Light", Roboto, Arial, sans-serif;
+  letter-spacing: normal;
+  text-align: center;
 }
 
 .demo {
   position: relative;
   width: 100%;
+  margin: clamp(24px, 2.25vw, 36px) auto 24px;
 }
 
 .demo video {
@@ -128,8 +161,8 @@ section.comparison::before {
   right: 0;
   display: grid;
   place-items: center;
-  width: 40px;
-  min-height: 40px;
+  width: 44px;
+  min-height: 44px;
   padding: 0;
   cursor: pointer;
   border: 0;
@@ -154,33 +187,39 @@ section.comparison::before {
   outline-offset: 4px !important;
 }
 
-.copy ul {
-  width: min(94%, 460px);
-  margin: 16px 0 40px;
+.columns ul {
+  width: min(90%, 452px);
+  margin: 0 0 40px;
   padding: 0;
   list-style: none;
 }
 
-:global(#site-root) .copy ul li {
+:global(#site-root) .columns ul li {
   position: static;
   display: flex;
   align-items: center;
   gap: 14px;
   margin: 0;
-  padding: 12px 0;
+  padding: 14px 0;
   border-bottom: 1px solid var(--rule);
   color: #323235;
-  font: 400 16px/1.45 Roboto, Arial, sans-serif;
+  font: 400 var(--copy-size)/1.5 Roboto, Arial, sans-serif;
   text-align: left !important;
 }
 
-.copy li svg {
+.columns li svg {
   flex: none;
   color: var(--accent);
+  margin-inline: 4px;
+}
+
+.columns a {
+  margin-top: auto;
 }
 
 @media (max-width: 920px) {
-  :global(#site-root) .copy ul li { font-size: 15px; gap: 10px; }
+  .columns ul { width: 100%; }
+  :global(#site-root) .columns ul li { gap: 10px; }
 }
 
 @media (max-width: 800px) {
@@ -194,24 +233,28 @@ section.comparison::before {
     text-wrap: balance;
   }
 
-  .rows {
-    --spacing: 48px;
+  .columns {
     width: min(100%, 570px);
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .rows article {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
+  .columns::before { content: none; }
+
+  :global(#site-root) .columns article h3 {
+    font-size: clamp(22px, 6.5vw, 30px);
+    gap: 8px;
+  }
+
+  .columns article {
     padding-inline: 15px;
   }
 
-  .copy {
-    width: min(100% - 30px, 390px);
-    margin: auto;
-    text-align: center;
+  .columns article + article {
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
   }
 
-  .copy [data-circular-identity] { margin-inline: auto; }
-  :global(#site-root) .rows .copy h3 { font-size: clamp(27px, 7.5vw, 36px); }
-  .copy ul { width: 100%; margin-bottom: 30px; }
+  .demo { margin-block: 20px; }
+  .columns ul { width: min(100% - 30px, 390px); margin-bottom: 32px; }
 }

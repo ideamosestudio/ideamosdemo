@@ -13,13 +13,22 @@ type HeroCopy = {
   actions?: ReactNode;
 };
 
-export default function HomeHero({ preview = false, copy, compactMobile = false, showLogos = true }: { preview?: boolean; copy?: HeroCopy; compactMobile?: boolean; showLogos?: boolean } = {}) {
+type HomeHeroProps = {
+  preview?: boolean;
+  copy?: HeroCopy;
+  compactMobile?: boolean;
+  showLogos?: boolean;
+  videoBase?: string;
+};
+
+export default function HomeHero({ preview = false, copy, compactMobile = false, showLogos = true, videoBase = "/media/hero" }: HomeHeroProps = {}) {
+  const poster = asset(`${videoBase}-poster.webp`);
   return <section className="hero" id={preview ? undefined : "inicio"} data-compact-mobile={compactMobile ? "" : undefined}>
-      {preview ? <img className="hero-video" src={asset("/media/hero-poster.webp")} width="1920" height="1080" alt="" loading="lazy" decoding="async" /> : <ManagedBackgroundVideo
+      {preview ? <img className="hero-video" src={poster} width="1920" height="1080" alt="" loading="lazy" decoding="async" /> : <ManagedBackgroundVideo
         eager
         className="hero-video"
-        src={asset("/media/hero.mp4")}
-        poster={asset("/media/hero-poster.webp")}
+        src={asset(`${videoBase}.mp4`)}
+        poster={poster}
       />}
       <div className="hero-overlay" /><div className="hero-aurora" />
       <HeroChrome />

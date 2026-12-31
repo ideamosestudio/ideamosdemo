@@ -1,3 +1,14 @@
+/* The Google clip already includes a dark exposure. Keep its poster on small screens. */
+:global(#site-root) .page :global(.hero-video) {
+  display: block !important;
+  opacity: 1;
+  filter: none;
+}
+
+:global(#site-root) .page :global(.hero-overlay) {
+  background: radial-gradient(ellipse at center, #0005, transparent 72%) !important;
+}
+
 :global(#site-root) .page :global(.hero h1 > .hero-title-desktop) {
   padding: .05em .1em .11em;
   margin: -.05em -.1em -.11em;
