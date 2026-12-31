@@ -90,15 +90,22 @@ const faq=[
 type SectionProps = {
  url:string;
  serviceComparison?:ReactNode;
+ tableActions?:ReactNode;
  showShortcuts?:boolean;
  advisor?:AdvisorAppearance;
  simulation?:typeof x;
+ trend?:typeof x;
+ questions?:typeof x;
 };
 
-export default function Overview({cover,...sectionProps}:SectionProps & {cover?:{className:string;hero:ReactNode}}){
+export default function Overview({cover,...sectionProps}:SectionProps & {cover?:{className:string;hero:ReactNode;closing?:ReactNode}}){
  const pageClass=[s.page,a.page,x.page].join(" ");
  const sections=<Sections {...sectionProps}/>;
- return <main id={cover ? undefined : "inicio"} data-mobile-layout="service" data-native-scroll={cover ? "always" : ""} data-landing="posicionamiento-web" data-service="posicionamiento" className={cover?.className ?? pageClass}>
+ const related=<nav className="service-faq__related" aria-label="Servicios y recursos relacionados">
+  <a href={seo}>Posicionamiento SEO</a><a href={ads}>Google Ads</a><a href={base+"/portfolio/"}>Portfolio</a><a href={base+"/marketing-digital/"}>Marketing digital</a><a href={base+"/testimonios/"}>Testimonios</a>
+ </nav>;
+ return <>
+ <main id={cover ? undefined : "inicio"} data-mobile-layout="service" data-native-scroll={cover ? "always" : ""} data-landing="posicionamiento-web" data-service="posicionamiento" className={cover?.className ?? pageClass}>
   <LandingSignals/>
   {cover?.hero ?? <header className={a.hero+" "+x.hero}>
    <img className={a.scene} src={media+"posicionamiento/calle1774.webp"} srcSet={media+"posicionamiento/calle900.webp 900w, "+media+"posicionamiento/calle1774.webp 1774w"} sizes="100vw" fetchPriority="high" width="1774" height="887" alt="Panadería y bicicletería en una calle de Buenos Aires al anochecer"/>
@@ -111,10 +118,14 @@ export default function Overview({cover,...sectionProps}:SectionProps & {cover?:
    </div>
   </header>}
   {cover ? <section className={pageClass} data-service="posicionamiento" aria-label="SEO y Google Ads">{sections}</section> : sections}
+  {!cover && related}
  </main>
+ {cover?.closing}
+ {cover && <div className={x.page}>{related}</div>}
+ </>
 }
 
-function Sections({url,serviceComparison,showShortcuts=true,advisor,simulation}:SectionProps){
+function Sections({url,serviceComparison,tableActions,showShortcuts=true,advisor,simulation,trend,questions}:SectionProps){
  const schema={"@context":"https://schema.org","@type":"FAQPage","@id":url+"#preguntas",inLanguage:"es-AR",mainEntity:faq.map(({question:name,lead:text})=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))};
  return <>
   {showShortcuts && <nav className={x.shortcuts} aria-label="En esta página">
@@ -145,7 +156,7 @@ function Sections({url,serviceComparison,showShortcuts=true,advisor,simulation}:
    <div id="diferencias" className={simulation?.table ?? x.table}>
     <div className={simulation?.compareTitle ?? x.compareTitle}>
      <h2>¿SEO o Google Ads?</h2>
-     {!simulation&&<a className={x.link} href="#orientacion">Ayudame a elegir</a>}
+     {!tableActions&&<a className={x.link} href="#orientacion">Ayudame a elegir</a>}
     </div>
     <table id="tabla-seo" aria-label="Diferencias entre SEO y Google Ads">
      <thead><tr>
@@ -158,46 +169,44 @@ function Sections({url,serviceComparison,showShortcuts=true,advisor,simulation}:
       <td>{left}</td><td>{right}</td>
      </tr>)}</tbody>
     </table>
+    {tableActions}
    </div>
   </div></section>
-  <section className={x.both} id="combinados"><div className={x.wrap+" "+x.split}>
-   <div><span className={a.tag}>Estrategia combinada</span><h2>¿Y si usamos los dos?</h2>
+  <section className={trend?.section ?? x.both} id="combinados"><div className={x.wrap+" "+x.split}>
+   <div><span className={trend?undefined:a.tag}>Estrategia combinada</span><h2>¿Y si usamos los dos?</h2>
     <p>Si el anuncio de desayunos genera pedidos, podemos crear una página con el menú y las zonas de entrega.</p>
     <p>En Ideamos, SEO y desarrollo web trabajan juntos. Si algo dificulta los pedidos, podemos implementar las mejoras que acordemos con vos.</p>
    </div>
-   <Trend/>
+   <Trend styles={trend}/>
   </div></section>
-   <section className={a.questions+" "+x.faq} id="preguntas">
+   <section className={questions ? questions.section+" white-section" : a.questions+" "+x.faq} id="preguntas">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>
-    <div className={a.faqGrid}>
-     <div className={a.faqTitle+" "+x.faqHeading}><span className={a.tag}>Preguntas frecuentes</span><h2>Antes de elegir</h2>
-      <p>¿Tenés otra pregunta?</p><a className={x.link+" site-cta site-cta-outline site-cta-outline-light"} href="#contacto-servicio">Hablemos</a>
+    <div className={questions?.layout ?? a.faqGrid}>
+     <div className={questions?.intro ?? a.faqTitle+" "+x.faqHeading}><span className={questions?undefined:a.tag}>Preguntas frecuentes</span><h2>Antes de elegir</h2>
+      <p>¿Tenés otra pregunta?</p><a className={questions?"site-cta":x.link+" site-cta site-cta-outline site-cta-outline-light"} href="#contacto-servicio">Hablemos</a>
      </div>
-     <a className={a.guide+" "+x.guide} href={base+"/blog/seo/seo-o-google-ads-donde-invertir/"}>
-      <img src={media+"blog/elegir-canal-640.webp"} width="640" height="366" loading="lazy" alt=""/>
+     <a className={questions?.guide ?? a.guide+" "+x.guide} href={base+"/blog/seo/seo-o-google-ads-donde-invertir/"}>
+      {!questions&&<img src={media+"blog/elegir-canal-640.webp"} width="640" height="366" loading="lazy" alt=""/>}
       <span>Guía práctica</span><strong>SEO o Google Ads, ¿dónde invertir primero?</strong><b>Leer la guía</b>
      </a>
-     <div className={a.groups}>
-     <fieldset className={x.topics} aria-label="Tema de las preguntas">
+     <div className={questions?.groups ?? a.groups}>
+     <fieldset className={questions?.topics ?? x.topics} aria-label="Tema de las preguntas">
       <label><input type="radio" name="tema" defaultChecked/>Cómo elegir</label>
       <label><input type="radio" name="tema"/>Cómo empezar</label>
      </fieldset>
-     <div className={a.topic}>{faq.map(({question,lead,points,href,label})=><details key={question} name="dudas">
+     <div className={questions?.list ?? a.topic}>{faq.map(({question,lead,points,href,label})=><details key={question} name="dudas">
       <summary>{question}<span aria-hidden="true"/></summary>
-      <div className={x.answer}>
+      <div className={questions?.answer ?? x.answer}>
        <p>{lead}</p>
        <dl>{points.map(({icon,title,copy})=><div key={title}>
-        <dt><img loading="lazy" src={media+icon+".webp"} width="42" height="42" alt=""/>{title}</dt>
+        <dt>{!questions&&<img loading="lazy" src={media+icon+".webp"} width="42" height="42" alt=""/>}{title}</dt>
         <dd>{copy}</dd>
        </div>)}</dl>
-       <a className={x.link} href={href}>{label}</a>
+       <a className={questions?.link ?? x.link} href={href}>{label}</a>
       </div>
      </details>)}</div></div>
     </div>
    </section>
   </Advisor>
-  <nav className="service-faq__related" aria-label="Servicios y recursos relacionados">
-   <a href={seo}>Posicionamiento SEO</a><a href={ads}>Google Ads</a><a href={base+"/portfolio/"}>Portfolio</a><a href={base+"/marketing-digital/"}>Marketing digital</a><a href={base+"/testimonios/"}>Testimonios</a>
-  </nav>
  </>
 }

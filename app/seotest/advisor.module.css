@@ -1,4 +1,5 @@
 :global(#site-root) .section:global(#orientacion),
+:global(#site-root) .combined:global(#combinados),
 :global(#site-root) .contact:global(#contacto-servicio) {
   --accent: #ff650b;
   --muted: #bfc0c6;
@@ -69,6 +70,20 @@
     }
     & h2 { margin-top: 18px; font-size: clamp(34px, 9vw, 42px); }
     & > div > div:first-child > p, & [data-result] p { margin-top: 16px; line-height: 1.55; }
+  }
+}
+
+:global(#site-root) .combined:global(#combinados) {
+  & h2 { max-width: none; }
+  & > div > div:first-child > p { max-width: 52ch; }
+  & > div > div:first-child > p + p { margin-top: 16px; }
+
+  @media (max-width: 960px) {
+    & > div { width: min(90%, 580px); grid-template-columns: 100%; gap: 36px; }
+    & > div > div:first-child > p { max-width: none; }
+  }
+  @media (max-width: 700px) {
+    & > div > div:first-child > span { justify-content: center; }
   }
 }
 
@@ -200,9 +215,33 @@
 }
 
 :global(#site-root) .contact:global(#contacto-servicio) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0;
+  & > div:first-child {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 32px;
+    width: min(78%, 580px);
+    padding-block: clamp(64px, 6vw, 104px);
+    margin: auto;
+  }
+  & > .media {
+    position: relative;
+    width: 100%;
+    min-height: min(45vw, 760px);
+  }
+  & .media video {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
   & h2 {
     max-width: none;
-    font-size: clamp(32px, 2.9vw, 45px);
+    font-size: clamp(28px, 2.68vw, 45px);
     text-wrap: balance;
     background: none;
     -webkit-text-fill-color: currentColor;
@@ -264,12 +303,21 @@
     }
   }
 
-  @media (max-width: 1220px) {
-    & :global(#propuesta) > div { grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 851px) and (max-width: 1180px) {
+    & > div:first-child { width: 84%; }
   }
-  @media (max-width: 800px) {
+  @media (max-width: 850px) {
+    grid-template-columns: 100%;
+    & > div:first-child { width: min(90%, 560px); gap: 28px; padding-block: 60px; }
+    & > .media { aspect-ratio: 16 / 9; }
     & h2 { font-size: clamp(30px, 7.8vw, 39px); }
     & :global(#propuesta) { gap: 18px; }
+  }
+  @media (min-width: 851px) and (max-width: 1150px), (max-width: 500px) {
+    & :global(#propuesta) > div { grid-template-columns: 1fr; gap: 12px; }
+  }
+  @media (max-width: 700px) {
+    & > div > div:first-child > span { justify-content: center; }
   }
 }
 
@@ -280,6 +328,9 @@
 }
 
 @layer ideamos-cta {
+  :global(#site-root) .contact :global(#propuesta) > div > :is(a, button) {
+    padding-inline: 12px !important;
+  }
   :global(#site-root) .contact :global(#propuesta) > div > :is(a, button),
   :global(#site-root) .resultActions > a {
     width: 100% !important;

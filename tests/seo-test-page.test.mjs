@@ -106,6 +106,45 @@ test("SEO TEST mantiene los rubros, resultados y enlace a SEO local en la simula
   assert.match(simulation, /<aside aria-live="polite">/);
 });
 
+test("SEO TEST ofrece contacto y una llamada por WhatsApp debajo de la tabla", async () => {
+  const html = await read("seotest/index.html");
+  const actions = html.match(/<table id="tabla-seo"[\s\S]*?<\/table>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(actions);
+  assert.equal(actions.match(/<a /g)?.length, 2);
+  assert.match(actions, /href="#contacto-servicio">Quiero posicionarme en Google<\/a>/);
+  assert.match(decodeURIComponent(actions), /href="https:\/\/wa\.me\/\d+\?text=[^"]*agendar una llamada[^"]*">Agendar un llamado<\/a>/);
+  assert.doesNotMatch(await read("posicionamiento-web/index.html"), /Quiero posicionarme en Google|Agendar un llamado/);
+});
+
+test("SEO TEST mantiene el gráfico interactivo y las ocho respuestas sin imágenes", async () => {
+  const html = await read("seotest/index.html");
+  const trend = html.match(/<section [^>]*id="combinados"[\s\S]*?<\/section>/)?.[0];
+  const faq = html.match(/<section [^>]*id="preguntas"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(trend && faq);
+  assert.match(trend, /Estrategia combinada[\s\S]*Ejemplo ficticio[\s\S]*Pausar Ads desde abril/);
+  assert.equal(trend.match(/aria-pressed=/g)?.length, 8);
+  assert.doesNotMatch(faq, /<img\b/);
+  assert.match(faq, /href="#contacto-servicio">Hablemos[\s\S]*seo-o-google-ads-donde-invertir\//);
+  assert.equal(faq.match(/<details\b/g)?.length, 8);
+  assert.equal(faq.match(/<dt>/g)?.length, 16);
+  const data = JSON.parse(faq.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(data.mainEntity.length, 8);
+  for (const item of data.mainEntity) assert.ok(faq.includes("<summary>" + item.name));
+});
+
+test("SEO TEST suma el video al contacto y reutiliza en orden los tres módulos finales de la home", async () => {
+  const html = await read("seotest/index.html");
+  const closing = html.slice(html.indexOf('<section id="contacto-servicio"'), html.indexOf('aria-label="Servicios y recursos relacionados"'));
+  assert.match(closing, /id="propuesta"[\s\S]*?<video [^>]*preload="none"[^>]*>[\s\S]*?seotest\/asesoramiento\.mp4[\s\S]*?home-testimonials-title/);
+  assert.doesNotMatch(html, /human\.mp4/);
+  assert.match(closing, /home-testimonials-title[\s\S]*?id="logos-clientes"[\s\S]*?Contactanos y agendá una asesoría sin cargo[\s\S]*?videollamada-final\.webm/);
+  assert.equal(html.match(/id="logos-clientes"/g)?.length, 1);
+  assert.equal(closing.match(/data-src="[^"]*videollamada-final\.webm"/g)?.length, 1);
+  for (const ext of ["mp4", "webp"]) {
+    assert.ok((await readFile(new URL(`../out/media/seotest/asesoramiento.${ext}`, import.meta.url))).length);
+  }
+});
+
 test("SEO TEST conserva la comparación y el contacto sin ilustraciones ni foto de fondo", async () => {
   for (const route of ["seotest", "posicionamiento-web"]) {
     const html = await read(route + "/index.html");

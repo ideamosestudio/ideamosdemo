@@ -6,19 +6,27 @@ import "../test2027/test2027-layout.css";
 import SpecularButtons from "../test2027/SpecularButtons";
 import HomeHero from "../../components/HomeHero";
 import SiteHeader from "../../components/SiteHeader";
-import { SharedFooter } from "../../components/SharedHomeSections";
+import { HomeAdvisorySection, SharedFooter } from "../../components/SharedHomeSections";
+import ManagedBackgroundVideo from "../components/ManagedBackgroundVideo";
+import { media } from "../posicionamiento-web/paths";
+import HomeTestimonials from "../../components/HomeTestimonials";
+import LightGridFrame from "../../components/LightGridFrame";
 import PageStructuredData from "../../components/PageStructuredData";
 import Overview from "../../components/PosicionamientoWebPage";
 import { createPageMetadata, SITE_URL } from "../../lib/seo";
+import { WHATSAPP_NUMBER } from "../../lib/whatsapp";
 import styles from "./hero.module.css";
 import advisor from "./advisor.module.css";
 import simulation from "./simulation.module.css";
+import trend from "./trend.module.css";
+import questions from "./questions.module.css";
 import ServiceComparison from "./ServiceComparison";
 
 const path = "/seotest/";
 const videoBase = "/media/seotest/posicionamiento";
 const description = "¿SEO o Google Ads? Compará tiempos, costos y ejemplos. Respondé tres preguntas y descubrí por dónde empezar para conseguir clientes en Google.";
 const image = "/media/posicionamiento/social.webp";
+const callMessage = "Hola Ideamos, quisiera agendar una llamada para recibir asesoramiento sobre posicionamiento en Google.";
 
 const intro = <>
   Aparecé en Google con <b>SEO o anuncios.</b>{" "}<br />
@@ -67,9 +75,23 @@ export default function SeoTest() {
       showShortcuts={false}
       serviceComparison={<ServiceComparison />}
       simulation={simulation}
+      trend={{ ...trend, section: advisor.combined }}
+      questions={questions}
+      tableActions={<div className={simulation.tableActions}>
+        <a className="site-cta" href="#contacto-servicio">Quiero posicionarme en Google</a>
+        <a className="site-cta" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(callMessage)}`}>Agendar un llamado</a>
+      </div>}
       advisor={{
         className: advisor.section,
         contactClassName: advisor.contact,
+        contactMedia: <div className={advisor.media} aria-hidden="true">
+          <ManagedBackgroundVideo
+            src={media + "seotest/asesoramiento.mp4"}
+            poster={media + "seotest/asesoramiento.webp"}
+            width={1088}
+            height={1792}
+          />
+        </div>,
         cta: <a className="site-cta" href="#contacto-servicio">Quiero que me asesoren</a>,
         resultActions: <div className={advisor.resultActions}>
           <a className="site-cta site-cta-outline" href="#contacto-servicio">Consultanos</a>
@@ -79,6 +101,12 @@ export default function SeoTest() {
       cover={{
         className: `home-page test2027-specular web-cover ${styles.page}`,
         hero: <HomeHero copy={heroCopy} videoBase={videoBase} compactMobile showLogos={false} />,
+        closing: <div className={`home-page ${styles.closing}`}>
+          <LightGridFrame className="home-closing-light-grid">
+            <HomeTestimonials />
+            <HomeAdvisorySection />
+          </LightGridFrame>
+        </div>,
       }}
     />
     <SharedFooter />

@@ -1,3 +1,32 @@
+/* Match the home eyebrows without pulling the home page's styles into this route. */
+@layer ideamos-navigation-desktop {
+  :global(#site-root) .closing p:has(+ h2) {
+    display: block !important;
+    width: 100%;
+    padding: 0 !important;
+    color: #111 !important;
+    font: 700 13px/1.5 "Poppins", Arial, sans-serif !important;
+    letter-spacing: .42em !important;
+
+    &::before {
+      content: "" !important;
+      display: inline-block !important;
+      position: static !important;
+      vertical-align: middle;
+      width: 7px !important;
+      height: 7px !important;
+      margin: 0 10px 2px 0 !important;
+      border-radius: 50%;
+      background: #ff5a00 !important;
+      box-shadow: 0 0 16px #ff5a00;
+    }
+    @media (max-width: 700px) {
+      font-size: min(3.1vw, 13px) !important;
+      letter-spacing: min(.75vw, 4px) !important;
+    }
+  }
+}
+
 /* Keep the fixed header opaque instead of filtering every frame behind it. */
 :global(#site-root#site-root):has(> .page) > :global(header.nav) {
   -webkit-backdrop-filter: none !important;

@@ -133,7 +133,8 @@ const months=["Ene","Feb","Mar","Abr","May","Jun"];
 const traffic=[10,30,25,55,75,70];
 const monthlyAds=[60,50,70,60,50,65];
 const names=["Enero","Febrero","Marzo","Abril","Mayo","Junio"];
-export function Trend(){
+export function Trend({styles}:{styles?:typeof x}){
+ const ui=styles??x;
  const [organic,show]=useState(true),[paid,advertise]=useState(true),[pause,stop]=useState(false);
  const [month,inspect]=useState(5);
  function pauseAds(){
@@ -145,29 +146,34 @@ export function Trend(){
  const sponsored=monthlyAds.map((n,i)=>paid&&(!pause||i<3)?n:0);
  const total=natural.map((n,i)=>n+sponsored[i]);
  const points=(values:number[])=>values.map((v,i)=>(38+i*70)+","+(180-v)).join(" ");
- return <div className={x.chart} data-paused={pause}>
+ return <div className={ui.chart} data-paused={pause}>
   <small>Visitas por mes · Ejemplo ficticio</small>
-  <div className={x.legend}>
+  <div className={ui.legend}>
    <button aria-pressed={organic} onClick={()=>{show(!organic);track("grafico",organic?"ocultar_seo":"ver_seo")}} disabled={organic&&!paid}>SEO</button>
    <button aria-pressed={paid} onClick={()=>{advertise(!paid);stop(false);track("grafico",paid?"ocultar_ads":"ver_ads")}} disabled={paid&&!organic}>Ads</button>
    {organic&&paid&&<span>Total</span>}
   </div>
-  <div className={x.plot}><svg viewBox="0 0 414 213" role="img" aria-label={months.map((m,i)=>m+" "+total[i]+" visitas").join(", ")}>
+  <div className={ui.plot}><svg viewBox="0 0 414 213" role="img" aria-label={months.map((m,i)=>m+" "+total[i]+" visitas").join(", ")}>
    {[0,50,100,150].map(n=><g key={n}><text x="27" y={185-n} textAnchor="end">{n}</text><path d={"M38 "+(180-n)+"h350"} stroke="#ffffff30"/></g>)}
    <path d={"M"+(38+month*70)+" 20v165"} stroke="#ffffff80" strokeDasharray="3 4"/>
    {paid&&pause&&<rect x="213" y="20" width="175" height="160" fill="#ff771718"/>}
    {[natural,sponsored,total].map((values,i)=>(i===0?organic:i===1?paid:organic&&paid)&&
-    <g key={i} stroke={["#fff1d9","#ff883e","#84dfd0"][i]}>
+    <g key={i} stroke={styles?["var(--seo)","var(--ads)","var(--total)"][i]:["#fff1d9","#ff883e","#84dfd0"][i]}>
      <polyline points={points(values)} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={i===2?"7 6":undefined} fill="none"/>
      {values.map((n,j)=><circle key={j} cx={38+j*70} cy={180-n} r={j===month?6:4} fill="#211c18" strokeWidth="2.5"/>)}
     </g>)}
   </svg>
-  <div className={x.months}>{months.map((m,i)=><button key={m} aria-label={names[i]} aria-pressed={month===i} onClick={()=>{inspect(i);track("grafico","mes_"+m)}}>{m}</button>)}</div>
+  <div className={ui.months}>{months.map((m,i)=><button key={m} aria-label={names[i]} aria-pressed={month===i} onClick={()=>{inspect(i);track("grafico","mes_"+m)}}>{m}</button>)}</div>
   </div>
-  <div className={x.reading} aria-live="polite"><b>{names[month]} · {total[month]} visitas</b>{natural[month]} de SEO y {sponsored[month]} de Ads
+  <div className={ui.reading} aria-live="polite"><b>{names[month]} · {total[month]} visitas</b>{natural[month]} de SEO y {sponsored[month]} de Ads
    {pause&&<small>Ads en pausa desde abril. {organic?"En este ejemplo siguen llegando visitas orgánicas.":"Solo estás viendo las visitas pagas."}</small>}
   </div>
-  <button className={x.pause} onClick={pauseAds}>{!paid?"Activar Ads":pause?"Reanudar Ads":"Pausar Ads desde abril"}</button>
+  <button className={ui.pause} onClick={pauseAds}>
+   {styles&&<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+    <path d={paid&&!pause?"M3 2h3.5v12H3zM9.5 2H13v12H9.5z":"M4 2v12l10-6z"}/>
+   </svg>}
+   {!paid?"Activar Ads":pause?"Reanudar Ads":"Pausar Ads desde abril"}
+  </button>
  </div>
 }
 const questions=[
@@ -198,6 +204,7 @@ const tips=["Primero identifiquemos qué buscan tus clientes.","Revisemos si que
 export type AdvisorAppearance = {
  className:string;
  contactClassName:string;
+ contactMedia:ReactNode;
  cta:ReactNode;
  resultActions:ReactNode;
 };
@@ -311,6 +318,7 @@ export function Advisor({children,appearance}:{children:ReactNode;appearance?:Ad
      </dialog>
     </div>
    </div>
+   {appearance?.contactMedia}
   </section>
  </>
 }

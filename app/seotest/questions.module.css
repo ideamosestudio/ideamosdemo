@@ -1,0 +1,182 @@
+:global(#site-root) .section:global(#preguntas) {
+  --accent: #ff5a00;
+  --line: #dcdde2;
+  --copy-size: 16px;
+  background: #fff;
+  color: #141414;
+  padding-block: clamp(80px, 7.5vw, 120px);
+  &::before { content: none; }
+  & :is(a, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  & .layout {
+    display: grid;
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.4fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: clamp(32px, 3vw, 48px) clamp(44px, 7vw, 110px);
+    width: min(88%, 1260px);
+    margin: auto;
+  }
+  & .intro > span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #161616;
+    font: 700 13px/1.5 "Poppins CTA", Arial, sans-serif;
+    letter-spacing: .4em;
+    text-transform: uppercase;
+  }
+  & .intro > span::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 16px var(--accent);
+  }
+  & h2 {
+    font: 800 clamp(38px, 3.5vw, 54px)/1.06 "Gilroy ExtraBold", Arial, sans-serif;
+    letter-spacing: -.04em;
+    color: #111;
+    margin: 24px 0;
+  }
+  & p {
+    font: 300 var(--copy-size)/1.7 "Roboto Light", Roboto, Arial, sans-serif;
+    margin: 0;
+    color: #37373c;
+    text-wrap: pretty;
+  }
+  & .intro a { display: inline-flex; margin-top: 18px; }
+  & .guide {
+    display: grid;
+    gap: 12px;
+    width: min(100%, 350px);
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+    color: #141414;
+    text-decoration: none;
+  }
+  & .guide span {
+    color: #55555c;
+    font: 600 11px/1.5 "Poppins CTA", Arial, sans-serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  & .guide strong {
+    max-width: 22ch;
+    font: 800 clamp(22px, 1.8vw, 26px)/1.16 "Gilroy ExtraBold", Arial, sans-serif;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  & .guide b, & .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #bd4200;
+    font: 600 14px/1.6 "Poppins CTA", Arial, sans-serif;
+    text-decoration: none;
+  }
+  & .guide b::after, & .link::after {
+    content: "";
+    width: 13px;
+    height: 13px;
+    flex: none;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 14 14 2M3 2h11v11' stroke='black' fill='none' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+  & .guide:hover strong, & .link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  & .groups { grid-column: 2; grid-row: 1 / 3; min-width: 0; }
+  & .topics { display: none; }
+  & .list { border-top: 1px solid var(--line); }
+  & details { border-bottom: 1px solid var(--line); scroll-margin-top: 100px; }
+  & summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: clamp(16px, 1.35vw, 20px);
+    color: #161616;
+    cursor: pointer;
+    list-style: none;
+    font: 800 clamp(17px, 1.38vw, 20px)/1.32 "Gilroy ExtraBold", Arial, sans-serif;
+    letter-spacing: -.015em;
+  }
+  & summary::-webkit-details-marker { display: none; }
+  & summary > span {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: #fff;
+    border: 1px solid #c8c9cf;
+    border-radius: 50%;
+    color: #111;
+  }
+  & summary > span::before, & summary > span::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 14px;
+    height: 2px;
+    background: currentColor;
+  }
+  & summary > span::after { transform: rotate(90deg); }
+  & summary:is(:hover, :focus-visible) > span { border-color: var(--accent); }
+  & details[open] summary > span { border-color: #111; background: #111; color: #ff782e; }
+  & details[open] summary > span::after { content: none; }
+  & .answer { padding: 0 48px 26px 0; }
+  & .answer dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 20px 0;
+  }
+  & .answer dt { color: #171719; font: 800 16px/1.35 "Gilroy ExtraBold", Arial, sans-serif; }
+  & .answer dd { margin: 5px 0 0; color: #424247; font: 400 14px/1.6 Roboto, Arial, sans-serif; }
+  & .answer dl > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+
+  @media (max-width: 1400px) { --copy-size: 14.5px; }
+  @media (max-width: 1100px) {
+    & .intro > span { font-size: 11px; letter-spacing: .28em; }
+    & .answer { padding-right: 8px; }
+  }
+  @media (max-width: 900px) {
+    padding-block: 64px;
+    & .layout { width: min(90%, 620px); grid-template-columns: 100%; grid-template-rows: auto; gap: 34px; }
+    & .intro { text-align: center; }
+    & .intro > span { justify-content: center; }
+    & .intro :is(h2, p) { text-align: center !important; }
+    & h2 { margin: 18px 0; font-size: clamp(34px, 9vw, 42px); }
+    & .groups { grid-column: 1; grid-row: 2; }
+    & .guide { width: 100%; border: 0; padding: 0; justify-items: center; text-align: center; }
+  }
+  @media (max-width: 760px) {
+    & .topics {
+      display: flex;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    & .topics label {
+      display: grid;
+      place-items: center;
+      flex: 1;
+      position: relative;
+      min-height: 48px;
+      border-bottom: 2px solid transparent;
+      color: #60616a;
+      font: 800 clamp(14px, 4vw, 16px)/1.25 "Gilroy ExtraBold", Arial, sans-serif;
+    }
+    & .topics input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    & .topics label:has(input:checked) { color: #111; border-color: var(--accent); }
+    & .topics label:has(input:focus-visible) { outline: 2px solid #bd4200; }
+    & .topics:has(label:first-child input:checked) + .list details:nth-child(n+5),
+    & .topics:has(label:last-child input:checked) + .list details:nth-child(-n+4) { display: none; }
+    & summary { gap: 12px; }
+    & summary > span { width: 30px; height: 30px; }
+    & .answer p { text-align: left !important; }
+    & .answer dl { grid-template-columns: 100%; gap: 16px; }
+    & .answer dl > div + div { border: 0; padding: 0; }
+  }
+}
