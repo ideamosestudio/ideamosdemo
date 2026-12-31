@@ -43,7 +43,7 @@ test("los módulos de casos presentan eyebrow, título y bajada antes de sus pro
 });
 test("los accesos anteriores resuelven sin JavaScript y quedan fuera del sitemap",async()=>{
   const xml=await readFile(new URL("../out/sitemap.xml",import.meta.url),"utf8");
-  for(const [old,target] of [["home/",""],["portfoliotest/","portfolio/"]]){
+  for(const [old,target] of [["home/",""],["portfoliotest/","portfolio/"],["seotest/","posicionamiento-web/"]]){
     const html=await page(old);
     assert.ok(html.includes('content="0; url=../'+target+'"'));
     assert.ok(html.includes('rel="canonical" href="https://ideamos.com.ar/'+target+'"'));

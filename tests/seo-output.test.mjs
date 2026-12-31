@@ -79,7 +79,11 @@ test("las guías comerciales son HTML indexable y enlazan recursos reales", asyn
     assert.ok(title && !titles.has(title), `Título único: ${file}`);
     titles.add(title);
     assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, file);
-    assert.match(html, /aria-label="(?:Servicios y recursos relacionados|Explorar servicios de Ideamos)"/, file);
+    if (file === "posicionamiento-web/index.html") {
+      assert.match(html, /<nav class="ef-link-group" aria-label="Servicios">[\s\S]*?href="[^"]*\/posicionamiento-web\/"/);
+    } else {
+      assert.match(html, /aria-label="(?:Servicios y recursos relacionados|Explorar servicios de Ideamos)"/, file);
+    }
     if (file === "diseno-web-autoadministrable/index.html") {
       const footer = html.split('<footer class="editorial-footer">')[1].split("</footer>")[0];
       assert.match(footer, /class="service-faq__resource-toggle"/);
@@ -100,10 +104,11 @@ test("las guías comerciales son HTML indexable y enlazan recursos reales", asyn
           assert.ok(faq.includes("<summary>"+q.name));
           assert.ok(faq.includes("<p>"+q.acceptedAnswer.text+"</p>"));
         }
-        for(const slug of ["agencia-google-ads","agencia-posicionamiento-seo","testimonios","contacto","casos-de-exito"]){
-          assert.ok(html.includes("/"+slug+"/"));
+        assert.match(html, /<section [^>]*aria-labelledby="home-testimonials-title"/);
+        for(const slug of ["agencia-google-ads","agencia-posicionamiento-seo","portfolio","contacto","casos-de-exito"]){
+          assert.ok(html.includes('href="/'+slug+'/"'),slug);
         }
-        assert.ok(faq.includes('href="#contacto-servicio"')&&faq.includes("Hablemos"));
+        assert.ok(faq.includes('href="#contacto-servicio">Charlemos de tu proyecto</a>'));
         continue;
       }
       const count = file === "diseno-web-industrial/index.html" ? 7 : file === "marketing-digital/index.html" ? 8 : 4;

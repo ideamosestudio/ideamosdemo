@@ -1,5 +1,5 @@
 import { services } from "../../components/PosicionamientoWebPage";
-import { media, seo } from "../posicionamiento-web/paths";
+import { media, seo } from "./paths";
 import ServiceVideo from "./ServiceVideo";
 import styles from "./services.module.css";
 

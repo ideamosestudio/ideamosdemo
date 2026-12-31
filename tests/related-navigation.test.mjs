@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 test("related navigation includes portfolio and marketing links to ecommerce", async () => {
-  for (const slug of ["diseno-web-autoadministrable", "tiendas-online", "posicionamiento-web", "marketing-digital"]) {
+  for (const slug of ["diseno-web-autoadministrable", "tiendas-online", "marketing-digital"]) {
     const html = await readFile(new URL(`../out/${slug}/index.html`, import.meta.url), "utf8");
     const nav = html.match(/<nav class="service-faq__related"[\s\S]*?<\/nav>/)?.[0];
     assert.ok(nav, slug);
